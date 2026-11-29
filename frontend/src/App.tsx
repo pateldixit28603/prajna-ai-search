@@ -137,6 +137,9 @@ export default function App() {
           case "followups":
             patchLast((t) => ({ ...t, followups: e.questions }));
             break;
+          case "trace":
+            patchLast((t) => ({ ...t, trace: e.trace }));
+            break;
           case "done":
             patchLast((t) => ({ ...t, stage: "done", meta: e.meta, turnId: e.turn_id }));
             setThreadId(e.thread_id);
@@ -190,6 +193,7 @@ export default function App() {
       queries: x.meta?.queries ?? [], status: "", stage: "done", warnings: [], meta: x.meta,
       lang: x.meta?.lang, turnId: x.id, translations: x.meta?.translations ?? {},
       shownLang: x.meta?.shown_lang ?? x.meta?.lang, evidence: x.meta?.evidence ?? [],
+      trace: x.meta?.trace ?? undefined,
     })));
     setMenu(false);
   };

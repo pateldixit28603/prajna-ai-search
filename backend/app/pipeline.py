@@ -56,6 +56,9 @@ class SearchResult:
     passages: list[Passage]
     warnings: list[str] = field(default_factory=list)
     timings: dict[str, float] = field(default_factory=dict)
+    # raw, per-stage record of what the pipeline did (models, timings, scores) for Glass-box mode;
+    # filled by retrieve/answer_stream/followups and shaped for the UI by glassbox.build_trace
+    trace: dict = field(default_factory=dict)
 
 
 def _json_from(text: str) -> dict:
@@ -77,8 +80,11 @@ class AnswerEngine:
         self.last_llm_error = ""
 
     # ------------------------------------------------------------ 1. planning
-    async def plan_queries(self, question: str, history: list[dict]) -> list[str]:
+    async def plan_queries(self, question: str, history: list[dict], trace: dict | None = None) -> list[str]:
+        tr = trace if trace is not None else {}
         if not (self.s.use_query_rewrite and self.nv.enabled):
+            tr["plan"] = {"status": "skipped", "model": None,
+                          "note": "query planning needs NVIDIA NIM" if not self.nv.enabled else "query planning is off"}
             return [question]
         hist = "\n".join(f"User: {h['question']}\nAssistant: {h['answer'][:300]}" for h in history[-2:])
         msg = f"History:\n{hist or '(none)'}\n\nLatest message: {question}"
@@ -87,34 +93,58 @@ class AnswerEngine:
                 [{"role": "system", "content": REWRITE_SYSTEM}, {"role": "user", "content": msg}],
                 model=self.s.llm_fast_model, temperature=0.0, max_tokens=120), timeout=8)
             qs = [q.strip() for q in _json_from(raw).get("queries", []) if isinstance(q, str) and q.strip()]
+            tr["plan"] = {"status": "ok" if qs else "fallback", "model": self.s.llm_fast_model,
+                          "note": "" if qs else "model reply had no queries; searched the question as typed"}
             return qs[:3] or [question]
         except Exception as e:
             log.warning("query rewrite failed: %s", e)
+            tr["plan"] = {"status": "fallback", "model": self.s.llm_fast_model,
+                          "note": f"{type(e).__name__}; searched the question as typed"}
             return [question]
 
     # ------------------------------------------------------------ 2. fan-out
     async def gather(self, queries: list[str], focus: str,
-                     native: tuple[str, str] | None = None) -> tuple[list[Document], list[str]]:
+                     native: tuple[str, str] | None = None,
+                     stats: dict | None = None) -> tuple[list[Document], list[str]]:
         """Fan out to every source. `native` = (wiki edition, original question): for a non-English
         answer language, the matching Wikipedia edition (ru.wikipedia.org, …) is searched too."""
         names = [n for n in FOCUS_MODES.get(focus, FOCUS_MODES["all"])["sources"] if n in self.sources]
         warnings: list[str] = []
+        stats = stats if stats is not None else {}
+
+        def note(key: str, label: str, t0: float, found: int, err: str = "") -> None:
+            st = stats.setdefault(key, {"name": key, "label": label, "calls": 0, "docs": 0, "ms": 0.0, "errors": []})
+            st["calls"] += 1
+            st["docs"] += found
+            st["ms"] = max(st["ms"], (time.perf_counter() - t0) * 1000)   # calls run in parallel
+            if err:
+                st["errors"].append(err)
 
         async def run(name: str, q: str):
+            t0 = time.perf_counter()
+            label = getattr(self.sources[name], "label", name)
             try:
-                return await asyncio.wait_for(self.sources[name].search(q, self.s.per_source_limit),
-                                              timeout=self.s.http_timeout)
+                out = await asyncio.wait_for(self.sources[name].search(q, self.s.per_source_limit),
+                                             timeout=self.s.http_timeout)
+                note(name, label, t0, len(out))
+                return out
             except Exception as e:
                 warnings.append(f"{name}: {type(e).__name__}")
+                note(name, label, t0, 0, type(e).__name__)
                 return []
 
         async def run_native(edition: str, q: str):
+            t0 = time.perf_counter()
+            key = f"wikipedia-{edition}"
             try:
-                return await asyncio.wait_for(
+                out = await asyncio.wait_for(
                     self.sources["wikipedia"].search_edition(q, self.s.per_source_limit, edition),
                     timeout=self.s.http_timeout)
+                note(key, f"Wikipedia ({edition})", t0, len(out))
+                return out
             except Exception as e:
-                warnings.append(f"wikipedia-{edition}: {type(e).__name__}")
+                warnings.append(f"{key}: {type(e).__name__}")
+                note(key, f"Wikipedia ({edition})", t0, 0, type(e).__name__)
                 return []
 
         tasks = [run(n, q) for n in names for q in queries]
@@ -134,42 +164,67 @@ class AnswerEngine:
     # ------------------------------------------------------- 3-5. ranking
     async def rank(self, question: str, queries: list[str], docs: list[Document]) -> tuple[list[Passage], dict]:
         info: dict = {"dense": False, "rerank": False}
+        rt: dict = {"passages": 0, "candidates": 0,
+                    "dense": {"status": "skipped", "model": None, "ms": None, "note": ""},
+                    "rerank": {"status": "skipped", "model": None, "ms": None, "note": ""}}
         passages: list[Passage] = []
         for d in docs:
             for ch in chunk_text(d.content, self.s.chunk_words, self.s.chunk_overlap)[:6]:
                 passages.append(Passage(doc=d, text=ch))
+        rt["passages"] = len(passages)
         if not passages:
-            return [], info
+            return [], info | {"trace": rt}
 
         texts = [f"{p.doc.title}. {p.text}" for p in passages]
         query_text = " ".join(dict.fromkeys([question, *queries]))
         rankings = [argsort_desc(BM25(texts).scores(query_text))]
 
         if self.s.use_dense and self.nv.enabled:
+            t0 = time.perf_counter()
             try:
                 import numpy as np
                 vecs = await self.nv.embed(texts, input_type="passage")
                 qv = (await self.nv.embed([question], input_type="query"))[0]
                 rankings.append(argsort_desc(cosine(qv, np.asarray(vecs, dtype=np.float32))))
                 info["dense"] = True
+                rt["dense"] = {"status": "ok", "model": self.s.embed_model, "ms": (time.perf_counter() - t0) * 1000,
+                               "note": f"{len(texts)} passages + 1 query embedded"}
             except Exception as e:
                 log.warning("dense ranking failed: %s", e)
+                rt["dense"] = {"status": "fallback", "model": self.s.embed_model,
+                               "ms": (time.perf_counter() - t0) * 1000,
+                               "note": f"{type(e).__name__}; ranked with BM25 keywords only"}
+        elif not self.nv.enabled:
+            rt["dense"]["note"] = "needs NVIDIA NIM; ranked with BM25 keywords only"
 
         fused = sorted(rrf(rankings).items(), key=lambda kv: -kv[1])
         candidates = [passages[i] for i, _ in fused[:40]]
         for (i, sc), p in zip(fused[:40], candidates):
             p.score = sc
+        rt["candidates"] = len(candidates)
 
         if self.s.use_rerank and self.nv.enabled and len(candidates) > 1:
+            t0 = time.perf_counter()
             try:
                 logits = await self.nv.rerank(question, [f"{p.doc.title}. {p.text}" for p in candidates])
                 for p, lg in zip(candidates, logits):
                     p.score = lg
                 candidates.sort(key=lambda p: -p.score)
                 info["rerank"] = True
+                rt["rerank"] = {"status": "ok", "model": self.s.rerank_model, "ms": (time.perf_counter() - t0) * 1000,
+                                "note": ""}
             except Exception as e:
                 log.warning("rerank failed: %s", e)
-        return candidates, info
+                rt["rerank"] = {"status": "fallback", "model": self.s.rerank_model,
+                                "ms": (time.perf_counter() - t0) * 1000,
+                                "note": f"{type(e).__name__}; kept the fused keyword + embedding order"}
+        elif not self.nv.enabled:
+            rt["rerank"]["note"] = "needs NVIDIA NIM"
+        # the order (and scores) the reranker ended with, for the Glass-box view
+        rt["ranked"] = [{"doc": p.doc.id, "title": p.doc.title, "source": p.doc.source,
+                         "score": float(p.score), "text": p.text[:160]} for p in candidates[:10]]
+        rt["score_kind"] = "rerank" if info["rerank"] else "rrf"
+        return candidates, info | {"trace": rt}
 
     def select(self, passages: list[Passage]) -> tuple[list[Document], list[Passage]]:
         """Pick up to max_sources distinct documents, max 2 passages each, in score order."""
@@ -190,18 +245,24 @@ class AnswerEngine:
 
     async def retrieve(self, question: str, focus: str, history: list[dict],
                        lang: str | None = None) -> SearchResult:
+        trace: dict = {}
         t0 = time.perf_counter()
-        queries = await self.plan_queries(question, history)
+        queries = await self.plan_queries(question, history, trace)
         t1 = time.perf_counter()
         edition = L.wiki_edition(lang or L.detect_language(question))
-        docs, warnings = await self.gather(queries, focus, (edition, question) if edition else None)
+        stats: dict = {}
+        docs, warnings = await self.gather(queries, focus, (edition, question) if edition else None, stats)
         t2 = time.perf_counter()
         ranked, info = await self.rank(question, queries, docs)
+        trace["rank"] = info.pop("trace", {})
         t3 = time.perf_counter()
         sources, passages = self.select(ranked)
         res = SearchResult(question, queries, sources, passages, warnings,
                            {"plan": t1 - t0, "search": t2 - t1, "rank": t3 - t2})
         res.timings |= {k: float(v) for k, v in info.items()}
+        trace["search"] = {"focus": focus, "sources": list(stats.values()), "unique_docs": len(docs)}
+        trace["select"] = {"sources": len(sources), "passages": len(passages)}
+        res.trace = trace
         return res
 
     # --------------------------------------------------------- 6. answering
@@ -222,11 +283,15 @@ class AnswerEngine:
     async def answer_stream(self, res: SearchResult, history: list[dict],
                             lang: str | None = None) -> AsyncIterator[str]:
         context, flat = self.build_context(res)
+        at = res.trace.setdefault("answer", {})
+        at.update({"status": "skipped", "model": None, "tried": [], "note": ""})
         if not res.sources:
+            at["note"] = "no sources found, so no answer was written"
             yield ("I couldn't find anything relevant in the open sources for this question. "
                    "Try different keywords or another focus mode.")
             return
         if not self.nv.enabled:
+            at.update(status="extractive", note="NVIDIA NIM is not configured; sentences quoted from the sources")
             text = extractive_answer(res.question, flat)
             for piece in re.findall(r"\S+\s*", text):
                 yield piece
@@ -242,18 +307,33 @@ class AnswerEngine:
         got_any = False
         # primary answer model, then (only if it failed before writing anything) the backup model
         models = [self.s.llm_model] + [m for m in [self.s.llm_backup_model] if m and m != self.s.llm_model]
-        for model in models:
+        ok = False
+        for i, model in enumerate(models):
+            t0 = time.perf_counter()
+            step = {"model": model, "ok": False, "ms": None, "ttft_ms": None, "error": ""}
+            at["tried"].append(step)
             try:
                 async for tok in self.nv.chat_stream(messages, model=model):
+                    if not got_any:
+                        step["ttft_ms"] = (time.perf_counter() - t0) * 1000
                     got_any = True
                     yield tok
-                self.last_llm_ok = got_any
+                ok = got_any
+                step["ok"] = got_any
+                if not got_any:
+                    step["error"] = "empty reply"
             except Exception as e:
                 log.error("LLM stream failed on %s: %r", model, e)
                 self.last_llm_error = f"{model}: {type(e).__name__}: {e}"[:300]
-            if self.last_llm_ok or got_any:
+                step["error"] = type(e).__name__
+            step["ms"] = (time.perf_counter() - t0) * 1000
+            if ok or got_any:
+                at.update(model=model, status=("ok" if i == 0 else "backup") if ok else "partial")
                 break
-        if not self.last_llm_ok:
+        self.last_llm_ok = ok
+        if not ok:
+            at.update(status="extractive" if not got_any else "partial",
+                      note="NVIDIA models failed; sentences quoted from the sources")
             yield ("\n\n" if got_any else "") + extractive_answer(res.question, flat)
 
     # ---------------------------------------------------- 6b. citation repair
@@ -300,8 +380,11 @@ class AnswerEngine:
     async def followups(self, question: str, answer: str, res: SearchResult,
                         lang: str | None = None) -> list[str]:
         titles = [d.title for d in res.sources]
+        ft = res.trace.setdefault("followups", {})
         if not self.nv.enabled:
+            ft.update(status="skipped", model=None, note="needs NVIDIA NIM; built from source titles")
             return heuristic_followups(question, titles)
+        ft.update(model=self.s.llm_fast_model)
         try:
             raw = await asyncio.wait_for(self.nv.chat(
                 [{"role": "system", "content": FOLLOWUP_SYSTEM.replace(
@@ -309,8 +392,10 @@ class AnswerEngine:
                  {"role": "user", "content": f"Question: {question}\nAnswer summary: {answer[:800]}"}],
                 model=self.s.llm_fast_model, temperature=0.5, max_tokens=150), timeout=8)
             qs = [q.strip() for q in _json_from(raw).get("questions", []) if isinstance(q, str)]
+            ft.update(status="ok" if qs else "fallback", note="" if qs else "model reply was unusable; built from source titles")
             return qs[:3] or heuristic_followups(question, titles)
-        except Exception:
+        except Exception as e:
+            ft.update(status="fallback", note=f"{type(e).__name__}; built from source titles")
             return heuristic_followups(question, titles)
 
     # ------------------------------------------------- 8. answer translation

@@ -24,6 +24,7 @@ from .nvidia import NvidiaClient
 from .imagegen import ASPECTS, STYLES, ImageError, ImageGenerator, apply_style
 from .evidence import build_evidence, passages_by_source
 from .factcheck import fact_check
+from .glassbox import build_trace, count_repairs
 from .pipeline import FOCUS_MODES, AnswerEngine
 from .ratelimit import RateLimiter
 from .research import ResearchService
@@ -123,7 +124,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox"],
         "image_models": settings.image_models,
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
@@ -169,6 +170,7 @@ async def search(req: SearchRequest, request: Request):
                 yield sse({"type": "token", "text": tok})
             answer = "".join(parts)
             repaired = engine.repair_citations(answer, res)
+            n_repaired = count_repairs(answer, repaired)
             if repaired != answer:
                 answer = repaired
                 yield sse({"type": "replace", "text": answer})
@@ -183,12 +185,21 @@ async def search(req: SearchRequest, request: Request):
             follow = await engine.followups(query, answer, res, lang)
             yield sse({"type": "followups", "questions": follow})
 
+            try:   # Glass-box mode: how this answer was made (no extra model call)
+                trace = build_trace(res, answer, ttft=t_first, total=time.perf_counter() - t0,
+                                    repaired=n_repaired, evidence=len(evidence))
+            except Exception as e:
+                log.warning("glass-box trace failed: %s", e)
+                trace = None
+            if trace:
+                yield sse({"type": "trace", "trace": trace})
+
             if not thread_id:
                 thread_id = store.create_thread(query, req.focus, lang)
             elif L.normalize(req.lang):
                 store.set_lang(thread_id, lang)
             meta = {"queries": res.queries, "timings": res.timings, "focus": req.focus, "lang": lang,
-                    "nvidia": bool(settings.nvidia_enabled and engine.last_llm_ok), "ttft": t_first, "total": time.perf_counter() - t0, "evidence": evidence}
+                    "nvidia": bool(settings.nvidia_enabled and engine.last_llm_ok), "ttft": t_first, "total": time.perf_counter() - t0, "evidence": evidence, "trace": trace}
             turn_id = store.add_turn(thread_id, query, answer, public_sources, follow, meta)
             yield sse({"type": "done", "thread_id": thread_id, "turn_id": turn_id, "meta": meta})
         except Exception as e:  # never leave the client hanging

@@ -21,6 +21,7 @@ Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a qu
 
 | Feature | How |
 |---|---|
+| **Glass-box mode** 🆕 | A *Glass box* tab on every answer shows exactly how it was made: the queries Nemotron Bolt planned, what each open source returned (and which ones failed), the passage count, Embed 1B and Rerank 8B with their timings, the reranker's top 8 passages with scores and whether the answer cited them, which model wrote the answer (and whether the backup took over), time to first word, the number of NVIDIA calls and every fallback. Built from data the pipeline already has, so it adds no model call and is saved with the thread |
 | **Fact-check mode** 🆕 | A *Fact-check* page (`/#factcheck`). Paste a claim and get **Supported / Contradicted / Disputed / Not enough evidence**, a source-agreement meter, and the evidence for and against side by side. Rerank 8B picks the most relevant passages, Nemotron Lightning labels each one (supports / contradicts / not decisive) with a reason, and the verdict is counted from those labels in code, not written by the model |
 | **Evidence view** 🆕 | Hover or tap any `[n]` citation to see the exact passage Prajna read from that source, with the supporting sentence highlighted and how many of the claim's key words it contains. Works in every answer language and in saved threads |
 | **Answer in 7 languages** 🆕 | One click re-renders any answer in English, 简体中文, हिन्दी, Español, العربية (right-to-left), Русский or Hinglish with the NIM LLM. No new search, and every `[n]` citation is checked and restored so it points at the same source. Pick the language before searching too (auto-detected from the script by default); non-English questions also search that language's Wikipedia (ru/zh/hi/es/ar). The choice is saved with the thread |
@@ -134,7 +135,7 @@ You can swap in a bigger answer model by setting `LLM_MODEL`, for example `nvidi
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/health` | NVIDIA status, models, local-index stats, focus modes |
-| `POST` | `/api/search` | `{query, focus, thread_id?}` → **SSE** events: `status`, `queries`, `sources`, `token`, `followups`, `done`, `error` |
+| `POST` | `/api/search` | `{query, focus, thread_id?}` → **SSE** events: `status`, `lang`, `queries`, `sources`, `token`, `replace`, `evidence`, `followups`, `trace` (Glass-box mode), `done`, `error` |
 | `POST` | `/api/factcheck` | `{claim, focus?, lang?}` → verdict, confidence, stance counts, agreement, summary, evidence (stance + reason + passage per source), models, timings |
 | `GET` | `/api/threads` | recent threads |
 | `GET` | `/api/threads/{id}` | full thread with turns, sources, timings |

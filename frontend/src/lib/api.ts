@@ -38,9 +38,24 @@ export type Turn = {
   shownLang?: string;
   /** supporting passage for each citation, from the retrieved (NVIDIA-reranked) passages */
   evidence?: Evidence[];
+  /** Glass-box mode: how this answer was made (stages, NVIDIA models, timings, rerank scores) */
+  trace?: Trace;
   /** "image" turns hold a generated picture instead of an answer */
   kind?: "answer" | "image";
   image?: ImageResult;
+};
+
+export type TraceStatus = "ok" | "backup" | "fallback" | "partial" | "extractive" | "skipped";
+export type TraceStage = {
+  id: string; title: string; kind: "nvidia" | "local"; what: string; model: string | null;
+  status: TraceStatus; ms: number | null; note: string; metrics: { label: string; value: number | string }[];
+};
+export type Trace = {
+  v: number; total_ms: number | null; ttft_ms: number | null; queries: string[]; focus?: string;
+  sources: { name: string; label: string; docs: number; calls: number; ms: number | null; error: string }[];
+  stages: TraceStage[];
+  ranked: { rank: number; title: string; source: string; score: number; text: string; n: number | null; cited: boolean }[];
+  score_kind: "rerank" | "rrf"; nvidia_calls: number; nvidia_stages: { ok: number; total: number };
 };
 
 export type ImageResult = {
