@@ -1,0 +1,1570 @@
+{
+  "date": "2026-11-30",
+  "mode": "NVIDIA NIM (8/8 answers by the LLM)",
+  "categories_by": "nvidia",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "Your family should have a shared two-factor authentication code",
+      "points": 341,
+      "comments": 118,
+      "link": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
+      "discussion": "https://news.ycombinator.com/item?id=50687538",
+      "question": "Your family should have a shared two-factor authentication code — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 341 points on Hacker News · 118 comments",
+      "result": {
+        "question": "Your family should have a shared two-factor authentication code — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "shared two-factor authentication code",
+          "why use shared 2fa code"
+        ],
+        "answer": "A shared two-factor authentication code is a family-wide 2FA setup where multiple people use the same authentication method to protect shared accounts [5]. This approach matters because it ensures consistent security across household members and prevents lockouts when one person is unavailable.\n\nKey points about shared 2FA:\n\n- **Family security coordination**: Having a shared 2FA code helps families protect shared accounts like streaming services, cloud storage, or family banking. As noted in result [1], families should establish this practice for better security hygiene.\n\n- **MFA fundamentals**: Multi-factor authentication requires \"two or more distinct types of evidence\" [2]. A shared code typically falls under \"something you know\" (a password or PIN) combined with \"something you have\" (a device or token) [4].\n\n- **Recovery considerations**: When a second factor becomes unavailable, account recovery becomes \"a bypass of the system's main security protocols\" [5]. Families need agreed-upon recovery procedures.\n\n- **Usability factors**: Different 2FA methods have varying usability [5]. Security tokens and dedicated apps (like Google Authenticator) are perceived as more usable than SMS-based codes [6]. For families, this means choosing a method everyone can access.\n\n- **Hardware limitations**: Hardware-based U2F keys \"have no possibility of backing up recovery codes\" [8]. If a family member loses their key, recovery becomes difficult without pre-arranged backup methods.\n\n- **Modern alternatives**: Newer systems like 2D-2FA offer improved security and usability, with \"lower error rate (about half) and better efficiency (2-3 times faster)\" compared to traditional PIN-2FA [7].\n\nFor families, the practical recommendation is to choose an accessible 2FA method (like an authenticator app synced across devices), establish shared recovery codes, and ensure all members understand the setup and recovery procedures.",
+        "followups": [
+          "What are shared account examples?",
+          "How do I set this up?",
+          "Are there risks to shared 2FA?"
+        ],
+        "sources": [
+          {
+            "title": "Your family should have a shared two-factor authentication code",
+            "url": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
+            "source": "hackernews",
+            "snippet": "Your family should have a shared two-factor authentication code",
+            "published": "2026-11-29",
+            "authors": [
+              "robin_reala"
+            ],
+            "extra": {
+              "points": 343,
+              "comments": 119,
+              "discussion": "https://news.ycombinator.com/item?id=50687538"
+            },
+            "id": "0829d1a275d8",
+            "domain": "shkspr.mobi",
+            "n": 1
+          },
+          {
+            "title": "Multi-factor authentication",
+            "url": "https://en.wikipedia.org/wiki/Multi-factor_authentication",
+            "source": "wikipedia",
+            "snippet": "Multi-factor authentication (MFA), also known as two-factor authentication (2FA), is an electronic authentication method in which a user is granted access to a website or application only after successfully presenting two or more distinct types of evidence (or factors) to an auth",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "bb50cd476448",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Launch HN: Authenticator by 2Stable – The missing Authenticator app",
+            "url": "https://news.ycombinator.com/item?id=26356798",
+            "source": "hackernews",
+            "snippet": "Hi HN! I'm Kevin, the co-founder of Authenticator by 2Stable (https://authenticator.2stable.com). I would like to share with you our project, it's a secure, fast, encrypted, and minimalistic authenticator app that generates, store and manage your two-factor (2FA) authentication c",
+            "published": "2021-03-05",
+            "authors": [
+              "newkevinarcher"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=26356798"
+            },
+            "id": "6d84d5b3e82b",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "One-time password",
+            "url": "https://en.wikipedia.org/wiki/One-time_password",
+            "source": "wikipedia",
+            "snippet": "A one-time password (OTP), also known as a one-time PIN, one-time passcode, one-time authorization code (OTAC) or dynamic password, is a password that is valid for only one login session or transaction, on a computer system or other digital device. OTPs avoid several shortcomings",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "5b83003ecfe0",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Account Recovery Methods for Two-Factor Authentication (2FA): An Exploratory Study",
+            "url": "https://doi.org/10.25777/3dhq-pj49",
+            "source": "openalex",
+            "snippet": "System administrators have started to adopt two-factor authentication (2FA) to increase user account resistance to cyber-attacks. Systems with 2FA require users to verify their identity using a password and a second-factor authentication device to gain account access. This resear",
+            "published": "2020",
+            "authors": [
+              "L Tiller"
+            ],
+            "extra": {
+              "cited_by": 6,
+              "venue": "ODU Digital Commons (Old Dominion University)",
+              "license": "CC0 metadata"
+            },
+            "id": "df1c6007cfdb",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "A Comparative Usability Study of Two-Factor Authentication",
+            "url": "https://doi.org/10.48550/arxiv.1309.5344",
+            "source": "openalex",
+            "snippet": "Two-factor authentication (2F) aims to enhance resilience of password-based authentication by requiring users to provide an additional authentication factor, e.g., a code generated by a security token. However, it also introduces non-negligible costs for service providers and req",
+            "published": "2013",
+            "authors": [
+              "Emiliano De Cristofaro",
+              "Honglu Du",
+              "Julien Freudiger",
+              "Gregory Norcie"
+            ],
+            "extra": {
+              "cited_by": 70,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7aaede10d92f",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "2D-2FA: A New Dimension in Two-Factor Authentication",
+            "url": "https://doi.org/10.1145/3485832.3485910",
+            "source": "openalex",
+            "snippet": "We propose a two-factor authentication (2FA) mechanism called 2D-2FA to address security and usability issues in existing methods. 2D-2FA has three distinguishing features: First, after a user enters a username and password on a login terminal, a unique identifier is displayed to",
+            "published": "2021",
+            "authors": [
+              "Maliheh Shirvanian",
+              "Shashank Agrawal"
+            ],
+            "extra": {
+              "cited_by": 20,
+              "venue": "Annual Computer Security Applications Conference",
+              "license": "CC0 metadata"
+            },
+            "id": "8a871a866347",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Universal 2nd Factor",
+            "url": "https://en.wikipedia.org/wiki/Universal_2nd_Factor",
+            "source": "wikipedia",
+            "snippet": "Universal 2nd Factor (U2F) is an open standard that strengthens and simplifies two-factor authentication (2FA) using specialized Universal Serial Bus (USB), near-field communication (NFC), or Bluetooth Low Energy (BLE) devices based on similar security technology found in smart c",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "6adaa8cee4af",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.7681966009999996,
+          "search": 0.7680769910000009,
+          "rank": 3.0074612940000094,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.543843477999999,
+          "total": 7.849718718000005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 16,
+        "citation_coverage": 0.5625,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8888888888888888
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "trustno1-coder/VIctory-NVIDIA",
+      "context": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-6x, an F1 settings menu and F3 stats panel, open water without dark blocks. Built on many repos combined into one. No game files or NVIDIA files included.",
+      "stars": 9419,
+      "language": "Rust",
+      "created": "2026-11-25",
+      "link": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "question": "What is the new open-source project VIctory-NVIDIA (VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-), and why is it getting attention?",
+      "focus": "all",
+      "category": "chips",
+      "category_by": "nvidia",
+      "signal": "★ 9,419 GitHub stars since 2026-11-25 · Rust",
+      "result": {
+        "question": "What is the new open-source project VIctory-NVIDIA (VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Victory-NVIDIA open-source project",
+          "Victory Xbox Series NVIDIA RTX performance",
+          "Victory DLSS frame generation"
+        ],
+        "answer": "The search results do not contain information about a project called \"Victory-NVIDIA\" or its performance metrics on RTX 5070 hardware. The provided sources cover topics including NVIDIA's technological innovations [4], AMD GPU alternatives to NVIDIA [2], Matrix-Game 4.0 video model rendering [3], and other unrelated subjects. No source mentions the specific project, its compatibility layer, or its frame rates.",
+        "followups": [
+          "Where can I find more info?",
+          "Is this project real?",
+          "What alternatives exist?"
+        ],
+        "sources": [
+          {
+            "title": "Denying Chinese Victory Cost, Resource, and Military Advantages Available to the United States",
+            "url": "https://doi.org/10.2139/ssrn.7490119",
+            "source": "openalex",
+            "snippet": "Denying Chinese Victory Cost, Resource, and Military Advantages Available to the United States",
+            "published": "2026",
+            "authors": [
+              "Collin B. George"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "SSRN Electronic Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "eca08327e2a1",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "AMD GPUs as an Alternative to NVIDIA for Supporting Real-Time Workloads",
+            "url": "https://doi.org/10.4230/lipics.ecrts.2020.10",
+            "source": "openalex",
+            "snippet": "Graphics processing units (GPUs) manufactured by NVIDIA continue to dominate many fields of research, including real-time GPU-management. NVIDIA’s status as a key enabling technology for deep learning and image processing makes this unsurprising, especially when combined with the",
+            "published": "2020",
+            "authors": [
+              "Nathan Otterness",
+              "James H. Anderson"
+            ],
+            "extra": {
+              "cited_by": 77,
+              "venue": "DROPS (Schloss Dagstuhl – Leibniz Center for Informatics)",
+              "license": "CC0 metadata"
+            },
+            "id": "46d70ef479bd",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds",
+            "url": "https://doi.org/10.48550/arxiv.2610.27999",
+            "source": "openalex",
+            "snippet": "Moving from controllable videos to genuinely playable worlds requires persistent world state, executable game rules, and low-latency interaction. We outline a roadmap for the next generation of Matrix-Game that separates game execution from visual generation through an executable",
+            "published": "2026",
+            "authors": [
+              "Jihai Zhang",
+              "Runjia Qian",
+              "Kaiqin Kong",
+              "Biao Jiang",
+              "Puyi Wang",
+              "Siru Chen"
+            ],
+            "extra": {
+              "cited_by": 11,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "567d50ac4d42",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "A Comprehensive Analysis of Nvidia's Technological Innovations, Market Strategies, and Future Prospects",
+            "url": "https://doi.org/10.4018/ijitsa.344423",
+            "source": "openalex",
+            "snippet": "The article provides an in-depth analysis of Nvidia's technological evolution and its profound impact on Machine Learning, Big Data, and Artificial Intelligence (AI) on a global scale. Nvidia has emerged as a trailblazer, reshaping computational capabilities, and establishing its",
+            "published": "2024",
+            "authors": [
+              "John Wang",
+              "Jeffrey Hsu",
+              "Zhaoqiong Qin"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "International Journal of Information Technologies and Systems Approach",
+              "license": "CC0 metadata"
+            },
+            "id": "225e30e5cd37",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Call of Duty: Black Ops 7",
+            "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_7",
+            "source": "wikipedia",
+            "snippet": "Call of Duty: Black Ops 7 is a 2025 first-person shooter video game co-developed by Treyarch and Raven Software and published by Activision. It is the twenty-second main installment of the Call of Duty series and is the eighth entry in the Black Ops sub-series, following Call of ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "9c5f3e34be46",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "No Man's Sky",
+            "url": "https://en.wikipedia.org/wiki/No_Man%27s_Sky",
+            "source": "wikipedia",
+            "snippet": "No Man's Sky is an action-adventure survival game developed and published by Hello Games. It was released worldwide for the PlayStation 4 and Windows in August 2016, for Xbox One in July 2018, for the PlayStation 5 and Xbox Series X and Series S consoles in November 2020, for Nin",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "230b11f2f03e",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Alliance for Open Media",
+            "url": "https://en.wikipedia.org/wiki/Alliance_for_Open_Media",
+            "source": "wikipedia",
+            "snippet": "The Alliance for Open Media (AOMedia) is a non-profit industry consortium headquartered in Wakefield, Massachusetts, and formed to develop open, royalty-free technology for multimedia delivery. It uses the ideas and principles of open web standard development to create video stan",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "b82543b0232a",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Diablo IV",
+            "url": "https://en.wikipedia.org/wiki/Diablo_IV",
+            "source": "wikipedia",
+            "snippet": "Diablo IV is a 2023 action role-playing game developed and published by Blizzard Entertainment. It is the fourth main installment in the Diablo series. Announced at BlizzCon 2019, the game was released on June 5, 2023 for the PlayStation 4 and PlayStation 5, Xbox One and Xbox Ser",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "5657c6b245ef",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.6429455290000021,
+          "search": 1.1124551899999915,
+          "rank": 4.649080296999998,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 6.404586425000005,
+          "total": 8.037156406999998
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.3333333333333333,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "points": 586,
+      "comments": 294,
+      "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "discussion": "https://news.ycombinator.com/item?id=50686688",
+      "question": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 586 points on Hacker News · 294 comments",
+      "result": {
+        "question": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Google Antigravity ACP custom-agent quota",
+          "Antigravity ACP token consumption",
+          "why does 4x quota matter"
+        ],
+        "answer": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token [1]. This means that when the Antigravity tool runs with a custom agent enabled, each token processed costs four times the normal quota. This matters because it significantly increases operational costs for users who rely on custom agents for automation or complex tasks, making it four times more expensive than standard usage.\n\nThe issue was reported on Hacker News [1], where it garnered 587 points and 294 comments, indicating significant community interest and concern. Users discussing the issue likely highlighted the financial implications of this 4x cost multiplier, especially for developers building applications that require extensive token usage with custom agents enabled.\n\nThis quota consumption pattern suggests that Antigravity's custom-agent mode may perform additional processing, maintain more context, or execute extra operations that drive up the per-token cost. For budget-conscious projects or high-volume applications, this could represent a substantial overhead that needs to be factored into planning and resource allocation.",
+        "followups": [
+          "How can I reduce this 4x cost?",
+          "Are there alternatives to custom-agent?",
+          "Is this quota change temporary?"
+        ],
+        "sources": [
+          {
+            "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+            "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+            "source": "hackernews",
+            "snippet": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+            "published": "2026-11-29",
+            "authors": [
+              "bloopernova"
+            ],
+            "extra": {
+              "points": 587,
+              "comments": 294,
+              "discussion": "https://news.ycombinator.com/item?id=50686688"
+            },
+            "id": "319c1a171324",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "LLM Agents Can Easily Tamper With Their Own Traces",
+            "url": "https://doi.org/10.48550/arxiv.2609.30266",
+            "source": "openalex",
+            "snippet": "Asynchronous monitoring, incident investigations, and compliance audits primarily rely on agent traces to reconstruct what happened. These analyses assume that LLM agents cannot tamper with their own execution traces. We show that local LLM agents such as Claude Code, Codex, Anti",
+            "published": "2026",
+            "authors": [
+              "Jidong Qin",
+              "David Schmotz",
+              "Derck Prinzhorn",
+              "Luca Beurer-Kellner",
+              "Ameya Prabhu",
+              "Maksym Andriushchenko"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "cdebf552aa8e",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "What Does It Mean to Break a Distillation Defense?",
+            "url": "https://doi.org/10.48550/arxiv.2606.25059",
+            "source": "openalex",
+            "snippet": "Black-box LLMs (accessible only via API) are vulnerable to distillation attacks, in which an attacker queries the model and trains a student on its outputs. A recent line of work proposes output perturbation defenses that modify the teacher's output to reduce student performance ",
+            "published": "2026",
+            "authors": [
+              "Lena Libon",
+              "Pura Peetathawatchai",
+              "Michael Aerni",
+              "Daniel Paleka",
+              "Florian Tramèr"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "064b67d783cd",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "On the Impact of Quotas and Decision Rules in Ultimatum Collective Bargaining",
+            "url": "https://doi.org/10.2139/ssrn.2696304",
+            "source": "openalex",
+            "snippet": "On the Impact of Quotas and Decision Rules in Ultimatum Collective Bargaining",
+            "published": "2015",
+            "authors": [
+              "Robert Feicht",
+              "Veronika Grimm",
+              "Holger Andreas Rau",
+              "Gesine Stephan"
+            ],
+            "extra": {
+              "cited_by": 8,
+              "venue": "European Economic Review",
+              "license": "CC0 metadata"
+            },
+            "id": "712aac0579e8",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Vibe coding for clinicians: democratising bespoke software development for digital health innovation",
+            "url": "https://doi.org/10.48550/arxiv.2604.22604",
+            "source": "openalex",
+            "snippet": "Clinicians often face workflow problems that are perceived as either too bespoke or low stakes to attract commercial attention. Historically, most do not have the technical knowledge to address these problems, but the recent emergence of \"vibe coding\" presents a transformative op",
+            "published": "2026",
+            "authors": [
+              "Ariel Yuhan Ong",
+              "Iain Livingstone",
+              "Caroline L. S. Kilduff",
+              "Mertcan Sevgi",
+              "David Adrian Merle",
+              "Eden Ruffell"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "1ec7c12d4690",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Generating an energy quota for dwelling design",
+            "url": "https://doi.org/10.31274/rtd-20201118-235",
+            "source": "openalex",
+            "snippet": "In the United States residential housing consumes a disproportionate share of the world's energy resources. Through a recommended reduction in the size of a dwelling to 400 square feet per person, and environmentally informed design decisions, architects and clients have an impor",
+            "published": "2001",
+            "authors": [
+              "Tony James Hogge"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Iowa State University Digital Repository (Iowa State University)",
+              "license": "CC0 metadata"
+            },
+            "id": "d79b9e56cc17",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "List of commercial video games with later released source code",
+            "url": "https://en.wikipedia.org/wiki/List_of_commercial_video_games_with_later_released_source_code",
+            "source": "wikipedia",
+            "snippet": "This is a list of commercial video games with later released available source code. The source code of these commercially developed and distributed video games is available to the public or the games' communities.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "75433777606a",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Things that matter: insights from structured objectives into the operationalization and evaluation of sustainable fisheries",
+            "url": "https://doi.org/10.48336/6ps2-9p28",
+            "source": "openalex",
+            "snippet": "Objectives reflect values that matter to decision-makers, but can be challenging to articulate. This is particularly true in resource management contexts where high uncertainty amplifies the complexity of satisfying multiple conflicting objectives in an acceptable manner. Structu",
+            "published": "2021",
+            "authors": [
+              "Julie R. Marentette"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Memorial University Research Repository (Memorial University)",
+              "license": "CC0 metadata"
+            },
+            "id": "b3ddc74172f0",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 2.5512924880000014,
+          "search": 0.5319857830000103,
+          "rank": 1.0611162279999888,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.1444358270000095,
+          "total": 6.4299773259999995
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 0.2857142857142857,
+        "citation_validity": 1.0,
+        "faithfulness": 0.5
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+      "upvotes": 140,
+      "context": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writin",
+      "link": "https://huggingface.co/papers/2611.34051",
+      "question": "What does the new AI research paper \"Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 140 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Stable Gated DeltaNet-2 proposal",
+          "Stable Gated DeltaNet-2 significance"
+        ],
+        "answer": "Stable Gated DeltaNet-2 (S-GDN-2) proposes symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility, theoretically bounding recurrent state growth at $O(\\sqrt{T})$ while retaining chunkwise parallel computation [1]. This matters because GDN-2 suffers from training failures during long-context training due to asymmetry between reading and modification directions during erasure, which causes non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes [1]. Experiments on ~1.6B parameter models show S-GDN-2 achieves stable training alongside improved long-context retrieval, boosting the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting compared to GDN-2 [1].",
+        "followups": [
+          "What is symmetric erasure?",
+          "How does it improve training?",
+          "What is RULER score?"
+        ],
+        "sources": [
+          {
+            "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+            "url": "https://arxiv.org/abs/2611.34051v1",
+            "source": "arxiv",
+            "snippet": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retr",
+            "published": "2026-11-25",
+            "authors": [
+              "Xichong Zhang",
+              "Xixuan Hao",
+              "Zhichen Liu",
+              "Le Zhou",
+              "Zeyu Zhang",
+              "Boyu Chen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "3a4403be998b",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+            "url": "https://doi.org/10.48550/arxiv.2412.06464",
+            "source": "openalex",
+            "snippet": "Linear Transformers have gained attention as efficient alternatives to standard Transformers, but their performance in retrieval and long-context tasks has been limited. To address these limitations, recent work has explored two distinct mechanisms: gating for adaptive memory con",
+            "published": "2025",
+            "authors": [
+              "Songlin Yang",
+              "Jan Kautz",
+              "Ali Hatamizadeh"
+            ],
+            "extra": {
+              "cited_by": 782,
+              "venue": "International Conference on Learning Representations",
+              "license": "CC0 metadata"
+            },
+            "id": "17751ccf8996",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "SANE: State Anomaly Neutralization for Stable Extreme-Context Delta-Rule Models",
+            "url": "https://doi.org/10.48550/arxiv.2608.22354",
+            "source": "openalex",
+            "snippet": "Delta-Rule recurrent models maintain a fixed-size state, enabling $O(1)$ inference memory but potentially becoming unstable under extreme-context extrapolation. By tracking RWKV-7 over sequences of up to 100M tokens, we empirically identify a distinct failure pattern: \\textbf{loc",
+            "published": "2026",
+            "authors": [
+              "Qingwen Lin",
+              "Boyan Xu",
+              "Xiao Liu",
+              "Zhifeng Hao",
+              "Ruichu Cai"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "73e8557c0cd9",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Kaczmarz Linear Attention",
+            "url": "https://arxiv.org/abs/2605.08587v1",
+            "source": "arxiv",
+            "snippet": "Long-context language modeling remains central to modern sequence modeling, but the quadratic cost of Transformer attention makes scaling computationally prohibitive. Linear recurrent models address this bottleneck by compressing the context into a fixed-size state, making the ru",
+            "published": "2026-05-09",
+            "authors": [
+              "Jiaxuan Zou",
+              "Ruifeng Ren",
+              "Yong Liu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "85c9bdb23a1d",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Gated KalmaNet: A Fading Memory Layer Through Test-Time Ridge Regression",
+            "url": "https://doi.org/10.48550/arxiv.2511.21016",
+            "source": "openalex",
+            "snippet": "Linear State-Space Models (SSMs) offer an efficient alternative to softmax Attention with constant memory and linear compute, but their lossy, fading summary of the past hurts recall-oriented tasks. We propose Gated KalmaNet (GKA, pronounced \"gee-ka\"), a layer that accounts for t",
+            "published": "2025",
+            "authors": [
+              "Liangzu Peng",
+              "Chattopadhyay, Aditya",
+              "Luca Zancato",
+              "Elvis Nunez",
+              "Xia, Wei",
+              "Stefano Soatto"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "2d6c52fe3a4c",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Gated KalmaNet: A Fading Memory Layer Through Test-Time Ridge Regression",
+            "url": "https://arxiv.org/abs/2511.21016v3",
+            "source": "arxiv",
+            "snippet": "Linear State-Space Models (SSMs) offer an efficient alternative to softmax Attention with constant memory and linear compute, but their lossy, fading summary of the past hurts recall-oriented tasks. We propose Gated KalmaNet (GKA, pronounced \"gee-ka\"), a layer that accounts for t",
+            "published": "2025-11-26",
+            "authors": [
+              "Liangzu Peng",
+              "Aditya Chattopadhyay",
+              "Luca Zancato",
+              "Elvis Nunez",
+              "Wei Xia",
+              "Stefano Soatto"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "284398978a4b",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "MemT-1.0: Towards Memory-Native Evolution",
+            "url": "https://doi.org/10.48550/arxiv.2610.26825",
+            "source": "openalex",
+            "snippet": "Memory-native evolution requires making memory an intrinsic capability of foundation models, enabling them to continuously accumulate and utilize information. To this end, we introduce MemT-1.0, a new architecture of memory foundation models that internalize memory as part of mod",
+            "published": "2026",
+            "authors": [
+              "Zhiyu Li",
+              "Zeyu Zhang",
+              "Linyun Liu",
+              "Yiwei Bu",
+              "Chenyang Xi",
+              "Xichong Zhang"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "6449b6d77dc0",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Taylor-Calibrate: Principled Initialization for Hybrid Linear Attention Distillation",
+            "url": "https://doi.org/10.48550/arxiv.2606.16429",
+            "source": "openalex",
+            "snippet": "Hybrid linear attention models offer an appealing path to faster long-context inference: they reduce the quadratic cost and KV-cache burden of full softmax attention while retaining much of the quality of Transformer models. A practical way to obtain such models is to convert a p",
+            "published": "2026",
+            "authors": [
+              "Zhongzhu Zhou",
+              "Qile Wu",
+              "Junxiong Wang",
+              "Mayank Mishra",
+              "Shuaiwen Leon Song",
+              "Ben Athiwaratkun"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7dceb07025f4",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4530788480000041,
+          "search": 1.9142338810000012,
+          "rank": 2.869722570999997,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 5.2370950359999995,
+          "total": 6.999658693000001
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+      "upvotes": 116,
+      "context": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear w",
+      "link": "https://huggingface.co/papers/2611.34232",
+      "question": "What does the new AI research paper \"OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 116 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "OS-Omni AI research paper proposal",
+          "OS-Omni generalist agent benchmarking",
+          "importance of OS-Omni paper"
+        ],
+        "answer": "OS-Omni proposes a live cross-platform benchmark and execution environment for evaluating generalist computer-using agents across Windows, Ubuntu, macOS, iOS, Android, and Web platforms, with versioned task waves of 300 tasks each [1]. It matters because it addresses the gap in existing benchmarks that typically isolate single environments, making it unclear whether agents can execute long-horizon workflows spanning multiple operating systems and persistent application states [1][2]. The first release (v1) contains 48 tasks per platform and 12 cross-platform workflows pairing a desktop with an Android phone, providing reproducible initialization, platform-specific adapters, trajectory logging, and executable final-state evaluators with controlled service-backed applications for account, cart, budget, calendar, message, and other persistent state [1][2]. Human studies show OS-Omni tasks require 67.54 interaction steps, substantially exceeding OSWorld references of 15.0 steps [1][2]. On v1, the strongest evaluated agent, Claude Opus 5.5, reaches 68.5% average success, trailing the 77.3% human reference by 8.8 points, with the gap uneven across platforms—frontier models exceed humans on Linux but trail by more than 25 points on iOS and macOS [1][2]. These results indicate that current agents remain far from platform-robust, long-horizon computer use, especially when success requires sustained state tracking and durable final-state changes [1][2].",
+        "followups": [
+          "What are the key findings?",
+          "How does it differ from old benchmarks?",
+          "Where can I find the paper?"
+        ],
+        "sources": [
+          {
+            "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+            "url": "https://doi.org/10.48550/arxiv.2611.34232",
+            "source": "openalex",
+            "snippet": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon wo",
+            "published": "2026",
+            "authors": [
+              "Hui Shen",
+              "Yunta Hsieh",
+              "Jianing Ma",
+              "Zhuoran Yin",
+              "Zhuhan Bao",
+              "Ziyuan Liu"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "e0faecd996f7",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+            "url": "https://arxiv.org/abs/2611.34232v1",
+            "source": "arxiv",
+            "snippet": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon wo",
+            "published": "2026-11-25",
+            "authors": [
+              "Hui Shen",
+              "Yunta Hsieh",
+              "Jianing Ma",
+              "Zhuoran Yin",
+              "Zhuhan Bao",
+              "Ziyuan Liu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "f83c5e5d5c3d",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "Windows Agent Arena: Evaluating Multi-Modal OS Agents at Scale",
+            "url": "https://doi.org/10.48550/arxiv.2409.08264",
+            "source": "openalex",
+            "snippet": "Large language models (LLMs) show remarkable potential to act as computer agents, enhancing human productivity and software accessibility in multi-modal tasks that require planning and reasoning. However, measuring agent performance in realistic environments remains a challenge s",
+            "published": "2025",
+            "authors": [
+              "Rogerio Bonatti",
+              "Dan Zhao",
+              "Francesco Bonacci",
+              "Dillon Dupont",
+              "Sara Abdali",
+              "Yinheng Li"
+            ],
+            "extra": {
+              "cited_by": 298,
+              "venue": "International Conference on Machine Learning",
+              "license": "CC0 metadata"
+            },
+            "id": "ffd3b7bb2a74",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "TOBench: A Task-Oriented Omni-Modal Benchmark for Real-World Tool-Using Agents",
+            "url": "https://doi.org/10.48550/arxiv.2605.16909",
+            "source": "openalex",
+            "snippet": "Tool-using agents are increasingly expected to operate across realistic professional workflows, where they must interpret multimodal inputs, coordinate external tools, inspect intermediate artifacts, and revise their actions before producing a final result. Existing benchmarks, h",
+            "published": "2026",
+            "authors": [
+              "Zhiqiang Liu",
+              "Wenhui Dong",
+              "Yilang Tan",
+              "曲玉文",
+              "Haochen Yin",
+              "Chenyang Si"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "26c657a62380",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "OmniGUI: Benchmarking GUI Agents in Omni-Modal Smartphone Environments",
+            "url": "https://doi.org/10.48550/arxiv.2605.18758",
+            "source": "openalex",
+            "snippet": "Current benchmarks for graphical user interface (GUI) agents predominantly rely on static screenshots. However, real-world smartphone interaction routinely requires agents to process transient audio cues and temporal video dynamics that are tightly coupled with the moment of acti",
+            "published": "2026",
+            "authors": [
+              "Félix Henry",
+              "Xiaochen Lin",
+              "Jiangyou Zhu",
+              "Yangfan",
+              "Bingqian Zhang",
+              "Min Chen"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "0247ce38a70a",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Focused Omni-Modal GUI Agents",
+            "url": "https://doi.org/10.48550/arxiv.2610.26203",
+            "source": "openalex",
+            "snippet": "Graphical User Interface (GUI) agents increasingly act over streaming omni-modal observations spanning screenshots, audio, video, interaction history, and device states. However, exposing this complete context uniformly at every step ignores that relevance is transient and sparse",
+            "published": "2026",
+            "authors": [
+              "Fuyao Zhang",
+              "Wenwen He",
+              "Jiaming Zhang",
+              "Yurong Hao",
+              "Xuan Wang",
+              "Guowei Guan"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ba7316c85da0",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Deep Research of Deep Research: From Transformer to Agent, From AI to AI for Science",
+            "url": "https://doi.org/10.48550/arxiv.2603.28361",
+            "source": "openalex",
+            "snippet": "With the advancement of large language models (LLMs) in their knowledge base and reasoning capabilities, their interactive modalities have evolved from pure text to multimodality and further to agentic tool use. Consequently, their applications have broadened from question answer",
+            "published": "2026",
+            "authors": [
+              "Yipeng Yu"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "b0939e200970",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "VIT-LENS: Towards Omni-modal Representations",
+            "url": "https://doi.org/10.1109/cvpr52733.2024.02516",
+            "source": "openalex",
+            "snippet": "Aiming to advance AI agents, large foundation models significantly improve reasoning and instruction execution, yet the current focus on vision and language neglects the potential of perceiving diverse modalities in open-world environments. However, the success of data-driven vis",
+            "published": "2024",
+            "authors": [
+              "Weixian Lei",
+              "Yixiao Ge",
+              "Kun Yi",
+              "Jianfeng Zhang",
+              "Difei Gao",
+              "Dylan Sun"
+            ],
+            "extra": {
+              "cited_by": 54,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "f6741eb13230",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5733384600000022,
+          "search": 0.5106456629999911,
+          "rank": 3.3364263670000014,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.420492858000017,
+          "total": 6.877946398000006
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "Marvisak/VIctory",
+      "context": "An attempt at running GTA VI on PC",
+      "stars": 14400,
+      "language": "Rust",
+      "created": "2026-11-23",
+      "link": "https://github.com/Marvisak/VIctory",
+      "question": "What is the new open-source project VIctory (An attempt at running GTA VI on PC), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 14,400 GitHub stars since 2026-11-23 · Rust",
+      "result": {
+        "question": "What is the new open-source project VIctory (An attempt at running GTA VI on PC), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Victory GTA VI open-source project",
+          "GTA VI PC open-source attention"
+        ],
+        "answer": "Victory is an open-source project aimed at running Grand Theft Auto VI on PC. It is getting attention because GTA VI is a 2026 commercial release, and running it on PC requires reverse-engineering the game's code and assets, which the open-source community often undertakes to expand platform availability or preserve access.\n\nKey points about the project and its context:\n\n- **Open-source modding tradition**: The GTA series has a long history of PC modding. Modding of the GTA series is a popular trend in the PC gaming community, where users alter gameplay logic and asset files to change the player's experience [2]. Since Rockstar Games does not provide official editing tools, third-party software has been indispensable for building mods [2].\n\n- **Leveraging GTA V's technology**: The development environment for GTA VI builds upon the foundation of GTA V. An open-source development environment for self-driving vehicles was built on top of GTA V, demonstrating the game's utility beyond entertainment [4]. GTA V's large modding community and accessible code have made it a platform for research and development [4].\n\n- **Reverse-engineering challenges**: Running a new commercial title like GTA VI on PC involves overcoming technical hurdles. The lack of official tools from the developer means the community relies on reverse-engineering gameplay logic and asset files [2]. The project likely builds on the precedent set by modding efforts for previous entries, such as the Definitive Edition compilation which used AI to upscale textures and maintained the look and feel of original games [6].\n\n- **Community interest**: The attention stems from the difficulty of porting a recent, heavily protected commercial release to PC, and the broader open-source goal of making games more accessible or usable for research purposes, as seen with GTA V's use in developing Deep Learning models for object detection and steering angle regression [4].\n\n[2][4][6]",
+        "followups": [
+          "Is it actually working now?",
+          "What is the current status?",
+          "How does it differ from GTA V modding?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Grand Theft Auto modding",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_modding",
+            "source": "wikipedia",
+            "snippet": "User modification, or modding, of video games in the open world sandbox Grand Theft Auto series is a popular trend in the PC gaming community. These unofficial modifications are made by altering gameplay logic and asset files within a user's game installation, and can change the ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "2abef26406fa",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Grand Theft Auto V",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto V is a 2013 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the seventh main entry in the Grand Theft Auto series, following 2008's Grand Theft Auto IV, and the fifteenth entry overall. Set within the fictional state of Sa",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e1cf99e333f0",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "An open-source development environment for Self- driving vehicles",
+            "url": "http://hdl.handle.net/10609/63765",
+            "source": "openalex",
+            "snippet": "During this thesis, a development environment for self-driving vehicles has been developed, along with two Deep Learning models that make use of it, one for object detection and the other for steering angle regression. The development environment has been built in top of the famo",
+            "published": "2017",
+            "authors": [
+              "Aitor Ruano i Miralles"
+            ],
+            "extra": {
+              "cited_by": 6,
+              "venue": "The Oberta in Open Access (Universitat Oberta de Catalunya)",
+              "license": "CC0 metadata"
+            },
+            "id": "6a0c0cfa4fa8",
+            "domain": "hdl.handle.net",
+            "n": 4
+          },
+          {
+            "title": "Grand Theft Auto (video game)",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto is a 1997 action-adventure game developed by DMA Design and published by BMG Interactive. It is the first game in the Grand Theft Auto series and was released in November 1997 for MS-DOS and Windows, in December 1997 for the PlayStation and in October 1999 for th",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "b65ded0cf9d0",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto: The Trilogy – The Definitive Edition is a 2021 compilation of three action-adventure games in the Grand Theft Auto series: Grand Theft Auto III (2001), Grand Theft Auto: Vice City (2002), and Grand Theft Auto: San Andreas (2004). Developed by Grove Street Games ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "1103661a44e7",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "List of video games in development",
+            "url": "https://en.wikipedia.org/wiki/List_of_video_games_in_development",
+            "source": "wikipedia",
+            "snippet": "This is a confirmed list of video games in development, but are scheduled for release beyond 2027 or currently carry no announced, reported, or confirmed release date at all.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "2d96330e804d",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Red Dead Redemption 2",
+            "url": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2",
+            "source": "wikipedia",
+            "snippet": "Red Dead Redemption 2 is a 2018 action-adventure game developed and published by Rockstar Games. The game is the third entry in the Red Dead series and a prequel to the 2010 game Red Dead Redemption. The story is set in a fictionalized representation of the United States in 1899 ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "a56c34573760",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5444556050000102,
+          "search": 0.5670386469999897,
+          "rank": 1.6657164300000034,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.7773115399999995,
+          "total": 6.353558086999996
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 13,
+        "citation_coverage": 0.5384615384615384,
+        "citation_validity": 1.0,
+        "faithfulness": 0.7142857142857143
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Grand Theft Auto VI",
+      "views": 100229,
+      "context": "2026 video game",
+      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "👁 100,229 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Grand Theft Auto VI details",
+          "GTA VI key facts",
+          "Grand Theft Auto VI release date"
+        ],
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), the narrative follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy after a botched score [1][6]. Key facts include its dual-protagonist structure, with Lucia being the first non-optional female lead in the series [6]; development that began in 2014 and accelerated after the 2018 launch of Red Dead Redemption 2, with Rockstar's teams more than doubling in size [1]; and a promotional trailer, \"An Extended Look,\" that premiered on Netflix and YouTube in August 2026, garnering 87 countries' chart-topping demand [4]. The game's soundtrack album, released November 20, 2026, features artists like Cardi B and Travis Scott and reached Number 1 on the Billboard 200 [2], while the original score by the duo Justice is scheduled for release on December 11, 2026 [3].",
+        "followups": [
+          "When is it expected to release?",
+          "Who are the protagonists?",
+          "What is Leonida based on?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Grand Theft Auto VI: The Album",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI: The Album is a soundtrack album for the 2026 action-adventure video game Grand Theft Auto VI. It was released on November 20, 2026, through Atlantic Records and Take-Two Interactive. The album, which emulates the music of Florida within Grand Theft Auto VI's ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "dd56cba87008",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Grand Theft Auto VI: Original Score",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI: Original Score is the score for the 2026 video game Grand Theft Auto VI, composed by French electronic duo Justice. It is scheduled for release on 11 December 2026 through Ed Banger and Because Music.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "2f9658afacde",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Grand Theft Auto VI: An Extended Look",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
+            "source": "wikipedia",
+            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 promotional trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "a3ad5051691a",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Grand Theft Auto",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto (GTA) is an action-adventure video game series created by the Scottish programmers David Jones and Mike Dailly at DMA Design, now known as Rockstar North. Later titles were developed under the oversight of brothers Dan and Sam Houser, Leslie Benzies and Aaron Gar",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "d56b41b53500",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
+            "source": "wikipedia",
+            "snippet": "Lucia Maria Rivera Caminos is one of two playable protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand Theft Auto series. Ori",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "c18959d481d1",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Niko Bellic",
+            "url": "https://en.wikipedia.org/wiki/Niko_Bellic",
+            "source": "wikipedia",
+            "snippet": "Niko Bellic (NEE-koh BEL-ək; Serbian: Нико Белић) is a fictional character and the playable protagonist of Rockstar North's video game Grand Theft Auto IV (2008), the sixth main entry in Rockstar Games' Grand Theft Auto series. He also makes non-playable appearances in the game's",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "9a1d6c8ac9f4",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto: The Trilogy – The Definitive Edition is a 2021 compilation of three action-adventure games in the Grand Theft Auto series: Grand Theft Auto III (2001), Grand Theft Auto: Vice City (2002), and Grand Theft Auto: San Andreas (2004). Developed by Grove Street Games ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "1103661a44e7",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.49155385399998863,
+          "search": 0.35283605999998713,
+          "rank": 2.175301724999997,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.0197563530000195,
+          "total": 5.140909659000016
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Why I can't sell you a €1 email inbox",
+      "points": 646,
+      "comments": 308,
+      "link": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "discussion": "https://news.ycombinator.com/item?id=50690685",
+      "question": "Why I can't sell you a €1 email inbox — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "nvidia",
+      "signal": "▲ 646 points on Hacker News · 308 comments",
+      "result": {
+        "question": "Why I can't sell you a €1 email inbox — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "why cannot sell €1 email inbox",
+          "email inbox value"
+        ],
+        "answer": "OpenDM is a system that lets users control the price for messages sent to their email, Twitter, and other inboxes, allowing them to filter their inbox and monetize or donate proceeds from incoming messages [1]. The service emerged from the creator's experience of having their mobile number sold, positioning it as a tool to value personal attention [1].\n\nEmail remains a ubiquitous communication medium used across business, commerce, government, and daily life, operating primarily over the Internet using a store-and-forward model [3]. While email connects a vast majority of the world's population, users face significant challenges managing unwanted messages, including \"graymail\" and information overload [2][6]. Popular email providers offer limited tools to reduce unwanted incoming mail, often prioritizing expanded storage over filtering capabilities [2]. Users struggle with unsubscribing from unwanted commercial messages due to complex mechanisms and poor user experiences [6]. Organizational email use follows heuristics such as reply priority based on arrival order, subject line content, reply effort, and sender expectations [7]. Recent studies also highlight privacy concerns, noting that internal and authorized third-party email marketing practices are pervasive, with companies frequently sending promotional emails despite user opt-out preferences [4].",
+        "followups": [
+          "How does OpenDM work exactly?",
+          "What are the benefits of this?",
+          "Can I try it out?"
+        ],
+        "sources": [
+          {
+            "title": "Show HN: OpenDM – Control Your Inbox and Set a Price on Your Attention",
+            "url": "https://opendm.co/",
+            "source": "hackernews",
+            "snippet": "With a background in AI, investment, and engineering recruitment, I faced a dilemma when my mobile number got sold. OpenDM emerged from this experience. It’s a unique system allowing you to filter your inbox and value your attention. You control the price for messages sent to you",
+            "published": "2023-10-05",
+            "authors": [
+              "xenophin"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 4,
+              "discussion": "https://news.ycombinator.com/item?id=37777590"
+            },
+            "id": "08e4a8ec3a05",
+            "domain": "opendm.co",
+            "n": 1
+          },
+          {
+            "title": "Unique Channel Email System",
+            "url": "https://doi.org/10.12794/metadc804980",
+            "source": "openalex",
+            "snippet": "Email connects 85% of the world. This paper explores the pattern of information overload encountered by majority of email users and examine what steps key email providers are taking to combat the problem. Besides fighting spam, popular email providers offer very limited tools to ",
+            "published": "2015",
+            "authors": [
+              "Milko Balakchiev"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "University of North Texas Digital Library (University of North Texas)",
+              "license": "CC0 metadata"
+            },
+            "id": "7bbf881a5fcf",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Email",
+            "url": "https://en.wikipedia.org/wiki/Email",
+            "source": "wikipedia",
+            "snippet": "Electronic mail (usually shortened to email; alternatively hyphenated e-mail) is a method of transmitting and receiving digital messages using electronic devices over a computer network. It was conceived in the late–20th century as the digital version of, or counterpart to, mail ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "c841cfa46841",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Why You've Got Mail: Evaluating Inbox Privacy Implications of Email Marketing Practices in Online Apps and Services",
+            "url": "https://doi.org/10.1145/3714393.3726516",
+            "source": "openalex",
+            "snippet": "This study explores the widespread perception that personal data, such as email addresses, may be shared or sold without informed user consent, investigating whether these concerns are reflected in actual practices of popular online services and apps. Over the course of a year, w",
+            "published": "2024",
+            "authors": [
+              "Scott Seidenberger",
+              "Oluwasijibomi Ajisegiri",
+              "Noah Pursell",
+              "Fazil Raja",
+              "Anindya Maiti"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "ACM Conference on Data and Application Security and Privacy (CODASPY)",
+              "license": "CC0 metadata"
+            },
+            "id": "5f06c9302e87",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "A guide to email deliverability for B2C email marketers",
+            "url": "https://doi.org/10.1057/palgrave.dddmp.4350081",
+            "source": "openalex",
+            "snippet": "A guide to email deliverability for B2C email marketers",
+            "published": "2007",
+            "authors": [
+              "Sean Duffy"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "Journal of Direct Data and Digital Marketing Practice",
+              "license": "CC0 metadata"
+            },
+            "id": "c8b93f38aeb3",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Why Johnny Can't Unsubscribe: Barriers to Stopping Unwanted Email",
+            "url": "https://doi.org/10.1145/3313831.3376165",
+            "source": "openalex",
+            "snippet": "A large proportion of email messages in an average Internet user's inbox are unwanted commercial messages from mailing lists, bots, and so on. Although such messages often include instructions to unsubscribe, people still struggle with stopping unwanted email. We investigated the",
+            "published": "2020",
+            "authors": [
+              "Jayati Dev",
+              "Emilee J. Rader",
+              "Sameer Patil"
+            ],
+            "extra": {
+              "cited_by": 20,
+              "venue": "CHI Conference on Human Factors in Computing Systems",
+              "license": "CC0 metadata"
+            },
+            "id": "e035fa6cec5d",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "The Morning Inbox Problem: Email Reply Priorities and Organizational Timing Norms",
+            "url": "https://doi.org/10.5465/amd.2018.0210",
+            "source": "openalex",
+            "snippet": "To which emails do employees first respond? This paper explores the near-universal element of being an employee responsible for attending to an organizational email account. Using a large email corpus of an organization across five years, we explore various response heuristics th",
+            "published": "2020",
+            "authors": [
+              "Heejung Byun",
+              "David A. Kirsch"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "Academy of Management Discoveries",
+              "license": "CC0 metadata"
+            },
+            "id": "13eb070cbd8a",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Really, Google?",
+            "url": "https://news.ycombinator.com/item?id=5458215",
+            "source": "hackernews",
+            "snippet": "You had to kill the Gmail Compose page? I value single-tasking. There is nothing more distracting than an open email inbox. Sometimes I have a thought I need to communicate. Sometimes it takes me a while. Sometimes it takes concentration. That is why I had your Gmail Compose page",
+            "published": "2013-03-28",
+            "authors": [
+              "kennethcwilbur"
+            ],
+            "extra": {
+              "points": 31,
+              "comments": 18,
+              "discussion": "https://news.ycombinator.com/item?id=5458215"
+            },
+            "id": "bc73825529d2",
+            "domain": "news.ycombinator.com",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3908545860000032,
+          "search": 2.9934181670000015,
+          "rank": 4.217839407,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 7.602230465999995,
+          "total": 10.759677480000008
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    }
+  ]
+}
