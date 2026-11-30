@@ -1,5 +1,6 @@
-import { ArrowRight, BookOpen, Cpu, Globe2, GraduationCap, Menu, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight, BookOpen, Columns2, Cpu, Globe2, GraduationCap, Menu, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Compare, { type CompareItem } from "./components/Compare";
 import FactCheck, { type CheckItem } from "./components/FactCheck";
 import ImageTurn from "./components/ImageTurn";
 import SearchBox from "./components/SearchBox";
@@ -15,10 +16,10 @@ const EXAMPLES = [
   { q: "How did India land Chandrayaan-3 near the Moon's south pole?", tag: "Science", icon: Globe2 },
 ];
 
-type View = "search" | "studio" | "factcheck";
-const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck" };
+type View = "search" | "studio" | "factcheck" | "compare";
+const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare" };
 const viewFromHash = (): View =>
-  window.location.hash === "#create" ? "studio" : window.location.hash === "#factcheck" ? "factcheck" : "search";
+  (Object.keys(HASH) as View[]).find((v) => HASH[v] && HASH[v] === window.location.hash) ?? "search";
 
 const emptyTurn = (question: string): Turn => ({
   question, answer: "", sources: [], followups: [], queries: [], status: "Starting…", stage: "planning", warnings: [],
@@ -39,6 +40,8 @@ export default function App() {
   const [studioThread, setStudioThread] = useState<string | null>(null);
   const [studioBusy, setStudioBusy] = useState(false);
   const [checks, setChecks] = useState<CheckItem[]>([]);
+  const [compares, setCompares] = useState<CompareItem[]>([]);
+  const [compareSeed, setCompareSeed] = useState<[string, string] | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -208,19 +211,19 @@ export default function App() {
   return (
     <div className="flex h-full">
       <Sidebar threads={threads} current={threadId} health={health} open={menu}
-        onClose={() => setMenu(false)} onNew={newThread} onStudio={() => setView("studio")} onFactCheck={() => setView("factcheck")} onOpen={openThread} onDelete={removeThread} />
+        onClose={() => setMenu(false)} onNew={newThread} onStudio={() => setView("studio")} onFactCheck={() => setView("factcheck")} onCompare={() => setView("compare")} onOpen={openThread} onDelete={removeThread} />
 
       <main className="relative flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-3 border-b border-line bg-ink/80 px-3 py-2.5 backdrop-blur md:px-6">
           <button className="md:hidden" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20} /></button>
-          <span className="md:hidden"><Logo /></span>
+          <span className="hidden sm:inline md:hidden"><Logo /></span>
           <nav className="mx-auto flex rounded-xl border border-line bg-panel p-1 md:mx-0" aria-label="Mode">
-            {([["search", "Search", Search], ["factcheck", "Fact-check", ShieldCheck], ["studio", "Create image", Wand2]] as const).map(([v, label, Icon]) => (
+            {([["search", "Search", Search], ["factcheck", "Fact-check", ShieldCheck], ["compare", "Compare", Columns2], ["studio", "Create image", Wand2]] as const).map(([v, label, Icon]) => (
               <button key={v} onClick={() => setView(v)} aria-current={view === v ? "page" : undefined}
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition sm:px-3 sm:text-sm ${
                   view === v ? "bg-nv text-ink" : "text-muted hover:text-text"
                 }`}>
-                <Icon size={14} className="hidden sm:block" /> {v === "studio" ? <><span className="sm:hidden">Create</span><span className="hidden sm:inline">{label}</span></> : label}
+                <Icon size={14} className="hidden sm:block" /> {v === "studio" || v === "factcheck" ? <><span className="sm:hidden">{v === "studio" ? "Create" : "Check"}</span><span className="hidden sm:inline">{label}</span></> : label}
               </button>
             ))}
           </nav>
@@ -230,7 +233,10 @@ export default function App() {
           </span>
         </header>
 
-        {view === "factcheck" ? (
+        {view === "compare" ? (
+          <Compare nvidia={health ? health.nvidia : null} items={compares} setItems={setCompares}
+            seed={compareSeed} onSeedUsed={() => setCompareSeed(null)} />
+        ) : view === "factcheck" ? (
           <FactCheck nvidia={health ? health.nvidia : null} items={checks} setItems={setChecks} />
         ) : view === "studio" ? (
           <Studio items={studioItems} busy={studioBusy} nvidia={health ? health.nvidia : null} onGenerate={generate} />
@@ -260,11 +266,20 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <button onClick={() => setView("factcheck")}
+            <button onClick={() => setView("compare")}
               className="group mt-4 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-line bg-panel/60 p-4 text-left transition hover:border-nv/60">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><Columns2 size={20} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 font-medium">Compare two things <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
+                <span className="block text-xs text-muted">"CUDA vs OpenCL" becomes a side-by-side table where every cell is cited · Rerank 8B + Nemotron</span>
+              </span>
+              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
+            </button>
+            <button onClick={() => setView("factcheck")}
+              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-line bg-panel/60 p-4 text-left transition hover:border-nv/60">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><ShieldCheck size={20} /></span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2 font-medium">Fact-check a claim <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
+                <span className="block font-medium">Fact-check a claim</span>
                 <span className="block text-xs text-muted">Paste anything you heard and get a verdict with evidence for and against · Rerank 8B + Nemotron</span>
               </span>
               <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
@@ -293,6 +308,7 @@ export default function App() {
                   <ImageTurn key={i} turn={t} busy={busy} onVariation={(p, a) => imagine(p, a)} />
                 ) : (
                   <TurnView key={i} turn={t} live={i === turns.length - 1 && busy} onFollowup={ask}
+                    onCompare={(a, b) => { setCompareSeed([a, b]); setView("compare"); }}
                     threadId={threadId} onLang={(code, text) => {
                       setLang(code);
                       setTurns((ts) => ts.map((x, j) => j === i

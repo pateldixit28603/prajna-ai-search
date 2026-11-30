@@ -1,6 +1,6 @@
-import { AlertTriangle, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap } from "lucide-react";
+import { AlertTriangle, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2 } from "lucide-react";
 import { useState } from "react";
-import { translateAnswer, type Turn } from "../lib/api";
+import { splitPair, translateAnswer, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
 import Answer from "./Answer";
 import GlassBox from "./GlassBox";
@@ -98,10 +98,12 @@ const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "glassbox", label: "Glass box", icon: ScanEye },
 ];
 
-export default function TurnView({ turn, onFollowup, live, threadId, onLang }: {
+export default function TurnView({ turn, onFollowup, live, threadId, onLang, onCompare }: {
   turn: Turn; onFollowup: (q: string) => void; live: boolean;
   threadId: string | null; onLang: (code: string, text?: string) => void;
+  onCompare?: (a: string, b: string) => void;
 }) {
+  const pair = splitPair(turn.question);
   const [tab, setTab] = useState<Tab>("answer");
   const [copied, setCopied] = useState(false);
   const streaming = live && turn.stage === "writing";
@@ -120,6 +122,12 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang }: {
   return (
     <article className="border-b border-line pb-10">
       <h2 dir="auto" className="font-display text-[1.7rem] leading-tight font-semibold tracking-tight md:text-3xl">{turn.question}</h2>
+      {pair && onCompare && (
+        <button onClick={() => onCompare(pair[0], pair[1])}
+          className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-nv/40 bg-nv-soft px-3 py-1 text-xs font-medium text-nv transition hover:border-nv">
+          <Columns2 size={13} /> See {pair[0]} vs {pair[1]} as a cited table
+        </button>
+      )}
 
       <div className="scroll-thin mt-4 flex items-center gap-3.5 overflow-x-auto border-b border-line text-[13px] sm:gap-5 sm:text-sm">
         {TABS.map(({ id: t, label, icon: Icon }) => (

@@ -133,6 +133,19 @@ async def main() -> None:
             raise RuntimeError(f"wrong stance on the test claim: {stances}")
         return f"{model.split('/')[-1]} stances={stances}"
     results.append(await probe("factcheck:judge", factcheck()))
+    # Compare mode: the answer model must return a parseable, cited comparison table
+    from app.compare import coverage, write_table
+    async def compare_table():
+        items = [{"n": 1, "side": "a", "title": "CUDA", "source": "wikipedia", "published": None,
+                  "passage": "CUDA is a proprietary parallel computing platform created by Nvidia in 2006 for its GPUs."},
+                 {"n": 2, "side": "b", "title": "OpenCL", "source": "wikipedia", "published": None,
+                  "passage": "OpenCL is an open, royalty-free standard maintained by the Khronos Group, first released in 2009."}]
+        rows, _, model = await write_table(SimpleNamespace(nv=nv, s=settings), "CUDA", "OpenCL", items, [], "en")
+        if not model:
+            raise RuntimeError("no usable comparison table from the answer models")
+        cov = coverage(rows)
+        return f"{model.split('/')[-1]} rows={len(rows)} cited={cov['cited']}/{cov['total']}"
+    results.append(await probe("compare:table", compare_table()))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}

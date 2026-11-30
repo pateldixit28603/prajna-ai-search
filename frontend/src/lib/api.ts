@@ -211,3 +211,40 @@ export async function factCheck(body: { claim: string; focus: string }): Promise
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
 }
+
+export type CompareCell = { text: string; cites: number[]; status: "cited" | "uncited" | "missing" };
+export type CompareRow = { aspect: string; a: CompareCell; b: CompareCell };
+export type CompareEvidence = Omit<FactEvidence, "stance" | "reason"> & { side: "a" | "b" };
+export type CompareResult = {
+  a: string; b: string; lang?: string; focus: string; rows: CompareRow[]; summary: string;
+  coverage: { cited: number; uncited: number; missing: number; total: number };
+  evidence: CompareEvidence[]; nvidia: boolean;
+  queries: { a: string[]; b: string[] }; sources: { a: number; b: number }; warnings: string[];
+  models: { plan: string | null; embed: string | null; rerank: string | null; write: string | null };
+  timings: Record<string, number>;
+};
+
+/** Compare two things side by side: a table where every cell is cited, written by NVIDIA Nemotron. */
+export async function compareThings(body: { a: string; b: string; focus: string; aspects?: string[] }): Promise<CompareResult> {
+  const r = await fetch(`${BASE}/api/compare`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
+/** Same rules as the backend's split_pair: "Rust vs Go", "compare X and Y", "difference between X and Y". */
+export function splitPair(text: string): [string, string] | null {
+  let t = text.trim().replace(/[?.!\s]+$/, "");
+  const lead = t.match(/^\s*(?:compare|comparison of|differences? between|what(?:'s| is) the difference between)\s+/i);
+  if (lead) t = t.slice(lead[0].length);
+  let parts = t.split(/\s+(?:vs\.?|versus|v\.|compared (?:to|with))\s+/i);
+  if (parts.length !== 2 && lead) {
+    const m = t.match(/^(.+?)\s+(?:and|with|to)\s+(.+)$/i);
+    parts = m ? [m[1], m[2]] : [];
+  }
+  if (parts.length !== 2) return null;
+  const [a, b] = parts.map((p) => p.trim().replace(/^[\s,:;"']+|[\s,:;"']+$/g, "").replace(/^(?:the|a|an)\s+/i, ""));
+  if (!a || !b || a.length > 80 || b.length > 80 || a.toLowerCase() === b.toLowerCase()) return null;
+  return [a, b];
+}

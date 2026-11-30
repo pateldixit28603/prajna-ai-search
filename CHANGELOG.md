@@ -2,6 +2,13 @@
 
 All notable changes to Prajna. Daily digest/benchmark commits from `prajna-bot` are not listed here.
 
+## 2026-11-30
+- **Compare mode.** A new **Compare** tab (between Fact-check and Create image, page `/#compare`, also in the sidebar and on the home page). Type two things, for example *CUDA* and *OpenCL*, and Prajna builds a side-by-side table: 4 to 6 aspects such as *What it is*, *Created by*, *Hardware*, *License*, one short cell per side, and a cited summary on top. Every cell carries `[n]` chips that jump to the passage it came from, listed under *Sources on A* and *Sources on B* with the reranker's score.
+- Want specific aspects? Fill in *Compare on*, e.g. "speed, cost, ease of use". Search for "Rust vs Go" (or "compare X and Y", "difference between X and Y") and the answer shows a **See Rust vs Go as a cited table** button.
+- How it works: each side is researched separately and in parallel (Nemotron Bolt plans the queries, Embed 1B + Rerank 8B pick 5 passages per side), then Nemotron Lightning fills the table (Bolt takes over if Lightning fails). Prajna then checks the table in code: invented citation numbers are removed, and each cell is marked *cited*, *no citation* or *Not in sources*. A meter shows how much of the table is backed by a passage. **Copy as Markdown** copies the table with its sources.
+- If NVIDIA is unavailable, the table quotes the best passage for each side, with citations, and says so. New API: `POST /api/compare`. The daily NVIDIA health check now also tests that the answer model returns a usable comparison table.
+- On phones the mode switch now reads *Search · Check · Compare · Create*, so all four fit.
+
 ## 2026-11-29
 - **Glass-box mode.** Every answer has a new **Glass box** tab, next to Answer, Sources and Research. It shows exactly how that answer was made, step by step: *Plan searches* (the queries Nemotron 3.5 Bolt wrote), *Search open data* (results and time per source, with any source that failed named), *Keyword ranking* (BM25 passages), *Meaning match* (Nemotron 3.5 Embed 1B), *Rerank* (Nemotron 3.5 Rerank 8B, with its top 8 passages, their scores, the [n] they became and whether the answer actually cited them), *Pick sources*, *Write answer* (which model wrote it, time to first word, and whether the backup model took over), *Check citations* (citations repaired, evidence cards) and *Suggest follow-ups*.
 - At the top: total time, time to first word, how many NVIDIA calls the answer used, how many steps fell back, and a bar showing where the time went. NVIDIA steps are marked with the model name; steps that run on Prajna's own server say so.

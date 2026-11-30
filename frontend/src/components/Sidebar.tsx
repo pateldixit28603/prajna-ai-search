@@ -1,4 +1,4 @@
-import { Cpu, Database, ImageIcon, MessageSquare, Plus, ShieldCheck, Trash2, Wand2, X } from "lucide-react";
+import { Columns2, Cpu, Database, ImageIcon, MessageSquare, Plus, ShieldCheck, Trash2, Wand2, X } from "lucide-react";
 import type { Health, ThreadSummary } from "../lib/api";
 
 type Props = {
@@ -10,6 +10,7 @@ type Props = {
   onNew: () => void;
   onStudio: () => void;
   onFactCheck: () => void;
+  onCompare: () => void;
   onOpen: (id: string) => void;
   onDelete: (id: string) => void;
 };
@@ -27,7 +28,7 @@ export function Logo() {
   );
 }
 
-export default function Sidebar({ threads, current, health, open, onClose, onNew, onStudio, onFactCheck, onOpen, onDelete }: Props) {
+export default function Sidebar({ threads, current, health, open, onClose, onNew, onStudio, onFactCheck, onCompare, onOpen, onDelete }: Props) {
   return (
     <>
       {open && <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={onClose} />}
@@ -53,6 +54,12 @@ export default function Sidebar({ threads, current, health, open, onClose, onNew
             className="mt-2 flex w-full items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm transition hover:border-nv/60"
           >
             <ShieldCheck size={15} className="text-nv" /> Fact-check a claim
+          </button>
+          <button
+            onClick={onCompare}
+            className="mt-2 flex w-full items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm transition hover:border-nv/60"
+          >
+            <Columns2 size={15} className="text-nv" /> Compare two things
           </button>
           <button
             onClick={onStudio}

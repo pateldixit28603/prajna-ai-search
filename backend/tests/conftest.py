@@ -92,6 +92,15 @@ def nim_transport():
                 rows.append({"n": 99, "stance": "supports", "reason": "invented passage"})
                 content = json.dumps({"stances": rows, "summary": "Founding year per [1]; bogus [42]."})
                 return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+            if "side-by-side comparison" in sys_prompt:
+                content = json.dumps({"rows": [
+                    {"aspect": "What it is", "a": "A GPU company [1]", "b": "A computing platform [3]"},
+                    {"aspect": "Founded", "a": "1993 [1][42]", "b": "Not in sources"},
+                    {"aspect": "Made by", "a": "Jensen Huang and others", "b": "Nvidia [3]"},
+                    {"aspect": "Empty", "a": "n/a", "b": "Not in sources"},
+                    {"aspect": "what it is", "a": "duplicate [1]", "b": "dup [2]"}],
+                    "summary": "Nvidia makes GPUs [1]; CUDA runs on them [3] [77]."})
+                return httpx.Response(200, json={"choices": [{"message": {"content": "Here: " + content}}]})
             content = ('{"queries": ["nvidia founding year"]}' if "search queries" in sys_prompt
                        else '{"questions": ["Who founded Nvidia?", "What is CUDA?", "Nvidia GPUs?"]}')
             return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})

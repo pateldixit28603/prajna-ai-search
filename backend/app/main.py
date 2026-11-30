@@ -23,6 +23,7 @@ from .config import settings
 from .nvidia import NvidiaClient
 from .imagegen import ASPECTS, STYLES, ImageError, ImageGenerator, apply_style
 from .evidence import build_evidence, passages_by_source
+from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
 from .glassbox import build_trace, count_repairs
 from .pipeline import FOCUS_MODES, AnswerEngine
@@ -99,6 +100,15 @@ class FactCheckRequest(BaseModel):
     lang: str | None = None          # language of the reasons/summary; None = detected from the claim
 
 
+class CompareRequest(BaseModel):
+    a: str | None = Field(None, max_length=80)
+    b: str | None = Field(None, max_length=80)
+    query: str | None = Field(None, max_length=200)   # alternative: "Rust vs Go"
+    focus: str = "all"
+    lang: str | None = None
+    aspects: list[str] = Field(default_factory=list, max_length=6)
+
+
 class TranslateRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=12000)
     lang: str
@@ -124,7 +134,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare"],
         "image_models": settings.image_models,
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
@@ -223,6 +233,28 @@ async def factcheck(req: FactCheckRequest, request: Request):
     except Exception as e:
         log.exception("fact-check failed")
         raise HTTPException(502, f"Fact-check failed: {type(e).__name__}. Try again in a moment.")
+
+
+@app.post("/api/compare")
+async def compare_route(req: CompareRequest, request: Request):
+    """Side-by-side cited comparison table of two subjects (A vs B)."""
+    if req.focus not in FOCUS_MODES:
+        raise HTTPException(400, f"Unknown focus mode. Use one of {list(FOCUS_MODES)}")
+    a, b = (req.a or "").strip(), (req.b or "").strip()
+    if not (a and b) and req.query:
+        a, b = split_pair(req.query) or ("", "")
+    if not (a and b):
+        raise HTTPException(400, "Give two things to compare, for example \"Rust vs Go\".")
+    if a.lower() == b.lower():
+        raise HTTPException(400, "Pick two different things to compare.")
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        return await run_compare(request.app.state.engine, a, b, req.focus, L.normalize(req.lang), req.aspects)
+    except Exception as e:
+        log.exception("compare failed")
+        raise HTTPException(502, f"Compare failed: {type(e).__name__}. Try again in a moment.")
 
 
 @app.get("/api/research")

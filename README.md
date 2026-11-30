@@ -21,6 +21,7 @@ Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a qu
 
 | Feature | How |
 |---|---|
+| **Compare mode** 🆕 | A *Compare* page (`/#compare`). Name two things (or search "CUDA vs OpenCL" and tap *See as a cited table*) and get a side-by-side table where every cell links to the passage it came from. Each side is researched separately (Bolt plans, Embed 1B + Rerank 8B rank), Nemotron Lightning fills 4-6 aspects (or the ones you name), and code removes invented citations and marks every cell as cited, uncited or not in sources. Copy as Markdown included |
 | **Glass-box mode** 🆕 | A *Glass box* tab on every answer shows exactly how it was made: the queries Nemotron Bolt planned, what each open source returned (and which ones failed), the passage count, Embed 1B and Rerank 8B with their timings, the reranker's top 8 passages with scores and whether the answer cited them, which model wrote the answer (and whether the backup took over), time to first word, the number of NVIDIA calls and every fallback. Built from data the pipeline already has, so it adds no model call and is saved with the thread |
 | **Fact-check mode** 🆕 | A *Fact-check* page (`/#factcheck`). Paste a claim and get **Supported / Contradicted / Disputed / Not enough evidence**, a source-agreement meter, and the evidence for and against side by side. Rerank 8B picks the most relevant passages, Nemotron Lightning labels each one (supports / contradicts / not decisive) with a reason, and the verdict is counted from those labels in code, not written by the model |
 | **Evidence view** 🆕 | Hover or tap any `[n]` citation to see the exact passage Prajna read from that source, with the supporting sentence highlighted and how many of the claim's key words it contains. Works in every answer language and in saved threads |
@@ -123,6 +124,7 @@ The GPU stack runs three NIM containers (`llama-3.1-8b-instruct`, `llama-3.2-nv-
 | Query planning + follow-ups | `nvidia/nemotron-3.5-bolt-e4b` | `POST /v1/chat/completions` |
 | Answer generation (streaming) | `nvidia/nemotron-3.5-lightning-30b-a3b` | `POST /v1/chat/completions` (`stream: true`) |
 | Passage + query embeddings | `nvidia/nemotron-3.5-embed-1b` | `POST /v1/embeddings` (`input_type: query/passage`) |
+| Compare tables | `nvidia/nemotron-3.5-lightning-30b-a3b` (backup: Bolt) | `POST /v1/chat/completions` |
 | Fact-check stance labels | `nvidia/nemotron-3.5-lightning-30b-a3b` (backup: Bolt) | `POST /v1/chat/completions` |
 | Reranking | `nvidia/nemotron-3.5-rerank-8b` | hosted `…/retrieval/…/reranking` or local `/v1/ranking` |
 
@@ -137,6 +139,7 @@ You can swap in a bigger answer model by setting `LLM_MODEL`, for example `nvidi
 | `GET` | `/api/health` | NVIDIA status, models, local-index stats, focus modes |
 | `POST` | `/api/search` | `{query, focus, thread_id?}` → **SSE** events: `status`, `lang`, `queries`, `sources`, `token`, `replace`, `evidence`, `followups`, `trace` (Glass-box mode), `done`, `error` |
 | `POST` | `/api/factcheck` | `{claim, focus?, lang?}` → verdict, confidence, stance counts, agreement, summary, evidence (stance + reason + passage per source), models, timings |
+| `POST` | `/api/compare` | `{a, b}` or `{query: "A vs B"}`, plus `focus?, lang?, aspects?` → rows (aspect + cited cell per side), summary, coverage, evidence tagged by side, models, timings |
 | `GET` | `/api/threads` | recent threads |
 | `GET` | `/api/threads/{id}` | full thread with turns, sources, timings |
 | `DELETE` | `/api/threads/{id}` | delete thread |

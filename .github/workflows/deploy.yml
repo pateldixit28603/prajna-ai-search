@@ -26,7 +26,7 @@ jobs:
         run: |
           body=$(curl -s -m 90 "$SITE/api/health" || true)
           code=$(curl -s -o /dev/null -m 60 -w "%{http_code}" "$SITE/" || true)
-          summary=$(echo "$body" | python3 -c "import json,sys; d=json.load(sys.stdin); print('version=%s nvidia=%s image_models=%s languages=%s' % (d.get('version','none'), d.get('nvidia'), 'image_models' in d, 'languages' in d))" 2>/dev/null || echo "no JSON: ${body:0:200}")
+          summary=$(echo "$body" | python3 -c "import json,sys; d=json.load(sys.stdin); print('version=%s nvidia=%s features=%s' % (d.get('version','none'), d.get('nvidia'), ','.join(d.get('features',[]))))" 2>/dev/null || echo "no JSON: ${body:0:200}")
           echo "::notice title=Live site snapshot::HTTP $code on /, $summary"
 
 
