@@ -17,7 +17,7 @@ from collections import Counter, OrderedDict
 
 import httpx
 
-from .sources.base import clean_text
+from .sources.base import clean_text, err_label, polite_get
 from .sources.openalex import rebuild_abstract
 
 API = "https://api.openalex.org/works"
@@ -72,8 +72,10 @@ def read_next(top: list[dict], exclude: set[str], k: int = 6) -> list[str]:
 
 
 class ResearchService:
-    def __init__(self, http: httpx.AsyncClient, user_agent: str, mailto: str = "", timeout: float = 12.0):
+    def __init__(self, http: httpx.AsyncClient, user_agent: str, mailto: str = "", timeout: float = 12.0,
+                 api_key: str = ""):
         self.http, self.timeout = http, timeout
+        self.api_key = api_key
         self.headers = {"User-Agent": user_agent}
         self.mailto = mailto
         self._cache: OrderedDict[str, tuple[float, dict]] = OrderedDict()
@@ -81,8 +83,9 @@ class ResearchService:
     async def _get(self, **params) -> dict:
         if self.mailto:
             params["mailto"] = self.mailto
-        r = await self.http.get(API, params=params, headers=self.headers, timeout=self.timeout)
-        r.raise_for_status()
+        if self.api_key:
+            params["api_key"] = self.api_key
+        r = await polite_get(self.http, API, params, self.headers, self.timeout)
         return r.json()
 
     async def explore(self, query: str) -> dict:
@@ -101,7 +104,7 @@ class ResearchService:
         }
         out = await asyncio.gather(*calls.values(), return_exceptions=True)
         got = dict(zip(calls, out))
-        warnings = [f"openalex:{k}" for k, v in got.items() if isinstance(v, Exception)]
+        warnings = [f"openalex:{k} ({err_label(v)})" for k, v in got.items() if isinstance(v, Exception)]
         if len(warnings) == len(calls):
             raise RuntimeError("OpenAlex is unreachable right now")
         res = {k: ([] if isinstance(v, Exception) else v.get("results", [])) for k, v in got.items() if k != "years"}

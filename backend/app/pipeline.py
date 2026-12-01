@@ -28,7 +28,7 @@ from .prompts import ANSWER_SYSTEM, ANSWER_USER, FOLLOWUP_SYSTEM, REWRITE_SYSTEM
 from .retrieval.bm25 import BM25
 from .retrieval.fusion import argsort_desc, cosine, rrf
 from .retrieval.text import chunk_text
-from .sources.base import Document
+from .sources.base import Document, err_label
 
 log = logging.getLogger("prajna.pipeline")
 
@@ -129,8 +129,8 @@ class AnswerEngine:
                 note(name, label, t0, len(out))
                 return out
             except Exception as e:
-                warnings.append(f"{name}: {type(e).__name__}")
-                note(name, label, t0, 0, type(e).__name__)
+                warnings.append(f"{name}: {err_label(e)}")
+                note(name, label, t0, 0, err_label(e))
                 return []
 
         async def run_native(edition: str, q: str):
@@ -143,14 +143,19 @@ class AnswerEngine:
                 note(key, f"Wikipedia ({edition})", t0, len(out))
                 return out
             except Exception as e:
-                warnings.append(f"{key}: {type(e).__name__}")
-                note(key, f"Wikipedia ({edition})", t0, 0, type(e).__name__)
+                warnings.append(f"{key}: {err_label(e)}")
+                note(key, f"Wikipedia ({edition})", t0, 0, err_label(e))
                 return []
 
         tasks = [run(n, q) for n in names for q in queries]
         if native and "wikipedia" in names and hasattr(self.sources["wikipedia"], "search_edition"):
             tasks.append(run_native(*native))
         results = await asyncio.gather(*tasks)
+        if not any(results) and warnings and "wikipedia" not in names and "wikipedia" in self.sources:
+            # every source in this focus failed (e.g. arXiv + OpenAlex rate-limited): answer from
+            # Wikipedia rather than with nothing, and say so
+            warnings.append("fallback: searched Wikipedia because the selected sources failed")
+            results = await asyncio.gather(*[run("wikipedia", q) for q in queries])
         docs, seen = [], set()
         for batch in results:
             for d in batch:

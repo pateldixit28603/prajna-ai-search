@@ -13,6 +13,8 @@ services:
     envVars:
       - key: NVIDIA_API_KEY
         sync: false
+      - key: OPENALEX_API_KEY      # optional, free at openalex.org; keeps Academic search + Research mode working
+        sync: false
       - key: DATA_DIR
         value: /tmp/prajna-data
       - key: CONTACT_EMAIL

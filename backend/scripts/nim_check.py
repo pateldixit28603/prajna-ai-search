@@ -111,12 +111,24 @@ async def main() -> None:
     import httpx
     from app.research import ResearchService
     async with httpx.AsyncClient(follow_redirects=True) as http:
-        rs = ResearchService(http, settings.user_agent, settings.contact_email)
+        rs = ResearchService(http, settings.user_agent, settings.contact_email,
+                             api_key=settings.openalex_api_key)
         async def research():
             r = await rs.explore("retrieval augmented generation")
+            if not r["key_papers"]:
+                raise RuntimeError(f"OpenAlex returned no papers, warnings={r['warnings']}"
+                                   + ("" if settings.openalex_api_key else " (no OPENALEX_API_KEY set)"))
             return (f"{len(r['key_papers'])} key, {len(r['read_next'])} read-next, "
                     f"{len(r['timeline'])} years, warnings={r['warnings']}")
         results.append(await probe("research:openalex", research()))
+        from app.sources.arxiv import ArxivSource
+        ax = ArxivSource(http, settings.user_agent)
+        async def arxiv():
+            docs = await ax.search("retrieval augmented generation", 3)
+            if not docs:
+                raise RuntimeError("arXiv returned no papers")
+            return f"{len(docs)} papers"
+        results.append(await probe("source:arxiv", arxiv()))
     # Fact-check mode: the answer model must label passage stances as parseable JSON
     from types import SimpleNamespace
     from app.factcheck import judge
@@ -146,6 +158,19 @@ async def main() -> None:
         cov = coverage(rows)
         return f"{model.split('/')[-1]} rows={len(rows)} cited={cov['cited']}/{cov['total']}"
     results.append(await probe("compare:table", compare_table()))
+    # Timeline mode: the answer model must return dated, cited events
+    from app.timeline import stats as tl_stats, write_timeline
+    async def timeline_events():
+        items = [{"n": 1, "title": "Nvidia", "source": "wikipedia", "published": None,
+                  "passage": "Nvidia was founded on April 5, 1993. It released the GeForce 256 in 1999."},
+                 {"n": 2, "title": "CUDA", "source": "wikipedia", "published": None,
+                  "passage": "CUDA, a parallel computing platform, was created by Nvidia in 2006."}]
+        events, _, model = await write_timeline(SimpleNamespace(nv=nv, s=settings), "Nvidia", items, "en")
+        if not model:
+            raise RuntimeError("no usable timeline from the answer models")
+        st = tl_stats(events)
+        return f"{model.split('/')[-1]} events={st['events']} dated-in-source={st['verified']}"
+    results.append(await probe("timeline:events", timeline_events()))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}

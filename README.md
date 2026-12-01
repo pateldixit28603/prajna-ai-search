@@ -21,6 +21,7 @@ Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a qu
 
 | Feature | How |
 |---|---|
+| **Timeline mode** 🆕 | A *Timeline* page (`/#timeline`). Name a topic (or search "History of the Internet" and tap *See as a dated timeline*) and get its key events in date order, each cited. Bolt plans, Embed 1B + Rerank 8B pick 10 passages, Nemotron Lightning pulls out the dated events, and code parses and sorts the dates, removes invented citations and checks that every event's year really appears in the passage it cites (*date in source* vs *date not in source*). Long gaps are marked, years are highlighted in the sources, Copy as Markdown included |
 | **Compare mode** 🆕 | A *Compare* page (`/#compare`). Name two things (or search "CUDA vs OpenCL" and tap *See as a cited table*) and get a side-by-side table where every cell links to the passage it came from. Each side is researched separately (Bolt plans, Embed 1B + Rerank 8B rank), Nemotron Lightning fills 4-6 aspects (or the ones you name), and code removes invented citations and marks every cell as cited, uncited or not in sources. Copy as Markdown included |
 | **Glass-box mode** 🆕 | A *Glass box* tab on every answer shows exactly how it was made: the queries Nemotron Bolt planned, what each open source returned (and which ones failed), the passage count, Embed 1B and Rerank 8B with their timings, the reranker's top 8 passages with scores and whether the answer cited them, which model wrote the answer (and whether the backup took over), time to first word, the number of NVIDIA calls and every fallback. Built from data the pipeline already has, so it adds no model call and is saved with the thread |
 | **Fact-check mode** 🆕 | A *Fact-check* page (`/#factcheck`). Paste a claim and get **Supported / Contradicted / Disputed / Not enough evidence**, a source-agreement meter, and the evidence for and against side by side. Rerank 8B picks the most relevant passages, Nemotron Lightning labels each one (supports / contradicts / not decisive) with a reason, and the verdict is counted from those labels in code, not written by the model |
@@ -99,7 +100,7 @@ cd backend && .venv/bin/python -m scripts.ingest files ~/my-notes            # y
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/pateldixit28603/prajna-ai-search)
 
-`render.yaml` sets up a free Render web service from this repo's Dockerfile. Render redeploys on every push to `main`. Enter `NVIDIA_API_KEY` when Render asks for it. Free instances sleep when idle, so the first request after a while takes about a minute.
+`render.yaml` sets up a free Render web service from this repo's Dockerfile. Render redeploys on every push to `main`. Enter `NVIDIA_API_KEY` when Render asks for it. `OPENALEX_API_KEY` is optional but recommended: OpenAlex (Academic search and Research mode) has required a free API key for steady use since February 2026 (get one at openalex.org). Free instances sleep when idle, so the first request after a while takes about a minute.
 
 After each push, the **Live site check** workflow (`.github/workflows/deploy.yml`) waits until the live `/api/health` reports the new commit in `version`, and fails if Render didn't deploy it. To make every push trigger a deploy even when Render's auto-deploy is off, add the service's Deploy Hook URL as the repository secret `RENDER_DEPLOY_HOOK_URL`. If you deploy to a new URL, update `SITE` in that workflow.
 
@@ -124,6 +125,7 @@ The GPU stack runs three NIM containers (`llama-3.1-8b-instruct`, `llama-3.2-nv-
 | Query planning + follow-ups | `nvidia/nemotron-3.5-bolt-e4b` | `POST /v1/chat/completions` |
 | Answer generation (streaming) | `nvidia/nemotron-3.5-lightning-30b-a3b` | `POST /v1/chat/completions` (`stream: true`) |
 | Passage + query embeddings | `nvidia/nemotron-3.5-embed-1b` | `POST /v1/embeddings` (`input_type: query/passage`) |
+| Timeline events | `nvidia/nemotron-3.5-lightning-30b-a3b` (backup: Bolt) | `POST /v1/chat/completions` |
 | Compare tables | `nvidia/nemotron-3.5-lightning-30b-a3b` (backup: Bolt) | `POST /v1/chat/completions` |
 | Fact-check stance labels | `nvidia/nemotron-3.5-lightning-30b-a3b` (backup: Bolt) | `POST /v1/chat/completions` |
 | Reranking | `nvidia/nemotron-3.5-rerank-8b` | hosted `…/retrieval/…/reranking` or local `/v1/ranking` |
@@ -155,7 +157,7 @@ cd backend && python -m eval.run_eval            # live benchmark -> EVAL.md
 cd backend && python -m scripts.daily_digest     # today's digest -> DIGEST.md + site/
 ```
 
-To switch the daily job from extractive mode to full NVIDIA NIM answers, add a repository secret named `NVIDIA_API_KEY` under *Settings → Secrets and variables → Actions*.
+To switch the daily job from extractive mode to full NVIDIA NIM answers, add a repository secret named `NVIDIA_API_KEY` under *Settings → Secrets and variables → Actions*. Add an `OPENALEX_API_KEY` secret the same way so the benchmark's academic questions keep working.
 
 ## Data sources and licenses
 

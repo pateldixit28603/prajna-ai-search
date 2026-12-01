@@ -248,3 +248,36 @@ export function splitPair(text: string): [string, string] | null {
   if (!a || !b || a.length > 80 || b.length > 80 || a.toLowerCase() === b.toLowerCase()) return null;
   return [a, b];
 }
+
+export type TimelineDate = { year: number; month: number | null; day: number | null; label: string; sort: number; precision: "year" | "month" | "day" };
+export type TimelineEvent = { date: TimelineDate; title: string; detail: string; cites: number[]; status: "verified" | "unverified" | "uncited" };
+export type TimelineEvidence = {
+  n: number; source_n: number | null; title: string; url: string; domain: string; source: string;
+  published: string | null; passage: string; score: number | null; used?: boolean;
+};
+export type TimelineResult = {
+  topic: string; lang?: string; focus: string; events: TimelineEvent[]; summary: string;
+  stats: { events: number; verified: number; unverified: number; uncited: number; from: string | null; to: string | null };
+  evidence: TimelineEvidence[]; nvidia: boolean; queries: string[]; sources: number; warnings: string[];
+  models: { plan: string | null; embed: string | null; rerank: string | null; write: string | null };
+  timings: Record<string, number>;
+};
+
+/** Build a dated, cited timeline of a topic; NVIDIA Nemotron extracts the events, dates are checked in code. */
+export async function buildTimeline(body: { topic: string; focus: string }): Promise<TimelineResult> {
+  const r = await fetch(`${BASE}/api/timeline`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
+const TIMELINE_Q = /^\s*(?:(?:a |the )?(?:brief |short |full )?(?:history|timeline|chronology|evolution|origins?) of\b|when (?:did|was|were)\b|how did .+ (?:develop|evolve|start|begin|happen)\b|key (?:events|dates|milestones)\b|milestones? (?:of|in)\b)/i;
+
+/** Same rules as the backend's is_timeline_query + topic_of: "History of the Internet" -> "the Internet". */
+export function timelineTopic(text: string): string | null {
+  if (!TIMELINE_Q.test(text || "")) return null;
+  const t = text.trim().replace(/[?.!\s]+$/, "");
+  const m = t.match(/^\s*(?:(?:a |the )?(?:brief |short |full )?(?:history|timeline|chronology|evolution|origins?) of)\s+(.+)$/i);
+  return (m ? m[1] : t).trim() || null;
+}

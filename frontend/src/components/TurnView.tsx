@@ -1,6 +1,6 @@
-import { AlertTriangle, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2 } from "lucide-react";
+import { AlertTriangle, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History } from "lucide-react";
 import { useState } from "react";
-import { splitPair, translateAnswer, type Turn } from "../lib/api";
+import { splitPair, timelineTopic, translateAnswer, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
 import Answer from "./Answer";
 import GlassBox from "./GlassBox";
@@ -98,12 +98,14 @@ const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "glassbox", label: "Glass box", icon: ScanEye },
 ];
 
-export default function TurnView({ turn, onFollowup, live, threadId, onLang, onCompare }: {
+export default function TurnView({ turn, onFollowup, live, threadId, onLang, onCompare, onTimeline }: {
   turn: Turn; onFollowup: (q: string) => void; live: boolean;
   threadId: string | null; onLang: (code: string, text?: string) => void;
   onCompare?: (a: string, b: string) => void;
+  onTimeline?: (topic: string) => void;
 }) {
   const pair = splitPair(turn.question);
+  const tlTopic = pair ? null : timelineTopic(turn.question);
   const [tab, setTab] = useState<Tab>("answer");
   const [copied, setCopied] = useState(false);
   const streaming = live && turn.stage === "writing";
@@ -126,6 +128,12 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         <button onClick={() => onCompare(pair[0], pair[1])}
           className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-nv/40 bg-nv-soft px-3 py-1 text-xs font-medium text-nv transition hover:border-nv">
           <Columns2 size={13} /> See {pair[0]} vs {pair[1]} as a cited table
+        </button>
+      )}
+      {tlTopic && onTimeline && (
+        <button onClick={() => onTimeline(tlTopic)}
+          className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-nv/40 bg-nv-soft px-3 py-1 text-xs font-medium text-nv transition hover:border-nv">
+          <History size={13} /> See {tlTopic.length < turn.question.trim().length - 3 ? tlTopic : "this"} as a dated timeline
         </button>
       )}
 

@@ -25,6 +25,7 @@ from .imagegen import ASPECTS, STYLES, ImageError, ImageGenerator, apply_style
 from .evidence import build_evidence, passages_by_source
 from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
+from .timeline import timeline as run_timeline
 from .glassbox import build_trace, count_repairs
 from .pipeline import FOCUS_MODES, AnswerEngine
 from .ratelimit import RateLimiter
@@ -46,7 +47,7 @@ def build_engine(http: httpx.AsyncClient) -> tuple[AnswerEngine, LocalIndex]:
     local = LocalIndex(settings.data_dir / "index", embedder=nv)
     sources = {
         "wikipedia": WikipediaSource(http, ua, to),
-        "openalex": OpenAlexSource(http, ua, to, mailto=settings.contact_email),
+        "openalex": OpenAlexSource(http, ua, to, mailto=settings.contact_email, api_key=settings.openalex_api_key),
         "arxiv": ArxivSource(http, ua, to),
         "hackernews": HackerNewsSource(http, ua, to),
         "local": local,
@@ -60,7 +61,8 @@ async def lifespan(app: FastAPI):
     if not getattr(app.state, "engine", None):          # tests may inject their own engine
         app.state.engine, app.state.local = build_engine(http)
     if not getattr(app.state, "research", None):
-        app.state.research = ResearchService(http, settings.user_agent, settings.contact_email, settings.http_timeout)
+        app.state.research = ResearchService(http, settings.user_agent, settings.contact_email, settings.http_timeout,
+                                             api_key=settings.openalex_api_key)
     if not getattr(app.state, "images", None):
         app.state.images = ImageGenerator(settings)
     if not getattr(app.state, "store", None):
@@ -109,6 +111,12 @@ class CompareRequest(BaseModel):
     aspects: list[str] = Field(default_factory=list, max_length=6)
 
 
+class TimelineRequest(BaseModel):
+    topic: str = Field(..., min_length=2, max_length=200)
+    focus: str = "all"
+    lang: str | None = None
+
+
 class TranslateRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=12000)
     lang: str
@@ -134,7 +142,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline"],
         "image_models": settings.image_models,
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
@@ -255,6 +263,24 @@ async def compare_route(req: CompareRequest, request: Request):
     except Exception as e:
         log.exception("compare failed")
         raise HTTPException(502, f"Compare failed: {type(e).__name__}. Try again in a moment.")
+
+
+@app.post("/api/timeline")
+async def timeline_route(req: TimelineRequest, request: Request):
+    """Dated, cited timeline of a history or news topic, checked against the passages it cites."""
+    if req.focus not in FOCUS_MODES:
+        raise HTTPException(400, f"Unknown focus mode. Use one of {list(FOCUS_MODES)}")
+    topic = req.topic.strip()
+    if len(topic) < 2:
+        raise HTTPException(400, "Type a topic, for example \"the Internet\" or \"Chandrayaan programme\".")
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        return await run_timeline(request.app.state.engine, topic, req.focus, L.normalize(req.lang))
+    except Exception as e:
+        log.exception("timeline failed")
+        raise HTTPException(502, f"Timeline failed: {type(e).__name__}. Try again in a moment.")
 
 
 @app.get("/api/research")

@@ -101,6 +101,16 @@ def nim_transport():
                     {"aspect": "what it is", "a": "duplicate [1]", "b": "dup [2]"}],
                     "summary": "Nvidia makes GPUs [1]; CUDA runs on them [3] [77]."})
                 return httpx.Response(200, json={"choices": [{"message": {"content": "Here: " + content}}]})
+            if "chronological timeline" in sys_prompt:
+                content = json.dumps({"events": [
+                    {"date": "2006", "title": "CUDA released", "detail": "Nvidia creates CUDA [2].", "cites": [2]},
+                    {"date": "April 5, 1993", "title": "Nvidia founded", "detail": "By Jensen Huang and others.", "cites": [1, 42]},
+                    {"date": "1999", "title": "GeForce 256 launched", "detail": "Claimed first GPU.", "cites": [1]},
+                    {"date": "2010", "title": "Something uncited", "detail": "No source.", "cites": []},
+                    {"date": "sometime", "title": "Bad date", "cites": [1]},
+                    {"date": "1993-04-05", "title": "Nvidia founded!", "cites": [1]}],
+                    "summary": "From a 1993 start [1] to CUDA [2] [88]."})
+                return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
             content = ('{"queries": ["nvidia founding year"]}' if "search queries" in sys_prompt
                        else '{"questions": ["Who founded Nvidia?", "What is CUDA?", "Nvidia GPUs?"]}')
             return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import re
 from dataclasses import dataclass, field, asdict
@@ -71,6 +72,33 @@ class HttpSource:
         self.timeout = timeout
 
     async def get(self, url: str, **params) -> httpx.Response:
-        r = await self.client.get(url, params=params, headers=self.headers, timeout=self.timeout)
+        return await polite_get(self.client, url, params, self.headers, self.timeout)
+
+
+RETRY_STATUS = {429, 502, 503, 504}
+
+
+async def polite_get(client: httpx.AsyncClient, url: str, params: dict, headers: dict,
+                     timeout: float, retries: int = 1, max_wait: float = 2.0) -> httpx.Response:
+    """GET that retries once on rate limits / brief outages (429, 502-504), honouring a short Retry-After."""
+    for attempt in range(retries + 1):
+        r = await client.get(url, params=params, headers=headers, timeout=timeout)
+        if r.status_code in RETRY_STATUS and attempt < retries:
+            try:
+                wait = float(r.headers.get("Retry-After", "1"))
+            except ValueError:
+                wait = 1.0
+            await asyncio.sleep(max(0.2, min(wait, max_wait)))
+            continue
         r.raise_for_status()
         return r
+    raise RuntimeError("unreachable")  # pragma: no cover
+
+
+def err_label(e: BaseException) -> str:
+    """Short, useful error label for warnings: 'HTTP 429' beats 'HTTPStatusError'."""
+    if isinstance(e, httpx.HTTPStatusError):
+        return f"HTTP {e.response.status_code}"
+    if isinstance(e, (asyncio.TimeoutError, httpx.TimeoutException)):
+        return "timeout"
+    return type(e).__name__

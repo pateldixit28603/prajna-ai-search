@@ -17,15 +17,18 @@ class OpenAlexSource(HttpSource):
     name = "openalex"
     label = "OpenAlex"
 
-    def __init__(self, *args, mailto: str = "", **kwargs):
+    def __init__(self, *args, mailto: str = "", api_key: str = "", **kwargs):
         super().__init__(*args, **kwargs)
         self.mailto = mailto
+        self.api_key = api_key   # free key from openalex.org; required for steady use since Feb 2026
 
     async def search(self, query: str, limit: int) -> list[Document]:
         params = {"search": query, "per-page": str(limit),
                   "select": "id,doi,title,publication_year,abstract_inverted_index,authorships,primary_location,cited_by_count"}
         if self.mailto:
             params["mailto"] = self.mailto   # OpenAlex "polite pool"
+        if self.api_key:
+            params["api_key"] = self.api_key
         r = await self.get("https://api.openalex.org/works", **params)
         return parse_openalex(r.json())
 
