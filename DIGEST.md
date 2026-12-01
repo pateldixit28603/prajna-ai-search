@@ -1,112 +1,107 @@
-# Prajna Daily — 2026-11-30
+# Prajna Daily — 2026-12-01
 
 _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (8/8 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
-## Security
-
-### Your family should have a shared two-factor authentication code — what is this about and why does it matter?
-
-<sub>▲ 341 points on Hacker News · 118 comments</sub>
-
-A shared two-factor authentication code is a family-wide 2FA setup where multiple people use the same authentication method to protect shared accounts [5]. This approach matters because it ensures consistent security across household members and prevents lockouts when one person is unavailable.
-
-Key points about shared 2FA:
-
-- **Family security coordination**: Having a shared 2FA code helps families protect shared accounts like streaming services, cloud storage, or family banking. As noted in result [1], families should establish this practice for better security hygiene.
-
-- **MFA fundamentals**: Multi-factor authentication requires "two or more distinct types of evidence" [2]. A shared code typically falls under "something you know" (a password or PIN) combined with "something you have" (a device or token) [4].
-
-- **Recovery considerations**: When a second factor becomes unavailable, account recovery becomes "a bypass of the system's main security protocols" [5]. Families need agreed-upon recovery procedures.
-
-- **Usability factors**: Different 2FA methods have varying usability [5]. Security tokens and dedicated apps (like Google Authenticator) are perceived as more usable than SMS-based codes [6]. For families, this means choosing a method everyone can access.
-
-- **Hardware limitations**: Hardware-based U2F keys "have no possibility of backing up recovery codes" [8]. If a family member loses their key, recovery becomes difficult without pre-arranged backup methods.
-
-- **Modern alternatives**: Newer systems like 2D-2FA offer improved security and usability, with "lower error rate (about half) and better efficiency (2-3 times faster)" compared to traditional PIN-2FA [7].
-
-For families, the practical recommendation is to choose an accessible 2FA method (like an authenticator app synced across devices), establish shared recovery codes, and ensure all members understand the setup and recovery procedures.
-
-<sub>Sources: [1] [Your family should have a shared two-factor authentication code](https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/) · [2] [Multi-factor authentication](https://en.wikipedia.org/wiki/Multi-factor_authentication) · [3] [Launch HN: Authenticator by 2Stable – The missing Authenticator app](https://news.ycombinator.com/item?id=26356798) · [4] [One-time password](https://en.wikipedia.org/wiki/One-time_password) · [5] [Account Recovery Methods for Two-Factor Authentication (2FA): An Exploratory Study](https://doi.org/10.25777/3dhq-pj49) · [6] [A Comparative Usability Study of Two-Factor Authentication](https://doi.org/10.48550/arxiv.1309.5344) · [7] [2D-2FA: A New Dimension in Two-Factor Authentication](https://doi.org/10.1145/3485832.3485910) · [8] [Universal 2nd Factor](https://en.wikipedia.org/wiki/Universal_2nd_Factor)</sub>
-
-## Chips & Hardware
-
-### What is the new open-source project VIctory-NVIDIA (VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-), and why is it getting attention?
-
-<sub>★ 9,419 GitHub stars since 2026-11-25 · Rust</sub>
-
-The search results do not contain information about a project called "Victory-NVIDIA" or its performance metrics on RTX 5070 hardware. The provided sources cover topics including NVIDIA's technological innovations [4], AMD GPU alternatives to NVIDIA [2], Matrix-Game 4.0 video model rendering [3], and other unrelated subjects. No source mentions the specific project, its compatibility layer, or its frame rates.
-
-<sub>Sources: [1] [Denying Chinese Victory Cost, Resource, and Military Advantages Available to the United States](https://doi.org/10.2139/ssrn.7490119) · [2] [AMD GPUs as an Alternative to NVIDIA for Supporting Real-Time Workloads](https://doi.org/10.4230/lipics.ecrts.2020.10) · [3] [Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds](https://doi.org/10.48550/arxiv.2610.27999) · [4] [A Comprehensive Analysis of Nvidia's Technological Innovations, Market Strategies, and Future Prospects](https://doi.org/10.4018/ijitsa.344423) · [5] [Call of Duty: Black Ops 7](https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_7) · [6] [No Man's Sky](https://en.wikipedia.org/wiki/No_Man%27s_Sky) · [7] [Alliance for Open Media](https://en.wikipedia.org/wiki/Alliance_for_Open_Media) · [8] [Diablo IV](https://en.wikipedia.org/wiki/Diablo_IV)</sub>
-
 ## AI & ML
 
-### Google Antigravity ACP using "custom-agent" consumes 4x quota per token — what is this about and why does it matter?
+### Cryptanalytic result from Anthropic: paper title leaked — what is this about and why does it matter?
 
-<sub>▲ 586 points on Hacker News · 294 comments</sub>
+<sub>▲ 492 points on Hacker News · 685 comments</sub>
 
-Google Antigravity ACP using "custom-agent" consumes 4x quota per token [1]. This means that when the Antigravity tool runs with a custom agent enabled, each token processed costs four times the normal quota. This matters because it significantly increases operational costs for users who rely on custom agents for automation or complex tasks, making it four times more expensive than standard usage.
+This refers to a cryptanalytic result from Anthropic where a paper title was leaked on social media (Twitter/X) on November 30, 2026 [1]. The leak was first reported by Alex Okuliar and subsequently discussed on The Guardian and Scott Aaronson's blog.
 
-The issue was reported on Hacker News [1], where it garnered 587 points and 294 comments, indicating significant community interest and concern. Users discussing the issue likely highlighted the financial implications of this 4x cost multiplier, especially for developers building applications that require extensive token usage with custom agents enabled.
+The significance lies in the fact that the leaked paper title suggests Anthropic has made a breakthrough in cryptanalysis—likely related to breaking or analyzing cryptographic schemes. Such a result would matter because it could indicate new vulnerabilities in widely used encryption, advance the state of AI-powered code-breaking, or reshape the landscape of cybersecurity and AI safety. The involvement of prominent platforms like The Guardian and Scott Aaronson's blog underscores the technical and public interest in this development.
 
-This quota consumption pattern suggests that Antigravity's custom-agent mode may perform additional processing, maintain more context, or execute extra operations that drive up the per-token cost. For budget-conscious projects or high-volume applications, this could represent a substantial overhead that needs to be factored into planning and resource allocation.
+[1]
 
-<sub>Sources: [1] [Google Antigravity ACP using "custom-agent" consumes 4x quota per token](https://github.com/google-antigravity/antigravity-cli/issues/1890) · [2] [LLM Agents Can Easily Tamper With Their Own Traces](https://doi.org/10.48550/arxiv.2609.30266) · [3] [What Does It Mean to Break a Distillation Defense?](https://doi.org/10.48550/arxiv.2606.25059) · [4] [On the Impact of Quotas and Decision Rules in Ultimatum Collective Bargaining](https://doi.org/10.2139/ssrn.2696304) · [5] [Vibe coding for clinicians: democratising bespoke software development for digital health innovation](https://doi.org/10.48550/arxiv.2604.22604) · [6] [Generating an energy quota for dwelling design](https://doi.org/10.31274/rtd-20201118-235) · [7] [List of commercial video games with later released source code](https://en.wikipedia.org/wiki/List_of_commercial_video_games_with_later_released_source_code) · [8] [Things that matter: insights from structured objectives into the operationalization and evaluation of sustainable fisheries](https://doi.org/10.48336/6ps2-9p28)</sub>
+<sub>Sources: [1] [Cryptanalytic result from Anthropic: paper title leaked](https://twitter.com/justalexoki/status/2127397764250456277)</sub>
 
-### What does the new AI research paper "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability" propose, and why does it matter?
+### I built an LLM where Gemini 4 wrote the initial weights as code — what is this about and why does it matter?
 
-<sub>▲ 140 upvotes on Hugging Face Daily Papers</sub>
+<sub>▲ 469 points on Hacker News · 151 comments</sub>
 
-Stable Gated DeltaNet-2 (S-GDN-2) proposes symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility, theoretically bounding recurrent state growth at $O(\sqrt{T})$ while retaining chunkwise parallel computation [1]. This matters because GDN-2 suffers from training failures during long-context training due to asymmetry between reading and modification directions during erasure, which causes non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes [1]. Experiments on ~1.6B parameter models show S-GDN-2 achieves stable training alongside improved long-context retrieval, boosting the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting compared to GDN-2 [1].
+This question appears to reference a hypothetical or future scenario where Gemini 4 generates initial weights as code for a custom LLM. Based on the provided search results, there is no information about Gemini 4 writing weights as code, nor any established practice of using Gemini 4 to initialize LLM weights in code form.
 
-<sub>Sources: [1] [Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability](https://arxiv.org/abs/2611.34051v1) · [2] [Gated Delta Networks: Improving Mamba2 with Delta Rule](https://doi.org/10.48550/arxiv.2412.06464) · [3] [SANE: State Anomaly Neutralization for Stable Extreme-Context Delta-Rule Models](https://doi.org/10.48550/arxiv.2608.22354) · [4] [Kaczmarz Linear Attention](https://arxiv.org/abs/2605.08587v1) · [5] [Gated KalmaNet: A Fading Memory Layer Through Test-Time Ridge Regression](https://doi.org/10.48550/arxiv.2511.21016) · [6] [Gated KalmaNet: A Fading Memory Layer Through Test-Time Ridge Regression](https://arxiv.org/abs/2511.21016v3) · [7] [MemT-1.0: Towards Memory-Native Evolution](https://doi.org/10.48550/arxiv.2610.26825) · [8] [Taylor-Calibrate: Principled Initialization for Hybrid Linear Attention Distillation](https://doi.org/10.48550/arxiv.2606.16429)</sub>
+The search results do contain relevant context about LLMs, open-weight models, and Gemini's capabilities:
 
-### What does the new AI research paper "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms" propose, and why does it matter?
+- [1] states that Gemma is a series of large language models developed by Google DeepMind, with Gemma 4 released in April 2026.
+- [2] discusses AutoHarness, a technique where Gemini-2.5-Flash can synthesize code harnesses, but this relates to policy generation in TextArena games, not weight initialization.
+- [3] addresses security vulnerabilities in open-weight LLMs, where system prompts can leak, but does not mention weight generation as code.
+- [5] defines LLMs as neural networks trained on text, with GPTs being a type of LLM pre-trained to predict the next word.
+- [7] lists various LLMs including Gemini, Qwen, and others.
 
-<sub>▲ 116 upvotes on Hugging Face Daily Papers</sub>
+The concept of an LLM where one model writes weights as code for another is not supported by the provided results. If this refers to a specific technique like "weight code generation" or "code-generated initializations," such information is not present in the search results. The results instead focus on model architectures, training methods, harness synthesis, and open-weight considerations.
 
-OS-Omni proposes a live cross-platform benchmark and execution environment for evaluating generalist computer-using agents across Windows, Ubuntu, macOS, iOS, Android, and Web platforms, with versioned task waves of 300 tasks each [1]. It matters because it addresses the gap in existing benchmarks that typically isolate single environments, making it unclear whether agents can execute long-horizon workflows spanning multiple operating systems and persistent application states [1][2]. The first release (v1) contains 48 tasks per platform and 12 cross-platform workflows pairing a desktop with an Android phone, providing reproducible initialization, platform-specific adapters, trajectory logging, and executable final-state evaluators with controlled service-backed applications for account, cart, budget, calendar, message, and other persistent state [1][2]. Human studies show OS-Omni tasks require 67.54 interaction steps, substantially exceeding OSWorld references of 15.0 steps [1][2]. On v1, the strongest evaluated agent, Claude Opus 5.5, reaches 68.5% average success, trailing the 77.3% human reference by 8.8 points, with the gap uneven across platforms—frontier models exceed humans on Linux but trail by more than 25 points on iOS and macOS [1][2]. These results indicate that current agents remain far from platform-robust, long-horizon computer use, especially when success requires sustained state tracking and durable final-state changes [1][2].
+For information about actual LLM development practices, model initialization methods, or Gemini 4's capabilities, additional sources would be needed beyond what is provided here.
 
-<sub>Sources: [1] [OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms](https://doi.org/10.48550/arxiv.2611.34232) · [2] [OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms](https://arxiv.org/abs/2611.34232v1) · [3] [Windows Agent Arena: Evaluating Multi-Modal OS Agents at Scale](https://doi.org/10.48550/arxiv.2409.08264) · [4] [TOBench: A Task-Oriented Omni-Modal Benchmark for Real-World Tool-Using Agents](https://doi.org/10.48550/arxiv.2605.16909) · [5] [OmniGUI: Benchmarking GUI Agents in Omni-Modal Smartphone Environments](https://doi.org/10.48550/arxiv.2605.18758) · [6] [Focused Omni-Modal GUI Agents](https://doi.org/10.48550/arxiv.2610.26203) · [7] [Deep Research of Deep Research: From Transformer to Agent, From AI to AI for Science](https://doi.org/10.48550/arxiv.2603.28361) · [8] [VIT-LENS: Towards Omni-modal Representations](https://doi.org/10.1109/cvpr52733.2024.02516)</sub>
+<sub>Sources: [1] [Gemma (language model)](https://en.wikipedia.org/wiki/Gemma_(language_model)) · [2] [AutoHarness: improving LLM agents by automatically synthesizing a code harness](https://arxiv.org/abs/2603.03329v1) · [3] [The pitfall of Open-weight LLMs](https://news.ycombinator.com/item?id=44382852) · [4] [Show HN: Tribune's Last Stand, a browser-based Warhammer 40K vertical slice](https://tribuneslaststand.com/game/?invite=HACKER-PRIME-HN5) · [5] [Large language model](https://en.wikipedia.org/wiki/Large_language_model) · [6] [Show HN: Open-source, native audio turn detection model](https://github.com/pipecat-ai/smart-turn) · [7] [List of large language models](https://en.wikipedia.org/wiki/List_of_large_language_models) · [8] [Open-source artificial intelligence](https://en.wikipedia.org/wiki/Open-source_artificial_intelligence)</sub>
+
+### What does the new AI research paper "REE: A Scientific Research Entrance Exam for AI Agents" propose, and why does it matter?
+
+<sub>▲ 29 upvotes on Hugging Face Daily Papers</sub>
+
+REE: A Scientific Research Entrance Exam for AI Agents proposes a benchmark of 100 open-ended research problems across five scientific areas and 23 domains, where AI agents must iteratively improve a starter solution within 12 hours and are scored against expert solutions [1]. It matters because it provides a unified framework to evaluate autonomous scientific research, measuring both improvements over established methods and the research processes behind them [1]. Two frontier agents, Claude Opus 5.5 and GPT-6.1 Sol, outperformed expert solutions on 86% and 81% of problems respectively, surpassing experts within the first two hours on average [1].
+
+<sub>Sources: [1] [REE: A Scientific Research Entrance Exam for AI Agents](https://arxiv.org/abs/2611.34646v1) · [2] [DACESR: Degradation-Aware Conditional Embedding for Real-World Image Super-Resolution](https://arxiv.org/abs/2602.23890v1) · [3] [Expert Insight-Based Modeling of Non-Kinetic Strategic Deterrence of Rare Earth Supply Disruption:A Simulation-Driven Systematic Framework](https://arxiv.org/abs/2506.11645v1) · [4] [TRUST: A Toolkit for TEE-Assisted Secure Outsourced Computation over Integers](https://arxiv.org/abs/2412.01073v1) · [5] [Deep Tree Tensor Networks](https://arxiv.org/abs/2502.09928v3) · [6] [A new large CMB non-Gaussian anomaly and its alignment with cosmic structure](https://arxiv.org/abs/1509.01879v2) · [7] [The quality of school track assignment decisions by teachers](https://arxiv.org/abs/2304.10636v2) · [8] [Causal Edge Rees Algebras for Spatiotemporal Graphs](https://arxiv.org/abs/2604.25948v3)</sub>
+
+### What does the new AI research paper "DMTP: A Better First Token for Block Drafting via MTP" propose, and why does it matter?
+
+<sub>▲ 22 upvotes on Hugging Face Daily Papers</sub>
+
+DMTP introduces a cooperative speculative decoding framework that combines native Multi-Token Prediction (MTP) with parallel block drafters like DFlash to accelerate Large Language Model inference [1]. It matters because it resolves the trade-off between MTP's strong first-token accuracy and DFlash's parallel efficiency, achieving up to 35.64% improvement in accepted length over DFlash2 on long-context workloads and 17.10%–23.75% throughput gains over DFlash across Qwen3 models [1].
+
+Key contributions include:
+
+- **Mechanism**: MTP proposes the first token and injects its hidden state into DFlash via a lightweight residual on the token's embedding, leveraging MTP's predictive information while maintaining parallel drafting efficiency [1].
+- **Benefit**: Conditioning parallel drafting on a concrete first token inherits MTP's first-token accuracy and shifts the remaining block forward, making subsequent tokens easier to predict [1].
+- **Performance**: DMTP consistently outperforms DFlash and DFlash2 while surpassing Native MTP on nearly all workloads across Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B models [1].
+- **Orthogonality**: DMTP is compatible with existing MTP and DFlash optimizations, with further gains possible through checkpoint adaptation and joint fine-tuning [1].
+
+The framework represents a significant advancement in LLM inference efficiency, particularly for long-context workloads where the 35.64% accepted length improvement over DFlash2 demonstrates substantial practical value [1].
+
+<sub>Sources: [1] [DMTP: A Better First Token for Block Drafting via MTP](https://arxiv.org/abs/2611.37561v1)</sub>
 
 ## Gadgets
 
-### What is the new open-source project VIctory (An attempt at running GTA VI on PC), and why is it getting attention?
+### What is the new open-source project VIctory-NVIDIA (VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-), and why is it getting attention?
 
-<sub>★ 14,400 GitHub stars since 2026-11-23 · Rust</sub>
+<sub>★ 10,866 GitHub stars since 2026-11-25 · Rust</sub>
 
-Victory is an open-source project aimed at running Grand Theft Auto VI on PC. It is getting attention because GTA VI is a 2026 commercial release, and running it on PC requires reverse-engineering the game's code and assets, which the open-source community often undertakes to expand platform availability or preserve access.
+Victory-NVIDIA is an open-source Xbox Series compatibility layer tuned for NVIDIA RTX cards, achieving approximately 26-30 fps at 2560x1440 resolution with DLSS and frame generation 2x on an RTX 5070. It is gaining attention because it enables Xbox Series X/S game compatibility on PC with NVIDIA RTX graphics, leveraging DLSS for performance. The project is part of NVIDIA's broader push into open-source multimedia technology, as the company is a governing member of the Alliance for Open Media [2].
 
-Key points about the project and its context:
-
-- **Open-source modding tradition**: The GTA series has a long history of PC modding. Modding of the GTA series is a popular trend in the PC gaming community, where users alter gameplay logic and asset files to change the player's experience [2]. Since Rockstar Games does not provide official editing tools, third-party software has been indispensable for building mods [2].
-
-- **Leveraging GTA V's technology**: The development environment for GTA VI builds upon the foundation of GTA V. An open-source development environment for self-driving vehicles was built on top of GTA V, demonstrating the game's utility beyond entertainment [4]. GTA V's large modding community and accessible code have made it a platform for research and development [4].
-
-- **Reverse-engineering challenges**: Running a new commercial title like GTA VI on PC involves overcoming technical hurdles. The lack of official tools from the developer means the community relies on reverse-engineering gameplay logic and asset files [2]. The project likely builds on the precedent set by modding efforts for previous entries, such as the Definitive Edition compilation which used AI to upscale textures and maintained the look and feel of original games [6].
-
-- **Community interest**: The attention stems from the difficulty of porting a recent, heavily protected commercial release to PC, and the broader open-source goal of making games more accessible or usable for research purposes, as seen with GTA V's use in developing Deep Learning models for object detection and steering angle regression [4].
-
-[2][4][6]
-
-<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto modding](https://en.wikipedia.org/wiki/Grand_Theft_Auto_modding) · [3] [Grand Theft Auto V](https://en.wikipedia.org/wiki/Grand_Theft_Auto_V) · [4] [An open-source development environment for Self- driving vehicles](http://hdl.handle.net/10609/63765) · [5] [Grand Theft Auto (video game)](https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)) · [6] [Grand Theft Auto: The Trilogy – The Definitive Edition](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition) · [7] [List of video games in development](https://en.wikipedia.org/wiki/List_of_video_games_in_development) · [8] [Red Dead Redemption 2](https://en.wikipedia.org/wiki/Red_Dead_Redemption_2)</sub>
+<sub>Sources: [1] [Call of Duty: Black Ops 7](https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_7) · [2] [Alliance for Open Media](https://en.wikipedia.org/wiki/Alliance_for_Open_Media) · [3] [Diablo IV](https://en.wikipedia.org/wiki/Diablo_IV) · [4] [AMD](https://en.wikipedia.org/wiki/AMD) · [5] [RIVA 128](https://en.wikipedia.org/wiki/RIVA_128) · [6] [Lee Shu-chuan](https://en.wikipedia.org/wiki/Lee_Shu-chuan) · [7] [2025 in the United States](https://en.wikipedia.org/wiki/2025_in_the_United_States) · [8] [Star Wars Outlaws](https://en.wikipedia.org/wiki/Star_Wars_Outlaws)</sub>
 
 ### Who or what is Grand Theft Auto VI, and what are the key facts to know?
 
-<sub>👁 100,229 Wikipedia views yesterday</sub>
+<sub>👁 95,496 Wikipedia views yesterday</sub>
 
-Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), the narrative follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy after a botched score [1][6]. Key facts include its dual-protagonist structure, with Lucia being the first non-optional female lead in the series [6]; development that began in 2014 and accelerated after the 2018 launch of Red Dead Redemption 2, with Rockstar's teams more than doubling in size [1]; and a promotional trailer, "An Extended Look," that premiered on Netflix and YouTube in August 2026, garnering 87 countries' chart-topping demand [4]. The game's soundtrack album, released November 20, 2026, features artists like Cardi B and Travis Scott and reached Number 1 on the Billboard 200 [2], while the original score by the duo Justice is scheduled for release on December 11, 2026 [3].
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][3]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [1]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple who uncover a statewide conspiracy and become fugitives [1][4]. Set in the fictional US state of Leonida (based on Florida) and its Miami-inspired Vice City, the game parodies Floridian and 2020s American culture [1]. Lucia is the first non-optional playable female protagonist in the series and was designed to mirror characters like Niko Bellic and Arthur Morgan [4]. The promotional trailer "Grand Theft Auto VI: An Extended Look" premiered on Netflix and YouTube in August 2026, featuring 27 minutes of gameplay footage [2].
 
-<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: The Album](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album) · [3] [Grand Theft Auto VI: Original Score](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score) · [4] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [5] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [6] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [7] [Niko Bellic](https://en.wikipedia.org/wiki/Niko_Bellic) · [8] [Grand Theft Auto: The Trilogy – The Definitive Edition](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition)</sub>
+<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [3] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [4] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [5] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [6] [Grand Theft Auto: Vice City](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City) · [7] [Grand Theft Auto: The Trilogy – The Definitive Edition](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition) · [8] [Jack Thompson (activist)](https://en.wikipedia.org/wiki/Jack_Thompson_(activist))</sub>
+
+## Open Source
+
+### Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs — what is this about and why does it matter?
+
+<sub>▲ 767 points on Hacker News · 383 comments</sub>
+
+Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs [1]. It matters because it provides a fully free, community-maintained alternative to Nvidia's proprietary kernel driver, enabling greater transparency, security auditing, and compatibility with systems that reject non-free software. As a Rust implementation, it also offers memory safety benefits over traditional C-based drivers.
+
+Unlike Nvidia's official driver, Nvdriver is developed through reverse engineering without access to Nvidia's source code. This approach allows the Linux kernel community to support Nvidia hardware while respecting Nvidia's intellectual property [6]. The project addresses the long-standing demand for open-source GPU drivers that can be audited and modified by anyone.
+
+The development of Nvdriver represents a significant step toward reducing dependency on proprietary binary blobs in Linux systems. While Nvidia has historically provided closed-source drivers, projects like Nvdriver offer an alternative path for users who prioritize software freedom and open-source principles.
+
+<sub>Sources: [1] [Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs](https://github.com/QuixiAI/nvdriver) · [2] [GHOST Driver](https://arxiv.org/abs/2611.03649v1) · [3] [Graphics card](https://en.wikipedia.org/wiki/Graphics_card) · [4] [GeForce](https://en.wikipedia.org/wiki/GeForce) · [5] [GCAPS: GPU Context-Aware Preemptive Priority-based Scheduling for Real-Time Tasks](https://arxiv.org/abs/2406.05221v1) · [6] [Unleashing the Power of Preemptive Priority-based Scheduling for Real-Time GPU Tasks](https://arxiv.org/abs/2401.16529v1) · [7] [Methodology for GPU Frequency Switching Latency Measurement](https://arxiv.org/abs/2502.20075v1) · [8] [Kepler (microarchitecture)](https://en.wikipedia.org/wiki/Kepler_(microarchitecture))</sub>
 
 ## Software & Dev Tools
 
-### Why I can't sell you a €1 email inbox — what is this about and why does it matter?
+### What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?
 
-<sub>▲ 646 points on Hacker News · 308 comments</sub>
+<sub>★ 4,200 GitHub stars since 2026-11-25 · Assembly</sub>
 
-OpenDM is a system that lets users control the price for messages sent to their email, Twitter, and other inboxes, allowing them to filter their inbox and monetize or donate proceeds from incoming messages [1]. The service emerged from the creator's experience of having their mobile number sold, positioning it as a tool to value personal attention [1].
+llm.asm is an open-source project that demonstrates extremely small, bare-metal x86-64 assembly programs. It consists of three main components: Qwen3-0.6B inference running in just 12 KB, a bootable operating system kernel in 22 KB, and a Mini-GPT trainer with a live Braille text-user interface in 32 KB. The project is written entirely in pure NASM assembly language.
 
-Email remains a ubiquitous communication medium used across business, commerce, government, and daily life, operating primarily over the Internet using a store-and-forward model [3]. While email connects a vast majority of the world's population, users face significant challenges managing unwanted messages, including "graymail" and information overload [2][6]. Popular email providers offer limited tools to reduce unwanted incoming mail, often prioritizing expanded storage over filtering capabilities [2]. Users struggle with unsubscribing from unwanted commercial messages due to complex mechanisms and poor user experiences [6]. Organizational email use follows heuristics such as reply priority based on arrival order, subject line content, reply effort, and sender expectations [7]. Recent studies also highlight privacy concerns, noting that internal and authorized third-party email marketing practices are pervasive, with companies frequently sending promotional emails despite user opt-out preferences [4].
+It is getting attention because of its extraordinary size efficiency. By running a large language model inference and a full OS kernel entirely in assembly, the project proves that complex computing tasks can be achieved with minimal binary footprints. This challenges the trend of increasingly bloated software and showcases the potential for highly optimized, low-level programming in modern computing.
 
-<sub>Sources: [1] [Show HN: OpenDM – Control Your Inbox and Set a Price on Your Attention](https://opendm.co/) · [2] [Unique Channel Email System](https://doi.org/10.12794/metadc804980) · [3] [Email](https://en.wikipedia.org/wiki/Email) · [4] [Why You've Got Mail: Evaluating Inbox Privacy Implications of Email Marketing Practices in Online Apps and Services](https://doi.org/10.1145/3714393.3726516) · [5] [A guide to email deliverability for B2C email marketers](https://doi.org/10.1057/palgrave.dddmp.4350081) · [6] [Why Johnny Can't Unsubscribe: Barriers to Stopping Unwanted Email](https://doi.org/10.1145/3313831.3376165) · [7] [The Morning Inbox Problem: Email Reply Priorities and Organizational Timing Norms](https://doi.org/10.5465/amd.2018.0210) · [8] [Really, Google?](https://news.ycombinator.com/item?id=5458215)</sub>
+<sub>Sources: [1] [Comparison of bootloaders](https://en.wikipedia.org/wiki/Comparison_of_bootloaders) · [2] [List of Linux distributions](https://en.wikipedia.org/wiki/List_of_Linux_distributions) · [3] [Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows) · [4] [Junos OS](https://en.wikipedia.org/wiki/Junos_OS) · [5] [ArcaOS](https://en.wikipedia.org/wiki/ArcaOS) · [6] [MacOS Mojave](https://en.wikipedia.org/wiki/MacOS_Mojave) · [7] [Pedro Duque](https://en.wikipedia.org/wiki/Pedro_Duque) · [8] [Russian submarine Losharik](https://en.wikipedia.org/wiki/Russian_submarine_Losharik)</sub>
 

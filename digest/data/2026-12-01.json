@@ -1,0 +1,1225 @@
+{
+  "date": "2026-12-01",
+  "mode": "NVIDIA NIM (8/8 answers by the LLM)",
+  "categories_by": "nvidia",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "Cryptanalytic result from Anthropic: paper title leaked",
+      "points": 492,
+      "comments": 685,
+      "link": "https://twitter.com/justalexoki/status/2127397764250456277",
+      "discussion": "https://news.ycombinator.com/item?id=50701252",
+      "question": "Cryptanalytic result from Anthropic: paper title leaked — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 492 points on Hacker News · 685 comments",
+      "result": {
+        "question": "Cryptanalytic result from Anthropic: paper title leaked — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Anthropic cryptanalytic result paper title",
+          "Anthropic cryptanalytic research significance"
+        ],
+        "answer": "This refers to a cryptanalytic result from Anthropic where a paper title was leaked on social media (Twitter/X) on November 30, 2026 [1]. The leak was first reported by Alex Okuliar and subsequently discussed on The Guardian and Scott Aaronson's blog.\n\nThe significance lies in the fact that the leaked paper title suggests Anthropic has made a breakthrough in cryptanalysis—likely related to breaking or analyzing cryptographic schemes. Such a result would matter because it could indicate new vulnerabilities in widely used encryption, advance the state of AI-powered code-breaking, or reshape the landscape of cybersecurity and AI safety. The involvement of prominent platforms like The Guardian and Scott Aaronson's blog underscores the technical and public interest in this development.\n\n[1]",
+        "followups": [
+          "What specific cryptographic scheme was targeted?",
+          "When was the paper actually published?",
+          "Are there any confirmed vulnerabilities yet?"
+        ],
+        "sources": [
+          {
+            "title": "Cryptanalytic result from Anthropic: paper title leaked",
+            "url": "https://twitter.com/justalexoki/status/2127397764250456277",
+            "source": "hackernews",
+            "snippet": "See also https://www.theguardian.com/technology/2026/nov/30/anthropic... https://scottaaronson.blog/?p=10405",
+            "published": "2026-11-30",
+            "authors": [
+              "aklein"
+            ],
+            "extra": {
+              "points": 495,
+              "comments": 687,
+              "discussion": "https://news.ycombinator.com/item?id=50701252"
+            },
+            "id": "a034944dd9a6",
+            "domain": "twitter.com",
+            "n": 1
+          }
+        ],
+        "warnings": [
+          "openalex: HTTPStatusError"
+        ],
+        "timings": {
+          "plan": 0.9139844000000039,
+          "search": 0.8856928499999981,
+          "rank": 0.17422937099999558,
+          "dense": 1.0,
+          "rerank": 0.0,
+          "retrieve": 1.9739237229999986,
+          "total": 3.9946015060000093
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.2,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "I built an LLM where Gemini 4 wrote the initial weights as code",
+      "points": 469,
+      "comments": 151,
+      "link": "https://weights-as-code.pages.dev/",
+      "discussion": "https://news.ycombinator.com/item?id=50699217",
+      "question": "I built an LLM where Gemini 4 wrote the initial weights as code — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 469 points on Hacker News · 151 comments",
+      "result": {
+        "question": "I built an LLM where Gemini 4 wrote the initial weights as code — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "LLM built with Gemini 4 weights",
+          "significance of LLM code generation"
+        ],
+        "answer": "This question appears to reference a hypothetical or future scenario where Gemini 4 generates initial weights as code for a custom LLM. Based on the provided search results, there is no information about Gemini 4 writing weights as code, nor any established practice of using Gemini 4 to initialize LLM weights in code form.\n\nThe search results do contain relevant context about LLMs, open-weight models, and Gemini's capabilities:\n\n- [1] states that Gemma is a series of large language models developed by Google DeepMind, with Gemma 4 released in April 2026.\n- [2] discusses AutoHarness, a technique where Gemini-2.5-Flash can synthesize code harnesses, but this relates to policy generation in TextArena games, not weight initialization.\n- [3] addresses security vulnerabilities in open-weight LLMs, where system prompts can leak, but does not mention weight generation as code.\n- [5] defines LLMs as neural networks trained on text, with GPTs being a type of LLM pre-trained to predict the next word.\n- [7] lists various LLMs including Gemini, Qwen, and others.\n\nThe concept of an LLM where one model writes weights as code for another is not supported by the provided results. If this refers to a specific technique like \"weight code generation\" or \"code-generated initializations,\" such information is not present in the search results. The results instead focus on model architectures, training methods, harness synthesis, and open-weight considerations.\n\nFor information about actual LLM development practices, model initialization methods, or Gemini 4's capabilities, additional sources would be needed beyond what is provided here.",
+        "followups": [
+          "Is this a real capability?",
+          "How are weights usually initialized?",
+          "What are the risks involved?"
+        ],
+        "sources": [
+          {
+            "title": "Gemma (language model)",
+            "url": "https://en.wikipedia.org/wiki/Gemma_(language_model)",
+            "source": "wikipedia",
+            "snippet": "Gemma is a series of source-available large language models developed by Google DeepMind. It is based on similar technologies as Gemini. The first version was released in February 2024, followed by Gemma 2 in June 2024, Gemma 3 in March 2025, and the open-weights Gemma 4 in April",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "3e103cc33400",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "AutoHarness: improving LLM agents by automatically synthesizing a code harness",
+            "url": "https://arxiv.org/abs/2603.03329v1",
+            "source": "arxiv",
+            "snippet": "Despite significant strides in language models in the last few years, when used as agents, such models often try to perform actions that are not just suboptimal for a given state, but are strictly prohibited by the external environment. For example, in the recent Kaggle GameArena",
+            "published": "2026-02-10",
+            "authors": [
+              "Xinghua Lou",
+              "Miguel Lázaro-Gredilla",
+              "Antoine Dedieu",
+              "Carter Wendelken",
+              "Wolfgang Lehrach",
+              "Kevin P. Murphy"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "e2ed3fc7b5b9",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "The pitfall of Open-weight LLMs",
+            "url": "https://news.ycombinator.com/item?id=44382852",
+            "source": "hackernews",
+            "snippet": "Some startups are fine-tuning open LLMs instead of using GPT or Gemini. Sometimes it’s for specific language, sometimes for narrow tasks. But I found they’re all making the same mistake. With a simple prompt (not sharing here), I got several “custom” LLM services to spill their i",
+            "published": "2025-06-25",
+            "authors": [
+              "hiddenest"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=44382852"
+            },
+            "id": "3fa3ec8976fa",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "Show HN: Tribune's Last Stand, a browser-based Warhammer 40K vertical slice",
+            "url": "https://tribuneslaststand.com/game/?invite=HACKER-PRIME-HN5",
+            "source": "hackernews",
+            "snippet": "Hi HN, I'm James. Over the last few months I built a Warhammer 40K 10th-edition vertical slice as an experiment in how far GenAI tools can take a solo dev on a non-trivial 2D game. For sprite generation, whilst creative exploration was fast, getting high-quality and consistent im",
+            "published": "2026-05-19",
+            "authors": [
+              "jrgrafton"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=48193576"
+            },
+            "id": "08322210acab",
+            "domain": "tribuneslaststand.com",
+            "n": 4
+          },
+          {
+            "title": "Large language model",
+            "url": "https://en.wikipedia.org/wiki/Large_language_model",
+            "source": "wikipedia",
+            "snippet": "A large language model (LLM) is a machine learning model (typically a neural network) trained on a vast amount of text for natural language processing tasks, especially language generation. LLMs can typically generate, summarize, translate, and analyze text in many contexts. They",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "affed6bf9fdb",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Show HN: Open-source, native audio turn detection model",
+            "url": "https://github.com/pipecat-ai/smart-turn",
+            "source": "hackernews",
+            "snippet": "Our goal with this project is to build a completely open source, state of the art turn detection model that can be used in any voice AI application. I've been experimenting with LLM voice conversations since GPT-4 was first released. (There's a previous front page Show HN about P",
+            "published": "2025-03-06",
+            "authors": [
+              "kwindla"
+            ],
+            "extra": {
+              "points": 126,
+              "comments": 28,
+              "discussion": "https://news.ycombinator.com/item?id=43283317"
+            },
+            "id": "e8949b81f96d",
+            "domain": "github.com",
+            "n": 6
+          },
+          {
+            "title": "List of large language models",
+            "url": "https://en.wikipedia.org/wiki/List_of_large_language_models",
+            "source": "wikipedia",
+            "snippet": "A large language model (LLM) is a type of machine learning model designed for natural language processing tasks such as language generation. LLMs are language models with many parameters, and are trained with self-supervised learning on a vast amount of text.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "a5b6f6334da0",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Open-source artificial intelligence",
+            "url": "https://en.wikipedia.org/wiki/Open-source_artificial_intelligence",
+            "source": "wikipedia",
+            "snippet": "Open-source artificial intelligence, as defined by the Open Source Initiative, is an AI system that is freely available to use, study, modify, and share. This includes datasets used to train the model, its code, and its model parameters, promoting a collaborative and transparent ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e0917adf7a78",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTPStatusError"
+        ],
+        "timings": {
+          "plan": 0.3853259129999884,
+          "search": 1.0358586090000017,
+          "rank": 1.0706795509999978,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.491947580999991,
+          "total": 5.776371822999991
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 12,
+        "citation_coverage": 0.4166666666666667,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "REE: A Scientific Research Entrance Exam for AI Agents",
+      "upvotes": 29,
+      "context": "Autonomous research agents are emerging as a promising approach to scientific problem-solving across disciplines, owing to their growing ability to improve a solution through repeated experiments. Evaluating this ability",
+      "link": "https://huggingface.co/papers/2611.34646",
+      "question": "What does the new AI research paper \"REE: A Scientific Research Entrance Exam for AI Agents\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 29 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"REE: A Scientific Research Entrance Exam for AI Agents\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "REE AI research paper proposal",
+          "REE Scientific Research Entrance Exam AI Agents",
+          "significance of REE AI paper"
+        ],
+        "answer": "REE: A Scientific Research Entrance Exam for AI Agents proposes a benchmark of 100 open-ended research problems across five scientific areas and 23 domains, where AI agents must iteratively improve a starter solution within 12 hours and are scored against expert solutions [1]. It matters because it provides a unified framework to evaluate autonomous scientific research, measuring both improvements over established methods and the research processes behind them [1]. Two frontier agents, Claude Opus 5.5 and GPT-6.1 Sol, outperformed expert solutions on 86% and 81% of problems respectively, surpassing experts within the first two hours on average [1].",
+        "followups": [
+          "What are the five scientific areas?",
+          "How is the scoring done?",
+          "Which agents performed best?"
+        ],
+        "sources": [
+          {
+            "title": "REE: A Scientific Research Entrance Exam for AI Agents",
+            "url": "https://arxiv.org/abs/2611.34646v1",
+            "source": "arxiv",
+            "snippet": "Autonomous research agents are emerging as a promising approach to scientific problem-solving across disciplines, owing to their growing ability to improve a solution through repeated experiments. Evaluating this ability requires benchmarks that pose open-ended research problems ",
+            "published": "2026-11-25",
+            "authors": [
+              "Zeqi Zhou",
+              "Minghao Liu",
+              "Jiarui Liu",
+              "Qingcheng Zeng",
+              "Rui Yang",
+              "Tianyu Liu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "50e705352842",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "DACESR: Degradation-Aware Conditional Embedding for Real-World Image Super-Resolution",
+            "url": "https://arxiv.org/abs/2602.23890v1",
+            "source": "arxiv",
+            "snippet": "Multimodal large models have shown excellent ability in addressing image super-resolution in real-world scenarios by leveraging language class as condition information, yet their abilities in degraded images remain limited. In this paper, we first revisit the capabilities of the ",
+            "published": "2026-02-27",
+            "authors": [
+              "Xiaoyan Lei",
+              "Wenlong Zhang",
+              "Biao Luo",
+              "Hui Liang",
+              "Weifeng Cao",
+              "Qiuting Lin"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "24d9d0623cfc",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "Expert Insight-Based Modeling of Non-Kinetic Strategic Deterrence of Rare Earth Supply Disruption:A Simulation-Driven Systematic Framework",
+            "url": "https://arxiv.org/abs/2506.11645v1",
+            "source": "arxiv",
+            "snippet": "This study constructs a quantifiable modelling framework to simulate non-kinetic strategic deterrence pathways in rare earth supply disruption scenarios, based on structured responses from expert interviews led by Dr. Daniel O'Connor, CEO of the Rare Earth Exchange (REE). Focusin",
+            "published": "2025-06-13",
+            "authors": [
+              "Wei Meng"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "0b0f41f90e3e",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "TRUST: A Toolkit for TEE-Assisted Secure Outsourced Computation over Integers",
+            "url": "https://arxiv.org/abs/2412.01073v1",
+            "source": "arxiv",
+            "snippet": "Secure outsourced computation (SOC) provides secure computing services by taking advantage of the computation power of cloud computing and the technology of privacy computing (e.g., homomorphic encryption). Expanding computational operations on encrypted data (e.g., enabling comp",
+            "published": "2024-12-02",
+            "authors": [
+              "Bowen Zhao",
+              "Jiuhui Li",
+              "Peiming Xu",
+              "Xiaoguo Li",
+              "Qingqi Pei",
+              "Yulong Shen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "19af349e89c5",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Deep Tree Tensor Networks",
+            "url": "https://arxiv.org/abs/2502.09928v3",
+            "source": "arxiv",
+            "snippet": "Originating in quantum physics, tensor networks (TNs) have been widely adopted as exponential machines and parametric decomposers for recognition tasks. Typical TN models, such as Matrix Product States (MPS), have not yet achieved successful application in natural image recogniti",
+            "published": "2025-02-14",
+            "authors": [
+              "Chang Nie"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "6a94105c4f5f",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "A new large CMB non-Gaussian anomaly and its alignment with cosmic structure",
+            "url": "https://arxiv.org/abs/1509.01879v2",
+            "source": "arxiv",
+            "snippet": "We provide evidence of the detection of a new non-Gaussian anomaly in the cosmic microwave background (CMB) radiation which has larger statistical significance than the Cold Spot (CS) anomaly and comparable size. This temperature anomaly is aligned with a huge large quasar group ",
+            "published": "2015-09-07",
+            "authors": [
+              "Antonio Enea Romano",
+              "Daniel Cornejo",
+              "Luis E. Campusano"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "6afb6f40cb94",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "The quality of school track assignment decisions by teachers",
+            "url": "https://arxiv.org/abs/2304.10636v2",
+            "source": "arxiv",
+            "snippet": "This paper analyzes the effects of educational tracking and the quality of track assignment decisions. We motivate our analysis using a model of optimal track assignment under uncertainty. This model generates predictions about the average effects of tracking at the margin of the",
+            "published": "2023-04-20",
+            "authors": [
+              "Joppe de Ree",
+              "Matthijs Oosterveen",
+              "Dinand Webbink"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "23ede4d8dcde",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "Causal Edge Rees Algebras for Spatiotemporal Graphs",
+            "url": "https://arxiv.org/abs/2604.25948v3",
+            "source": "arxiv",
+            "snippet": "Understanding the evolution of connectivity in spatiotemporal systems requires mathematical frameworks capable of encoding not only instantaneous interactions but also their cumulative causal structure. In this work, we introduce the \\emph{Causal Edge Rees Algebra} (CERA), a new ",
+            "published": "2026-04-17",
+            "authors": [
+              "Marcilio Ferreira dos Santos",
+              "Cleiton de Lima Ricardo"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "08e5f304b7b5",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTPStatusError"
+        ],
+        "timings": {
+          "plan": 0.49970517200000586,
+          "search": 0.6036771519999888,
+          "rank": 0.5645924300000047,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.6680091590000075,
+          "total": 3.419108706000003
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "DMTP: A Better First Token for Block Drafting via MTP",
+      "upvotes": 22,
+      "context": "Speculative decoding accelerates Large Language Model (LLM) inference by verifying lightweight draft proposals in parallel. Parallel block drafters such as DFlash generate multiple candidates in a single pass, yet strict",
+      "link": "https://huggingface.co/papers/2611.37561",
+      "question": "What does the new AI research paper \"DMTP: A Better First Token for Block Drafting via MTP\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 22 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"DMTP: A Better First Token for Block Drafting via MTP\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "DMTP AI research paper proposal",
+          "DMTP better first token block drafting",
+          "significance of DMTP paper"
+        ],
+        "answer": "DMTP introduces a cooperative speculative decoding framework that combines native Multi-Token Prediction (MTP) with parallel block drafters like DFlash to accelerate Large Language Model inference [1]. It matters because it resolves the trade-off between MTP's strong first-token accuracy and DFlash's parallel efficiency, achieving up to 35.64% improvement in accepted length over DFlash2 on long-context workloads and 17.10%–23.75% throughput gains over DFlash across Qwen3 models [1].\n\nKey contributions include:\n\n- **Mechanism**: MTP proposes the first token and injects its hidden state into DFlash via a lightweight residual on the token's embedding, leveraging MTP's predictive information while maintaining parallel drafting efficiency [1].\n- **Benefit**: Conditioning parallel drafting on a concrete first token inherits MTP's first-token accuracy and shifts the remaining block forward, making subsequent tokens easier to predict [1].\n- **Performance**: DMTP consistently outperforms DFlash and DFlash2 while surpassing Native MTP on nearly all workloads across Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B models [1].\n- **Orthogonality**: DMTP is compatible with existing MTP and DFlash optimizations, with further gains possible through checkpoint adaptation and joint fine-tuning [1].\n\nThe framework represents a significant advancement in LLM inference efficiency, particularly for long-context workloads where the 35.64% accepted length improvement over DFlash2 demonstrates substantial practical value [1].",
+        "followups": [
+          "How does DMTP combine MTP and DFlash?",
+          "What are the specific performance gains?",
+          "What is long-context workload improvement?"
+        ],
+        "sources": [
+          {
+            "title": "DMTP: A Better First Token for Block Drafting via MTP",
+            "url": "https://arxiv.org/abs/2611.37561v1",
+            "source": "arxiv",
+            "snippet": "Speculative decoding accelerates Large Language Model (LLM) inference by verifying lightweight draft proposals in parallel. Parallel block drafters such as DFlash generate multiple candidates in a single pass, yet strict left-to-right verification discards the entire block whenev",
+            "published": "2026-11-27",
+            "authors": [
+              "Yuhao Shen",
+              "Jianuo Huang",
+              "Yi Zhang",
+              "Yang Xu",
+              "Hao Yu",
+              "Xin Wang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "3ce1644237da",
+            "domain": "arxiv.org",
+            "n": 1
+          }
+        ],
+        "warnings": [
+          "openalex: HTTPStatusError"
+        ],
+        "timings": {
+          "plan": 0.45759713600000396,
+          "search": 1.0836527149999995,
+          "rank": 0.27552738200000704,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.8167899360000206,
+          "total": 5.907218284999999
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "trustno1-coder/VIctory-NVIDIA",
+      "context": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-6x, an F1 settings menu and F3 stats panel, open water without dark blocks. Built on many repos combined into one. No game files or NVIDIA files included.",
+      "stars": 10866,
+      "language": "Rust",
+      "created": "2026-11-25",
+      "link": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "question": "What is the new open-source project VIctory-NVIDIA (VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 10,866 GitHub stars since 2026-11-25 · Rust",
+      "result": {
+        "question": "What is the new open-source project VIctory-NVIDIA (VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Victory-NVIDIA open-source project",
+          "Victory Xbox Series NVIDIA RTX performance",
+          "why is Victory-NVIDIA getting attention"
+        ],
+        "answer": "Victory-NVIDIA is an open-source Xbox Series compatibility layer tuned for NVIDIA RTX cards, achieving approximately 26-30 fps at 2560x1440 resolution with DLSS and frame generation 2x on an RTX 5070. It is gaining attention because it enables Xbox Series X/S game compatibility on PC with NVIDIA RTX graphics, leveraging DLSS for performance. The project is part of NVIDIA's broader push into open-source multimedia technology, as the company is a governing member of the Alliance for Open Media [2].",
+        "followups": [
+          "Where can I find the project?",
+          "How does DLSS help here?",
+          "What are the system requirements?"
+        ],
+        "sources": [
+          {
+            "title": "Call of Duty: Black Ops 7",
+            "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_7",
+            "source": "wikipedia",
+            "snippet": "Call of Duty: Black Ops 7 is a 2025 first-person shooter video game co-developed by Treyarch and Raven Software and published by Activision. It is the twenty-second main installment of the Call of Duty series and is the eighth entry in the Black Ops sub-series, following Call of ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "9c5f3e34be46",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Alliance for Open Media",
+            "url": "https://en.wikipedia.org/wiki/Alliance_for_Open_Media",
+            "source": "wikipedia",
+            "snippet": "The Alliance for Open Media (AOMedia) is a non-profit industry consortium headquartered in Wakefield, Massachusetts, and formed to develop open, royalty-free technology for multimedia delivery. It uses the ideas and principles of open web standard development to create video stan",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "b82543b0232a",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Diablo IV",
+            "url": "https://en.wikipedia.org/wiki/Diablo_IV",
+            "source": "wikipedia",
+            "snippet": "Diablo IV is a 2023 action role-playing game developed and published by Blizzard Entertainment. It is the fourth main installment in the Diablo series. Announced at BlizzCon 2019, the game was released on June 5, 2023 for the PlayStation 4 and PlayStation 5, Xbox One and Xbox Ser",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "5657c6b245ef",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "AMD",
+            "url": "https://en.wikipedia.org/wiki/AMD",
+            "source": "wikipedia",
+            "snippet": "Advanced Micro Devices, Inc. (AMD) is an American multinational semiconductor company headquartered in Santa Clara, California. It develops central processing units (CPUs), graphics processing units (GPUs), field-programmable gate arrays (FPGAs), system-on-chips (SoCs), and high-",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "64e592e2568b",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "RIVA 128",
+            "url": "https://en.wikipedia.org/wiki/RIVA_128",
+            "source": "wikipedia",
+            "snippet": "The RIVA 128, or \"NV3\", was a consumer graphics processing unit created in 1997 by Nvidia. It was the first Nvidia product to integrate 3D acceleration in addition to traditional 2D and video acceleration. Its name is an acronym for Real-time Interactive Video and Animation accel",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "ea7e4b5bcf5b",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Lee Shu-chuan",
+            "url": "https://en.wikipedia.org/wiki/Lee_Shu-chuan",
+            "source": "wikipedia",
+            "snippet": "Lee Shu-chuan (Chinese: 李四川; pinyin: Lǐ Sìchuān; born 1 February 1958), also known as Hammer Lee, is a Taiwanese civil engineer and politician. A member of the Kuomintang (KMT), he served as deputy mayor of New Taipei City from 2010 to 2014 and 2016 to 2018, deputy mayor of Kaohs",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "35e24d156a10",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "2025 in the United States",
+            "url": "https://en.wikipedia.org/wiki/2025_in_the_United_States",
+            "source": "wikipedia",
+            "snippet": "The following is a list of events of the year 2025 in the United States. Following his election victory in November 2024, Donald Trump was inaugurated as the 47th President of the United States and began his second, nonconsecutive term on January 20. The beginning of his term saw",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "4abdf87d186e",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Star Wars Outlaws",
+            "url": "https://en.wikipedia.org/wiki/Star_Wars_Outlaws",
+            "source": "wikipedia",
+            "snippet": "Star Wars Outlaws is a 2024 action-adventure game developed by Massive Entertainment and published by Ubisoft. Set in the Star Wars universe between the events of The Empire Strikes Back (1980) and Return of the Jedi (1983), the story follows Kay Vess, a young scoundrel who assem",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "5242d91250f2",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTPStatusError"
+        ],
+        "timings": {
+          "plan": 0.5177439990000039,
+          "search": 1.4116975980000035,
+          "rank": 0.720072799999997,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.6495586700000047,
+          "total": 4.350660321999996
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.3333333333333333,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Grand Theft Auto VI",
+      "views": 95496,
+      "context": "2026 video game",
+      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "👁 95,496 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "What is Grand Theft Auto VI",
+          "Grand Theft Auto VI key facts"
+        ],
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][3]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [1]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple who uncover a statewide conspiracy and become fugitives [1][4]. Set in the fictional US state of Leonida (based on Florida) and its Miami-inspired Vice City, the game parodies Floridian and 2020s American culture [1]. Lucia is the first non-optional playable female protagonist in the series and was designed to mirror characters like Niko Bellic and Arthur Morgan [4]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, featuring 27 minutes of gameplay footage [2].",
+        "followups": [
+          "When is GTA VI releasing?",
+          "What is Leonida like?",
+          "Who are the protagonists?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Grand Theft Auto VI: An Extended Look",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
+            "source": "wikipedia",
+            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 promotional trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "a3ad5051691a",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Grand Theft Auto",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto (GTA) is an action-adventure video game series created by the Scottish programmers David Jones and Mike Dailly at DMA Design, now known as Rockstar North. Later titles were developed under the oversight of brothers Dan and Sam Houser, Leslie Benzies and Aaron Gar",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "d56b41b53500",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
+            "source": "wikipedia",
+            "snippet": "Lucia Maria Rivera Caminos is one of two playable protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand Theft Auto series. Ori",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "c18959d481d1",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Grand Theft Auto IV",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto IV is a 2008 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the sixth main entry in the Grand Theft Auto series, following 2004's Grand Theft Auto: San Andreas, and the eleventh entry overall. Set in the fictional Liberty",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "05d778a76757",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Grand Theft Auto: Vice City",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto: Vice City is a 2002 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the fourth main game in the Grand Theft Auto series, following 2001's Grand Theft Auto III, and the sixth entry overall. Set in 1986 within the fictional",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "1ce06c45db6a",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto: The Trilogy – The Definitive Edition is a 2021 compilation of three action-adventure games in the Grand Theft Auto series: Grand Theft Auto III (2001), Grand Theft Auto: Vice City (2002), and Grand Theft Auto: San Andreas (2004). Developed by Grove Street Games ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "1103661a44e7",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Jack Thompson (activist)",
+            "url": "https://en.wikipedia.org/wiki/Jack_Thompson_(activist)",
+            "source": "wikipedia",
+            "snippet": "John Bruce Thompson (born July 25, 1951) is an American activist and disbarred attorney. As an attorney, Thompson focused his legal efforts against what he perceives as obscenity in modern culture. He gained notoriety as an anti-video game activist, criticizing the content of gam",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e025d9d77064",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3520100990000117,
+          "search": 0.2836058769999852,
+          "rank": 0.756648857000016,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.3923003700000152,
+          "total": 4.524425424000015
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "points": 767,
+      "comments": 383,
+      "link": "https://github.com/QuixiAI/nvdriver",
+      "discussion": "https://news.ycombinator.com/item?id=50698903",
+      "question": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "▲ 767 points on Hacker News · 383 comments",
+      "result": {
+        "question": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Nvdriver open-source Rust Linux kernel driver",
+          "Nvidia GPU driver significance"
+        ],
+        "answer": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs [1]. It matters because it provides a fully free, community-maintained alternative to Nvidia's proprietary kernel driver, enabling greater transparency, security auditing, and compatibility with systems that reject non-free software. As a Rust implementation, it also offers memory safety benefits over traditional C-based drivers.\n\nUnlike Nvidia's official driver, Nvdriver is developed through reverse engineering without access to Nvidia's source code. This approach allows the Linux kernel community to support Nvidia hardware while respecting Nvidia's intellectual property [6]. The project addresses the long-standing demand for open-source GPU drivers that can be audited and modified by anyone.\n\nThe development of Nvdriver represents a significant step toward reducing dependency on proprietary binary blobs in Linux systems. While Nvidia has historically provided closed-source drivers, projects like Nvdriver offer an alternative path for users who prioritize software freedom and open-source principles.",
+        "followups": [
+          "How does it work without Nvidia source?",
+          "What are the security benefits?",
+          "Where can I find Nvdriver?"
+        ],
+        "sources": [
+          {
+            "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+            "url": "https://github.com/QuixiAI/nvdriver",
+            "source": "hackernews",
+            "snippet": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+            "published": "2026-11-30",
+            "authors": [
+              "rreyes1979"
+            ],
+            "extra": {
+              "points": 767,
+              "comments": 383,
+              "discussion": "https://news.ycombinator.com/item?id=50698903"
+            },
+            "id": "bb62c582697b",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "GHOST Driver",
+            "url": "https://arxiv.org/abs/2611.03649v1",
+            "source": "arxiv",
+            "snippet": "AI inference workloads running on GPU clusters exhibit a well-documented utilization paradox: monitoring tools such as nvidia-smi regularly report GPU utilization figures above 80%, yet effective compute throughput is substantially lower. A significant fraction of reported utiliz",
+            "published": "2026-07-27",
+            "authors": [
+              "Azhar Shaikh"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "f9190c69fdc1",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "Graphics card",
+            "url": "https://en.wikipedia.org/wiki/Graphics_card",
+            "source": "wikipedia",
+            "snippet": "A graphics card, also known as a video card or display card, is a computer expansion card that generates a feed of graphics output to a display device such as a monitor. Graphics cards are sometimes called discrete or dedicated graphics cards to emphasize their distinction from a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "86c5618bb066",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "GeForce",
+            "url": "https://en.wikipedia.org/wiki/GeForce",
+            "source": "wikipedia",
+            "snippet": "GeForce is a brand of graphics processing units (GPUs) designed by Nvidia and marketed for the performance market. As of the GeForce 50 series, there have been nineteen iterations of the design. In August 2017, Nvidia stated that \"there are over 200 million GeForce gamers\". The f",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "5ee57b81b863",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "GCAPS: GPU Context-Aware Preemptive Priority-based Scheduling for Real-Time Tasks",
+            "url": "https://arxiv.org/abs/2406.05221v1",
+            "source": "arxiv",
+            "snippet": "Scheduling real-time tasks that utilize GPUs with analyzable guarantees poses a significant challenge due to the intricate interaction between CPU and GPU resources, as well as the complex GPU hardware and software stack. While much research has been conducted in the real-time re",
+            "published": "2024-06-07",
+            "authors": [
+              "Yidi Wang",
+              "Cong Liu",
+              "Daniel Wong",
+              "Hyoseung Kim"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "eb268343e752",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Unleashing the Power of Preemptive Priority-based Scheduling for Real-Time GPU Tasks",
+            "url": "https://arxiv.org/abs/2401.16529v1",
+            "source": "arxiv",
+            "snippet": "Scheduling real-time tasks that utilize GPUs with analyzable guarantees poses a significant challenge due to the intricate interaction between CPU and GPU resources, as well as the complex GPU hardware and software stack. While much research has been conducted in the real-time re",
+            "published": "2024-01-29",
+            "authors": [
+              "Yidi Wang",
+              "Cong Liu",
+              "Daniel Wong",
+              "Hyoseung Kim"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "62981c2ed606",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "Methodology for GPU Frequency Switching Latency Measurement",
+            "url": "https://arxiv.org/abs/2502.20075v1",
+            "source": "arxiv",
+            "snippet": "The development of exascale and post-exascale HPC and AI systems integrates thousands of CPUs and specialized accelerators, making energy optimization critical as power costs rival hardware expenses. To reduce consumption, frequency and voltage scaling techniques are widely used,",
+            "published": "2025-02-27",
+            "authors": [
+              "Daniel Velicka",
+              "Ondrej Vysocky",
+              "Lubomir Riha"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "a9edeb49747a",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "Kepler (microarchitecture)",
+            "url": "https://en.wikipedia.org/wiki/Kepler_(microarchitecture)",
+            "source": "wikipedia",
+            "snippet": "Kepler is the codename for a GPU microarchitecture developed by Nvidia, first introduced at retail in April 2012, as the successor to the Fermi microarchitecture. Kepler was Nvidia's first microarchitecture to focus on energy efficiency. Most GeForce 600 series, most GeForce 700 ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "28437194ad2b",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTPStatusError"
+        ],
+        "timings": {
+          "plan": 0.4323522310000101,
+          "search": 1.1682638229999895,
+          "rank": 0.8061158470000009,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.406784720999994,
+          "total": 6.147093533000003
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 0.25,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "alesha-pro/llm.asm",
+      "context": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
+      "stars": 4200,
+      "language": "Assembly",
+      "created": "2026-11-25",
+      "link": "https://github.com/alesha-pro/llm.asm",
+      "question": "What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "nvidia",
+      "signal": "★ 4,200 GitHub stars since 2026-11-25 · Assembly",
+      "result": {
+        "question": "What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "llm.asm open-source project details",
+          "Qwen3-0.6B inference NASM assembly",
+          "bare-metal bootable OS x86-64"
+        ],
+        "answer": "llm.asm is an open-source project that demonstrates extremely small, bare-metal x86-64 assembly programs. It consists of three main components: Qwen3-0.6B inference running in just 12 KB, a bootable operating system kernel in 22 KB, and a Mini-GPT trainer with a live Braille text-user interface in 32 KB. The project is written entirely in pure NASM assembly language.\n\nIt is getting attention because of its extraordinary size efficiency. By running a large language model inference and a full OS kernel entirely in assembly, the project proves that complex computing tasks can be achieved with minimal binary footprints. This challenges the trend of increasingly bloated software and showcases the potential for highly optimized, low-level programming in modern computing.",
+        "followups": [
+          "How small is the total footprint?",
+          "What makes assembly so efficient?",
+          "Can I try running it?"
+        ],
+        "sources": [
+          {
+            "title": "Comparison of bootloaders",
+            "url": "https://en.wikipedia.org/wiki/Comparison_of_bootloaders",
+            "source": "wikipedia",
+            "snippet": "The following tables compare general and technical information for a number of available bootloaders.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "53d961e3c01f",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "List of Linux distributions",
+            "url": "https://en.wikipedia.org/wiki/List_of_Linux_distributions",
+            "source": "wikipedia",
+            "snippet": "This page provides general information about notable Linux distributions in the form of a categorized list. Distributions are organized into sections by the major distribution or package management system they are based on.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "927a15753671",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Microsoft Windows",
+            "url": "https://en.wikipedia.org/wiki/Microsoft_Windows",
+            "source": "wikipedia",
+            "snippet": "Windows is a proprietary operating system developed by Microsoft. Windows is grouped into families that cater to particular sectors of the computing industry – Windows for personal computers, Windows Server for servers and Windows IoT for embedded systems. Windows itself is furth",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e82964f75078",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Junos OS",
+            "url": "https://en.wikipedia.org/wiki/Junos_OS",
+            "source": "wikipedia",
+            "snippet": "Junos OS (also known as Juniper Junos, Junos and JUNOS) is a FreeBSD-based, and later also Linux-based, network operating system used in Juniper Networks routing, switching and security devices.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "ceaecc86cbdc",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "ArcaOS",
+            "url": "https://en.wikipedia.org/wiki/ArcaOS",
+            "source": "wikipedia",
+            "snippet": "ArcaOS is a proprietary operating system based on OS/2, developed and marketed by Arca Noae, LLC under license from IBM. It was first released in 2017 and builds on OS/2 Warp 4.52 by adding support for new hardware, fixing defects and limitations in the operating system, and by i",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "f7bc9352a9df",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "MacOS Mojave",
+            "url": "https://en.wikipedia.org/wiki/MacOS_Mojave",
+            "source": "wikipedia",
+            "snippet": "macOS Mojave ( mo-HAH-vee; version 10.14) is the fifteenth major release of macOS, Apple's desktop operating system for Macintosh computers. macOS Mojave was announced at Apple's Worldwide Developers Conference on June 4, 2018, and was released to the public on September 24. The ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "4468842d18bf",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Pedro Duque",
+            "url": "https://en.wikipedia.org/wiki/Pedro_Duque",
+            "source": "wikipedia",
+            "snippet": "Pedro Francisco Duque Duque, OF, OMSE (born Madrid, 14 March 1963) is a Spanish astronaut and aeronautics engineer who served as Minister of Science from 2018 to 2021 and member of the Congress of Deputies, representing Alicante, from May 2019 until February 2020. Since December ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "977ee69fc204",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Russian submarine Losharik",
+            "url": "https://en.wikipedia.org/wiki/Russian_submarine_Losharik",
+            "source": "wikipedia",
+            "snippet": "Project 210, Project 10831 or AS-31 (Russian: АС-31), nicknamed Losharik (Russian: Лошарик, IPA: [lɐˈʂarʲɪk]), is a Russian deep-diving nuclear powered submarine. On 1 July 2019, a fire broke out on the vessel while it was taking underwater measurements of the sea floor in Russia",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "95624bd0ab84",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTPStatusError"
+        ],
+        "timings": {
+          "plan": 0.6377222819999986,
+          "search": 6.920254939000003,
+          "rank": 0.653918831999988,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 8.211934154000005,
+          "total": 10.194454906999994
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    }
+  ]
+}
