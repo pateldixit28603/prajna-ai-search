@@ -6,41 +6,34 @@ _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wi
 
 ### Cryptanalytic result from Anthropic: paper title leaked — what is this about and why does it matter?
 
-<sub>▲ 492 points on Hacker News · 685 comments</sub>
+<sub>▲ 501 points on Hacker News · 697 comments</sub>
 
-This refers to a cryptanalytic result from Anthropic where a paper title was leaked on social media (Twitter/X) on November 30, 2026 [1]. The leak was first reported by Alex Okuliar and subsequently discussed on The Guardian and Scott Aaronson's blog.
-
-The significance lies in the fact that the leaked paper title suggests Anthropic has made a breakthrough in cryptanalysis—likely related to breaking or analyzing cryptographic schemes. Such a result would matter because it could indicate new vulnerabilities in widely used encryption, advance the state of AI-powered code-breaking, or reshape the landscape of cybersecurity and AI safety. The involvement of prominent platforms like The Guardian and Scott Aaronson's blog underscores the technical and public interest in this development.
-
-[1]
+A cryptanalytic result from Anthropic has had its paper title leaked, as reported on Hacker News (2026-11-30) and referenced in a Twitter post and Scott Aaronson's blog. This development matters because it signals a significant breakthrough in AI security research, potentially exposing vulnerabilities in current cryptographic systems or AI safety mechanisms. The leak suggests that Anthropic researchers have achieved a notable advancement in cryptanalysis, which could have wide-ranging implications for data security, AI alignment, and the broader tech industry's approach to protecting sensitive information from advanced AI systems.
 
 <sub>Sources: [1] [Cryptanalytic result from Anthropic: paper title leaked](https://twitter.com/justalexoki/status/2127397764250456277)</sub>
 
 ### I built an LLM where Gemini 4 wrote the initial weights as code — what is this about and why does it matter?
 
-<sub>▲ 469 points on Hacker News · 151 comments</sub>
+<sub>▲ 474 points on Hacker News · 154 comments</sub>
 
-This question appears to reference a hypothetical or future scenario where Gemini 4 generates initial weights as code for a custom LLM. Based on the provided search results, there is no information about Gemini 4 writing weights as code, nor any established practice of using Gemini 4 to initialize LLM weights in code form.
+The question describes a scenario where Gemini 4 generates initial weights as code, which relates to open-weight model development and weight generation techniques. Based on the search results:
 
-The search results do contain relevant context about LLMs, open-weight models, and Gemini's capabilities:
+- Open weights are publicly released learned parameters of trained AI models [3]
+- Diffusion-Based Neural Network Weights Generation (D2NWG) enables automatic generation of weights that generalize well across tasks, scalable to large architectures like LLMs [6]
+- Infinite-Parameter LLMs propose dynamically updating model weights from live data using a compact hypernetwork [7]
+- The scenario likely involves using weight generation techniques to create initial model parameters, which could be based on code or other generation methods
 
-- [1] states that Gemma is a series of large language models developed by Google DeepMind, with Gemma 4 released in April 2026.
-- [2] discusses AutoHarness, a technique where Gemini-2.5-Flash can synthesize code harnesses, but this relates to policy generation in TextArena games, not weight initialization.
-- [3] addresses security vulnerabilities in open-weight LLMs, where system prompts can leak, but does not mention weight generation as code.
-- [5] defines LLMs as neural networks trained on text, with GPTs being a type of LLM pre-trained to predict the next word.
-- [7] lists various LLMs including Gemini, Qwen, and others.
+This connects to broader trends in open-weight AI development where models like Gemma [1], Qwen-based systems, and others use open weights frameworks, and where techniques like D2NWG enable weight generation without requiring original training data.
 
-The concept of an LLM where one model writes weights as code for another is not supported by the provided results. If this refers to a specific technique like "weight code generation" or "code-generated initializations," such information is not present in the search results. The results instead focus on model architectures, training methods, harness synthesis, and open-weight considerations.
+[3][6][7]
 
-For information about actual LLM development practices, model initialization methods, or Gemini 4's capabilities, additional sources would be needed beyond what is provided here.
-
-<sub>Sources: [1] [Gemma (language model)](https://en.wikipedia.org/wiki/Gemma_(language_model)) · [2] [AutoHarness: improving LLM agents by automatically synthesizing a code harness](https://arxiv.org/abs/2603.03329v1) · [3] [The pitfall of Open-weight LLMs](https://news.ycombinator.com/item?id=44382852) · [4] [Show HN: Tribune's Last Stand, a browser-based Warhammer 40K vertical slice](https://tribuneslaststand.com/game/?invite=HACKER-PRIME-HN5) · [5] [Large language model](https://en.wikipedia.org/wiki/Large_language_model) · [6] [Show HN: Open-source, native audio turn detection model](https://github.com/pipecat-ai/smart-turn) · [7] [List of large language models](https://en.wikipedia.org/wiki/List_of_large_language_models) · [8] [Open-source artificial intelligence](https://en.wikipedia.org/wiki/Open-source_artificial_intelligence)</sub>
+<sub>Sources: [1] [Gemma (language model)](https://en.wikipedia.org/wiki/Gemma_(language_model)) · [2] [The pitfall of Open-weight LLMs](https://news.ycombinator.com/item?id=44382852) · [3] [Open weights](https://en.wikipedia.org/wiki/Open_weights) · [4] [Show HN: Tribune's Last Stand, a browser-based Warhammer 40K vertical slice](https://tribuneslaststand.com/game/?invite=HACKER-PRIME-HN5) · [5] [Large language model](https://en.wikipedia.org/wiki/Large_language_model) · [6] [Diffusion-Based Neural Network Weights Generation](https://arxiv.org/abs/2402.18153v2) · [7] [Infinite-Parameter LLMs: Generating and Adapting Weights from Live Data](https://arxiv.org/abs/2609.18842v2) · [8] [Show HN: Open-source, native audio turn detection model](https://github.com/pipecat-ai/smart-turn)</sub>
 
 ### What does the new AI research paper "REE: A Scientific Research Entrance Exam for AI Agents" propose, and why does it matter?
 
-<sub>▲ 29 upvotes on Hugging Face Daily Papers</sub>
+<sub>▲ 30 upvotes on Hugging Face Daily Papers</sub>
 
-REE: A Scientific Research Entrance Exam for AI Agents proposes a benchmark of 100 open-ended research problems across five scientific areas and 23 domains, where AI agents must iteratively improve a starter solution within 12 hours and are scored against expert solutions [1]. It matters because it provides a unified framework to evaluate autonomous scientific research, measuring both improvements over established methods and the research processes behind them [1]. Two frontier agents, Claude Opus 5.5 and GPT-6.1 Sol, outperformed expert solutions on 86% and 81% of problems respectively, surpassing experts within the first two hours on average [1].
+REE: A Scientific Research Entrance Exam for AI Agents proposes a benchmark of 100 open-ended research problems across five scientific areas and 23 domains, where AI agents must iteratively improve starter solutions within 12 hours and are scored against expert solutions [1]. It matters because it provides a unified framework to evaluate autonomous scientific research, measuring both improvements over established methods and the research processes behind them [1]. Two frontier agents, Claude Opus 5.5 and GPT-6.1 Sol, outperformed expert solutions on 86% and 81% of problems respectively, surpassing experts within the first two hours on average [1].
 
 <sub>Sources: [1] [REE: A Scientific Research Entrance Exam for AI Agents](https://arxiv.org/abs/2611.34646v1) · [2] [DACESR: Degradation-Aware Conditional Embedding for Real-World Image Super-Resolution](https://arxiv.org/abs/2602.23890v1) · [3] [Expert Insight-Based Modeling of Non-Kinetic Strategic Deterrence of Rare Earth Supply Disruption:A Simulation-Driven Systematic Framework](https://arxiv.org/abs/2506.11645v1) · [4] [TRUST: A Toolkit for TEE-Assisted Secure Outsourced Computation over Integers](https://arxiv.org/abs/2412.01073v1) · [5] [Deep Tree Tensor Networks](https://arxiv.org/abs/2502.09928v3) · [6] [A new large CMB non-Gaussian anomaly and its alignment with cosmic structure](https://arxiv.org/abs/1509.01879v2) · [7] [The quality of school track assignment decisions by teachers](https://arxiv.org/abs/2304.10636v2) · [8] [Causal Edge Rees Algebras for Spatiotemporal Graphs](https://arxiv.org/abs/2604.25948v3)</sub>
 
@@ -48,60 +41,53 @@ REE: A Scientific Research Entrance Exam for AI Agents proposes a benchmark of 1
 
 <sub>▲ 22 upvotes on Hugging Face Daily Papers</sub>
 
-DMTP introduces a cooperative speculative decoding framework that combines native Multi-Token Prediction (MTP) with parallel block drafters like DFlash to accelerate Large Language Model inference [1]. It matters because it resolves the trade-off between MTP's strong first-token accuracy and DFlash's parallel efficiency, achieving up to 35.64% improvement in accepted length over DFlash2 on long-context workloads and 17.10%–23.75% throughput gains over DFlash across Qwen3 models [1].
+The search results provided do not contain information about a research paper titled "DMTP: A Better First Token for Block Drafting via MTP." The listed results cover topics such as energy-efficient wake-up signaling for machine-type devices [1], cognitive impairments in rat strains [2], Alzheimer's disease classification using deep learning [3], email spam control mechanisms [4], sodium-ion battery technology [5], and adverse effect reporting in orthodontic research [6]. No sources discuss block drafting, MTP (Multi-Token Prediction), or AI token generation techniques. Therefore, I cannot answer the question based on the given results.
 
-Key contributions include:
-
-- **Mechanism**: MTP proposes the first token and injects its hidden state into DFlash via a lightweight residual on the token's embedding, leveraging MTP's predictive information while maintaining parallel drafting efficiency [1].
-- **Benefit**: Conditioning parallel drafting on a concrete first token inherits MTP's first-token accuracy and shifts the remaining block forward, making subsequent tokens easier to predict [1].
-- **Performance**: DMTP consistently outperforms DFlash and DFlash2 while surpassing Native MTP on nearly all workloads across Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B models [1].
-- **Orthogonality**: DMTP is compatible with existing MTP and DFlash optimizations, with further gains possible through checkpoint adaptation and joint fine-tuning [1].
-
-The framework represents a significant advancement in LLM inference efficiency, particularly for long-context workloads where the 35.64% accepted length improvement over DFlash2 demonstrates substantial practical value [1].
-
-<sub>Sources: [1] [DMTP: A Better First Token for Block Drafting via MTP](https://arxiv.org/abs/2611.37561v1)</sub>
+<sub>Sources: [1] [Energy-Efficient Wake-Up Signalling for Machine-Type Devices Based on Traffic-Aware Long Short-Term Memory Prediction](https://doi.org/10.1109/jiot.2022.3181889) · [2] [Impairment of object recognition, object location and spatial working memory performance in inbred RHA vs. RLA rats](https://doi.org/10.3389/fnbeh.2026.1837820) · [3] [Alzheimer’s disease classification and detection by using AD-3D DCNN model](https://doi.org/10.11591/eei.v12i2.4446) · [4] [An ownership-base message admission control mechanism for curbing spam](http://hdl.handle.net/10388/etd-08312007-100401) · [5] [A 30‐year overview of sodium‐ion batteries](https://doi.org/10.1002/cey2.464) · [6] [Seeking and reporting of adverse effects in orthodontic research](https://handle.uba.uva.nl/personal/pure/en/publications/seeking-and-reporting-of-adverse-effects-in-orthodontic-research(22e64c59-d035-4c69-9a65-e6db260e985e).html)</sub>
 
 ## Gadgets
 
 ### What is the new open-source project VIctory-NVIDIA (VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-), and why is it getting attention?
 
-<sub>★ 10,866 GitHub stars since 2026-11-25 · Rust</sub>
+<sub>★ 10,896 GitHub stars since 2026-11-25 · Rust</sub>
 
-Victory-NVIDIA is an open-source Xbox Series compatibility layer tuned for NVIDIA RTX cards, achieving approximately 26-30 fps at 2560x1440 resolution with DLSS and frame generation 2x on an RTX 5070. It is gaining attention because it enables Xbox Series X/S game compatibility on PC with NVIDIA RTX graphics, leveraging DLSS for performance. The project is part of NVIDIA's broader push into open-source multimedia technology, as the company is a governing member of the Alliance for Open Media [2].
+The search results do not contain information about a new open-source project called "Victory-NVIDIA" or its performance metrics on an RTX 5070. The provided sources cover topics including video games (Call of Duty: Black Ops 7, Diablo IV, God of War), gaming hardware (AMD, Nvidia's RIVA 128), and open media standards (Alliance for Open Media), but none mention this specific project or its frame rates.
 
-<sub>Sources: [1] [Call of Duty: Black Ops 7](https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_7) · [2] [Alliance for Open Media](https://en.wikipedia.org/wiki/Alliance_for_Open_Media) · [3] [Diablo IV](https://en.wikipedia.org/wiki/Diablo_IV) · [4] [AMD](https://en.wikipedia.org/wiki/AMD) · [5] [RIVA 128](https://en.wikipedia.org/wiki/RIVA_128) · [6] [Lee Shu-chuan](https://en.wikipedia.org/wiki/Lee_Shu-chuan) · [7] [2025 in the United States](https://en.wikipedia.org/wiki/2025_in_the_United_States) · [8] [Star Wars Outlaws](https://en.wikipedia.org/wiki/Star_Wars_Outlaws)</sub>
+<sub>Sources: [1] [Call of Duty: Black Ops 7](https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_7) · [2] [No Man's Sky](https://en.wikipedia.org/wiki/No_Man%27s_Sky) · [3] [Alliance for Open Media](https://en.wikipedia.org/wiki/Alliance_for_Open_Media) · [4] [Diablo IV](https://en.wikipedia.org/wiki/Diablo_IV) · [5] [AMD](https://en.wikipedia.org/wiki/AMD) · [6] [Objaverse: A Universe of Annotated 3D Objects](https://doi.org/10.1109/cvpr52729.2023.01263) · [7] [God of War (2018 video game)](https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)) · [8] [RIVA 128](https://en.wikipedia.org/wiki/RIVA_128)</sub>
 
 ### Who or what is Grand Theft Auto VI, and what are the key facts to know?
 
 <sub>👁 95,496 Wikipedia views yesterday</sub>
 
-Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][3]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [1]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple who uncover a statewide conspiracy and become fugitives [1][4]. Set in the fictional US state of Leonida (based on Florida) and its Miami-inspired Vice City, the game parodies Floridian and 2020s American culture [1]. Lucia is the first non-optional playable female protagonist in the series and was designed to mirror characters like Niko Bellic and Arthur Morgan [4]. The promotional trailer "Grand Theft Auto VI: An Extended Look" premiered on Netflix and YouTube in August 2026, featuring 27 minutes of gameplay footage [2].
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and features protagonists Jason Duval and Lucia Caminos as they navigate a life of crime in a fictional Florida setting [1][6]. The game's open world includes Leonida and a Miami-inspired Vice City, and its story was written to parallel the Bonnie and Clyde dynamic [1]. The soundtrack album, Grand Theft Auto VI: The Album, was released November 20, 2026, and features artists like Cardi B and Travis Scott [2]. The original score, composed by Justice, is scheduled for release December 11, 2026 [3]. A major promotional trailer, "An Extended Look," premiered on Netflix in August 2026 [4]. The series, created by David Jones and Mike Dailly at DMA Design, focuses on open-world gameplay involving driving, shooting, and side activities [5].
 
-<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [3] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [4] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [5] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [6] [Grand Theft Auto: Vice City](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City) · [7] [Grand Theft Auto: The Trilogy – The Definitive Edition](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition) · [8] [Jack Thompson (activist)](https://en.wikipedia.org/wiki/Jack_Thompson_(activist))</sub>
+<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: The Album](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album) · [3] [Grand Theft Auto VI: Original Score](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score) · [4] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [5] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [6] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [7] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [8] [2026 in video games](https://en.wikipedia.org/wiki/2026_in_video_games)</sub>
 
 ## Open Source
 
 ### Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs — what is this about and why does it matter?
 
-<sub>▲ 767 points on Hacker News · 383 comments</sub>
+<sub>▲ 782 points on Hacker News · 392 comments</sub>
 
-Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs [1]. It matters because it provides a fully free, community-maintained alternative to Nvidia's proprietary kernel driver, enabling greater transparency, security auditing, and compatibility with systems that reject non-free software. As a Rust implementation, it also offers memory safety benefits over traditional C-based drivers.
+Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs [1]. It matters because it provides an alternative to Nvidia's proprietary drivers, offering transparency and community control over GPU functionality on Linux.
 
-Unlike Nvidia's official driver, Nvdriver is developed through reverse engineering without access to Nvidia's source code. This approach allows the Linux kernel community to support Nvidia hardware while respecting Nvidia's intellectual property [6]. The project addresses the long-standing demand for open-source GPU drivers that can be audited and modified by anyone.
+The project is significant for several reasons:
 
-The development of Nvdriver represents a significant step toward reducing dependency on proprietary binary blobs in Linux systems. While Nvidia has historically provided closed-source drivers, projects like Nvdriver offer an alternative path for users who prioritize software freedom and open-source principles.
+- **Open-source alternative**: Unlike Nvidia's official drivers, Nvdriver is developed through clean-room reverse engineering, allowing full visibility into how the driver works [1].
+- **Rust implementation**: Being written in Rust provides memory safety benefits compared to traditional C/C++ kernel drivers, potentially reducing security vulnerabilities [1].
+- **Linux kernel compatibility**: As a kernel driver, it enables direct communication between the operating system and Nvidia hardware without relying on proprietary binary blobs [1].
 
-<sub>Sources: [1] [Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs](https://github.com/QuixiAI/nvdriver) · [2] [GHOST Driver](https://arxiv.org/abs/2611.03649v1) · [3] [Graphics card](https://en.wikipedia.org/wiki/Graphics_card) · [4] [GeForce](https://en.wikipedia.org/wiki/GeForce) · [5] [GCAPS: GPU Context-Aware Preemptive Priority-based Scheduling for Real-Time Tasks](https://arxiv.org/abs/2406.05221v1) · [6] [Unleashing the Power of Preemptive Priority-based Scheduling for Real-Time GPU Tasks](https://arxiv.org/abs/2401.16529v1) · [7] [Methodology for GPU Frequency Switching Latency Measurement](https://arxiv.org/abs/2502.20075v1) · [8] [Kepler (microarchitecture)](https://en.wikipedia.org/wiki/Kepler_(microarchitecture))</sub>
+This development represents a shift toward greater openness in the Linux GPU driver ecosystem, giving users more options and potentially improving long-term maintainability of GPU support on Linux systems.
+
+<sub>Sources: [1] [Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs](https://github.com/QuixiAI/nvdriver) · [2] [Ubuntu version history](https://en.wikipedia.org/wiki/Ubuntu_version_history)</sub>
 
 ## Software & Dev Tools
 
 ### What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?
 
-<sub>★ 4,200 GitHub stars since 2026-11-25 · Assembly</sub>
+<sub>★ 4,212 GitHub stars since 2026-11-25 · Assembly</sub>
 
-llm.asm is an open-source project that demonstrates extremely small, bare-metal x86-64 assembly programs. It consists of three main components: Qwen3-0.6B inference running in just 12 KB, a bootable operating system kernel in 22 KB, and a Mini-GPT trainer with a live Braille text-user interface in 32 KB. The project is written entirely in pure NASM assembly language.
-
-It is getting attention because of its extraordinary size efficiency. By running a large language model inference and a full OS kernel entirely in assembly, the project proves that complex computing tasks can be achieved with minimal binary footprints. This challenges the trend of increasingly bloated software and showcases the potential for highly optimized, low-level programming in modern computing.
+The search results provided do not contain information about the open-source project `llm.asm`. The available sources cover topics such as bootloaders, Linux distributions, operating systems (Windows, Junos OS, ArcaOS, macOS Mojave), and notable individuals (Pedro Duque) and vessels (Russian submarine Losharik). None of these results mention `llm.asm`, its specifications, or the reasons for its attention.
 
 <sub>Sources: [1] [Comparison of bootloaders](https://en.wikipedia.org/wiki/Comparison_of_bootloaders) · [2] [List of Linux distributions](https://en.wikipedia.org/wiki/List_of_Linux_distributions) · [3] [Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows) · [4] [Junos OS](https://en.wikipedia.org/wiki/Junos_OS) · [5] [ArcaOS](https://en.wikipedia.org/wiki/ArcaOS) · [6] [MacOS Mojave](https://en.wikipedia.org/wiki/MacOS_Mojave) · [7] [Pedro Duque](https://en.wikipedia.org/wiki/Pedro_Duque) · [8] [Russian submarine Losharik](https://en.wikipedia.org/wiki/Russian_submarine_Losharik)</sub>
 

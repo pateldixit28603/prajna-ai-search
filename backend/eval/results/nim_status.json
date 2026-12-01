@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01 00:08 UTC",
+  "date": "2026-12-01 00:52 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,17 +20,22 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.443920612335205, -3.176544666290283]"
+      "detail": "[-2.4414563179016113, -3.1762280464172363]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 50.5s, keys=['artifacts'], finish=SUCCESS, 71 KB"
+      "detail": "HTTP 200 in 3.0s, keys=['artifacts'], finish=SUCCESS, 61 KB"
     },
     {
       "check": "research:openalex",
+      "ok": false,
+      "detail": "RuntimeError: OpenAlex returned no papers, warnings=['openalex:relevant (HTTP 429)', 'openalex:rising (HTTP 429)', 'openalex:years (HTTP 429)'] (no OPENALEX_API_KEY set)"
+    },
+    {
+      "check": "source:arxiv",
       "ok": true,
-      "detail": "0 key, 0 read-next, 0 years, warnings=['openalex:relevant', 'openalex:rising', '"
+      "detail": "3 papers"
     },
     {
       "check": "factcheck:judge",
@@ -41,6 +46,11 @@
       "check": "compare:table",
       "ok": true,
       "detail": "nemotron-3.5-lightning-30b-a3b rows=1 cited=2/2"
+    },
+    {
+      "check": "timeline:events",
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
     }
   ],
   "catalog": [
