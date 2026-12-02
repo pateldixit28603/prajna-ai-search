@@ -307,3 +307,44 @@ export async function getAgreement(body: { turn_id: number; thread_id: string; r
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
 }
+
+export type BuildFact = { n: number; title: string; url: string; source: string; domain: string; text: string };
+export type BuildCheck = { id: string; label: string; ok: boolean; detail: string; level: "ok" | "warn" | "error" | "info" };
+export type BuildResult = {
+  html: string; checks: BuildCheck[]; score: number; facts: BuildFact[]; nvidia: boolean; note: string;
+  models: { plan: string | null; embed: string | null; rerank: string | null; code: string | null };
+  timings: Record<string, number>; lines: number; bytes: number; edited: boolean;
+};
+
+/** Prajna Build: stream a self-contained website (research → code → checks). */
+export async function streamBuild(
+  body: { prompt: string; current_html?: string; ground?: boolean; kind?: string },
+  onEvent: (e: any) => void,
+  signal?: AbortSignal,
+) {
+  const res = await fetch(`${BASE}/api/build`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
+  });
+  if (!res.ok || !res.body) {
+    onEvent({ type: "error", message: res.status === 429 ? "Build limit reached (6 per minute). Wait a moment." : await errorOf(res) });
+    return;
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true });
+    let i: number;
+    while ((i = buf.indexOf("\n\n")) !== -1) {
+      const block = buf.slice(0, i);
+      buf = buf.slice(i + 2);
+      for (const line of block.split("\n")) {
+        if (line.startsWith("data:")) {
+          try { onEvent(JSON.parse(line.slice(5).trim())); } catch { /* ignore partial */ }
+        }
+      }
+    }
+  }
+}

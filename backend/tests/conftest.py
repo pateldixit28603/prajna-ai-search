@@ -67,6 +67,24 @@ def nim_transport():
             return httpx.Response(200, json={"rankings": sorted(ranks, key=lambda r: -r["logit"])})
         if req.url.path.endswith("/chat/completions"):
             sys_prompt = body["messages"][0]["content"]
+            if body.get("stream") and "Prajna Build" in sys_prompt:
+                user = body["messages"][1]["content"]
+                if "CHANGE REQUEST" in user:
+                    page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+                            '<title>Edited</title></head><body class="dark"><h1>Edited page</h1></body></html>')
+                else:
+                    page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+                            '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Nvidia</title>'
+                            '<style>body{margin:0}</style></head><body><header><h1>Nvidia</h1></header><main>'
+                            '<p>Founded in 1993 <sup><a href="#src-1">[1]</a></sup> <sup><a href="#src-9">[9]</a></sup></p>'
+                            '<img src="x.png"><label for="q">Search</label><input id="q"><input name="nolabel">'
+                            '</main><section id="sources"><ol><li id="src-1"><a href="https://en.wikipedia.org/wiki/Nvidia">Nvidia</a></li></ol></section>'
+                            '<script>document.title += "!"</script></body></html>')
+                    if "CUTOFF" in user:
+                        page = page[:page.index("<script>") + 20]
+                parts = ["Here you go:\n```html\n"] + [page[i:i + 80] for i in range(0, len(page), 80)] + ["\n```"]
+                lines = "".join(f"data: {json.dumps({'choices': [{'delta': {'content': p}}]})}\n\n" for p in parts)
+                return httpx.Response(200, text=lines + "data: [DONE]\n\n", headers={"content-type": "text/event-stream"})
             if body.get("stream"):
                 parts = ["<think>hidden reasoning</think>", "Nvidia was ", "founded in 1993 ", "[1]."]
                 lines = "".join(

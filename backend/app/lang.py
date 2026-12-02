@@ -1,8 +1,8 @@
 """Answer languages: detection, Wikipedia editions, and citation-preserving translation.
 
-Prajna answers in 7 languages: the five most-spoken languages in the world (Ethnologue), Russian, and
-Hinglish (Hindi-English written in Latin script). An answer can be re-rendered into any of them with one
-click. The NIM LLM translates; this module makes sure every [n] citation still points at the same source.
+Prajna answers in 6 languages: the five most-spoken languages in the world (Ethnologue) plus Russian.
+An answer can be re-rendered into any of them with one click. (Hinglish was removed on 2026-12-02; questions
+typed in Roman-script Hindi are still understood and answered in English.) The NIM LLM translates; this module makes sure every [n] citation still points at the same source.
 """
 from __future__ import annotations
 
@@ -16,7 +16,6 @@ LANGUAGES: dict[str, dict] = {
     "es":       {"label": "Spanish",  "native": "Español",  "name": "Spanish (Español)", "dir": "ltr", "wiki": "es"},
     "ar":       {"label": "Arabic",   "native": "العربية",  "name": "Modern Standard Arabic (العربية)", "dir": "rtl", "wiki": "ar"},
     "ru":       {"label": "Russian",  "native": "Русский",  "name": "Russian (Русский)", "dir": "ltr", "wiki": "ru"},
-    "hinglish": {"label": "Hinglish", "native": "Hinglish", "name": "Hinglish: conversational Hindi-English mix written ONLY in Latin (Roman) script, never Devanagari", "dir": "ltr", "wiki": None},
 }
 
 _SCRIPTS = [
@@ -25,9 +24,6 @@ _SCRIPTS = [
     ("ar", re.compile(r"[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]")),  # Arabic
     ("zh", re.compile(r"[一-鿿㐀-䶿]")),       # CJK ideographs
 ]
-_HINGLISH = {"kya", "hai", "hain", "kaise", "kaisa", "kaun", "kaunsa", "kyun", "kyon", "mein", "ka", "ki", "ke",
-             "hota", "hoti", "hote", "batao", "bataiye", "samjhao", "nahi", "nahin", "aur", "kab", "kitna",
-             "kitne", "kahan", "tha", "thi", "matlab", "zaroori", "accha", "achha", "yeh", "woh", "kis", "kaha"}
 _SPANISH = {"qué", "que", "cómo", "cuál", "cuáles", "cuándo", "dónde", "quién", "por", "para", "los", "las", "del",
             "el", "es", "son", "una", "y", "de", "la", "en", "con", "sobre", "historia", "mejor"}
 _SPANISH_CHARS = re.compile(r"[ñ¿¡áéíóú]", re.I)
@@ -48,8 +44,6 @@ def detect_language(text: str) -> str:
     if n:
         return code
     words = re.findall(r"[a-záéíóúñü]+", text.lower())
-    if len({w for w in words if w in _HINGLISH}) >= 2:
-        return "hinglish"
     spanish_hits = len({w for w in words if w in _SPANISH})
     if spanish_hits >= 3 or (_SPANISH_CHARS.search(text) and spanish_hits >= 1):
         return "es"

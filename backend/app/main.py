@@ -26,6 +26,7 @@ from .evidence import build_evidence, passages_by_source
 from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
 from .agreement import agreement as run_agreement
+from .builder import KINDS as BUILD_KINDS, build_stream
 from .timeline import timeline as run_timeline
 from .glassbox import build_trace, count_repairs
 from .pipeline import FOCUS_MODES, AnswerEngine
@@ -118,6 +119,13 @@ class TimelineRequest(BaseModel):
     lang: str | None = None
 
 
+class BuildRequest(BaseModel):
+    prompt: str = Field(..., min_length=3, max_length=2000)
+    current_html: str = Field("", max_length=80000)    # when given: edit this file instead of starting over
+    ground: bool = True                                  # research the topic first and cite the facts
+    kind: str = "auto"
+
+
 class AgreementRequest(BaseModel):
     turn_id: int
     thread_id: str = Field(..., min_length=1, max_length=64)
@@ -149,7 +157,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build"],
         "image_models": settings.image_models,
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
@@ -292,6 +300,32 @@ async def timeline_route(req: TimelineRequest, request: Request):
         raise HTTPException(502, f"Timeline failed: {type(e).__name__}. Try again in a moment.")
 
 
+build_limiter = RateLimiter(per_minute=6)
+
+
+@app.post("/api/build")
+async def build_route(req: BuildRequest, request: Request):
+    """Prajna Build: a self-contained website from a description (streamed), grounded in open sources and checked."""
+    if req.kind not in BUILD_KINDS:
+        raise HTTPException(400, f"Unknown page type. Use one of {list(BUILD_KINDS)}")
+    client_ip = request.client.host if request.client else "anon"
+    if not build_limiter.allow(client_ip):
+        raise HTTPException(429, "Build limit reached (6 per minute). Wait a moment.")
+    engine: AnswerEngine = request.app.state.engine
+
+    async def events():
+        try:
+            async for ev in build_stream(engine, req.prompt.strip(), current_html=req.current_html,
+                                         ground=req.ground, kind=req.kind):
+                yield sse(ev)
+        except Exception as e:
+            log.exception("build failed")
+            yield sse({"type": "error", "message": f"Build failed: {type(e).__name__}. Try again in a moment."})
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
 @app.post("/api/agreement")
 async def agreement_route(req: AgreementRequest, request: Request):
     """Where the sources of a stored answer agree and disagree, claim by claim (cached on the turn)."""
@@ -365,7 +399,7 @@ async def create_image(req: ImageRequest, request: Request):
 
 @app.post("/api/translate")
 async def translate(req: TranslateRequest, request: Request):
-    """Re-render an answer in one of the 7 answer languages. No new search; citations are preserved."""
+    """Re-render an answer in one of the 6 answer languages. No new search; citations are preserved."""
     lang = L.normalize(req.lang)
     if not lang:
         raise HTTPException(400, f"Unknown language. Use one of {list(L.LANGUAGES)}")

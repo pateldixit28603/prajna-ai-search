@@ -1,19 +1,19 @@
 # Prajna — Open-Source AI Answer Engine (powered by NVIDIA NIM)
 
-Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a question in English, Hindi or Hinglish. Prajna searches open data sources, ranks the passages with NVIDIA NeMo Retriever models and streams back a grounded answer, with a numbered citation on every claim.
+Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a question in any of 6 languages. Prajna searches open data sources, ranks the passages with NVIDIA NeMo Retriever models and streams back a grounded answer, with a numbered citation on every claim.
 
 [![CI](https://github.com/pateldixit28603/prajna-ai-search/actions/workflows/ci.yml/badge.svg)](https://github.com/pateldixit28603/prajna-ai-search/actions/workflows/ci.yml)
 [![Daily](https://github.com/pateldixit28603/prajna-ai-search/actions/workflows/daily.yml/badge.svg)](https://github.com/pateldixit28603/prajna-ai-search/actions/workflows/daily.yml)
 ![nvidia](https://img.shields.io/badge/AI-NVIDIA%20NIM%20%2B%20NeMo%20Retriever-76b900) ![data](https://img.shields.io/badge/data-100%25%20open-blue) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-### 🔴 Live: **[prajna-ai-search-l11b.onrender.com](https://prajna-ai-search-l11b.onrender.com)**. Ask it anything in English, Hindi or Hinglish.
+### 🔴 Live: **[prajna-ai-search-l11b.onrender.com](https://prajna-ai-search-l11b.onrender.com)**. Ask it anything in English, Chinese, Hindi, Spanish, Arabic or Russian.
 <sub>Free hosting: if nobody has used it for a while, the first search takes about a minute to wake the server.</sub>
 
 ![Prajna live, answering a Hinglish question with NVIDIA Nemotron and cited sources](docs/live-demo.jpg)
 
 **It runs every day without anyone touching it.** A GitHub Actions job:
 - 📰 **[Prajna Daily](DIGEST.md)** is a global tech-trends digest. Each day it picks what's trending in tech from the Hacker News front page, new GitHub repos by stars, Hugging Face daily papers (or new arXiv AI papers) and tech-only Wikipedia most-read. NVIDIA NIM sorts the topics into categories (AI & ML, Chips & Hardware, Software & Dev Tools, Open Source, Security, Science & Space, Big Tech & Startups, Gadgets), with keyword rules as the fallback. Prajna then researches each topic and publishes cited answers with category filters and "why it's trending" signals ([web version](https://pateldixit28603.github.io/prajna-ai-search/)).
-- 📊 **[Benchmark](EVAL.md)** re-runs a fixed set of 24 questions in English, Hindi, Hinglish, Russian, Spanish, Chinese and Arabic, across encyclopedia, academic and tech topics. It tracks answer accuracy, retrieval recall, citation coverage and validity, faithfulness and latency, with the [full history](backend/eval/results/history.csv) kept so you can see the trend.
+- 📊 **[Benchmark](EVAL.md)** re-runs a fixed set of 24 questions in English, Hindi, Roman-script Hindi, Russian, Spanish, Chinese and Arabic, across encyclopedia, academic and tech topics. It tracks answer accuracy, retrieval recall, citation coverage and validity, faithfulness and latency, with the [full history](backend/eval/results/history.csv) kept so you can see the trend.
 
 ---
 
@@ -21,13 +21,14 @@ Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a qu
 
 | Feature | How |
 |---|---|
+| **Prajna Build (websites)** 🆕 | A *Build site* page (`/#build`). Describe a website in a sentence and get one self-contained HTML file with a live preview (desktop / tablet / phone). Prajna researches the topic first (Bolt + Embed 1B + Rerank 8B), so the facts on the page are real and link to a Sources section. Nemotron writes the code, then Prajna checks it in code (viewport, headings, alt text, labels, external requests, broken source links, cut-off files) and gives a score. Edit by typing, keep versions, download the .html |
 | **Source agreement** 🆕 | An *Agreement* tab on every answer. Each key claim is checked against every source: a headline ("Sources disagree on 1 of 5 claims"), an agreement meter, a *Where sources disagree* panel quoting both sides with highlighted passages, and a claim × source matrix (✓ same / ✗ different / · silent). Nemotron Lightning labels the whole matrix in one call; the verdicts and score are counted in code. Runs on demand and is cached with the answer; without NVIDIA it falls back to word overlap and says it can't detect disagreement |
 | **Timeline mode** 🆕 | A *Timeline* page (`/#timeline`). Name a topic (or search "History of the Internet" and tap *See as a dated timeline*) and get its key events in date order, each cited. Bolt plans, Embed 1B + Rerank 8B pick 10 passages, Nemotron Lightning pulls out the dated events, and code parses and sorts the dates, removes invented citations and checks that every event's year really appears in the passage it cites (*date in source* vs *date not in source*). Long gaps are marked, years are highlighted in the sources, Copy as Markdown included |
 | **Compare mode** 🆕 | A *Compare* page (`/#compare`). Name two things (or search "CUDA vs OpenCL" and tap *See as a cited table*) and get a side-by-side table where every cell links to the passage it came from. Each side is researched separately (Bolt plans, Embed 1B + Rerank 8B rank), Nemotron Lightning fills 4-6 aspects (or the ones you name), and code removes invented citations and marks every cell as cited, uncited or not in sources. Copy as Markdown included |
 | **Glass-box mode** 🆕 | A *Glass box* tab on every answer shows exactly how it was made: the queries Nemotron Bolt planned, what each open source returned (and which ones failed), the passage count, Embed 1B and Rerank 8B with their timings, the reranker's top 8 passages with scores and whether the answer cited them, which model wrote the answer (and whether the backup took over), time to first word, the number of NVIDIA calls and every fallback. Built from data the pipeline already has, so it adds no model call and is saved with the thread |
 | **Fact-check mode** 🆕 | A *Fact-check* page (`/#factcheck`). Paste a claim and get **Supported / Contradicted / Disputed / Not enough evidence**, a source-agreement meter, and the evidence for and against side by side. Rerank 8B picks the most relevant passages, Nemotron Lightning labels each one (supports / contradicts / not decisive) with a reason, and the verdict is counted from those labels in code, not written by the model |
 | **Evidence view** 🆕 | Hover or tap any `[n]` citation to see the exact passage Prajna read from that source, with the supporting sentence highlighted and how many of the claim's key words it contains. Works in every answer language and in saved threads |
-| **Answer in 7 languages** 🆕 | One click re-renders any answer in English, 简体中文, हिन्दी, Español, العربية (right-to-left), Русский or Hinglish with the NIM LLM. No new search, and every `[n]` citation is checked and restored so it points at the same source. Pick the language before searching too (auto-detected from the script by default); non-English questions also search that language's Wikipedia (ru/zh/hi/es/ar). The choice is saved with the thread |
+| **Answer in 6 languages** | One click re-renders any answer in English, 简体中文, हिन्दी, Español, العربية (right-to-left) or Русский with the NIM LLM. No new search, and every `[n]` citation is checked and restored so it points at the same source. Pick the language before searching too (auto-detected from the script by default); non-English questions also search that language's Wikipedia (ru/zh/hi/es/ar). The choice is saved with the thread |
 | **Prajna Studio (create images)** 🆕 | A dedicated *Create image* page (`/#create`). Type a command in any language, pick one of 9 styles and a shape, and Nemotron Bolt writes a detailed prompt for NVIDIA FLUX.2 klein (falling back to FLUX.1 / Stable Diffusion 3 via `ai.api.nvidia.com/v1/genai`). Includes a gallery, full-size preview, variations, download and saved history |
 | **Research mode** 🆕 | A *Research* tab on every answer: key, foundational (most-cited) and rising papers with citation counts and free full-text links, a "read next" list, and a publications-per-year timeline, all from OpenAlex (CC0) |
 | **Conversational search** | Threads with follow-ups; the LLM rewrites "its price?" into a standalone query |
@@ -107,7 +108,7 @@ After each push, the **Live site check** workflow (`.github/workflows/deploy.yml
 
 ## Project conventions
 
-- All website/UI text is in English: labels, placeholders, examples, buttons and messages. Answers can still be shown in the 7 answer languages, and the language picker uses English names (Chinese, Hindi, …).
+- All website/UI text is in English: labels, placeholders, examples, buttons and messages. Answers can still be shown in the 6 answer languages, and the language picker uses English names (Chinese, Hindi, …).
 - Keep the UI professional and consistent: dark theme, NVIDIA green accent, and a layout that works at phone width.
 
 ## Production (Docker)

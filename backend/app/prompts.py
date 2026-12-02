@@ -21,7 +21,7 @@ Remember: cite every factual sentence with [n] using the result numbers above.""
 
 REWRITE_SYSTEM = """You turn a user's latest message (plus short chat history) into web search queries.
 Return ONLY compact JSON: {"queries": ["...", "..."]}
-- 1 to 3 queries, each 2-8 words, in English (translate Hindi/Hinglish to English keywords).
+- 1 to 3 queries, each 2-8 words, in English (translate Hindi or Roman-script Hindi to English keywords).
 - Resolve pronouns using the history ("its price" -> "Nvidia H100 price").
 - No commentary."""
 

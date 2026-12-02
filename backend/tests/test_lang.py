@@ -19,7 +19,7 @@ from conftest import DOCS, FakeSource, make_settings
     ("英伟达是什么时候成立的？", "zh"),
     ("¿Cuándo se fundó Nvidia?", "es"),
     ("Qué es la computación cuántica y para qué sirve", "es"),
-    ("NVIDIA ka CUDA kya hai aur kyun zaroori hai?", "hinglish"),
+    ("NVIDIA ka CUDA kya hai aur kyun zaroori hai?", "en"),
     ("What is the best GPU for deep learning in 2026?", "en"),
 ])
 def test_detect_language_per_script(text, code):
@@ -27,10 +27,10 @@ def test_detect_language_per_script(text, code):
 
 
 def test_languages_and_editions():
-    assert set(L.LANGUAGES) == {"en", "zh", "hi", "es", "ar", "ru", "hinglish"}
+    assert set(L.LANGUAGES) == {"en", "zh", "hi", "es", "ar", "ru"}
     assert L.LANGUAGES["ar"]["dir"] == "rtl" and all(v["dir"] == "ltr" for k, v in L.LANGUAGES.items() if k != "ar")
     assert L.wiki_edition("ru") == "ru" and L.wiki_edition("zh") == "zh"
-    assert L.wiki_edition("en") is None and L.wiki_edition("hinglish") is None and L.wiki_edition(None) is None
+    assert L.wiki_edition("en") is None and L.wiki_edition("hinglish") is None and L.normalize("hinglish") is None and L.wiki_edition(None) is None
     assert L.normalize("AUTO") is None and L.normalize("Ru") == "ru"
 
 
@@ -55,7 +55,7 @@ def test_restore_citations_paragraph_mismatch_and_rtl_punctuation():
 
 def test_language_instruction():
     assert "Russian" in L.language_instruction("ru")
-    assert "Latin" in L.language_instruction("hinglish")
+    assert "same language" in L.language_instruction("hinglish")   # removed language: no longer forced
     assert "same language" in L.language_instruction(None)
 
 
