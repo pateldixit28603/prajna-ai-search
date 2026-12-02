@@ -27,9 +27,9 @@ FALLBACK_CHAT = [
 ]
 
 
-async def probe(name: str, coro) -> dict:
+async def probe(name: str, coro, timeout: float = 45) -> dict:
     try:
-        out = await asyncio.wait_for(coro, timeout=45)
+        out = await asyncio.wait_for(coro, timeout=timeout)
         return {"check": name, "ok": True, "detail": str(out)[:80]}
     except Exception as e:
         return {"check": name, "ok": False, "detail": f"{type(e).__name__}: {str(e)[:220]}"}
@@ -188,6 +188,22 @@ async def main() -> None:
             raise RuntimeError(f"expected 'disputed' on the test claim, got {status}: {m}")
         return f"{model.split('/')[-1]} status={status}"
     results.append(await probe("agreement:matrix", agreement_matrix()))
+    # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
+    from app.builder import build_stream
+    async def build_html():
+        engine = SimpleNamespace(nv=nv, s=settings)
+        done = None
+        async for ev in build_stream(engine, "A tiny tip calculator page with one input and a result line", ground=False, kind="app"):
+            if ev["type"] == "done":
+                done = ev
+        if not done or not done["nvidia"]:
+            raise RuntimeError("no HTML page from the code models")
+        failed = [c["id"] for c in done["checks"] if not c["ok"] and c["level"] == "error"]
+        if failed:
+            raise RuntimeError(f"page failed checks {failed} (score {done['score']})")
+        return (f"{done['models']['code'].split('/')[-1]} score={done['score']} "
+                f"{done['bytes'] // 1024}KB in {done['timings'].get('code')}s")
+    results.append(await probe("build:html", build_html(), timeout=150))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}
