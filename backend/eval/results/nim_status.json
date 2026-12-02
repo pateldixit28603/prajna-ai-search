@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01 00:52 UTC",
+  "date": "2026-12-02 00:53 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,22 +20,22 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4414563179016113, -3.1762280464172363]"
+      "detail": "[-2.443920612335205, -3.176544666290283]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 3.0s, keys=['artifacts'], finish=SUCCESS, 61 KB"
+      "detail": "HTTP 200 in 4.5s, keys=['artifacts'], finish=SUCCESS, 76 KB"
     },
     {
       "check": "research:openalex",
-      "ok": false,
-      "detail": "RuntimeError: OpenAlex returned no papers, warnings=['openalex:relevant (HTTP 429)', 'openalex:rising (HTTP 429)', 'openalex:years (HTTP 429)'] (no OPENALEX_API_KEY set)"
+      "ok": true,
+      "detail": "8 key, 6 read-next, 30 years, warnings=[]"
     },
     {
       "check": "source:arxiv",
-      "ok": true,
-      "detail": "3 papers"
+      "ok": false,
+      "detail": "HTTPStatusError: Client error '403 Forbidden' for url 'https://export.arxiv.org/api/query?search_query=all%3Aretrieval+AND+all%3Aaugmented+AND+all%3Ageneration&start=0&max_results=3&sortBy=relevance'\nFor more information check: https://d"
     },
     {
       "check": "factcheck:judge",
@@ -51,6 +51,11 @@
       "check": "timeline:events",
       "ok": true,
       "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
+    },
+    {
+      "check": "agreement:matrix",
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b status=disputed"
     }
   ],
   "catalog": [
