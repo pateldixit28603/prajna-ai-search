@@ -110,6 +110,8 @@ After each push, the **Live site check** workflow (`.github/workflows/deploy.yml
 
 - All website/UI text is in English: labels, placeholders, examples, buttons and messages. Answers can still be shown in the 6 answer languages, and the language picker uses English names (Chinese, Hindi, …).
 - Keep the UI professional and consistent: dark theme, NVIDIA green accent, and a layout that works at phone width.
+- Exactly 6 answer languages: English, Chinese, Hindi, Spanish, Arabic and Russian. Hinglish was removed on the owner's request (2026-12-02) and must not come back; Roman-script Hindi questions are answered in English.
+- Product direction (owner, 2026-12-02): work like other search engines, but keep adding what Claude, ChatGPT, Perplexity and Google don't offer by default, and say in the CHANGELOG which gap each feature fills. Prajna must also be good at real coding and building websites, so keep improving **Prajna Build** (`/#build`). Next up: a `build:html` probe in `nim_check.py`; "Explain this code" / "Find bugs" for pasted code; a code-answer mode in Search (cited official docs plus a runnable snippet); multi-page sites; one-click publish of a built site to a shareable link.
 
 ## Production (Docker)
 
