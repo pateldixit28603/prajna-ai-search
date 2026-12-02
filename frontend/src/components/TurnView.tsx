@@ -1,7 +1,8 @@
-import { AlertTriangle, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History } from "lucide-react";
+import { AlertTriangle, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale } from "lucide-react";
 import { useState } from "react";
 import { splitPair, timelineTopic, translateAnswer, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
+import Agreement from "./Agreement";
 import Answer from "./Answer";
 import GlassBox from "./GlassBox";
 import ResearchPanel from "./ResearchPanel";
@@ -90,10 +91,11 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "sources" | "research" | "glassbox";
+type Tab = "answer" | "sources" | "agreement" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "sources", label: "Sources", icon: Layers },
+  { id: "agreement", label: "Agreement", icon: Scale },
   { id: "research", label: "Research", icon: GraduationCap },
   { id: "glassbox", label: "Glass box", icon: ScanEye },
 ];
@@ -143,7 +145,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
             key={t}
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
-            title={t === "glassbox" ? "See every step behind this answer: NVIDIA models, timings, rerank scores" : undefined}
+            title={t === "glassbox" ? "See every step behind this answer: NVIDIA models, timings, rerank scores"
+              : t === "agreement" ? "Where the sources agree and disagree, claim by claim" : undefined}
             className={`-mb-px flex shrink-0 items-center gap-1.5 border-b-2 pb-2.5 transition ${
               tab === t ? "border-nv text-text" : "border-transparent text-muted hover:text-text"
             }`}
@@ -160,7 +163,9 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         )}
       </div>
 
-      {tab === "glassbox" ? (
+      {tab === "agreement" ? (
+        <Agreement turn={turn} threadId={threadId} />
+      ) : tab === "glassbox" ? (
         <GlassBox turn={turn} />
       ) : tab === "research" ? (
         <ResearchPanel query={turn.queries[0] || turn.question} />

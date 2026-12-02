@@ -171,6 +171,23 @@ async def main() -> None:
         st = tl_stats(events)
         return f"{model.split('/')[-1]} events={st['events']} dated-in-source={st['verified']}"
     results.append(await probe("timeline:events", timeline_events()))
+    # Agreement tab: the answer model must return a parseable claim x source matrix and spot the disagreement
+    from app.agreement import classify, judge_matrix
+    async def agreement_matrix():
+        claims = [{"c": 1, "text": "Nvidia was founded in 1993 by Jensen Huang.", "cited": [1]}]
+        sources = [{"n": 1, "title": "Nvidia", "domain": "en.wikipedia.org", "source": "wikipedia", "published": None,
+                    "text": "Nvidia was founded on April 5, 1993, by Jensen Huang, Chris Malachowsky and Curtis Priem."},
+                   {"n": 2, "title": "Old article", "domain": "example.com", "source": "web", "published": None,
+                    "text": "Nvidia was founded in 1999 by a group of engineers in Texas."}]
+        matrix, model = await judge_matrix(SimpleNamespace(nv=nv, s=settings), claims, sources, "en")
+        if not model:
+            raise RuntimeError("no usable agreement matrix from the answer models")
+        m = matrix.get(1) or {"supports": set(), "contradicts": {}}
+        status = classify(len(m["supports"]), len(m["contradicts"]))
+        if status != "disputed":
+            raise RuntimeError(f"expected 'disputed' on the test claim, got {status}: {m}")
+        return f"{model.split('/')[-1]} status={status}"
+    results.append(await probe("agreement:matrix", agreement_matrix()))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}

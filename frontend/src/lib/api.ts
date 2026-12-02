@@ -281,3 +281,29 @@ export function timelineTopic(text: string): string | null {
   const m = t.match(/^\s*(?:(?:a |the )?(?:brief |short |full )?(?:history|timeline|chronology|evolution|origins?) of)\s+(.+)$/i);
   return (m ? m[1] : t).trim() || null;
 }
+
+export type AgreementStatus = "consensus" | "single" | "disputed" | "contradicted" | "unsupported";
+export type AgreementSide = {
+  n: number; title: string; url: string; domain: string; says: string;
+  passage: string; highlight: [number, number] | null; cut_before: boolean; cut_after: boolean;
+};
+export type AgreementResult = {
+  claims: {
+    c: number; text: string; cited: number[]; status: AgreementStatus; label: string;
+    supports: number[]; contradicts: number[]; sites: number; cells: Record<string, "agree" | "differ" | "silent">;
+  }[];
+  sources: { n: number; title: string; url: string; domain: string; source: string; published?: string | null; agree: number; differ: number }[];
+  disagreements: { c: number; claim: string; for: AgreementSide[]; against: AgreementSide[] }[];
+  counts: Record<AgreementStatus, number>;
+  agreement: number | null; consensus_share: number | null;
+  mode: "nvidia" | "lexical"; model: string | null; note: string; lang: string; ms: number; cached?: boolean;
+};
+
+/** Where the sources of a saved answer agree and disagree, claim by claim (NVIDIA Nemotron, cached on the answer). */
+export async function getAgreement(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<AgreementResult> {
+  const r = await fetch(`${BASE}/api/agreement`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}

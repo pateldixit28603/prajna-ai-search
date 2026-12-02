@@ -72,6 +72,17 @@ class ThreadStore:
             self._db.execute("UPDATE turns SET meta=? WHERE id=?", (json.dumps(meta), turn_id))
             self._db.commit()
 
+    def save_meta(self, turn_id: int, key: str, value) -> None:
+        """Cache a computed result on a turn (e.g. meta.agreement)."""
+        with self._lock:
+            r = self._db.execute("SELECT meta FROM turns WHERE id=?", (turn_id,)).fetchone()
+            if not r:
+                return
+            meta = json.loads(r["meta"])
+            meta[key] = value
+            self._db.execute("UPDATE turns SET meta=? WHERE id=?", (json.dumps(meta), turn_id))
+            self._db.commit()
+
     def add_turn(self, tid: str, question: str, answer: str, sources: list, followups: list, meta: dict) -> int:
         now = time.time()
         with self._lock:

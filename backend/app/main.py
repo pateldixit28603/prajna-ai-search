@@ -25,6 +25,7 @@ from .imagegen import ASPECTS, STYLES, ImageError, ImageGenerator, apply_style
 from .evidence import build_evidence, passages_by_source
 from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
+from .agreement import agreement as run_agreement
 from .timeline import timeline as run_timeline
 from .glassbox import build_trace, count_repairs
 from .pipeline import FOCUS_MODES, AnswerEngine
@@ -117,6 +118,12 @@ class TimelineRequest(BaseModel):
     lang: str | None = None
 
 
+class AgreementRequest(BaseModel):
+    turn_id: int
+    thread_id: str = Field(..., min_length=1, max_length=64)
+    refresh: bool = False
+
+
 class TranslateRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=12000)
     lang: str
@@ -142,7 +149,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement"],
         "image_models": settings.image_models,
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
@@ -218,7 +225,9 @@ async def search(req: SearchRequest, request: Request):
                 store.set_lang(thread_id, lang)
             meta = {"queries": res.queries, "timings": res.timings, "focus": req.focus, "lang": lang,
                     "nvidia": bool(settings.nvidia_enabled and engine.last_llm_ok), "ttft": t_first, "total": time.perf_counter() - t0, "evidence": evidence, "trace": trace}
-            turn_id = store.add_turn(thread_id, query, answer, public_sources, follow, meta)
+            # top reranked passages per source, kept server-side for the Agreement tab (not sent to the browser)
+            stored = {n: [t[:900] for t in ts[:2]] for n, ts in passages_by_source(res).items()}
+            turn_id = store.add_turn(thread_id, query, answer, public_sources, follow, meta | {"passages": stored})
             yield sse({"type": "done", "thread_id": thread_id, "turn_id": turn_id, "meta": meta})
         except Exception as e:  # never leave the client hanging
             log.exception("search failed")
@@ -281,6 +290,29 @@ async def timeline_route(req: TimelineRequest, request: Request):
     except Exception as e:
         log.exception("timeline failed")
         raise HTTPException(502, f"Timeline failed: {type(e).__name__}. Try again in a moment.")
+
+
+@app.post("/api/agreement")
+async def agreement_route(req: AgreementRequest, request: Request):
+    """Where the sources of a stored answer agree and disagree, claim by claim (cached on the turn)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") == "image":
+        raise HTTPException(404, "Answer not found. Ask the question again to check its sources.")
+    cached = turn["meta"].get("agreement")
+    if cached and not req.refresh:
+        return cached | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await run_agreement(request.app.state.engine, turn)
+    except Exception as e:
+        log.exception("agreement failed")
+        raise HTTPException(502, f"Agreement check failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] == "nvidia":          # don't cache the word-overlap fallback; retry the model next time
+        store.save_meta(turn["id"], "agreement", out)
+    return out | {"cached": False}
 
 
 @app.get("/api/research")
@@ -373,6 +405,8 @@ async def get_thread(tid: str, request: Request):
     t = request.app.state.store.get_thread(tid)
     if not t:
         raise HTTPException(404, "Thread not found")
+    for turn in t["turns"]:          # raw passages stay on the server
+        turn["meta"].pop("passages", None)
     return t
 
 

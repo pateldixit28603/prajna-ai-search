@@ -101,6 +101,19 @@ def nim_transport():
                     {"aspect": "what it is", "a": "duplicate [1]", "b": "dup [2]"}],
                     "summary": "Nvidia makes GPUs [1]; CUDA runs on them [3] [77]."})
                 return httpx.Response(200, json={"choices": [{"message": {"content": "Here: " + content}}]})
+            if "You compare CLAIMS" in sys_prompt:
+                user = body["messages"][1]["content"]
+                rows = []
+                for m in re.finditer(r"^C(\d+): (.*)$", user, re.M):
+                    c, text = int(m.group(1)), m.group(2)
+                    srcs = [int(n) for n, blk in re.findall(r"^\[(\d+)\] (.*?)(?=^\[\d+\] |\Z)", user.split("SOURCES:", 1)[1], re.M | re.S)
+                            if ("1993" in blk and "1993" in text) or ("2006" in blk and "2006" in text)]
+                    row = {"c": c, "supports": srcs + [99], "contradicts": []}
+                    if "1993" in text:
+                        row["contradicts"] = [{"n": 3, "says": "Founded in 1991, says this passage."}, {"n": srcs[0] if srcs else 1, "says": "both sides"}]
+                    rows.append(row)
+                rows.append({"c": 42, "supports": [1]})
+                return httpx.Response(200, json={"choices": [{"message": {"content": "OK " + json.dumps({"claims": rows})}}]})
             if "chronological timeline" in sys_prompt:
                 content = json.dumps({"events": [
                     {"date": "2006", "title": "CUDA released", "detail": "Nvidia creates CUDA [2].", "cites": [2]},
