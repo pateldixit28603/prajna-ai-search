@@ -23,11 +23,11 @@
           "what is cryptopocalypse",
           "why does cryptopocalypse matter"
         ],
-        "answer": "Cryptopocalypse refers to the theoretical scenario where sufficiently powerful quantum computers break current public-key cryptography, rendering widely used encryption like RSA and ECDSA obsolete. It matters because blockchain transactions, secure web browsing, and government communications rely on these cryptosystems, which Shor's algorithm could compromise once fault-tolerant quantum hardware matures [5][3].\n\nHybrid classical-post-quantum cryptography is the primary defense strategy, combining classical and post-quantum primitives so security survives the failure of either [3]. However, a systematic review of hybrid constructions reveals a significant gap: while hybrid key-encapsulation combiners have mature security proofs, hybrid signature schemes lag behind, with only one scheme possessing a machine-checked EUF-CMA proof and many blockchain-facing proposals lacking stated security notions [3]. This asymmetry means blockchain systems—permanent and public ledgers—are especially vulnerable if post-quantum transitions are not rigorously proven [3].\n\nThe timeline for Cryptopocalypse depends on quantum hardware progress. NISQ devices are advancing, but fault-tolerant quantum computers capable of breaking RSA remain years away [5]. Nonetheless, the complexity shield protecting voting systems and other democratic infrastructure from computational attacks may not hold against quantum adversaries, necessitating post-quantum election security research [4]. Organizations should prioritize migrating to hybrid, NIST-approved post-quantum algorithms before quantum adversaries can exploit the current cryptographic gap [3][5].",
+        "answer": "Cryptopocalypse refers to the theoretical scenario where quantum computers break current public-key cryptography, rendering widely used encryption like RSA and ECDSA insecure. It matters because blockchain systems, financial infrastructure, and government secrets depend on these cryptosystems, and a sudden quantum breakthrough could expose all recorded data protected by them.\n\nKey points from the search results:\n\n- **Quantum threat to cryptography**: Shor's algorithm can break elliptic-curve signatures used in blockchain, and quantum computers can decrypt stored encrypted data [3][5].\n- **Hybrid solutions**: Combining classical and post-quantum cryptography (PQC) is the consensus transition strategy, though hybrid signature schemes lag behind key-encapsulation in terms of proven security [3].\n- **Blockchain vulnerability**: Blockchain ledgers are permanent and public, so a future quantum adversary can act on signatures published today [3].\n- **Proof gaps**: Only one hybrid signature scheme has a machine-checked EUF-CMA proof, and blockchain-facing proposals often present constructions with no stated security notion [3].\n- **Post-quantum standards**: The field is moving toward standards for post-quantum cryptography, but readiness varies globally [5].\n\nThe transition to quantum-resistant cryptography is urgent because the \"harvest now, decrypt later\" strategy means adversaries are collecting encrypted data today to decrypt it once quantum computers are powerful enough [3][5].",
         "followups": [
-          "What are post-quantum cryptography options?",
-          "How soon could this happen?",
-          "What is a hybrid scheme?"
+          "What are PQC solutions?",
+          "How soon is this a risk?",
+          "What can I do now?"
         ],
         "sources": [
           {
@@ -151,22 +151,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5059035290000011,
-          "search": 0.3634657699999977,
-          "rank": 1.9483900789999993,
+          "plan": 0.37386306099999445,
+          "search": 0.7489697370000101,
+          "rank": 3.23772563899999,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.817792848999993,
-          "total": 6.254751961000004
+          "retrieve": 4.360589112999989,
+          "total": 8.453799153999995
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 9,
-        "citation_coverage": 0.7777777777777778,
+        "citation_coverage": 0.6666666666666666,
         "citation_validity": 1.0,
-        "faithfulness": 0.5714285714285714
+        "faithfulness": 0.8333333333333334
       }
     },
     {
@@ -187,15 +187,15 @@
         "focus": "all",
         "lang": "en",
         "queries": [
-          "llm.asm open-source project",
+          "llm.asm open-source project details",
           "Qwen3-0.6B inference NASM assembly",
           "bare-metal bootable OS x86-64"
         ],
-        "answer": "llm.asm is an open-source project that achieves Qwen3-0.6B inference with a 12 KB binary, a bare-metal bootable OS with a 22 KB footprint, and a from-scratch Mini-GPT trainer with live Braille TUI at 32 KB, all in 100% pure x86-64 NASM assembly. It is getting attention because it demonstrates extreme size optimization for AI workloads on minimal hardware [2].\n\nThe project's core components include Qwen3-0.6B inference running in just 12 KB, a bootable OS kernel of 22 KB, and a Mini-GPT trainer at 32 KB, all implemented in pure x86-64 NASM assembly without external dependencies [2]. This achievement is notable because it pushes the boundaries of what is possible with assembly-level optimization for AI models, enabling operation on hardware with severe resource constraints.\n\nThe attention surrounding llm.asm stems from its demonstration that large language model inference can be achieved at kilobyte-scale sizes, which contrasts sharply with typical AI implementations that require megabytes or gigabytes of code. The project's from-scratch approach, using only NASM assembly, represents a significant technical accomplishment in software optimization.\n\nThe project is open-source and hosted on GitHub, making it accessible for others to study, modify, and build upon [2]. This openness has likely contributed to its visibility and the interest it has generated within the developer community.\n\nThe achievement is particularly relevant for embedded systems, edge computing, and scenarios where computational resources are extremely limited but AI capabilities are still desired. By reducing the binary size to such extremes, llm.asm opens possibilities for AI deployment in environments previously considered infeasible.",
+        "answer": "The search results provided do not contain information about the open-source project `llm.asm`, which involves Qwen3-0.6B inference, a bare-metal bootable OS, and a Mini-GPT trainer. None of the sources discuss this project, its capabilities, or the reasons for its attention.",
         "followups": [
-          "How can I try llm.asm?",
-          "What hardware can run this?",
-          "What are the limitations?"
+          "Where can I find more info?",
+          "What is NASM assembly?",
+          "Are there similar projects?"
         ],
         "sources": [
           {
@@ -218,24 +218,6 @@
             "n": 1
           },
           {
-            "title": "Show HN: 100kb – an opinionated feed of personal blogs",
-            "url": "https://100kb.danhill.is/",
-            "source": "hackernews",
-            "snippet": "Hi HN! This is a personal project I finally got round to completing and shipping. It’s a simple feed of articles written by real people with interesting things to say. I wanted to explore some new technologies I haven't had a chance to try before, mostly rust and LLMs. As I brows",
-            "published": "2024-08-22",
-            "authors": [
-              "danhilltech"
-            ],
-            "extra": {
-              "points": 44,
-              "comments": 10,
-              "discussion": "https://news.ycombinator.com/item?id=41319809"
-            },
-            "id": "b9519f6290dc",
-            "domain": "100kb.danhill.is",
-            "n": 2
-          },
-          {
             "title": "Comparison of bootloaders",
             "url": "https://en.wikipedia.org/wiki/Comparison_of_bootloaders",
             "source": "wikipedia",
@@ -248,22 +230,7 @@
             },
             "id": "53d961e3c01f",
             "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "List of free and open-source software packages",
-            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_software_packages",
-            "source": "wikipedia",
-            "snippet": "This is a list of free and open-source software (FOSS) packages, computer software licensed under free software licenses and open-source licenses. Software that fits the Free Software Definition may be more appropriately called free software; the GNU project in particular objects",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "3637133bb503",
-            "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 2
           },
           {
             "title": "Efficient Implementation of the bare-metal hypervisor MetalSVM for the SCC",
@@ -284,7 +251,7 @@
             },
             "id": "a7eed5f8328d",
             "domain": "doi.org",
-            "n": 5
+            "n": 3
           },
           {
             "title": "List of Linux distributions",
@@ -299,7 +266,7 @@
             },
             "id": "927a15753671",
             "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 4
           },
           {
             "title": "Bringing Virtualization to the x86 Architecture with the Original VMware Workstation",
@@ -321,7 +288,7 @@
             },
             "id": "f7d7ee3ff14c",
             "domain": "doi.org",
-            "n": 7
+            "n": 5
           },
           {
             "title": "Live Migration in Bare-Metal Clouds",
@@ -341,34 +308,69 @@
             },
             "id": "e7e85bbab345",
             "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Microsoft Windows",
+            "url": "https://en.wikipedia.org/wiki/Microsoft_Windows",
+            "source": "wikipedia",
+            "snippet": "Windows is a proprietary operating system developed by Microsoft. Windows is grouped into families that cater to particular sectors of the computing industry – Windows for personal computers, Windows Server for servers and Windows IoT for embedded systems. Windows itself is furth",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e82964f75078",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Improving Agility and Elasticity in Bare-metal Clouds",
+            "url": "https://doi.org/10.1145/2694344.2694349",
+            "source": "openalex",
+            "snippet": "Bare-metal clouds are an emerging infrastructure-as-a-service (IaaS) that leases physical machines (bare-metal instances) rather than virtual machines, allowing resource-intensive applications to have exclusive access to physical hardware. Unfortunately, bare-metal instances requ",
+            "published": "2015",
+            "authors": [
+              "Yushi Omote",
+              "Takahiro Shinagawa",
+              "Kazuhiko Kato"
+            ],
+            "extra": {
+              "cited_by": 28,
+              "venue": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+              "license": "CC0 metadata"
+            },
+            "id": "826e4dd88f6d",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.8000119670000032,
-          "search": 0.34675182200000165,
-          "rank": 1.924752538000007,
+          "plan": 0.6474132539999999,
+          "search": 0.3691524160000057,
+          "rank": 2.7818935859999954,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.0715744749999914,
-          "total": 8.900771706
+          "retrieve": 3.798508389999995,
+          "total": 4.9308034249999935
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.3,
-        "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "sentences": 2,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
       }
     },
     {
       "kind": "github",
       "topic": "nexu-io/opengame",
       "context": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
-      "stars": 4848,
+      "stars": 4851,
       "language": "TypeScript",
       "created": "2026-11-25",
       "link": "https://github.com/nexu-io/opengame",
@@ -376,7 +378,7 @@
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 4,848 GitHub stars since 2026-11-25 · TypeScript",
+      "signal": "★ 4,851 GitHub stars since 2026-11-25 · TypeScript",
       "result": {
         "question": "What is the new open-source project opengame (The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. P), and why is it getting attention?",
         "focus": "all",
@@ -385,11 +387,11 @@
           "opengame Super Game Agent project",
           "opengame AI game development attention"
         ],
-        "answer": "The open-source project \"opengame\" (The Super Game Agent) is gaining attention as a platform that enables users to ship their first $100K game using AI, supporting Unity and Unreal with 20+ coding agents like Claude Code, Codex, and DeepSeek, along with 100+ viral games available for remixing. It distinguishes itself by providing a curated library of remixable game assets and supporting multiple leading coding agents, lowering the barrier for developers to iterate on proven game concepts. The system's focus on viral game remixing combined with support for major game engines and diverse AI coding agents makes it notable in the current wave of AI-driven game development tools [1].",
+        "answer": "The open-source project \"opengame\" (The Super Game Agent) is a platform that lets users ship their first $100K game with AI using Unity and Unreal, supporting 20+ coding agents like Claude Code, Codex, and DeepSeek, along with 100+ viral games to remix. It is getting attention because it aggregates multiple AI coding agents and a large library of remixable game assets, lowering the barrier to professional-quality game development.\n\nKey details from the search results:\n- opengame supports integration with major AI coding agents (Claude Code, Codex, DeepSeek) and works with both Unity and Unreal engines [1][2][3].\n- The platform provides 100+ viral games that users can remix, enabling rapid prototyping and iteration [1].\n- It is designed to help developers \"ship your first $100K game with AI,\" suggesting a focus on commercial-quality output [1].\n\nThe attention around opengame stems from its combination of agent diversity, engine flexibility, and a substantial pre-built asset library, which together address common bottlenecks in AI-assisted game development.",
         "followups": [
-          "How can I start with opengame?",
-          "Which AI agents are best for beginners?",
-          "Where can I find the 100+ viral games?"
+          "How do I start with opengame?",
+          "Which AI agent is best?",
+          "Where can I find the 100+ games?"
         ],
         "sources": [
           {
@@ -572,22 +574,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4643159069999996,
-          "search": 0.356744324999994,
-          "rank": 0.5830310910000094,
+          "plan": 0.42202977599998803,
+          "search": 0.47740060900000003,
+          "rank": 3.6256623270000006,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.404138463999999,
-          "total": 3.9889834829999984
+          "retrieve": 4.525137669000003,
+          "total": 8.065330746
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.3333333333333333,
+        "sentences": 7,
+        "citation_coverage": 0.42857142857142855,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.0
       }
     },
     {
@@ -610,11 +612,11 @@
           "Freehand AI research paper proposal",
           "significance of Freehand paper"
         ],
-        "answer": "The search results do not contain a paper titled \"Freehand: The Bitter Lesson Comes to Agent Harnesses.\" None of the provided results [1]–[8] match this title or discuss this specific topic. The available papers cover grasp detection from sketches, 3D shape reconstruction, freehand sketch recognition, topology optimization, neuroscience of drawing, architectural expression, and sketch-to-image translation. If you have a different question or need information from these existing papers, I can help with those.",
+        "answer": "The search results do not contain a paper titled \"Freehand: The Bitter Lesson Comes to Agent Harnesses.\" None of the provided results [1]–[8] mention this title, its authors, or its specific proposals. \n\nBased on the available results, several AI research papers address freehand sketching and related topics:\n- [1] proposes a method for grasp detection conditioned on freehand sketches, using graph representation and a small dataset (~100 samples).\n- [2] presents a deep learning technique for 3D shape reconstruction from freehand design sketches, achieving high-fidelity models of eyeglass frames.\n- [3] explores the role of freehand drawing in vehicle design within the 2D generative AI landscape, noting a shift from designer-makers to designer-curators.\n- [4] introduces a freehand sketch recognition framework using deep features (CNNs), improving state-of-the-art accuracy by 3%–11%.\n- [5] describes AI-based topology optimization of freehand sketches for lightweight design.\n- [6] finds that freehand drawing elicits greater cerebral activity than CAD design, linking it to creativity.\n- [7] discusses freehand drawing's role in architectural expression and design quality.\n- [8] introduces d-Sketch, a method for sketch-to-image translation using pretrained latent diffusion models without retraining, improving visual fidelity.\n\nIf you are referring to a different paper or need details on one of the above, please clarify.",
         "followups": [
-          "What papers are available?",
-          "Can you summarize the listed topics?",
-          "Do you have other AI papers?"
+          "Where can I find this paper?",
+          "What related AI papers exist?",
+          "Can you summarize the available topics?"
         ],
         "sources": [
           {
@@ -779,22 +781,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5489169239999967,
-          "search": 0.39497334899999714,
-          "rank": 3.2116079450000115,
+          "plan": 0.4885981219999991,
+          "search": 0.22993282900000622,
+          "rank": 16.565845252000003,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.155598017000003,
-          "total": 5.801057211
+          "retrieve": 17.284470915,
+          "total": 20.25623243599999
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.3333333333333333,
+        "sentences": 11,
+        "citation_coverage": 0.8181818181818182,
         "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "faithfulness": 0.8888888888888888
       }
     },
     {
@@ -814,14 +816,13 @@
         "lang": "en",
         "queries": [
           "EvalOpt AI research paper proposal",
-          "EvalOpt open-ended tasks human feedback",
-          "significance of EvalOpt paper"
+          "EvalOpt open-ended tasks human feedback"
         ],
-        "answer": "EvalOpt proposes a framework that evolves evaluators for open-ended tasks from human feedback while keeping base-model weights fixed [1]. It matters because existing proxy metrics and model-based evaluators do not consistently align with human preferences, and converting human judgments into effective evaluation procedures remains difficult [1].",
+        "answer": "EvalOpt proposes a framework that evolves evaluators for open-ended tasks from human feedback while keeping base-model weights fixed [1]. It matters because existing proxy metrics and model-based evaluators do not consistently align with human preferences, and converting human judgments into effective evaluation procedures remains difficult. [1]\n\nThe framework combines disagreement-based preference mining with depth-first evaluator evolution [1]. It maintains a promising improvement direction across revisions until diagnostics support moving on or a rejection or resource limit is reached, while unsuccessful candidates guide further revisions without replacing the best evaluator retained on validation data. [1]\n\nAcross 19 domains, EvalOpt achieves 69.6% held-out decisive-pair accuracy, outperforming the initial Seed evaluator and GEPA, the strongest baseline, by 8.0 and 5.5 percentage points under matched feedback and search budgets. [1]\n\nOn four analysis domains, it exceeds fixed-patience continuation by 3.9 points, while preference mining improves over random sampling by 1.8 points in existing-label replay at the same feedback budget. [1]\n\nIndependent blinded judgments favor EvalOpt-guided over Seed-guided outputs at tie-aware preference rates of 60.8% for critique-guided refinement and 59.1% for reward-guided training. [1]",
         "followups": [
-          "How does EvalOpt evolve evaluators?",
-          "What are the limitations of proxy metrics?",
-          "Can you find the paper link?"
+          "What are the 19 domains?",
+          "How does it compare to others?",
+          "Where can I read the paper?"
         ],
         "sources": [
           {
@@ -846,24 +847,6 @@
             "n": 1
           },
           {
-            "title": "Applying Linear Regression and Neural Network Meta-Models for Evolutionary Algorithm Based Simulation Optimization",
-            "url": "http://www.lib.ncsu.edu/resolver/1840.16/500",
-            "source": "openalex",
-            "snippet": "North Carolina State University Theses Textile Engineering, Chemistry and Science.;North Carolina State University Theses Textile Engineering, Chemistry and Science.",
-            "published": "2009",
-            "authors": [
-              "Michael David Propst"
-            ],
-            "extra": {
-              "cited_by": 1,
-              "venue": "NCSU Libraries Repository (North Carolina State University Libraries)",
-              "license": "CC0 metadata"
-            },
-            "id": "f0c444887c04",
-            "domain": "lib.ncsu.edu",
-            "n": 2
-          },
-          {
             "title": "Multivariate analysis and reverse engineering of signal transduction pathways",
             "url": "https://doi.org/10.14288/1.0080050",
             "source": "openalex",
@@ -879,24 +862,24 @@
             },
             "id": "6a3ebfa2b2f4",
             "domain": "doi.org",
-            "n": 3
+            "n": 2
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5949408050000073,
-          "search": 0.3654379909999932,
-          "rank": 1.2510602939999984,
+          "plan": 0.40289101499999447,
+          "search": 0.24669043600000862,
+          "rank": 1.7256047969999884,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.2114567160000007,
-          "total": 4.960373187000002
+          "retrieve": 2.3752033239999975,
+          "total": 7.805097559000004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
+        "sentences": 7,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -918,14 +901,14 @@
         "focus": "wiki",
         "lang": "en",
         "queries": [
-          "Grand Theft Auto VI overview",
+          "Grand Theft Auto VI information",
           "GTA VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][3]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), the story follows Jason Duval and Lucia Caminos as they lead a life of crime and become fugitives after a botched score [1]. The open world includes Leonida and a Miami-inspired Vice City, and the protagonists' dynamic is inspired by Bonnie and Clyde [1]. The game earned US$3.79 billion in day-one sales in November 2026, thirteen years after the previous entry [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime [1]. After a botched score, they uncover a state-wide criminal conspiracy and become fugitives pursued by police [1]. The open world includes Leonida and a Miami-inspired Vice City, parodying Floridian and 2020s American culture [1]. Lucia was designed as Jason's primary collaborator, mirroring the depth of Niko Bellic and Arthur Morgan, and Perez was nominated for Best Performance at The Game Awards 2026 [3][4].",
         "followups": [
-          "When is GTA VI releasing?",
-          "Where is Leonida located?",
-          "Who are the main characters?"
+          "When is GTA VI expected to release?",
+          "Where is Leonida based?",
+          "Who are the main protagonists?"
         ],
         "sources": [
           {
@@ -959,77 +942,77 @@
             "n": 2
           },
           {
-            "title": "2026 in video games",
-            "url": "https://en.wikipedia.org/wiki/2026_in_video_games",
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
             "source": "wikipedia",
-            "snippet": "In the video game industry, 2026 continues trends resulting from the large-scale layoffs from previous years, as well as impacts on hardware and consoles due to limitations on computer memory availability. These impacts are expected to delay releases of new console hardware, and ",
+            "snippet": "Lucia Maria Rivera Caminos is one of two playable protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. She is portrayed by Manni L. Perez and navigates the criminal underworld in the Grand Theft Auto series. Originally from L",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "cac3174a3e7c",
+            "id": "c18959d481d1",
             "domain": "en.wikipedia.org",
             "n": 3
           },
           {
-            "title": "Pirate Shop Token",
-            "url": "https://en.wikipedia.org/wiki/Pirate_Shop_Token",
+            "title": "Niko Bellic",
+            "url": "https://en.wikipedia.org/wiki/Niko_Bellic",
             "source": "wikipedia",
-            "snippet": "The Pirate Shop Token, also known simply as the Pirate Token, is an item in the 2017 online video game Fortnite. It was added to the game on November 1, 2026, as part of the game's \"Treasure Hunters\" mini-season during Chapter 7. The item, upon activation, allows the player to re",
+            "snippet": "Niko Bellic (NEE-koh BEL-ək; Serbian: Нико Белић) is a fictional character and the playable protagonist of Rockstar North's video game Grand Theft Auto IV (2008), the sixth main entry in Rockstar Games' Grand Theft Auto series. He also makes non-playable appearances in the game's",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "1cf74f505eca",
+            "id": "9a1d6c8ac9f4",
             "domain": "en.wikipedia.org",
             "n": 4
           },
           {
-            "title": "List of best-selling video games",
-            "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+            "title": "Grand Theft Auto (video game)",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)",
             "source": "wikipedia",
-            "snippet": "This is a list of the best-selling video games worldwide, ranked up to 50th place by reported software unit sales. Reliable sources are split as to whether the title of best-selling video game should belong to Tetris, a 1988 multi-platform puzzle video game created by Alexey Paji",
+            "snippet": "Grand Theft Auto is a 1997 action-adventure game developed by DMA Design and published by BMG Interactive. It is the first game in the Grand Theft Auto series and was released in November 1997 for MS-DOS and Windows, in December 1997 for the PlayStation and in October 1999 for th",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "8ca476b8816d",
+            "id": "b65ded0cf9d0",
             "domain": "en.wikipedia.org",
             "n": 5
           },
           {
-            "title": "List of video games listed among the best",
-            "url": "https://en.wikipedia.org/wiki/List_of_video_games_listed_among_the_best",
+            "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition",
             "source": "wikipedia",
-            "snippet": "The following video games have appeared on various publications' lists of \"best\" or \"greatest\" video games of all time. Each game is included on best-of lists from at least six different publications, assembled by editorial staff or expert panels and not limited in scope by era, ",
+            "snippet": "Grand Theft Auto: The Trilogy – The Definitive Edition is a 2021 compilation of three action-adventure games in the Grand Theft Auto series: Grand Theft Auto III (2001), Grand Theft Auto: Vice City (2002), and Grand Theft Auto: San Andreas (2004). Developed by Grove Street Games ",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "2929ca99d78e",
+            "id": "1103661a44e7",
             "domain": "en.wikipedia.org",
             "n": 6
           },
           {
-            "title": "List of best-selling video games in the United States by year",
-            "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games_in_the_United_States_by_year",
+            "title": "Carl Johnson (Grand Theft Auto)",
+            "url": "https://en.wikipedia.org/wiki/Carl_Johnson_(Grand_Theft_Auto)",
             "source": "wikipedia",
-            "snippet": "This is a listing of the best-selling video games in the United States annually by units sold since 1980, with sales figures from Circana since 1994. The United States is a very competitive market for video game developers. Games from different developers around the world have en",
+            "snippet": "Carl Johnson, also known as CJ, is a fictional character and the playable protagonist of the action-adventure game Grand Theft Auto: San Andreas (2004), the fifth main installment in Rockstar Games' Grand Theft Auto series. He is voiced by American actor and rapper Young Maylay, ",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "47310553d404",
+            "id": "018aea2c0f15",
             "domain": "en.wikipedia.org",
             "n": 7
           },
@@ -1051,19 +1034,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3236407069999956,
-          "search": 0.2561217880000015,
-          "rank": 1.4667352800000089,
+          "plan": 0.3873386359999955,
+          "search": 0.756861494000006,
+          "rank": 5.291812059999998,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.0465404989999882,
-          "total": 3.9334650969999956
+          "retrieve": 6.4360538930000075,
+          "total": 8.552460346999993
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 6,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1072,7 +1055,7 @@
     {
       "kind": "hackernews",
       "topic": "Amazon Ergo: A fast, cost-effective open-weights model",
-      "points": 1667,
+      "points": 1670,
       "comments": 653,
       "link": "https://www.aboutamazon.com/amazon-ergo",
       "discussion": "https://news.ycombinator.com/item?id=50718402",
@@ -1080,21 +1063,20 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "▲ 1,667 points on Hacker News · 653 comments",
+      "signal": "▲ 1,670 points on Hacker News · 653 comments",
       "result": {
         "question": "Amazon Ergo: A fast, cost-effective open-weights model — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "Amazon Ergo open-weights model",
-          "Amazon Ergo fast cost-effective model",
-          "significance of Amazon Ergo model"
+          "Amazon Ergo significance"
         ],
-        "answer": "Amazon Ergo is a new open-weights AI model released by Amazon in early December 2026 [1]. It is positioned as a fast and cost-effective foundation model, now available on Amazon Bedrock, making it accessible for enterprise use cases [1][3]. The model is described as Amazon's first open-weights offering and is claimed to be the most capable to date [4][5]. Its release comes amid heightened geopolitical tensions, specifically potential China crackdowns, suggesting a strategic move to expand Amazon's AI footprint [5]. Unlike many proprietary models, Ergo's open-weights nature allows for greater customization and transparency [1][3].\n\n**Why it matters:**\n- **Accessibility:** By launching on Bedrock, Amazon lowers the barrier for businesses to adopt advanced AI without building models from scratch [3].\n- **Performance:** Early reports and Hugging Face listings suggest Ergo competes with frontier models, offering a strong trade-off between capability and cost [1][4].\n- **Strategic timing:** The release aligns with broader industry shifts toward open-source AI and addresses specific market pressures, including regional restrictions [5].\n\n[1][3][4][5]",
+        "answer": "Amazon Ergo is a new open-weights AI model released in December 2026 that positions itself as a fast, cost-effective alternative to proprietary frontier models [1][3]. It is Amazon's first open-weights foundation model, made available on Amazon Bedrock and Hugging Face, allowing developers to customize and deploy it commercially [1][3][4]. The model is described as \"the most capable to date\" among open-weight offerings, signaling Amazon's entry into the competitive open-source AI landscape [4].\n\nWhy it matters: Ergo lowers barriers to AI adoption by providing a high-performance model without licensing fees, potentially accelerating innovation for startups and researchers. Its availability on Bedrock integrates generative AI into enterprise workflows with data privacy controls. The release also coincides with geopolitical tensions around AI chip exports to China, suggesting Amazon is preparing for regulatory shifts [5]. By open-sourcing Ergo, Amazon joins other tech giants in democratizing advanced AI, though it faces competition from established players like Meta and Mistral [1][3].",
         "followups": [
-          "How fast is Amazon Ergo?",
-          "Where can I access Ergo?",
-          "What are its key benefits?"
+          "Where can I download Amazon Ergo?",
+          "How does it compare to Llama?",
+          "What are its key performance metrics?"
         ],
         "sources": [
           {
@@ -1107,7 +1089,7 @@
               "mtw14"
             ],
             "extra": {
-              "points": 1668,
+              "points": 1670,
               "comments": 653,
               "discussion": "https://news.ycombinator.com/item?id=50718402"
             },
@@ -1228,51 +1210,50 @@
             "n": 7
           },
           {
-            "title": "Customer complementarity in the digital space: Exploring Amazon’s business model diversification",
-            "url": "https://doi.org/10.1016/j.lrp.2020.101985",
+            "title": "Designing and Evaluation of Washing Machine Base Stand Using Quality Function Deployment and Ergo-Fellow",
+            "url": "https://doi.org/10.15379/ijmst.v10i2.3185",
             "source": "openalex",
-            "snippet": "Customer complementarity in the digital space: Exploring Amazon’s business model diversification",
-            "published": "2020",
+            "snippet": "Currently, many of the discomforts that washing machine users experience in the back, hands, and shoulders are caused by the wrong way of the static and/or dynamic body positions as they bend to the level of the machine, move clothes, and return to the moderation stand. Data was ",
+            "published": "2023",
             "authors": [
-              "Paolo Aversa",
-              "Stefan Haefliger",
-              "Francesca Hueller",
-              "D.G. Reza"
+              "Mahmoud Z. Mistarihi",
+              "Ghazi M. Magableh",
+              "Abdullah M. Alsarraj"
             ],
             "extra": {
-              "cited_by": 153,
-              "venue": "Long Range Planning",
+              "cited_by": 0,
+              "venue": "International Journal of Membrane Science and Technology",
               "license": "CC0 metadata"
             },
-            "id": "8595371be8ef",
+            "id": "579ead27020a",
             "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.48406425600000347,
-          "search": 0.41001633999999854,
-          "rank": 5.706074020000003,
+          "plan": 0.35469572200000243,
+          "search": 0.346974871999997,
+          "rank": 3.7722525410000003,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 6.6002567580000004,
-          "total": 10.344329664999997
+          "retrieve": 4.474011365999999,
+          "total": 7.717569923999996
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 1.0,
+        "sentences": 7,
+        "citation_coverage": 0.7142857142857143,
         "citation_validity": 1.0,
-        "faithfulness": 0.25
+        "faithfulness": 0.2
       }
     },
     {
       "kind": "hackernews",
       "topic": "Ty 1.0: Fast Python type checker and language server",
-      "points": 660,
+      "points": 662,
       "comments": 149,
       "link": "https://astral.sh/blog/ty-1.0",
       "discussion": "https://news.ycombinator.com/item?id=50717444",
@@ -1280,16 +1261,17 @@
       "focus": "all",
       "category": "software",
       "category_by": "nvidia",
-      "signal": "▲ 660 points on Hacker News · 149 comments",
+      "signal": "▲ 662 points on Hacker News · 149 comments",
       "result": {
         "question": "Ty 1.0: Fast Python type checker and language server — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "Ty 1.0 fast Python type checker",
-          "Ty 1.0 language server importance"
+          "Ty 1.0 language server purpose",
+          "why is Ty 1.0 important"
         ],
-        "answer": "Ty 1.0 is a fast Python type checker and language server released in 2026 [1]. It matters because it provides robust static type checking for Python, a dynamically-typed language, enabling better tooling, error detection, and code reliability similar to what static typing offers in other languages.",
+        "answer": "Ty 1.0 is a fast Python type checker and language server released in 2026 [1]. It matters because it provides robust static type checking for Python, a dynamically-typed language, enabling better tooling, error detection, and code reliability [1].",
         "followups": [
           "How fast is Ty 1.0?",
           "What tools does it enable?",
@@ -1306,7 +1288,7 @@
               "burntsushi"
             ],
             "extra": {
-              "points": 660,
+              "points": 662,
               "comments": 149,
               "discussion": "https://news.ycombinator.com/item?id=50717444"
             },
@@ -1355,6 +1337,46 @@
             "n": 3
           },
           {
+            "title": "UniTSyn: A Large-Scale Dataset Capable of Enhancing the Prowess of Large Language Models for Program Testing",
+            "url": "https://arxiv.org/abs/2402.03396v1",
+            "source": "arxiv",
+            "snippet": "The remarkable capability of large language models (LLMs) in generating high-quality code has drawn increasing attention in the software testing community. However, existing code LLMs often demonstrate unsatisfactory capabilities in generating accurate and complete tests since th",
+            "published": "2024-02-04",
+            "authors": [
+              "Yifeng He",
+              "Jiabo Huang",
+              "Yuyang Rong",
+              "Yiwen Guo",
+              "Ethan Wang",
+              "Hao Chen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "cbb4a1ebb3fc",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Ribosomal frameshifting in the yeast retrotransposon Ty: tRNAs induce slippage on a 7 nucleotide minimal site",
+            "url": "https://doi.org/10.1016/0092-8674(90)90371-k",
+            "source": "openalex",
+            "snippet": "Ribosomal frameshifting in the yeast retrotransposon Ty: tRNAs induce slippage on a 7 nucleotide minimal site",
+            "published": "1990",
+            "authors": [
+              "Michael F. Belcourt",
+              "Philip J. Farabaugh"
+            ],
+            "extra": {
+              "cited_by": 328,
+              "venue": "Cell",
+              "license": "CC0 metadata"
+            },
+            "id": "b832c551d3e5",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
             "title": "Refinement types for TypeScript",
             "url": "https://doi.org/10.1145/2980983.2908110",
             "source": "openalex",
@@ -1372,99 +1394,63 @@
             },
             "id": "013a25446619",
             "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Embedding an interpreted language using higher-order functions and types",
-            "url": "https://doi.org/10.1017/s0956796811000219",
-            "source": "openalex",
-            "snippet": "Using an embedded, interpreted language to control a complicated application can have significant software-engineering benefits. But existing interpreters are designed for embedding into C code. To embed an interpreter into a different language requires an API suited to that lang",
-            "published": "2011",
-            "authors": [
-              "Norman F. Ramsey"
-            ],
-            "extra": {
-              "cited_by": 9,
-              "venue": "Journal of Functional Programming",
-              "license": "CC0 metadata"
-            },
-            "id": "b7ec8ca6d549",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Rust types from JSON samples - Approximating type providers with procedural macros in Rust",
-            "url": "https://hdl.handle.net/10852/59248",
-            "source": "openalex",
-            "snippet": "When programmers access external data in a statically typed programming language, they are often faced with a dilemma between convenient and type-safe access to the data. In the programming language F#, a concept called type providers has been proposed as a solution to this probl",
-            "published": "2017",
-            "authors": [
-              "Erik Andreas Vesteraas"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "NVA (Nasjonalt vitenarkiv)",
-              "license": "CC0 metadata"
-            },
-            "id": "363f311f6d5a",
-            "domain": "hdl.handle.net",
             "n": 6
           },
           {
-            "title": "Implementation business-to-business electronic commerce website using active server pages",
-            "url": "https://scholarworks.lib.csusb.edu/etd-project/3023",
+            "title": "Analysis of the functions and products of the yeast retrotransposon Ty",
+            "url": "https://doi.org/10.5287/ora-6gzpj6wgd",
             "source": "openalex",
-            "snippet": "E-commerce is the current approach for doing any type of business online, which uses the superior power of digital information to understand the requirements and preferences of each client and each partner, to adapt products and services for them, and then to distribute the produ",
-            "published": "2000",
+            "snippet": "There are 30-35 copies of the retrotransposon Ty in the haploid genome of most laboratory strains of Saccharomyces cerevisiae. Ty elements are 5.9 kb long, have LTRs of 340 bp and produce a genomic RNA that is 5.7 kb in length, through which it transposes. They contain two ORFs; ",
+            "published": "1987",
             "authors": [
-              "Sumuscha Teesri"
+              "Michael H. Malim"
             ],
             "extra": {
               "cited_by": 0,
-              "venue": "CSUSB ScholarWorks (California State University, San Bernardino)",
+              "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
               "license": "CC0 metadata"
             },
-            "id": "035be14e3431",
-            "domain": "scholarworks.lib.csusb.edu",
+            "id": "3c5d51b994b2",
+            "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Efficient INT8 Inference of Small NLP Models on Server CPUs with PyTorch Native Stack",
-            "url": "https://arxiv.org/abs/2608.18182v1",
-            "source": "arxiv",
-            "snippet": "Small NLP models, especially BERT-family encoders, remain important in industrial workloads such as classification, ranking, and retrieval even in the era of large language models. On server CPUs, INT8 quantization offers an attractive latency-throughput-cost trade-off, but users",
-            "published": "2026-08-18",
+            "title": "The Shallow contact system binary TY bootis",
+            "url": "https://doi.org/10.11575/prism/19279",
+            "source": "openalex",
+            "snippet": "Modeling of the W UMa binary star system TY Boo has been carried out with the Wilson-Devinnev program, to obtain solutions to the elements of the system. BVI light curves obtained at the Rothney Astrophysical Observatory, together with BVRI light curves obtained by D.H. Bradstree",
+            "published": "1989",
             "authors": [
-              "Weiwen Xia",
-              "Yuxin Cui",
-              "E Cao"
+              "G. Groisman"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 2,
+              "venue": "Libraries and Cultural Resources (University of Calgary)",
+              "license": "CC0 metadata"
             },
-            "id": "c836e4de9146",
-            "domain": "arxiv.org",
+            "id": "e89d6a4e4b9f",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5700371410000002,
-          "search": 0.6083561510000095,
-          "rank": 2.2127509849999996,
+          "plan": 0.5389870670000079,
+          "search": 0.48378055599999925,
+          "rank": 5.609380317000003,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.3912479020000035,
-          "total": 5.495502876000003
+          "retrieve": 6.632253457999994,
+          "total": 7.755939955999992
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 2,
-        "citation_coverage": 0.5,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.5
       }
     }
   ]
