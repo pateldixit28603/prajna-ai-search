@@ -5,176 +5,343 @@
   "items": [
     {
       "kind": "hackernews",
-      "topic": "Amazon Ergo: A fast, cost-effective open-weights model",
-      "points": 899,
-      "comments": 378,
-      "link": "https://www.aboutamazon.com/amazon-ergo",
-      "discussion": "https://news.ycombinator.com/item?id=50718402",
-      "question": "Amazon Ergo: A fast, cost-effective open-weights model — what is this about and why does it matter?",
+      "topic": "Cryptopocalypse",
+      "points": 592,
+      "comments": 316,
+      "link": "https://www.argmin.net/p/cryptopocalypse",
+      "discussion": "https://news.ycombinator.com/item?id=50716305",
+      "question": "Cryptopocalypse — what is this about and why does it matter?",
       "focus": "all",
-      "category": "ai",
+      "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 899 points on Hacker News · 378 comments",
+      "signal": "▲ 592 points on Hacker News · 316 comments",
       "result": {
-        "question": "Amazon Ergo: A fast, cost-effective open-weights model — what is this about and why does it matter?",
+        "question": "Cryptopocalypse — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Amazon Ergo open-weights model",
-          "Amazon Ergo model significance"
+          "what is cryptopocalypse",
+          "why does cryptopocalypse matter"
         ],
-        "answer": "Amazon Ergo is Amazon's first open-weight foundation model, released on December 1, 2026 [1]. It is designed to be fast and cost-effective, and it is now available on Amazon Bedrock [1][3]. The model's release comes amid speculation about potential China-related restrictions, suggesting Amazon is positioning Ergo as a strategic asset in the current geopolitical climate [6]. Unlike many proprietary models, Ergo's open-weights approach allows for greater customization and transparency [1][2].\n\nThe model matters because it represents Amazon's entry into the open-weight AI market, challenging the dominance of closed-source systems. By making Ergo available on Bedrock, Amazon lowers the barrier for enterprises to adopt advanced AI capabilities while maintaining control over their data and infrastructure [3]. This move also signals a shift toward more accessible, adaptable AI tools for businesses [1].\n\nKey points:\n- Amazon's first open-weight foundation model [2]\n- Released December 1, 2026\n- Available on Amazon Bedrock for enterprise use [3]\n- Positioned as fast and cost-effective [1]\n- Released amid potential China crackdown considerations [6]",
+        "answer": "Cryptopocalypse refers to the theoretical scenario where sufficiently powerful quantum computers break current public-key cryptography, rendering widely used encryption insecure. It matters because most internet security, digital signatures, and blockchain systems rely on mathematical problems (like integer factorization and discrete logarithms) that quantum algorithms such as Shor's can solve efficiently, potentially exposing encrypted data and enabling fraud.\n\nKey points from the search results:\n\n- **Quantum threat to cryptography**: Shor's algorithm can break elliptic-curve signatures used in blockchain and other systems [3]. NIST is standardizing post-quantum cryptography (PQC) as a replacement [5].\n- **Hybrid approaches**: Combining classical and post-quantum crypto is the consensus transition strategy; hybrid key-encapsulation combiners have mature security proofs, but hybrid signature combiners lag behind, with only one scheme having a machine-checked proof [3].\n- **Election security**: Quantum computers could undermine the \"complexity shield\" that makes voting systems intractable to manipulate, raising concerns about election integrity in the post-quantum era [4].\n- **Current status**: NISQ devices are emerging, but fault-tolerant quantum computers capable of breaking cryptography are not yet available [5].\n\nCryptopocalypse drives the urgent migration to post-quantum and hybrid cryptographic standards to preserve data confidentiality, integrity, and trust in digital systems.",
         "followups": [
-          "How fast is Amazon Ergo?",
-          "Where can I access Ergo?",
-          "What are its key advantages?"
+          "What is post-quantum cryptography?",
+          "When is this a real risk?",
+          "How can I prepare now?"
         ],
         "sources": [
           {
-            "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-            "url": "https://www.aboutamazon.com/amazon-ergo",
-            "source": "hackernews",
-            "snippet": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-... https://huggingface.co/Amazon-FMR/Ergo , https://huggingface.co/collections/Amazon-FMR/amazon-ergo",
-            "published": "2026-12-01",
+            "title": "Furtive Encryption: Power, Trusts, and the Constitutional Cost of Collective Surveillance",
+            "url": "https://doi.org/10.31228/osf.io/3g85p",
+            "source": "openalex",
+            "snippet": "Recent revelations of heretofore secret U.S. government surveillance programs have sparked national conversations about their constitutionality and the delicate balance between security and civil liberties in a constitutional democracy. Among the revealed policies asserted by the",
+            "published": "2015",
             "authors": [
-              "mtw14"
+              "Jeffrey L. Vagle"
             ],
             "extra": {
-              "points": 902,
-              "comments": 381,
-              "discussion": "https://news.ycombinator.com/item?id=50718402"
+              "cited_by": 8,
+              "venue": "Indiana Magazine of History (Indiana University)",
+              "license": "CC0 metadata"
             },
-            "id": "982c31265ae3",
-            "domain": "aboutamazon.com",
+            "id": "643377b9851e",
+            "domain": "doi.org",
             "n": 1
           },
           {
-            "title": "Amazon releases its first open-weight model, Ergo",
-            "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
-            "source": "hackernews",
-            "snippet": "Amazon releases its first open-weight model, Ergo",
-            "published": "2026-12-01",
+            "title": "A Comprehensive Tutorial on Cybersecurity in Quantum Computing Paradigm",
+            "url": "https://doi.org/10.36227/techrxiv.22277251.v1",
+            "source": "openalex",
+            "snippet": "This is a comprehensive survey on Cybersecurity and Quantum Theory.",
+            "published": "2023",
             "authors": [
-              "jaredwiener"
+              "Uttam Ghosh",
+              "Debasish Das",
+              "Pushpita Chatterjee"
             ],
             "extra": {
-              "points": 174,
-              "comments": 4,
-              "discussion": "https://news.ycombinator.com/item?id=50718410"
+              "cited_by": 9,
+              "venue": "TechRxiv",
+              "license": "CC0 metadata"
             },
-            "id": "34c5bbb61c7d",
-            "domain": "techcrunch.com",
+            "id": "d4a01e3d73db",
+            "domain": "doi.org",
             "n": 2
           },
           {
-            "title": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
-            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
-            "source": "hackernews",
-            "snippet": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
-            "published": "2026-12-01",
+            "title": "HYBRID CLASSICAL-POST-QUANTUM CRYPTOGRAPHY FOR BLOCKCHAIN: A SYSTEMATIC REVIEW OF THE GAP BETWEEN PROPOSED CONSTRUCTIONS AND THEIR FORMAL SECURITY PROOFS",
+            "url": "https://doi.org/10.17654/0973699926005",
+            "source": "openalex",
+            "snippet": "Blockchain systems authorize transactions with elliptic-curve signatures whose security collapses under Shor's algorithm, and their ledgers are permanent and public, so a future quantum adversary can act on signatures published today. Hybrid constructions, which combine a classic",
+            "published": "2026",
             "authors": [
-              "moyer"
+              "Shaina Mahajan",
+              "Parveen Sadotra",
+              "Kailash Thakur"
             ],
             "extra": {
-              "points": 26,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=50718441"
+              "cited_by": 0,
+              "venue": "Advances in Computer Science and Engineering",
+              "license": "CC0 metadata"
             },
-            "id": "9de32e488729",
-            "domain": "aws.amazon.com",
+            "id": "2b89858c7757",
+            "domain": "doi.org",
             "n": 3
           },
           {
-            "title": "AWS Reveals Open-Weight Model Ergo",
-            "url": "https://huggingface.co/Amazon-FMR/Ergo",
-            "source": "hackernews",
-            "snippet": "AWS Reveals Open-Weight Model Ergo",
-            "published": "2026-12-01",
+            "title": "Elections in the Post-Quantum Era: Is the Complexity Shield Strong Enough?",
+            "url": "https://doi.org/10.48550/arxiv.2403.05273",
+            "source": "openalex",
+            "snippet": "The election, a cornerstone of democracy, is one of the best-recognizable symbols of democratic governance. Voters' confidence in elections is essential, and these days, we can watch practically in live broadcast what consequences distrust in the fairness of elections may have. F",
+            "published": "2024",
             "authors": [
-              "nathanfries"
+              "Šimon Schierreich"
             ],
             "extra": {
-              "points": 10,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=50718438"
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "888da600537d",
-            "domain": "huggingface.co",
+            "id": "a68d1c8914e4",
+            "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "Amazon Ergo",
-            "url": "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/",
-            "source": "hackernews",
-            "snippet": "Amazon Ergo",
-            "published": "2026-12-01",
+            "title": "Quantum Computing: A Review Of Current Trends And Future Directions",
+            "url": "https://doi.org/10.47392/irjaem.2026.0312",
+            "source": "openalex",
+            "snippet": "Quantum computing is a paradigm shift in computational science, where computational tasks that cannot be computationally tackled with binary computing systems can be tackled using quantum mechanics principles, including superposition, entanglement, and quantum interference. The p",
+            "published": "2026",
             "authors": [
-              "nowandlater"
+              "Harini P",
+              "Kiran Kumar G S",
+              "Mohammad Sadiq",
+              "Harsha B",
+              "Altaf Ahmed",
+              "R Gurunath"
             ],
             "extra": {
-              "points": 3,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=50718308"
+              "cited_by": 0,
+              "venue": "International Research Journal on Advanced Engineering and Management (IRJAEM)",
+              "license": "CC0 metadata"
             },
-            "id": "a9c23dd0a010",
-            "domain": "wired.com",
+            "id": "f9dd0dfb42fc",
+            "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "Amazon releases open-weight AI model as potential China crackdown looms",
-            "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
-            "source": "hackernews",
-            "snippet": "Amazon releases open-weight AI model as potential China crackdown looms",
-            "published": "2026-12-01",
+            "title": "Knowledge management and technology for enhanced cybersecurity effectiveness",
+            "url": "https://doi.org/10.36965/ojakm.2024.12(1)54-72",
+            "source": "openalex",
+            "snippet": "Cybersecurity continues to be a major concern and presents significant challenges for businesses, governments, nonprofits, and individuals. Organizations are working diligently to mitigate threats to these entities while the rate of cybercrime continues to increase in sophisticat",
+            "published": "2024",
             "authors": [
-              "hackernj"
+              "James Burrell",
+              "Nory B. Jones"
             ],
             "extra": {
-              "points": 5,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=50719522"
+              "cited_by": 2,
+              "venue": "Online Journal of Applied Knowledge Management",
+              "license": "CC0 metadata"
             },
-            "id": "c43ecd6c5d80",
-            "domain": "cnbc.com",
+            "id": "fee7fe94a8f6",
+            "domain": "doi.org",
+            "n": 6
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 403"
+        ],
+        "timings": {
+          "plan": 0.43068151700001067,
+          "search": 0.8589402709999945,
+          "rank": 3.4982415300000014,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.787891500000001,
+          "total": 7.702947461000008
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.5555555555555556,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "alesha-pro/llm.asm",
+      "context": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
+      "stars": 4662,
+      "language": "Assembly",
+      "created": "2026-11-25",
+      "link": "https://github.com/alesha-pro/llm.asm",
+      "question": "What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?",
+      "focus": "all",
+      "category": "chips",
+      "category_by": "nvidia",
+      "signal": "★ 4,662 GitHub stars since 2026-11-25 · Assembly",
+      "result": {
+        "question": "What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "llm.asm open-source project",
+          "Qwen3-0.6B inference NASM assembly",
+          "bare-metal bootable OS x86-64"
+        ],
+        "answer": "llm.asm is a new open-source project that demonstrates extremely small, bare-metal x86-64 assembly programs. It gains attention for achieving Qwen3-0.6B inference in 12 KB, a bootable OS in 22 KB, and a Mini-GPT trainer with a Braille TUI in 32 KB, all in 100% pure NASM assembly [2]. This showcases the feasibility of running complex AI workloads and system software within extremely tight size constraints without an operating system.\n\nThe project's significance lies in its minimalism and direct hardware access. By using pure assembly, the binaries avoid the overhead of higher-level runtimes, enabling deployment on resource-constrained or legacy hardware. The inclusion of a from-scratch Mini-GPT trainer with a live Braille TUI further expands its utility for embedded and assistive technologies.\n\nKey highlights of llm.asm include:\n- **Qwen3-0.6B inference**: Running a 600-million-parameter model in just 12 KB of assembly code.\n- **Bare-metal bootable OS**: A functional operating system kernel that fits within 22 KB.\n- **Mini-GPT trainer**: A training framework with a Braille text-user interface, totaling 32 KB.\n- **Pure NASM assembly**: No dependencies on C libraries or external runtimes, ensuring maximum portability and minimal footprint.\n\nThe attention surrounding llm.asm reflects a growing interest in \"demoscene-style\" programming and the pursuit of extreme software efficiency, where the goal is to accomplish significant tasks with minimal code.",
+        "followups": [
+          "How small is the total footprint?",
+          "What hardware can run this?",
+          "Where can I find the code?"
+        ],
+        "sources": [
+          {
+            "title": "BareMichael: A Minimalistic Bare-metal Framework for the Intel SCC",
+            "url": "https://hal.science/hal-00719038",
+            "source": "openalex",
+            "snippet": "The many-core Intel SCC processor is one of a class of emerging, highly parallel computer architectures. Intel provides a modern Linux kernel which, running on the SCC as a separate instance per core, is able to load and launch user applications. However, there is a lack of open-",
+            "published": "2012",
+            "authors": [
+              "Michael Ziwisky",
+              "Dennis Brylow"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "HAL",
+              "license": "CC0 metadata"
+            },
+            "id": "c6a95912fa84",
+            "domain": "hal.science",
+            "n": 1
+          },
+          {
+            "title": "Show HN: 100kb – an opinionated feed of personal blogs",
+            "url": "https://100kb.danhill.is/",
+            "source": "hackernews",
+            "snippet": "Hi HN! This is a personal project I finally got round to completing and shipping. It’s a simple feed of articles written by real people with interesting things to say. I wanted to explore some new technologies I haven't had a chance to try before, mostly rust and LLMs. As I brows",
+            "published": "2024-08-22",
+            "authors": [
+              "danhilltech"
+            ],
+            "extra": {
+              "points": 44,
+              "comments": 10,
+              "discussion": "https://news.ycombinator.com/item?id=41319809"
+            },
+            "id": "b9519f6290dc",
+            "domain": "100kb.danhill.is",
+            "n": 2
+          },
+          {
+            "title": "Comparison of bootloaders",
+            "url": "https://en.wikipedia.org/wiki/Comparison_of_bootloaders",
+            "source": "wikipedia",
+            "snippet": "The following tables compare general and technical information for a number of available bootloaders.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "53d961e3c01f",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "List of free and open-source software packages",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_software_packages",
+            "source": "wikipedia",
+            "snippet": "This is a list of free and open-source software (FOSS) packages, computer software licensed under free software licenses and open-source licenses. Software that fits the Free Software Definition may be more appropriately called free software; the GNU project in particular objects",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "3637133bb503",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Efficient Implementation of the bare-metal hypervisor MetalSVM for the SCC",
+            "url": "https://doi.org/10.13140/2.1.3615.5205",
+            "source": "openalex",
+            "snippet": "The focus of this paper is the efficient implementation of our compact operating system kernel as a bare-metal hypervisor for the SCC. We describe source, functionality, and the operation of our kernel, as well as the interaction with the already published communication layer. Fu",
+            "published": "2012",
+            "authors": [
+              "Pablo Reble",
+              "Jacek Galowicz",
+              "Stefan Lankes",
+              "Thomas Bemmerl"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "RWTH Publications (RWTH Aachen)",
+              "license": "CC0 metadata"
+            },
+            "id": "a7eed5f8328d",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "List of Linux distributions",
+            "url": "https://en.wikipedia.org/wiki/List_of_Linux_distributions",
+            "source": "wikipedia",
+            "snippet": "This page provides general information about notable Linux distributions in the form of a categorized list. Distributions are organized into sections by the major distribution or package management system they are based on.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "927a15753671",
+            "domain": "en.wikipedia.org",
             "n": 6
           },
           {
-            "title": "ERGo: Energy-Efficient Hybrid Graph Neural Network Training on Processing-in-Memory Architectures",
-            "url": "https://doi.org/10.1145/3760402",
+            "title": "Bringing Virtualization to the x86 Architecture with the Original VMware Workstation",
+            "url": "https://doi.org/10.1145/2382553.2382554",
             "source": "openalex",
-            "snippet": "Processing-in-memory (PIM) has been proposed as an alternative computing paradigm for training Deep Neural Networks, including Graph Neural Networks (GNNs). Despite these advancements, training GNN workloads on PIM devices necessitates off-chip memory access. This off-chip access",
-            "published": "2025",
+            "snippet": "This article describes the historical context, technical challenges, and main implementation techniques used by VMware Workstation to bring virtualization to the x86 architecture in 1999. Although virtual machine monitors (VMMs) had been around for decades, they were traditionall",
+            "published": "2012",
             "authors": [
-              "Pratyush Dhingra",
-              "Chibuike Ugwu",
-              "Janardhan Rao Doppa",
-              "Partha Pratim Pande"
+              "Edouard Bugnion",
+              "Scott Devine",
+              "Mendel Rosenblum",
+              "Jeremy Sugerman",
+              "Edward Y. Wang"
             ],
             "extra": {
-              "cited_by": 1,
-              "venue": "ACM Transactions on Embedded Computing Systems",
+              "cited_by": 136,
+              "venue": "ACM Transactions on Computer Systems",
               "license": "CC0 metadata"
             },
-            "id": "d6e3f8acb8e5",
+            "id": "f7d7ee3ff14c",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Dubito Ergo Sum: Exploring AI Ethics",
-            "url": "https://doi.org/10.24251/hicss.2024.671",
+            "title": "Live Migration in Bare-Metal Clouds",
+            "url": "https://doi.org/10.1109/tcc.2018.2848981",
             "source": "openalex",
-            "snippet": "We paraphrase Descartes’ famous dictum in the area of AI ethics where the “I doubt and therefore I am” is suggested as a necessary aspect of morality. Therefore AI, which cannot doubt itself, cannot possess moral agency. Of course, this is not the end of the story. We explore var",
-            "published": "2024",
+            "snippet": "Live migration allows a running operating system (OS) to be moved to another physical machine with negligible downtime. Unfortunately, live migration is not supported in bare-metal clouds, which lease physical machines rather than virtual machines to offer maximum hardware perfor",
+            "published": "2018",
             "authors": [
-              "Viktor Dörfler",
-              "Giles Cuthbert"
+              "Takaaki Fukai",
+              "Takahiro Shinagawa",
+              "Kazuhiko Kato"
             ],
             "extra": {
-              "cited_by": 15,
-              "venue": "Hawaii International Conference on System Sciences (HICSS)",
+              "cited_by": 26,
+              "venue": "IEEE Transactions on Cloud Computing",
               "license": "CC0 metadata"
             },
-            "id": "3c2af69c564f",
+            "id": "e7e85bbab345",
             "domain": "doi.org",
             "n": 8
           }
@@ -183,29 +350,29 @@
           "arxiv: HTTP 403"
         ],
         "timings": {
-          "plan": 0.41651427499999727,
-          "search": 0.5066877280000028,
-          "rank": 1.6349790069999983,
+          "plan": 0.6602476330000115,
+          "search": 0.7452083229999857,
+          "rank": 4.295676122999993,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.5582529169999972,
-          "total": 5.463832949
+          "retrieve": 5.701187221999987,
+          "total": 10.211417221999994
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 12,
-        "citation_coverage": 0.8333333333333334,
+        "citation_coverage": 0.08333333333333333,
         "citation_validity": 1.0,
-        "faithfulness": 0.6
+        "faithfulness": 0.0
       }
     },
     {
       "kind": "github",
       "topic": "nexu-io/opengame",
       "context": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
-      "stars": 4543,
+      "stars": 4733,
       "language": "TypeScript",
       "created": "2026-11-25",
       "link": "https://github.com/nexu-io/opengame",
@@ -213,7 +380,7 @@
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 4,543 GitHub stars since 2026-11-25 · TypeScript",
+      "signal": "★ 4,733 GitHub stars since 2026-11-25 · TypeScript",
       "result": {
         "question": "What is the new open-source project opengame (The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. P), and why is it getting attention?",
         "focus": "all",
@@ -222,11 +389,11 @@
           "opengame Super Game Agent project",
           "opengame AI game development attention"
         ],
-        "answer": "The open-source project \"opengame\" (The Super Game Agent) is a platform that lets users ship their first $100K game using AI, supporting Unity and Unreal with 20+ coding agents like Claude Code, Codex, and DeepSeek, and provides 100+ viral games to remix. It is getting attention because it aggregates multiple advanced AI coding agents and a large library of remixable game assets, lowering the barrier to professional game development with AI.",
+        "answer": "The open-source project \"opengame\" (The Super Game Agent) is a platform that lets users ship their first $100K game with AI using Unity and Unreal, supporting 20+ coding agents like Claude Code, Codex, and DeepSeek, and provides 100+ viral games to remix. It is getting attention because it aggregates multiple AI coding agents and a large library of remixable game assets, lowering the barrier to AI-assisted game development.",
         "followups": [
           "How can I start with opengame?",
-          "Which AI agent is best for beginners?",
-          "Where can I find the 100+ games?"
+          "Which AI agents are best to use?",
+          "Where can I find the viral games?"
         ],
         "sources": [
           {
@@ -411,13 +578,13 @@
           "arxiv: HTTP 403"
         ],
         "timings": {
-          "plan": 0.4262044540000005,
-          "search": 0.9646676280000008,
-          "rank": 0.9194829329999976,
+          "plan": 0.37860186800000406,
+          "search": 0.41689759999999865,
+          "rank": 2.452490147999981,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.310390748000003,
-          "total": 3.8908273039999983
+          "retrieve": 3.2480330469999785,
+          "total": 5.319240128999979
         },
         "nvidia": true,
         "llm_error": ""
@@ -431,410 +598,190 @@
     },
     {
       "kind": "paper",
-      "topic": "GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion",
-      "upvotes": 34,
-      "context": "Recent studies have demonstrated that pretrained visual encoders such as DINO can help to improve latent spaces for diffusion modeling. However, these approaches depend on an external representation model. We investigate",
-      "link": "https://huggingface.co/papers/2611.41506",
-      "question": "What does the new AI research paper \"GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion\" propose, and why does it matter?",
+      "topic": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "upvotes": 84,
+      "context": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great",
+      "link": "https://huggingface.co/papers/2612.02442",
+      "question": "What does the new AI research paper \"Freehand: The Bitter Lesson Comes to Agent Harnesses\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 34 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 84 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"Freehand: The Bitter Lesson Comes to Agent Harnesses\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "GuaVAE research paper proposal",
-          "Guidance-Aligned End-to-End VAE Training",
-          "GuaVAE significance in AI"
+          "Freehand Bitter Lesson Agent Harnesses paper",
+          "Freehand AI research paper proposal",
+          "significance of Freehand paper"
         ],
-        "answer": "The search results do not contain a paper titled \"GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion.\" Therefore, I cannot answer based on that specific work. However, the provided results discuss related VAE and diffusion model research:\n\n- **REPA-E** ([1]) proposes end-to-end tuning of latent diffusion models with VAEs using a representation-alignment (REPA) loss, achieving speedups of 17x and 45x over prior methods and setting new state-of-the-art FID scores on ImageNet 256×256.\n- **DOODL** ([2]) introduces direct optimization of diffusion latents for classifier guidance, improving computational efficiency and human evaluation across various guidance tasks.\n- **There is No VAE** ([3]) presents a two-stage framework that trains pixel-space diffusion and consistency models without a VAE, achieving FID of 1.58 on ImageNet-256 and outperforming VAE-based methods with significantly less training compute.\n- **CV-VAE** ([4]) proposes a compatible video VAE for latent generative video models, enabling spatio-temporal compression and compatibility with existing text-to-image models.\n- **SimFlow** ([5]) and **Topographic VAEs** ([6]) address simplified latent normalizing flow training and topographic organization with equivariant capsules, respectively.\n- **Biological aspects** ([7]) covers predatory mite life-tables on different diets.\n\nIf you have the full text of \"GuaVAE\" or can provide relevant excerpts from it, I can incorporate those findings with proper citations.",
+        "answer": "The search results do not contain a paper titled \"Freehand: The Bitter Lesson Comes to Agent Harnesses.\" None of the provided results [1]–[8] match this title or discuss this specific topic. \n\nBased on the available results, freehand sketching research covers diverse areas such as grasp detection [1], 3D shape reconstruction [2], vehicle design roles [3], recognition accuracy [4], topology optimization [5], cerebral activity benefits [6], architectural expression [7], and VR interaction [8]. If you have a different question or need information from these specific papers, I can help with those.",
         "followups": [
-          "What are REPA-E's key benefits?",
-          "How does DOODL improve efficiency?",
-          "What is the two-stage framework?"
+          "What is freehand sketching research about?",
+          "Can you summarize the provided papers?",
+          "Which paper covers grasp detection?"
         ],
         "sources": [
           {
-            "title": "REPA-E: Unlocking VAE for End-to-End Tuning with Latent Diffusion Transformers",
-            "url": "https://doi.org/10.1109/iccv51701.2025.01697",
+            "title": "I Know What You Draw: Learning Grasp Detection Conditioned on a Few Freehand Sketches",
+            "url": "https://doi.org/10.1109/icra46639.2022.9812372",
             "source": "openalex",
-            "snippet": "In this paper we tackle a fundamental question: \"Can we train latent diffusion models together with the variational auto-encoder (VAE) tokenizer in an end-to-end manner?\" Traditional deep-learning wisdom dictates that end-to-end training is often preferable when possible. However",
-            "published": "2025",
+            "snippet": "In this paper, we are interested in the problem of generating target grasps by understanding freehand sketches. The sketch is useful for the persons who cannot formulate language and the cases where a textual description is not available on the fly. However, very few works are aw",
+            "published": "2022",
             "authors": [
-              "Xingjian Leng",
-              "Jaskirat Singh",
-              "Yunzhong Hou",
-              "Zhenchang Xing",
-              "Saining Xie",
-              "Liang Zheng"
+              "Haitao Lin",
+              "Chilam Cheang",
+              "Yanwei Fu",
+              "Xiangyang Xue"
             ],
             "extra": {
-              "cited_by": 284,
-              "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+              "cited_by": 10,
+              "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
               "license": "CC0 metadata"
             },
-            "id": "9b18c4a7d76e",
+            "id": "f547d4a2e5f5",
             "domain": "doi.org",
             "n": 1
           },
           {
-            "title": "End-to-End Diffusion Latent Optimization Improves Classifier Guidance",
-            "url": "https://doi.org/10.1109/iccv51070.2023.00669",
+            "title": "Three-Dimensional Shape Reconstruction from Digital Freehand Design Sketching Based on Deep Learning Techniques",
+            "url": "https://doi.org/10.3390/app142411717",
             "source": "openalex",
-            "snippet": "Classifier guidance—using the gradients of an image classifier to steer the generations of a diffusion model—has the potential to dramatically expand the creative control over image generation and editing. However, currently classifier guidance requires either training new noise-",
-            "published": "2023",
-            "authors": [
-              "Bram Wallace",
-              "Akash Gokul",
-              "Stefano Ermon",
-              "Nikhil Naik"
-            ],
-            "extra": {
-              "cited_by": 155,
-              "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-              "license": "CC0 metadata"
-            },
-            "id": "487a19bcf57b",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "There is No VAE: End-to-End Pixel-Space Generative Modeling via Self-Supervised Pre-training",
-            "url": "https://doi.org/10.48550/arxiv.2510.12586",
-            "source": "openalex",
-            "snippet": "Pixel-space generative models are often more difficult to train and generally underperform compared to their latent-space counterparts, leaving a persistent performance and efficiency gap. In this paper, we introduce a novel two-stage training framework that closes this gap for p",
-            "published": "2026",
-            "authors": [
-              "Jiachen Lei",
-              "Liu, Keli",
-              "Julius Berner",
-              "Yu, Haiming",
-              "Hongkai Zheng",
-              "Jia‐Hong Wu"
-            ],
-            "extra": {
-              "cited_by": 34,
-              "venue": "International Conference on Learning Representations",
-              "license": "CC0 metadata"
-            },
-            "id": "509a7e18a699",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "CV-VAE: A Compatible Video VAE for Latent Generative Video Models",
-            "url": "https://doi.org/10.52202/079017-0409",
-            "source": "openalex",
-            "snippet": "Spatio-temporal compression of videos, utilizing networks such as Variational Autoencoders (VAE), plays a crucial role in OpenAI's SORA and numerous other video generative models. For instance, many LLM-like video models learn the distribution of discrete tokens derived from 3D V",
+            "snippet": "This paper proposes a method for 3D reconstruction from Freehand Design Sketching (FDS) in architecture and industrial design. The implementation begins by extracting features from the FDS using the self-supervised learning model DINO, followed by the continuous Signed Distance F",
             "published": "2024",
             "authors": [
-              "Sijie Zhao",
-              "Yong Zhang",
-              "Xiaodong Cun",
-              "Shaoshu Yang",
-              "Muyao Niu",
-              "Xiaoyu Li"
+              "Ding Zhou",
+              "Guohua Wei",
+              "Xiaojun Yuan"
             ],
             "extra": {
-              "cited_by": 99,
-              "venue": "neural information processing systems",
+              "cited_by": 7,
+              "venue": "Applied Sciences",
               "license": "CC0 metadata"
             },
-            "id": "292d1b45ddc7",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "SimFlow: Simplified and End-to-End Training of Latent Normalizing Flows",
-            "url": "https://doi.org/10.1007/978-3-032-37577-3_37",
-            "source": "openalex",
-            "snippet": "SimFlow: Simplified and End-to-End Training of Latent Normalizing Flows",
-            "published": "2026",
-            "authors": [
-              "Qinyu Zhao",
-              "Guangting Zheng",
-              "Tao Yang",
-              "Rui Zhu",
-              "Xingjian Leng",
-              "Stephen Jay Gould"
-            ],
-            "extra": {
-              "cited_by": 9,
-              "venue": "Lecture notes in computer science",
-              "license": "CC0 metadata"
-            },
-            "id": "ae54d1a1b159",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Topographic VAEs learn Equivariant Capsules",
-            "url": "https://doi.org/10.48550/arxiv.2109.01394",
-            "source": "openalex",
-            "snippet": "In this work we seek to bridge the concepts of topographic organization and equivariance in neural networks. To accomplish this, we introduce the Topographic VAE: a novel method for efficiently training deep generative models with topographically organized latent variables. We sh",
-            "published": "2021",
-            "authors": [
-              "Keller, T. Anderson",
-              "Max Welling"
-            ],
-            "extra": {
-              "cited_by": 37,
-              "venue": "neural information processing systems",
-              "license": "CC0 metadata"
-            },
-            "id": "f8f4f0234ee2",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Biological aspects and life-tables of the predatory mites, Amblyseius swirskii Athias-Henriot and Neoseiulus californicus (McGregor), reared on four types of food",
-            "url": "https://doi.org/10.21608/ajesa.2023.348913",
-            "source": "openalex",
-            "snippet": "Biological aspects and life-table parameters of the predatory mites (Phytoseiidae) : Amblyseius swirskii Athias-Henriot and Neoseiulus californicus (McGregor), feeding on four types of food i.e. Carpoglyphus lactis (Carpoglyphidae), Tetranychus urticae (Tetranychidae), Rhizoglyph",
-            "published": "2023",
-            "authors": [
-              "M. E. Sweelam",
-              "M. Abd-Elhameed Nasr-Eldin"
-            ],
-            "extra": {
-              "cited_by": 6,
-              "venue": "Acarines: Journal of the Egyptian Society of Acarology /Acarines: Journal of the Egyptian Society of Acarology",
-              "license": "CC0 metadata"
-            },
-            "id": "4b6d822ce448",
-            "domain": "doi.org",
-            "n": 7
-          }
-        ],
-        "warnings": [
-          "arxiv: HTTP 403"
-        ],
-        "timings": {
-          "plan": 0.5724746629999942,
-          "search": 0.39136940500000605,
-          "rank": 0.6048709589999959,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 1.5687353760000065,
-          "total": 4.399277553999994
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 9,
-        "citation_coverage": 0.6666666666666666,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature",
-      "upvotes": 14,
-      "context": "Coding agents have progressed from writing single functions to resolving issues in real repositories and, most recently, to building entire repositories from natural-language requirements. As these repositories grow to t",
-      "link": "https://huggingface.co/papers/2611.38050",
-      "question": "What does the new AI research paper \"NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 14 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "NL2Repo-Pro research paper proposal",
-          "NL2Repo-Pro multilingual library development",
-          "importance of NL2Repo-Pro"
-        ],
-        "answer": "The search results provided do not contain a paper titled \"NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature.\" No information about this specific work appears in the given results.\n\nHowever, several related papers address multilingual repository generation and evaluation: [5]\n\n- **NL2Repo-Bench** [1] introduces a benchmark for long-horizon repository generation, showing that even strong agents achieve below 40% average test pass rates and rarely complete entire repositories correctly.\n- **CodeS** [2] proposes a framework for Natural Language to Code Repository generation using a multi-layer sketch approach, evaluating through automated benchmarking and manual feedback.\n- **RepoGenesis** [3] presents the first multilingual benchmark for end-to-end microservice generation, covering 106 repositories across 18 domains and 11 frameworks, with best systems achieving only 23.67% Pass@1 on Python and 21.45% on Java.\n- **DeNovoSWE** [6] introduces a large-scale dataset (4,818 instances) for whole-repository generation from documentation, improving BeyondSWE-Doc2Repo scores from 5.8% to 47.2% when fine-tuning Qwen3-30B-A3B.\n- **MindForge** [5] constructs training environments from repositories, fine-tuning Qwen3.6-27B to improve performance across multiple benchmarks including NL2Repo-Bench.\n\nThese works collectively highlight that complete repository generation from natural language remains a significant challenge, with current systems struggling with architectural coherence, dependency management, and cross-file consistency [3].",
-        "followups": [
-          "What do the related papers show?",
-          "Which benchmark is best for this?",
-          "Can you summarize NL2Repo-Bench?"
-        ],
-        "sources": [
-          {
-            "title": "NL2Repo-Bench: Towards Long-Horizon Repository Generation Evaluation of Coding Agents",
-            "url": "https://doi.org/10.48550/arxiv.2512.12730",
-            "source": "openalex",
-            "snippet": "Recent advances in coding agents suggest rapid progress toward autonomous software development, yet existing benchmarks fail to rigorously evaluate the long-horizon capabilities required to build complete software systems. Most prior evaluations focus on localized code generation",
-            "published": "2026",
-            "authors": [
-              "Ding, Jingzhe",
-              "Long, Shengda",
-              "Calton Pu",
-              "Huan Zhou",
-              "Gao, Hongwan",
-              "Xiang Gao"
-            ],
-            "extra": {
-              "cited_by": 108,
-              "venue": "International Conference on Machine Learning",
-              "license": "CC0 metadata"
-            },
-            "id": "fe00fa288693",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "CodeS: Natural Language to Code Repository via Multi-Layer Sketch",
-            "url": "https://doi.org/10.1145/3768577",
-            "source": "openalex",
-            "snippet": "The impressive performance of Large Language Models (LLMs) on code-related tasks has shown the potential of fully automated software development. In light of this, we introduce a new software engineering task, namely Natural Language to Code Repository (NL2Repo). This task aims t",
-            "published": "2026",
-            "authors": [
-              "Daoguang Zan",
-              "Ailun Yu",
-              "Wei Liu",
-              "Dong Chen",
-              "Bo Shen",
-              "Yafen Yao"
-            ],
-            "extra": {
-              "cited_by": 53,
-              "venue": "ACM Transactions on Software Engineering and Methodology",
-              "license": "CC0 metadata"
-            },
-            "id": "0b38fe74e516",
+            "id": "99e6ace5f0b2",
             "domain": "doi.org",
             "n": 2
           },
           {
-            "title": "RepoGenesis: Benchmarking End-to-End Microservice Generation from Readme to Repository",
-            "url": "https://doi.org/10.18653/v1/2026.acl-long.415",
+            "title": "IS HIGH SKETCHING PROFICIENCY STILL AN ADVANTAGE? EXPLORING THE ROLE OF FREEHAND DRAWING IN VEHICLE DESIGN WITHIN THE 2D GENERATIVE AI LANDSCAPE",
+            "url": "https://doi.org/10.35199/epde.2025.124",
             "source": "openalex",
-            "snippet": "Large language models and agents have achieved remarkable progress in code generation. However, existing benchmarks focus on isolated function/class-level generation (e.g., ClassEval) or modifications to existing codebases (e.g., SWE-Bench), neglecting complete microservice repos",
-            "published": "2026",
+            "snippet": "Industry 5.0 is disrupting industrial design and forcing it to rethink its methodologies and workflows from ideation to conceptualisation, design, development and production. Because of this new Industrial Revolution stage, leading thinkers say that designers need once more to ad",
+            "published": "2025",
             "authors": [
-              "Zhiyuan Peng",
-              "Xin Yin",
-              "Pu Zhao",
-              "Fangkai Yang",
-              "Lu Wang",
-              "Ran Jia"
-            ],
-            "extra": {
-              "cited_by": 17,
-              "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
-              "license": "CC0 metadata"
-            },
-            "id": "07d51ba31610",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "From Repositories to Training Environments: Scaling Long-Horizon Coding Agents with Environment Evolution Loop",
-            "url": "https://doi.org/10.48550/arxiv.2611.21152",
-            "source": "openalex",
-            "snippet": "Training coding agents for long-horizon tasks requires environments with verifiable feedback. Existing pipelines often follow a linear process that ends with validation, establishing usability but providing little guidance on improving training value. Recursive self-improvement (",
-            "published": "2026",
-            "authors": [
-              "Yang Tian",
-              "Tianyu Zheng",
-              "Xiyuan Yang",
-              "Yaxin Du",
-              "Chengran Yang",
-              "Bo Zhao"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "714b497caf4f",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "MindForge: Teaching Small Language Models Whole-Life-Cycle Software Engineering via Source-Free Program Synthesis",
-            "url": "https://doi.org/10.48550/arxiv.2607.27146",
-            "source": "openalex",
-            "snippet": "Coding agents have made substantial progress on software engineering tasks that modify existing codebases, including bug fixing and feature implementation. However, constructing a complete program from scratch remains a major challenge: even the frontier models evaluated on Progr",
-            "published": "2026",
-            "authors": [
-              "Yihao Chen",
-              "Shi Chang",
-              "Khaled Chawa",
-              "Feng Lin",
-              "Chen, Boyuan",
-              "Shaowei Wang"
-            ],
-            "extra": {
-              "cited_by": 3,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "742ba6ece549",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "DeNovoSWE: Scaling Long-Horizon Environments for Generating Entire Repositories from Scratch",
-            "url": "https://doi.org/10.48550/arxiv.2606.10728",
-            "source": "openalex",
-            "snippet": "As the capabilities of LLM-based code agents continue to advance, their expected role is expanding beyond localized bug fixing in existing codebases toward architecting and implementing complete software repositories from high-level specifications. However, training agents for su",
-            "published": "2026",
-            "authors": [
-              "Jiale Zhao",
-              "Guoxin Chen",
-              "Fanzhe Meng",
-              "Wayne Xin Zhao",
-              "Ruihua Song",
-              "Ji-Rong Wen"
-            ],
-            "extra": {
-              "cited_by": 13,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "081db4e0ae15",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction",
-            "url": "https://doi.org/10.48550/arxiv.2611.33893",
-            "source": "openalex",
-            "snippet": "LLM-based coding agents are increasingly used for long-horizon tasks such as building an entire program from a specification. Products like Codex and Claude Code let an agent delegate work to parallel subagents, multiplying run cost, yet it remains unclear whether and when delega",
-            "published": "2026",
-            "authors": [
-              "Zhiheng Lyu",
-              "Chengyu Yin",
-              "Lingming Zhang"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "ffc4cc3afda7",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Toward Executable Repository-Level Code Generation via Environment Alignment",
-            "url": "https://doi.org/10.48550/arxiv.2604.03622",
-            "source": "openalex",
-            "snippet": "Large language models (LLMs) have achieved strong performance on code generation, but existing methods still struggle with repository-level code generation under executable validation. Under this evaluation setting, success is determined not by the plausibility of isolated code f",
-            "published": "2026",
-            "authors": [
-              "Ruwei Pan",
-              "Junlei Shen",
-              "Linhao Wu",
-              "Yueheng Zhu",
-              "Zixiong Yang",
-              "Lu Zhang"
+              "Juan Antonio Islas Muñoz",
+              "Mauricio Novoa",
+              "Alejandro Lozano Robledo"
             ],
             "extra": {
               "cited_by": 1,
+              "venue": "International Conference on Engineering and Product Design Education (EPDE)",
+              "license": "CC0 metadata"
+            },
+            "id": "ada2b82e6efb",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Freehand Sketch Recognition Using Deep Features",
+            "url": "https://doi.org/10.48550/arxiv.1502.00254",
+            "source": "openalex",
+            "snippet": "Freehand sketches often contain sparse visual detail. In spite of the sparsity, they are easily and consistently recognized by humans across cultures, languages and age groups. Therefore, analyzing such sparse sketches can aid our understanding of the neuro-cognitive processes in",
+            "published": "2015",
+            "authors": [
+              "Ravi Kiran Sarvadevabhatla",
+              "R. Venkatesh Babu"
+            ],
+            "extra": {
+              "cited_by": 36,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "0cd331db4656",
+            "id": "494311c85522",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "AI-Based Topology Optimization of Freehand Sketches",
+            "url": "https://doi.org/10.1016/j.procir.2021.11.221",
+            "source": "openalex",
+            "snippet": "In order to minimize the effort involved in conceptualizing lightweight designs, this paper presents a novel approach to topology optimization that helps designers to enhance their initial sketches for a lightweight structure. The presented tool can interpret photographs of desig",
+            "published": "2021",
+            "authors": [
+              "Enno Garrelts",
+              "Marco F. Huber",
+              "Daniel Roth",
+              "Hansgeorg Binz"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "Procedia CIRP",
+              "license": "CC0 metadata"
+            },
+            "id": "897a45b720d3",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Freehand Digital Drawing: a Boost to Creative Design. The Observer's Eye and the Draftsman Brain",
+            "url": "https://doi.org/10.4995/thesis/10251/188091",
+            "source": "openalex",
+            "snippet": "[EN] The representation of an architectural project aims at several intents, one of the most relevant being the visualisation of a design. The subject of this dissertation is therefore the relationship between the draftsman, the creativity of his brain, the represented design, an",
+            "published": "2022",
+            "authors": [
+              "Gaia Leandri"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "RiuNet (Universitat Politècnica de València)",
+              "license": "CC0 metadata"
+            },
+            "id": "79d1b6be9be1",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Freehand Drawing and Architectural Expression",
+            "url": "https://doi.org/10.20885/jars.vol5.iss1.art5",
+            "source": "openalex",
+            "snippet": "The aspect of expression is very important in design ideas, amidst the pressure of programming and procedural thoughts nowadays. The expression is a performance that was born from the deepening of a strong identity that makes us further involvement. Freehand drawing is believed t",
+            "published": "2021",
+            "authors": [
+              "Hanif Budiman",
+              "İbrahim Numan",
+              "Noor Cholis Idham"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": "Journal of Architectural Research and Design Studies",
+              "license": "CC0 metadata"
+            },
+            "id": "a9bad1ede731",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Understanding freehand gestures: a study of freehand gestural interaction for immersive VR shopping applications",
+            "url": "https://doi.org/10.1186/s13673-019-0204-7",
+            "source": "openalex",
+            "snippet": "Unlike retail stores, in which the user is forced to be physically present and active during restricted opening hours, online shops may be more convenient, functional and efficient. However, traditional online shops often have a narrow bandwidth for product visualizations and int",
+            "published": "2019",
+            "authors": [
+              "Huiyue Wu",
+              "Weizhou Luo",
+              "Neng Pan",
+              "Shenghuan Nan",
+              "Yanyi Deng",
+              "Shengqian Fu"
+            ],
+            "extra": {
+              "cited_by": 67,
+              "venue": "Human-centric Computing and Information Sciences",
+              "license": "CC0 metadata"
+            },
+            "id": "8fdb32df878e",
             "domain": "doi.org",
             "n": 8
           }
@@ -843,20 +790,235 @@
           "arxiv: HTTP 403"
         ],
         "timings": {
-          "plan": 0.5992158590000116,
-          "search": 0.5786633609999967,
-          "rank": 0.9525434609999905,
+          "plan": 0.5122374670000056,
+          "search": 0.3619772899999987,
+          "rank": 3.1710332719999883,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.1304722940000005,
-          "total": 5.006779559999998
+          "retrieve": 4.045313190999991,
+          "total": 12.434187331000004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 0.875,
+        "sentences": 3,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 0.5
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+      "upvotes": 54,
+      "context": "Artificial intelligence (AI) co-scientists and co-clinicians are rapidly advancing across biomedical research and clinical care. However, scaling such agents to diverse medical tasks is hindered by manual harness configu",
+      "link": "https://huggingface.co/papers/2612.02356",
+      "question": "What does the new AI research paper \"Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 54 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Sage-Med-Harness research paper proposal",
+          "Sage-Med-Harness significance in medical AI"
+        ],
+        "answer": "The search results do not contain a paper titled \"Sage-Med-Harvest: Scaling Medical Agents with a Co-Evolving Component Ecosystem.\" The closest match is [1], which introduces Sage-Med-Preview, a 35B-parameter medical multimodal model that scales medical multimodal intelligence through progressive training curricula and achieves state-of-the-art performance on clinical benchmarks [1]. \n\nIf you are referring to a different paper, please provide the correct title or source. Based on the available results, I can summarize findings from related works: [3] describes HASP, a framework that upgrades LLM skills into executable program functions for agent-loop intervention; [7] reviews human-AI collaboration in complex medical decision-making, noting that binary logic AI struggles with nuanced clinical reasoning; and [4] analyzes ethical guideline representation in healthcare AI, finding fairness and accountability best represented while patient autonomy and sustainability are weakest [3][4][7].",
+        "followups": [
+          "What is Sage-Med-Preview?",
+          "What are its key achievements?",
+          "How does it compare to other models?"
+        ],
+        "sources": [
+          {
+            "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
+            "url": "https://doi.org/10.48550/arxiv.2611.34575",
+            "source": "openalex",
+            "snippet": "Establishing effective scaling laws for medical multimodal large language models (MLLMs) remains a persistent and fundamental challenge. Our systematic evaluation shows that existing medical MLLMs tend to underperform frontier general-purpose MLLMs across a range of medical tasks",
+            "published": "2026",
+            "authors": [
+              "Med Team",
+              "Ming Hu",
+              "Cheng Tang",
+              "Wei Li",
+              "Rongbin Li",
+              "Feilong Tang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ab1991df85a9",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Challenges for AI in Healthcare Systems",
+            "url": "https://doi.org/10.1007/978-3-031-73741-1_11",
+            "source": "openalex",
+            "snippet": "This paper overviews the challenges of using artificial intelligence (AI) methods when building healthcare systems, as discussed at the AIsola Conference in 2023. It focuses on the topics (i) medical data, (ii) decision support, (iii) software engineering for AI-based health syst",
+            "published": "2024",
+            "authors": [
+              "Markus Bertl",
+              "Yngve Lamo",
+              "Martin Leucker",
+              "Tiziana Margaria",
+              "Esfandiar Mohammadi",
+              "Suresh Kumar Mukhiya"
+            ],
+            "extra": {
+              "cited_by": 24,
+              "venue": "Lecture notes in computer science",
+              "license": "CC0 metadata"
+            },
+            "id": "2008a0edecc7",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Harnessing LLM Agents with Skill Programs",
+            "url": "https://doi.org/10.18653/2026.emnlp-main.2086",
+            "source": "openalex",
+            "snippet": "Equipping LLM agents with reusable skills derived from past experience has become a popular and successful approach for tackling complex and long-horizon tasks. However, such lessons are often encoded as textual guidance that remains largely advisory, lacking explicit mechanisms ",
+            "published": "2026",
+            "authors": [
+              "Hongjun Liu",
+              "Yifei Ming",
+              "Shafiq Joty",
+              "Chen Zhao"
+            ],
+            "extra": {
+              "cited_by": 16,
+              "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+              "license": "CC0 metadata"
+            },
+            "id": "0f128ef86e2e",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Gap analysis of AI ethical guidelines in the medical sector: a comprehensive review",
+            "url": "https://doi.org/10.1007/s44163-026-02071-9",
+            "source": "openalex",
+            "snippet": "Ethical principles are essential to the responsible development and deployment of artificial intelligence (AI) in healthcare. This study examines the explicit lexical representation of predefined ethical themes in a selected corpus of 73 healthcare-AI publications. A nine-theme e",
+            "published": "2026",
+            "authors": [
+              "Abduladhim Ashtaiwi"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Discover Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "4a33bd78dcfa",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Cautious optimism: public voices on medical AI and sociotechnical harm",
+            "url": "https://doi.org/10.3389/fdgth.2025.1625747",
+            "source": "openalex",
+            "snippet": "Background: Medical-purpose software and Artificial Intelligence (\"AI\")-enabled technologies (\"medical AI\") raise important social, ethical, cultural, and regulatory challenges. To elucidate these important challenges, we present the findings of a qualitative study undertaken to ",
+            "published": "2025",
+            "authors": [
+              "Beverley Townsend",
+              "Joanna Hodge",
+              "Hannah Richardson",
+              "Radu Călinescu",
+              "TT Arvind"
+            ],
+            "extra": {
+              "cited_by": 11,
+              "venue": "Frontiers in Digital Health",
+              "license": "CC0 metadata"
+            },
+            "id": "7d303762b46c",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Harnessing generative artificial intelligence for teaching statistics in medical research: Strategies for accurate hypothesis testing",
+            "url": "https://doi.org/10.1111/test.70019",
+            "source": "openalex",
+            "snippet": "Generative artificial intelligence (AI) is reshaping the way statistics is taught and applied in medical research. This paper explores the use of AI tools, with a focus on Julius AI, to support hypothesis testing and statistical reasoning among medical students and researchers. U",
+            "published": "2025",
+            "authors": [
+              "Sifiso Vilakati"
+            ],
+            "extra": {
+              "cited_by": 6,
+              "venue": "Teaching Statistics",
+              "license": "CC0 metadata"
+            },
+            "id": "893e78399499",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Evolving AI Integration in Complex Medical Decision-Making and Multidisciplinary Transplant Care: A Systematic Review of Human-AI Collaboration",
+            "url": "https://doi.org/10.1007/s40472-026-00519-6",
+            "source": "openalex",
+            "snippet": "Purpose of Review Artificial intelligence (AI) in healthcare has evolved dramatically from early expert systems, which were initially considered replacements for clinical judgment, to today’s collaborative frameworks that aim to augment physician decision-making. This evolution i",
+            "published": "2026",
+            "authors": [
+              "Rachel Dzieran",
+              "Cihan H. Dağli",
+              "Robert J. Marley"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "Current Transplantation Reports",
+              "license": "CC0 metadata"
+            },
+            "id": "e0c780032185",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Enhancing Student Engagement: Harnessing “AIED”’s Power in Hybrid Education—A Review Analysis",
+            "url": "https://doi.org/10.3390/educsci13070632",
+            "source": "openalex",
+            "snippet": "Hybrid learning is a complex combination of face-to-face and online learning. This model combines the use of multimedia materials with traditional classroom work. Virtual hybrid learning is employed alongside face-to-face methods. That aims to investigate using Artificial Intelli",
+            "published": "2023",
+            "authors": [
+              "Amjad Almusaed",
+              "Asaad Almssad",
+              "İbrahim Yitmen",
+              "Raad Z. Homod"
+            ],
+            "extra": {
+              "cited_by": 447,
+              "venue": "Education Sciences",
+              "license": "CC0 metadata"
+            },
+            "id": "fb52da063d52",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 403"
+        ],
+        "timings": {
+          "plan": 0.5016123830000083,
+          "search": 0.36596017900001243,
+          "rank": 4.797486002999989,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 5.665102988000001,
+          "total": 8.158887163000003
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.6666666666666666,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -877,21 +1039,21 @@
         "focus": "wiki",
         "lang": "en",
         "queries": [
-          "What is Grand Theft Auto VI",
-          "Grand Theft Auto VI key facts"
+          "Grand Theft Auto VI overview",
+          "GTA VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game published by Rockstar Games and developed by Rockstar North in Edinburgh [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and become fugitives after a botched score [1]. Key facts include that Lucia is the first non-optional playable female protagonist in the series [5], and the game's world includes Vice City, a Miami-inspired location [1]. The game was extensively marketed over three to four years, with the first trailer releasing in December 2023 [2], and a 27-minute extended look trailer premiered on Netflix in August 2026 [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][2]. It is the eighth main entry in the series and the sixteenth overall, set in the fictional US state of Leonida based on Florida [1]. The story follows Jason Duval and Lucia Caminos as they lead a life of crime, uncover a state-wide conspiracy, and become fugitives after a botched score [1]. The open world includes Leonida and a Miami-inspired Vice City, with gameplay focused on driving, shooting, and side activities [2]. Development began in 2014 after GTA V, with principal production starting after Red Dead Redemption 2 in 2018; Rockstar's teams had more than doubled by then [1]. The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience their journey [1]. In November 2026, GTA VI earned US$3.79 billion in day-one sales, making it one of the biggest entertainment launches ever [3]. It is also speculated to have influenced other 2026 releases, such as the addition of the Pirate Shop Token in Fortnite that November [4]. As of 2026, GTA V remains the closest competitor to Tetris and Minecraft in lifetime sales, with 235 million copies sold [5].",
         "followups": [
-          "When is the game releasing?",
+          "When is GTA VI expected to release?",
           "Where is Leonida based?",
-          "Who are the protagonists?"
+          "Who are the main characters?"
         ],
         "sources": [
           {
             "title": "Grand Theft Auto VI",
             "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
             "source": "wikipedia",
-            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game published by Rockstar Games and developed by Rockstar North in Edinburgh. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US ",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
             "published": null,
             "authors": [],
             "extra": {
@@ -901,36 +1063,6 @@
             "id": "e02dca2e6f61",
             "domain": "en.wikipedia.org",
             "n": 1
-          },
-          {
-            "title": "Marketing of Grand Theft Auto VI",
-            "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
-            "source": "wikipedia",
-            "snippet": "The marketing for the 2026 video game Grand Theft Auto VI spanned over three to four years, with the first trailer releasing in December 2023 to Rockstar Games's socials. Over the next three to four years, Grand Theft Auto VI became one of the most extensively marketed video game",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "028cc17950f0",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "Grand Theft Auto VI: An Extended Look",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
-            "source": "wikipedia",
-            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 promotional trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "a3ad5051691a",
-            "domain": "en.wikipedia.org",
-            "n": 3
           },
           {
             "title": "Grand Theft Auto",
@@ -945,84 +1077,114 @@
             },
             "id": "d56b41b53500",
             "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 2
           },
           {
-            "title": "Lucia Caminos",
-            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
+            "title": "2026 in video games",
+            "url": "https://en.wikipedia.org/wiki/2026_in_video_games",
             "source": "wikipedia",
-            "snippet": "Lucia Maria Rivera Caminos is one of two playable protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand Theft Auto series. Ori",
+            "snippet": "In the video game industry, 2026 continues trends resulting from the large-scale layoffs from previous years, as well as impacts on hardware and consoles due to limitations on computer memory availability. These impacts are expected to delay releases of new console hardware, and ",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "c18959d481d1",
+            "id": "cac3174a3e7c",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Pirate Shop Token",
+            "url": "https://en.wikipedia.org/wiki/Pirate_Shop_Token",
+            "source": "wikipedia",
+            "snippet": "The Pirate Shop Token, also known as just the Pirate Token, is an item in the 2017 online video game Fortnite. It was added to the game on November 1, 2026, as part of the game's \"Treasure Hunters\" season. The item, upon activation, allows the player to receive free items from Fo",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "1cf74f505eca",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "List of best-selling video games",
+            "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+            "source": "wikipedia",
+            "snippet": "This is a list of the best-selling video games worldwide, ranked up to 50th place by reported software unit sales. Reliable sources are split as to whether the title of best-selling video game should belong to Tetris, a 1988 multi-platform puzzle video game created by Alexey Paji",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "8ca476b8816d",
             "domain": "en.wikipedia.org",
             "n": 5
           },
           {
-            "title": "Grand Theft Auto IV",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
+            "title": "List of video games listed among the best",
+            "url": "https://en.wikipedia.org/wiki/List_of_video_games_listed_among_the_best",
             "source": "wikipedia",
-            "snippet": "Grand Theft Auto IV is a 2008 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the sixth main entry in the Grand Theft Auto series, following 2004's Grand Theft Auto: San Andreas, and the eleventh entry overall. Set in the fictional Liberty",
+            "snippet": "The following video games have appeared on various publications' lists of \"best\" or \"greatest\" video games of all time. Each game is included on best-of lists from at least six different publications, assembled by editorial staff or expert panels and not limited in scope by era, ",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "05d778a76757",
+            "id": "2929ca99d78e",
             "domain": "en.wikipedia.org",
             "n": 6
           },
           {
-            "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition",
+            "title": "List of best-selling video games in the United States by year",
+            "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games_in_the_United_States_by_year",
             "source": "wikipedia",
-            "snippet": "Grand Theft Auto: The Trilogy – The Definitive Edition is a 2021 compilation of three action-adventure games in the Grand Theft Auto series: Grand Theft Auto III (2001), Grand Theft Auto: Vice City (2002), and Grand Theft Auto: San Andreas (2004). Developed by Grove Street Games ",
+            "snippet": "This is a listing of the best-selling video games in the United States annually by units sold since 1980, with sales figures from Circana since 1994. The United States is a very competitive market for video game developers. Games from different developers around the world have en",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "1103661a44e7",
+            "id": "47310553d404",
             "domain": "en.wikipedia.org",
             "n": 7
           },
           {
-            "title": "Jack Thompson (activist)",
-            "url": "https://en.wikipedia.org/wiki/Jack_Thompson_(activist)",
+            "title": "VanossGaming",
+            "url": "https://en.wikipedia.org/wiki/VanossGaming",
             "source": "wikipedia",
-            "snippet": "John Bruce Thompson (born July 25, 1951) is an American activist and disbarred attorney. As an attorney, Thompson focused his legal efforts against what he perceives as obscenity in modern culture. He gained notoriety as an anti-video game activist, criticizing the content of gam",
+            "snippet": "Evan Fong (born May 31, 1992), known online as VanossGaming (or simply Vanoss), is a Canadian YouTuber and musician. As one of the most popular gaming personalities on YouTube, his videography consists of montage-style videos of him and other creators playing various video games,",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "e025d9d77064",
+            "id": "a7568a4169b5",
             "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4721637130000005,
-          "search": 0.4096675840000046,
-          "rank": 0.7233504590000024,
+          "plan": 0.3976462869999864,
+          "search": 0.28577995300000225,
+          "rank": 4.6112165700000105,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.6052114010000054,
-          "total": 3.7018800150000004
+          "retrieve": 5.294683316000004,
+          "total": 12.353071408999995
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 9,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1031,35 +1193,35 @@
     {
       "kind": "hackernews",
       "topic": "Warren Buffett has died",
-      "points": 776,
-      "comments": 288,
+      "points": 1768,
+      "comments": 662,
       "link": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
       "discussion": "https://news.ycombinator.com/item?id=50722317",
       "question": "Warren Buffett has died — what is this about and why does it matter?",
       "focus": "all",
       "category": "bigtech",
       "category_by": "nvidia",
-      "signal": "▲ 776 points on Hacker News · 288 comments",
+      "signal": "▲ 1,768 points on Hacker News · 662 comments",
       "result": {
         "question": "Warren Buffett has died — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "Warren Buffett death news",
-          "Warren Buffett significance"
+          "Warren Buffett impact"
         ],
-        "answer": "Warren Buffett, the legendary American investor and philanthropist, died on December 1, 2026, at age 96 [1]. His death marks the end of an era for global finance, as he was chairman and CEO of Berkshire Hathaway, the conglomerate he built into a $1 trillion powerhouse [3].\n\nHis passing matters for several reasons:\n\n*   **Business legacy:** Under his leadership from 1970 to 2025, Berkshire Hathaway achieved a compound annual growth rate of 19.7%, far outpacing the S&P 500's 10.5% [3]. Greg Abel succeeded him as CEO at the beginning of 2026 [3].\n*   **Philanthropy:** Buffett pledged to give away most of his fortune, but a recent announcement states he will end donations to the Gates Foundation after his death [2].\n*   **Family impact:** He is survived by children including Susan Alice Buffett, who focuses on childhood education and social justice through the Sherwood Foundation [8], and the Sunshine Lady Foundation, founded by his sister Doris [6].\n\nHis estate planning and the future of his charitable giving will likely be closely watched by the investment and philanthropic communities.",
+        "answer": "Warren Buffett, the legendary investor and CEO of Berkshire Hathaway, died on December 1, 2026, at age 96 [1]. His death marks the end of an era in finance, as he was widely regarded as \"the greatest investor of all time\" [1].\n\nHis legacy matters for several reasons:\n\n- **Investment influence**: For sixty years (1965–2025), Buffett guided Berkshire Hathaway to a 19.7% compound annual growth rate, far outperforming the S&P 500's 10.5% [3]. The company became the eighth-largest U.S [3]. public firm and first non-technology company to exceed $1 trillion in value [3].\n\n- **Philanthropy and the Gates Foundation**: Buffett pledged to donate most of his wealth to charity, specifically the Gates Foundation [7]. However, he announced he would end donations to the foundation after his death [2]. This decision stems from a tax paradox: the federal estate tax charitable deduction is unlimited, while the income tax deduction is capped [7]. Leaving wealth to charity avoids estate taxes, potentially undermining the estate tax base [7].\n\n- **Succession**: Greg Abel succeeded Buffett as CEO at the beginning of 2026, signaling a new chapter for Berkshire Hathaway [3].\n\n- **Family**: His grandson, Howard Warren Buffett, continues his philanthropic work in public policy and global development [6].\n\n- **Tax policy**: The \"Buffett Rule,\" proposed by President Obama in 2011, advocates that millionaires and billionaires pay a minimum 30% tax rate, similar to middle-class families [5].",
         "followups": [
-          "Who is Greg Abel?",
-          "What is Berkshire Hathaway?",
-          "What about his philanthropy?"
+          "Who is leading Berkshire Hathaway now?",
+          "What is his investment philosophy?",
+          "How will his wealth be distributed?"
         ],
         "sources": [
           {
             "title": "Warren Buffett",
             "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
             "source": "wikipedia",
-            "snippet": "Warren Edward Buffett ( BUFF-it; August 30, 1930 – December 1, 2026) was an American investor and philanthropist who was chairman and CEO of the conglomerate Berkshire Hathaway. As a result of his success, Buffett was one of the best-known investors in the world. According to For",
+            "snippet": "Warren Edward Buffett ( BUFF-it; August 30, 1930 – December 1, 2026) was an American investor and philanthropist who was the chairman and CEO of the conglomerate holding company Berkshire Hathaway. As a result of his success, Buffett was dubbed \"the greatest investor of all time\"",
             "published": null,
             "authors": [],
             "extra": {
@@ -1104,22 +1266,52 @@
             "n": 3
           },
           {
-            "title": "Warren Buffett's Corporation: Reconnecting Owners and Managers",
-            "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1271725",
+            "title": "The Warren Buffett Project: A Qualitative Study on Warren Buffett",
+            "url": "https://digitalcommons.usf.edu/etd/8457",
             "source": "openalex",
-            "snippet": "Warren Buffett, for many years the wealthiest financier in the United States, is once again in the news, both for making money in the midst of the credit crisis, and as the subject of a major biography. Perhaps the best way to begin understanding Buffett's significance for Americ",
-            "published": "2008",
+            "snippet": "Engaged scholarship focuses on real-world problems. The purpose of my research is to understand why Warren Buffett and his investment principles are not taught systematically in institutions where people are being prepared as investment and finance professionals. The rationale fo",
+            "published": "2020",
             "authors": [
-              "Amy Westbrook"
+              "Christian Koch"
             ],
             "extra": {
               "cited_by": 1,
-              "venue": "SSRN Electronic Journal",
+              "venue": "Digital Commons - University of South Florida (University of South Florida)",
               "license": "CC0 metadata"
             },
-            "id": "0eac6911ee1e",
-            "domain": "papers.ssrn.com",
+            "id": "39d6316d6c83",
+            "domain": "digitalcommons.usf.edu",
             "n": 4
+          },
+          {
+            "title": "Buffett Rule",
+            "url": "https://en.wikipedia.org/wiki/Buffett_Rule",
+            "source": "wikipedia",
+            "snippet": "The Buffett Rule is part of a tax plan which would require millionaires and billionaires to pay the same tax rate as middle-class families and working people. It was proposed by President Barack Obama in 2011. The tax plan proposed would apply a minimum tax rate of 30 percent on ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "ac71bf7ac4f6",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Howard Warren Buffett",
+            "url": "https://en.wikipedia.org/wiki/Howard_Warren_Buffett",
+            "source": "wikipedia",
+            "snippet": "Howard Warren Buffett (born October 14, 1983) is an American philanthropist, political consultant, political scientist, and writer. A grandson of the American businessman and investor Warren Buffett, he is an adjunct professor in public policy and international affairs at Columbi",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "70818c23fe45",
+            "domain": "en.wikipedia.org",
+            "n": 6
           },
           {
             "title": "Why the Buffett-Gates Pledge Requires Limitation of the Estate Tax Charitable Deduction",
@@ -1137,54 +1329,24 @@
             },
             "id": "ef46df05c7d6",
             "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Doris Buffett",
-            "url": "https://en.wikipedia.org/wiki/Doris_Buffett",
-            "source": "wikipedia",
-            "snippet": "Doris Eleanor Buffett (February 12, 1928 – August 4, 2020) was an American philanthropist also known as the 'retail' philanthropist and the founder of The Sunshine Lady Foundation, The Learning By Giving Foundation, and The Letters Foundation which she co-founded alongside her yo",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "615b1973b870",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Warren Buffet: Oracle or Orangutan?",
-            "url": "https://www.significancemagazine.com/business/119-warren-buffett-oracle-or-orang-utan",
-            "source": "hackernews",
-            "snippet": "Warren Buffet: Oracle or Orangutan?",
-            "published": "2017-10-18",
-            "authors": [
-              "tomcam"
-            ],
-            "extra": {
-              "points": 2,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=15497410"
-            },
-            "id": "543931674156",
-            "domain": "significancemagazine.com",
             "n": 7
           },
           {
-            "title": "Susan Alice Buffett",
-            "url": "https://en.wikipedia.org/wiki/Susan_Alice_Buffett",
-            "source": "wikipedia",
-            "snippet": "Susan Alice Buffett (born July 30, 1953) is an American philanthropist who is the eldest child and only daughter of Warren Buffett and Susan Thompson Buffett. Her charitable work has focused largely on the Sherwood Foundation and the Buffett Early Childhood Fund, organizations in",
-            "published": null,
-            "authors": [],
+            "title": "WARREN BUFFETT, THE INTELLIGENT INVESTOR",
+            "url": "https://webbut.unitbv.ro/index.php/Series_V/article/view/7025",
+            "source": "openalex",
+            "snippet": "Starting from the difficult economic conditions in Romania, the paper identifies the qualities of an intelligent investor on the background of the economic and financial crisis by presenting Warren Buffet’s strategy and action in the recent times. The conclusion is that Warren Bu",
+            "published": "2010",
+            "authors": [
+              "Dan Popescu"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
+              "cited_by": 0,
+              "venue": "Bulletin of the Transilvania University of Brasov Series V Economic Sciences",
+              "license": "CC0 metadata"
             },
-            "id": "06969816ac6a",
-            "domain": "en.wikipedia.org",
+            "id": "fe40fd96c51e",
+            "domain": "webbut.unitbv.ro",
             "n": 8
           }
         ],
@@ -1192,376 +1354,196 @@
           "arxiv: HTTP 403"
         ],
         "timings": {
-          "plan": 0.38040769100000205,
-          "search": 2.115046375999995,
-          "rank": 1.4699359520000002,
+          "plan": 0.3760548560000103,
+          "search": 0.5134472219999964,
+          "rank": 3.3885667229999967,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.9654562069999955,
-          "total": 6.449066241999994
+          "retrieve": 4.2781947450000075,
+          "total": 8.15819069699998
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 0.75,
+        "sentences": 13,
+        "citation_coverage": 0.9230769230769231,
         "citation_validity": 1.0,
-        "faithfulness": 0.6666666666666666
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "hackernews",
-      "topic": "Michael Caine has died",
-      "points": 507,
-      "comments": 160,
-      "link": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
-      "discussion": "https://news.ycombinator.com/item?id=50717648",
-      "question": "Michael Caine has died — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "bigtech",
-      "category_by": "nvidia",
-      "signal": "▲ 507 points on Hacker News · 160 comments",
-      "result": {
-        "question": "Michael Caine has died — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Michael Caine death news",
-          "Michael Caine significance"
-        ],
-        "answer": "Michael Caine, the legendary British actor born Maurice Joseph Micklewhite Jr [1]. on 14 March 1933, died on 1 December 2026 at age 93 [1]. His death was confirmed by a Hacker News story linking to The Independent's obituary [2]. He is remembered as a major figure in modern British culture, having appeared in over 130 films across seven decades and earning numerous accolades including two Academy Awards and a knighthood [1].\n\nHis career highlights include breakthrough roles in 1960s British classics like *Zulu*, *The Italian Job*, and *The Ipcress File* [1][6]. He starred alongside Glenda Jackson in the 2023 biographical film *The Great Escaper*, his final film before retirement [4]. Caine was married to Shakira Caine until his death [5]. His distinctive Cockney accent and working-class persona made him an iconic figure in British cinema, and he remained one of the few actors nominated for Oscars across five different decades [1].\n\nWhy it matters: Caine defined an era of British film, bridging the gap between working-class roots and international stardom [6]. His performances in films like *The Italian Job* [6] and *Alfie* [8] influenced generations of actors, and his longevity—spanning from the 1960s to his final role in 2023—reflects a rare staying power in the industry. He leaves behind a legacy as both a talented actor and a cultural icon of British identity.",
-        "followups": [
-          "When exactly did he pass away?",
-          "What were his biggest roles?",
-          "Who was he married to?"
-        ],
-        "sources": [
-          {
-            "title": "Michael Caine",
-            "url": "https://en.wikipedia.org/wiki/Michael_Caine",
-            "source": "wikipedia",
-            "snippet": "Sir Michael Maurice Caine (born Maurice Joseph Micklewhite Jr.; 14 March 1933 – 1 December 2026) was an English actor. Known for his distinctive Cockney accent, he appeared in more than 130 films over a career that spanned over seven decades and is considered a major figure in mo",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "a54987095674",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "Michael Caine RIP",
-            "url": "https://www.the-independent.com/arts-entertainment/films/news/michael-caine-death-age-cause-b2419560.html",
-            "source": "hackernews",
-            "snippet": "Michael Caine RIP",
-            "published": "2026-12-01",
-            "authors": [
-              "nephihaha"
-            ],
-            "extra": {
-              "points": 14,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=50718143"
-            },
-            "id": "9f3699a8b67d",
-            "domain": "the-independent.com",
-            "n": 2
-          },
-          {
-            "title": "Michael Harris Caine",
-            "url": "https://en.wikipedia.org/wiki/Michael_Harris_Caine",
-            "source": "wikipedia",
-            "snippet": "Sir Michael Harris Caine (17 June 1927 – 20 March 1999) was an English businessman. He headed Booker Bros and Booker plc, the food wholesalers. His philanthropic activities included co-founding the Man Booker Prize, creating the Caine Prize and the Russian Booker Prize, and servi",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "7b05e4d371b9",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "The Great Escaper",
-            "url": "https://en.wikipedia.org/wiki/The_Great_Escaper",
-            "source": "wikipedia",
-            "snippet": "The Great Escaper is a 2023 British biographical comedy-drama film directed by Oliver Parker, written by William Ivory, and starring both Michael Caine and Glenda Jackson in their final film roles. It is based on the true story of 90-year-old British World War II Royal Navy veter",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "f2d8a88e4f8e",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "Shakira Caine",
-            "url": "https://en.wikipedia.org/wiki/Shakira_Caine",
-            "source": "wikipedia",
-            "snippet": "Shakira, Lady Caine (née Baksh; born 23 February 1947) is a Guyanese and British former actress, fashion model and beauty pageant titleholder who competed at Miss World 1967, where she was second runner-up. She was married to English actor Michael Caine until his death in 2026.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "beed990b6399",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Ordinariness Sixties Style",
-            "url": "https://doi.org/10.4324/9781003530268-10",
-            "source": "openalex",
-            "snippet": "This chapter focuses on the construction of ‘ordinariness’ as a cultural type of masculinity that changes historically. It concentrates on the radical transformation of what had been a deferential and often comic working-class figure in the 1960s through Len Deighton’s pathbreaki",
-            "published": "2026",
-            "authors": [
-              "Andrew Spicer"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Routledge eBooks",
-              "license": "CC0 metadata"
-            },
-            "id": "7f9d55fd1b21",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "The Italian Job",
-            "url": "https://en.wikipedia.org/wiki/The_Italian_Job",
-            "source": "wikipedia",
-            "snippet": "The Italian Job is a 1969 British comedy caper film written by Troy Kennedy Martin, produced by Michael Deeley, directed by Peter Collinson, and starring Michael Caine. The film's plot centres on Cockney criminal Charlie Croker, recently released from prison, who forms a gang for",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "9f6bcbf5202b",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "What’s it all about, Alfie? Antisocial males in the early films of Sir Michael Caine: Figure 1",
-            "url": "https://doi.org/10.1136/jmh.2003.000151",
-            "source": "openalex",
-            "snippet": "Early in his film career the actor Sir Michael Caine portrayed a series of antisocial males: Harry Palmer, Alfie Elkins, Charlie Croker, and Jack Carter. The behaviours exhibited by these fictional males resemble those of \"real life\" patients acquiring the diagnoses of antisocial",
-            "published": "2004",
-            "authors": [
-              "Sean A. Spence"
-            ],
-            "extra": {
-              "cited_by": 3,
-              "venue": "Medical Humanities",
-              "license": "CC0 metadata"
-            },
-            "id": "c09356e77f27",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "arxiv: HTTP 403"
-        ],
-        "timings": {
-          "plan": 0.3818107789999914,
-          "search": 0.8494284630000095,
-          "rank": 1.1272676419999925,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 2.3585678950000073,
-          "total": 5.6820339550000085
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.9090909090909091,
-        "citation_validity": 1.0,
-        "faithfulness": 0.8
-      }
-    },
-    {
-      "kind": "github",
-      "topic": "alesha-pro/llm.asm",
-      "context": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
-      "stars": 4593,
-      "language": "Assembly",
-      "created": "2026-11-25",
-      "link": "https://github.com/alesha-pro/llm.asm",
-      "question": "What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?",
+      "topic": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "points": 1441,
+      "comments": 582,
+      "link": "https://www.aboutamazon.com/amazon-ergo",
+      "discussion": "https://news.ycombinator.com/item?id=50718402",
+      "question": "Amazon Ergo: A fast, cost-effective open-weights model — what is this about and why does it matter?",
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "★ 4,593 GitHub stars since 2026-11-25 · Assembly",
+      "signal": "▲ 1,441 points on Hacker News · 582 comments",
       "result": {
-        "question": "What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?",
+        "question": "Amazon Ergo: A fast, cost-effective open-weights model — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "llm.asm open-source project details",
-          "Qwen3-0.6B inference NASM assembly",
-          "bare-metal bootable OS x86-64"
+          "Amazon Ergo open-weights model",
+          "Amazon Ergo model significance"
         ],
-        "answer": "llm.asm is an open-source project that achieves Qwen3-0.6B inference with a 12 KB binary, boots as a bare-metal OS in 22 KB, and includes a Mini-GPT trainer with a live Braille TUI in 32 KB, all written in pure x86-64 NASM assembly. It is getting attention for its extraordinary size efficiency and ability to run large language models directly on hardware without an operating system overhead [1][3].\n\nThe project demonstrates that modern AI workloads can run on minimal bare-metal frameworks, challenging the assumption that virtualization or heavy OS layers are necessary for performance [6]. Its tiny footprint (under 32 KB) enables deployment on resource-constrained devices, making it relevant for embedded and edge computing use cases [1][3].\n\nThe achievement is technically significant because it combines three capabilities—LLM inference, bare-metal booting, and a training pipeline—into a single assembly-language implementation, which is rare in the current landscape dominated by C/C++ toolchains and OS-dependent runtimes [1][3][6].\n\nKey technical aspects include:\n- 12 KB inference binary for Qwen3-0.6B using NASM assembly optimization\n- 22 KB bare-metal OS boot capability\n- 32 KB Mini-GPT trainer with Braille TUI interface\n- Pure x86-64 NASM assembly without dependencies [1][3][6]\n\nThe project represents a new direction in systems programming where the goal is not just functionality but maximal efficiency in both code size and hardware utilization [1][3][6].",
+        "answer": "Amazon Ergo is Amazon's first open-weights foundation model, released on December 1, 2026 [1]. It is designed to be fast and cost-effective, offering an alternative to closed proprietary models while allowing enterprises to customize and deploy the model internally [1][2][3]. The model is now available on Amazon Bedrock, AWS's fully managed service for foundation models, making it easier for customers to integrate Ergo into their workflows with built-in security and scalability [3]. This move signals Amazon's commitment to the open-weight AI landscape, joining other tech companies that have recently released open models to foster innovation and competition [1][4].\n\nErgo matters because it democratizes access to advanced AI capabilities. By releasing the model weights openly, Amazon enables researchers and businesses to inspect, modify, and optimize the model for specific use cases without relying on expensive API access or facing vendor lock-in [1][5]. This is particularly relevant amid geopolitical tensions and potential regulatory crackdowns on AI technology, as open-weight models provide greater control and transparency for organizations concerned about data sovereignty and compliance [6]. Furthermore, Ergo's performance and efficiency make it a practical choice for enterprises looking to leverage cutting-edge AI while managing costs [1].\n\nKey points about Amazon Ergo:\n- **First open-weight model from Amazon**: Marks the company's entry into open-model release [2][3].\n- **Available on Amazon Bedrock**: Integrated into AWS's model library for easy deployment [3].\n- **Fast and cost-effective**: Positioned as a high-performance, low-cost alternative [1].\n- **Open-weights**: Allows for customization, fine-tuning, and self-hosting [1][2].\n- **Released December 2026**: Part of a recent wave of open-model announcements [1][2].\n\nThe release of Ergo reflects a broader industry shift toward openness in AI, balancing the need for innovation with concerns about safety, cost, and geopolitical risk [6][8].",
         "followups": [
-          "How can I try llm.asm?",
-          "What are its use cases?",
-          "Is this performance real?"
+          "How fast is Amazon Ergo?",
+          "Where can I access Ergo?",
+          "What are its key benefits?"
         ],
         "sources": [
           {
-            "title": "BareMichael: A Minimalistic Bare-metal Framework for the Intel SCC",
-            "url": "https://hal.science/hal-00719038",
-            "source": "openalex",
-            "snippet": "The many-core Intel SCC processor is one of a class of emerging, highly parallel computer architectures. Intel provides a modern Linux kernel which, running on the SCC as a separate instance per core, is able to load and launch user applications. However, there is a lack of open-",
-            "published": "2012",
+            "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+            "url": "https://www.aboutamazon.com/amazon-ergo",
+            "source": "hackernews",
+            "snippet": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-... https://huggingface.co/Amazon-FMR/Ergo , https://huggingface.co/collections/Amazon-FMR/amazon-ergo",
+            "published": "2026-12-01",
             "authors": [
-              "Michael Ziwisky",
-              "Dennis Brylow"
+              "mtw14"
             ],
             "extra": {
-              "cited_by": 9,
-              "venue": "HAL",
-              "license": "CC0 metadata"
+              "points": 1443,
+              "comments": 583,
+              "discussion": "https://news.ycombinator.com/item?id=50718402"
             },
-            "id": "c6a95912fa84",
-            "domain": "hal.science",
+            "id": "982c31265ae3",
+            "domain": "aboutamazon.com",
             "n": 1
           },
           {
-            "title": "Comparison of bootloaders",
-            "url": "https://en.wikipedia.org/wiki/Comparison_of_bootloaders",
-            "source": "wikipedia",
-            "snippet": "The following tables compare general and technical information for a number of available bootloaders.",
-            "published": null,
-            "authors": [],
+            "title": "Amazon releases its first open-weight model, Ergo",
+            "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+            "source": "hackernews",
+            "snippet": "Amazon releases its first open-weight model, Ergo",
+            "published": "2026-12-01",
+            "authors": [
+              "jaredwiener"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
+              "points": 176,
+              "comments": 4,
+              "discussion": "https://news.ycombinator.com/item?id=50718410"
             },
-            "id": "53d961e3c01f",
-            "domain": "en.wikipedia.org",
+            "id": "34c5bbb61c7d",
+            "domain": "techcrunch.com",
             "n": 2
           },
           {
-            "title": "Efficient Implementation of the bare-metal hypervisor MetalSVM for the SCC",
-            "url": "https://doi.org/10.13140/2.1.3615.5205",
-            "source": "openalex",
-            "snippet": "The focus of this paper is the efficient implementation of our compact operating system kernel as a bare-metal hypervisor for the SCC. We describe source, functionality, and the operation of our kernel, as well as the interaction with the already published communication layer. Fu",
-            "published": "2012",
+            "title": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+            "source": "hackernews",
+            "snippet": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
+            "published": "2026-12-01",
             "authors": [
-              "Pablo Reble",
-              "Jacek Galowicz",
-              "Stefan Lankes",
-              "Thomas Bemmerl"
+              "moyer"
             ],
             "extra": {
-              "cited_by": 3,
-              "venue": "RWTH Publications (RWTH Aachen)",
-              "license": "CC0 metadata"
+              "points": 26,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=50718441"
             },
-            "id": "a7eed5f8328d",
-            "domain": "doi.org",
+            "id": "9de32e488729",
+            "domain": "aws.amazon.com",
             "n": 3
           },
           {
-            "title": "List of Linux distributions",
-            "url": "https://en.wikipedia.org/wiki/List_of_Linux_distributions",
-            "source": "wikipedia",
-            "snippet": "This page provides general information about notable Linux distributions in the form of a categorized list. Distributions are organized into sections by the major distribution or package management system they are based on.",
-            "published": null,
-            "authors": [],
+            "title": "AWS Reveals Open-Weight Model Ergo",
+            "url": "https://huggingface.co/Amazon-FMR/Ergo",
+            "source": "hackernews",
+            "snippet": "AWS Reveals Open-Weight Model Ergo",
+            "published": "2026-12-01",
+            "authors": [
+              "nathanfries"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
+              "points": 10,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=50718438"
             },
-            "id": "927a15753671",
-            "domain": "en.wikipedia.org",
+            "id": "888da600537d",
+            "domain": "huggingface.co",
             "n": 4
           },
           {
-            "title": "Bringing Virtualization to the x86 Architecture with the Original VMware Workstation",
-            "url": "https://doi.org/10.1145/2382553.2382554",
-            "source": "openalex",
-            "snippet": "This article describes the historical context, technical challenges, and main implementation techniques used by VMware Workstation to bring virtualization to the x86 architecture in 1999. Although virtual machine monitors (VMMs) had been around for decades, they were traditionall",
-            "published": "2012",
+            "title": "Amazon Ergo",
+            "url": "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/",
+            "source": "hackernews",
+            "snippet": "Amazon Ergo",
+            "published": "2026-12-01",
             "authors": [
-              "Edouard Bugnion",
-              "Scott Devine",
-              "Mendel Rosenblum",
-              "Jeremy Sugerman",
-              "Edward Y. Wang"
+              "nowandlater"
             ],
             "extra": {
-              "cited_by": 136,
-              "venue": "ACM Transactions on Computer Systems",
-              "license": "CC0 metadata"
+              "points": 4,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=50718308"
             },
-            "id": "f7d7ee3ff14c",
-            "domain": "doi.org",
+            "id": "a9c23dd0a010",
+            "domain": "wired.com",
             "n": 5
           },
           {
-            "title": "Live Migration in Bare-Metal Clouds",
-            "url": "https://doi.org/10.1109/tcc.2018.2848981",
-            "source": "openalex",
-            "snippet": "Live migration allows a running operating system (OS) to be moved to another physical machine with negligible downtime. Unfortunately, live migration is not supported in bare-metal clouds, which lease physical machines rather than virtual machines to offer maximum hardware perfor",
-            "published": "2018",
+            "title": "Amazon releases open-weight AI model as potential China crackdown looms",
+            "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+            "source": "hackernews",
+            "snippet": "Amazon releases open-weight AI model as potential China crackdown looms",
+            "published": "2026-12-01",
             "authors": [
-              "Takaaki Fukai",
-              "Takahiro Shinagawa",
-              "Kazuhiko Kato"
+              "hackernj"
             ],
             "extra": {
-              "cited_by": 26,
-              "venue": "IEEE Transactions on Cloud Computing",
-              "license": "CC0 metadata"
+              "points": 7,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50719522"
             },
-            "id": "e7e85bbab345",
-            "domain": "doi.org",
+            "id": "c43ecd6c5d80",
+            "domain": "cnbc.com",
             "n": 6
           },
           {
-            "title": "Microsoft Windows",
-            "url": "https://en.wikipedia.org/wiki/Microsoft_Windows",
-            "source": "wikipedia",
-            "snippet": "Windows is a proprietary operating system developed by Microsoft. Windows is grouped into families that cater to particular sectors of the computing industry – Windows for personal computers, Windows Server for servers and Windows IoT for embedded systems. Windows itself is furth",
-            "published": null,
-            "authors": [],
+            "title": "ERGo: Energy-Efficient Hybrid Graph Neural Network Training on Processing-in-Memory Architectures",
+            "url": "https://doi.org/10.1145/3760402",
+            "source": "openalex",
+            "snippet": "Processing-in-memory (PIM) has been proposed as an alternative computing paradigm for training Deep Neural Networks, including Graph Neural Networks (GNNs). Despite these advancements, training GNN workloads on PIM devices necessitates off-chip memory access. This off-chip access",
+            "published": "2025",
+            "authors": [
+              "Pratyush Dhingra",
+              "Chibuike Ugwu",
+              "Janardhan Rao Doppa",
+              "Partha Pratim Pande"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
+              "cited_by": 1,
+              "venue": "ACM Transactions on Embedded Computing Systems",
+              "license": "CC0 metadata"
             },
-            "id": "e82964f75078",
-            "domain": "en.wikipedia.org",
+            "id": "d6e3f8acb8e5",
+            "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Improving Agility and Elasticity in Bare-metal Clouds",
-            "url": "https://doi.org/10.1145/2694344.2694349",
+            "title": "Dubito Ergo Sum: Exploring AI Ethics",
+            "url": "https://doi.org/10.24251/hicss.2024.671",
             "source": "openalex",
-            "snippet": "Bare-metal clouds are an emerging infrastructure-as-a-service (IaaS) that leases physical machines (bare-metal instances) rather than virtual machines, allowing resource-intensive applications to have exclusive access to physical hardware. Unfortunately, bare-metal instances requ",
-            "published": "2015",
+            "snippet": "We paraphrase Descartes’ famous dictum in the area of AI ethics where the “I doubt and therefore I am” is suggested as a necessary aspect of morality. Therefore AI, which cannot doubt itself, cannot possess moral agency. Of course, this is not the end of the story. We explore var",
+            "published": "2024",
             "authors": [
-              "Yushi Omote",
-              "Takahiro Shinagawa",
-              "Kazuhiko Kato"
+              "Viktor Dörfler",
+              "Giles Cuthbert"
             ],
             "extra": {
-              "cited_by": 28,
-              "venue": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+              "cited_by": 15,
+              "venue": "Hawaii International Conference on System Sciences (HICSS)",
               "license": "CC0 metadata"
             },
-            "id": "826e4dd88f6d",
+            "id": "3c2af69c564f",
             "domain": "doi.org",
             "n": 8
           }
@@ -1570,22 +1552,22 @@
           "arxiv: HTTP 403"
         ],
         "timings": {
-          "plan": 0.6351974519999999,
-          "search": 1.144347363999998,
-          "rank": 0.8646147890000009,
+          "plan": 0.4407412070000021,
+          "search": 0.3239159299999983,
+          "rank": 4.217734484999994,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.644199072999996,
-          "total": 5.883850461000009
+          "retrieve": 4.982474546999981,
+          "total": 9.432445261999987
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.6,
+        "sentences": 15,
+        "citation_coverage": 0.8666666666666667,
         "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "faithfulness": 0.15384615384615385
       }
     }
   ]

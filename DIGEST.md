@@ -2,67 +2,74 @@
 
 _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (8/8 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
+## Security
+
+### Cryptopocalypse — what is this about and why does it matter?
+
+<sub>▲ 592 points on Hacker News · 316 comments</sub>
+
+Cryptopocalypse refers to the theoretical scenario where sufficiently powerful quantum computers break current public-key cryptography, rendering widely used encryption insecure. It matters because most internet security, digital signatures, and blockchain systems rely on mathematical problems (like integer factorization and discrete logarithms) that quantum algorithms such as Shor's can solve efficiently, potentially exposing encrypted data and enabling fraud.
+
+Key points from the search results:
+
+- **Quantum threat to cryptography**: Shor's algorithm can break elliptic-curve signatures used in blockchain and other systems [3]. NIST is standardizing post-quantum cryptography (PQC) as a replacement [5].
+- **Hybrid approaches**: Combining classical and post-quantum crypto is the consensus transition strategy; hybrid key-encapsulation combiners have mature security proofs, but hybrid signature combiners lag behind, with only one scheme having a machine-checked proof [3].
+- **Election security**: Quantum computers could undermine the "complexity shield" that makes voting systems intractable to manipulate, raising concerns about election integrity in the post-quantum era [4].
+- **Current status**: NISQ devices are emerging, but fault-tolerant quantum computers capable of breaking cryptography are not yet available [5].
+
+Cryptopocalypse drives the urgent migration to post-quantum and hybrid cryptographic standards to preserve data confidentiality, integrity, and trust in digital systems.
+
+<sub>Sources: [1] [Furtive Encryption: Power, Trusts, and the Constitutional Cost of Collective Surveillance](https://doi.org/10.31228/osf.io/3g85p) · [2] [A Comprehensive Tutorial on Cybersecurity in Quantum Computing Paradigm](https://doi.org/10.36227/techrxiv.22277251.v1) · [3] [HYBRID CLASSICAL-POST-QUANTUM CRYPTOGRAPHY FOR BLOCKCHAIN: A SYSTEMATIC REVIEW OF THE GAP BETWEEN PROPOSED CONSTRUCTIONS AND THEIR FORMAL SECURITY PROOFS](https://doi.org/10.17654/0973699926005) · [4] [Elections in the Post-Quantum Era: Is the Complexity Shield Strong Enough?](https://doi.org/10.48550/arxiv.2403.05273) · [5] [Quantum Computing: A Review Of Current Trends And Future Directions](https://doi.org/10.47392/irjaem.2026.0312) · [6] [Knowledge management and technology for enhanced cybersecurity effectiveness](https://doi.org/10.36965/ojakm.2024.12(1)54-72)</sub>
+
+## Chips & Hardware
+
+### What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?
+
+<sub>★ 4,662 GitHub stars since 2026-11-25 · Assembly</sub>
+
+llm.asm is a new open-source project that demonstrates extremely small, bare-metal x86-64 assembly programs. It gains attention for achieving Qwen3-0.6B inference in 12 KB, a bootable OS in 22 KB, and a Mini-GPT trainer with a Braille TUI in 32 KB, all in 100% pure NASM assembly [2]. This showcases the feasibility of running complex AI workloads and system software within extremely tight size constraints without an operating system.
+
+The project's significance lies in its minimalism and direct hardware access. By using pure assembly, the binaries avoid the overhead of higher-level runtimes, enabling deployment on resource-constrained or legacy hardware. The inclusion of a from-scratch Mini-GPT trainer with a live Braille TUI further expands its utility for embedded and assistive technologies.
+
+Key highlights of llm.asm include:
+- **Qwen3-0.6B inference**: Running a 600-million-parameter model in just 12 KB of assembly code.
+- **Bare-metal bootable OS**: A functional operating system kernel that fits within 22 KB.
+- **Mini-GPT trainer**: A training framework with a Braille text-user interface, totaling 32 KB.
+- **Pure NASM assembly**: No dependencies on C libraries or external runtimes, ensuring maximum portability and minimal footprint.
+
+The attention surrounding llm.asm reflects a growing interest in "demoscene-style" programming and the pursuit of extreme software efficiency, where the goal is to accomplish significant tasks with minimal code.
+
+<sub>Sources: [1] [BareMichael: A Minimalistic Bare-metal Framework for the Intel SCC](https://hal.science/hal-00719038) · [2] [Show HN: 100kb – an opinionated feed of personal blogs](https://100kb.danhill.is/) · [3] [Comparison of bootloaders](https://en.wikipedia.org/wiki/Comparison_of_bootloaders) · [4] [List of free and open-source software packages](https://en.wikipedia.org/wiki/List_of_free_and_open-source_software_packages) · [5] [Efficient Implementation of the bare-metal hypervisor MetalSVM for the SCC](https://doi.org/10.13140/2.1.3615.5205) · [6] [List of Linux distributions](https://en.wikipedia.org/wiki/List_of_Linux_distributions) · [7] [Bringing Virtualization to the x86 Architecture with the Original VMware Workstation](https://doi.org/10.1145/2382553.2382554) · [8] [Live Migration in Bare-Metal Clouds](https://doi.org/10.1109/tcc.2018.2848981)</sub>
+
 ## AI & ML
-
-### Amazon Ergo: A fast, cost-effective open-weights model — what is this about and why does it matter?
-
-<sub>▲ 899 points on Hacker News · 378 comments</sub>
-
-Amazon Ergo is Amazon's first open-weight foundation model, released on December 1, 2026 [1]. It is designed to be fast and cost-effective, and it is now available on Amazon Bedrock [1][3]. The model's release comes amid speculation about potential China-related restrictions, suggesting Amazon is positioning Ergo as a strategic asset in the current geopolitical climate [6]. Unlike many proprietary models, Ergo's open-weights approach allows for greater customization and transparency [1][2].
-
-The model matters because it represents Amazon's entry into the open-weight AI market, challenging the dominance of closed-source systems. By making Ergo available on Bedrock, Amazon lowers the barrier for enterprises to adopt advanced AI capabilities while maintaining control over their data and infrastructure [3]. This move also signals a shift toward more accessible, adaptable AI tools for businesses [1].
-
-Key points:
-- Amazon's first open-weight foundation model [2]
-- Released December 1, 2026
-- Available on Amazon Bedrock for enterprise use [3]
-- Positioned as fast and cost-effective [1]
-- Released amid potential China crackdown considerations [6]
-
-<sub>Sources: [1] [Amazon Ergo: A fast, cost-effective open-weights model](https://www.aboutamazon.com/amazon-ergo) · [2] [Amazon releases its first open-weight model, Ergo](https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/) · [3] [Amazon Ergo open weight foundation model is now available on Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/) · [4] [AWS Reveals Open-Weight Model Ergo](https://huggingface.co/Amazon-FMR/Ergo) · [5] [Amazon Ergo](https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/) · [6] [Amazon releases open-weight AI model as potential China crackdown looms](https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html) · [7] [ERGo: Energy-Efficient Hybrid Graph Neural Network Training on Processing-in-Memory Architectures](https://doi.org/10.1145/3760402) · [8] [Dubito Ergo Sum: Exploring AI Ethics](https://doi.org/10.24251/hicss.2024.671)</sub>
 
 ### What is the new open-source project opengame (The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. P), and why is it getting attention?
 
-<sub>★ 4,543 GitHub stars since 2026-11-25 · TypeScript</sub>
+<sub>★ 4,733 GitHub stars since 2026-11-25 · TypeScript</sub>
 
-The open-source project "opengame" (The Super Game Agent) is a platform that lets users ship their first $100K game using AI, supporting Unity and Unreal with 20+ coding agents like Claude Code, Codex, and DeepSeek, and provides 100+ viral games to remix. It is getting attention because it aggregates multiple advanced AI coding agents and a large library of remixable game assets, lowering the barrier to professional game development with AI.
+The open-source project "opengame" (The Super Game Agent) is a platform that lets users ship their first $100K game with AI using Unity and Unreal, supporting 20+ coding agents like Claude Code, Codex, and DeepSeek, and provides 100+ viral games to remix. It is getting attention because it aggregates multiple AI coding agents and a large library of remixable game assets, lowering the barrier to AI-assisted game development.
 
 <sub>Sources: [1] [GameAnything: From Any Inspirations to Playable Game Worlds](https://doi.org/10.48550/arxiv.2611.29238) · [2] [GAMEGO: Training Game-Dev Agents with Synthetic Trajectories Anchored in Real-World Assets](https://doi.org/10.48550/arxiv.2610.06910) · [3] [SWE-Game: Can Coding Agents Build the Games We Want?](https://doi.org/10.48550/arxiv.2609.33678) · [4] [AnyGameRenderer: Entity-Consistent Generative Rendering Across Games and an Entity-Level Benchmark](https://doi.org/10.48550/arxiv.2610.31466) · [5] [GUI Agents for Continual Game Generation](https://doi.org/10.18653/2026.findings-emnlp.1100) · [6] [Ask HN: Why is the gaming industry resistant to automated tests?](https://news.ycombinator.com/item?id=29459292) · [7] [AI for Games in the Foundation Model Era](https://doi.org/10.48550/arxiv.2609.16679) · [8] [MAGIC: Transition-Aware Generation of Navigable Multi-Scene Game Worlds with Large Language Models](https://doi.org/10.48550/arxiv.2607.11594)</sub>
 
-### What does the new AI research paper "GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion" propose, and why does it matter?
+### What does the new AI research paper "Freehand: The Bitter Lesson Comes to Agent Harnesses" propose, and why does it matter?
 
-<sub>▲ 34 upvotes on Hugging Face Daily Papers</sub>
+<sub>▲ 84 upvotes on Hugging Face Daily Papers</sub>
 
-The search results do not contain a paper titled "GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion." Therefore, I cannot answer based on that specific work. However, the provided results discuss related VAE and diffusion model research:
+The search results do not contain a paper titled "Freehand: The Bitter Lesson Comes to Agent Harnesses." None of the provided results [1]–[8] match this title or discuss this specific topic. 
 
-- **REPA-E** ([1]) proposes end-to-end tuning of latent diffusion models with VAEs using a representation-alignment (REPA) loss, achieving speedups of 17x and 45x over prior methods and setting new state-of-the-art FID scores on ImageNet 256×256.
-- **DOODL** ([2]) introduces direct optimization of diffusion latents for classifier guidance, improving computational efficiency and human evaluation across various guidance tasks.
-- **There is No VAE** ([3]) presents a two-stage framework that trains pixel-space diffusion and consistency models without a VAE, achieving FID of 1.58 on ImageNet-256 and outperforming VAE-based methods with significantly less training compute.
-- **CV-VAE** ([4]) proposes a compatible video VAE for latent generative video models, enabling spatio-temporal compression and compatibility with existing text-to-image models.
-- **SimFlow** ([5]) and **Topographic VAEs** ([6]) address simplified latent normalizing flow training and topographic organization with equivariant capsules, respectively.
-- **Biological aspects** ([7]) covers predatory mite life-tables on different diets.
+Based on the available results, freehand sketching research covers diverse areas such as grasp detection [1], 3D shape reconstruction [2], vehicle design roles [3], recognition accuracy [4], topology optimization [5], cerebral activity benefits [6], architectural expression [7], and VR interaction [8]. If you have a different question or need information from these specific papers, I can help with those.
 
-If you have the full text of "GuaVAE" or can provide relevant excerpts from it, I can incorporate those findings with proper citations.
+<sub>Sources: [1] [I Know What You Draw: Learning Grasp Detection Conditioned on a Few Freehand Sketches](https://doi.org/10.1109/icra46639.2022.9812372) · [2] [Three-Dimensional Shape Reconstruction from Digital Freehand Design Sketching Based on Deep Learning Techniques](https://doi.org/10.3390/app142411717) · [3] [IS HIGH SKETCHING PROFICIENCY STILL AN ADVANTAGE? EXPLORING THE ROLE OF FREEHAND DRAWING IN VEHICLE DESIGN WITHIN THE 2D GENERATIVE AI LANDSCAPE](https://doi.org/10.35199/epde.2025.124) · [4] [Freehand Sketch Recognition Using Deep Features](https://doi.org/10.48550/arxiv.1502.00254) · [5] [AI-Based Topology Optimization of Freehand Sketches](https://doi.org/10.1016/j.procir.2021.11.221) · [6] [Freehand Digital Drawing: a Boost to Creative Design. The Observer's Eye and the Draftsman Brain](https://doi.org/10.4995/thesis/10251/188091) · [7] [Freehand Drawing and Architectural Expression](https://doi.org/10.20885/jars.vol5.iss1.art5) · [8] [Understanding freehand gestures: a study of freehand gestural interaction for immersive VR shopping applications](https://doi.org/10.1186/s13673-019-0204-7)</sub>
 
-<sub>Sources: [1] [REPA-E: Unlocking VAE for End-to-End Tuning with Latent Diffusion Transformers](https://doi.org/10.1109/iccv51701.2025.01697) · [2] [End-to-End Diffusion Latent Optimization Improves Classifier Guidance](https://doi.org/10.1109/iccv51070.2023.00669) · [3] [There is No VAE: End-to-End Pixel-Space Generative Modeling via Self-Supervised Pre-training](https://doi.org/10.48550/arxiv.2510.12586) · [4] [CV-VAE: A Compatible Video VAE for Latent Generative Video Models](https://doi.org/10.52202/079017-0409) · [5] [SimFlow: Simplified and End-to-End Training of Latent Normalizing Flows](https://doi.org/10.1007/978-3-032-37577-3_37) · [6] [Topographic VAEs learn Equivariant Capsules](https://doi.org/10.48550/arxiv.2109.01394) · [7] [Biological aspects and life-tables of the predatory mites, Amblyseius swirskii Athias-Henriot and Neoseiulus californicus (McGregor), reared on four types of food](https://doi.org/10.21608/ajesa.2023.348913)</sub>
+### What does the new AI research paper "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem" propose, and why does it matter?
 
-### What does the new AI research paper "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature" propose, and why does it matter?
+<sub>▲ 54 upvotes on Hugging Face Daily Papers</sub>
 
-<sub>▲ 14 upvotes on Hugging Face Daily Papers</sub>
+The search results do not contain a paper titled "Sage-Med-Harvest: Scaling Medical Agents with a Co-Evolving Component Ecosystem." The closest match is [1], which introduces Sage-Med-Preview, a 35B-parameter medical multimodal model that scales medical multimodal intelligence through progressive training curricula and achieves state-of-the-art performance on clinical benchmarks [1]. 
 
-The search results provided do not contain a paper titled "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature." No information about this specific work appears in the given results.
+If you are referring to a different paper, please provide the correct title or source. Based on the available results, I can summarize findings from related works: [3] describes HASP, a framework that upgrades LLM skills into executable program functions for agent-loop intervention; [7] reviews human-AI collaboration in complex medical decision-making, noting that binary logic AI struggles with nuanced clinical reasoning; and [4] analyzes ethical guideline representation in healthcare AI, finding fairness and accountability best represented while patient autonomy and sustainability are weakest [3][4][7].
 
-However, several related papers address multilingual repository generation and evaluation: [5]
-
-- **NL2Repo-Bench** [1] introduces a benchmark for long-horizon repository generation, showing that even strong agents achieve below 40% average test pass rates and rarely complete entire repositories correctly.
-- **CodeS** [2] proposes a framework for Natural Language to Code Repository generation using a multi-layer sketch approach, evaluating through automated benchmarking and manual feedback.
-- **RepoGenesis** [3] presents the first multilingual benchmark for end-to-end microservice generation, covering 106 repositories across 18 domains and 11 frameworks, with best systems achieving only 23.67% Pass@1 on Python and 21.45% on Java.
-- **DeNovoSWE** [6] introduces a large-scale dataset (4,818 instances) for whole-repository generation from documentation, improving BeyondSWE-Doc2Repo scores from 5.8% to 47.2% when fine-tuning Qwen3-30B-A3B.
-- **MindForge** [5] constructs training environments from repositories, fine-tuning Qwen3.6-27B to improve performance across multiple benchmarks including NL2Repo-Bench.
-
-These works collectively highlight that complete repository generation from natural language remains a significant challenge, with current systems struggling with architectural coherence, dependency management, and cross-file consistency [3].
-
-<sub>Sources: [1] [NL2Repo-Bench: Towards Long-Horizon Repository Generation Evaluation of Coding Agents](https://doi.org/10.48550/arxiv.2512.12730) · [2] [CodeS: Natural Language to Code Repository via Multi-Layer Sketch](https://doi.org/10.1145/3768577) · [3] [RepoGenesis: Benchmarking End-to-End Microservice Generation from Readme to Repository](https://doi.org/10.18653/v1/2026.acl-long.415) · [4] [From Repositories to Training Environments: Scaling Long-Horizon Coding Agents with Environment Evolution Loop](https://doi.org/10.48550/arxiv.2611.21152) · [5] [MindForge: Teaching Small Language Models Whole-Life-Cycle Software Engineering via Source-Free Program Synthesis](https://doi.org/10.48550/arxiv.2607.27146) · [6] [DeNovoSWE: Scaling Long-Horizon Environments for Generating Entire Repositories from Scratch](https://doi.org/10.48550/arxiv.2606.10728) · [7] [When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction](https://doi.org/10.48550/arxiv.2611.33893) · [8] [Toward Executable Repository-Level Code Generation via Environment Alignment](https://doi.org/10.48550/arxiv.2604.03622)</sub>
+<sub>Sources: [1] [Sage-Med: Scaling Medical Multimodal Intelligence](https://doi.org/10.48550/arxiv.2611.34575) · [2] [Challenges for AI in Healthcare Systems](https://doi.org/10.1007/978-3-031-73741-1_11) · [3] [Harnessing LLM Agents with Skill Programs](https://doi.org/10.18653/2026.emnlp-main.2086) · [4] [Gap analysis of AI ethical guidelines in the medical sector: a comprehensive review](https://doi.org/10.1007/s44163-026-02071-9) · [5] [Cautious optimism: public voices on medical AI and sociotechnical harm](https://doi.org/10.3389/fdgth.2025.1625747) · [6] [Harnessing generative artificial intelligence for teaching statistics in medical research: Strategies for accurate hypothesis testing](https://doi.org/10.1111/test.70019) · [7] [Evolving AI Integration in Complex Medical Decision-Making and Multidisciplinary Transplant Care: A Systematic Review of Human-AI Collaboration](https://doi.org/10.1007/s40472-026-00519-6) · [8] [Enhancing Student Engagement: Harnessing “AIED”’s Power in Hybrid Education—A Review Analysis](https://doi.org/10.3390/educsci13070632)</sub>
 
 ## Gadgets
 
@@ -70,59 +77,50 @@ These works collectively highlight that complete repository generation from natu
 
 <sub>👁 93,575 Wikipedia views yesterday</sub>
 
-Grand Theft Auto VI is a 2026 action-adventure game published by Rockstar Games and developed by Rockstar North in Edinburgh [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and become fugitives after a botched score [1]. Key facts include that Lucia is the first non-optional playable female protagonist in the series [5], and the game's world includes Vice City, a Miami-inspired location [1]. The game was extensively marketed over three to four years, with the first trailer releasing in December 2023 [2], and a 27-minute extended look trailer premiered on Netflix in August 2026 [3].
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][2]. It is the eighth main entry in the series and the sixteenth overall, set in the fictional US state of Leonida based on Florida [1]. The story follows Jason Duval and Lucia Caminos as they lead a life of crime, uncover a state-wide conspiracy, and become fugitives after a botched score [1]. The open world includes Leonida and a Miami-inspired Vice City, with gameplay focused on driving, shooting, and side activities [2]. Development began in 2014 after GTA V, with principal production starting after Red Dead Redemption 2 in 2018; Rockstar's teams had more than doubled by then [1]. The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience their journey [1]. In November 2026, GTA VI earned US$3.79 billion in day-one sales, making it one of the biggest entertainment launches ever [3]. It is also speculated to have influenced other 2026 releases, such as the addition of the Pirate Shop Token in Fortnite that November [4]. As of 2026, GTA V remains the closest competitor to Tetris and Minecraft in lifetime sales, with 235 million copies sold [5].
 
-<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Marketing of Grand Theft Auto VI](https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI) · [3] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [4] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [5] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [6] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [7] [Grand Theft Auto: The Trilogy – The Definitive Edition](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition) · [8] [Jack Thompson (activist)](https://en.wikipedia.org/wiki/Jack_Thompson_(activist))</sub>
+<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [3] [2026 in video games](https://en.wikipedia.org/wiki/2026_in_video_games) · [4] [Pirate Shop Token](https://en.wikipedia.org/wiki/Pirate_Shop_Token) · [5] [List of best-selling video games](https://en.wikipedia.org/wiki/List_of_best-selling_video_games) · [6] [List of video games listed among the best](https://en.wikipedia.org/wiki/List_of_video_games_listed_among_the_best) · [7] [List of best-selling video games in the United States by year](https://en.wikipedia.org/wiki/List_of_best-selling_video_games_in_the_United_States_by_year) · [8] [VanossGaming](https://en.wikipedia.org/wiki/VanossGaming)</sub>
 
 ## Big Tech & Startups
 
 ### Warren Buffett has died — what is this about and why does it matter?
 
-<sub>▲ 776 points on Hacker News · 288 comments</sub>
+<sub>▲ 1,768 points on Hacker News · 662 comments</sub>
 
-Warren Buffett, the legendary American investor and philanthropist, died on December 1, 2026, at age 96 [1]. His death marks the end of an era for global finance, as he was chairman and CEO of Berkshire Hathaway, the conglomerate he built into a $1 trillion powerhouse [3].
+Warren Buffett, the legendary investor and CEO of Berkshire Hathaway, died on December 1, 2026, at age 96 [1]. His death marks the end of an era in finance, as he was widely regarded as "the greatest investor of all time" [1].
 
-His passing matters for several reasons:
+His legacy matters for several reasons:
 
-*   **Business legacy:** Under his leadership from 1970 to 2025, Berkshire Hathaway achieved a compound annual growth rate of 19.7%, far outpacing the S&P 500's 10.5% [3]. Greg Abel succeeded him as CEO at the beginning of 2026 [3].
-*   **Philanthropy:** Buffett pledged to give away most of his fortune, but a recent announcement states he will end donations to the Gates Foundation after his death [2].
-*   **Family impact:** He is survived by children including Susan Alice Buffett, who focuses on childhood education and social justice through the Sherwood Foundation [8], and the Sunshine Lady Foundation, founded by his sister Doris [6].
+- **Investment influence**: For sixty years (1965–2025), Buffett guided Berkshire Hathaway to a 19.7% compound annual growth rate, far outperforming the S&P 500's 10.5% [3]. The company became the eighth-largest U.S [3]. public firm and first non-technology company to exceed $1 trillion in value [3].
 
-His estate planning and the future of his charitable giving will likely be closely watched by the investment and philanthropic communities.
+- **Philanthropy and the Gates Foundation**: Buffett pledged to donate most of his wealth to charity, specifically the Gates Foundation [7]. However, he announced he would end donations to the foundation after his death [2]. This decision stems from a tax paradox: the federal estate tax charitable deduction is unlimited, while the income tax deduction is capped [7]. Leaving wealth to charity avoids estate taxes, potentially undermining the estate tax base [7].
 
-<sub>Sources: [1] [Warren Buffett](https://en.wikipedia.org/wiki/Warren_Buffett) · [2] [Warren Buffett to end donations to the Gates Foundation after his death](https://www.abc.net.au/news/2024-06-29/warren-buffett-to-end-donations-to-gates-foundation-after-death/104039600) · [3] [Berkshire Hathaway](https://en.wikipedia.org/wiki/Berkshire_Hathaway) · [4] [Warren Buffett's Corporation: Reconnecting Owners and Managers](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1271725) · [5] [Why the Buffett-Gates Pledge Requires Limitation of the Estate Tax Charitable Deduction](https://doi.org/10.5744/ftr.2014.1607) · [6] [Doris Buffett](https://en.wikipedia.org/wiki/Doris_Buffett) · [7] [Warren Buffet: Oracle or Orangutan?](https://www.significancemagazine.com/business/119-warren-buffett-oracle-or-orang-utan) · [8] [Susan Alice Buffett](https://en.wikipedia.org/wiki/Susan_Alice_Buffett)</sub>
+- **Succession**: Greg Abel succeeded Buffett as CEO at the beginning of 2026, signaling a new chapter for Berkshire Hathaway [3].
 
-### Michael Caine has died — what is this about and why does it matter?
+- **Family**: His grandson, Howard Warren Buffett, continues his philanthropic work in public policy and global development [6].
 
-<sub>▲ 507 points on Hacker News · 160 comments</sub>
+- **Tax policy**: The "Buffett Rule," proposed by President Obama in 2011, advocates that millionaires and billionaires pay a minimum 30% tax rate, similar to middle-class families [5].
 
-Michael Caine, the legendary British actor born Maurice Joseph Micklewhite Jr [1]. on 14 March 1933, died on 1 December 2026 at age 93 [1]. His death was confirmed by a Hacker News story linking to The Independent's obituary [2]. He is remembered as a major figure in modern British culture, having appeared in over 130 films across seven decades and earning numerous accolades including two Academy Awards and a knighthood [1].
-
-His career highlights include breakthrough roles in 1960s British classics like *Zulu*, *The Italian Job*, and *The Ipcress File* [1][6]. He starred alongside Glenda Jackson in the 2023 biographical film *The Great Escaper*, his final film before retirement [4]. Caine was married to Shakira Caine until his death [5]. His distinctive Cockney accent and working-class persona made him an iconic figure in British cinema, and he remained one of the few actors nominated for Oscars across five different decades [1].
-
-Why it matters: Caine defined an era of British film, bridging the gap between working-class roots and international stardom [6]. His performances in films like *The Italian Job* [6] and *Alfie* [8] influenced generations of actors, and his longevity—spanning from the 1960s to his final role in 2023—reflects a rare staying power in the industry. He leaves behind a legacy as both a talented actor and a cultural icon of British identity.
-
-<sub>Sources: [1] [Michael Caine](https://en.wikipedia.org/wiki/Michael_Caine) · [2] [Michael Caine RIP](https://www.the-independent.com/arts-entertainment/films/news/michael-caine-death-age-cause-b2419560.html) · [3] [Michael Harris Caine](https://en.wikipedia.org/wiki/Michael_Harris_Caine) · [4] [The Great Escaper](https://en.wikipedia.org/wiki/The_Great_Escaper) · [5] [Shakira Caine](https://en.wikipedia.org/wiki/Shakira_Caine) · [6] [Ordinariness Sixties Style](https://doi.org/10.4324/9781003530268-10) · [7] [The Italian Job](https://en.wikipedia.org/wiki/The_Italian_Job) · [8] [What’s it all about, Alfie? Antisocial males in the early films of Sir Michael Caine: Figure 1](https://doi.org/10.1136/jmh.2003.000151)</sub>
+<sub>Sources: [1] [Warren Buffett](https://en.wikipedia.org/wiki/Warren_Buffett) · [2] [Warren Buffett to end donations to the Gates Foundation after his death](https://www.abc.net.au/news/2024-06-29/warren-buffett-to-end-donations-to-gates-foundation-after-death/104039600) · [3] [Berkshire Hathaway](https://en.wikipedia.org/wiki/Berkshire_Hathaway) · [4] [The Warren Buffett Project: A Qualitative Study on Warren Buffett](https://digitalcommons.usf.edu/etd/8457) · [5] [Buffett Rule](https://en.wikipedia.org/wiki/Buffett_Rule) · [6] [Howard Warren Buffett](https://en.wikipedia.org/wiki/Howard_Warren_Buffett) · [7] [Why the Buffett-Gates Pledge Requires Limitation of the Estate Tax Charitable Deduction](https://doi.org/10.5744/ftr.2014.1607) · [8] [WARREN BUFFETT, THE INTELLIGENT INVESTOR](https://webbut.unitbv.ro/index.php/Series_V/article/view/7025)</sub>
 
 ## Open Source
 
-### What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?
+### Amazon Ergo: A fast, cost-effective open-weights model — what is this about and why does it matter?
 
-<sub>★ 4,593 GitHub stars since 2026-11-25 · Assembly</sub>
+<sub>▲ 1,441 points on Hacker News · 582 comments</sub>
 
-llm.asm is an open-source project that achieves Qwen3-0.6B inference with a 12 KB binary, boots as a bare-metal OS in 22 KB, and includes a Mini-GPT trainer with a live Braille TUI in 32 KB, all written in pure x86-64 NASM assembly. It is getting attention for its extraordinary size efficiency and ability to run large language models directly on hardware without an operating system overhead [1][3].
+Amazon Ergo is Amazon's first open-weights foundation model, released on December 1, 2026 [1]. It is designed to be fast and cost-effective, offering an alternative to closed proprietary models while allowing enterprises to customize and deploy the model internally [1][2][3]. The model is now available on Amazon Bedrock, AWS's fully managed service for foundation models, making it easier for customers to integrate Ergo into their workflows with built-in security and scalability [3]. This move signals Amazon's commitment to the open-weight AI landscape, joining other tech companies that have recently released open models to foster innovation and competition [1][4].
 
-The project demonstrates that modern AI workloads can run on minimal bare-metal frameworks, challenging the assumption that virtualization or heavy OS layers are necessary for performance [6]. Its tiny footprint (under 32 KB) enables deployment on resource-constrained devices, making it relevant for embedded and edge computing use cases [1][3].
+Ergo matters because it democratizes access to advanced AI capabilities. By releasing the model weights openly, Amazon enables researchers and businesses to inspect, modify, and optimize the model for specific use cases without relying on expensive API access or facing vendor lock-in [1][5]. This is particularly relevant amid geopolitical tensions and potential regulatory crackdowns on AI technology, as open-weight models provide greater control and transparency for organizations concerned about data sovereignty and compliance [6]. Furthermore, Ergo's performance and efficiency make it a practical choice for enterprises looking to leverage cutting-edge AI while managing costs [1].
 
-The achievement is technically significant because it combines three capabilities—LLM inference, bare-metal booting, and a training pipeline—into a single assembly-language implementation, which is rare in the current landscape dominated by C/C++ toolchains and OS-dependent runtimes [1][3][6].
+Key points about Amazon Ergo:
+- **First open-weight model from Amazon**: Marks the company's entry into open-model release [2][3].
+- **Available on Amazon Bedrock**: Integrated into AWS's model library for easy deployment [3].
+- **Fast and cost-effective**: Positioned as a high-performance, low-cost alternative [1].
+- **Open-weights**: Allows for customization, fine-tuning, and self-hosting [1][2].
+- **Released December 2026**: Part of a recent wave of open-model announcements [1][2].
 
-Key technical aspects include:
-- 12 KB inference binary for Qwen3-0.6B using NASM assembly optimization
-- 22 KB bare-metal OS boot capability
-- 32 KB Mini-GPT trainer with Braille TUI interface
-- Pure x86-64 NASM assembly without dependencies [1][3][6]
+The release of Ergo reflects a broader industry shift toward openness in AI, balancing the need for innovation with concerns about safety, cost, and geopolitical risk [6][8].
 
-The project represents a new direction in systems programming where the goal is not just functionality but maximal efficiency in both code size and hardware utilization [1][3][6].
-
-<sub>Sources: [1] [BareMichael: A Minimalistic Bare-metal Framework for the Intel SCC](https://hal.science/hal-00719038) · [2] [Comparison of bootloaders](https://en.wikipedia.org/wiki/Comparison_of_bootloaders) · [3] [Efficient Implementation of the bare-metal hypervisor MetalSVM for the SCC](https://doi.org/10.13140/2.1.3615.5205) · [4] [List of Linux distributions](https://en.wikipedia.org/wiki/List_of_Linux_distributions) · [5] [Bringing Virtualization to the x86 Architecture with the Original VMware Workstation](https://doi.org/10.1145/2382553.2382554) · [6] [Live Migration in Bare-Metal Clouds](https://doi.org/10.1109/tcc.2018.2848981) · [7] [Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows) · [8] [Improving Agility and Elasticity in Bare-metal Clouds](https://doi.org/10.1145/2694344.2694349)</sub>
+<sub>Sources: [1] [Amazon Ergo: A fast, cost-effective open-weights model](https://www.aboutamazon.com/amazon-ergo) · [2] [Amazon releases its first open-weight model, Ergo](https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/) · [3] [Amazon Ergo open weight foundation model is now available on Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/) · [4] [AWS Reveals Open-Weight Model Ergo](https://huggingface.co/Amazon-FMR/Ergo) · [5] [Amazon Ergo](https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/) · [6] [Amazon releases open-weight AI model as potential China crackdown looms](https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html) · [7] [ERGo: Energy-Efficient Hybrid Graph Neural Network Training on Processing-in-Memory Architectures](https://doi.org/10.1145/3760402) · [8] [Dubito Ergo Sum: Exploring AI Ethics](https://doi.org/10.24251/hicss.2024.671)</sub>
 
