@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02 09:04 UTC",
+  "date": "2026-12-02 15:47 UTC",
   "key_present": true,
   "results": [
     {
@@ -25,7 +25,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 17.1s, keys=['artifacts'], finish=SUCCESS, 93 KB"
+      "detail": "HTTP 200 in 4.3s, keys=['artifacts'], finish=SUCCESS, 70 KB"
     },
     {
       "check": "research:openalex",
@@ -34,8 +34,8 @@
     },
     {
       "check": "source:arxiv",
-      "ok": false,
-      "detail": "HTTPStatusError: Client error '403 Forbidden' for url 'https://export.arxiv.org/api/query?search_query=all%3Aretrieval+AND+all%3Aaugmented+AND+all%3Ageneration&start=0&max_results=3&sortBy=relevance'\nFor more information check: https://d"
+      "ok": true,
+      "detail": "3 papers"
     },
     {
       "check": "factcheck:judge",

@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "Cryptopocalypse",
-      "points": 592,
-      "comments": 316,
+      "points": 707,
+      "comments": 383,
       "link": "https://www.argmin.net/p/cryptopocalypse",
       "discussion": "https://news.ycombinator.com/item?id=50716305",
       "question": "Cryptopocalypse — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 592 points on Hacker News · 316 comments",
+      "signal": "▲ 707 points on Hacker News · 383 comments",
       "result": {
         "question": "Cryptopocalypse — what is this about and why does it matter?",
         "focus": "all",
@@ -23,11 +23,11 @@
           "what is cryptopocalypse",
           "why does cryptopocalypse matter"
         ],
-        "answer": "Cryptopocalypse refers to the theoretical scenario where sufficiently powerful quantum computers break current public-key cryptography, rendering widely used encryption insecure. It matters because most internet security, digital signatures, and blockchain systems rely on mathematical problems (like integer factorization and discrete logarithms) that quantum algorithms such as Shor's can solve efficiently, potentially exposing encrypted data and enabling fraud.\n\nKey points from the search results:\n\n- **Quantum threat to cryptography**: Shor's algorithm can break elliptic-curve signatures used in blockchain and other systems [3]. NIST is standardizing post-quantum cryptography (PQC) as a replacement [5].\n- **Hybrid approaches**: Combining classical and post-quantum crypto is the consensus transition strategy; hybrid key-encapsulation combiners have mature security proofs, but hybrid signature combiners lag behind, with only one scheme having a machine-checked proof [3].\n- **Election security**: Quantum computers could undermine the \"complexity shield\" that makes voting systems intractable to manipulate, raising concerns about election integrity in the post-quantum era [4].\n- **Current status**: NISQ devices are emerging, but fault-tolerant quantum computers capable of breaking cryptography are not yet available [5].\n\nCryptopocalypse drives the urgent migration to post-quantum and hybrid cryptographic standards to preserve data confidentiality, integrity, and trust in digital systems.",
+        "answer": "Cryptopocalypse refers to the theoretical scenario where sufficiently powerful quantum computers break current public-key cryptography, rendering widely used encryption like RSA and ECDSA obsolete. It matters because blockchain transactions, secure web browsing, and government communications rely on these cryptosystems, which Shor's algorithm could compromise once fault-tolerant quantum hardware matures [5][3].\n\nHybrid classical-post-quantum cryptography is the primary defense strategy, combining classical and post-quantum primitives so security survives the failure of either [3]. However, a systematic review of hybrid constructions reveals a significant gap: while hybrid key-encapsulation combiners have mature security proofs, hybrid signature schemes lag behind, with only one scheme possessing a machine-checked EUF-CMA proof and many blockchain-facing proposals lacking stated security notions [3]. This asymmetry means blockchain systems—permanent and public ledgers—are especially vulnerable if post-quantum transitions are not rigorously proven [3].\n\nThe timeline for Cryptopocalypse depends on quantum hardware progress. NISQ devices are advancing, but fault-tolerant quantum computers capable of breaking RSA remain years away [5]. Nonetheless, the complexity shield protecting voting systems and other democratic infrastructure from computational attacks may not hold against quantum adversaries, necessitating post-quantum election security research [4]. Organizations should prioritize migrating to hybrid, NIST-approved post-quantum algorithms before quantum adversaries can exploit the current cryptographic gap [3][5].",
         "followups": [
-          "What is post-quantum cryptography?",
-          "When is this a real risk?",
-          "How can I prepare now?"
+          "What are post-quantum cryptography options?",
+          "How soon could this happen?",
+          "What is a hybrid scheme?"
         ],
         "sources": [
           {
@@ -149,33 +149,31 @@
             "n": 6
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 403"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.43068151700001067,
-          "search": 0.8589402709999945,
-          "rank": 3.4982415300000014,
+          "plan": 0.5059035290000011,
+          "search": 0.3634657699999977,
+          "rank": 1.9483900789999993,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.787891500000001,
-          "total": 7.702947461000008
+          "retrieve": 2.817792848999993,
+          "total": 6.254751961000004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 9,
-        "citation_coverage": 0.5555555555555556,
+        "citation_coverage": 0.7777777777777778,
         "citation_validity": 1.0,
-        "faithfulness": 0.8
+        "faithfulness": 0.5714285714285714
       }
     },
     {
       "kind": "github",
       "topic": "alesha-pro/llm.asm",
       "context": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
-      "stars": 4662,
+      "stars": 4751,
       "language": "Assembly",
       "created": "2026-11-25",
       "link": "https://github.com/alesha-pro/llm.asm",
@@ -183,7 +181,7 @@
       "focus": "all",
       "category": "chips",
       "category_by": "nvidia",
-      "signal": "★ 4,662 GitHub stars since 2026-11-25 · Assembly",
+      "signal": "★ 4,751 GitHub stars since 2026-11-25 · Assembly",
       "result": {
         "question": "What is the new open-source project llm.asm (Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.), and why is it getting attention?",
         "focus": "all",
@@ -193,11 +191,11 @@
           "Qwen3-0.6B inference NASM assembly",
           "bare-metal bootable OS x86-64"
         ],
-        "answer": "llm.asm is a new open-source project that demonstrates extremely small, bare-metal x86-64 assembly programs. It gains attention for achieving Qwen3-0.6B inference in 12 KB, a bootable OS in 22 KB, and a Mini-GPT trainer with a Braille TUI in 32 KB, all in 100% pure NASM assembly [2]. This showcases the feasibility of running complex AI workloads and system software within extremely tight size constraints without an operating system.\n\nThe project's significance lies in its minimalism and direct hardware access. By using pure assembly, the binaries avoid the overhead of higher-level runtimes, enabling deployment on resource-constrained or legacy hardware. The inclusion of a from-scratch Mini-GPT trainer with a live Braille TUI further expands its utility for embedded and assistive technologies.\n\nKey highlights of llm.asm include:\n- **Qwen3-0.6B inference**: Running a 600-million-parameter model in just 12 KB of assembly code.\n- **Bare-metal bootable OS**: A functional operating system kernel that fits within 22 KB.\n- **Mini-GPT trainer**: A training framework with a Braille text-user interface, totaling 32 KB.\n- **Pure NASM assembly**: No dependencies on C libraries or external runtimes, ensuring maximum portability and minimal footprint.\n\nThe attention surrounding llm.asm reflects a growing interest in \"demoscene-style\" programming and the pursuit of extreme software efficiency, where the goal is to accomplish significant tasks with minimal code.",
+        "answer": "llm.asm is an open-source project that achieves Qwen3-0.6B inference with a 12 KB binary, a bare-metal bootable OS with a 22 KB footprint, and a from-scratch Mini-GPT trainer with live Braille TUI at 32 KB, all in 100% pure x86-64 NASM assembly. It is getting attention because it demonstrates extreme size optimization for AI workloads on minimal hardware [2].\n\nThe project's core components include Qwen3-0.6B inference running in just 12 KB, a bootable OS kernel of 22 KB, and a Mini-GPT trainer at 32 KB, all implemented in pure x86-64 NASM assembly without external dependencies [2]. This achievement is notable because it pushes the boundaries of what is possible with assembly-level optimization for AI models, enabling operation on hardware with severe resource constraints.\n\nThe attention surrounding llm.asm stems from its demonstration that large language model inference can be achieved at kilobyte-scale sizes, which contrasts sharply with typical AI implementations that require megabytes or gigabytes of code. The project's from-scratch approach, using only NASM assembly, represents a significant technical accomplishment in software optimization.\n\nThe project is open-source and hosted on GitHub, making it accessible for others to study, modify, and build upon [2]. This openness has likely contributed to its visibility and the interest it has generated within the developer community.\n\nThe achievement is particularly relevant for embedded systems, edge computing, and scenarios where computational resources are extremely limited but AI capabilities are still desired. By reducing the binary size to such extremes, llm.asm opens possibilities for AI deployment in environments previously considered infeasible.",
         "followups": [
-          "How small is the total footprint?",
+          "How can I try llm.asm?",
           "What hardware can run this?",
-          "Where can I find the code?"
+          "What are the limitations?"
         ],
         "sources": [
           {
@@ -346,24 +344,22 @@
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 403"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.6602476330000115,
-          "search": 0.7452083229999857,
-          "rank": 4.295676122999993,
+          "plan": 0.8000119670000032,
+          "search": 0.34675182200000165,
+          "rank": 1.924752538000007,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.701187221999987,
-          "total": 10.211417221999994
+          "retrieve": 3.0715744749999914,
+          "total": 8.900771706
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.08333333333333333,
+        "sentences": 10,
+        "citation_coverage": 0.3,
         "citation_validity": 1.0,
         "faithfulness": 0.0
       }
@@ -372,7 +368,7 @@
       "kind": "github",
       "topic": "nexu-io/opengame",
       "context": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
-      "stars": 4733,
+      "stars": 4848,
       "language": "TypeScript",
       "created": "2026-11-25",
       "link": "https://github.com/nexu-io/opengame",
@@ -380,7 +376,7 @@
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 4,733 GitHub stars since 2026-11-25 · TypeScript",
+      "signal": "★ 4,848 GitHub stars since 2026-11-25 · TypeScript",
       "result": {
         "question": "What is the new open-source project opengame (The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. P), and why is it getting attention?",
         "focus": "all",
@@ -389,11 +385,11 @@
           "opengame Super Game Agent project",
           "opengame AI game development attention"
         ],
-        "answer": "The open-source project \"opengame\" (The Super Game Agent) is a platform that lets users ship their first $100K game with AI using Unity and Unreal, supporting 20+ coding agents like Claude Code, Codex, and DeepSeek, and provides 100+ viral games to remix. It is getting attention because it aggregates multiple AI coding agents and a large library of remixable game assets, lowering the barrier to AI-assisted game development.",
+        "answer": "The open-source project \"opengame\" (The Super Game Agent) is gaining attention as a platform that enables users to ship their first $100K game using AI, supporting Unity and Unreal with 20+ coding agents like Claude Code, Codex, and DeepSeek, along with 100+ viral games available for remixing. It distinguishes itself by providing a curated library of remixable game assets and supporting multiple leading coding agents, lowering the barrier for developers to iterate on proven game concepts. The system's focus on viral game remixing combined with support for major game engines and diverse AI coding agents makes it notable in the current wave of AI-driven game development tools [1].",
         "followups": [
           "How can I start with opengame?",
-          "Which AI agents are best to use?",
-          "Where can I find the viral games?"
+          "Which AI agents are best for beginners?",
+          "Where can I find the 100+ viral games?"
         ],
         "sources": [
           {
@@ -574,39 +570,37 @@
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 403"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.37860186800000406,
-          "search": 0.41689759999999865,
-          "rank": 2.452490147999981,
+          "plan": 0.4643159069999996,
+          "search": 0.356744324999994,
+          "rank": 0.5830310910000094,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.2480330469999785,
-          "total": 5.319240128999979
+          "retrieve": 1.404138463999999,
+          "total": 3.9889834829999984
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "sentences": 3,
+        "citation_coverage": 0.3333333333333333,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "paper",
       "topic": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
-      "upvotes": 84,
+      "upvotes": 133,
       "context": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great",
       "link": "https://huggingface.co/papers/2612.02442",
       "question": "What does the new AI research paper \"Freehand: The Bitter Lesson Comes to Agent Harnesses\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 84 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 133 upvotes on Hugging Face Daily Papers",
       "result": {
         "question": "What does the new AI research paper \"Freehand: The Bitter Lesson Comes to Agent Harnesses\" propose, and why does it matter?",
         "focus": "academic",
@@ -616,11 +610,11 @@
           "Freehand AI research paper proposal",
           "significance of Freehand paper"
         ],
-        "answer": "The search results do not contain a paper titled \"Freehand: The Bitter Lesson Comes to Agent Harnesses.\" None of the provided results [1]–[8] match this title or discuss this specific topic. \n\nBased on the available results, freehand sketching research covers diverse areas such as grasp detection [1], 3D shape reconstruction [2], vehicle design roles [3], recognition accuracy [4], topology optimization [5], cerebral activity benefits [6], architectural expression [7], and VR interaction [8]. If you have a different question or need information from these specific papers, I can help with those.",
+        "answer": "The search results do not contain a paper titled \"Freehand: The Bitter Lesson Comes to Agent Harnesses.\" None of the provided results [1]–[8] match this title or discuss this specific topic. The available papers cover grasp detection from sketches, 3D shape reconstruction, freehand sketch recognition, topology optimization, neuroscience of drawing, architectural expression, and sketch-to-image translation. If you have a different question or need information from these existing papers, I can help with those.",
         "followups": [
-          "What is freehand sketching research about?",
-          "Can you summarize the provided papers?",
-          "Which paper covers grasp detection?"
+          "What papers are available?",
+          "Can you summarize the listed topics?",
+          "Do you have other AI papers?"
         ],
         "sources": [
           {
@@ -763,262 +757,147 @@
             "n": 7
           },
           {
-            "title": "Understanding freehand gestures: a study of freehand gestural interaction for immersive VR shopping applications",
-            "url": "https://doi.org/10.1186/s13673-019-0204-7",
-            "source": "openalex",
-            "snippet": "Unlike retail stores, in which the user is forced to be physically present and active during restricted opening hours, online shops may be more convenient, functional and efficient. However, traditional online shops often have a narrow bandwidth for product visualizations and int",
-            "published": "2019",
+            "title": "d-Sketch: Improving Visual Fidelity of Sketch-to-Image Translation with Pretrained Latent Diffusion Models without Retraining",
+            "url": "https://arxiv.org/abs/2502.14007v1",
+            "source": "arxiv",
+            "snippet": "Structural guidance in an image-to-image translation allows intricate control over the shapes of synthesized images. Generating high-quality realistic images from user-specified rough hand-drawn sketches is one such task that aims to impose a structural constraint on the conditio",
+            "published": "2025-02-19",
             "authors": [
-              "Huiyue Wu",
-              "Weizhou Luo",
-              "Neng Pan",
-              "Shenghuan Nan",
-              "Yanyi Deng",
-              "Shengqian Fu"
+              "Prasun Roy",
+              "Saumik Bhattacharya",
+              "Subhankar Ghosh",
+              "Umapada Pal",
+              "Michael Blumenstein"
             ],
             "extra": {
-              "cited_by": 67,
-              "venue": "Human-centric Computing and Information Sciences",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "8fdb32df878e",
-            "domain": "doi.org",
+            "id": "34540ee8b318",
+            "domain": "arxiv.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 403"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.5122374670000056,
-          "search": 0.3619772899999987,
-          "rank": 3.1710332719999883,
+          "plan": 0.5489169239999967,
+          "search": 0.39497334899999714,
+          "rank": 3.2116079450000115,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.045313190999991,
-          "total": 12.434187331000004
+          "retrieve": 4.155598017000003,
+          "total": 5.801057211
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 3,
-        "citation_coverage": 0.6666666666666666,
+        "citation_coverage": 0.3333333333333333,
         "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 0.0
       }
     },
     {
       "kind": "paper",
-      "topic": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
-      "upvotes": 54,
-      "context": "Artificial intelligence (AI) co-scientists and co-clinicians are rapidly advancing across biomedical research and clinical care. However, scaling such agents to diverse medical tasks is hindered by manual harness configu",
-      "link": "https://huggingface.co/papers/2612.02356",
-      "question": "What does the new AI research paper \"Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem\" propose, and why does it matter?",
+      "topic": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+      "upvotes": 61,
+      "context": "Evaluating open-ended outputs requires task-dependent judgments across multiple aspects of quality that must be balanced in context. Existing proxy metrics and model-based evaluators do not consistently align with human",
+      "link": "https://huggingface.co/papers/2612.02431",
+      "question": "What does the new AI research paper \"EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 54 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 61 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "Sage-Med-Harness research paper proposal",
-          "Sage-Med-Harness significance in medical AI"
+          "EvalOpt AI research paper proposal",
+          "EvalOpt open-ended tasks human feedback",
+          "significance of EvalOpt paper"
         ],
-        "answer": "The search results do not contain a paper titled \"Sage-Med-Harvest: Scaling Medical Agents with a Co-Evolving Component Ecosystem.\" The closest match is [1], which introduces Sage-Med-Preview, a 35B-parameter medical multimodal model that scales medical multimodal intelligence through progressive training curricula and achieves state-of-the-art performance on clinical benchmarks [1]. \n\nIf you are referring to a different paper, please provide the correct title or source. Based on the available results, I can summarize findings from related works: [3] describes HASP, a framework that upgrades LLM skills into executable program functions for agent-loop intervention; [7] reviews human-AI collaboration in complex medical decision-making, noting that binary logic AI struggles with nuanced clinical reasoning; and [4] analyzes ethical guideline representation in healthcare AI, finding fairness and accountability best represented while patient autonomy and sustainability are weakest [3][4][7].",
+        "answer": "EvalOpt proposes a framework that evolves evaluators for open-ended tasks from human feedback while keeping base-model weights fixed [1]. It matters because existing proxy metrics and model-based evaluators do not consistently align with human preferences, and converting human judgments into effective evaluation procedures remains difficult [1].",
         "followups": [
-          "What is Sage-Med-Preview?",
-          "What are its key achievements?",
-          "How does it compare to other models?"
+          "How does EvalOpt evolve evaluators?",
+          "What are the limitations of proxy metrics?",
+          "Can you find the paper link?"
         ],
         "sources": [
           {
-            "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
-            "url": "https://doi.org/10.48550/arxiv.2611.34575",
-            "source": "openalex",
-            "snippet": "Establishing effective scaling laws for medical multimodal large language models (MLLMs) remains a persistent and fundamental challenge. Our systematic evaluation shows that existing medical MLLMs tend to underperform frontier general-purpose MLLMs across a range of medical tasks",
-            "published": "2026",
+            "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+            "url": "https://arxiv.org/abs/2612.02431v1",
+            "source": "arxiv",
+            "snippet": "Evaluating open-ended outputs requires task-dependent judgments across multiple aspects of quality that must be balanced in context. Existing proxy metrics and model-based evaluators do not consistently align with human preferences. Although humans can often identify the better o",
+            "published": "2026-12-01",
             "authors": [
-              "Med Team",
-              "Ming Hu",
-              "Cheng Tang",
-              "Wei Li",
-              "Rongbin Li",
-              "Feilong Tang"
+              "Muzhao Tian",
+              "Anzhe Cheng",
+              "Zezi Zeng",
+              "Yifan Yang",
+              "Yan Li",
+              "Xin Gao"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "ab1991df85a9",
-            "domain": "doi.org",
+            "id": "299706133de8",
+            "domain": "arxiv.org",
             "n": 1
           },
           {
-            "title": "Challenges for AI in Healthcare Systems",
-            "url": "https://doi.org/10.1007/978-3-031-73741-1_11",
+            "title": "Applying Linear Regression and Neural Network Meta-Models for Evolutionary Algorithm Based Simulation Optimization",
+            "url": "http://www.lib.ncsu.edu/resolver/1840.16/500",
             "source": "openalex",
-            "snippet": "This paper overviews the challenges of using artificial intelligence (AI) methods when building healthcare systems, as discussed at the AIsola Conference in 2023. It focuses on the topics (i) medical data, (ii) decision support, (iii) software engineering for AI-based health syst",
-            "published": "2024",
+            "snippet": "North Carolina State University Theses Textile Engineering, Chemistry and Science.;North Carolina State University Theses Textile Engineering, Chemistry and Science.",
+            "published": "2009",
             "authors": [
-              "Markus Bertl",
-              "Yngve Lamo",
-              "Martin Leucker",
-              "Tiziana Margaria",
-              "Esfandiar Mohammadi",
-              "Suresh Kumar Mukhiya"
+              "Michael David Propst"
             ],
             "extra": {
-              "cited_by": 24,
-              "venue": "Lecture notes in computer science",
+              "cited_by": 1,
+              "venue": "NCSU Libraries Repository (North Carolina State University Libraries)",
               "license": "CC0 metadata"
             },
-            "id": "2008a0edecc7",
-            "domain": "doi.org",
+            "id": "f0c444887c04",
+            "domain": "lib.ncsu.edu",
             "n": 2
           },
           {
-            "title": "Harnessing LLM Agents with Skill Programs",
-            "url": "https://doi.org/10.18653/2026.emnlp-main.2086",
+            "title": "Multivariate analysis and reverse engineering of signal transduction pathways",
+            "url": "https://doi.org/10.14288/1.0080050",
             "source": "openalex",
-            "snippet": "Equipping LLM agents with reusable skills derived from past experience has become a popular and successful approach for tackling complex and long-horizon tasks. However, such lessons are often encoded as textual guidance that remains largely advisory, lacking explicit mechanisms ",
-            "published": "2026",
+            "snippet": "This thesis presents mathematical and computational approaches to studying signal transduction pathways. The biology.of cellular signalling is introduced, highlighting the importance of signalling pathways in regulating the processes of cell division and proliferation. A brief hi",
+            "published": "2009",
             "authors": [
-              "Hongjun Liu",
-              "Yifei Ming",
-              "Shafiq Joty",
-              "Chen Zhao"
+              "Amy Norris"
             ],
             "extra": {
-              "cited_by": 16,
-              "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+              "cited_by": 1,
+              "venue": "cIRcle (University of British Columbia)",
               "license": "CC0 metadata"
             },
-            "id": "0f128ef86e2e",
+            "id": "6a3ebfa2b2f4",
             "domain": "doi.org",
             "n": 3
-          },
-          {
-            "title": "Gap analysis of AI ethical guidelines in the medical sector: a comprehensive review",
-            "url": "https://doi.org/10.1007/s44163-026-02071-9",
-            "source": "openalex",
-            "snippet": "Ethical principles are essential to the responsible development and deployment of artificial intelligence (AI) in healthcare. This study examines the explicit lexical representation of predefined ethical themes in a selected corpus of 73 healthcare-AI publications. A nine-theme e",
-            "published": "2026",
-            "authors": [
-              "Abduladhim Ashtaiwi"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Discover Artificial Intelligence",
-              "license": "CC0 metadata"
-            },
-            "id": "4a33bd78dcfa",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Cautious optimism: public voices on medical AI and sociotechnical harm",
-            "url": "https://doi.org/10.3389/fdgth.2025.1625747",
-            "source": "openalex",
-            "snippet": "Background: Medical-purpose software and Artificial Intelligence (\"AI\")-enabled technologies (\"medical AI\") raise important social, ethical, cultural, and regulatory challenges. To elucidate these important challenges, we present the findings of a qualitative study undertaken to ",
-            "published": "2025",
-            "authors": [
-              "Beverley Townsend",
-              "Joanna Hodge",
-              "Hannah Richardson",
-              "Radu Călinescu",
-              "TT Arvind"
-            ],
-            "extra": {
-              "cited_by": 11,
-              "venue": "Frontiers in Digital Health",
-              "license": "CC0 metadata"
-            },
-            "id": "7d303762b46c",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Harnessing generative artificial intelligence for teaching statistics in medical research: Strategies for accurate hypothesis testing",
-            "url": "https://doi.org/10.1111/test.70019",
-            "source": "openalex",
-            "snippet": "Generative artificial intelligence (AI) is reshaping the way statistics is taught and applied in medical research. This paper explores the use of AI tools, with a focus on Julius AI, to support hypothesis testing and statistical reasoning among medical students and researchers. U",
-            "published": "2025",
-            "authors": [
-              "Sifiso Vilakati"
-            ],
-            "extra": {
-              "cited_by": 6,
-              "venue": "Teaching Statistics",
-              "license": "CC0 metadata"
-            },
-            "id": "893e78399499",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Evolving AI Integration in Complex Medical Decision-Making and Multidisciplinary Transplant Care: A Systematic Review of Human-AI Collaboration",
-            "url": "https://doi.org/10.1007/s40472-026-00519-6",
-            "source": "openalex",
-            "snippet": "Purpose of Review Artificial intelligence (AI) in healthcare has evolved dramatically from early expert systems, which were initially considered replacements for clinical judgment, to today’s collaborative frameworks that aim to augment physician decision-making. This evolution i",
-            "published": "2026",
-            "authors": [
-              "Rachel Dzieran",
-              "Cihan H. Dağli",
-              "Robert J. Marley"
-            ],
-            "extra": {
-              "cited_by": 2,
-              "venue": "Current Transplantation Reports",
-              "license": "CC0 metadata"
-            },
-            "id": "e0c780032185",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Enhancing Student Engagement: Harnessing “AIED”’s Power in Hybrid Education—A Review Analysis",
-            "url": "https://doi.org/10.3390/educsci13070632",
-            "source": "openalex",
-            "snippet": "Hybrid learning is a complex combination of face-to-face and online learning. This model combines the use of multimedia materials with traditional classroom work. Virtual hybrid learning is employed alongside face-to-face methods. That aims to investigate using Artificial Intelli",
-            "published": "2023",
-            "authors": [
-              "Amjad Almusaed",
-              "Asaad Almssad",
-              "İbrahim Yitmen",
-              "Raad Z. Homod"
-            ],
-            "extra": {
-              "cited_by": 447,
-              "venue": "Education Sciences",
-              "license": "CC0 metadata"
-            },
-            "id": "fb52da063d52",
-            "domain": "doi.org",
-            "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 403"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.5016123830000083,
-          "search": 0.36596017900001243,
-          "rank": 4.797486002999989,
+          "plan": 0.5949408050000073,
+          "search": 0.3654379909999932,
+          "rank": 1.2510602939999984,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.665102988000001,
-          "total": 8.158887163000003
+          "retrieve": 2.2114567160000007,
+          "total": 4.960373187000002
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.6666666666666666,
+        "sentences": 2,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1042,10 +921,10 @@
           "Grand Theft Auto VI overview",
           "GTA VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][2]. It is the eighth main entry in the series and the sixteenth overall, set in the fictional US state of Leonida based on Florida [1]. The story follows Jason Duval and Lucia Caminos as they lead a life of crime, uncover a state-wide conspiracy, and become fugitives after a botched score [1]. The open world includes Leonida and a Miami-inspired Vice City, with gameplay focused on driving, shooting, and side activities [2]. Development began in 2014 after GTA V, with principal production starting after Red Dead Redemption 2 in 2018; Rockstar's teams had more than doubled by then [1]. The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience their journey [1]. In November 2026, GTA VI earned US$3.79 billion in day-one sales, making it one of the biggest entertainment launches ever [3]. It is also speculated to have influenced other 2026 releases, such as the addition of the Pirate Shop Token in Fortnite that November [4]. As of 2026, GTA V remains the closest competitor to Tetris and Minecraft in lifetime sales, with 235 million copies sold [5].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][3]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), the story follows Jason Duval and Lucia Caminos as they lead a life of crime and become fugitives after a botched score [1]. The open world includes Leonida and a Miami-inspired Vice City, and the protagonists' dynamic is inspired by Bonnie and Clyde [1]. The game earned US$3.79 billion in day-one sales in November 2026, thirteen years after the previous entry [3].",
         "followups": [
-          "When is GTA VI expected to release?",
-          "Where is Leonida based?",
+          "When is GTA VI releasing?",
+          "Where is Leonida located?",
           "Who are the main characters?"
         ],
         "sources": [
@@ -1098,7 +977,7 @@
             "title": "Pirate Shop Token",
             "url": "https://en.wikipedia.org/wiki/Pirate_Shop_Token",
             "source": "wikipedia",
-            "snippet": "The Pirate Shop Token, also known as just the Pirate Token, is an item in the 2017 online video game Fortnite. It was added to the game on November 1, 2026, as part of the game's \"Treasure Hunters\" season. The item, upon activation, allows the player to receive free items from Fo",
+            "snippet": "The Pirate Shop Token, also known simply as the Pirate Token, is an item in the 2017 online video game Fortnite. It was added to the game on November 1, 2026, as part of the game's \"Treasure Hunters\" mini-season during Chapter 7. The item, upon activation, allows the player to re",
             "published": null,
             "authors": [],
             "extra": {
@@ -1172,19 +1051,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3976462869999864,
-          "search": 0.28577995300000225,
-          "rank": 4.6112165700000105,
+          "plan": 0.3236407069999956,
+          "search": 0.2561217880000015,
+          "rank": 1.4667352800000089,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.294683316000004,
-          "total": 12.353071408999995
+          "retrieve": 2.0465404989999882,
+          "total": 3.9334650969999956
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 9,
+        "sentences": 5,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1192,207 +1071,26 @@
     },
     {
       "kind": "hackernews",
-      "topic": "Warren Buffett has died",
-      "points": 1768,
-      "comments": 662,
-      "link": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
-      "discussion": "https://news.ycombinator.com/item?id=50722317",
-      "question": "Warren Buffett has died — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "bigtech",
-      "category_by": "nvidia",
-      "signal": "▲ 1,768 points on Hacker News · 662 comments",
-      "result": {
-        "question": "Warren Buffett has died — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Warren Buffett death news",
-          "Warren Buffett impact"
-        ],
-        "answer": "Warren Buffett, the legendary investor and CEO of Berkshire Hathaway, died on December 1, 2026, at age 96 [1]. His death marks the end of an era in finance, as he was widely regarded as \"the greatest investor of all time\" [1].\n\nHis legacy matters for several reasons:\n\n- **Investment influence**: For sixty years (1965–2025), Buffett guided Berkshire Hathaway to a 19.7% compound annual growth rate, far outperforming the S&P 500's 10.5% [3]. The company became the eighth-largest U.S [3]. public firm and first non-technology company to exceed $1 trillion in value [3].\n\n- **Philanthropy and the Gates Foundation**: Buffett pledged to donate most of his wealth to charity, specifically the Gates Foundation [7]. However, he announced he would end donations to the foundation after his death [2]. This decision stems from a tax paradox: the federal estate tax charitable deduction is unlimited, while the income tax deduction is capped [7]. Leaving wealth to charity avoids estate taxes, potentially undermining the estate tax base [7].\n\n- **Succession**: Greg Abel succeeded Buffett as CEO at the beginning of 2026, signaling a new chapter for Berkshire Hathaway [3].\n\n- **Family**: His grandson, Howard Warren Buffett, continues his philanthropic work in public policy and global development [6].\n\n- **Tax policy**: The \"Buffett Rule,\" proposed by President Obama in 2011, advocates that millionaires and billionaires pay a minimum 30% tax rate, similar to middle-class families [5].",
-        "followups": [
-          "Who is leading Berkshire Hathaway now?",
-          "What is his investment philosophy?",
-          "How will his wealth be distributed?"
-        ],
-        "sources": [
-          {
-            "title": "Warren Buffett",
-            "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
-            "source": "wikipedia",
-            "snippet": "Warren Edward Buffett ( BUFF-it; August 30, 1930 – December 1, 2026) was an American investor and philanthropist who was the chairman and CEO of the conglomerate holding company Berkshire Hathaway. As a result of his success, Buffett was dubbed \"the greatest investor of all time\"",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "4bb2bb6dcecd",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "Warren Buffett to end donations to the Gates Foundation after his death",
-            "url": "https://www.abc.net.au/news/2024-06-29/warren-buffett-to-end-donations-to-gates-foundation-after-death/104039600",
-            "source": "hackernews",
-            "snippet": "Warren Buffett to end donations to the Gates Foundation after his death",
-            "published": "2024-06-29",
-            "authors": [
-              "defrost"
-            ],
-            "extra": {
-              "points": 2,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=40827641"
-            },
-            "id": "014b5cde682f",
-            "domain": "abc.net.au",
-            "n": 2
-          },
-          {
-            "title": "Berkshire Hathaway",
-            "url": "https://en.wikipedia.org/wiki/Berkshire_Hathaway",
-            "source": "wikipedia",
-            "snippet": "Berkshire Hathaway Inc. () is an American multinational conglomerate holding company headquartered in Omaha, Nebraska. Originally a textile manufacturer, the company transitioned into a conglomerate starting in 1965 under the management of chairman and CEO Warren Buffett (from 19",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "c4151583bf30",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "The Warren Buffett Project: A Qualitative Study on Warren Buffett",
-            "url": "https://digitalcommons.usf.edu/etd/8457",
-            "source": "openalex",
-            "snippet": "Engaged scholarship focuses on real-world problems. The purpose of my research is to understand why Warren Buffett and his investment principles are not taught systematically in institutions where people are being prepared as investment and finance professionals. The rationale fo",
-            "published": "2020",
-            "authors": [
-              "Christian Koch"
-            ],
-            "extra": {
-              "cited_by": 1,
-              "venue": "Digital Commons - University of South Florida (University of South Florida)",
-              "license": "CC0 metadata"
-            },
-            "id": "39d6316d6c83",
-            "domain": "digitalcommons.usf.edu",
-            "n": 4
-          },
-          {
-            "title": "Buffett Rule",
-            "url": "https://en.wikipedia.org/wiki/Buffett_Rule",
-            "source": "wikipedia",
-            "snippet": "The Buffett Rule is part of a tax plan which would require millionaires and billionaires to pay the same tax rate as middle-class families and working people. It was proposed by President Barack Obama in 2011. The tax plan proposed would apply a minimum tax rate of 30 percent on ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "ac71bf7ac4f6",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Howard Warren Buffett",
-            "url": "https://en.wikipedia.org/wiki/Howard_Warren_Buffett",
-            "source": "wikipedia",
-            "snippet": "Howard Warren Buffett (born October 14, 1983) is an American philanthropist, political consultant, political scientist, and writer. A grandson of the American businessman and investor Warren Buffett, he is an adjunct professor in public policy and international affairs at Columbi",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "70818c23fe45",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Why the Buffett-Gates Pledge Requires Limitation of the Estate Tax Charitable Deduction",
-            "url": "https://doi.org/10.5744/ftr.2014.1607",
-            "source": "openalex",
-            "snippet": "The Buffett-Gates Giving Pledge, under which wealthy individuals promise to leave a majority of their assets to charity, is an admirable effort to encourage philanthropy. However, the Pledge requires us to confront the paradox that the federal estate tax charitable deduction is u",
-            "published": "2019",
-            "authors": [
-              "Edward A. Zelinsky"
-            ],
-            "extra": {
-              "cited_by": 1,
-              "venue": "Florida Tax Review",
-              "license": "CC0 metadata"
-            },
-            "id": "ef46df05c7d6",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "WARREN BUFFETT, THE INTELLIGENT INVESTOR",
-            "url": "https://webbut.unitbv.ro/index.php/Series_V/article/view/7025",
-            "source": "openalex",
-            "snippet": "Starting from the difficult economic conditions in Romania, the paper identifies the qualities of an intelligent investor on the background of the economic and financial crisis by presenting Warren Buffet’s strategy and action in the recent times. The conclusion is that Warren Bu",
-            "published": "2010",
-            "authors": [
-              "Dan Popescu"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Bulletin of the Transilvania University of Brasov Series V Economic Sciences",
-              "license": "CC0 metadata"
-            },
-            "id": "fe40fd96c51e",
-            "domain": "webbut.unitbv.ro",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "arxiv: HTTP 403"
-        ],
-        "timings": {
-          "plan": 0.3760548560000103,
-          "search": 0.5134472219999964,
-          "rank": 3.3885667229999967,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 4.2781947450000075,
-          "total": 8.15819069699998
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 13,
-        "citation_coverage": 0.9230769230769231,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
       "topic": "Amazon Ergo: A fast, cost-effective open-weights model",
-      "points": 1441,
-      "comments": 582,
+      "points": 1667,
+      "comments": 653,
       "link": "https://www.aboutamazon.com/amazon-ergo",
       "discussion": "https://news.ycombinator.com/item?id=50718402",
       "question": "Amazon Ergo: A fast, cost-effective open-weights model — what is this about and why does it matter?",
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "▲ 1,441 points on Hacker News · 582 comments",
+      "signal": "▲ 1,667 points on Hacker News · 653 comments",
       "result": {
         "question": "Amazon Ergo: A fast, cost-effective open-weights model — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "Amazon Ergo open-weights model",
-          "Amazon Ergo model significance"
+          "Amazon Ergo fast cost-effective model",
+          "significance of Amazon Ergo model"
         ],
-        "answer": "Amazon Ergo is Amazon's first open-weights foundation model, released on December 1, 2026 [1]. It is designed to be fast and cost-effective, offering an alternative to closed proprietary models while allowing enterprises to customize and deploy the model internally [1][2][3]. The model is now available on Amazon Bedrock, AWS's fully managed service for foundation models, making it easier for customers to integrate Ergo into their workflows with built-in security and scalability [3]. This move signals Amazon's commitment to the open-weight AI landscape, joining other tech companies that have recently released open models to foster innovation and competition [1][4].\n\nErgo matters because it democratizes access to advanced AI capabilities. By releasing the model weights openly, Amazon enables researchers and businesses to inspect, modify, and optimize the model for specific use cases without relying on expensive API access or facing vendor lock-in [1][5]. This is particularly relevant amid geopolitical tensions and potential regulatory crackdowns on AI technology, as open-weight models provide greater control and transparency for organizations concerned about data sovereignty and compliance [6]. Furthermore, Ergo's performance and efficiency make it a practical choice for enterprises looking to leverage cutting-edge AI while managing costs [1].\n\nKey points about Amazon Ergo:\n- **First open-weight model from Amazon**: Marks the company's entry into open-model release [2][3].\n- **Available on Amazon Bedrock**: Integrated into AWS's model library for easy deployment [3].\n- **Fast and cost-effective**: Positioned as a high-performance, low-cost alternative [1].\n- **Open-weights**: Allows for customization, fine-tuning, and self-hosting [1][2].\n- **Released December 2026**: Part of a recent wave of open-model announcements [1][2].\n\nThe release of Ergo reflects a broader industry shift toward openness in AI, balancing the need for innovation with concerns about safety, cost, and geopolitical risk [6][8].",
+        "answer": "Amazon Ergo is a new open-weights AI model released by Amazon in early December 2026 [1]. It is positioned as a fast and cost-effective foundation model, now available on Amazon Bedrock, making it accessible for enterprise use cases [1][3]. The model is described as Amazon's first open-weights offering and is claimed to be the most capable to date [4][5]. Its release comes amid heightened geopolitical tensions, specifically potential China crackdowns, suggesting a strategic move to expand Amazon's AI footprint [5]. Unlike many proprietary models, Ergo's open-weights nature allows for greater customization and transparency [1][3].\n\n**Why it matters:**\n- **Accessibility:** By launching on Bedrock, Amazon lowers the barrier for businesses to adopt advanced AI without building models from scratch [3].\n- **Performance:** Early reports and Hugging Face listings suggest Ergo competes with frontier models, offering a strong trade-off between capability and cost [1][4].\n- **Strategic timing:** The release aligns with broader industry shifts toward open-source AI and addresses specific market pressures, including regional restrictions [5].\n\n[1][3][4][5]",
         "followups": [
           "How fast is Amazon Ergo?",
           "Where can I access Ergo?",
@@ -1409,8 +1107,8 @@
               "mtw14"
             ],
             "extra": {
-              "points": 1443,
-              "comments": 583,
+              "points": 1668,
+              "comments": 653,
               "discussion": "https://news.ycombinator.com/item?id=50718402"
             },
             "id": "982c31265ae3",
@@ -1418,21 +1116,21 @@
             "n": 1
           },
           {
-            "title": "Amazon releases its first open-weight model, Ergo",
-            "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+            "title": "Amazon Ergo is a frontier open-weights model for",
+            "url": "https://huggingface.co/Amazon-FMR/Ergo",
             "source": "hackernews",
-            "snippet": "Amazon releases its first open-weight model, Ergo",
-            "published": "2026-12-01",
+            "snippet": "Amazon Ergo is a frontier open-weights model for",
+            "published": "2026-12-02",
             "authors": [
-              "jaredwiener"
+              "gvieri"
             ],
             "extra": {
-              "points": 176,
-              "comments": 4,
-              "discussion": "https://news.ycombinator.com/item?id=50718410"
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50729349"
             },
-            "id": "34c5bbb61c7d",
-            "domain": "techcrunch.com",
+            "id": "888da600537d",
+            "domain": "huggingface.co",
             "n": 2
           },
           {
@@ -1454,24 +1152,6 @@
             "n": 3
           },
           {
-            "title": "AWS Reveals Open-Weight Model Ergo",
-            "url": "https://huggingface.co/Amazon-FMR/Ergo",
-            "source": "hackernews",
-            "snippet": "AWS Reveals Open-Weight Model Ergo",
-            "published": "2026-12-01",
-            "authors": [
-              "nathanfries"
-            ],
-            "extra": {
-              "points": 10,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=50718438"
-            },
-            "id": "888da600537d",
-            "domain": "huggingface.co",
-            "n": 4
-          },
-          {
             "title": "Amazon Ergo",
             "url": "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/",
             "source": "hackernews",
@@ -1487,7 +1167,7 @@
             },
             "id": "a9c23dd0a010",
             "domain": "wired.com",
-            "n": 5
+            "n": 4
           },
           {
             "title": "Amazon releases open-weight AI model as potential China crackdown looms",
@@ -1505,7 +1185,7 @@
             },
             "id": "c43ecd6c5d80",
             "domain": "cnbc.com",
-            "n": 6
+            "n": 5
           },
           {
             "title": "ERGo: Energy-Efficient Hybrid Graph Neural Network Training on Processing-in-Memory Architectures",
@@ -1526,7 +1206,7 @@
             },
             "id": "d6e3f8acb8e5",
             "domain": "doi.org",
-            "n": 7
+            "n": 6
           },
           {
             "title": "Dubito Ergo Sum: Exploring AI Ethics",
@@ -1545,29 +1225,246 @@
             },
             "id": "3c2af69c564f",
             "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Customer complementarity in the digital space: Exploring Amazon’s business model diversification",
+            "url": "https://doi.org/10.1016/j.lrp.2020.101985",
+            "source": "openalex",
+            "snippet": "Customer complementarity in the digital space: Exploring Amazon’s business model diversification",
+            "published": "2020",
+            "authors": [
+              "Paolo Aversa",
+              "Stefan Haefliger",
+              "Francesca Hueller",
+              "D.G. Reza"
+            ],
+            "extra": {
+              "cited_by": 153,
+              "venue": "Long Range Planning",
+              "license": "CC0 metadata"
+            },
+            "id": "8595371be8ef",
+            "domain": "doi.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 403"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.4407412070000021,
-          "search": 0.3239159299999983,
-          "rank": 4.217734484999994,
+          "plan": 0.48406425600000347,
+          "search": 0.41001633999999854,
+          "rank": 5.706074020000003,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.982474546999981,
-          "total": 9.432445261999987
+          "retrieve": 6.6002567580000004,
+          "total": 10.344329664999997
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 15,
-        "citation_coverage": 0.8666666666666667,
+        "sentences": 8,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.15384615384615385
+        "faithfulness": 0.25
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Ty 1.0: Fast Python type checker and language server",
+      "points": 660,
+      "comments": 149,
+      "link": "https://astral.sh/blog/ty-1.0",
+      "discussion": "https://news.ycombinator.com/item?id=50717444",
+      "question": "Ty 1.0: Fast Python type checker and language server — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "nvidia",
+      "signal": "▲ 660 points on Hacker News · 149 comments",
+      "result": {
+        "question": "Ty 1.0: Fast Python type checker and language server — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Ty 1.0 fast Python type checker",
+          "Ty 1.0 language server importance"
+        ],
+        "answer": "Ty 1.0 is a fast Python type checker and language server released in 2026 [1]. It matters because it provides robust static type checking for Python, a dynamically-typed language, enabling better tooling, error detection, and code reliability similar to what static typing offers in other languages.",
+        "followups": [
+          "How fast is Ty 1.0?",
+          "What tools does it enable?",
+          "When can I try Ty 1.0?"
+        ],
+        "sources": [
+          {
+            "title": "Ty 1.0: Fast Python type checker and language server",
+            "url": "https://astral.sh/blog/ty-1.0",
+            "source": "hackernews",
+            "snippet": "Ty 1.0: Fast Python type checker and language server",
+            "published": "2026-12-01",
+            "authors": [
+              "burntsushi"
+            ],
+            "extra": {
+              "points": 660,
+              "comments": 149,
+              "discussion": "https://news.ycombinator.com/item?id=50717444"
+            },
+            "id": "224096a5afab",
+            "domain": "astral.sh",
+            "n": 1
+          },
+          {
+            "title": "PastaLean: Deterministic transpilation from Python to Lean for Verification",
+            "url": "https://doi.org/10.48550/arxiv.2610.34205",
+            "source": "openalex",
+            "snippet": "We present PastaLean, an extensible system for deterministic translation from Python to Lean via the Abstract Syntax Tree of Python. This allows for verification of Python code, especially auxiliary code used by AI. Every program is translated into a provable twin written in the ",
+            "published": "2026",
+            "authors": [
+              "A Gupta",
+              "Petros Markopoulos",
+              "Siddhartha Gadgil"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "6708c6a0c4f4",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Combining Type Inference and Automated Unit Test Generation for Python",
+            "url": "https://doi.org/10.48550/arxiv.2507.01477",
+            "source": "openalex",
+            "snippet": "Automated unit test generation is an established research field that has so far focused on statically-typed programming languages. The lack of type information in dynamically-typed programming languages, such as Python, inhibits test generators, which heavily rely on information ",
+            "published": "2025",
+            "authors": [
+              "Lukas Krodinger",
+              "Stephan Lukasczyk",
+              "Gordon Fraser"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "e32caf5d95d1",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Refinement types for TypeScript",
+            "url": "https://doi.org/10.1145/2980983.2908110",
+            "source": "openalex",
+            "snippet": "We present Refined TypeScript (RSC), a lightweight refinement type system for TypeScript, that enables static verification of higher-order, imperative programs. We develop a formal system for RSC that delineates the interaction between refinement types and mutability, and enables",
+            "published": "2016",
+            "authors": [
+              "Panagiotis Vekris",
+              "Benjamin Cosman",
+              "Ranjit Jhala"
+            ],
+            "extra": {
+              "cited_by": 8,
+              "venue": "ACM SIGPLAN Notices",
+              "license": "CC0 metadata"
+            },
+            "id": "013a25446619",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Embedding an interpreted language using higher-order functions and types",
+            "url": "https://doi.org/10.1017/s0956796811000219",
+            "source": "openalex",
+            "snippet": "Using an embedded, interpreted language to control a complicated application can have significant software-engineering benefits. But existing interpreters are designed for embedding into C code. To embed an interpreter into a different language requires an API suited to that lang",
+            "published": "2011",
+            "authors": [
+              "Norman F. Ramsey"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "Journal of Functional Programming",
+              "license": "CC0 metadata"
+            },
+            "id": "b7ec8ca6d549",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Rust types from JSON samples - Approximating type providers with procedural macros in Rust",
+            "url": "https://hdl.handle.net/10852/59248",
+            "source": "openalex",
+            "snippet": "When programmers access external data in a statically typed programming language, they are often faced with a dilemma between convenient and type-safe access to the data. In the programming language F#, a concept called type providers has been proposed as a solution to this probl",
+            "published": "2017",
+            "authors": [
+              "Erik Andreas Vesteraas"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "NVA (Nasjonalt vitenarkiv)",
+              "license": "CC0 metadata"
+            },
+            "id": "363f311f6d5a",
+            "domain": "hdl.handle.net",
+            "n": 6
+          },
+          {
+            "title": "Implementation business-to-business electronic commerce website using active server pages",
+            "url": "https://scholarworks.lib.csusb.edu/etd-project/3023",
+            "source": "openalex",
+            "snippet": "E-commerce is the current approach for doing any type of business online, which uses the superior power of digital information to understand the requirements and preferences of each client and each partner, to adapt products and services for them, and then to distribute the produ",
+            "published": "2000",
+            "authors": [
+              "Sumuscha Teesri"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "CSUSB ScholarWorks (California State University, San Bernardino)",
+              "license": "CC0 metadata"
+            },
+            "id": "035be14e3431",
+            "domain": "scholarworks.lib.csusb.edu",
+            "n": 7
+          },
+          {
+            "title": "Efficient INT8 Inference of Small NLP Models on Server CPUs with PyTorch Native Stack",
+            "url": "https://arxiv.org/abs/2608.18182v1",
+            "source": "arxiv",
+            "snippet": "Small NLP models, especially BERT-family encoders, remain important in industrial workloads such as classification, ranking, and retrieval even in the era of large language models. On server CPUs, INT8 quantization offers an attractive latency-throughput-cost trade-off, but users",
+            "published": "2026-08-18",
+            "authors": [
+              "Weiwen Xia",
+              "Yuxin Cui",
+              "E Cao"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "c836e4de9146",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5700371410000002,
+          "search": 0.6083561510000095,
+          "rank": 2.2127509849999996,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.3912479020000035,
+          "total": 5.495502876000003
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     }
   ]
