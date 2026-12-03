@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02 15:53 UTC",
+  "date": "2026-12-03 00:54 UTC",
   "key_present": true,
   "results": [
     {
@@ -25,7 +25,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 8.3s, keys=['artifacts'], finish=SUCCESS, 80 KB"
+      "detail": "HTTP 200 in 2.5s, keys=['artifacts'], finish=SUCCESS, 62 KB"
     },
     {
       "check": "research:openalex",
@@ -60,7 +60,12 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 8.18s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 7.75s"
+    },
+    {
+      "check": "code:review",
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 11.1"
     }
   ],
   "catalog": [
@@ -93,6 +98,7 @@
     "poolside/laguna-xs-2.1",
     "snowflake/arctic-embed-l",
     "stepfun-ai/step-5-preview",
+    "thinkingmachines/inkling-2-small",
     "z-ai/glm-5.3-flash"
   ]
 }

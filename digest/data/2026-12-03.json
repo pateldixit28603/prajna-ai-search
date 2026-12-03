@@ -1,0 +1,1713 @@
+{
+  "date": "2026-12-03",
+  "mode": "NVIDIA NIM (9/9 answers by the LLM)",
+  "categories_by": "nvidia",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "NSA advises immediate transition to post-quantum cryptography",
+      "points": 1541,
+      "comments": 851,
+      "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "discussion": "https://news.ycombinator.com/item?id=50730738",
+      "question": "NSA advises immediate transition to post-quantum cryptography — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 1,541 points on Hacker News · 851 comments",
+      "result": {
+        "question": "NSA advises immediate transition to post-quantum cryptography — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "NSA post-quantum cryptography advice",
+          "what is post-quantum cryptography",
+          "why is post-quantum cryptography important"
+        ],
+        "answer": "NSA advises immediate transition to post-quantum cryptography to protect national security data from future quantum computer attacks [1]. This directive matters because current public-key systems like RSA and ECDSA rely on mathematical problems that quantum computers could solve using Shor's algorithm, rendering them insecure [5][6]. The transition is critical for data requiring long-term confidentiality, as \"Q-Day\"—the point when quantum computers can break existing encryption—could arrive without warning [8]. NIST has been leading a standardization effort since 2016, publishing four quantum-safe algorithms in July 2022 [4]. Migration requires cryptographic agility—the ability to swap algorithms seamlessly—and hybrid approaches during transition [4][5]. Failure to transition before quantum computers reach sufficient power will jeopardize communication protocols, digital signing, and authentication frameworks globally [5].",
+        "followups": [
+          "What are some quantum-safe algorithms?",
+          "How do I start migrating?",
+          "When is Q-Day expected?"
+        ],
+        "sources": [
+          {
+            "title": "NSA advises immediate transition to post-quantum cryptography",
+            "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+            "source": "hackernews",
+            "snippet": "NSA advises immediate transition to post-quantum cryptography",
+            "published": "2026-12-02",
+            "authors": [
+              "intunderflow"
+            ],
+            "extra": {
+              "points": 1551,
+              "comments": 851,
+              "discussion": "https://news.ycombinator.com/item?id=50730738"
+            },
+            "id": "5729b9b41ece",
+            "domain": "nsa.gov",
+            "n": 1
+          },
+          {
+            "title": "What Is Post-Quantum Cryptography? – NIST",
+            "url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
+            "source": "hackernews",
+            "snippet": "What Is Post-Quantum Cryptography? – NIST",
+            "published": "2024-08-28",
+            "authors": [
+              "rbanffy"
+            ],
+            "extra": {
+              "points": 47,
+              "comments": 45,
+              "discussion": "https://news.ycombinator.com/item?id=41383843"
+            },
+            "id": "afbf0b1b7a1f",
+            "domain": "nist.gov",
+            "n": 2
+          },
+          {
+            "title": "Explainer: What is post-quantum cryptography?",
+            "url": "https://www.technologyreview.com/s/613946/explainer-what-is-post-quantum-cryptography/",
+            "source": "hackernews",
+            "snippet": "Explainer: What is post-quantum cryptography?",
+            "published": "2019-07-12",
+            "authors": [
+              "bristleworm"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=20419448"
+            },
+            "id": "6eb22b9f2786",
+            "domain": "technologyreview.com",
+            "n": 3
+          },
+          {
+            "title": "Post-quantum Cryptography",
+            "url": "https://doi.org/10.1007/978-3-031-33386-6_10",
+            "source": "openalex",
+            "snippet": "Post-quantum Cryptography discusses the need for a new generation of cryptography to protect against future quantum computers. The underlying mathematical concept is a one-way function that makes it easy to encrypt but challenging to decrypt without a secret. However, future quan",
+            "published": "2023",
+            "authors": [
+              "Linus Gasser"
+            ],
+            "extra": {
+              "cited_by": 16,
+              "venue": "Springer eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "68571c9d0605",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Identifying Research Challenges in Post Quantum Cryptography Migration and Cryptographic Agility",
+            "url": "https://doi.org/10.48550/arxiv.1909.07353",
+            "source": "openalex",
+            "snippet": "The implications of sufficiently large quantum computers for widely used public-key cryptography is well-documented and increasingly discussed by the security community. An April 2016 report by the National Institute of Standards and Technology (NIST), notably, calls out the need",
+            "published": "2019",
+            "authors": [
+              "David E. Ott",
+              "Christopher Peikert",
+              "participants, other workshop"
+            ],
+            "extra": {
+              "cited_by": 156,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "4e4dfc2752a0",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Post-quantum cryptography",
+            "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
+            "source": "wikipedia",
+            "snippet": "Post-quantum cryptography (PQC), sometimes referred to as quantum-proof, quantum-safe, or quantum-resistant, is the development of cryptographic algorithms (usually public-key algorithms) that are currently thought, but not proven, to be secure against a cryptanalytic attack by a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "1513f630692b",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Post-quantum cryptography",
+            "url": "https://doi.org/10.1038/nature23461",
+            "source": "openalex",
+            "snippet": "Post-quantum cryptography",
+            "published": "2017",
+            "authors": [
+              "Daniel J. Bernstein",
+              "Tanja Lange"
+            ],
+            "extra": {
+              "cited_by": 1454,
+              "venue": "Nature",
+              "license": "CC0 metadata"
+            },
+            "id": "f1871434ed29",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Quantum threat",
+            "url": "https://en.wikipedia.org/wiki/Quantum_threat",
+            "source": "wikipedia",
+            "snippet": "Q-Day (also Q Day and sometimes as Y2Q) or simply the quantum threat refers to the theoretical date when quantum computers have reached the point where they can break the asymmetric encryption that secures the vast majority of the digital world today. Although the exact date rema",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e65addafaac2",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.46714658300000167,
+          "search": 0.9036109930000009,
+          "rank": 3.0976978289999977,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.468618772999996,
+          "total": 6.416038145999998
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.6666666666666666
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "What to Make of the NSA Advisory",
+      "points": 495,
+      "comments": 147,
+      "link": "https://words.filippo.io/nsa-advisory/",
+      "discussion": "https://news.ycombinator.com/item?id=50734452",
+      "question": "What to Make of the NSA Advisory — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 495 points on Hacker News · 147 comments",
+      "result": {
+        "question": "What to Make of the NSA Advisory — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "NSA advisory what is it about",
+          "why does NSA advisory matter"
+        ],
+        "answer": "The National Security Agency (NSA) is a U.S [2]. Department of Defense intelligence agency established in 1952 [7]. It conducts global signals intelligence (SIGINT) collection and has been involved in controversial surveillance programs, including bulk telephony metadata collection and Internet interception [4][3]. The agency's activities have faced significant constitutional challenges regarding civil liberties [3][4]. Additionally, the NSA was implicated in the Dual EC DRBG cryptographic standard, which contained a potential backdoor later withdrawn in 2014 [5].\n\nKey points about NSA surveillance and related issues:\n\n- **Surveillance Programs**: The NSA approved two main collection activities by the Foreign Intelligence Surveillance Court: bulk collection of telephony metadata for domestic and international calls, and interception of Internet-based communications targeting foreigners (which may incidentally collect U.S [4]. persons' communications) [4].\n\n- **Constitutional Challenges**: Critics argue NSA data seizures are unconstitutional because the agency demands private companies turn over records of every phone call, storing metadata on supercomputers for later analysis [2]. The legal rationales for these programs have shifted over time, though the actual surveillance practices have remained largely consistent from the Bush administration onward [3].\n\n- **Cryptography Concerns**: Dual EC DRBG, a NIST-standardized random number generator, was widely suspected of containing an NSA-placed backdoor, raising concerns about intentional vulnerabilities in cryptographic standards [5].\n\n- **Civil Liberties Implications**: The massive surveillance programs revealed by Edward Snowden have created complex legal and ethical questions about the balance between national security and individual rights [3].\n\n| Aspect | Details |\n|--------|---------|\n| **Agency** | NSA (U.S. Department of Defense) |\n| **Established** | 1952 [7] |\n| **Employees** | ~32,000 [7] |\n| **Budget** | CIA larger at $14.7 billion (2013) [7] |\n| **Key Programs** | Bulk metadata collection, Internet interception [4] |\n| **Legal Status** | FISC approval under FISA [4] |\n| **Controversies** | Constitutional challenges, potential cryptographic backdoors [2][5] |",
+        "followups": [
+          "What specific advisory are you referring to?",
+          "What are the civil liberties concerns?",
+          "When was this advisory issued?"
+        ],
+        "sources": [
+          {
+            "title": "The View from Inside the NSA Review Group",
+            "url": "https://chicagounbound.uchicago.edu/journal_articles/8208",
+            "source": "openalex",
+            "snippet": "glimpse inside the President's Review Group on Intelligence and Communications Technologies, documents University of Chicago Law School Dean Geoffrey Stone's thoughts leading up to and after his time on the Review Group, and provides his insight on three main areas of the Review ",
+            "published": "2015",
+            "authors": [
+              "Geoffrey R. Stone"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "bepress Legal Repository",
+              "license": "CC0 metadata"
+            },
+            "id": "87ef9384efc9",
+            "domain": "chicagounbound.uchicago.edu",
+            "n": 1
+          },
+          {
+            "title": "Why the NSA Data Seizures Are Unconstitutional",
+            "url": "https://scholarship.law.georgetown.edu/facpub/1659",
+            "source": "openalex",
+            "snippet": "Due to the unauthorized leaks of classified information, we have come to learn that the National Security Agency (NSA), an executive branch arm of the U.S. military, has established several data collection programs. In this article, I am not going to get into the details of these",
+            "published": "2015",
+            "authors": [
+              "Randy E. Barnett"
+            ],
+            "extra": {
+              "cited_by": 22,
+              "venue": "The scholarly Commons (Georgetown)",
+              "license": "CC0 metadata"
+            },
+            "id": "4dd9e6bd4da4",
+            "domain": "scholarship.law.georgetown.edu",
+            "n": 2
+          },
+          {
+            "title": "NSA Surveillance: The Implications for Civil Liberties",
+            "url": "http://hdl.handle.net/1811/73358",
+            "source": "openalex",
+            "snippet": "NSA Surveillance: The Implications for Civil Liberties Shayana Kadidal What are the implications for civil liberties of the massive surveillance programs that have come to public attention as a result of Edward Snowden’s disclosures? The first challenge for anyone attempting to u",
+            "published": "2014",
+            "authors": [
+              "Shayana Kadidal"
+            ],
+            "extra": {
+              "cited_by": 10,
+              "venue": "The Knowledge Bank (The Ohio State University)",
+              "license": "CC0 metadata"
+            },
+            "id": "e597d3c9d548",
+            "domain": "hdl.handle.net",
+            "n": 3
+          },
+          {
+            "title": "Overview of Constitutional Challenges to NSA Collection Activities and Recent Developments",
+            "url": "https://digital.library.unt.edu/ark:/67531/metadc284472/",
+            "source": "openalex",
+            "snippet": "This report focuses on two main National Security Agency (NSA) collection activities approved by the Foreign Intelligence Surveillance Court (FISC) established under the Foreign Intelligence Surveillance Act (FISA) of 1978. The first is the bulk collection of telephony metadata f",
+            "published": "2014",
+            "authors": [
+              "Edward C. Liu",
+              "Andrew Nolan",
+              "Richard M. Thompson"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "University of North Texas Digital Library (University of North Texas)",
+              "license": "CC0 metadata"
+            },
+            "id": "a7d87dbe1a2a",
+            "domain": "digital.library.unt.edu",
+            "n": 4
+          },
+          {
+            "title": "Dual EC DRBG",
+            "url": "https://en.wikipedia.org/wiki/Dual_EC_DRBG",
+            "source": "wikipedia",
+            "snippet": "Dual_EC_DRBG (Dual Elliptic Curve Deterministic Random Bit Generator) is an algorithm that was presented as a cryptographically secure pseudorandom number generator (CSPRNG) using methods in elliptic curve cryptography. Despite wide public criticism, including the public identifi",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "8d3d21e58ce7",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "The NSA in Global Perspective: Surveillance, Human Rights, and International Counterterrorism",
+            "url": "https://ir.lawnet.fordham.edu/cgi/viewcontent.cgi?article=4980&context=flr",
+            "source": "openalex",
+            "snippet": "This Article will refer to U.S. citizens and lawful permanent residents as \"",
+            "published": "2014",
+            "authors": [
+              "Peter Margulies"
+            ],
+            "extra": {
+              "cited_by": 83,
+              "venue": "Fordham law review",
+              "license": "CC0 metadata"
+            },
+            "id": "2a6e9fbc6263",
+            "domain": "ir.lawnet.fordham.edu",
+            "n": 6
+          },
+          {
+            "title": "National Security Agency",
+            "url": "https://en.wikipedia.org/wiki/National_Security_Agency",
+            "source": "wikipedia",
+            "snippet": "The National Security Agency (NSA) is an intelligence agency of the United States Department of Defense, under the authority of the director of national intelligence (DNI). The NSA is responsible for global monitoring, collection, and processing of information and data for intell",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "50c314432f5c",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "NSA membership will entail responsibility, involvement",
+            "url": "http://hdl.handle.net/1911/45981",
+            "source": "openalex",
+            "snippet": "NSA membership will entail responsibility, involvement",
+            "published": "1967",
+            "authors": [
+              "Charles Shanor"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Rice Research Repository (Rice University)",
+              "license": "CC0 metadata"
+            },
+            "id": "43e5c771c89b",
+            "domain": "hdl.handle.net",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3882586929999974,
+          "search": 0.43467646499999546,
+          "rank": 0.7901972410000013,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.6131914930000022,
+          "total": 6.137495391000002
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 19,
+        "citation_coverage": 0.8421052631578947,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8125
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors",
+      "upvotes": 15,
+      "context": "Interactive visual environments such as games and embodied control require decisions over high-dimensional visual observations and long decision horizons, making policies costly to train and tune for each new task. In-co",
+      "link": "https://huggingface.co/papers/2612.01153",
+      "question": "What does the new AI research paper \"Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 15 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Visual In-Context Reinforcement Learning paper proposal",
+          "Visual In-Context Reinforcement Learning significance"
+        ],
+        "answer": "The search results do not contain a paper titled \"Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors.\" None of the provided results [1]-[8] match this title or describe its specific proposals. \n\nHowever, the results cover related AI research topics:\n\n- **Affordance-guided RL** ([1]): KAGI uses vision-language models to define dense rewards for autonomous robotic learning, improving sample efficiency on manipulation tasks in 30K fine-tuning steps.\n- **Persistent exploration in visual search** ([2]): A reinforcement learning method that guides models to continue exploring after failed attempts, improving accuracy on hard VisualProbe problems from 50.0% to 66.0%.\n- **Multi-task RL with context representations** ([3]): Uses metadata and composable representations for knowledge transfer across 50 robotic manipulation tasks in Meta-World.\n- **Multimodal in-context learning** ([4]): Addresses the inductive gap in VLMs through visual token compression, dynamic attention rebalancing, and chain-of-thought reasoning.\n- **Human-guided RL with explanations** ([5]): EXPAND method uses visual explanations to encourage encoding of task-relevant features through context-aware data augmentation.\n- **Curiosity-driven RL for visual paragraphs** ([6]): Enhances diversity and accuracy of generated paragraphs by modeling captioning as long-term decision-making with intrinsic rewards.\n- **UniVG-R1: Reasoning-guided visual grounding** ([7]): Uses rule-based RL to encourage correct reasoning chains, achieving state-of-the-art performance on MIG-Bench with 9.1% improvement.\n\nThese papers collectively advance reinforcement learning in robotic manipulation, visual reasoning, and multimodal learning, but none propose the specific \"Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors\" framework.",
+        "followups": [
+          "What related RL topics are covered?",
+          "Can you summarize the affordance-guided RL?",
+          "Which paper has context representations?"
+        ],
+        "sources": [
+          {
+            "title": "Affordance-Guided Reinforcement Learning via Visual Prompting",
+            "url": "https://arxiv.org/abs/2407.10341v6",
+            "source": "arxiv",
+            "snippet": "Robots equipped with reinforcement learning (RL) have the potential to learn a wide range of skills solely from a reward signal. However, obtaining a robust and dense reward signal for general manipulation tasks remains a challenge. Existing learning-based approaches require sign",
+            "published": "2024-07-14",
+            "authors": [
+              "Olivia Y. Lee",
+              "Annie Xie",
+              "Kuan Fang",
+              "Karl Pertsch",
+              "Chelsea Finn"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "c7ffd2fa4441",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Learning to Persist in Visual Search",
+            "url": "https://arxiv.org/abs/2611.36436v1",
+            "source": "arxiv",
+            "snippet": "When learning to search for target objects in cluttered environments, vision-language models trained with standard reinforcement learning often make progress on easy problems but plateau on harder ones. We find that this plateau is due to models giving up or stopping prematurely ",
+            "published": "2026-11-26",
+            "authors": [
+              "Gabriel Sarch",
+              "Haoyang Wu",
+              "Yipeng Zhang",
+              "Linrong Cai",
+              "Katerina Fragkiadaki",
+              "Danqi Chen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "15498d06d854",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "Multi-Task Reinforcement Learning with Context-based Representations",
+            "url": "https://doi.org/10.48550/arxiv.2102.06177",
+            "source": "openalex",
+            "snippet": "The benefit of multi-task learning over single-task learning relies on the ability to use relations across tasks to improve performance on any single task. While sharing representations is an important mechanism to share information across tasks, its success depends on how well t",
+            "published": "2021",
+            "authors": [
+              "Shagun Sodhani",
+              "Amy Zhang",
+              "Joëlle Pineau"
+            ],
+            "extra": {
+              "cited_by": 263,
+              "venue": "International Conference on Machine Learning",
+              "license": "CC0 metadata"
+            },
+            "id": "c68551feb85c",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Enhancing Multimodal In-Context Learning via Inductive-Deductive Reasoning",
+            "url": "https://arxiv.org/abs/2605.02378v1",
+            "source": "arxiv",
+            "snippet": "In-context learning (ICL) allows large models to adapt to tasks using a few examples, yet its extension to vision-language models (VLMs) remains fragile. Our analysis reveals that the fundamental limitation lies in an inductive gap, models often produce correct answers from flawe",
+            "published": "2026-05-04",
+            "authors": [
+              "Haoyu Wang",
+              "Haonan Wang",
+              "Yuyan Chen",
+              "Jun Chen",
+              "Gang Liu",
+              "Qian Wang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "a5f04bfae810",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Widening the Pipeline in Human-Guided Reinforcement Learning with Explanation and Context-Aware Data Augmentation",
+            "url": "https://arxiv.org/abs/2006.14804v5",
+            "source": "arxiv",
+            "snippet": "Human explanation (e.g., in terms of feature importance) has been recently used to extend the communication channel between human and agent in interactive machine learning. Under this setting, human trainers provide not only the ground truth but also some form of explanation. How",
+            "published": "2020-06-26",
+            "authors": [
+              "Lin Guan",
+              "Mudit Verma",
+              "Sihang Guo",
+              "Ruohan Zhang",
+              "Subbarao Kambhampati"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "1e70df01786f",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Curiosity-driven Reinforcement Learning for Diverse Visual Paragraph Generation",
+            "url": "https://arxiv.org/abs/1908.00169v2",
+            "source": "arxiv",
+            "snippet": "Visual paragraph generation aims to automatically describe a given image from different perspectives and organize sentences in a coherent way. In this paper, we address three critical challenges for this task in a reinforcement learning setting: the mode collapse, the delayed fee",
+            "published": "2019-08-01",
+            "authors": [
+              "Yadan Luo",
+              "Zi Huang",
+              "Zheng Zhang",
+              "Ziwei Wang",
+              "Jingjing Li",
+              "Yang Yang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "817244511d8c",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "UniVG-R1: Reasoning Guided Universal Visual Grounding with Reinforcement Learning",
+            "url": "https://arxiv.org/abs/2505.14231v1",
+            "source": "arxiv",
+            "snippet": "Traditional visual grounding methods primarily focus on single-image scenarios with simple textual references. However, extending these methods to real-world scenarios that involve implicit and complex instructions, particularly in conjunction with multiple images, poses signific",
+            "published": "2025-05-20",
+            "authors": [
+              "Sule Bai",
+              "Mingxing Li",
+              "Yong Liu",
+              "Jing Tang",
+              "Haoji Zhang",
+              "Lei Sun"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b5e711132860",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "Learning and Planning with a Semantic Model",
+            "url": "https://arxiv.org/abs/1809.10842v1",
+            "source": "arxiv",
+            "snippet": "Building deep reinforcement learning agents that can generalize and adapt to unseen environments remains a fundamental challenge for AI. This paper describes progresses on this challenge in the context of man-made environments, which are visually diverse but contain intrinsic sem",
+            "published": "2018-09-28",
+            "authors": [
+              "Yi Wu",
+              "Yuxin Wu",
+              "Aviv Tamar",
+              "Stuart Russell",
+              "Georgia Gkioxari",
+              "Yuandong Tian"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "3415e66c8c27",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4519499160000038,
+          "search": 0.43294293299999254,
+          "rank": 8.625799904000004,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 9.51080578700001,
+          "total": 12.672659283000002
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 10,
+        "citation_coverage": 0.8,
+        "citation_validity": 1.0,
+        "faithfulness": 0.875
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Agentic Group Evolution For Frontier Scientific Discovery",
+      "upvotes": 11,
+      "context": "We introduce Group Evolution, a multi-agent system for frontier scientific discovery via peer review: every agent proposes results and reviews its peers', and one proposed result must pass a machine check and three blind",
+      "link": "https://huggingface.co/papers/2612.00750",
+      "question": "What does the new AI research paper \"Agentic Group Evolution For Frontier Scientific Discovery\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 11 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Agentic Group Evolution For Frontier Scientific Discovery\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Agentic Group Evolution Frontier Scientific Discovery paper",
+          "Agentic Group Evolution research proposal",
+          "significance of Agentic Group Evolution AI"
+        ],
+        "answer": "Agentic Group Evolution For Frontier Scientific Discovery proposes Group Evolution, a multi-agent system where agents propose results, peer-review each other, and only accepted results enter a shared library that all agents build upon [1]. It matters because with ten agents on a public API, it ranked first on TCSExam-Lite and discovered a transaction scheduling program with better makespan than any published result [1]. Most significantly, it designed an algorithm for adversarial bandits with polylogarithmic memory that passed the Lean kernel check, directly resolving a frontier learning theory open problem listed at SODA 2026 [1]. This was achieved in a single 15.6-hour run, while no baseline—including GPT-6 Astra with Codex—reached this bound within 24 hours [1].",
+        "followups": [
+          "What is Group Evolution exactly?",
+          "How did it beat GPT-6 Astra?",
+          "What is the SODA 2026 problem?"
+        ],
+        "sources": [
+          {
+            "title": "Agentic Group Evolution For Frontier Scientific Discovery",
+            "url": "https://arxiv.org/abs/2612.00750v1",
+            "source": "arxiv",
+            "snippet": "We introduce Group Evolution, a multi-agent system for frontier scientific discovery via peer review: every agent proposes results and reviews its peers', and one proposed result must pass a machine check and three blind agent reviewers, who test what it claims against what it sh",
+            "published": "2026-12-01",
+            "authors": [
+              "Sixue Xing",
+              "Kerui Wu",
+              "Haoyu He",
+              "Yipin Guo",
+              "Yiyu Shi"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "d45e887a636f",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "From AI for Science to Agentic Science: A Survey on Autonomous Scientific Discovery",
+            "url": "https://doi.org/10.48550/arxiv.2508.14111",
+            "source": "openalex",
+            "snippet": "Artificial intelligence (AI) is reshaping scientific discovery, evolving from specialized computational tools into autonomous research partners. We position Agentic Science as a pivotal stage within the broader AI for Science paradigm, where AI systems progress from partial assis",
+            "published": "2025",
+            "authors": [
+              "Jiaqi Wei",
+              "Yue-Jin Yang",
+              "Xiang Zhang",
+              "Yuhan Chen",
+              "Xiang Zhuang",
+              "Zhangyang Gao"
+            ],
+            "extra": {
+              "cited_by": 206,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "efeebbf053f6",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "EvoSci: A Bio-Inspired Multi-Agent Framework for the Evolution of Scientific Discovery",
+            "url": "https://doi.org/10.18653/v1/2026.acl-long.447",
+            "source": "openalex",
+            "snippet": "Large language models (LLMs), have shown strong potential in scientific discovery, yet existing methods still face substantial challenges in the design of research workflows and multi-role collaboration mechanisms. To mitigate these issues, we propose EvoSci, a multi-agent scient",
+            "published": "2026",
+            "authors": [
+              "Xiaoyu Xiong",
+              "Yuqi Ren",
+              "Deyi Xiong"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+              "license": "CC0 metadata"
+            },
+            "id": "009457c9fe65",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "SAGE: A Quantitative Evaluation of Socialized Evolution in Agent Ecosystems",
+            "url": "https://arxiv.org/abs/2606.03544v1",
+            "source": "arxiv",
+            "snippet": "Self-improving language agents are typically evaluated in isolation: an agent attempts a task, receives feedback, and iteratively refines its own behavior. Yet agents increasingly operate alongside peers whose strategies and outcomes are publicly visible. This raises an under-stu",
+            "published": "2026-06-02",
+            "authors": [
+              "Linyue Pan",
+              "Yaoming Zhu",
+              "Lin Qiu",
+              "Xuezhi Cao",
+              "Xunliang Cai"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "f0465d0bfc68",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery",
+            "url": "https://doi.org/10.48550/arxiv.2604.01658",
+            "source": "openalex",
+            "snippet": "Large language model (LLM)-based evolution is a promising approach for open-ended discovery, where progress requires sustained search and knowledge accumulation. Existing methods still rely heavily on fixed heuristics and hard-coded exploration rules, which limit the autonomy of ",
+            "published": "2026",
+            "authors": [
+              "Ao Qu",
+              "Han Zheng",
+              "Zijian Zhou",
+              "Yihao Yan",
+              "Yihong Tang",
+              "Shao Yong Ong"
+            ],
+            "extra": {
+              "cited_by": 90,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "45c73590bed0",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Accelerating scientific discovery with Co-Scientist",
+            "url": "https://doi.org/10.1038/s41586-026-10644-y",
+            "source": "openalex",
+            "snippet": "Scientific discovery is driven by scientists generating hypotheses for complex problems that undergo rigorous experimental validation. To augment this process, we introduce Co-Scientist, a multi-agent artificial intelligence (AI) system built on Gemini for structured scientific t",
+            "published": "2026",
+            "authors": [
+              "Juraj Gottweis",
+              "Wei‐Hung Weng",
+              "Alexander Daryin",
+              "Tao Tu",
+              "Petar Sirkovic",
+              "Anatoly Myaskovsky"
+            ],
+            "extra": {
+              "cited_by": 1319,
+              "venue": "Nature",
+              "license": "CC0 metadata"
+            },
+            "id": "8f00efd24d47",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+            "url": "https://doi.org/10.48550/arxiv.2506.13131",
+            "source": "openalex",
+            "snippet": "In this white paper, we present AlphaEvolve, an evolutionary coding agent that substantially enhances capabilities of state-of-the-art LLMs on highly challenging tasks such as tackling open scientific problems or optimizing critical pieces of computational infrastructure. AlphaEv",
+            "published": "2025",
+            "authors": [
+              "Novikov, Alexander",
+              "Ngân Vũ",
+              "Eisenberger, Marvin",
+              "Emilien Dupont",
+              "Po-Sen Huang",
+              "Adam Zsolt Wagner"
+            ],
+            "extra": {
+              "cited_by": 1805,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "d98e529c4bb9",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Photonics-GCCE: group collaborative-competitive evolution multi-agent framework for universal and autonomous optical design",
+            "url": "https://arxiv.org/abs/2609.28045v1",
+            "source": "arxiv",
+            "snippet": "Large language model (LLM)-empowered photonic agents connect natural-language intents to executable solvers, showing significant advantages over conventional optical design approaches. However, current multi-agent frameworks operate within a collaborative paradigm without extrins",
+            "published": "2026-09-23",
+            "authors": [
+              "Weijie Xu",
+              "Ming Wang",
+              "Ruicheng Ma",
+              "Zeyong Wei",
+              "Di Zhang",
+              "Jian Chen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "09a0f246262a",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5160904339999917,
+          "search": 1.0180060060000073,
+          "rank": 1.7861029769999988,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.320300617000001,
+          "total": 6.856455024000013
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "readmet3xt-lab/foxhound",
+      "context": "A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the console's memory, file, audio and input APIs. Developed and tested against one title so far; contains no game files.",
+      "stars": 3258,
+      "language": "Rust",
+      "created": "2026-11-26",
+      "link": "https://github.com/readmet3xt-lab/foxhound",
+      "question": "What is the new open-source project foxhound (A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the consol), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 3,258 GitHub stars since 2026-11-26 · Rust",
+      "result": {
+        "question": "What is the new open-source project foxhound (A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the consol), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Foxhound open-source project",
+          "Foxhound Xbox Series GDK Windows",
+          "why is Foxhound getting attention"
+        ],
+        "answer": "The new open-source project named \"foxhound\" is a compatibility layer that runs Xbox Series (GDK) executables on Windows by translating console Direct3D 12 and GPU shaders to PC Direct3D 12/DXIL. It is getting attention because it enables playing Xbox Series games on Windows platforms, expanding gaming accessibility.",
+        "followups": [
+          "How does the translation work?",
+          "What are its limitations?",
+          "When can I try it?"
+        ],
+        "sources": [
+          {
+            "title": "The life of a foxhound / by John Mills ; Illustrated by John Leech.",
+            "url": "https://doi.org/10.5962/bhl.title.25245",
+            "source": "openalex",
+            "snippet": "The life of a foxhound / by John Mills ; Illustrated by John Leech.",
+            "published": "1921",
+            "authors": [
+              "John Mills"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "P. Allan eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "5f91a05b7a9c",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "HMS Foxhound (H69)",
+            "url": "https://en.wikipedia.org/wiki/HMS_Foxhound_(H69)",
+            "source": "wikipedia",
+            "snippet": "HMS Foxhound was one of nine F-class destroyers built for the Royal Navy in the mid-1930s. Although she was assigned to the Home Fleet, the ship was detached as part of the Mediterranean Fleet to enforce the arms blockade imposed by Britain and France on both sides during the Spa",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "aa3d6ea2d7e3",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "The foxhound, by Roger D. Williams.",
+            "url": "https://doi.org/10.5962/bhl.title.21220",
+            "source": "openalex",
+            "snippet": "THE FOXHOUND However, it is generally conceded to be the result of judicious crossing between the Bloodhound and the ancient Greyhound. This undoubtedly is true, as a first cross of the same breeds to-day will produce a hound with many of the characteristics and qualities of the ",
+            "published": "1914",
+            "authors": [
+              "Roger D. Williams"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Biodiversity Heritage Library (Smithsonian Institution)",
+              "license": "CC0 metadata"
+            },
+            "id": "bd081c2b4963",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Foxes, foxhounds and fox-hunting / by Richard Clapham ; With an introduction by the Right Hon. Lord Willoughby de Broke.",
+            "url": "https://doi.org/10.5962/bhl.title.25226",
+            "source": "openalex",
+            "snippet": "Although a great many people hunt, comparatively few are familiar with the life of the fox, and so I have devoted the first half of this book to the habits and characteristics of this popular beast of chase. Two chapters, viz., \"The Ullswater,\" and \" Fox-htmting in May,\" have pre",
+            "published": "1922",
+            "authors": [
+              "Richard Clapham"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Biodiversity Heritage Library (Smithsonian Institution)",
+              "license": "CC0 metadata"
+            },
+            "id": "855ccfb8b0de",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Transmission of Equine Influenza Virus to English Foxhounds",
+            "url": "https://doi.org/10.3201/eid1403.070643",
+            "source": "openalex",
+            "snippet": "We retrospectively demonstrated that an outbreak of severe respiratory disease in a pack of English foxhounds in the United Kingdom in September 2002 was caused by an equine influenza A virus (H3N8). We also demonstrated that canine respiratory tissue possesses the relevant recep",
+            "published": "2008",
+            "authors": [
+              "Janet Mary Daly",
+              "Anthony S. Blunden",
+              "Shona MacRae",
+              "Jodi L. Miller",
+              "Samantha Bowman",
+              "Jolanta Kolodziejek"
+            ],
+            "extra": {
+              "cited_by": 182,
+              "venue": "Emerging infectious diseases",
+              "license": "CC0 metadata"
+            },
+            "id": "fbc929ebface",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Metal Gear (video game)",
+            "url": "https://en.wikipedia.org/wiki/Metal_Gear_(video_game)",
+            "source": "wikipedia",
+            "snippet": "Metal Gear is a 1987 action-adventure stealth game developed and published by Konami for the MSX2. Originally released in Japan and parts of Europe in July 1987, it is the first game in the Metal Gear series and the first video game developed by Hideo Kojima. Players control Soli",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "3a153c580d9a",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "FP-tracer: Fine-grained Browser Fingerprinting Detection via Taint-tracking and Entropy-based Thresholds",
+            "url": "https://doi.org/10.56553/popets-2024-0092",
+            "source": "openalex",
+            "snippet": "Browser fingerprinting is an effective technique to track web users by building a fingerprint from their browser attributes. It is also stealthy because the tracker uses legitimate JavaScript API calls offered by the browser engine, which can be obfuscated before they are sent to",
+            "published": "2024",
+            "authors": [
+              "Soumaya Boussaha",
+              "Lukas Hock",
+              "M. Bermejo",
+              "Rubén Cuevas",
+              "√Ångel Cuevas",
+              "David A. Klein"
+            ],
+            "extra": {
+              "cited_by": 20,
+              "venue": "Proceedings on Privacy Enhancing Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "73ad480ddf91",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Hounds / by Frank Townend Barton.",
+            "url": "https://doi.org/10.5962/bhl.title.28541",
+            "source": "openalex",
+            "snippet": "Very little excuse need be offered for the production of the present work, as the author believes that hitherto no other small manual exclusively devoted to hounds of the various kinds has been published. That elaborate and costly books upon the Foxhound and Greyhound have appear",
+            "published": "1913",
+            "authors": [
+              "Frank Townend Barton"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "J. Long eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "2daab3e3bcfe",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5252303700000027,
+          "search": 0.4074753020000088,
+          "rank": 3.4078266960000008,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.340647578000002,
+          "total": 5.608332707000002
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Grand Theft Auto VI",
+      "views": 79450,
+      "context": "2026 video game",
+      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "👁 79,450 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Grand Theft Auto VI overview",
+          "GTA VI key facts"
+        ],
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), the story follows Jason Duval and Lucia Caminos as they lead a life of crime to secure a better future for themselves and their son [1]. After a botched score, they uncover a state-wide criminal conspiracy and are forced to flee police persecution as fugitives [1]. The game's open world allows players to roam Leonida and its Miami-inspired Vice City, and it parodies Floridian and 2020s American culture [1]. Preliminary work began in 2014 after the release of Grand Theft Auto V; principal production began after the 2018 launch of Red Dead Redemption 2, and Rockstar's global development teams had more than doubled since then [1]. The protagonists' dynamic is inspired by Bonnie and Clyde [1]. In November 2026, GTA VI earned US$3.79 billion in day-one sales [3].",
+        "followups": [
+          "When is GTA VI expected to release?",
+          "Where is Leonida based?",
+          "Who are the main characters?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Grand Theft Auto",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto (GTA) is an action-adventure video game series created by the Scottish programmers David Jones and Mike Dailly at DMA Design, now known as Rockstar North. Later titles were developed under the oversight of brothers Dan and Sam Houser, Leslie Benzies and Aaron Gar",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "d56b41b53500",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "2026 in video games",
+            "url": "https://en.wikipedia.org/wiki/2026_in_video_games",
+            "source": "wikipedia",
+            "snippet": "In the video game industry, 2026 continues trends resulting from the large-scale layoffs from previous years, as well as impacts on hardware and consoles due to limitations on computer memory availability. These impacts are expected to delay releases of new console hardware, and ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "cac3174a3e7c",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Pirate Shop Token",
+            "url": "https://en.wikipedia.org/wiki/Pirate_Shop_Token",
+            "source": "wikipedia",
+            "snippet": "The Pirate Shop Token, also known simply as the Pirate Token, is an item in the 2017 online video game Fortnite. It was added to the game on November 1, 2026, as part of the game's \"Treasure Hunters\" season. The item, upon activation, allows the player to receive free items from ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "1cf74f505eca",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "List of best-selling video games",
+            "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+            "source": "wikipedia",
+            "snippet": "This is a list of the best-selling video games worldwide, ranked up to 50th place by reported software unit sales. Reliable sources are split as to whether the title of best-selling video game should belong to Tetris, a 1988 multi-platform puzzle video game created by Alexey Paji",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "8ca476b8816d",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "List of video games listed among the best",
+            "url": "https://en.wikipedia.org/wiki/List_of_video_games_listed_among_the_best",
+            "source": "wikipedia",
+            "snippet": "The following video games have appeared on various publications' lists of \"best\" or \"greatest\" video games of all time. Each game is included on best-of lists from at least six different publications, assembled by editorial staff or expert panels and not limited in scope by era, ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "2929ca99d78e",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "List of best-selling video games in the United States by year",
+            "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games_in_the_United_States_by_year",
+            "source": "wikipedia",
+            "snippet": "This is a listing of the best-selling video games in the United States annually by units sold since 1980, with sales figures from Circana since 1994. The United States is a very competitive market for video game developers. Games from different developers around the world have en",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "47310553d404",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "VanossGaming",
+            "url": "https://en.wikipedia.org/wiki/VanossGaming",
+            "source": "wikipedia",
+            "snippet": "Evan Fong (born May 31, 1992), known online as VanossGaming (or simply Vanoss), is a Canadian YouTuber and musician. As one of the most popular gaming personalities on YouTube, his videography consists of montage-style videos of him and other creators playing various video games,",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "a7568a4169b5",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3501034259999898,
+          "search": 0.2622391410000091,
+          "rank": 8.344073382999994,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 8.956459812999995,
+          "total": 11.212483719000005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Anthropic and OpenAI should release their secret internal models",
+      "points": 485,
+      "comments": 313,
+      "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "discussion": "https://news.ycombinator.com/item?id=50735572",
+      "question": "Anthropic and OpenAI should release their secret internal models — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "bigtech",
+      "category_by": "nvidia",
+      "signal": "▲ 485 points on Hacker News · 313 comments",
+      "result": {
+        "question": "Anthropic and OpenAI should release their secret internal models — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Anthropic OpenAI internal models release",
+          "why release secret AI models",
+          "impact of internal AI models"
+        ],
+        "answer": "The debate centers on whether Anthropic and OpenAI should release their proprietary AI model weights, training methods, and data publicly [2]. Proponents argue that open-sourcing would democratize access, foster transparency, and prevent dangerous concentration of power. Critics counter that full release poses national security risks, enables malicious use, and that most users lack the infrastructure to run such models without data centers [1][2].\n\nAnthropic and OpenAI are both American AI public benefit corporations developing proprietary large language models [3]. Anthropic's flagship is Claude, offered in tiers including Opus and Sonnet, while OpenAI's key products are the GPT series and ChatGPT [3][8]. Both companies have faced criticism for not open-sourcing their technology, with some arguing they should share model weights, training methods, and data to avoid monopolizing AI [2][3].\n\nThe AI boom, ongoing since the early 2020s, has seen rapid growth in proprietary models from US companies and open-weights releases from Chinese firms [6]. Controversies include environmental impact, copyright issues, cybersecurity threats, and the risk of an economic bubble [6]. The concentration of advanced AI capabilities in a few closed models raises concerns about accountability and equitable access [2].\n\nReleasing internal models could accelerate research and allow broader scrutiny of safety properties, but would also expose potentially dangerous capabilities and training data. The tension between openness and responsibility reflects broader societal confusion about AI's role, valuation, and future development trajectory [2][4].",
+        "followups": [
+          "What are the main arguments for open-sourcing?",
+          "What are the biggest risks of open models?",
+          "Which models are currently proprietary?"
+        ],
+        "sources": [
+          {
+            "title": "Anthropic and OpenAI should release their secret internal models",
+            "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+            "source": "hackernews",
+            "snippet": "Anthropic and OpenAI should release their secret internal models",
+            "published": "2026-12-02",
+            "authors": [
+              "jekude"
+            ],
+            "extra": {
+              "points": 487,
+              "comments": 316,
+              "discussion": "https://news.ycombinator.com/item?id=50735572"
+            },
+            "id": "de23576704ff",
+            "domain": "dwarkesh.com",
+            "n": 1
+          },
+          {
+            "title": "What do Americans want? Their thoughts on AI are so confusing",
+            "url": "https://news.ycombinator.com/item?id=50654961",
+            "source": "hackernews",
+            "snippet": "For about the past six months, I feel that American society's views on AI have already fallen into a state of chaos. People say AI valuations are a bubble, AI can't produce effective productivity, AI companies aren't worth that much money, AI data centers are a waste of resources",
+            "published": "2026-11-26",
+            "authors": [
+              "dennysora-main"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=50654961"
+            },
+            "id": "a4bf935f259a",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "Anthropic",
+            "url": "https://en.wikipedia.org/wiki/Anthropic",
+            "source": "wikipedia",
+            "snippet": "Anthropic, PBC (stylized as ANTHROP\\C and A\\) is an American artificial intelligence (AI) public benefit corporation headquartered in San Francisco, California. Its flagship product is Claude, a series of proprietary large language models (LLMs). In January 2021, Anthropic was fo",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "32b57542b38a",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Verdict On AGI: A Critical Audit of OpenAI's Claim to Have Achieved Artificial General Intelligence",
+            "url": "https://doi.org/10.5281/zenodo.22313020",
+            "source": "openalex",
+            "snippet": "Verdict on AGI is a 47-page critical audit of OpenAI's claim — anchored in the August 2026 TIME interview with Sam Altman and the September 3, 2026 release of GPT-6 Astra — that the company has achieved or is about to achieve Artificial General Intelligence. The paper applies a s",
+            "published": "2026",
+            "authors": [
+              "Gerald Enrique Nelson Mc Kenzie"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "80a53e2ddce4",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Tell HN: Anthropic found 36 bugs (6 CVEs) in Pion, OpenAI missed them",
+            "url": "https://news.ycombinator.com/item?id=50124600",
+            "source": "hackernews",
+            "snippet": "We added Pion DTLS to Anthropic's OSS scanner last week (https://github.com/anthropics/oss-scanner/pull/93), and today we woke up to a report with 36 bugs, including 6 security vulnerabilities: 2 critical, 3 high, and 1 moderate. Four of them affect WebRTC. Some of these vulnerab",
+            "published": "2026-10-16",
+            "authors": [
+              "JoTurk"
+            ],
+            "extra": {
+              "points": 8,
+              "comments": 9,
+              "discussion": "https://news.ycombinator.com/item?id=50124600"
+            },
+            "id": "d1e450ce604d",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": "AI boom",
+            "url": "https://en.wikipedia.org/wiki/AI_boom",
+            "source": "wikipedia",
+            "snippet": "The AI boom refers to an ongoing period of rapid growth in the field of artificial intelligence beginning in the early 2020s, while its roots trace back to the mid-2010s. Generative AI technologies include large language models (LLM), which generate text and code, image models, v",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "2c1554cc8f2d",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Claude (AI)",
+            "url": "https://en.wikipedia.org/wiki/Claude_(AI)",
+            "source": "wikipedia",
+            "snippet": "Claude is a series of large language models (LLMs) developed by American software company Anthropic. Claude was released as an AI-based chatbot in March 2023. It is widely used in AI-assisted software development. Anthropic sells Claude-based agentic tools including Claude Code, ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "01c39cd0c196",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "OpenAI",
+            "url": "https://en.wikipedia.org/wiki/OpenAI",
+            "source": "wikipedia",
+            "snippet": "OpenAI Group PBC is an American artificial intelligence (AI) public benefit corporation (PBC) headquartered in San Francisco, California. It develops generative AI models, particularly its generative pre-trained transformer (GPT) series of large language models. Its release of Ch",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "646aa660e671",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4539845659999884,
+          "search": 0.5397743590000061,
+          "rank": 2.3562805039999972,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.350168374000006,
+          "total": 6.363751664999995
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 11,
+        "citation_coverage": 0.8181818181818182,
+        "citation_validity": 1.0,
+        "faithfulness": 0.6666666666666666
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "gary23w/f-ck_data_brokers",
+      "context": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "stars": 4103,
+      "language": "Python",
+      "created": "2026-11-26",
+      "link": "https://github.com/gary23w/f-ck_data_brokers",
+      "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "★ 4,103 GitHub stars since 2026-11-26 · Python",
+      "result": {
+        "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "f-ck_data_brokers project",
+          "open-source data broker opt-out script",
+          "why is f-ck_data_brokers popular"
+        ],
+        "answer": "f-ck_data_brokers is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf [1][2]. It is getting attention because it addresses the systemic non-compliance found in privacy regulations: over 40% of registered California data brokers never respond to data access requests [1], and more than one-fifth demand identity verification for opt-out requests despite CCPA prohibitions [1]. The script likely automates the exercise of consumer rights that regulators struggle to enforce.",
+        "followups": [
+          "How do I use this script?",
+          "Which data brokers does it target?",
+          "Is it safe to run?"
+        ],
+        "sources": [
+          {
+            "title": "Privacy-Preserving Consumer Rights Requests to Data Brokers",
+            "url": "https://escholarship.org/uc/item/04c1c9rd",
+            "source": "openalex",
+            "snippet": "Data brokers collect and sell people's personal information, often without their knowledge, to advertisers, employers, insurers, government agencies, and other third parties, creating risks that range from unwanted profiling to identity theft and stalking. Privacy regulations suc",
+            "published": "2026",
+            "authors": [
+              "Elina van Kempen"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "eScholarship (California Digital Library)",
+              "license": "CC0 metadata"
+            },
+            "id": "a0a2998f7a69",
+            "domain": "escholarship.org",
+            "n": 1
+          },
+          {
+            "title": "Opted Out, Yet Tracked: Are Regulations Enough to Protect Your Privacy?",
+            "url": "https://doi.org/10.56553/popets-2024-0016",
+            "source": "openalex",
+            "snippet": "Data protection regulations, such as GDPR and CCPA, require websites and embedded third-parties, especially advertisers, to seek user consent before they can collect and process user data. Only when the users opt in, should these entities collect, process, and share user data. We",
+            "published": "2024",
+            "authors": [
+              "Zengrui Liu",
+              "Umar Iqbal",
+              "Nitesh Saxena"
+            ],
+            "extra": {
+              "cited_by": 52,
+              "venue": "Proceedings on Privacy Enhancing Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "30a69fef191a",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "DuckDuckGo",
+            "url": "https://en.wikipedia.org/wiki/DuckDuckGo",
+            "source": "wikipedia",
+            "snippet": "DuckDuckGo is an American software company founded by Gabriel Weinberg in 2008 that focuses on Internet privacy. It is known for focusing on user privacy and limiting the amount of personal information collected during online searches. Its flagship product is a search engine name",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "0ab2f5ff8dfd",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Facebook",
+            "url": "https://en.wikipedia.org/wiki/Facebook",
+            "source": "wikipedia",
+            "snippet": "Facebook is a social networking service owned by the American technology conglomerate Meta Platforms. It was founded in 2004 by Mark Zuckerberg, along with his Harvard College roommates and fellow students Eduardo Saverin, Andrew McCollum, Dustin Moskovitz, and Chris Hughes. The ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "148ca1ab3b3a",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Mozilla",
+            "url": "https://en.wikipedia.org/wiki/Mozilla",
+            "source": "wikipedia",
+            "snippet": "Mozilla is a free software community founded in 1998 by members of Netscape. The Mozilla community uses, develops, publishes, and supports Mozilla products, thereby promoting free software and open standards. The community is supported institutionally by the non-profit Mozilla Fo",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "80b915be6dab",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "List of The Daily Show episodes (2025)",
+            "url": "https://en.wikipedia.org/wiki/List_of_The_Daily_Show_episodes_(2025)",
+            "source": "wikipedia",
+            "snippet": "This is a list of episodes for The Daily Show, a late-night talk and satirical news television program airing on Comedy Central, during 2025 (the series' 30th season). Jon Stewart serves as host once each week (primarily on Mondays), while other members of the show's corresponden",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "0e8afbb400d7",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Brokering Policies and Execution Monitors for IoT Middleware",
+            "url": "https://doi.org/10.1145/3322431.3325098",
+            "source": "openalex",
+            "snippet": "Event-based systems lie at the heart of many cloud-based Internet-of-Things (IoT) platforms. This combination of the Broker architectural style and the Publisher-Subscriber design pattern provides a way for smart devices to communicate and coordinate with one another. The present",
+            "published": "2019",
+            "authors": [
+              "Fuentes Carranza",
+              "Philip W. L. Fong"
+            ],
+            "extra": {
+              "cited_by": 15,
+              "venue": "ACM Symposium on Access Control Models and Technologies (SACMAT)",
+              "license": "CC0 metadata"
+            },
+            "id": "d7df63e27452",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "OpenAI",
+            "url": "https://en.wikipedia.org/wiki/OpenAI",
+            "source": "wikipedia",
+            "snippet": "OpenAI Group PBC is an American artificial intelligence (AI) public benefit corporation (PBC) headquartered in San Francisco, California. It develops generative AI models, particularly its generative pre-trained transformer (GPT) series of large language models. Its release of Ch",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "646aa660e671",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5751424179999987,
+          "search": 0.4129867420000011,
+          "rank": 1.1247172679999977,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.1129201010000003,
+          "total": 4.4727319689999945
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Anna's Archive",
+      "views": 47102,
+      "context": "Shadow library search engine",
+      "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
+      "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "software",
+      "category_by": "nvidia",
+      "signal": "👁 47,102 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "what is Anna's Archive",
+          "Anna's Archive key facts"
+        ],
+        "answer": "Anna's Archive is an open-source search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It aggregates records from Z-Library, Sci-Hub, and Library Genesis, and claims to be \"the largest truly open library in human history,\" aiming to catalog all books in existence [1]. Shadow libraries are online repositories of paywalled or access-controlled digital media, and Anna's Archive is one of the most popular alongside Library Genesis, Sci-Hub, and Z-Library [2]. The platform does not host files directly but links to third-party downloads, which has led to government blocks and legal action from rightsholders and publishing trade associations for large-scale copyright infringement [1].",
+        "followups": [
+          "How does it aggregate records?",
+          "What are the legal risks?",
+          "Is it truly open source?"
+        ],
+        "sources": [
+          {
+            "title": "Anna's Archive",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Archive",
+            "source": "wikipedia",
+            "snippet": "Anna's Archive is an open-source search engine for shadow libraries that was launched by the pseudonymous Anna, shortly after law enforcement efforts to shut down Z-Library in 2022. The site aggregates records from Z-Library, Sci-Hub, and Library Genesis (LibGen), among other sou",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "5b4cf16199ec",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Shadow library",
+            "url": "https://en.wikipedia.org/wiki/Shadow_library",
+            "source": "wikipedia",
+            "snippet": "Shadow libraries, also referred to as pirate libraries or black open access, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible. Shadow libraries usually contain textual works such as acade",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "38dda6458201",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Anna (Frozen)",
+            "url": "https://en.wikipedia.org/wiki/Anna_(Frozen)",
+            "source": "wikipedia",
+            "snippet": "Anna of Arendelle ( AH-nə) is a fictional character who appears in Walt Disney Animation Studios' 53rd animated fantasy film Frozen (2013) and its sequel Frozen 2 (2019). She is voiced by Kristen Bell as an adult. At the beginning of the film, Livvy Stubenrauch and Katie Lopez pr",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "647f57eec214",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Internet Archive",
+            "url": "https://en.wikipedia.org/wiki/Internet_Archive",
+            "source": "wikipedia",
+            "snippet": "The Internet Archive is an American non-profit library founded in 1996 by Brewster Kahle that runs a digital library website, archive.org. It provides free access to collections of digitized media including websites, software applications, music, audiovisual, and print materials.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "102c0b669ebc",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Archive.today",
+            "url": "https://en.wikipedia.org/wiki/Archive.today",
+            "source": "wikipedia",
+            "snippet": "archive.today (also known as archive.is, among other domains) is a web archiving website that saves snapshots on demand. It has support for JavaScript-heavy sites such as Google Maps and X.com. archive.today records two snapshots: one replicates the original webpage including any",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "0aa6d6cad6a4",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Anna of Russia",
+            "url": "https://en.wikipedia.org/wiki/Anna_of_Russia",
+            "source": "wikipedia",
+            "snippet": "Anna Ioannovna (Russian: Анна Иоанновна; 7 February [O.S. 28 January] 1693 – 28 October [O.S. 17 October] 1740), also russified as Anna Ivanovna and sometimes anglicized as Anne, served as regent of the Duchy of Courland and Semigallia from 1711 until 1730 and then ruled as Empre",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "bc3214c22cec",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Anna Genovese",
+            "url": "https://en.wikipedia.org/wiki/Anna_Genovese",
+            "source": "wikipedia",
+            "snippet": "Anna Genovese (formerly Vernotico, née Giovaninna Petillo; 28 October 1905 – January 1982) was an Italian-American businesswoman and the second wife of mobster Vito Genovese of the Genovese crime family and the Costello crime syndicate. She played a key role in Manhattan's drag b",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "17f2b0521893",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Wayback Machine",
+            "url": "https://en.wikipedia.org/wiki/Wayback_Machine",
+            "source": "wikipedia",
+            "snippet": "The Wayback Machine is a digital archive of the World Wide Web founded by the Internet Archive, an American nonprofit organization based in San Francisco, California. Launched for public access on October 25, 2001, the service allows users to go \"back in time\" to see how its cata",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "fe5e65890d87",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.37175920100000326,
+          "search": 0.3143610329999973,
+          "rank": 1.9658372420000063,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.6519856299999987,
+          "total": 4.271172793999995
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    }
+  ]
+}
