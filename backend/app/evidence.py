@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 
+from .codeblocks import prose
 from .retrieval.text import tokenize
 
 _CITE = re.compile(r"\[(\d{1,2})\]")
@@ -23,7 +24,7 @@ MAX_PASSAGE = 700
 
 
 def _claim_sentences(answer: str) -> list[str]:
-    return [s for s in _ANS_SENT.split(answer or "") if s and s.strip()]
+    return [s for s in _ANS_SENT.split(prose(answer or "")) if s and s.strip()]
 
 
 def _best_span(passage: str, claim_terms: set[str]) -> tuple[int, int, float]:

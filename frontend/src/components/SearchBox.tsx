@@ -1,12 +1,13 @@
-import { ArrowUp, BookOpen, Cpu, Database, GraduationCap, Globe, Languages, Palette, RectangleHorizontal, RectangleVertical, Square } from "lucide-react";
+import { ArrowUp, BookOpen, Code2, Cpu, Database, GraduationCap, Globe, Languages, Palette, RectangleHorizontal, RectangleVertical, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LANGS } from "../lib/langs";
 
 export const FOCUS = [
-  { id: "all", label: "All", icon: Globe, hint: "Wikipedia, OpenAlex, arXiv, Hacker News" },
+  { id: "all", label: "All", icon: Globe, hint: "Wikipedia, OpenAlex, arXiv, Hacker News (+ MDN and Stack Overflow for coding questions)" },
   { id: "wiki", label: "Encyclopedia", icon: BookOpen, hint: "Wikipedia (+ your index)" },
   { id: "academic", label: "Academic", icon: GraduationCap, hint: "OpenAlex + arXiv papers" },
   { id: "tech", label: "Tech", icon: Cpu, hint: "Hacker News + arXiv" },
+  { id: "code", label: "Code", icon: Code2, hint: "MDN docs + Stack Overflow accepted answers, with a runnable example" },
   { id: "local", label: "My index", icon: Database, hint: "Your ingested open datasets" },
   { id: "image", label: "Create image", icon: Palette, hint: "Generate an image with NVIDIA visual GenAI (FLUX)" },
 ];

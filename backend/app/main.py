@@ -36,6 +36,8 @@ from .research import ResearchService
 from .retrieval.local_index import LocalIndex
 from .sources.arxiv import ArxivSource
 from .sources.hackernews import HackerNewsSource
+from .sources.mdn import MDNSource
+from .sources.stackoverflow import StackOverflowSource
 from .sources.openalex import OpenAlexSource
 from .sources.wikipedia import WikipediaSource
 from .store import ThreadStore
@@ -53,6 +55,8 @@ def build_engine(http: httpx.AsyncClient) -> tuple[AnswerEngine, LocalIndex]:
         "openalex": OpenAlexSource(http, ua, to, mailto=settings.contact_email, api_key=settings.openalex_api_key),
         "arxiv": ArxivSource(http, ua, to),
         "hackernews": HackerNewsSource(http, ua, to),
+        "mdn": MDNSource(http, ua, to),
+        "stackoverflow": StackOverflowSource(http, ua, to),
         "local": local,
     }
     return AnswerEngine(settings, nv, sources), local

@@ -9,6 +9,8 @@ from __future__ import annotations
 import re
 from collections import Counter
 
+from .codeblocks import prose, sub_prose
+
 LANGUAGES: dict[str, dict] = {
     "en":       {"label": "English",  "native": "English",  "name": "English", "dir": "ltr", "wiki": "en"},
     "zh":       {"label": "Chinese",  "native": "简体中文", "name": "Simplified Chinese (简体中文)", "dir": "ltr", "wiki": "zh"},
@@ -67,7 +69,7 @@ CITE = re.compile(r"\[(\d{1,2})\]")
 
 
 def citations(text: str) -> Counter:
-    return Counter(int(n) for n in CITE.findall(text))
+    return Counter(int(n) for n in CITE.findall(prose(text)))
 
 
 def _paragraphs(text: str) -> list[str]:
@@ -82,8 +84,8 @@ def restore_citations(original: str, translated: str, n_sources: int) -> str:
        but the translation lost is appended to the end of that paragraph. Otherwise, missing ones are
        appended to the final paragraph. Numbers never change, so [n] still points at the same source.
     """
-    translated = re.sub(r"\s*\[(\d{1,2})\]",
-                        lambda m: m.group(0) if 1 <= int(m.group(1)) <= n_sources else "", translated)
+    translated = sub_prose(r"\s*\[(\d{1,2})\]",
+                           lambda m: m.group(0) if 1 <= int(m.group(1)) <= n_sources else "", translated)
     o_par, t_par = _paragraphs(original), _paragraphs(translated)
     if not t_par:
         return original

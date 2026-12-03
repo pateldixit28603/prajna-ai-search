@@ -13,6 +13,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .codeblocks import prose
+
 MODEL_NAMES = {
     "nvidia/nemotron-3.5-lightning-30b-a3b": "Nemotron 3.5 Lightning",
     "nvidia/nemotron-3.5-bolt-e4b": "Nemotron 3.5 Bolt",
@@ -43,7 +45,7 @@ def _r(x: Any) -> float | None:
 
 
 def cited_numbers(answer: str) -> set[int]:
-    return {int(n) for n in _CITE.findall(answer or "")}
+    return {int(n) for n in _CITE.findall(prose(answer or ""))}
 
 
 def build_trace(res, answer: str = "", *, ttft: float | None = None, total: float | None = None,
@@ -152,4 +154,4 @@ def build_trace(res, answer: str = "", *, ttft: float | None = None, total: floa
 
 def count_repairs(before: str, after: str) -> int:
     """How many citations citation repair added."""
-    return max(0, len(_CITE.findall(after)) - len(_CITE.findall(before)))
+    return max(0, len(_CITE.findall(prose(after))) - len(_CITE.findall(prose(before))))

@@ -4,15 +4,17 @@ import { createPortal } from "react-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Evidence, Source } from "../lib/api";
+import CodeBlock, { mapProse } from "./CodeBlock";
 
 /** Turn "[3]" citations into markdown links "#cite-3-k", where k counts earlier [3]s (evidence key). */
 function linkCitations(md: string) {
   const seen = new Map<string, number>();
-  return md.replace(/\[(\d{1,2})\](?!\()/g, (_m, n: string) => {
+  // code is skipped, exactly like the backend's evidence keys: `arr[1]` is not citation 1
+  return mapProse(md, (prose) => prose.replace(/\[(\d{1,2})\](?!\()/g, (_m, n: string) => {
     const k = seen.get(n) ?? 0;
     seen.set(n, k + 1);
     return `[${n}](#cite-${n}-${k})`;
-  });
+  }));
 }
 
 type Open = { key: string; rect: DOMRect; pinned: boolean };
@@ -114,6 +116,13 @@ export default function Answer({ text, sources, streaming, dir, evidence }: {
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          pre({ children }) {
+            const child = Array.isArray(children) ? children[0] : children;
+            const props = (child as any)?.props ?? {};
+            const lang = /language-([\w+#-]+)/.exec(props.className ?? "")?.[1] ?? "";
+            const code = String(props.children ?? "").replace(/\n$/, "");
+            return <CodeBlock lang={lang} code={code} streaming={streaming} />;
+          },
           a({ href, children }) {
             const m = href?.match(/^#cite-(\d+)-(\d+)$/);
             if (m) {

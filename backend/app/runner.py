@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 
 import httpx
 
+from .codeblocks import prose
 from .retrieval.text import tokenize
 
 
@@ -59,7 +60,7 @@ _SENT = re.compile(r"(?<=[.!?।])\s+(?!\[\d)|\n+")
 
 def citation_metrics(result: dict) -> dict:
     """Citation coverage, validity and a lexical faithfulness proxy for one answer."""
-    text = result["answer"].split("> _Extractive mode")[0]
+    text = prose(result["answer"].split("> _Extractive mode")[0])     # code lines are not claims
     sents = [s.strip() for s in _SENT.split(text) if len(s.strip().split()) >= 5 and not s.strip().startswith("**")]
     n_sources = len(result["sources"])
     cited = valid = faithful = 0

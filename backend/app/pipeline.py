@@ -24,7 +24,7 @@ from .config import Settings
 from . import lang as L
 from .fallback import extractive_answer, heuristic_followups
 from .nvidia import NvidiaClient
-from .prompts import ANSWER_SYSTEM, ANSWER_USER, FOLLOWUP_SYSTEM, REWRITE_SYSTEM
+from .prompts import ANSWER_SYSTEM, ANSWER_USER, CODE_RULE, FOLLOWUP_SYSTEM, REWRITE_SYSTEM
 from .retrieval.bm25 import BM25
 from .retrieval.fusion import argsort_desc, cosine, rrf
 from .retrieval.text import chunk_text
@@ -37,8 +37,29 @@ FOCUS_MODES: dict[str, dict] = {
     "wiki":     {"label": "Encyclopedia", "sources": ["wikipedia", "local"]},
     "academic": {"label": "Academic", "sources": ["openalex", "arxiv"]},
     "tech":     {"label": "Tech news", "sources": ["hackernews", "arxiv"]},
+    "code":     {"label": "Code",     "sources": ["mdn", "stackoverflow", "wikipedia"]},
     "local":    {"label": "My index", "sources": ["local"]},
 }
+
+
+CODE_SOURCES = ["mdn", "stackoverflow"]
+_CODE_WORDS = re.compile(
+    r"\b(python|javascript|typescript|js|ts|node(?:\.?js)?|npm|pip|java(?:script)?|kotlin|swift|golang|rust(?:lang)?|c\+\+|c#|"
+    r"php|ruby|sql|mysql|postgres(?:ql)?|sqlite|regex|regexp|css|html|dom|react|vue|angular|svelte|next\.?js|django|flask|"
+    r"fastapi|pandas|numpy|git|docker|kubernetes|bash|shell script|powershell|json|yaml|api|async|await|promise|"
+    r"fetch\(?|array|dict(?:ionary)?|hashmap|for loop|while loop|function|method|class|constructor|lambda|"
+    r"compile|compiler|syntax error|exception|traceback|stack trace|segfault|null pointer|undefined is not|"
+    r"typeerror|valueerror|keyerror|indexerror|referenceerror|syntaxerror|nullpointerexception|flexbox|css grid)\b",
+    re.I)
+_CODE_TOKENS = re.compile(r"`[^`]+`|\w+\.\w+\(|\w+\(\)|=>|::|</?\w+>|\berror:|\$ \w+")
+
+
+def is_code_question(q: str) -> bool:
+    """Programming questions also search the official docs (MDN) and Stack Overflow accepted answers."""
+    q = q or ""
+    return bool(_CODE_TOKENS.search(q)) or len(_CODE_WORDS.findall(q)) >= 1 and bool(
+        re.search(r"\b(how|why|what|fix|error|use|write|convert|difference|example|code|implement|create|make|"
+                  r"get|set|remove|sort|parse|read|check|best way|vs|center|align|install|run|debug|call|return|import|loop)\b", q, re.I))
 
 
 @dataclass
@@ -105,10 +126,14 @@ class AnswerEngine:
     # ------------------------------------------------------------ 2. fan-out
     async def gather(self, queries: list[str], focus: str,
                      native: tuple[str, str] | None = None,
-                     stats: dict | None = None) -> tuple[list[Document], list[str]]:
+                     stats: dict | None = None, code: bool = False) -> tuple[list[Document], list[str]]:
         """Fan out to every source. `native` = (wiki edition, original question): for a non-English
-        answer language, the matching Wikipedia edition (ru.wikipedia.org, …) is searched too."""
-        names = [n for n in FOCUS_MODES.get(focus, FOCUS_MODES["all"])["sources"] if n in self.sources]
+        answer language, the matching Wikipedia edition (ru.wikipedia.org, …) is searched too.
+        `code`: a programming question in the All focus also searches the code sources."""
+        names = list(FOCUS_MODES.get(focus, FOCUS_MODES["all"])["sources"])
+        if code and focus == "all":
+            names += [n for n in CODE_SOURCES if n not in names]
+        names = [n for n in names if n in self.sources]
         warnings: list[str] = []
         stats = stats if stats is not None else {}
 
@@ -256,7 +281,8 @@ class AnswerEngine:
         t1 = time.perf_counter()
         edition = L.wiki_edition(lang or L.detect_language(question))
         stats: dict = {}
-        docs, warnings = await self.gather(queries, focus, (edition, question) if edition else None, stats)
+        code = focus == "code" or (focus == "all" and is_code_question(question))
+        docs, warnings = await self.gather(queries, focus, (edition, question) if edition else None, stats, code=code)
         t2 = time.perf_counter()
         ranked, info = await self.rank(question, queries, docs)
         trace["rank"] = info.pop("trace", {})
@@ -265,7 +291,7 @@ class AnswerEngine:
         res = SearchResult(question, queries, sources, passages, warnings,
                            {"plan": t1 - t0, "search": t2 - t1, "rank": t3 - t2})
         res.timings |= {k: float(v) for k, v in info.items()}
-        trace["search"] = {"focus": focus, "sources": list(stats.values()), "unique_docs": len(docs)}
+        trace["search"] = {"focus": focus, "sources": list(stats.values()), "unique_docs": len(docs), "code": code}
         trace["select"] = {"sources": len(sources), "passages": len(passages)}
         res.trace = trace
         return res
@@ -302,8 +328,10 @@ class AnswerEngine:
                 yield piece
                 await asyncio.sleep(0.004)
             return
-        messages = [{"role": "system", "content": ANSWER_SYSTEM.format(
-            today=dt.date.today().isoformat(), lang_rule=L.language_instruction(lang))}]
+        system = ANSWER_SYSTEM.format(today=dt.date.today().isoformat(), lang_rule=L.language_instruction(lang))
+        if res.trace.get("search", {}).get("code"):
+            system += "\n" + CODE_RULE
+        messages = [{"role": "system", "content": system}]
         for h in history[-3:]:
             messages += [{"role": "user", "content": h["question"]},
                          {"role": "assistant", "content": h["answer"][:1500]}]
@@ -356,9 +384,14 @@ class AnswerEngine:
         for p in res.passages:
             support.setdefault(num[p.doc.id], set()).update(tokenize(f"{p.doc.title} {p.text}"))
         out_lines = []
+        in_fence = False
         for line in answer.split("\n"):
             stripped = line.strip()
-            if not stripped or stripped.startswith(("#", "|", ">", "```")):
+            if stripped.startswith(("```", "~~~")):
+                in_fence = not in_fence
+                out_lines.append(line)
+                continue
+            if in_fence or not stripped or stripped.startswith(("#", "|", ">")):
                 out_lines.append(line)
                 continue
             parts = re.split(r"(?<=[.!?।])(\s+)(?!\[\d)", line)

@@ -9,7 +9,7 @@ Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a qu
 ### 🔴 Live: **[prajna-ai-search-l11b.onrender.com](https://prajna-ai-search-l11b.onrender.com)**. Ask it anything in English, Chinese, Hindi, Spanish, Arabic or Russian.
 <sub>Free hosting: if nobody has used it for a while, the first search takes about a minute to wake the server.</sub>
 
-![Prajna live, answering a Hinglish question with NVIDIA Nemotron and cited sources](docs/live-demo.jpg)
+![Prajna live, answering a question with NVIDIA Nemotron and cited sources](docs/live-demo.jpg)
 
 **It runs every day without anyone touching it.** A GitHub Actions job:
 - 📰 **[Prajna Daily](DIGEST.md)** is a global tech-trends digest. Each day it picks what's trending in tech from the Hacker News front page, new GitHub repos by stars, Hugging Face daily papers (or new arXiv AI papers) and tech-only Wikipedia most-read. NVIDIA NIM sorts the topics into categories (AI & ML, Chips & Hardware, Software & Dev Tools, Open Source, Security, Science & Space, Big Tech & Startups, Gadgets), with keyword rules as the fallback. Prajna then researches each topic and publishes cited answers with category filters and "why it's trending" signals ([web version](https://pateldixit28603.github.io/prajna-ai-search/)).
@@ -21,6 +21,7 @@ Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a qu
 
 | Feature | How |
 |---|---|
+| **Code answers in Search** 🆕 | Coding questions (auto-detected in *All*, or pick the *Code* focus) also search the official docs (MDN Web Docs) and Stack Overflow questions that have an **accepted** answer. Nemotron answers with cited explanations plus one minimal runnable example. JavaScript and HTML examples get a **Run / Preview** button that executes them in a sandbox in your browser (no network), with the console output shown under the code. Citations, evidence, translations and the Glass box skip code, so `arr[1]` is never mistaken for source 1 |
 | **Code review** 🆕 | A *Review code* page (`/#code`). Paste up to 400 lines and get what the code does (with a clickable line-by-line walkthrough), a bug list and a fix. Python's real parser (`ast`) and rule checks (mutable defaults, `is` with literals, bare `except`, `eval`, `shell=True`, unused imports; `==`/`var`/`innerHTML`/`eval` for JS/TS; bracket balance for brace languages; hard-coded keys everywhere) run first, each linked to the official docs. Nemotron must quote the code for every finding; Prajna finds the quote in the file, corrects wrong line numbers and drops findings about code that isn't there. The fix is re-parsed and re-scanned ("6 issues → 0") and shown as a diff |
 | **Prajna Build (websites)** 🆕 | A *Build site* page (`/#build`). Describe a website in a sentence and get one self-contained HTML file with a live preview (desktop / tablet / phone). Prajna researches the topic first (Bolt + Embed 1B + Rerank 8B), so the facts on the page are real and link to a Sources section. Nemotron writes the code, then Prajna checks it in code (viewport, headings, alt text, labels, external requests, broken source links, cut-off files) and gives a score. Edit by typing, keep versions, download the .html |
 | **Source agreement** 🆕 | An *Agreement* tab on every answer. Each key claim is checked against every source: a headline ("Sources disagree on 1 of 5 claims"), an agreement meter, a *Where sources disagree* panel quoting both sides with highlighted passages, and a claim × source matrix (✓ same / ✗ different / · silent). Nemotron Lightning labels the whole matrix in one call; the verdicts and score are counted in code. Runs on demand and is cached with the answer; without NVIDIA it falls back to word overlap and says it can't detect disagreement |
@@ -37,7 +38,7 @@ Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a qu
 | **Hybrid retrieval** | BM25 (lexical) ⊕ NVIDIA `nemotron-3.5-embed-1b` embeddings (semantic), fused with Reciprocal Rank Fusion |
 | **Neural reranking** | NVIDIA `nemotron-3.5-rerank-8b` cross-encoder picks the best passages |
 | **Grounded answers** | NVIDIA Nemotron LLM streams Markdown answers with `[n]` citations (reasoning `<think>` blocks are filtered out) |
-| **Focus modes** | All · Encyclopedia · Academic · Tech · My index |
+| **Focus modes** | All · Encyclopedia · Academic · Tech · Code · My index |
 | **Local knowledge base** | Ingest the Simple-English Wikipedia dump, chosen Wikipedia articles, or your own `.md/.txt/.jsonl` |
 | **Runs anywhere** | Hosted NVIDIA API (no GPU) **or** fully self-hosted NIM containers on your own GPU |
 | **Graceful degradation** | No key? It still works in *extractive mode* (cited sentence extraction) |
@@ -112,7 +113,7 @@ After each push, the **Live site check** workflow (`.github/workflows/deploy.yml
 - All website/UI text is in English: labels, placeholders, examples, buttons and messages. Answers can still be shown in the 6 answer languages, and the language picker uses English names (Chinese, Hindi, …).
 - Keep the UI professional and consistent: dark theme, NVIDIA green accent, and a layout that works at phone width.
 - Exactly 6 answer languages: English, Chinese, Hindi, Spanish, Arabic and Russian. Hinglish was removed on the owner's request (2026-12-02) and must not come back; Roman-script Hindi questions are answered in English.
-- Product direction (owner, 2026-12-02): work like other search engines, but keep adding what Claude, ChatGPT, Perplexity and Google don't offer by default, and say in the CHANGELOG which gap each feature fills. Prajna must also be good at real coding and building websites, so keep improving **Prajna Build** (`/#build`). Done: the `build:html` probe and **Code review** (`/#code`, explain + find bugs for pasted code). Next up: a code-answer mode in Search (cited official docs plus a runnable snippet); multi-page sites; one-click publish of a built site to a shareable link.
+- Product direction (owner, 2026-12-02): work like other search engines, but keep adding what Claude, ChatGPT, Perplexity and Google don't offer by default, and say in the CHANGELOG which gap each feature fills. Prajna must also be good at real coding and building websites, so keep improving **Prajna Build** (`/#build`). Done: the `build:html` probe and **Code review** (`/#code`, explain + find bugs for pasted code). Also done: code answers in Search (MDN + Stack Overflow accepted answers, runnable JS/HTML examples). Next up: multi-page sites; one-click publish of a built site to a shareable link.
 
 ## Production (Docker)
 

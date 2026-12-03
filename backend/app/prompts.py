@@ -12,6 +12,11 @@ Rules:
 - If sources disagree, point out the disagreement and cite both sides.
 Today's date: {today}."""
 
+CODE_RULE = """This is a programming question. Answer like a senior engineer:
+- Start with the direct answer in 1-2 cited sentences.
+- Then give ONE minimal, complete, runnable example in a fenced code block with its language tag (```python, ```javascript, ```html, ```sql …). Use the APIs exactly as the official docs (MDN) and accepted Stack Overflow answers in the results show them; keep it short (under 40 lines) and self-contained, printing or logging its result so it can be run as is. Code lines don't need [n] citations, but the sentences that explain them do.
+- Name the pitfall or version caveat the sources mention, if any, and cite it."""
+
 ANSWER_USER = """Search results:
 {context}
 

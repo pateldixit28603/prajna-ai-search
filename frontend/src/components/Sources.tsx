@@ -7,6 +7,8 @@ const BADGE: Record<string, string> = {
   arxiv: "aX",
   openalex: "OA",
   hackernews: "Y",
+  stackoverflow: "SO",
+  mdn: "M",
   local: "◆",
 };
 

@@ -129,6 +129,22 @@ async def main() -> None:
                 raise RuntimeError("arXiv returned no papers")
             return f"{len(docs)} papers"
         results.append(await probe("source:arxiv", arxiv()))
+        # Code focus sources: Stack Overflow accepted answers + MDN docs
+        from app.sources.mdn import MDNSource
+        from app.sources.stackoverflow import StackOverflowSource
+        so, mdn = StackOverflowSource(http, settings.user_agent), MDNSource(http, settings.user_agent)
+        async def stackoverflow():
+            docs = await so.search("reverse a list python", 3)
+            if not docs:
+                raise RuntimeError("Stack Overflow returned no questions with accepted answers")
+            return f"{len(docs)} accepted answers, first: {docs[0].title[:40]} ({len(docs[0].content)} chars)"
+        results.append(await probe("source:stackoverflow", stackoverflow()))
+        async def mdn_docs():
+            docs = await mdn.search("fetch api", 3)
+            if not docs:
+                raise RuntimeError("MDN returned no pages")
+            return f"{len(docs)} pages, first: {docs[0].title[:40]} ({len(docs[0].content)} chars)"
+        results.append(await probe("source:mdn", mdn_docs()))
     # Fact-check mode: the answer model must label passage stances as parseable JSON
     from types import SimpleNamespace
     from app.factcheck import judge
@@ -220,6 +236,23 @@ async def main() -> None:
         return (f"{r['model'].split('/')[-1]} pinned={v['pinned']} dropped={v['dropped']} confirmed={v['confirmed']} "
                 f"{fixed} in {r['timings']['model']}s")
     results.append(await probe("code:review", code_review(), timeout=120))
+    # Code answers in Search: retrieve from the Code focus and check the answer has a code block and citations
+    import httpx as _httpx
+    from app.main import build_engine
+    from app.codeblocks import segments
+    async def code_answer():
+        async with _httpx.AsyncClient(follow_redirects=True) as http2:
+            engine, _ = build_engine(http2)
+            res = await engine.retrieve("How do I reverse a list in Python?", "code", [])
+            text = "".join([t async for t in engine.answer_stream(res, [])])
+            await engine.nv.aclose()
+        srcs = sorted({d.source for d in res.sources})
+        fenced = [p for c, p in segments(text) if c and p.startswith("```")]
+        if not fenced:
+            raise RuntimeError(f"no fenced code block in the answer (sources={srcs}, warnings={res.warnings})")
+        from app.lang import citations
+        return f"{len(fenced)} code block(s), {sum(citations(text).values())} citations, sources={srcs}"
+    results.append(await probe("code:answer", code_answer(), timeout=150))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}
