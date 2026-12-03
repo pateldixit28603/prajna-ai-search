@@ -62,6 +62,18 @@ jobs:
                 echo "$body" | python3 -m json.tool | head -40
                 page=$(curl -s -m 60 "$SITE/")
                 echo "$page" | grep -q '<div id="root">' && echo "UI page served OK" || { echo "::error::UI page missing"; exit 1; }
+                # the UI bundle must be the new one too (not only the API): check what a visitor actually gets
+                js=$(echo "$page" | grep -o '/assets/index-[A-Za-z0-9_-]*\.js' | head -1)
+                cc=$(curl -sI -m 60 "$SITE/" | grep -i '^cache-control' | tr -d '\r')
+                bundle=$(curl -s -m 60 "$SITE$js")
+                echo "UI bundle: $js (${#bundle} bytes), index.html $cc"
+                if echo "$bundle" | grep -q 'Hinglish'; then
+                  echo "::warning title=Old UI::The served UI bundle $js still contains Hinglish"
+                elif ! echo "$bundle" | grep -q 'Review code'; then
+                  echo "::warning title=Old UI::The served UI bundle $js has no Review code tab"
+                else
+                  echo "::notice title=UI bundle::Live UI bundle $js is current (6 languages, Review code tab)"
+                fi
                 echo "::notice::Live site is running $live"
                 exit 0
               fi

@@ -45,3 +45,22 @@ def test_search_stream_and_threads(tmp_path):
 
         assert c.post("/api/search", json={"query": "x", "focus": "nope"}).status_code == 400
         assert c.post("/api/search", json={"query": "", "focus": "all"}).status_code == 422
+
+
+def test_index_html_is_never_cached(tmp_path):
+    import pytest
+    from app.main import DIST
+    if not (DIST / "index.html").exists():
+        pytest.skip("frontend not built")
+    from app.nvidia import NvidiaClient
+    from app.pipeline import AnswerEngine
+    from app.store import ThreadStore
+    from conftest import make_settings
+    s = make_settings(tmp_path)
+    app.state.engine = AnswerEngine(s, NvidiaClient(s), {})
+    app.state.store = ThreadStore(tmp_path / "t.db")
+    with TestClient(app) as c:
+        for path in ("/", "/some/page"):
+            r = c.get(path)
+            assert r.status_code == 200 and '<div id="root">' in r.text
+            assert "no-cache" in r.headers["cache-control"]

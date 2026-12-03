@@ -495,4 +495,8 @@ if DIST.exists():
     @app.get("/{path:path}", include_in_schema=False)
     async def spa(path: str):
         f = DIST / path
-        return FileResponse(f if path and f.is_file() else DIST / "index.html")
+        if path and f.is_file():
+            return FileResponse(f)
+        # index.html must never be served from a stale browser cache: it names the current JS/CSS bundles,
+        # so a cached copy keeps showing the old UI after a deploy. The hashed /assets files can be cached.
+        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache, must-revalidate"})
