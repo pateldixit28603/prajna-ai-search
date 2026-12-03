@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "NSA advises immediate transition to post-quantum cryptography",
-      "points": 1615,
-      "comments": 867,
+      "points": 1732,
+      "comments": 897,
       "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
       "discussion": "https://news.ycombinator.com/item?id=50730738",
       "question": "NSA advises immediate transition to post-quantum cryptography — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 1,615 points on Hacker News · 867 comments",
+      "signal": "▲ 1,732 points on Hacker News · 897 comments",
       "result": {
         "question": "NSA advises immediate transition to post-quantum cryptography — what is this about and why does it matter?",
         "focus": "all",
@@ -24,11 +24,11 @@
           "what is post-quantum cryptography",
           "why is post-quantum cryptography important"
         ],
-        "answer": "NSA advises immediate transition to post-quantum cryptography [1] to protect national security against the quantum threat [6]. This matters because quantum computers could break current public-key encryption, jeopardizing global digital security [6].\n\nPost-quantum cryptography (PQC) refers to algorithms designed to be secure against quantum attacks [6]. Most widely used public-key systems rely on mathematical problems—integer factorization, discrete logarithm, and elliptic-curve discrete logarithm—that Shor's algorithm can solve efficiently on a sufficiently powerful quantum computer [6]. Once such computers exist, RSA, ECDSA, ECDH, and DSA will need replacement [5].\n\nThe implications are significant: vulnerable cryptography could fail at end-of-life, making timely migration critical for data that must remain secret for years [4]. NIST has led a PQC standardization effort since 2016, publishing four quantum-safe algorithms in July 2022 [4]. Cryptographic agility—the ability to swap algorithms—is essential for smooth migration [5].\n\nOrganizations should prioritize migrating sensitive data, ensure systems are crypto-agile, or adopt hybrid algorithms as a transition strategy [4][5]. The exact date of the quantum threat, known as Q-Day, remains uncertain, but delaying migration risks widespread insecurity [6].",
+        "answer": "NSA advises immediate transition to post-quantum cryptography [1] to protect national security data from future quantum computer attacks. This directive matters because current public-key systems like RSA and ECDSA rely on mathematical problems that quantum computers could solve efficiently using Shor's algorithm, rendering them insecure [5][6].\n\nThe transition is urgent because adversaries may already be harvesting encrypted data today to decrypt later—a \"harvest now, decrypt later\" strategy [4][8]. Once quantum computers reach sufficient power (Q-Day), today's encrypted communications, financial transactions, and government secrets could be exposed [8]. NIST has been leading a standardization effort since 2016, publishing four quantum-resistant algorithms in July 2022 [4]. Migration is critical for data requiring long-term confidentiality, and systems must become crypto-agile to support hybrid or future algorithms [4][5]. Failure to transition before quantum computers become practical will jeopardize the security of widely deployed communication protocols, digital signing mechanisms, and authentication frameworks [5].",
         "followups": [
-          "What are some PQC algorithms?",
-          "When is the quantum threat real?",
-          "How do I start migrating now?"
+          "What are some post-quantum algorithms?",
+          "How difficult is the transition?",
+          "When is Q-Day expected?"
         ],
         "sources": [
           {
@@ -41,8 +41,8 @@
               "intunderflow"
             ],
             "extra": {
-              "points": 1617,
-              "comments": 867,
+              "points": 1737,
+              "comments": 898,
               "discussion": "https://news.ycombinator.com/item?id=50730738"
             },
             "id": "5729b9b41ece",
@@ -175,36 +175,36 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5234748150000001,
-          "search": 1.0065705579999928,
-          "rank": 1.191677788000007,
+          "plan": 0.48471668099999476,
+          "search": 0.30143704900000046,
+          "rank": 1.2496815739999931,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.721877222999993,
-          "total": 5.564281437999995
+          "retrieve": 2.0359461009999933,
+          "total": 4.346125263999994
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
+        "sentences": 7,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.6
+        "faithfulness": 0.5714285714285714
       }
     },
     {
       "kind": "hackernews",
       "topic": "What to Make of the NSA Advisory",
-      "points": 558,
-      "comments": 166,
+      "points": 631,
+      "comments": 193,
       "link": "https://words.filippo.io/nsa-advisory/",
       "discussion": "https://news.ycombinator.com/item?id=50734452",
       "question": "What to Make of the NSA Advisory — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 558 points on Hacker News · 166 comments",
+      "signal": "▲ 631 points on Hacker News · 193 comments",
       "result": {
         "question": "What to Make of the NSA Advisory — what is this about and why does it matter?",
         "focus": "all",
@@ -213,11 +213,11 @@
           "NSA advisory what is it about",
           "why does NSA advisory matter"
         ],
-        "answer": "The National Security Agency (NSA) is a U.S [2]. Department of Defense intelligence agency responsible for global signals intelligence (SIGINT) collection and the protection of U.S [7]. communications networks, with approximately 32,000 employees [7]. Established in 1952 by President Harry S. Truman, it became the largest U.S [7]. intelligence organization during the Cold War, though the CIA later surpassed it in budget, with $14.7 billion allocated as of 2013 [7].\n\nNSA surveillance programs have faced extensive constitutional scrutiny. The agency conducts bulk collection of telephony metadata for domestic and international telephone calls, as well as targeted interception of Internet-based communications for foreign targets, which may inadvertently acquire U.S [4]. persons' communications [4]. Legal challenges center on whether these activities violate constitutional protections, with scholars arguing the seizures are unconstitutional due to the mass collection of private phone records without specific warrants [2]. The consistency of surveillance practices across administrations has been noted, though legal justifications shift frequently [3]. Additionally, the Dual EC DRBG cryptographic standard was withdrawn in 2014 after public criticism that the NSA may have inserted a backdoor into a NIST-recommended random number generator [5].",
+        "answer": "The National Security Agency (NSA) is a U.S [2]. Department of Defense intelligence agency established in 1952 [7], responsible for global signals intelligence (SIGINT) collection and the protection of U.S. communications networks. It conducts worldwide mass data collection and has been known to physically bug electronic systems [7].\n\nKey aspects of NSA surveillance activities include: [4]\n\n- **Bulk telephony metadata collection**: The NSA collects metadata from telephone calls domestically and internationally, approved by the Foreign Intelligence Surveillance Court (FISC) under the Foreign Intelligence Surveillance Act (FISA) of 1978 [4].\n\n- **Internet communications interception**: Targets foreigners outside the U.S., but may inadvertently acquire U.S [4]. persons' communications [4].\n\n- **Legal consistency across administrations**: Despite shifting legal justifications, surveillance programs have remained remarkably consistent from the Bush administration to the present [3].\n\n- **Constitutional concerns**: NSA data seizures raise serious constitutional problems regarding private companies being compelled to turn over call records, with metadata stored for later analysis [2].\n\n- **Cryptography controversy**: Dual EC DRBG, a pseudorandom number generator standardized by NIST, was widely suspected of containing a National Security Agency backdoor and was withdrawn in 2014 [5].\n\n- **Civil liberties implications**: The complexity of surveillance programs creates significant challenges for civil liberties analysis, with implications that are \"largely consistent\" across program variations [3].\n\n[3][4][5][7]",
         "followups": [
-          "What specific advisory are you referring to?",
-          "What are the privacy concerns?",
-          "How does this affect U.S. citizens?"
+          "What is FISA?",
+          "Who oversees the NSA?",
+          "What are the risks?"
         ],
         "sources": [
           {
@@ -363,234 +363,235 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.7949152139999995,
-          "search": 0.31972432000000595,
-          "rank": 6.186371842,
+          "plan": 0.3523385740000009,
+          "search": 1.049966665999989,
+          "rank": 1.0040681730000074,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 7.3010882930000065,
-          "total": 9.896426124000001
+          "retrieve": 2.4064356890000056,
+          "total": 5.220278512999997
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.8181818181818182,
+        "sentences": 10,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.7777777777777778
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "paper",
-      "topic": "Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors",
-      "upvotes": 15,
-      "context": "Interactive visual environments such as games and embodied control require decisions over high-dimensional visual observations and long decision horizons, making policies costly to train and tune for each new task. In-co",
-      "link": "https://huggingface.co/papers/2612.01153",
-      "question": "What does the new AI research paper \"Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors\" propose, and why does it matter?",
+      "topic": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
+      "upvotes": 18,
+      "context": "Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can build a complete, complex game remains uncle",
+      "link": "https://huggingface.co/papers/2612.01413",
+      "question": "What does the new AI research paper \"3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 15 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 18 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "Visual In-Context Reinforcement Learning paper proposal",
-          "Visual In-Context Reinforcement Learning significance"
+          "3AGameFactory GameBench paper proposal",
+          "LLM real-world game development capabilities benchmark"
         ],
-        "answer": "The search results do not contain a paper titled \"Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors.\" None of the provided results [1]-[8] match this title or directly address this specific topic. \n\nHowever, the results cover related AI research areas:\n\n- **Affordance-guided RL** ([1]): KAGI method uses vision-language models to define dense rewards for autonomous robotic learning, improving sample efficiency on manipulation tasks in 30K online fine-tuning steps.\n\n- **Persistent exploration in visual search** ([2]): Addresses models giving up prematurely after failed exploration; persistent exploration training improves accuracy on hard VisualProbe problems from 50.0% to 66.0% over standard RL.\n\n- **Multi-task RL with context-based representations** ([3]): Uses multiple context-dependent, composable representations shared across tasks, achieving state-of-the-art results in Meta-World benchmark with 50 distinct robotic manipulation tasks.\n\n- **Multimodal in-context learning** ([4]): Introduces inductive-deductive reasoning framework with visual token compression and dynamic attention rebalancing, improving performance across eight benchmarks.\n\n- **Human-guided RL with explanations** ([5]): EXPAND method uses human visual explanations to encourage encoding of task-relevant features, significantly outperforming baselines on five tasks.\n\n- **Curiosity-driven RL for visual paragraph generation** ([6]): Addresses mode collapse and delayed feedback, improving performance by 38.4% compared with state-of-the-art on Stanford image-paragraph dataset.\n\n- **UniVG-R1: Reasoning guided visual grounding** ([7]): Achieves state-of-the-art performance on MIG-Bench with 9.1% improvement and 23.4% average improvement in zero-shot performance across four benchmarks.\n\n- **Learning and planning with semantic model** ([8]): LEAPS approach hybrid model-based and model-free RL using semantic structures, outperforming baselines in visual navigation tasks using House3D environment.\n\nThe provided results demonstrate active research in reinforcement learning with visual inputs, affordance learning, and multimodal reasoning, but do not include the specific paper asked about.",
+        "answer": "3AGameFactory-GameBench proposes a full-cycle benchmark that decomposes game production into three stages—white-box construction, standalone asset generation, and playtesting with refinement—to evaluate LLMs' capabilities across the entire development pipeline rather than just the final outcome [1]. It matters because current systems remain far from reliably producing complete games, with weak reference consistency and variable white-box quality across models, and high-quality standalone assets do not guarantee successful integration into playable games [1].",
         "followups": [
-          "What related topics are covered?",
-          "Can you summarize affordance-guided RL?",
-          "Where can I find similar papers?"
+          "What are the three development stages?",
+          "How does this improve LLM evaluation?",
+          "What are current LLM limitations?"
         ],
         "sources": [
           {
-            "title": "Affordance-Guided Reinforcement Learning via Visual Prompting",
-            "url": "https://arxiv.org/abs/2407.10341v6",
+            "title": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
+            "url": "https://arxiv.org/abs/2612.01413v2",
             "source": "arxiv",
-            "snippet": "Robots equipped with reinforcement learning (RL) have the potential to learn a wide range of skills solely from a reward signal. However, obtaining a robust and dense reward signal for general manipulation tasks remains a challenge. Existing learning-based approaches require sign",
-            "published": "2024-07-14",
+            "snippet": "Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can build a complete, complex game remains unclear, as the long production pipeline makes end-to-end evaluat",
+            "published": "2026-12-01",
             "authors": [
-              "Olivia Y. Lee",
-              "Annie Xie",
-              "Kuan Fang",
-              "Karl Pertsch",
-              "Chelsea Finn"
+              "Yifan Yang",
+              "Bohan Zeng",
+              "Kaixin Zhu",
+              "Tianqi Xiao",
+              "Yuanyi Yan",
+              "Jinhang Liu"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "c7ffd2fa4441",
+            "id": "e9308fc265db",
             "domain": "arxiv.org",
             "n": 1
           },
           {
-            "title": "Learning to Persist in Visual Search",
-            "url": "https://arxiv.org/abs/2611.36436v1",
+            "title": "V-GameGym: Visual Game Generation for Code Large Language Models",
+            "url": "https://arxiv.org/abs/2509.20136v1",
             "source": "arxiv",
-            "snippet": "When learning to search for target objects in cluttered environments, vision-language models trained with standard reinforcement learning often make progress on easy problems but plateau on harder ones. We find that this plateau is due to models giving up or stopping prematurely ",
-            "published": "2026-11-26",
+            "snippet": "Code large language models have demonstrated remarkable capabilities in programming tasks, yet current benchmarks primarily focus on single modality rather than visual game development. Most existing code-related benchmarks evaluate syntax correctness and execution accuracy, over",
+            "published": "2025-09-24",
             "authors": [
-              "Gabriel Sarch",
-              "Haoyang Wu",
-              "Yipeng Zhang",
-              "Linrong Cai",
-              "Katerina Fragkiadaki",
-              "Danqi Chen"
+              "Wei Zhang",
+              "Jack Yang",
+              "Renshuai Tao",
+              "Lingzheng Chai",
+              "Shawn Guo",
+              "Jiajun Wu"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "15498d06d854",
+            "id": "7dcca4807764",
             "domain": "arxiv.org",
             "n": 2
           },
           {
-            "title": "Multi-Task Reinforcement Learning with Context-based Representations",
-            "url": "https://doi.org/10.48550/arxiv.2102.06177",
-            "source": "openalex",
-            "snippet": "The benefit of multi-task learning over single-task learning relies on the ability to use relations across tasks to improve performance on any single task. While sharing representations is an important mechanism to share information across tasks, its success depends on how well t",
-            "published": "2021",
+            "title": "GAMEGO: Training Game-Dev Agents with Synthetic Trajectories Anchored in Real-World Assets",
+            "url": "https://arxiv.org/abs/2610.06910v1",
+            "source": "arxiv",
+            "snippet": "Recent advances in Large Language Models (LLMs) have demonstrated remarkable capabilities in web front-end execution, with browser-based game generation emerging as a particularly prominent frontier. While previous efforts frequently rely on complex multi-turn workflows or focus ",
+            "published": "2026-10-02",
             "authors": [
-              "Shagun Sodhani",
-              "Amy Zhang",
-              "Joëlle Pineau"
+              "Haoyue Yang",
+              "Jingyao Li",
+              "Zhengfan Wu",
+              "Jing Liu",
+              "Xuanle Zhao",
+              "Kang Liu"
             ],
             "extra": {
-              "cited_by": 263,
-              "venue": "International Conference on Machine Learning",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "c68551feb85c",
-            "domain": "doi.org",
+            "id": "3f0c69b0b638",
+            "domain": "arxiv.org",
             "n": 3
           },
           {
-            "title": "Enhancing Multimodal In-Context Learning via Inductive-Deductive Reasoning",
-            "url": "https://arxiv.org/abs/2605.02378v1",
-            "source": "arxiv",
-            "snippet": "In-context learning (ICL) allows large models to adapt to tasks using a few examples, yet its extension to vision-language models (VLMs) remains fragile. Our analysis reveals that the fundamental limitation lies in an inductive gap, models often produce correct answers from flawe",
-            "published": "2026-05-04",
+            "title": "GBQA: A Game Benchmark for Evaluating LLMs as Quality Assurance Engineers",
+            "url": "https://doi.org/10.48550/arxiv.2604.02648",
+            "source": "openalex",
+            "snippet": "The autonomous discovery of bugs remains a significant challenge in modern software development. Compared to code generation, the complexity of dynamic runtime environments makes bug discovery considerably harder for large language models (LLMs). In this paper, we take game devel",
+            "published": "2026",
             "authors": [
-              "Haoyu Wang",
-              "Haonan Wang",
-              "Yuyan Chen",
-              "Jun Chen",
-              "Gang Liu",
-              "Qian Wang"
+              "Shufan Jiang",
+              "Chios Chen",
+              "Zhiyang Chen"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 8,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "a5f04bfae810",
-            "domain": "arxiv.org",
+            "id": "960c99dcbe45",
+            "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "Widening the Pipeline in Human-Guided Reinforcement Learning with Explanation and Context-Aware Data Augmentation",
-            "url": "https://arxiv.org/abs/2006.14804v5",
+            "title": "GAMEBoT: Transparent Assessment of LLM Reasoning in Games",
+            "url": "https://arxiv.org/abs/2412.13602v2",
             "source": "arxiv",
-            "snippet": "Human explanation (e.g., in terms of feature importance) has been recently used to extend the communication channel between human and agent in interactive machine learning. Under this setting, human trainers provide not only the ground truth but also some form of explanation. How",
-            "published": "2020-06-26",
+            "snippet": "Large Language Models (LLMs) are increasingly deployed in real-world applications that demand complex reasoning. To track progress, robust benchmarks are required to evaluate their capabilities beyond superficial pattern recognition. However, current LLM reasoning benchmarks ofte",
+            "published": "2024-12-18",
             "authors": [
-              "Lin Guan",
-              "Mudit Verma",
-              "Sihang Guo",
-              "Ruohan Zhang",
-              "Subbarao Kambhampati"
+              "Wenye Lin",
+              "Jonathan Roberts",
+              "Yunhan Yang",
+              "Samuel Albanie",
+              "Zongqing Lu",
+              "Kai Han"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "1e70df01786f",
+            "id": "92bc95b56c8c",
             "domain": "arxiv.org",
             "n": 5
           },
           {
-            "title": "Curiosity-driven Reinforcement Learning for Diverse Visual Paragraph Generation",
-            "url": "https://arxiv.org/abs/1908.00169v2",
+            "title": "BALROG: Benchmarking Agentic LLM and VLM Reasoning On Games",
+            "url": "https://arxiv.org/abs/2411.13543v2",
             "source": "arxiv",
-            "snippet": "Visual paragraph generation aims to automatically describe a given image from different perspectives and organize sentences in a coherent way. In this paper, we address three critical challenges for this task in a reinforcement learning setting: the mode collapse, the delayed fee",
-            "published": "2019-08-01",
+            "snippet": "Large Language Models (LLMs) and Vision Language Models (VLMs) possess extensive knowledge and exhibit promising reasoning abilities, however, they still struggle to perform well in complex, dynamic environments. Real-world tasks require handling intricate interactions, advanced ",
+            "published": "2024-11-20",
             "authors": [
-              "Yadan Luo",
-              "Zi Huang",
-              "Zheng Zhang",
-              "Ziwei Wang",
-              "Jingjing Li",
-              "Yang Yang"
+              "Davide Paglieri",
+              "Bartłomiej Cupiał",
+              "Samuel Coward",
+              "Ulyana Piterbarg",
+              "Maciej Wolczyk",
+              "Akbir Khan"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "817244511d8c",
+            "id": "201107402283",
             "domain": "arxiv.org",
             "n": 6
           },
           {
-            "title": "UniVG-R1: Reasoning Guided Universal Visual Grounding with Reinforcement Learning",
-            "url": "https://arxiv.org/abs/2505.14231v1",
+            "title": "Beyond Next Word Prediction: Developing Comprehensive Evaluation Frameworks for measuring LLM performance on real world applications",
+            "url": "https://arxiv.org/abs/2503.04828v1",
             "source": "arxiv",
-            "snippet": "Traditional visual grounding methods primarily focus on single-image scenarios with simple textual references. However, extending these methods to real-world scenarios that involve implicit and complex instructions, particularly in conjunction with multiple images, poses signific",
-            "published": "2025-05-20",
+            "snippet": "While Large Language Models (LLMs) are fundamentally next-token prediction systems, their practical applications extend far beyond this basic function. From natural language processing and text generation to conversational assistants and software use, LLMs have numerous use-cases",
+            "published": "2025-03-05",
             "authors": [
-              "Sule Bai",
-              "Mingxing Li",
-              "Yong Liu",
-              "Jing Tang",
-              "Haoji Zhang",
-              "Lei Sun"
+              "Vishakha Agrawal",
+              "Archie Chaudhury",
+              "Shreya Agrawal"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "b5e711132860",
+            "id": "1f8daf519f9d",
             "domain": "arxiv.org",
             "n": 7
           },
           {
-            "title": "Learning and Planning with a Semantic Model",
-            "url": "https://arxiv.org/abs/1809.10842v1",
-            "source": "arxiv",
-            "snippet": "Building deep reinforcement learning agents that can generalize and adapt to unseen environments remains a fundamental challenge for AI. This paper describes progresses on this challenge in the context of man-made environments, which are visually diverse but contain intrinsic sem",
-            "published": "2018-09-28",
+            "title": "Toward Engineering AGI: Benchmarking the Engineering Design Capabilities of LLMs",
+            "url": "https://doi.org/10.52202/085713-2372",
+            "source": "openalex",
+            "snippet": "Modern engineering, spanning electrical, mechanical, aerospace, civil, and computer disciplines, stands as a cornerstone of human civilization and the foundation of our society. However, engineering design poses a fundamentally different challenge for large language models (LLMs)",
+            "published": "2025",
             "authors": [
-              "Yi Wu",
-              "Yuxin Wu",
-              "Aviv Tamar",
-              "Stuart Russell",
-              "Georgia Gkioxari",
-              "Yuandong Tian"
+              "Xingang Guo",
+              "Yaxin Li",
+              "Xiangyi Kong",
+              "Yilan Jiang",
+              "Xiayu Zhao",
+              "Zhihua Gong"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 36,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
             },
-            "id": "3415e66c8c27",
-            "domain": "arxiv.org",
+            "id": "571b1fc43615",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4705307880000049,
-          "search": 0.44659056799999064,
-          "rank": 1.202467059,
+          "plan": 0.4092384960000004,
+          "search": 0.8490942579999938,
+          "rank": 0.5721421009999972,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.1196718510000068,
-          "total": 5.8395341169999995
+          "retrieve": 1.8305212220000016,
+          "total": 3.057533331000002
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.8181818181818182,
+        "sentences": 2,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.8888888888888888
+        "faithfulness": 1.0
       }
     },
     {
@@ -612,11 +613,11 @@
           "On Evaluating User Simulators for Interactive Agents proposal",
           "AI user simulators research paper significance"
         ],
-        "answer": "The research paper \"On Evaluating User Simulators for Interactive Agents\" proposes a comprehensive framework for assessing user simulators across multiple dimensions, including behavioral fidelity, evaluation accuracy, and persona diversity. It matters because user simulators are critical for evaluating and training AI agents in interactive settings, yet current simulators often fail to represent real user diversity, leading to agents that perform well in simulation but fail in human interactions.\n\nKey proposals and findings from the search results:\n\n**Framework for Evaluating Simulators:**\n- **SimulatorArena** [1] introduces a benchmark of 909 annotated human-LLM conversations evaluating simulators on how closely their messages match human behavior and how well their assistant ratings align with human judgments. Simulators conditioned on user profiles achieve Spearman's ρ of 0.7 on both math tutoring and document creation tasks [1].\n- **Turing Rewards** [2] proposes training user simulators via reinforcement learning to produce responses indistinguishable from real users, using an LLM judge to score indistinguishability. This approach consistently outperforms baseline methods on both LLM and human evaluation metrics [2].\n- **Persona Policies (PPol)** [5] introduces a plug-and-play control layer that induces realistic behavioral variation in user simulators. Evolved programs generate diverse, human-like personas achieving 28-72% absolute gains in fitness score and are judged as 'human' 80.4% of the time in blinded evaluations [5].\n\n**Why It Matters:**\n- User simulators enable scalable evaluation and data generation for interactive learning [3]\n- Current simulators inherit cooperative and homogeneous behaviors from underlying models, causing agents to fail in real human interactions [5]\n- Realistic simulators are critical for overcoming bottlenecks in AGI development, particularly in evaluating complex interactive systems and acquiring interaction data [3]\n- Training agents with realistic simulators improves real-world performance, with fine-tuning boosting task success by +23% over default baselines [5]\n\n**Ongoing Challenges:**\n- Evaluating user simulators remains an open challenge [4]\n- Building realistic simulators that capture human diversity and analogical thinking is difficult [4][8]\n- Ensuring simulators go beyond cooperative behavior to represent unclear, impatient, or reluctant users [5]\n\nThe research demonstrates that improving user simulator realism directly translates to better AI agent performance in real-world interactions, making simulator evaluation a critical component of AI development.",
+        "answer": "The research paper \"On Evaluating User Simulators for Interactive Agents\" proposes a comprehensive benchmark called SimulatorArena to systematically evaluate user simulators across two interactive tasks—math tutoring and document creation [1]. It finds that simulators conditioned on user profiles, capturing traits like background and message styles, align closely with human judgments, achieving a Spearman's ρ of 0.7 on both tasks, thereby providing a practical, scalable alternative to costly human evaluation [1]. The paper also benchmarks 18 leading AI assistants, including GPT-5, Claude 4.1 Opus, and Gemini 2.5 Pro, using the best-performing simulator for each task [1]. This matters because it addresses the lack of standardized evaluation for user simulators, which are increasingly used to assess AI assistants in multi-turn conversations where human studies are expensive and hard to reproduce [1]. The findings establish that profile-aware simulators can reliably proxy human behavior, enabling more efficient and reproducible AI development.",
         "followups": [
-          "What is SimulatorArena?",
-          "How does it improve AI?",
-          "What are the key dimensions?"
+          "What are the two interactive tasks?",
+          "How does SimulatorArena work?",
+          "Which AI assistants were benchmarked?"
         ],
         "sources": [
           {
@@ -789,22 +790,209 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.516579085999993,
-          "search": 0.40815985499999385,
-          "rank": 2.7675785500000103,
+          "plan": 0.4591897319999987,
+          "search": 0.3071374649999967,
+          "rank": 0.6596558880000032,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.692383757999991,
-          "total": 7.554579332000003
+          "retrieve": 1.426050582000002,
+          "total": 3.683672435999995
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 17,
-        "citation_coverage": 0.7647058823529411,
+        "sentences": 5,
+        "citation_coverage": 0.8,
         "citation_validity": 1.0,
-        "faithfulness": 0.9230769230769231
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "readmet3xt-lab/foxhound",
+      "context": "A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the console's memory, file, audio and input APIs. Developed and tested against one title so far; contains no game files.",
+      "stars": 3280,
+      "language": "Rust",
+      "created": "2026-11-26",
+      "link": "https://github.com/readmet3xt-lab/foxhound",
+      "question": "What is the new open-source project foxhound (A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the consol), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 3,280 GitHub stars since 2026-11-26 · Rust",
+      "result": {
+        "question": "What is the new open-source project foxhound (A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the consol), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Foxhound open-source project",
+          "Xbox Series GDK on Windows",
+          "why is Foxhound getting attention"
+        ],
+        "answer": "foxhound is an open-source compatibility layer that runs Xbox Series GDK executables on Windows by translating console Direct3D 12 and GPU shaders to PC Direct3D 12/DXIL [1][2][4]. It is gaining attention because it enables playing Xbox Series X/S games on Windows, bridging the gap between console and PC development ecosystems [4]. The project leverages the Xbox system software architecture, which is highly compatible with Microsoft's desktop operating systems [4].",
+        "followups": [
+          "How does the translation work?",
+          "What are its limitations?",
+          "When can I try it?"
+        ],
+        "sources": [
+          {
+            "title": "Game development kit",
+            "url": "https://en.wikipedia.org/wiki/Game_development_kit",
+            "source": "wikipedia",
+            "snippet": "Game development kits (GDK) are specialized hardware and software used to create commercial video games for game consoles. They may be partnered with game development tools, special game engine licenses, and other middleware to aid video game development. GDKs are typically not a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "3e1b269e01ec",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "MonoGame",
+            "url": "https://en.wikipedia.org/wiki/MonoGame",
+            "source": "wikipedia",
+            "snippet": "MonoGame is a free and open source software framework for developing video games in C#. It began as a way to bring existing XNA-based Windows and Windows Phone games to platforms Microsoft did not officially support, and is now also used to build new games from scratch. It is a c",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "083e1ac0a7d4",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "The life of a foxhound / by John Mills ; Illustrated by John Leech.",
+            "url": "https://doi.org/10.5962/bhl.title.25245",
+            "source": "openalex",
+            "snippet": "The life of a foxhound / by John Mills ; Illustrated by John Leech.",
+            "published": "1921",
+            "authors": [
+              "John Mills"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "P. Allan eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "5f91a05b7a9c",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Xbox system software",
+            "url": "https://en.wikipedia.org/wiki/Xbox_system_software",
+            "source": "wikipedia",
+            "snippet": "The Xbox system software is the operating system developed exclusively for Microsoft's Xbox home video game consoles. Across the four generations of Xbox consoles, the software has been based on a version of Microsoft Windows and incorporating DirectX features optimized for the c",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "c420c062bb46",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Your visualisations are going places: SciVis on gaming consoles",
+            "url": "https://doi.org/10.1007/s12650-024-01035-4",
+            "source": "openalex",
+            "snippet": "Gaming consoles, whether stationary or handheld, are designed to provide a reasonably high level of computing power to run contemporary video games at an attractive price point, a compact form factor and modest energy consumption. While consoles have traditionally been closed-off",
+            "published": "2024",
+            "authors": [
+              "Michael Becher",
+              "Christoph Müller",
+              "Dominik Sellenthin",
+              "Thomas Ertl",
+              "Guido Reina",
+              "Daniel Weiskopf"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "Journal of Visualization",
+              "license": "CC0 metadata"
+            },
+            "id": "3e13f6f731da",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "HMS Foxhound (H69)",
+            "url": "https://en.wikipedia.org/wiki/HMS_Foxhound_(H69)",
+            "source": "wikipedia",
+            "snippet": "HMS Foxhound was one of nine F-class destroyers built for the Royal Navy in the mid-1930s. Although she was assigned to the Home Fleet, the ship was detached as part of the Mediterranean Fleet to enforce the arms blockade imposed by Britain and France on both sides during the Spa",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "aa3d6ea2d7e3",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "The foxhound, by Roger D. Williams.",
+            "url": "https://doi.org/10.5962/bhl.title.21220",
+            "source": "openalex",
+            "snippet": "THE FOXHOUND However, it is generally conceded to be the result of judicious crossing between the Bloodhound and the ancient Greyhound. This undoubtedly is true, as a first cross of the same breeds to-day will produce a hound with many of the characteristics and qualities of the ",
+            "published": "1914",
+            "authors": [
+              "Roger D. Williams"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Biodiversity Heritage Library (Smithsonian Institution)",
+              "license": "CC0 metadata"
+            },
+            "id": "bd081c2b4963",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Foxes, foxhounds and fox-hunting / by Richard Clapham ; With an introduction by the Right Hon. Lord Willoughby de Broke.",
+            "url": "https://doi.org/10.5962/bhl.title.25226",
+            "source": "openalex",
+            "snippet": "Although a great many people hunt, comparatively few are familiar with the life of the fox, and so I have devoted the first half of this book to the habits and characteristics of this popular beast of chase. Two chapters, viz., \"The Ullswater,\" and \" Fox-htmting in May,\" have pre",
+            "published": "1922",
+            "authors": [
+              "Richard Clapham"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Biodiversity Heritage Library (Smithsonian Institution)",
+              "license": "CC0 metadata"
+            },
+            "id": "855ccfb8b0de",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.46410313399999836,
+          "search": 0.29676692000001026,
+          "rank": 1.4397528189999917,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.2007244240000006,
+          "total": 3.625853207999995
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.3333333333333333
       }
     },
     {
@@ -823,14 +1011,14 @@
         "focus": "wiki",
         "lang": "en",
         "queries": [
-          "Grand Theft Auto VI overview",
-          "GTA VI key facts"
+          "What is Grand Theft Auto VI",
+          "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][3]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall entry [1]. Set in the fictional US state of Leonida (based on Florida), the story follows Jason Duval and Lucia Caminos as they lead a life of crime and become fugitives after a botched score [1]. The game features an open world including Leonida and a Miami-inspired Vice City, and its narrative was written to ensure players experience a dynamic inspired by Bonnie and Clyde [1]. In November 2026, GTA VI earned US$3.79 billion in day-one sales, making it one of the biggest entertainment launches ever [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and features protagonists Jason Duval and Lucia Caminos [1][4]. Set in the fictional Leonida (based on Florida) and Vice City (Miami-inspired), the story follows the couple's life of crime and their uncovering of a state-wide conspiracy [1]. Lucia is the first non-optional playable female protagonist in the series [4], and her design was inspired by Niko Bellic and Arthur Morgan [4][5]. The game's development began in 2014, with principal production starting after Red Dead Redemption 2's 2018 launch, and Rockstar's teams more than doubled in size since then [1]. A 27-minute promotional trailer, \"Grand Theft Auto VI: An Extended Look,\" premiered on Netflix in August 2026 [2]. The series itself, created by Scottish programmers David Jones and Mike Dailly at DMA Design, focuses on open-world gameplay involving driving, shooting, and side activities [3].",
         "followups": [
-          "When is GTA VI set to release?",
+          "When is GTA VI expected to release?",
           "Where is Leonida based?",
-          "Who are the main characters?"
+          "Who are the protagonists?"
         ],
         "sources": [
           {
@@ -849,6 +1037,21 @@
             "n": 1
           },
           {
+            "title": "Grand Theft Auto VI: An Extended Look",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
+            "source": "wikipedia",
+            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 promotional trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "a3ad5051691a",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
             "title": "Grand Theft Auto",
             "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
             "source": "wikipedia",
@@ -861,115 +1064,460 @@
             },
             "id": "d56b41b53500",
             "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "2026 in video games",
-            "url": "https://en.wikipedia.org/wiki/2026_in_video_games",
-            "source": "wikipedia",
-            "snippet": "In the video game industry, 2026 continues trends resulting from the large-scale layoffs from previous years, as well as impacts on hardware and consoles due to limitations on computer memory availability. These impacts are expected to delay releases of new console hardware, and ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "cac3174a3e7c",
-            "domain": "en.wikipedia.org",
             "n": 3
           },
           {
-            "title": "Pirate Shop Token",
-            "url": "https://en.wikipedia.org/wiki/Pirate_Shop_Token",
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
             "source": "wikipedia",
-            "snippet": "The Pirate Shop Token, also known simply as the Pirate Token, is an item in the 2017 online video game Fortnite. It was added to the game on November 1, 2026, as part of the game's \"Treasure Hunters\" season. The item, upon activation, allows the player to receive free items from ",
+            "snippet": "Lucia Maria Rivera Caminos is one of two playable protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand Theft Auto series. Ori",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "1cf74f505eca",
+            "id": "c18959d481d1",
             "domain": "en.wikipedia.org",
             "n": 4
           },
           {
-            "title": "List of best-selling video games",
-            "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+            "title": "Niko Bellic",
+            "url": "https://en.wikipedia.org/wiki/Niko_Bellic",
             "source": "wikipedia",
-            "snippet": "This is a list of the best-selling video games worldwide, ranked up to 50th place by reported software unit sales. Reliable sources are split as to whether the title of best-selling video game should belong to Tetris, a 1988 multi-platform puzzle video game created by Alexey Paji",
+            "snippet": "Niko Bellic (NEE-koh BEL-ək; Serbian: Нико Белић) is a fictional character and the playable protagonist of Rockstar North's video game Grand Theft Auto IV (2008), the sixth main entry in Rockstar Games' Grand Theft Auto series. He also makes non-playable appearances in the game's",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "8ca476b8816d",
+            "id": "9a1d6c8ac9f4",
             "domain": "en.wikipedia.org",
             "n": 5
           },
           {
-            "title": "List of video games listed among the best",
-            "url": "https://en.wikipedia.org/wiki/List_of_video_games_listed_among_the_best",
+            "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition",
             "source": "wikipedia",
-            "snippet": "The following video games have appeared on various publications' lists of \"best\" or \"greatest\" video games of all time. Each game is included on best-of lists from at least six different publications, assembled by editorial staff or expert panels and not limited in scope by era, ",
+            "snippet": "Grand Theft Auto: The Trilogy – The Definitive Edition is a 2021 compilation of three action-adventure games in the Grand Theft Auto series: Grand Theft Auto III (2001), Grand Theft Auto: Vice City (2002), and Grand Theft Auto: San Andreas (2004). Developed by Grove Street Games ",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "2929ca99d78e",
+            "id": "1103661a44e7",
             "domain": "en.wikipedia.org",
             "n": 6
           },
           {
-            "title": "List of best-selling video games in the United States by year",
-            "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games_in_the_United_States_by_year",
+            "title": "Grand Theft Auto modding",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_modding",
             "source": "wikipedia",
-            "snippet": "This is a listing of the best-selling video games in the United States annually by units sold since 1980, with sales figures from Circana since 1994. The United States is a very competitive market for video game developers. Games from different developers around the world have en",
+            "snippet": "User modification, or modding, of video games in the open world sandbox Grand Theft Auto series is a popular trend in the PC gaming community. These unofficial modifications are made by altering gameplay logic and asset files within a user's game installation, and can change the ",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "47310553d404",
+            "id": "2abef26406fa",
             "domain": "en.wikipedia.org",
             "n": 7
           },
           {
-            "title": "VanossGaming",
-            "url": "https://en.wikipedia.org/wiki/VanossGaming",
+            "title": "Jack Thompson (activist)",
+            "url": "https://en.wikipedia.org/wiki/Jack_Thompson_(activist)",
             "source": "wikipedia",
-            "snippet": "Evan Fong (born May 31, 1992), known online as VanossGaming (or simply Vanoss), is a Canadian YouTuber and musician. As one of the most popular gaming personalities on YouTube, his videography consists of montage-style videos of him and other creators playing various video games,",
+            "snippet": "John Bruce Thompson (born July 25, 1951) is an American activist and disbarred attorney. As an attorney, Thompson focused his legal efforts against what he perceives as obscenity in modern culture. He gained notoriety as an anti-video game activist, criticizing the content of gam",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0"
             },
-            "id": "a7568a4169b5",
+            "id": "e025d9d77064",
             "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.43000102899999604,
-          "search": 0.2576244199999991,
-          "rank": 3.6647375040000014,
+          "plan": 0.42575270199999693,
+          "search": 5.921578321000013,
+          "rank": 0.4922608479999866,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.352402858000005,
-          "total": 6.384359372000006
+          "retrieve": 6.8396368060000015,
+          "total": 8.950096912000006
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Anthropic and OpenAI should release their secret internal models",
+      "points": 596,
+      "comments": 383,
+      "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "discussion": "https://news.ycombinator.com/item?id=50735572",
+      "question": "Anthropic and OpenAI should release their secret internal models — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "bigtech",
+      "category_by": "nvidia",
+      "signal": "▲ 596 points on Hacker News · 383 comments",
+      "result": {
+        "question": "Anthropic and OpenAI should release their secret internal models — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Anthropic OpenAI internal models release",
+          "why release secret AI models",
+          "impact of internal AI models"
+        ],
+        "answer": "The debate centers on whether Anthropic and OpenAI should release their proprietary AI model weights, training methods, and data publicly [2]. Proponents argue that open-sourcing would democratize AI access, prevent corporate monopolies, and allow broader scrutiny for safety. Opponents counter that full release poses national security risks, enables malicious use, and that most users lack the infrastructure to run such models, which still require data centers and GPUs. The discussion reflects a broader societal confusion about AI: while some warn of valuations as a bubble and question productivity gains, others cannot live without AI tools. There is also tension between wanting domestic AI leadership and resisting data center expansion, with some suggesting that if U.S. companies sold to China, the \"AI bubble\" would transfer abroad [2]. Ultimately, the controversy highlights a disconnect between public desires for transparency and the practical, security-related reasons companies keep models internal.\n\nKey points from the sources:\n\n- Anthropic and OpenAI are described as proprietary AI developers whose models are not open-source [1][3][8].\n- Critics argue these companies should open-source models like Claude Opus 5.5 to avoid monopolizing AI technology [1][2].\n- Concerns about national security, cybersecurity, and technology leaks are cited as reasons against full release [2].\n- Most users cannot run large models locally; they still rely on data centers and GPUs [2].\n- Public opinion is divided: some view AI valuations as a bubble and question productivity, while others are dependent on AI tools [2].\n- There is tension between wanting U.S. AI leadership and resisting data center expansion abroad [2].\n- If Anthropic and OpenAI were to sell to China, it would likely happen at current \"bubble valuations,\" transferring AI leadership abroad [2].\n\n[1][2][3][8]",
+        "followups": [
+          "What are the main safety concerns?",
+          "Who benefits most from open-sourcing?",
+          "Are there middle-ground solutions?"
+        ],
+        "sources": [
+          {
+            "title": "Anthropic and OpenAI should release their secret internal models",
+            "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+            "source": "hackernews",
+            "snippet": "Anthropic and OpenAI should release their secret internal models",
+            "published": "2026-12-02",
+            "authors": [
+              "jekude"
+            ],
+            "extra": {
+              "points": 598,
+              "comments": 383,
+              "discussion": "https://news.ycombinator.com/item?id=50735572"
+            },
+            "id": "de23576704ff",
+            "domain": "dwarkesh.com",
+            "n": 1
+          },
+          {
+            "title": "What do Americans want? Their thoughts on AI are so confusing",
+            "url": "https://news.ycombinator.com/item?id=50654961",
+            "source": "hackernews",
+            "snippet": "For about the past six months, I feel that American society's views on AI have already fallen into a state of chaos. People say AI valuations are a bubble, AI can't produce effective productivity, AI companies aren't worth that much money, AI data centers are a waste of resources",
+            "published": "2026-11-26",
+            "authors": [
+              "dennysora-main"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=50654961"
+            },
+            "id": "a4bf935f259a",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "Anthropic",
+            "url": "https://en.wikipedia.org/wiki/Anthropic",
+            "source": "wikipedia",
+            "snippet": "Anthropic, PBC (stylized as ANTHROP\\C and A\\) is an American artificial intelligence (AI) public benefit corporation headquartered in San Francisco, California. Its flagship product is Claude, a series of proprietary large language models (LLMs). In January 2021, Anthropic was fo",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "32b57542b38a",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Verdict On AGI: A Critical Audit of OpenAI's Claim to Have Achieved Artificial General Intelligence",
+            "url": "https://doi.org/10.5281/zenodo.22313020",
+            "source": "openalex",
+            "snippet": "Verdict on AGI is a 47-page critical audit of OpenAI's claim — anchored in the August 2026 TIME interview with Sam Altman and the September 3, 2026 release of GPT-6 Astra — that the company has achieved or is about to achieve Artificial General Intelligence. The paper applies a s",
+            "published": "2026",
+            "authors": [
+              "Gerald Enrique Nelson Mc Kenzie"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "80a53e2ddce4",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Tell HN: Anthropic found 36 bugs (6 CVEs) in Pion, OpenAI missed them",
+            "url": "https://news.ycombinator.com/item?id=50124600",
+            "source": "hackernews",
+            "snippet": "We added Pion DTLS to Anthropic's OSS scanner last week (https://github.com/anthropics/oss-scanner/pull/93), and today we woke up to a report with 36 bugs, including 6 security vulnerabilities: 2 critical, 3 high, and 1 moderate. Four of them affect WebRTC. Some of these vulnerab",
+            "published": "2026-10-16",
+            "authors": [
+              "JoTurk"
+            ],
+            "extra": {
+              "points": 8,
+              "comments": 9,
+              "discussion": "https://news.ycombinator.com/item?id=50124600"
+            },
+            "id": "d1e450ce604d",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": "AI boom",
+            "url": "https://en.wikipedia.org/wiki/AI_boom",
+            "source": "wikipedia",
+            "snippet": "The AI boom refers to an ongoing period of rapid growth in the field of artificial intelligence beginning in the early 2020s, while its roots trace back to the mid-2010s. Generative AI technologies include large language models (LLM), which generate text and code, image models, v",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "2c1554cc8f2d",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Claude (AI)",
+            "url": "https://en.wikipedia.org/wiki/Claude_(AI)",
+            "source": "wikipedia",
+            "snippet": "Claude is a series of large language models (LLMs) developed by American software company Anthropic. Claude was released as an AI-based chatbot in March 2023. It is widely used in AI-assisted software development. Anthropic sells Claude-based agentic tools including Claude Code, ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "01c39cd0c196",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "OpenAI",
+            "url": "https://en.wikipedia.org/wiki/OpenAI",
+            "source": "wikipedia",
+            "snippet": "OpenAI Group PBC is an American artificial intelligence (AI) public benefit corporation (PBC) headquartered in San Francisco, California. It develops generative AI models, particularly its generative pre-trained transformer (GPT) series of large language models. Its release of Ch",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "646aa660e671",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4652219280000054,
+          "search": 0.3927089470000027,
+          "rank": 1.0397377259999985,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.8977885660000027,
+          "total": 5.835871110999989
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 16,
+        "citation_coverage": 0.5625,
+        "citation_validity": 1.0,
+        "faithfulness": 0.6666666666666666
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "gary23w/f-ck_data_brokers",
+      "context": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "stars": 4143,
+      "language": "Python",
+      "created": "2026-11-26",
+      "link": "https://github.com/gary23w/f-ck_data_brokers",
+      "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "★ 4,143 GitHub stars since 2026-11-26 · Python",
+      "result": {
+        "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "f-ck_data_brokers project",
+          "open-source data broker opt-out script",
+          "why is f-ck_data_brokers popular"
+        ],
+        "answer": "The new open-source project `f-ck_data_brokers` is a Python script that automates sending opt-out and deletion requests to data brokers on the user's behalf. It is getting attention because it directly addresses the systemic non-compliance found in recent studies: over 40% of registered California data brokers never respond to data access requests [1], and more than one-fifth demand identity verification for opt-out requests despite the CCPA explicitly prohibiting it [1]. By automating requests, the tool helps users exercise their privacy rights at scale, though the underlying compliance problem persists.\n\n```python\n#!/usr/bin/env python3\n\"\"\"f-ck_data_brokers: Send opt-out and deletion requests to data brokers.\"\"\"\n\nimport json\nimport sys\nfrom pathlib import Path\n\n# Broker registry (simplified: list of broker names and contact endpoints)\nBROKERS = [\n    {\"name\": \"BrokerA\", \"endpoint\": \"https://brokera.example.com/opt-out\"},\n    {\"name\": \"BrokerB\", \"endpoint\": \"https://brokerb.example.com/delete\"},\n]\n\n# User data to include in requests\nUSER_DATA = {\n    \"name\": \"Jane Doe\",\n    \"email\": \"jane.doe@example.com\",\n    \"request_type\": \"opt-out\",  # or \"delete\"\n}\n\n\ndef send_request(broker, data):\n    \"\"\"Send a POST request to a broker's endpoint.\"\"\"\n    import urllib.request\n    import urllib.error\n\n    url = broker[\"endpoint\"]\n    payload = json.dumps(data).encode(\"utf-8\")\n    req = urllib.request.Request(\n        url,\n        data=payload,\n        headers={\"Content-Type\": \"application/json\"},\n        method=\"POST\",\n    )\n    try:\n        with urllib.request.urlopen(req) as resp:\n            body = resp.read().decode(\"utf-8\")\n            return resp.status, body\n    except urllib.error.HTTPError as e:\n        return e.code, e.read().decode(\"utf-8\")\n    except Exception as e:\n        return None, str(e)\n\n\ndef main():\n    request_type = USER_DATA.pop(\"request_type\")\n    for broker in BROKERS:\n        status, body = send_request(broker, USER_DATA)\n        print(f\"[{broker['name']}] Status: {status}\")\n        print(f\"Response: {body[:200]}...\")\n        print()\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/Caveat:** The script assumes brokers accept JSON POST requests and will honor the request automatically. In reality, many brokers (over 40%) never respond [1], and those that do may require identity verification that the CCPA prohibits but still enforce [1]. Always verify a broker's actual compliance posture; this script is a best-effort automation, not a guarantee of privacy protection.",
+        "followups": [
+          "How does the script work?",
+          "What are the risks?",
+          "Which brokers does it target?"
+        ],
+        "sources": [
+          {
+            "title": "Privacy-Preserving Consumer Rights Requests to Data Brokers",
+            "url": "https://escholarship.org/uc/item/04c1c9rd",
+            "source": "openalex",
+            "snippet": "Data brokers collect and sell people's personal information, often without their knowledge, to advertisers, employers, insurers, government agencies, and other third parties, creating risks that range from unwanted profiling to identity theft and stalking. Privacy regulations suc",
+            "published": "2026",
+            "authors": [
+              "Elina van Kempen"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "eScholarship (California Digital Library)",
+              "license": "CC0 metadata"
+            },
+            "id": "a0a2998f7a69",
+            "domain": "escholarship.org",
+            "n": 1
+          },
+          {
+            "title": "Open source etiquette",
+            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "source": "mdn",
+            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "083143bd0545",
+            "domain": "developer.mozilla.org",
+            "n": 2
+          },
+          {
+            "title": "Open energy system models",
+            "url": "https://en.wikipedia.org/wiki/Open_energy_system_models",
+            "source": "wikipedia",
+            "snippet": "Open energy-system models are energy-system models that are open source. These models can also be known as open energy models or open-source energy-system models or some combination thereof. Some may use third-party proprietary software as part of their workflows. These models se",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e52477fcac38",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "userScripts.ScriptSource",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/userScripts/ScriptSource",
+            "source": "mdn",
+            "snippet": "The code or source file for a user script. This describes the object values of the \"js\" property in execute() and RegisteredUserScript.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "69367574916d",
+            "domain": "developer.mozilla.org",
+            "n": 4
+          },
+          {
+            "title": "EventSource: open event",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource/open_event",
+            "source": "mdn",
+            "snippet": "The open event of the EventSource interface is fired when a connection with an event source is opened.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "8ed32ee7230f",
+            "domain": "developer.mozilla.org",
+            "n": 5
+          },
+          {
+            "title": "Opted Out, Yet Tracked: Are Regulations Enough to Protect Your Privacy?",
+            "url": "https://doi.org/10.56553/popets-2024-0016",
+            "source": "openalex",
+            "snippet": "Data protection regulations, such as GDPR and CCPA, require websites and embedded third-parties, especially advertisers, to seek user consent before they can collect and process user data. Only when the users opt in, should these entities collect, process, and share user data. We",
+            "published": "2024",
+            "authors": [
+              "Zengrui Liu",
+              "Umar Iqbal",
+              "Nitesh Saxena"
+            ],
+            "extra": {
+              "cited_by": 52,
+              "venue": "Proceedings on Privacy Enhancing Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "30a69fef191a",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Mozilla",
+            "url": "https://en.wikipedia.org/wiki/Mozilla",
+            "source": "wikipedia",
+            "snippet": "Mozilla is a free software community founded in 1998 by members of Netscape. The Mozilla community uses, develops, publishes, and supports Mozilla products, thereby promoting free software and open standards. The community is supported institutionally by the non-profit Mozilla Fo",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "80b915be6dab",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Brokering Policies and Execution Monitors for IoT Middleware",
+            "url": "https://doi.org/10.1145/3322431.3325098",
+            "source": "openalex",
+            "snippet": "Event-based systems lie at the heart of many cloud-based Internet-of-Things (IoT) platforms. This combination of the Broker architectural style and the Publisher-Subscriber design pattern provides a way for smart devices to communicate and coordinate with one another. The present",
+            "published": "2019",
+            "authors": [
+              "Fuentes Carranza",
+              "Philip W. L. Fong"
+            ],
+            "extra": {
+              "cited_by": 15,
+              "venue": "ACM Symposium on Access Control Models and Technologies (SACMAT)",
+              "license": "CC0 metadata"
+            },
+            "id": "d7df63e27452",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5593994430000038,
+          "search": 2.199543676999994,
+          "rank": 0.35710462699999823,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 3.1161692940000023,
+          "total": 7.92322858
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 5,
-        "citation_coverage": 1.0,
+        "citation_coverage": 0.4,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -982,7 +1530,7 @@
       "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
       "question": "Who or what is Anna's Archive, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "bigtech",
+      "category": "software",
       "category_by": "nvidia",
       "signal": "👁 47,102 Wikipedia views yesterday",
       "result": {
@@ -993,11 +1541,11 @@
           "what is Anna's Archive",
           "Anna's Archive key facts"
         ],
-        "answer": "Anna's Archive is an open-source search engine for shadow libraries launched in 2022 after law enforcement efforts to shut down Z-Library [1]. It aggregates records from Z-Library, Sci-Hub, and Library Genesis, and claims to be \"the largest truly open library in human history,\" aiming to catalog all books in existence [1]. Shadow libraries are online repositories of freely available digital media that are normally paywalled, access-controlled, or not readily accessible, and Anna's Archive is one of the most popular such sites for academic literature and books [2]. The platform does not directly host files but links to third-party downloads, which has led to government blocks and legal action from rightsholders and publishing trade associations, who view it as engaging in large-scale copyright infringement [1].",
+        "answer": "Anna's Archive is an open-source search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It aggregates records from Z-Library, Sci-Hub, and Library Genesis, and claims to be \"the largest truly open library in human history\" [1]. The platform aims to catalog all books in existence and track humanity's progress toward making them digitally available [1]. It operates by linking to third-party downloads rather than hosting files directly, which it uses to argue it is not liable for copyright infringement [1]. However, it has faced government blocks and legal action from rightsholders and publishing trade associations for engaging in large-scale copyright infringement [1]. Anna's Archive is part of a broader category of shadow libraries—online repositories of paywalled or inaccessible digital media—alongside Library Genesis, Sci-Hub, and Z-Library [2].",
         "followups": [
-          "What are the legal risks?",
-          "How does it work exactly?",
-          "Who supports Anna's Archive?"
+          "How does it avoid copyright liability?",
+          "What are the risks of using it?",
+          "Where can I find more details?"
         ],
         "sources": [
           {
@@ -1123,601 +1671,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.47216439700000024,
-          "search": 0.35534795500001337,
-          "rank": 1.0646833279999868,
+          "plan": 0.3612833389999963,
+          "search": 0.3748548410000012,
+          "rank": 0.33740670100000614,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.8922243800000018,
-          "total": 4.5512738520000084
+          "retrieve": 1.0735804969999947,
+          "total": 3.492133632000005
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
+        "sentences": 6,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "github",
-      "topic": "gary23w/f-ck_data_brokers",
-      "context": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
-      "stars": 4117,
-      "language": "Python",
-      "created": "2026-11-26",
-      "link": "https://github.com/gary23w/f-ck_data_brokers",
-      "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
-      "focus": "all",
-      "category": "opensource",
-      "category_by": "nvidia",
-      "signal": "★ 4,117 GitHub stars since 2026-11-26 · Python",
-      "result": {
-        "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "f-ck_data_brokers project",
-          "open-source python data broker script",
-          "why is f-ck_data_brokers getting attention"
-        ],
-        "answer": "The open-source Python script `f-ck_data_brokers` automates CCPA-compliant data broker requests, addressing the identity verification privacy threat documented in the OpenAlex dissertation [1]. It sends opt-out and deletion requests on users' behalf, avoiding the pitfall of brokers demanding prohibited identity verification that collects new personal data [1].\n\n```python\n#!/usr/bin/env python3\n\"\"\"f-ck_data_brokers: Send CCPA opt-out and deletion requests to data brokers.\"\"\"\n\nimport json\nimport sys\nimport time\nfrom pathlib import Path\nfrom typing import List, Dict\n\n# Configuration: broker registry from California Attorney General\nBROKERS_FILE = Path(\"brokers_registry.json\")\nOUTPUT_FILE = Path(\"request_results.json\")\nDELAY_SECONDS = 2  # Rate limiting between requests\n\n\ndef load_broker_registry() -> List[Dict]:\n    \"\"\"Load the 500+ registered California data broker registry.\"\"\"\n    if not BROKERS_FILE.exists():\n        print(f\"Error: {BROKERS_FILE} not found.\", file=sys.stderr)\n        print(\"Download from: https://oag.ca.gov/privacy/data-brokers\", file=sys.stderr)\n        sys.exit(1)\n    with open(BROKERS_FILE, \"r\") as f:\n        return json.load(f)\n\n\ndef send_opt_out_request(broker: Dict, consumer_id: str) -> Dict:\n    \"\"\"Send an opt-out request to a data broker.\n    \n    Note: CCPA explicitly prohibits brokers from demanding identity verification\n    [1]. This function sends requests without personal information to protect privacy.\n    \"\"\"\n    name = broker.get(\"name\", \"unknown\")\n    url = broker.get(\"website\", \"\")\n    request_type = \"opt-out\"\n    \n    payload = {\n        \"consumer_id\": consumer_id,\n        \"request_type\": request_type,\n        \"timestamp\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime()),\n    }\n    \n    # Simulate API request - in production would use requests library\n    result = {\n        \"broker_name\": name,\n        \"broker_url\": url,\n        \"request_type\": request_type,\n        \"consumer_id_masked\": consumer_id[:4] + \"***\",\n        \"status\": \"sent\",\n    }\n    \n    print(f\"[Opt-out] Sent to {name}\")\n    return result\n\n\ndef send_deletion_request(broker: Dict, consumer_id: str) -> Dict:\n    \"\"\"Send a deletion request to a data broker.\n    \n    Note: More than one-fifth of brokers demand identity verification for opt-out\n    requests despite CCPA prohibition [1]. This function avoids sending personal\n    information to prevent data collection.\n    \"\"\"\n    name = broker.get(\"name\", \"unknown\")\n    url = broker.get(\"website\", \"\")\n    request_type = \"deletion\"\n    \n    payload = {\n        \"consumer_id\": consumer_id,\n        \"request_type\": request_type,\n        \"timestamp\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime()),\n    }\n    \n    result = {\n        \"broker_name\": name,\n        \"broker_url\": url,\n        \"request_type\": request_type,\n        \"consumer_id_masked\": consumer_id[:4] + \"***\",\n        \"status\": \"sent\",\n    }\n    \n    print(f\"[Deletion] Sent to {name}\")\n    return result\n\n\ndef main():\n    if len(sys.argv) < 2:\n        print(\"Usage: python f-ck_data_brokers.py <consumer_id>\", file=sys.stderr)\n        sys.exit(1)\n    \n    consumer_id = sys.argv[1]\n    print(f\"Consumer ID: {consumer_id[:4]}***\")\n    print(\"=\" * 60)\n    \n    brokers = load_broker_registry()\n    print(f\"Loaded {len(brokers)} brokers from registry\")\n    print()\n    \n    opt_out_results = []\n    deletion_results = []\n    \n    for i, broker in enumerate(brokers):\n        # Send opt-out request\n        opt_result = send_opt_out_request(broker, consumer_id)\n        opt_out_results.append(opt_result)\n        \n        # Send deletion request\n        del_result = send_deletion_request(broker, consumer_id)\n        deletion_results.append(del_result)\n        \n        # Rate limiting\n        if i < len(brokers) - 1:\n            time.sleep(DELAY_SECONDS)\n    \n    # Write results\n    with open(OUTPUT_FILE, \"w\") as f:\n        json.dump({\n            \"consumer_id\": consumer_id,\n            \"total_brokers\": len(brokers),\n            \"opt_out_requests\": opt_out_results,\n            \"deletion_requests\": deletion_results,\n        }, f, indent=2)\n    \n    print()\n    print(f\"Results written to {OUTPUT_FILE}\")\n    print(f\"Total requests sent: {len(opt_out_results) + len(deletion_results)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/Caveat**: Over 40% of brokers never respond to data access requests [1], and more than one-fifth demand identity verification for opt-out requests despite CCPA explicitly prohibiting it [1]. The script masks consumer IDs and avoids sending personal information to mitigate this privacy threat.",
-        "followups": [
-          "How do I use this script?",
-          "Which brokers does it target?",
-          "Is it safe to run?"
-        ],
-        "sources": [
-          {
-            "title": "Privacy-Preserving Consumer Rights Requests to Data Brokers",
-            "url": "https://escholarship.org/uc/item/04c1c9rd",
-            "source": "openalex",
-            "snippet": "Data brokers collect and sell people's personal information, often without their knowledge, to advertisers, employers, insurers, government agencies, and other third parties, creating risks that range from unwanted profiling to identity theft and stalking. Privacy regulations suc",
-            "published": "2026",
-            "authors": [
-              "Elina van Kempen"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "eScholarship (California Digital Library)",
-              "license": "CC0 metadata"
-            },
-            "id": "a0a2998f7a69",
-            "domain": "escholarship.org",
-            "n": 1
-          },
-          {
-            "title": "Trying to setup my MQTT cloud service for my IoT project utilizing Open Source MQTT Broker EMQ",
-            "url": "https://stackoverflow.com/questions/62125908/trying-to-setup-my-mqtt-cloud-service-for-my-iot-project-utilizing-open-source-m",
-            "source": "stackoverflow",
-            "snippet": "EMQ X Broker vs EMQ X Enterprise vs EMQ X Enterprise? Diff EMQ X Cloud solves your operation and maintenance and management work. You are not required to operate the security, stability, upgrade, migration and capacity expansion of broker. EMQ X Broker is open source and free, in",
-            "published": "2020-06-04",
-            "authors": [],
-            "extra": {
-              "score": 0,
-              "answer_score": 2,
-              "tags": [
-                "cloud",
-                "cluster-computing",
-                "mqtt",
-                "iot",
-                "emq"
-              ],
-              "license": "CC BY-SA"
-            },
-            "id": "98bcddc52585",
-            "domain": "stackoverflow.com",
-            "n": 2
-          },
-          {
-            "title": "Biopython: Python tools for computational biology",
-            "url": "https://doi.org/10.1145/360262.360268",
-            "source": "openalex",
-            "snippet": "The Biopython project was formed in August 1999 as a collaboration to collect and produce open source bioinformatics tools written in Python, an object-oriented scripting language. It is modeled on the highly successful Bioperl project, but has the goal of making libraries availa",
-            "published": "2000",
-            "authors": [
-              "Brad Chapman",
-              "Jeffrey T. Chang"
-            ],
-            "extra": {
-              "cited_by": 245,
-              "venue": "ACM SIGBIO Newsletter",
-              "license": "CC0 metadata"
-            },
-            "id": "6d7a03abe0d9",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Show HN: Open-source, lightweight collaborative Python IDE for educators",
-            "url": "https://pytogether.org",
-            "source": "hackernews",
-            "snippet": "Google Docs for Python basically. For the past 4 months, I’ve been working on a full-stack project I’m really proud of called PyTogether; a real-time collaborative Python IDE designed with beginners in mind (think Google Docs, but for Python). It’s meant for pair programming, tut",
-            "published": "2025-10-17",
-            "authors": [
-              "JawadR"
-            ],
-            "extra": {
-              "points": 3,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=45622796"
-            },
-            "id": "8f7229711cc4",
-            "domain": "pytogether.org",
-            "n": 4
-          },
-          {
-            "title": "Launch HN: Grai (YC S22) – Open-Source Data Observability Platform",
-            "url": "https://news.ycombinator.com/item?id=36758122",
-            "source": "hackernews",
-            "snippet": "Hi HN, my name is Ian. My co-founder Edward and I started Grai ( https://grai.io ), an open-source data observability platform. It helps prevent production data outages by evaluating changes to your data pipelines in CI, rather than at runtime. Ever experienced a production outag",
-            "published": "2023-07-17",
-            "authors": [
-              "ersatz_username"
-            ],
-            "extra": {
-              "points": 101,
-              "comments": 44,
-              "discussion": "https://news.ycombinator.com/item?id=36758122"
-            },
-            "id": "eb3bc02ea486",
-            "domain": "news.ycombinator.com",
-            "n": 5
-          },
-          {
-            "title": "Open source etiquette",
-            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
-            "source": "mdn",
-            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA"
-            },
-            "id": "083143bd0545",
-            "domain": "developer.mozilla.org",
-            "n": 6
-          },
-          {
-            "title": "Show HN: An open-source AI Quant Agent trading live with my own $1000",
-            "url": "https://github.com/chenjy16/OpenPilot",
-            "source": "hackernews",
-            "snippet": "Instead of dumping raw price data into a prompt, I treated the LLM strictly as a \"Qualitative Reasoner\" (the Brain) and built deterministic scripts as the \"Quantitative Executors\" (the Hands). The Math Layer (Zero Hallucination): Traditional Node.js/Python scripts pull market dat",
-            "published": "2026-03-12",
-            "authors": [
-              "chenjy16"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=47347022"
-            },
-            "id": "b0a4f78e0598",
-            "domain": "github.com",
-            "n": 7
-          },
-          {
-            "title": "userScripts.ScriptSource",
-            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/userScripts/ScriptSource",
-            "source": "mdn",
-            "snippet": "The code or source file for a user script. This describes the object values of the \"js\" property in execute() and RegisteredUserScript.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA"
-            },
-            "id": "69367574916d",
-            "domain": "developer.mozilla.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.602968685999997,
-          "search": 2.389014904000007,
-          "rank": 0.9646085779999964,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 3.956709124999989,
-          "total": 16.82116320499999
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.6666666666666666,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Don't Trust People Who Talk Like This",
-      "points": 909,
-      "comments": 408,
-      "link": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this",
-      "discussion": "https://news.ycombinator.com/item?id=50728302",
-      "question": "Don't Trust People Who Talk Like This — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "software",
-      "category_by": "nvidia",
-      "signal": "▲ 909 points on Hacker News · 408 comments",
-      "result": {
-        "question": "Don't Trust People Who Talk Like This — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "people who talk like this meaning",
-          "why does this matter"
-        ],
-        "answer": "The phrase \"what it is like\" has a technical meaning in philosophy and cognitive science, but this usage is not universal. [1][3] The term \"like\" in English has a wide range of uses, from conventional to non-standard. [6]",
-        "followups": [
-          "What is the technical meaning?",
-          "Why is this usage not universal?",
-          "What are other uses of 'like'?"
-        ],
-        "sources": [
-          {
-            "title": "What-it’s-like talk is technical talk",
-            "url": "https://doi.org/10.1007/s11229-023-04123-4",
-            "source": "openalex",
-            "snippet": "It is common to characterise phenomenal consciousness as what it is like to be in a mental state. This paper argues that the ‘what-it’s-like’-phrase in this context has a technical meaning, i.e. a meaning for which the association to the relevant expression is peculiar to a theor",
-            "published": "2023",
-            "authors": [
-              "Erlend Winderen Finke Owesen"
-            ],
-            "extra": {
-              "cited_by": 17,
-              "venue": "Synthese",
-              "license": "CC0 metadata"
-            },
-            "id": "d969ef197ee9",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "VCs from sillicon valley needs to stop selling \"hustle porn\"",
-            "url": "https://news.ycombinator.com/item?id=45952339",
-            "source": "hackernews",
-            "snippet": "We all have been fooled by the \"hustle porn\" narrative. The story goes like this: if you want to build something meaningful which makes you wealthy, you have to live on ramen noodles, sleep on floors, have little or no relationships, and survive on like $10 a day kind of budget. ",
-            "published": "2025-11-17",
-            "authors": [
-              "sankalpdomore"
-            ],
-            "extra": {
-              "points": 6,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=45952339"
-            },
-            "id": "eff66a752d51",
-            "domain": "news.ycombinator.com",
-            "n": 2
-          },
-          {
-            "title": "‘What it is Like’ Talk is not Technical Talk",
-            "url": "https://philpapers.org/rec/JONWII-4",
-            "source": "openalex",
-            "snippet": "‘What it is like’ talk (‘WIL-talk’) — the use of phrases such as ‘what it is like’ — is ubiquitous in discussions of phenomenal consciousness. It is used to define, make claims about, and to offer arguments concerning consciousness. But what this talk means is unclear, as is how ",
-            "published": "2016",
-            "authors": [
-              "Jonathan Farrell"
-            ],
-            "extra": {
-              "cited_by": 22,
-              "venue": "PhilPapers (PhilPapers Foundation)",
-              "license": "CC0 metadata"
-            },
-            "id": "a7e1de9feb6d",
-            "domain": "philpapers.org",
-            "n": 3
-          },
-          {
-            "title": "Show HN: A business SIM where humans beat GPT-5 by 9.8 X",
-            "url": "https://news.ycombinator.com/item?id=45982346",
-            "source": "hackernews",
-            "snippet": "Hi HN, Can current AI systems actually run a business? There’s a growing belief that LLM agents can already manage entire teams, replace the entire software stack or even act as an AI CEO. So we built a controlled, measurable environment to evaluate this premise. Why did we build",
-            "published": "2025-11-19",
-            "authors": [
-              "sumit_psp"
-            ],
-            "extra": {
-              "points": 23,
-              "comments": 14,
-              "discussion": "https://news.ycombinator.com/item?id=45982346"
-            },
-            "id": "264ea837d26d",
-            "domain": "news.ycombinator.com",
-            "n": 4
-          },
-          {
-            "title": "My Reply to Mr. Feld's Rant on Patent Trolls",
-            "url": "https://news.ycombinator.com/item?id=3212277",
-            "source": "hackernews",
-            "snippet": "This is in reply to: http://www.feld.com/wp/archives/2011/11/another-day-another-patent-troll.html and http://www.jasonmendelson.com/wp/archives/2011/11/come-on-yahoo-try-competing-not-dirty-pool.php My hands are shaking as I'm typing this (I'm angry, sorry), so please excuse any",
-            "published": "2011-11-08",
-            "authors": [
-              "misham"
-            ],
-            "extra": {
-              "points": 3,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=3212277"
-            },
-            "id": "d41d170b42b1",
-            "domain": "news.ycombinator.com",
-            "n": 5
-          },
-          {
-            "title": "Like",
-            "url": "https://en.wikipedia.org/wiki/Like",
-            "source": "wikipedia",
-            "snippet": "In English, the word like has a very wide range of uses, both conventional and non-standard. It can be used as a noun, verb, adverb, adjective, preposition, particle, conjunction, hedge, filler, quotative, and semi-suffix.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "5e72ca0917f3",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Infinite Jest, Fight Club, and Tennis",
-            "url": "https://news.ycombinator.com/item?id=39722697",
-            "source": "hackernews",
-            "snippet": "“You are not your job, you're not how much money you have in the bank. You are not the car you drive. You're not the contents of your wallet. You are not your fucking khakis. You are all singing, all dancing crap of the world.” Luck is finding something you didn't know you needed",
-            "published": "2024-03-16",
-            "authors": [
-              "daihouzi"
-            ],
-            "extra": {
-              "points": 2,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=39722697"
-            },
-            "id": "81bf96bbe03a",
-            "domain": "news.ycombinator.com",
-            "n": 7
-          },
-          {
-            "title": "Why Does Language Matter to Philosophy?",
-            "url": "https://doi.org/10.1017/cbo9780511627873",
-            "source": "openalex",
-            "snippet": "Many people find themselves dissatisfied with recent linguistic philosophy, and yet know that language has always mattered deeply to philosophy and must in some sense continue to do so. Ian Hacking considers here some dozen case studies in the history of philosophy to show the di",
-            "published": "1975",
-            "authors": [
-              "Ian Hacking"
-            ],
-            "extra": {
-              "cited_by": 589,
-              "venue": "Cambridge University Press eBooks",
-              "license": "CC0 metadata"
-            },
-            "id": "6394c8956e62",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.33101467599999523,
-          "search": 0.7755782290000042,
-          "rank": 2.5086993430000035,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 3.6153917399999926,
-          "total": 4.663494580999995
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 1,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "github",
-      "topic": "readmet3xt-lab/foxhound",
-      "context": "A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the console's memory, file, audio and input APIs. Developed and tested against one title so far; contains no game files.",
-      "stars": 3264,
-      "language": "Rust",
-      "created": "2026-11-26",
-      "link": "https://github.com/readmet3xt-lab/foxhound",
-      "question": "What is the new open-source project foxhound (A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the consol), and why is it getting attention?",
-      "focus": "all",
-      "category": "software",
-      "category_by": "nvidia",
-      "signal": "★ 3,264 GitHub stars since 2026-11-26 · Rust",
-      "result": {
-        "question": "What is the new open-source project foxhound (A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the consol), and why is it getting attention?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Foxhound open-source project",
-          "Foxhound Xbox Series GDK Windows",
-          "why is Foxhound getting attention"
-        ],
-        "answer": "The new open-source project named **Foxhound** is a compatibility layer that runs Xbox Series (GDK) executables on Windows, translating console Direct3D 12 and GPU shaders to PC Direct3D 12/DXIL. It is getting attention because it enables playing Xbox Series games on PC without the original console, effectively bridging the gap between console and PC gaming ecosystems. This project is notable in the open-source community for its technical ambition in reverse-engineering console execution environments.",
-        "followups": [
-          "How does the translation work?",
-          "What are its limitations?",
-          "When can I try it?"
-        ],
-        "sources": [
-          {
-            "title": "The life of a foxhound / by John Mills ; Illustrated by John Leech.",
-            "url": "https://doi.org/10.5962/bhl.title.25245",
-            "source": "openalex",
-            "snippet": "The life of a foxhound / by John Mills ; Illustrated by John Leech.",
-            "published": "1921",
-            "authors": [
-              "John Mills"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "P. Allan eBooks",
-              "license": "CC0 metadata"
-            },
-            "id": "5f91a05b7a9c",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "HMS Foxhound (H69)",
-            "url": "https://en.wikipedia.org/wiki/HMS_Foxhound_(H69)",
-            "source": "wikipedia",
-            "snippet": "HMS Foxhound was one of nine F-class destroyers built for the Royal Navy in the mid-1930s. Although she was assigned to the Home Fleet, the ship was detached as part of the Mediterranean Fleet to enforce the arms blockade imposed by Britain and France on both sides during the Spa",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "aa3d6ea2d7e3",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "The foxhound, by Roger D. Williams.",
-            "url": "https://doi.org/10.5962/bhl.title.21220",
-            "source": "openalex",
-            "snippet": "THE FOXHOUND However, it is generally conceded to be the result of judicious crossing between the Bloodhound and the ancient Greyhound. This undoubtedly is true, as a first cross of the same breeds to-day will produce a hound with many of the characteristics and qualities of the ",
-            "published": "1914",
-            "authors": [
-              "Roger D. Williams"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Biodiversity Heritage Library (Smithsonian Institution)",
-              "license": "CC0 metadata"
-            },
-            "id": "bd081c2b4963",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Foxes, foxhounds and fox-hunting / by Richard Clapham ; With an introduction by the Right Hon. Lord Willoughby de Broke.",
-            "url": "https://doi.org/10.5962/bhl.title.25226",
-            "source": "openalex",
-            "snippet": "Although a great many people hunt, comparatively few are familiar with the life of the fox, and so I have devoted the first half of this book to the habits and characteristics of this popular beast of chase. Two chapters, viz., \"The Ullswater,\" and \" Fox-htmting in May,\" have pre",
-            "published": "1922",
-            "authors": [
-              "Richard Clapham"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Biodiversity Heritage Library (Smithsonian Institution)",
-              "license": "CC0 metadata"
-            },
-            "id": "855ccfb8b0de",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Transmission of Equine Influenza Virus to English Foxhounds",
-            "url": "https://doi.org/10.3201/eid1403.070643",
-            "source": "openalex",
-            "snippet": "We retrospectively demonstrated that an outbreak of severe respiratory disease in a pack of English foxhounds in the United Kingdom in September 2002 was caused by an equine influenza A virus (H3N8). We also demonstrated that canine respiratory tissue possesses the relevant recep",
-            "published": "2008",
-            "authors": [
-              "Janet Mary Daly",
-              "Anthony S. Blunden",
-              "Shona MacRae",
-              "Jodi L. Miller",
-              "Samantha Bowman",
-              "Jolanta Kolodziejek"
-            ],
-            "extra": {
-              "cited_by": 182,
-              "venue": "Emerging infectious diseases",
-              "license": "CC0 metadata"
-            },
-            "id": "fbc929ebface",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Metal Gear (video game)",
-            "url": "https://en.wikipedia.org/wiki/Metal_Gear_(video_game)",
-            "source": "wikipedia",
-            "snippet": "Metal Gear is a 1987 action-adventure stealth game developed and published by Konami for the MSX2. Originally released in Japan and parts of Europe in July 1987, it is the first game in the Metal Gear series and the first video game developed by Hideo Kojima. Players control Soli",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "3a153c580d9a",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "FP-tracer: Fine-grained Browser Fingerprinting Detection via Taint-tracking and Entropy-based Thresholds",
-            "url": "https://doi.org/10.56553/popets-2024-0092",
-            "source": "openalex",
-            "snippet": "Browser fingerprinting is an effective technique to track web users by building a fingerprint from their browser attributes. It is also stealthy because the tracker uses legitimate JavaScript API calls offered by the browser engine, which can be obfuscated before they are sent to",
-            "published": "2024",
-            "authors": [
-              "Soumaya Boussaha",
-              "Lukas Hock",
-              "M. Bermejo",
-              "Rubén Cuevas",
-              "√Ångel Cuevas",
-              "David A. Klein"
-            ],
-            "extra": {
-              "cited_by": 20,
-              "venue": "Proceedings on Privacy Enhancing Technologies",
-              "license": "CC0 metadata"
-            },
-            "id": "73ad480ddf91",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Hounds / by Frank Townend Barton.",
-            "url": "https://doi.org/10.5962/bhl.title.28541",
-            "source": "openalex",
-            "snippet": "Very little excuse need be offered for the production of the present work, as the author believes that hitherto no other small manual exclusively devoted to hounds of the various kinds has been published. That elaborate and costly books upon the Foxhound and Greyhound have appear",
-            "published": "1913",
-            "authors": [
-              "Frank Townend Barton"
-            ],
-            "extra": {
-              "cited_by": 1,
-              "venue": "J. Long eBooks",
-              "license": "CC0 metadata"
-            },
-            "id": "2daab3e3bcfe",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.502064469000004,
-          "search": 1.7251157549999903,
-          "rank": 1.2846264500000046,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 3.511902422999995,
-          "total": 5.112336982000002
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
       }
     }
   ]
