@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "NSA advises immediate transition to post-quantum cryptography",
-      "points": 1732,
-      "comments": 897,
+      "points": 2433,
+      "comments": 1188,
       "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
       "discussion": "https://news.ycombinator.com/item?id=50730738",
       "question": "NSA advises immediate transition to post-quantum cryptography — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 1,732 points on Hacker News · 897 comments",
+      "signal": "▲ 2,433 points on Hacker News · 1,188 comments",
       "result": {
         "question": "NSA advises immediate transition to post-quantum cryptography — what is this about and why does it matter?",
         "focus": "all",
@@ -24,11 +24,11 @@
           "what is post-quantum cryptography",
           "why is post-quantum cryptography important"
         ],
-        "answer": "NSA advises immediate transition to post-quantum cryptography [1] to protect national security data from future quantum computer attacks. This directive matters because current public-key systems like RSA and ECDSA rely on mathematical problems that quantum computers could solve efficiently using Shor's algorithm, rendering them insecure [5][6].\n\nThe transition is urgent because adversaries may already be harvesting encrypted data today to decrypt later—a \"harvest now, decrypt later\" strategy [4][8]. Once quantum computers reach sufficient power (Q-Day), today's encrypted communications, financial transactions, and government secrets could be exposed [8]. NIST has been leading a standardization effort since 2016, publishing four quantum-resistant algorithms in July 2022 [4]. Migration is critical for data requiring long-term confidentiality, and systems must become crypto-agile to support hybrid or future algorithms [4][5]. Failure to transition before quantum computers become practical will jeopardize the security of widely deployed communication protocols, digital signing mechanisms, and authentication frameworks [5].",
+        "answer": "NSA has issued an urgent directive for organizations to immediately transition to post-quantum cryptography (PQC) to protect national security data from future quantum computer attacks [1]. This matters because current widely used public-key algorithms like RSA and ECDSA rely on mathematical problems (integer factorization, discrete logarithms) that quantum computers could solve efficiently using Shor's algorithm, rendering existing encryption vulnerable [6][7]. The transition is critical for data that must remain secret for years, as \"harvest now, decrypt later\" attacks could already be collecting encrypted data to decrypt once quantum computers become powerful enough [4][6]. NIST has been leading a PQC standardization effort since 2016, with four quantum-safe algorithms published in July 2022 that are believed secure against quantum attacks [4][6]. Cryptographic agility—the ability to quickly swap algorithms—is essential for smooth migration [6]. The shift represents an architectural change, not just an upgrade, as classical computers use bits (0 or 1) while quantum computers use qubits in superposition, fundamentally changing computation capabilities [5]. Organizations must move to PQC to safeguard communications, digital signatures, authentication, and other systems dependent on public-key cryptography [6].",
         "followups": [
-          "What are some post-quantum algorithms?",
-          "How difficult is the transition?",
-          "When is Q-Day expected?"
+          "What are some PQC algorithms?",
+          "When is the deadline for transition?",
+          "How hard is the migration process?"
         ],
         "sources": [
           {
@@ -41,8 +41,8 @@
               "intunderflow"
             ],
             "extra": {
-              "points": 1737,
-              "comments": 898,
+              "points": 2433,
+              "comments": 1189,
               "discussion": "https://news.ycombinator.com/item?id=50730738"
             },
             "id": "5729b9b41ece",
@@ -104,6 +104,26 @@
             "n": 4
           },
           {
+            "title": "Quantum-Safe (Post-Quantum) Cryptography for Secure Network Infrastructures",
+            "url": "https://doi.org/10.70593/978-93-7185-255-5_12",
+            "source": "openalex",
+            "snippet": "Cryptography from ages have been designed and used to hide important information from people who they are not meant for. It refers to the art of concealment of information that only the person with right public key decodes or unzips the information for understanding. Due to the g",
+            "published": "2026",
+            "authors": [
+              "Augustine Chidiebere Onuora",
+              "Taiwo Adisa Oyeniran",
+              "Trajkumar Yesuraj"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "145b2e40b0f5",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
             "title": "Identifying Research Challenges in Post Quantum Cryptography Migration and Cryptographic Agility",
             "url": "https://doi.org/10.48550/arxiv.1909.07353",
             "source": "openalex",
@@ -115,13 +135,13 @@
               "participants, other workshop"
             ],
             "extra": {
-              "cited_by": 156,
+              "cited_by": 162,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
             "id": "4e4dfc2752a0",
             "domain": "doi.org",
-            "n": 5
+            "n": 6
           },
           {
             "title": "Post-quantum cryptography",
@@ -136,7 +156,7 @@
             },
             "id": "1513f630692b",
             "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 7
           },
           {
             "title": "Post-quantum cryptography",
@@ -149,39 +169,24 @@
               "Tanja Lange"
             ],
             "extra": {
-              "cited_by": 1454,
+              "cited_by": 1456,
               "venue": "Nature",
               "license": "CC0 metadata"
             },
             "id": "f1871434ed29",
             "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Quantum threat",
-            "url": "https://en.wikipedia.org/wiki/Quantum_threat",
-            "source": "wikipedia",
-            "snippet": "Q-Day (also Q Day and sometimes as Y2Q) or simply the quantum threat refers to the theoretical date when quantum computers have reached the point where they can break the asymmetric encryption that secures the vast majority of the digital world today. Although the exact date rema",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "e65addafaac2",
-            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.48471668099999476,
-          "search": 0.30143704900000046,
-          "rank": 1.2496815739999931,
+          "plan": 0.5804671020000001,
+          "search": 0.5235066199999778,
+          "rank": 1.0075861440000153,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.0359461009999933,
-          "total": 4.346125263999994
+          "retrieve": 2.1116929739999932,
+          "total": 5.004029779999996
         },
         "nvidia": true,
         "llm_error": ""
@@ -196,15 +201,15 @@
     {
       "kind": "hackernews",
       "topic": "What to Make of the NSA Advisory",
-      "points": 631,
-      "comments": 193,
+      "points": 999,
+      "comments": 284,
       "link": "https://words.filippo.io/nsa-advisory/",
       "discussion": "https://news.ycombinator.com/item?id=50734452",
       "question": "What to Make of the NSA Advisory — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 631 points on Hacker News · 193 comments",
+      "signal": "▲ 999 points on Hacker News · 284 comments",
       "result": {
         "question": "What to Make of the NSA Advisory — what is this about and why does it matter?",
         "focus": "all",
@@ -213,11 +218,11 @@
           "NSA advisory what is it about",
           "why does NSA advisory matter"
         ],
-        "answer": "The National Security Agency (NSA) is a U.S [2]. Department of Defense intelligence agency established in 1952 [7], responsible for global signals intelligence (SIGINT) collection and the protection of U.S. communications networks. It conducts worldwide mass data collection and has been known to physically bug electronic systems [7].\n\nKey aspects of NSA surveillance activities include: [4]\n\n- **Bulk telephony metadata collection**: The NSA collects metadata from telephone calls domestically and internationally, approved by the Foreign Intelligence Surveillance Court (FISC) under the Foreign Intelligence Surveillance Act (FISA) of 1978 [4].\n\n- **Internet communications interception**: Targets foreigners outside the U.S., but may inadvertently acquire U.S [4]. persons' communications [4].\n\n- **Legal consistency across administrations**: Despite shifting legal justifications, surveillance programs have remained remarkably consistent from the Bush administration to the present [3].\n\n- **Constitutional concerns**: NSA data seizures raise serious constitutional problems regarding private companies being compelled to turn over call records, with metadata stored for later analysis [2].\n\n- **Cryptography controversy**: Dual EC DRBG, a pseudorandom number generator standardized by NIST, was widely suspected of containing a National Security Agency backdoor and was withdrawn in 2014 [5].\n\n- **Civil liberties implications**: The complexity of surveillance programs creates significant challenges for civil liberties analysis, with implications that are \"largely consistent\" across program variations [3].\n\n[3][4][5][7]",
+        "answer": "The National Security Agency (NSA) is a U.S [2]. Department of Defense intelligence agency established in 1952 [7]. It conducts global signals intelligence (SIGINT) collection and has been involved in bulk telephony metadata collection and Internet-based communications interception approved by the Foreign Intelligence Surveillance Court (FISC) [4]. NSA surveillance programs have been criticized for civil liberties implications, with legal justifications shifting over time while the programs themselves remain consistent [3]. A notable controversy involves Dual EC DRBG, a NIST-standardized random number generator suspected of containing an NSA-placed backdoor, which was withdrawn in 2014 [5].\n\nKey points:\n- **Establishment & Mission**: Founded 1952 by President Truman; responsible for global monitoring, collection, and processing of signals intelligence (SIGINT) [7].\n- **Collection Activities**: Bulk telephony metadata collection and targeted Internet communications interception (incidentally acquiring U.S [4]. persons' communications) [4].\n- **Legal & Constitutional Issues**: Programs face ongoing constitutional challenges; legal rationales evolve while surveillance practices remain consistent [3][4].\n- **Cryptography Controversy**: Dual EC DRBG, standardized in NIST SP 800-90A (2006), withdrawn (2014) amid allegations of NSA backdoor [5].\n\n[3][4][5][7]",
         "followups": [
-          "What is FISA?",
-          "Who oversees the NSA?",
-          "What are the risks?"
+          "What are the civil liberties concerns?",
+          "What is FISC approval?",
+          "When was Dual EC DRBG withdrawn?"
         ],
         "sources": [
           {
@@ -363,447 +368,660 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3523385740000009,
-          "search": 1.049966665999989,
-          "rank": 1.0040681730000074,
+          "plan": 0.4100721279999675,
+          "search": 0.2848349860000212,
+          "rank": 2.627322659000015,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.4064356890000056,
-          "total": 5.220278512999997
+          "retrieve": 3.322300307999967,
+          "total": 6.767066341999964
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
+        "sentences": 9,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
     },
     {
-      "kind": "paper",
-      "topic": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
-      "upvotes": 18,
-      "context": "Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can build a complete, complex game remains uncle",
-      "link": "https://huggingface.co/papers/2612.01413",
-      "question": "What does the new AI research paper \"3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
+      "kind": "hackernews",
+      "topic": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+      "points": 887,
+      "comments": 199,
+      "link": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "discussion": "https://news.ycombinator.com/item?id=50736464",
+      "question": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 18 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 887 points on Hacker News · 199 comments",
       "result": {
-        "question": "What does the new AI research paper \"3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities\" propose, and why does it matter?",
-        "focus": "academic",
+        "question": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth — what is this about and why does it matter?",
+        "focus": "all",
         "lang": "en",
         "queries": [
-          "3AGameFactory GameBench paper proposal",
-          "LLM real-world game development capabilities benchmark"
+          "Post Quantum WireGuard significance",
+          "WireGuard v2 features",
+          "ongoing AI discoveries impact"
         ],
-        "answer": "3AGameFactory-GameBench proposes a full-cycle benchmark that decomposes game production into three stages—white-box construction, standalone asset generation, and playtesting with refinement—to evaluate LLMs' capabilities across the entire development pipeline rather than just the final outcome [1]. It matters because current systems remain far from reliably producing complete games, with weak reference consistency and variable white-box quality across models, and high-quality standalone assets do not guarantee successful integration into playable games [1].",
+        "answer": "Post-quantum WireGuard refers to efforts to make the WireGuard VPN protocol resistant to attacks from future quantum computers [6]. WireGuard currently uses elliptic-curve cryptography (X25519, Ed25519) that would be broken by a sufficiently powerful quantum computer running Shor's algorithm [2][6]. Researchers are developing post-quantum key-establishment modules—such as ML-KEM-768 and hybrid X25519+ML-KEM—to replace the classical handshake while preserving WireGuard's low-latency design [3]. These upgrades aim to maintain the protocol's performance and simplicity without exposing neural-data streams or critical infrastructure to quantum decryption [3][5].\n\nWhy it matters: Quantum computers could eventually decrypt the encrypted tunnels that protect everything from personal VPN traffic to critical infrastructure and brain–computer interfaces. If WireGuard is not updated, existing data harvested today could be decrypted later, and new connections would be vulnerable [2][5]. Migrating to post-quantum-ready versions ensures confidentiality and integrity for distributed systems—from IoT overlays to EEG BCI networks—against \"harvest now, decrypt later\" attacks [2][3][5].",
         "followups": [
-          "What are the three development stages?",
-          "How does this improve LLM evaluation?",
-          "What are current LLM limitations?"
+          "What is ML-KEM-768?",
+          "How does this affect users now?",
+          "When will this be implemented?"
         ],
         "sources": [
           {
-            "title": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
-            "url": "https://arxiv.org/abs/2612.01413v2",
-            "source": "arxiv",
-            "snippet": "Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can build a complete, complex game remains unclear, as the long production pipeline makes end-to-end evaluat",
-            "published": "2026-12-01",
-            "authors": [
-              "Yifan Yang",
-              "Bohan Zeng",
-              "Kaixin Zhu",
-              "Tianqi Xiao",
-              "Yuanyi Yan",
-              "Jinhang Liu"
-            ],
+            "title": "WireGuard",
+            "url": "https://en.wikipedia.org/wiki/WireGuard",
+            "source": "wikipedia",
+            "snippet": "WireGuard is a communication protocol and free and open-source software that implements encrypted virtual private networks (VPNs). It aims to be lighter and better performing than IPsec and OpenVPN, two common tunneling protocols. The WireGuard protocol passes traffic over UDP. I",
+            "published": null,
+            "authors": [],
             "extra": {
-              "license": "arXiv"
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
             },
-            "id": "e9308fc265db",
-            "domain": "arxiv.org",
+            "id": "c8a9642838ec",
+            "domain": "en.wikipedia.org",
             "n": 1
           },
           {
-            "title": "V-GameGym: Visual Game Generation for Code Large Language Models",
-            "url": "https://arxiv.org/abs/2509.20136v1",
-            "source": "arxiv",
-            "snippet": "Code large language models have demonstrated remarkable capabilities in programming tasks, yet current benchmarks primarily focus on single modality rather than visual game development. Most existing code-related benchmarks evaluate syntax correctness and execution accuracy, over",
-            "published": "2025-09-24",
-            "authors": [
-              "Wei Zhang",
-              "Jack Yang",
-              "Renshuai Tao",
-              "Lingzheng Chai",
-              "Shawn Guo",
-              "Jiajun Wu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "7dcca4807764",
-            "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "GAMEGO: Training Game-Dev Agents with Synthetic Trajectories Anchored in Real-World Assets",
-            "url": "https://arxiv.org/abs/2610.06910v1",
-            "source": "arxiv",
-            "snippet": "Recent advances in Large Language Models (LLMs) have demonstrated remarkable capabilities in web front-end execution, with browser-based game generation emerging as a particularly prominent frontier. While previous efforts frequently rely on complex multi-turn workflows or focus ",
-            "published": "2026-10-02",
-            "authors": [
-              "Haoyue Yang",
-              "Jingyao Li",
-              "Zhengfan Wu",
-              "Jing Liu",
-              "Xuanle Zhao",
-              "Kang Liu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "3f0c69b0b638",
-            "domain": "arxiv.org",
-            "n": 3
-          },
-          {
-            "title": "GBQA: A Game Benchmark for Evaluating LLMs as Quality Assurance Engineers",
-            "url": "https://doi.org/10.48550/arxiv.2604.02648",
+            "title": "Navigating quantum security risks in networked environments: A comprehensive study of quantum-safe network protocols",
+            "url": "https://doi.org/10.1016/j.cose.2024.103883",
             "source": "openalex",
-            "snippet": "The autonomous discovery of bugs remains a significant challenge in modern software development. Compared to code generation, the complexity of dynamic runtime environments makes bug discovery considerably harder for large language models (LLMs). In this paper, we take game devel",
-            "published": "2026",
+            "snippet": "The emergence of quantum computing poses a formidable security challenge to network protocols traditionally safeguarded by classical cryptographic algorithms . This paper provides an exhaustive analysis of vulnerabilities introduced by quantum computing in a diverse array of wide",
+            "published": "2024",
             "authors": [
-              "Shufan Jiang",
-              "Chios Chen",
-              "Zhiyang Chen"
+              "Yaser Baseri",
+              "Vikas Chouhan",
+              "Abdelhakim Senhaji Hafid"
             ],
             "extra": {
-              "cited_by": 8,
-              "venue": "arXiv",
+              "cited_by": 115,
+              "venue": "Computers & Security",
               "license": "CC0 metadata"
             },
-            "id": "960c99dcbe45",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "GAMEBoT: Transparent Assessment of LLM Reasoning in Games",
-            "url": "https://arxiv.org/abs/2412.13602v2",
-            "source": "arxiv",
-            "snippet": "Large Language Models (LLMs) are increasingly deployed in real-world applications that demand complex reasoning. To track progress, robust benchmarks are required to evaluate their capabilities beyond superficial pattern recognition. However, current LLM reasoning benchmarks ofte",
-            "published": "2024-12-18",
-            "authors": [
-              "Wenye Lin",
-              "Jonathan Roberts",
-              "Yunhan Yang",
-              "Samuel Albanie",
-              "Zongqing Lu",
-              "Kai Han"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "92bc95b56c8c",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "BALROG: Benchmarking Agentic LLM and VLM Reasoning On Games",
-            "url": "https://arxiv.org/abs/2411.13543v2",
-            "source": "arxiv",
-            "snippet": "Large Language Models (LLMs) and Vision Language Models (VLMs) possess extensive knowledge and exhibit promising reasoning abilities, however, they still struggle to perform well in complex, dynamic environments. Real-world tasks require handling intricate interactions, advanced ",
-            "published": "2024-11-20",
-            "authors": [
-              "Davide Paglieri",
-              "Bartłomiej Cupiał",
-              "Samuel Coward",
-              "Ulyana Piterbarg",
-              "Maciej Wolczyk",
-              "Akbir Khan"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "201107402283",
-            "domain": "arxiv.org",
-            "n": 6
-          },
-          {
-            "title": "Beyond Next Word Prediction: Developing Comprehensive Evaluation Frameworks for measuring LLM performance on real world applications",
-            "url": "https://arxiv.org/abs/2503.04828v1",
-            "source": "arxiv",
-            "snippet": "While Large Language Models (LLMs) are fundamentally next-token prediction systems, their practical applications extend far beyond this basic function. From natural language processing and text generation to conversational assistants and software use, LLMs have numerous use-cases",
-            "published": "2025-03-05",
-            "authors": [
-              "Vishakha Agrawal",
-              "Archie Chaudhury",
-              "Shreya Agrawal"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "1f8daf519f9d",
-            "domain": "arxiv.org",
-            "n": 7
-          },
-          {
-            "title": "Toward Engineering AGI: Benchmarking the Engineering Design Capabilities of LLMs",
-            "url": "https://doi.org/10.52202/085713-2372",
-            "source": "openalex",
-            "snippet": "Modern engineering, spanning electrical, mechanical, aerospace, civil, and computer disciplines, stands as a cornerstone of human civilization and the foundation of our society. However, engineering design poses a fundamentally different challenge for large language models (LLMs)",
-            "published": "2025",
-            "authors": [
-              "Xingang Guo",
-              "Yaxin Li",
-              "Xiangyi Kong",
-              "Yilan Jiang",
-              "Xiayu Zhao",
-              "Zhihua Gong"
-            ],
-            "extra": {
-              "cited_by": 36,
-              "venue": "neural information processing systems",
-              "license": "CC0 metadata"
-            },
-            "id": "571b1fc43615",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.4092384960000004,
-          "search": 0.8490942579999938,
-          "rank": 0.5721421009999972,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 1.8305212220000016,
-          "total": 3.057533331000002
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 2,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "On Evaluating User Simulators for Interactive Agents",
-      "upvotes": 12,
-      "context": "User simulators offer a scalable way to evaluate interactive agents, but how to assess their quality remains underexplored. In particular, it is unclear whether existing user simulator evaluation frameworks reliably dete",
-      "link": "https://huggingface.co/papers/2611.24892",
-      "question": "What does the new AI research paper \"On Evaluating User Simulators for Interactive Agents\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 12 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"On Evaluating User Simulators for Interactive Agents\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "On Evaluating User Simulators for Interactive Agents proposal",
-          "AI user simulators research paper significance"
-        ],
-        "answer": "The research paper \"On Evaluating User Simulators for Interactive Agents\" proposes a comprehensive benchmark called SimulatorArena to systematically evaluate user simulators across two interactive tasks—math tutoring and document creation [1]. It finds that simulators conditioned on user profiles, capturing traits like background and message styles, align closely with human judgments, achieving a Spearman's ρ of 0.7 on both tasks, thereby providing a practical, scalable alternative to costly human evaluation [1]. The paper also benchmarks 18 leading AI assistants, including GPT-5, Claude 4.1 Opus, and Gemini 2.5 Pro, using the best-performing simulator for each task [1]. This matters because it addresses the lack of standardized evaluation for user simulators, which are increasingly used to assess AI assistants in multi-turn conversations where human studies are expensive and hard to reproduce [1]. The findings establish that profile-aware simulators can reliably proxy human behavior, enabling more efficient and reproducible AI development.",
-        "followups": [
-          "What are the two interactive tasks?",
-          "How does SimulatorArena work?",
-          "Which AI assistants were benchmarked?"
-        ],
-        "sources": [
-          {
-            "title": "SimulatorArena: Are User Simulators Reliable Proxies for Multi-Turn Evaluation of AI Assistants?",
-            "url": "https://doi.org/10.18653/v1/2025.emnlp-main.1786",
-            "source": "openalex",
-            "snippet": "Large language models (LLMs) are increasingly used in interactive applications, and human evaluation remains the gold standard for assessing their performance in multi-turn conversations. Since human studies are costly, time-consuming, and hard to reproduce, recent work explores ",
-            "published": "2025",
-            "authors": [
-              "Yao Dou",
-              "Michel Galley",
-              "Baolin Peng",
-              "Chris Kedzie",
-              "Weixin Cai",
-              "Alan Ritter"
-            ],
-            "extra": {
-              "cited_by": 82,
-              "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
-              "license": "CC0 metadata"
-            },
-            "id": "810d183cfea6",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "Learning User Simulators with Turing Rewards",
-            "url": "https://doi.org/10.18653/2026.emnlp-main.1393",
-            "source": "openalex",
-            "snippet": "Learning to simulate human users in interactive settings could advance the training of agents that serve humans, the evaluation of personalization systems, and research in the social sciences. Existing approaches generally do so by training a large language model (LLM) to match a",
-            "published": "2026",
-            "authors": [
-              "Yingshan Susan Wang",
-              "Cedegao E. Zhang",
-              "Linlu Qiu",
-              "Zexue He",
-              "Pengyuan Li",
-              "Alex ‘Sandy’ Pentland"
-            ],
-            "extra": {
-              "cited_by": 12,
-              "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
-              "license": "CC0 metadata"
-            },
-            "id": "3e6e71c691f5",
+            "id": "f8044350c6f8",
             "domain": "doi.org",
             "n": 2
           },
           {
-            "title": "The Indispensable Role of User Simulation in the Pursuit of AGI",
-            "url": "https://arxiv.org/abs/2509.19456v1",
-            "source": "arxiv",
-            "snippet": "Progress toward Artificial General Intelligence (AGI) faces significant bottlenecks, particularly in rigorously evaluating complex interactive systems and acquiring the vast interaction data needed for training adaptive agents. This paper posits that user simulation -- creating c",
-            "published": "2025-09-23",
+            "title": "PQ-Neurolink: latency-aware post-quantum-ready secure communication for distributed brain–computer interfaces",
+            "url": "https://doi.org/10.3389/fnsys.2026.1891041",
+            "source": "openalex",
+            "snippet": "Introduction: Distributed electroencephalography (EEG) brain-computer interface (BCI) systems increasingly transmit neural data and control messages between a head-worn device, a nearby hub, and cloud-assisted services. These links require integrity, authenticity, replay protecti",
+            "published": "2026",
             "authors": [
-              "Krisztian Balog",
-              "ChengXiang Zhai"
+              "Tariq Qayyum",
+              "Asadullah Tariq",
+              "Abdelkader Nasreddine Belkacem"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 1,
+              "venue": "Frontiers in Systems Neuroscience",
+              "license": "CC0 metadata"
             },
-            "id": "b10491bc44bf",
-            "domain": "arxiv.org",
+            "id": "5b2704762253",
+            "domain": "doi.org",
             "n": 3
           },
           {
-            "title": "Metaphorical User Simulators for Evaluating Task-oriented Dialogue Systems",
-            "url": "https://doi.org/10.1145/3596510",
+            "title": "A WireGuard Mesh Overlay Resisting Internet Provider Port Policing",
+            "url": "https://ejournal.seaninstitute.or.id/index.php/InfoSains/article/view/8903",
             "source": "openalex",
-            "snippet": "Task-oriented dialogue systems (TDSs) are assessed mainly in an offline setting or through human evaluation. The evaluation is often limited to single-turn or is very time-intensive. As an alternative, user simulators that mimic user behavior allow us to consider a broad set of u",
-            "published": "2023",
-            "authors": [
-              "Weiwei Sun",
-              "Shuyu Guo",
-              "Shuo Zhang",
-              "Pengjie Ren",
-              "Zhumin Chen",
-              "Maarten de Rijke"
-            ],
-            "extra": {
-              "cited_by": 38,
-              "venue": "ACM Transactions on Information Systems",
-              "license": "CC0 metadata"
-            },
-            "id": "e45c98c2d1e4",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents",
-            "url": "https://doi.org/10.48550/arxiv.2605.12894",
-            "source": "openalex",
-            "snippet": "Large Language Model (LLM) agents are increasingly deployed in settings where they interact with diverse users, including those who are unclear, impatient, or reluctant to share information. However, collecting real interaction data at scale remains expensive. The field has turne",
+            "snippet": "Overlay networks built on WireGuard can make dispersed devices appear to share one local network, but two obstacles remain: endpoints behind address translation are not directly reachable, and WireGuard's fixed default port is an obvious target for provider traffic discrimination",
             "published": "2026",
             "authors": [
-              "Harshita Chopra",
-              "Kshitish Ghate",
-              "Aylin Caliskan",
-              "Tadayoshi Kohno",
-              "Chirag Shah",
-              "Natasha Jaques"
-            ],
-            "extra": {
-              "cited_by": 17,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "8331aba06c71",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "A statistical simulation technique to develop and evaluate conversational agents",
-            "url": "https://doi.org/10.3233/aic-130573",
-            "source": "openalex",
-            "snippet": "In this paper, we present a technique for developing user simulators which are able to interact and evaluate conversational agents. Our technique is based on a statistical model that is automatically learned from a dialog corpus. This model is used by the user simulator to provid",
-            "published": "2013",
-            "authors": [
-              "David Griol",
-              "Javier Carbó",
-              "José Manuel Molina"
-            ],
-            "extra": {
-              "cited_by": 20,
-              "venue": "AI Communications",
-              "license": "CC0 metadata"
-            },
-            "id": "7d075285e987",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "A Statistical User Simulation Technique to Develop Interactive and User-Centered Conversational Agents",
-            "url": "http://www.ceserp.com/cp-jour/index.php?journal=ijai&page=article&op=view&path%5B%5D=1395",
-            "source": "openalex",
-            "snippet": "In this paper, we present a technique for developing user simulators which are able to interact and evaluate conversational agents. Our technique is based on a statistical model that is automatically learned from a dialog corpus. This model is used by the user simulator to provid",
-            "published": "2012",
-            "authors": [
-              "David Griol",
-              "Javier Carbó",
-              "José Manuel Molina"
+              "Aviv Maghridlo",
+              "Nardi Nardi",
+              "Marzuki Sinambela"
             ],
             "extra": {
               "cited_by": 0,
-              "venue": null,
+              "venue": "Jurnal Info Sains Informatika dan Sains",
               "license": "CC0 metadata"
             },
-            "id": "57654af15416",
-            "domain": "ceserp.com",
+            "id": "bf206f64f5cc",
+            "domain": "ejournal.seaninstitute.or.id",
+            "n": 4
+          },
+          {
+            "title": "Preparing Critical Infrastructure for Post-Quantum Cryptography: Strategies for Transitioning Ahead of Cryptanalytically Relevant Quantum Computing",
+            "url": "https://doi.org/10.46328/ijonest.240",
+            "source": "openalex",
+            "snippet": "As Cryptanalytically Relevant Quantum Computing (CRQC) approaches, organizations managing critical infrastructure must prepare to transition to Post-Quantum Cryptography (PQC). This paper provides comprehensive guidance for this transition, addressing the challenges of quantum co",
+            "published": "2024",
+            "authors": [
+              "Amare Geremew",
+              "Atif Farid Mohammad"
+            ],
+            "extra": {
+              "cited_by": 26,
+              "venue": "International Journal on Engineering Science and Technology",
+              "license": "CC0 metadata"
+            },
+            "id": "a4075308ef44",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Post-quantum XML and SAML Single Sign-On",
+            "url": "https://doi.org/10.56553/popets-2024-0128",
+            "source": "openalex",
+            "snippet": "Extensible Markup Language (XML) is one of the most popular serialization languages. Since many security protocols are built using XML, it also provides cryptographic functionality. A central framework in this area is the Security Assertion Markup Language (SAML). This standard i",
+            "published": "2024",
+            "authors": [
+              "Johannes Müller",
+              "Jan Oupický"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "Proceedings on Privacy Enhancing Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "10dee8e40b81",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Assessment of security and effectiveness of VPN solutions in information and communication systems",
+            "url": "https://doi.org/10.31673/2409-7292.2026.022814",
+            "source": "openalex",
+            "snippet": "Virtual private network technologies are one of the basic means of ensuring secure data transmission in moderninformation and communication systems. They allow to implement confidentiality, integrity and authenticity ofinformation when transmitted over open networks. At the same ",
+            "published": "2026",
+            "authors": [
+              "О.А. Матійко",
+              "Р.В. Братасюк",
+              "Микола Миколайович Конотопець",
+              "Oleksandr Leonidovich Turovsky"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Modern information security",
+              "license": "CC0 metadata"
+            },
+            "id": "b8cea695015e",
+            "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Evaluating Mixed-initiative Conversational Search Systems via User Simulation",
-            "url": "https://arxiv.org/abs/2204.08046v2",
-            "source": "arxiv",
-            "snippet": "Clarifying the underlying user information need by asking clarifying questions is an important feature of modern conversational search system. However, evaluation of such systems through answering prompted clarifying questions requires significant human effort, which can be time-",
-            "published": "2022-04-17",
+            "title": "Automated Analysis of Protocols that use Authenticated Encryption: How Subtle AEAD Differences can impact Protocol Security",
+            "url": "https://doi.org/10.60882/cispa.25304404",
+            "source": "openalex",
+            "snippet": "Many modern security protocols such as TLS, WPA2, WireGuard, and Signal use a cryptographic primitive called Authenticated Encryption (optionally with Authenticated Data), also known as an AEAD scheme. AEAD is a variant of symmetric encryption that additionally provides authentic",
+            "published": "2023",
             "authors": [
-              "Ivan Sekulić",
-              "Mohammad Aliannejadi",
-              "Fabio Crestani"
+              "Cas J. F. Cremers",
+              "Alexander Dax",
+              "Charlie Jacomme",
+              "Mang Zhao"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 11,
+              "venue": "HAL",
+              "license": "CC0 metadata"
             },
-            "id": "7a33be85403d",
-            "domain": "arxiv.org",
+            "id": "c6641e277727",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4591897319999987,
-          "search": 0.3071374649999967,
-          "rank": 0.6596558880000032,
+          "plan": 0.5308208559999912,
+          "search": 0.34599957500000755,
+          "rank": 1.2566389710000294,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.426050582000002,
-          "total": 3.683672435999995
+          "retrieve": 2.1335828590000006,
+          "total": 5.761478558000022
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.8,
+        "sentences": 7,
+        "citation_coverage": 0.8571428571428571,
+        "citation_validity": 1.0,
+        "faithfulness": 0.3333333333333333
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+      "upvotes": 112,
+      "context": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We introduce EmbodiVerse",
+      "link": "https://huggingface.co/papers/2612.04362",
+      "question": "What does the new AI research paper \"EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 112 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "EmbodiVerse AI research paper proposal",
+          "Benchmarking General Physical Intelligence",
+          "EmbodiVerse significance"
+        ],
+        "answer": "The search results provided do not contain information about a paper titled \"EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments.\" None of the eight results discuss this specific benchmark or proposal. \n\nHowever, the results do reveal several recent and ongoing efforts to benchmark physical intelligence in AI systems:\n\n- **TriPhysBench** ([1]) evaluates physical perception, knowledge retrieval, and reasoning in embodied agents using 410 questions from 200 videos, finding that even the best vision-language models achieve only 50.38% accuracy.\n- **PhysVista** ([4]) assesses physical intelligence in VLMs through a perception-reasoning-assessment loop, finding substantial limitations in physical reasoning and plausibility assessment.\n- **FireWorldBench** ([7]) tests complex physical world intelligence through coupled-field fire dynamics, covering physical-state understanding and causal mechanisms.\n- **RADAR** ([3]) benchmarks VLA generalization via real-world dynamics and spatial-physical intelligence, revealing severe fragility under physical dynamics.\n- **Phy-Q** ([2]) proposes a physical reasoning quotient to measure an agent's ability to generalize across physical scenarios.\n\nThese benchmarks collectively highlight a persistent gap between visual recognition and genuine physical understanding in current AI systems [4]. They matter because they provide standardized evaluations that reveal where models fail to reason about physical dynamics, spatial relationships, and causal mechanisms—critical capabilities for embodied agents operating in real-world environments.\n\n[1][2][3][4][7]",
+        "followups": [
+          "What do TriPhysBench and PhysVista show?",
+          "Are there other physical AI benchmarks?",
+          "Where can I find more on embodied AI?"
+        ],
+        "sources": [
+          {
+            "title": "TriPhysBench: Evaluating Physical Intelligence for Embodied Agents",
+            "url": "https://doi.org/10.48550/arxiv.2611.01934",
+            "source": "openalex",
+            "snippet": "Embodied agents need physical intelligence to understand their surroundings through physical perception, physical knowledge retrieval, and physical reasoning. These capabilities must work together to interpret events and make quantitative judgments. Existing benchmarks advance ph",
+            "published": "2026",
+            "authors": [
+              "Zhongxiang Sun",
+              "Chenghao Yang",
+              "Haojie Ding",
+              "Boheng Zhang",
+              "Fan Yang",
+              "Qingsong Wen"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7c90cb5c2fc9",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Phy-Q as a measure for physical reasoning intelligence",
+            "url": "https://arxiv.org/abs/2108.13696v3",
+            "source": "arxiv",
+            "snippet": "Humans are well-versed in reasoning about the behaviors of physical objects and choosing actions accordingly to accomplish tasks, while it remains a major challenge for AI. To facilitate research addressing this problem, we propose a new testbed that requires an agent to reason a",
+            "published": "2021-08-31",
+            "authors": [
+              "Cheng Xue",
+              "Vimukthini Pinto",
+              "Chathura Gamage",
+              "Ekaterina Nikonova",
+              "Peng Zhang",
+              "Jochen Renz"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "4e217ef15b28",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "RADAR: Benchmarking Vision-Language-Action Generalization via Real-World Dynamics, Spatial-Physical Intelligence, and Autonomous Evaluation",
+            "url": "https://arxiv.org/abs/2602.10980v1",
+            "source": "arxiv",
+            "snippet": "VLA models have achieved remarkable progress in embodied intelligence; however, their evaluation remains largely confined to simulations or highly constrained real-world settings. This mismatch creates a substantial reality gap, where strong benchmark performance often masks poor",
+            "published": "2026-02-11",
+            "authors": [
+              "Yuhao Chen",
+              "Zhihao Zhan",
+              "Xiaoxin Lin",
+              "Zijian Song",
+              "Hao Liu",
+              "Qinhan Lyu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b297b98264cf",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "PhysVista: Benchmarking Physical Intelligence in VLMs via a Perception-Reasoning-Assessment Loop",
+            "url": "https://arxiv.org/abs/2610.00559v3",
+            "source": "arxiv",
+            "snippet": "Vision-Language Models (VLMs) have shown strong multimodal reasoning capabilities, yet whether they truly capture the physical consistency underlying real-world dynamics remains unclear. Existing benchmark paradigms often suffer from fragmented evaluation, focusing on isolated co",
+            "published": "2026-09-30",
+            "authors": [
+              "Xinge Peng",
+              "Yiting Lu",
+              "Tianwu Zhi",
+              "Wen Wen",
+              "Jianzhao Liu",
+              "Xin Li"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "6e12264eddcb",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Understanding and Benchmarking Artificial Intelligence: OpenAI's o3 Is Not AGI",
+            "url": "https://arxiv.org/abs/2501.07458v1",
+            "source": "arxiv",
+            "snippet": "OpenAI's o3 achieves a high score of 87.5 % on ARC-AGI, a benchmark proposed to measure intelligence. This raises the question whether systems based on Large Language Models (LLMs), particularly o3, demonstrate intelligence and progress towards artificial general intelligence (AG",
+            "published": "2025-01-13",
+            "authors": [
+              "Rolf Pfister",
+              "Hansueli Jud"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "76b03f5dc25a",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "On the Measure of Intelligence",
+            "url": "https://doi.org/10.48550/arxiv.1911.01547",
+            "source": "openalex",
+            "snippet": "To make deliberate progress towards more intelligent and more human-like artificial systems, we need to be following an appropriate feedback signal: we need to be able to define and evaluate intelligence in a way that enables comparisons between two systems, as well as comparison",
+            "published": "2019",
+            "authors": [
+              "Chollet, François"
+            ],
+            "extra": {
+              "cited_by": 1795,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "a00ed0160a07",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "FireWorldBench: Benchmarking Complex Physical World Intelligence through Coupled-Field Fire Dynamics",
+            "url": "https://arxiv.org/abs/2609.23064v1",
+            "source": "arxiv",
+            "snippet": "Understanding the physical world requires more than object recognition, scene description, and short-term visual prediction, as real-world physical systems involve multiple continuous fields, latent causal mechanisms, partial observations, and intervention-sensitive dynamics. We ",
+            "published": "2026-09-19",
+            "authors": [
+              "Qiang Chen",
+              "Hao Guo",
+              "Huatai Zhu",
+              "Tairan Huang",
+              "Yichao Cao",
+              "Hongyan Xu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "44725d05c553",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "The Tong Test: Evaluating Artificial General Intelligence Through Dynamic Embodied Physical and Social Interactions",
+            "url": "https://doi.org/10.1016/j.eng.2023.07.006",
+            "source": "openalex",
+            "snippet": "The release of the generative pre-trained transformer (GPT) series has brought artificial general intelligence (AGI) to the forefront of the artificial intelligence (AI) field once again. However, the questions of how to define and evaluate AGI remain unclear. This perspective ar",
+            "published": "2023",
+            "authors": [
+              "Yujia Peng",
+              "Jiaheng Han",
+              "Zhenliang Zhang",
+              "Lifeng Fan",
+              "Tengyu Liu",
+              "Siyuan Qi"
+            ],
+            "extra": {
+              "cited_by": 74,
+              "venue": "Engineering",
+              "license": "CC0 metadata"
+            },
+            "id": "397a67b6d108",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5491835410000476,
+          "search": 0.4271949440000071,
+          "rank": 1.2681956539999533,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.244632996000007,
+          "total": 5.638633330000005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding",
+      "upvotes": 55,
+      "context": "Understanding motion and evolving spatial relationships in 3D remains challenging for multimodal large language models (MLLMs). 3D trajectories provide explicit motion evidence for such 4D understanding, but from whose m",
+      "link": "https://huggingface.co/papers/2612.04349",
+      "question": "What does the new AI research paper \"Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 55 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Seeing Motion from the Right Perspective paper proposal",
+          "Improving MLLMs with Question-Aligned Relative Trajectories",
+          "4D understanding AI research significance"
+        ],
+        "answer": "The search results provided do not contain a paper titled \"Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding.\" None of the eight results match this title or describe its specific proposals. \n\nHowever, based on the available results, several recent papers address MLLM improvements for spatial, temporal, and 4D understanding: [2]\n\n- **SpaceR [1]** introduces a framework for video spatial reasoning, proposing the SpaceR-151k dataset and SG-RLVR training approach, achieving state-of-the-art results on benchmarks like VSI-Bench.\n- **Spatial-MLLM [2]** presents a dual-encoder architecture combining 2D semantic features with 3D spatial structure from a visual geometry model, enabling spatial reasoning from pure 2D inputs.\n- **TRIPP-TRAIN [4]** describes a \"4D AI training method\" achieving 64% better perplexity through bidirectional temporal understanding, though it focuses on language modeling rather than multimodal video understanding.\n- **Oryx MLLM [3]** offers on-demand arbitrary resolution processing for images, videos, and 3D scenes via a pre-trained ViT and dynamic token compression.\n\nThese papers collectively advance MLLM capabilities in spatial reasoning, temporal understanding, and efficient visual processing, but the specific paper asked about is not among the results.",
+        "followups": [
+          "What do SpaceR and Spatial-MLLM do?",
+          "Where can I find more MLLM papers?",
+          "What is 4D understanding in AI?"
+        ],
+        "sources": [
+          {
+            "title": "SpaceR: Reinforcing MLLMs in Video Spatial Reasoning",
+            "url": "https://doi.org/10.48550/arxiv.2504.01805",
+            "source": "openalex",
+            "snippet": "Video spatial reasoning, which involves inferring the underlying spatial structure from observed video frames, poses a significant challenge for existing Multimodal Large Language Models (MLLMs). This limitation stems primarily from 1) the absence of high-quality datasets for thi",
+            "published": "2025",
+            "authors": [
+              "Kun Ouyang",
+              "Yuanxin Liu",
+              "Haoning Wu",
+              "Yi Xuan Liu",
+              "Zhou, Hao",
+              "Jie Zhou"
+            ],
+            "extra": {
+              "cited_by": 215,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "bb5c8f3e607f",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Spatial-MLLM: Boosting MLLM Capabilities in Visual-based Spatial Intelligence",
+            "url": "https://doi.org/10.52202/085713-0457",
+            "source": "openalex",
+            "snippet": "Recent advancements in Multimodal Large Language Models (MLLMs) have significantly enhanced performance on 2D visual tasks. However, improving their spatial intelligence remains a challenge. Existing 3D MLLMs always rely on additional 3D or 2.5D data to incorporate spatial awaren",
+            "published": "2025",
+            "authors": [
+              "Diankun Wu",
+              "Fangfu Liu",
+              "Yi‐Hsin Hung",
+              "Yueqi Duan"
+            ],
+            "extra": {
+              "cited_by": 312,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "e253522f4267",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Oryx MLLM: On-Demand Spatial-Temporal Understanding at Arbitrary Resolution",
+            "url": "https://doi.org/10.48550/arxiv.2409.12961",
+            "source": "openalex",
+            "snippet": "Visual data comes in various forms, ranging from small icons of just a few pixels to long videos spanning hours. Existing multi-modal LLMs usually standardize these diverse visual inputs to a fixed resolution for visual encoders and yield similar numbers of tokens for LLMs. This ",
+            "published": "2025",
+            "authors": [
+              "Zuyan Liu",
+              "Yuhao Dong",
+              "Ziwei Liu",
+              "Weisheng Hu",
+              "Jiwen Lu",
+              "Yongming Rao"
+            ],
+            "extra": {
+              "cited_by": 203,
+              "venue": "International Conference on Learning Representations",
+              "license": "CC0 metadata"
+            },
+            "id": "133b504704d9",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "TRIPP-TRAIN: The World's First 4D AI Training Method Achieves 64% Better Performance Through Complete Temporal Understanding",
+            "url": "https://doi.org/10.5281/zenodo.18408570",
+            "source": "openalex",
+            "snippet": "TRIPP-TRAIN: 4D Dimensional Intelligence Through Bidirectional Temporal Training Abstract: We present TRIPP-TRAIN (Temporal Reversal Intelligent Pre-training Protocol - Training Recursive AI Intelligence Networks), the world's first 4D AI training methodology that expands languag",
+            "published": "2026",
+            "authors": [
+              "Shreeyesh Tripathi"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "ab61ab451c78",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Can MLLMs Reason in Multimodality? EMMA: An Enhanced MultiModal ReAsoning Benchmark",
+            "url": "https://doi.org/10.48550/arxiv.2501.05444",
+            "source": "openalex",
+            "snippet": "The ability to organically reason over and with both text and images is a pillar of human intelligence, yet the ability of Multimodal Large Language Models (MLLMs) to perform such multimodal reasoning remains under-explored. Existing benchmarks often emphasize text-dominant reaso",
+            "published": "2025",
+            "authors": [
+              "Yunzhuo Hao",
+              "Jiawei Gu",
+              "Huichen Will Wang",
+              "Linjie Li",
+              "Zhengyuan Yang",
+              "Lijuan Wang"
+            ],
+            "extra": {
+              "cited_by": 191,
+              "venue": "International Conference on Machine Learning",
+              "license": "CC0 metadata"
+            },
+            "id": "c4042fdc5a62",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "4D-fy: Text-to-4D Generation Using Hybrid Score Distillation Sampling",
+            "url": "https://doi.org/10.1109/cvpr52733.2024.00764",
+            "source": "openalex",
+            "snippet": "Recent breakthroughs in text-to-4D generation rely on pre-trained text-to-image and text-to-video models to generate dynamic 3D scenes. However, current text-to-4D methods face a three-way tradeoff between the quality of scene appearance, 3D structure, and motion. For example, te",
+            "published": "2024",
+            "authors": [
+              "Sherwin Bahmani",
+              "Ivan Skorokhodov",
+              "Victor Rong",
+              "Gordon Wetzstein",
+              "Leonidas J. Guibas",
+              "Peter Wonka"
+            ],
+            "extra": {
+              "cited_by": 271,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "839240f170a6",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Veagle: Advancements in Multimodal Representation Learning",
+            "url": "https://arxiv.org/abs/2403.08773v2",
+            "source": "arxiv",
+            "snippet": "Lately, researchers in artificial intelligence have been really interested in how language and vision come together, giving rise to the development of multimodal models that aim to seamlessly integrate textual and visual information. Multimodal models, an extension of Large Langu",
+            "published": "2024-01-18",
+            "authors": [
+              "Rajat Chawla",
+              "Arkajit Datta",
+              "Tushar Verma",
+              "Adarsh Jha",
+              "Anmol Gautam",
+              "Ayush Vatsal"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "a39ca4b9783e",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "SegAgent: Exploring Pixel Understanding Capabilities in MLLMs by Imitating Human Annotator Trajectories",
+            "url": "https://doi.org/10.1109/cvpr52734.2025.00349",
+            "source": "openalex",
+            "snippet": "While MLLMs have demonstrated impressive image understanding capabilities, they still struggle with pixel-level comprehension, limiting their practical applications. Current evaluation tasks such as VQA and visual grounding remain too coarse to assess fine-grained pixel comprehen",
+            "published": "2025",
+            "authors": [
+              "Muzhi Zhu",
+              "Yuzhuo Tian",
+              "Hao Chen",
+              "Chunluan Zhou",
+              "Qingpei Guo",
+              "Yang Liu"
+            ],
+            "extra": {
+              "cited_by": 48,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "c381da5a638c",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5437407829999756,
+          "search": 0.35965625800002954,
+          "rank": 1.011665430999983,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.9151706679999734,
+          "total": 5.167236086000003
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 0.7142857142857143,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -812,7 +1030,7 @@
       "kind": "github",
       "topic": "readmet3xt-lab/foxhound",
       "context": "A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the console's memory, file, audio and input APIs. Developed and tested against one title so far; contains no game files.",
-      "stars": 3280,
+      "stars": 3350,
       "language": "Rust",
       "created": "2026-11-26",
       "link": "https://github.com/readmet3xt-lab/foxhound",
@@ -820,7 +1038,7 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 3,280 GitHub stars since 2026-11-26 · Rust",
+      "signal": "★ 3,350 GitHub stars since 2026-11-26 · Rust",
       "result": {
         "question": "What is the new open-source project foxhound (A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the consol), and why is it getting attention?",
         "focus": "all",
@@ -830,11 +1048,11 @@
           "Xbox Series GDK on Windows",
           "why is Foxhound getting attention"
         ],
-        "answer": "foxhound is an open-source compatibility layer that runs Xbox Series GDK executables on Windows by translating console Direct3D 12 and GPU shaders to PC Direct3D 12/DXIL [1][2][4]. It is gaining attention because it enables playing Xbox Series X/S games on Windows, bridging the gap between console and PC development ecosystems [4]. The project leverages the Xbox system software architecture, which is highly compatible with Microsoft's desktop operating systems [4].",
+        "answer": "The open-source project **foxhound** is a compatibility layer that runs Xbox Series GDK executables on Windows by translating console Direct3D 12 and GPU shaders to PC Direct3D 12/DXIL, along with implementing the console's system software environment. It is getting attention because it enables playing Xbox Series X/S games on PC without official Microsoft support, leveraging the open-source MonoGame framework [2] and the Xbox system software architecture based on Windows and DirectX [4].",
         "followups": [
           "How does the translation work?",
           "What are its limitations?",
-          "When can I try it?"
+          "Is it stable yet?"
         ],
         "sources": [
           {
@@ -977,22 +1195,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.46410313399999836,
-          "search": 0.29676692000001026,
-          "rank": 1.4397528189999917,
+          "plan": 0.4597393889999921,
+          "search": 0.7838416349999875,
+          "rank": 3.7945380219999834,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.2007244240000006,
-          "total": 3.625853207999995
+          "retrieve": 5.03822937800004,
+          "total": 6.409622633000026
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 1.0,
+        "sentences": 2,
+        "citation_coverage": 0.5,
         "citation_validity": 1.0,
-        "faithfulness": 0.3333333333333333
+        "faithfulness": 1.0
       }
     },
     {
@@ -1014,7 +1232,7 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and features protagonists Jason Duval and Lucia Caminos [1][4]. Set in the fictional Leonida (based on Florida) and Vice City (Miami-inspired), the story follows the couple's life of crime and their uncovering of a state-wide conspiracy [1]. Lucia is the first non-optional playable female protagonist in the series [4], and her design was inspired by Niko Bellic and Arthur Morgan [4][5]. The game's development began in 2014, with principal production starting after Red Dead Redemption 2's 2018 launch, and Rockstar's teams more than doubled in size since then [1]. A 27-minute promotional trailer, \"Grand Theft Auto VI: An Extended Look,\" premiered on Netflix in August 2026 [2]. The series itself, created by Scottish programmers David Jones and Mike Dailly at DMA Design, focuses on open-world gameplay involving driving, shooting, and side activities [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. It is set in the fictional US state of Leonida, based on Florida, and features Miami-inspired Vice City as an open world where players follow protagonists Jason Duval and Lucia Caminos as they lead a life of crime [1][5].\n\nKey facts:\n- The game's development began preliminary work in 2014 after GTA V, with principal production starting after Red Dead Redemption 2's 2018 launch; Rockstar's global teams had more than doubled since then [1].\n- Marketing spanned over three to four years, with the first trailer releasing in December 2023; pre-orders pulled in an estimated $260 million in seven days [2].\n- Lucia Caminos is the first non-optional playable female protagonist in the series, designed as an independent, stoic, and strong character mirroring Niko Bellic and Arthur Morgan [5][6].\n- A 27-minute promotional trailer, \"Grand Theft Auto VI: An Extended Look,\" premiered on Netflix on August 27, 2026, crashing Netflix and Twitch due to demand [3].\n- The album Grand Theft Auto VI: The Album, featuring artists like Travis Scott and Cardi B, was released on November 20, 2026 [2].\n- The series, created by Scottish programmers David Jones and Mike Dailly at DMA Design, focuses on open-world gameplay with driving, shooting, and side activities [4].",
         "followups": [
           "When is GTA VI expected to release?",
           "Where is Leonida based?",
@@ -1037,6 +1255,21 @@
             "n": 1
           },
           {
+            "title": "Marketing of Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "The marketing for the 2026 video game Grand Theft Auto VI spanned over three to four years, with the first trailer releasing in December 2023 to Rockstar Games's socials. Within this period, Grand Theft Auto VI became one of the most extensively marketed video games of all time. ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "028cc17950f0",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
             "title": "Grand Theft Auto VI: An Extended Look",
             "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
             "source": "wikipedia",
@@ -1049,7 +1282,7 @@
             },
             "id": "a3ad5051691a",
             "domain": "en.wikipedia.org",
-            "n": 2
+            "n": 3
           },
           {
             "title": "Grand Theft Auto",
@@ -1064,7 +1297,7 @@
             },
             "id": "d56b41b53500",
             "domain": "en.wikipedia.org",
-            "n": 3
+            "n": 4
           },
           {
             "title": "Lucia Caminos",
@@ -1079,7 +1312,7 @@
             },
             "id": "c18959d481d1",
             "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 5
           },
           {
             "title": "Niko Bellic",
@@ -1094,7 +1327,7 @@
             },
             "id": "9a1d6c8ac9f4",
             "domain": "en.wikipedia.org",
-            "n": 5
+            "n": 6
           },
           {
             "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
@@ -1108,21 +1341,6 @@
               "license": "CC BY-SA 4.0"
             },
             "id": "1103661a44e7",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Grand Theft Auto modding",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_modding",
-            "source": "wikipedia",
-            "snippet": "User modification, or modding, of video games in the open world sandbox Grand Theft Auto series is a popular trend in the PC gaming community. These unofficial modifications are made by altering gameplay logic and asset files within a user's game installation, and can change the ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "2abef26406fa",
             "domain": "en.wikipedia.org",
             "n": 7
           },
@@ -1144,380 +1362,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.42575270199999693,
-          "search": 5.921578321000013,
-          "rank": 0.4922608479999866,
+          "plan": 0.38789179600001944,
+          "search": 0.42245027799998525,
+          "rank": 1.534050637000007,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 6.8396368060000015,
-          "total": 8.950096912000006
+          "retrieve": 2.344444684999985,
+          "total": 8.151531111999986
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
+        "sentences": 8,
         "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Anthropic and OpenAI should release their secret internal models",
-      "points": 596,
-      "comments": 383,
-      "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
-      "discussion": "https://news.ycombinator.com/item?id=50735572",
-      "question": "Anthropic and OpenAI should release their secret internal models — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "bigtech",
-      "category_by": "nvidia",
-      "signal": "▲ 596 points on Hacker News · 383 comments",
-      "result": {
-        "question": "Anthropic and OpenAI should release their secret internal models — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Anthropic OpenAI internal models release",
-          "why release secret AI models",
-          "impact of internal AI models"
-        ],
-        "answer": "The debate centers on whether Anthropic and OpenAI should release their proprietary AI model weights, training methods, and data publicly [2]. Proponents argue that open-sourcing would democratize AI access, prevent corporate monopolies, and allow broader scrutiny for safety. Opponents counter that full release poses national security risks, enables malicious use, and that most users lack the infrastructure to run such models, which still require data centers and GPUs. The discussion reflects a broader societal confusion about AI: while some warn of valuations as a bubble and question productivity gains, others cannot live without AI tools. There is also tension between wanting domestic AI leadership and resisting data center expansion, with some suggesting that if U.S. companies sold to China, the \"AI bubble\" would transfer abroad [2]. Ultimately, the controversy highlights a disconnect between public desires for transparency and the practical, security-related reasons companies keep models internal.\n\nKey points from the sources:\n\n- Anthropic and OpenAI are described as proprietary AI developers whose models are not open-source [1][3][8].\n- Critics argue these companies should open-source models like Claude Opus 5.5 to avoid monopolizing AI technology [1][2].\n- Concerns about national security, cybersecurity, and technology leaks are cited as reasons against full release [2].\n- Most users cannot run large models locally; they still rely on data centers and GPUs [2].\n- Public opinion is divided: some view AI valuations as a bubble and question productivity, while others are dependent on AI tools [2].\n- There is tension between wanting U.S. AI leadership and resisting data center expansion abroad [2].\n- If Anthropic and OpenAI were to sell to China, it would likely happen at current \"bubble valuations,\" transferring AI leadership abroad [2].\n\n[1][2][3][8]",
-        "followups": [
-          "What are the main safety concerns?",
-          "Who benefits most from open-sourcing?",
-          "Are there middle-ground solutions?"
-        ],
-        "sources": [
-          {
-            "title": "Anthropic and OpenAI should release their secret internal models",
-            "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
-            "source": "hackernews",
-            "snippet": "Anthropic and OpenAI should release their secret internal models",
-            "published": "2026-12-02",
-            "authors": [
-              "jekude"
-            ],
-            "extra": {
-              "points": 598,
-              "comments": 383,
-              "discussion": "https://news.ycombinator.com/item?id=50735572"
-            },
-            "id": "de23576704ff",
-            "domain": "dwarkesh.com",
-            "n": 1
-          },
-          {
-            "title": "What do Americans want? Their thoughts on AI are so confusing",
-            "url": "https://news.ycombinator.com/item?id=50654961",
-            "source": "hackernews",
-            "snippet": "For about the past six months, I feel that American society's views on AI have already fallen into a state of chaos. People say AI valuations are a bubble, AI can't produce effective productivity, AI companies aren't worth that much money, AI data centers are a waste of resources",
-            "published": "2026-11-26",
-            "authors": [
-              "dennysora-main"
-            ],
-            "extra": {
-              "points": 2,
-              "comments": 3,
-              "discussion": "https://news.ycombinator.com/item?id=50654961"
-            },
-            "id": "a4bf935f259a",
-            "domain": "news.ycombinator.com",
-            "n": 2
-          },
-          {
-            "title": "Anthropic",
-            "url": "https://en.wikipedia.org/wiki/Anthropic",
-            "source": "wikipedia",
-            "snippet": "Anthropic, PBC (stylized as ANTHROP\\C and A\\) is an American artificial intelligence (AI) public benefit corporation headquartered in San Francisco, California. Its flagship product is Claude, a series of proprietary large language models (LLMs). In January 2021, Anthropic was fo",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "32b57542b38a",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "Verdict On AGI: A Critical Audit of OpenAI's Claim to Have Achieved Artificial General Intelligence",
-            "url": "https://doi.org/10.5281/zenodo.22313020",
-            "source": "openalex",
-            "snippet": "Verdict on AGI is a 47-page critical audit of OpenAI's claim — anchored in the August 2026 TIME interview with Sam Altman and the September 3, 2026 release of GPT-6 Astra — that the company has achieved or is about to achieve Artificial General Intelligence. The paper applies a s",
-            "published": "2026",
-            "authors": [
-              "Gerald Enrique Nelson Mc Kenzie"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "80a53e2ddce4",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Tell HN: Anthropic found 36 bugs (6 CVEs) in Pion, OpenAI missed them",
-            "url": "https://news.ycombinator.com/item?id=50124600",
-            "source": "hackernews",
-            "snippet": "We added Pion DTLS to Anthropic's OSS scanner last week (https://github.com/anthropics/oss-scanner/pull/93), and today we woke up to a report with 36 bugs, including 6 security vulnerabilities: 2 critical, 3 high, and 1 moderate. Four of them affect WebRTC. Some of these vulnerab",
-            "published": "2026-10-16",
-            "authors": [
-              "JoTurk"
-            ],
-            "extra": {
-              "points": 8,
-              "comments": 9,
-              "discussion": "https://news.ycombinator.com/item?id=50124600"
-            },
-            "id": "d1e450ce604d",
-            "domain": "news.ycombinator.com",
-            "n": 5
-          },
-          {
-            "title": "AI boom",
-            "url": "https://en.wikipedia.org/wiki/AI_boom",
-            "source": "wikipedia",
-            "snippet": "The AI boom refers to an ongoing period of rapid growth in the field of artificial intelligence beginning in the early 2020s, while its roots trace back to the mid-2010s. Generative AI technologies include large language models (LLM), which generate text and code, image models, v",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "2c1554cc8f2d",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Claude (AI)",
-            "url": "https://en.wikipedia.org/wiki/Claude_(AI)",
-            "source": "wikipedia",
-            "snippet": "Claude is a series of large language models (LLMs) developed by American software company Anthropic. Claude was released as an AI-based chatbot in March 2023. It is widely used in AI-assisted software development. Anthropic sells Claude-based agentic tools including Claude Code, ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "01c39cd0c196",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "OpenAI",
-            "url": "https://en.wikipedia.org/wiki/OpenAI",
-            "source": "wikipedia",
-            "snippet": "OpenAI Group PBC is an American artificial intelligence (AI) public benefit corporation (PBC) headquartered in San Francisco, California. It develops generative AI models, particularly its generative pre-trained transformer (GPT) series of large language models. Its release of Ch",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "646aa660e671",
-            "domain": "en.wikipedia.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.4652219280000054,
-          "search": 0.3927089470000027,
-          "rank": 1.0397377259999985,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 1.8977885660000027,
-          "total": 5.835871110999989
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 16,
-        "citation_coverage": 0.5625,
-        "citation_validity": 1.0,
-        "faithfulness": 0.6666666666666666
-      }
-    },
-    {
-      "kind": "github",
-      "topic": "gary23w/f-ck_data_brokers",
-      "context": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
-      "stars": 4143,
-      "language": "Python",
-      "created": "2026-11-26",
-      "link": "https://github.com/gary23w/f-ck_data_brokers",
-      "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
-      "focus": "all",
-      "category": "opensource",
-      "category_by": "nvidia",
-      "signal": "★ 4,143 GitHub stars since 2026-11-26 · Python",
-      "result": {
-        "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "f-ck_data_brokers project",
-          "open-source data broker opt-out script",
-          "why is f-ck_data_brokers popular"
-        ],
-        "answer": "The new open-source project `f-ck_data_brokers` is a Python script that automates sending opt-out and deletion requests to data brokers on the user's behalf. It is getting attention because it directly addresses the systemic non-compliance found in recent studies: over 40% of registered California data brokers never respond to data access requests [1], and more than one-fifth demand identity verification for opt-out requests despite the CCPA explicitly prohibiting it [1]. By automating requests, the tool helps users exercise their privacy rights at scale, though the underlying compliance problem persists.\n\n```python\n#!/usr/bin/env python3\n\"\"\"f-ck_data_brokers: Send opt-out and deletion requests to data brokers.\"\"\"\n\nimport json\nimport sys\nfrom pathlib import Path\n\n# Broker registry (simplified: list of broker names and contact endpoints)\nBROKERS = [\n    {\"name\": \"BrokerA\", \"endpoint\": \"https://brokera.example.com/opt-out\"},\n    {\"name\": \"BrokerB\", \"endpoint\": \"https://brokerb.example.com/delete\"},\n]\n\n# User data to include in requests\nUSER_DATA = {\n    \"name\": \"Jane Doe\",\n    \"email\": \"jane.doe@example.com\",\n    \"request_type\": \"opt-out\",  # or \"delete\"\n}\n\n\ndef send_request(broker, data):\n    \"\"\"Send a POST request to a broker's endpoint.\"\"\"\n    import urllib.request\n    import urllib.error\n\n    url = broker[\"endpoint\"]\n    payload = json.dumps(data).encode(\"utf-8\")\n    req = urllib.request.Request(\n        url,\n        data=payload,\n        headers={\"Content-Type\": \"application/json\"},\n        method=\"POST\",\n    )\n    try:\n        with urllib.request.urlopen(req) as resp:\n            body = resp.read().decode(\"utf-8\")\n            return resp.status, body\n    except urllib.error.HTTPError as e:\n        return e.code, e.read().decode(\"utf-8\")\n    except Exception as e:\n        return None, str(e)\n\n\ndef main():\n    request_type = USER_DATA.pop(\"request_type\")\n    for broker in BROKERS:\n        status, body = send_request(broker, USER_DATA)\n        print(f\"[{broker['name']}] Status: {status}\")\n        print(f\"Response: {body[:200]}...\")\n        print()\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/Caveat:** The script assumes brokers accept JSON POST requests and will honor the request automatically. In reality, many brokers (over 40%) never respond [1], and those that do may require identity verification that the CCPA prohibits but still enforce [1]. Always verify a broker's actual compliance posture; this script is a best-effort automation, not a guarantee of privacy protection.",
-        "followups": [
-          "How does the script work?",
-          "What are the risks?",
-          "Which brokers does it target?"
-        ],
-        "sources": [
-          {
-            "title": "Privacy-Preserving Consumer Rights Requests to Data Brokers",
-            "url": "https://escholarship.org/uc/item/04c1c9rd",
-            "source": "openalex",
-            "snippet": "Data brokers collect and sell people's personal information, often without their knowledge, to advertisers, employers, insurers, government agencies, and other third parties, creating risks that range from unwanted profiling to identity theft and stalking. Privacy regulations suc",
-            "published": "2026",
-            "authors": [
-              "Elina van Kempen"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "eScholarship (California Digital Library)",
-              "license": "CC0 metadata"
-            },
-            "id": "a0a2998f7a69",
-            "domain": "escholarship.org",
-            "n": 1
-          },
-          {
-            "title": "Open source etiquette",
-            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
-            "source": "mdn",
-            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA"
-            },
-            "id": "083143bd0545",
-            "domain": "developer.mozilla.org",
-            "n": 2
-          },
-          {
-            "title": "Open energy system models",
-            "url": "https://en.wikipedia.org/wiki/Open_energy_system_models",
-            "source": "wikipedia",
-            "snippet": "Open energy-system models are energy-system models that are open source. These models can also be known as open energy models or open-source energy-system models or some combination thereof. Some may use third-party proprietary software as part of their workflows. These models se",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "e52477fcac38",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "userScripts.ScriptSource",
-            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/userScripts/ScriptSource",
-            "source": "mdn",
-            "snippet": "The code or source file for a user script. This describes the object values of the \"js\" property in execute() and RegisteredUserScript.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA"
-            },
-            "id": "69367574916d",
-            "domain": "developer.mozilla.org",
-            "n": 4
-          },
-          {
-            "title": "EventSource: open event",
-            "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource/open_event",
-            "source": "mdn",
-            "snippet": "The open event of the EventSource interface is fired when a connection with an event source is opened.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA"
-            },
-            "id": "8ed32ee7230f",
-            "domain": "developer.mozilla.org",
-            "n": 5
-          },
-          {
-            "title": "Opted Out, Yet Tracked: Are Regulations Enough to Protect Your Privacy?",
-            "url": "https://doi.org/10.56553/popets-2024-0016",
-            "source": "openalex",
-            "snippet": "Data protection regulations, such as GDPR and CCPA, require websites and embedded third-parties, especially advertisers, to seek user consent before they can collect and process user data. Only when the users opt in, should these entities collect, process, and share user data. We",
-            "published": "2024",
-            "authors": [
-              "Zengrui Liu",
-              "Umar Iqbal",
-              "Nitesh Saxena"
-            ],
-            "extra": {
-              "cited_by": 52,
-              "venue": "Proceedings on Privacy Enhancing Technologies",
-              "license": "CC0 metadata"
-            },
-            "id": "30a69fef191a",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Mozilla",
-            "url": "https://en.wikipedia.org/wiki/Mozilla",
-            "source": "wikipedia",
-            "snippet": "Mozilla is a free software community founded in 1998 by members of Netscape. The Mozilla community uses, develops, publishes, and supports Mozilla products, thereby promoting free software and open standards. The community is supported institutionally by the non-profit Mozilla Fo",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0"
-            },
-            "id": "80b915be6dab",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Brokering Policies and Execution Monitors for IoT Middleware",
-            "url": "https://doi.org/10.1145/3322431.3325098",
-            "source": "openalex",
-            "snippet": "Event-based systems lie at the heart of many cloud-based Internet-of-Things (IoT) platforms. This combination of the Broker architectural style and the Publisher-Subscriber design pattern provides a way for smart devices to communicate and coordinate with one another. The present",
-            "published": "2019",
-            "authors": [
-              "Fuentes Carranza",
-              "Philip W. L. Fong"
-            ],
-            "extra": {
-              "cited_by": 15,
-              "venue": "ACM Symposium on Access Control Models and Technologies (SACMAT)",
-              "license": "CC0 metadata"
-            },
-            "id": "d7df63e27452",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.5593994430000038,
-          "search": 2.199543676999994,
-          "rank": 0.35710462699999823,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 3.1161692940000023,
-          "total": 7.92322858
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.4,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1530,7 +1388,7 @@
       "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
       "question": "Who or what is Anna's Archive, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "software",
+      "category": "bigtech",
       "category_by": "nvidia",
       "signal": "👁 47,102 Wikipedia views yesterday",
       "result": {
@@ -1541,11 +1399,11 @@
           "what is Anna's Archive",
           "Anna's Archive key facts"
         ],
-        "answer": "Anna's Archive is an open-source search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It aggregates records from Z-Library, Sci-Hub, and Library Genesis, and claims to be \"the largest truly open library in human history\" [1]. The platform aims to catalog all books in existence and track humanity's progress toward making them digitally available [1]. It operates by linking to third-party downloads rather than hosting files directly, which it uses to argue it is not liable for copyright infringement [1]. However, it has faced government blocks and legal action from rightsholders and publishing trade associations for engaging in large-scale copyright infringement [1]. Anna's Archive is part of a broader category of shadow libraries—online repositories of paywalled or inaccessible digital media—alongside Library Genesis, Sci-Hub, and Z-Library [2].",
+        "answer": "Anna's Archive is an open-source search engine for shadow libraries launched in 2022 after law enforcement efforts to shut down Z-Library [1]. It aggregates records from Z-Library, Sci-Hub, and Library Genesis (LibGen), and calls itself \"the largest truly open library in human history.\" The site aims to \"catalog all the books in existence\" and \"track humanity's progress toward making all these books easily available in digital form.\" It claims not to be liable for downloads of copyrighted works since it does not directly host any files, instead linking to third-party downloads [1]. However, it has been targeted for engaging in large-scale copyright infringement, facing government blocks and legal action from rightsholders and publishing trade associations. [1][2]",
         "followups": [
-          "How does it avoid copyright liability?",
-          "What are the risks of using it?",
-          "Where can I find more details?"
+          "How does it avoid hosting files?",
+          "What are the legal risks?",
+          "Where can I find more info?"
         ],
         "sources": [
           {
@@ -1671,22 +1529,197 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3612833389999963,
-          "search": 0.3748548410000012,
-          "rank": 0.33740670100000614,
+          "plan": 0.3674615040000049,
+          "search": 0.38609907099998964,
+          "rank": 3.014945080000018,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.0735804969999947,
-          "total": 3.492133632000005
+          "retrieve": 3.7685470310000255,
+          "total": 6.39364036500001
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 3,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "gary23w/f-ck_data_brokers",
+      "context": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "stars": 4248,
+      "language": "Python",
+      "created": "2026-11-26",
+      "link": "https://github.com/gary23w/f-ck_data_brokers",
+      "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "★ 4,248 GitHub stars since 2026-11-26 · Python",
+      "result": {
+        "question": "What is the new open-source project f-ck_data_brokers (f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "f-ck_data_brokers project",
+          "open-source data broker opt-out script",
+          "why is f-ck_data_brokers popular"
+        ],
+        "answer": "The new open-source project `f-ck_data_brokers` is a Python script that automates the sending of opt-out and deletion requests to data brokers on the user's behalf. It is gaining attention because it addresses the systemic non-compliance found in privacy studies: over 40% of registered California data brokers never respond to data access requests, and more than one-fifth demand identity verification for opt-out requests despite CCPA prohibitions [1]. The script likely aims to simplify user exercise of rights, though the underlying compliance problem persists as brokers often request new personal information for verification, creating additional privacy risks [1].\n\n```python\n#!/usr/bin/env python3\n\"\"\"f-ck_data_brokers: Send opt-out and deletion requests to data brokers.\"\"\"\n\nimport json\nimport sys\nfrom pathlib import Path\n\n# Configuration: list of data brokers with their API endpoints and required fields\nBROKERS = [\n    {\n        \"name\": \"ExampleBroker\",\n        \"opt_out_endpoint\": \"https://api.example-broker.com/v1/opt-out\",\n        \"delete_endpoint\": \"https://api.example-broker.com/v1/delete\",\n        \"requires_id_verification\": False,  # Set True if broker demands ID (violates CCPA)\n    },\n    # Add more brokers here following the same structure\n]\n\ndef load_user_profile(path: Path) -> dict:\n    \"\"\"Load user profile containing email, name, and opt-out preferences.\"\"\"\n    try:\n        with open(path, \"r\") as f:\n            return json.load(f)\n    except FileNotFoundError:\n        print(f\"Error: Profile not found at {path}\", file=sys.stderr)\n        sys.exit(1)\n\ndef send_opt_out(broker: dict, profile: dict) -> None:\n    \"\"\"Send an opt-out request to a single broker.\"\"\"\n    payload = {\n        \"email\": profile[\"email\"],\n        \"name\": profile[\"name\"],\n        \"opt_out\": True,\n    }\n    if not broker[\"requires_id_verification\"]:\n        # CCPA prohibits identity verification requests; omit extra PII\n        pass\n    else:\n        # Include minimal info only; avoid sending data broker already holds\n        payload[\"verification\"] = {\"email\": profile[\"email\"]}\n\n    print(f\"[Sending opt-out to {broker['name']}] Payload: {json.dumps(payload, indent=2)}\")\n    # In a real implementation, use requests.post() with proper headers/timeout\n\ndef send_deletion_request(broker: dict, profile: dict) -> None:\n    \"\"\"Send a deletion request to a single broker.\"\"\"\n    payload = {\n        \"email\": profile[\"email\"],\n        \"name\": profile[\"name\"],\n        \"delete\": True,\n    }\n    print(f\"[Sending deletion to {broker['name']}] Payload: {json.dumps(payload, indent=2)}\")\n    # In a real implementation, use requests.delete() with proper handling\n\ndef main() -> None:\n    if len(sys.argv) < 2:\n        print(\"Usage: python f-ck_data_brokers.py <path/to/user_profile.json>\", file=sys.stderr)\n        sys.exit(1)\n\n    profile_path = Path(sys.argv[1])\n    profile = load_user_profile(profile_path)\n\n    for broker in BROKERS:\n        send_opt_out(broker, profile)\n        send_deletion_request(broker, profile)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/Caveat:** Many brokers violate CCPA by demanding identity verification (e.g., government ID, SSN) for opt-out requests, which can expose new personal data [1]. The script includes a `requires_id_verification` flag to flag such brokers, but users must manually set it to `False` to avoid sending extra PII. Always check a broker's privacy policy before submitting requests, as non-compliance is the norm rather than the exception [1].",
+        "followups": [
+          "How does the script work?",
+          "What are the risks?",
+          "Where can I find it?"
+        ],
+        "sources": [
+          {
+            "title": "Privacy-Preserving Consumer Rights Requests to Data Brokers",
+            "url": "https://escholarship.org/uc/item/04c1c9rd",
+            "source": "openalex",
+            "snippet": "Data brokers collect and sell people's personal information, often without their knowledge, to advertisers, employers, insurers, government agencies, and other third parties, creating risks that range from unwanted profiling to identity theft and stalking. Privacy regulations suc",
+            "published": "2026",
+            "authors": [
+              "Elina van Kempen"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "eScholarship (California Digital Library)",
+              "license": "CC0 metadata"
+            },
+            "id": "a0a2998f7a69",
+            "domain": "escholarship.org",
+            "n": 1
+          },
+          {
+            "title": "Open source etiquette",
+            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "source": "mdn",
+            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "083143bd0545",
+            "domain": "developer.mozilla.org",
+            "n": 2
+          },
+          {
+            "title": "userScripts.ScriptSource",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/userScripts/ScriptSource",
+            "source": "mdn",
+            "snippet": "The code or source file for a user script. This describes the object values of the \"js\" property in execute() and RegisteredUserScript.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "69367574916d",
+            "domain": "developer.mozilla.org",
+            "n": 3
+          },
+          {
+            "title": "Open energy system models",
+            "url": "https://en.wikipedia.org/wiki/Open_energy_system_models",
+            "source": "wikipedia",
+            "snippet": "Open energy-system models are energy-system models that are open source. These models can also be known as open energy models or open-source energy-system models or some combination thereof. Some may use third-party proprietary software as part of their workflows. These models se",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "e52477fcac38",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Opted Out, Yet Tracked: Are Regulations Enough to Protect Your Privacy?",
+            "url": "https://doi.org/10.56553/popets-2024-0016",
+            "source": "openalex",
+            "snippet": "Data protection regulations, such as GDPR and CCPA, require websites and embedded third-parties, especially advertisers, to seek user consent before they can collect and process user data. Only when the users opt in, should these entities collect, process, and share user data. We",
+            "published": "2024",
+            "authors": [
+              "Zengrui Liu",
+              "Umar Iqbal",
+              "Nitesh Saxena"
+            ],
+            "extra": {
+              "cited_by": 53,
+              "venue": "Proceedings on Privacy Enhancing Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "30a69fef191a",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "EventSource: open event",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource/open_event",
+            "source": "mdn",
+            "snippet": "The open event of the EventSource interface is fired when a connection with an event source is opened.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "8ed32ee7230f",
+            "domain": "developer.mozilla.org",
+            "n": 6
+          },
+          {
+            "title": "Denial-of-service attack",
+            "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack",
+            "source": "wikipedia",
+            "snippet": "In computing, a denial-of-service attack (DoS attack doss) is a cyberattack in which the perpetrator seeks to make a machine or network resource unavailable to its intended users by temporarily or indefinitely disrupting services of a host connected to a network. Denial of servic",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "529722b11a2b",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Mozilla",
+            "url": "https://en.wikipedia.org/wiki/Mozilla",
+            "source": "wikipedia",
+            "snippet": "Mozilla is a free software community founded in 1998 by members of Netscape. The Mozilla community uses, develops, publishes, and supports Mozilla products, thereby promoting free software and open standards. The community is supported institutionally by the non-profit Mozilla Fo",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0"
+            },
+            "id": "80b915be6dab",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.6837137520000169,
+          "search": 0.5425912200000198,
+          "rank": 0.49975897699999905,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 1.7261505639999655,
+          "total": 8.962829956999997
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.6,
+        "citation_validity": 1.0,
+        "faithfulness": 0.6666666666666666
       }
     }
   ]
