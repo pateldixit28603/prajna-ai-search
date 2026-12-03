@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03 00:54 UTC",
+  "date": "2026-12-03 01:58 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,12 +20,12 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4414563179016113, -3.1762280464172363]"
+      "detail": "[-2.443920612335205, -3.176544666290283]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 2.5s, keys=['artifacts'], finish=SUCCESS, 62 KB"
+      "detail": "HTTP 200 in 3.1s, keys=['artifacts'], finish=SUCCESS, 78 KB"
     },
     {
       "check": "research:openalex",
@@ -36,6 +36,16 @@
       "check": "source:arxiv",
       "ok": true,
       "detail": "3 papers"
+    },
+    {
+      "check": "source:stackoverflow",
+      "ok": true,
+      "detail": "3 accepted answers, first: How do I reverse a list or loop over it  (581 chars)"
+    },
+    {
+      "check": "source:mdn",
+      "ok": true,
+      "detail": "3 pages, first: Fetch API (2613 chars)"
     },
     {
       "check": "factcheck:judge",
@@ -60,12 +70,17 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 7.75s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 6.54s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 11.1"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.84"
+    },
+    {
+      "check": "code:answer",
+      "ok": true,
+      "detail": "1 code block(s), 4 citations, sources=['stackoverflow']"
     }
   ],
   "catalog": [
