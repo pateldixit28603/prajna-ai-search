@@ -1,6 +1,7 @@
-import { ArrowRight, BookOpen, Code2, Columns2, Cpu, Globe2, GraduationCap, Hammer, History, Menu, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight, BookOpen, Code2, ScanSearch, Columns2, Cpu, Globe2, GraduationCap, Hammer, History, Menu, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Build from "./components/Build";
+import CodeReview from "./components/CodeReview";
 import Compare, { type CompareItem } from "./components/Compare";
 import FactCheck, { type CheckItem } from "./components/FactCheck";
 import ImageTurn from "./components/ImageTurn";
@@ -18,8 +19,8 @@ const EXAMPLES = [
   { q: "How did India land Chandrayaan-3 near the Moon's south pole?", tag: "Science", icon: Globe2 },
 ];
 
-type View = "search" | "studio" | "factcheck" | "compare" | "timeline" | "build";
-const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare", timeline: "#timeline", build: "#build" };
+type View = "search" | "studio" | "factcheck" | "compare" | "timeline" | "build" | "code";
+const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare", timeline: "#timeline", build: "#build", code: "#code" };
 const viewFromHash = (): View =>
   (Object.keys(HASH) as View[]).find((v) => HASH[v] && HASH[v] === window.location.hash) ?? "search";
 
@@ -215,7 +216,7 @@ export default function App() {
   return (
     <div className="flex h-full">
       <Sidebar threads={threads} current={threadId} health={health} open={menu}
-        onClose={() => setMenu(false)} onNew={newThread} onStudio={() => setView("studio")} onFactCheck={() => setView("factcheck")} onCompare={() => setView("compare")} onTimeline={() => setView("timeline")} onBuild={() => setView("build")} onOpen={openThread} onDelete={removeThread} />
+        onClose={() => setMenu(false)} onNew={newThread} onStudio={() => setView("studio")} onFactCheck={() => setView("factcheck")} onCompare={() => setView("compare")} onTimeline={() => setView("timeline")} onBuild={() => setView("build")} onCode={() => setView("code")} onOpen={openThread} onDelete={removeThread} />
 
       <main className="relative flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-3 border-b border-line bg-ink/80 px-3 py-2.5 backdrop-blur md:px-6">
@@ -223,7 +224,7 @@ export default function App() {
           <span className="hidden sm:inline md:hidden"><Logo /></span>
           <nav className="scroll-thin mx-auto flex max-w-full overflow-x-auto rounded-xl border border-line bg-panel p-1 md:mx-0" aria-label="Mode">
             {([["search", "Search", "Search", Search], ["factcheck", "Fact-check", "Check", ShieldCheck], ["compare", "Compare", "Compare", Columns2],
-               ["timeline", "Timeline", "Timeline", History], ["build", "Build site", "Build", Code2], ["studio", "Create image", "Create", Wand2]] as const).map(([v, label, phone, Icon]) => (
+               ["timeline", "Timeline", "Timeline", History], ["build", "Build site", "Build", Code2], ["code", "Review code", "Code", ScanSearch], ["studio", "Create image", "Create", Wand2]] as const).map(([v, label, phone, Icon]) => (
               <button key={v} onClick={() => setView(v)} aria-current={view === v ? "page" : undefined}
                 className={`flex shrink-0 items-center gap-1.5 rounded-lg px-[7px] py-1.5 text-[12px] font-medium whitespace-nowrap transition min-[400px]:px-2 min-[400px]:text-[13px] sm:px-3 sm:text-sm ${
                   view === v ? "bg-nv text-ink" : "text-muted hover:text-text"
@@ -238,7 +239,9 @@ export default function App() {
           </span>
         </header>
 
-        {view === "build" ? (
+        {view === "code" ? (
+          <CodeReview nvidia={health ? health.nvidia : null} />
+        ) : view === "build" ? (
           <Build nvidia={health ? health.nvidia : null} />
         ) : view === "timeline" ? (
           <Timeline nvidia={health ? health.nvidia : null} items={timelines} setItems={setTimelines}
@@ -285,6 +288,15 @@ export default function App() {
               </span>
               <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
             </button>
+            <button onClick={() => setView("code")}
+              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-nv/40 bg-gradient-to-r from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><ScanSearch size={20} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 font-medium">Review code: bugs you can trust <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
+                <span className="block text-xs text-muted">Explanation, bug list and a checked fix; every finding pinned to a real line, plus a real parser · Nemotron</span>
+              </span>
+              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
+            </button>
             <button onClick={() => setView("timeline")}
               className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-line bg-panel/60 p-4 text-left transition hover:border-nv/60">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><History size={20} /></span>
@@ -325,7 +337,7 @@ export default function App() {
               <span><b className="font-medium text-text/80">Nemotron Bolt</b> plans queries</span>
               <span><b className="font-medium text-text/80">Embed 1B + Rerank 8B</b> rank passages</span>
               <span><b className="font-medium text-text/80">Nemotron Lightning</b> writes answers and judges claims</span>
-              <span><b className="font-medium text-text/80">Nemotron</b> writes website code</span>
+              <span><b className="font-medium text-text/80">Nemotron</b> writes and reviews code</span>
               <span><b className="font-medium text-text/80">FLUX.2</b> creates images</span>
             </div>
           </section>

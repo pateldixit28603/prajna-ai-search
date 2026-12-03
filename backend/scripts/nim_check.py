@@ -204,6 +204,22 @@ async def main() -> None:
         return (f"{done['models']['code'].split('/')[-1]} score={done['score']} "
                 f"{done['bytes'] // 1024}KB in {done['timings'].get('code')}s")
     results.append(await probe("build:html", build_html(), timeout=150))
+    # Code review: the code model must return a usable review whose findings quote real lines, and a fix that parses
+    from app.codecheck import review
+    async def code_review():
+        buggy = ("def add_item(item, items=[]):\n    items.append(item)\n    return items\n\n\n"
+                 "def is_admin(role):\n    if role is \"admin\":\n        return True\n    return False\n")
+        r = await review(SimpleNamespace(nv=nv, s=settings), buggy, "python")
+        if not r["nvidia"]:
+            raise RuntimeError("no usable review from the code models")
+        v = r["verified"]
+        if not v["pinned"]:
+            raise RuntimeError(f"no finding pinned to a real line: {r['headline']} dropped={v['dropped']}")
+        fix = r["fix"]
+        fixed = "fix parses" if fix and fix["parser"] and fix["parser"]["ok"] else "fix missing or broken"
+        return (f"{r['model'].split('/')[-1]} pinned={v['pinned']} dropped={v['dropped']} confirmed={v['confirmed']} "
+                f"{fixed} in {r['timings']['model']}s")
+    results.append(await probe("code:review", code_review(), timeout=120))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}

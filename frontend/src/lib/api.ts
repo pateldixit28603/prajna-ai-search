@@ -348,3 +348,32 @@ export async function streamBuild(
     }
   }
 }
+
+export type CodeSeverity = "bug" | "security" | "performance" | "style";
+export type CodeFinding = {
+  line: number | null; stated_line?: number; col?: number | null; quote?: string; severity: CodeSeverity; title: string;
+  why: string; fix?: string; status: "verified" | "moved" | "line-only"; by: ("nemotron" | "static")[];
+  rule: string | null; doc: string;
+};
+export type CodeParser = { name: string; ok: boolean; detail: string } | null;
+export type CodeFix = {
+  code: string; parser: CodeParser; static_before: number; static_after: number; remaining: string[]; partial: boolean;
+  added: number; removed: number; diff: { type: "add" | "del" | "ctx" | "hunk"; text: string }[];
+};
+export type CodeReview = {
+  language: string; language_label: string; lines: number; chars: number; summary: string;
+  walkthrough: { from: number; to: number; text: string }[]; findings: CodeFinding[];
+  dropped: { title: string; quote: string; stated_line: number }[]; counts: Record<CodeSeverity, number>;
+  headline: string; parser: CodeParser;
+  verified: { pinned: number; moved: number; dropped: number; model_total: number; confirmed: number; static: number };
+  fix: CodeFix | null; nvidia: boolean; model: string | null; note: string; timings: Record<string, number>;
+};
+
+/** Explain + review pasted code: real parser and rules, then NVIDIA Nemotron; every finding pinned to a real line. */
+export async function reviewCode(body: { code: string; language: string }): Promise<CodeReview> {
+  const r = await fetch(`${BASE}/api/codecheck`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}

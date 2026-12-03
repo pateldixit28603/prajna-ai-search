@@ -27,6 +27,7 @@ from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
 from .agreement import agreement as run_agreement
 from .builder import KINDS as BUILD_KINDS, build_stream
+from .codecheck import LANGS as CODE_LANGS, MAX_CHARS as CODE_MAX_CHARS, MAX_LINES as CODE_MAX_LINES, review as run_code_review
 from .timeline import timeline as run_timeline
 from .glassbox import build_trace, count_repairs
 from .pipeline import FOCUS_MODES, AnswerEngine
@@ -126,6 +127,12 @@ class BuildRequest(BaseModel):
     kind: str = "auto"
 
 
+class CodeCheckRequest(BaseModel):
+    code: str = Field(..., min_length=1, max_length=40000)
+    language: str = "auto"
+    filename: str = Field("", max_length=120)
+
+
 class AgreementRequest(BaseModel):
     turn_id: int
     thread_id: str = Field(..., min_length=1, max_length=64)
@@ -157,7 +164,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck"],
         "image_models": settings.image_models,
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
@@ -324,6 +331,31 @@ async def build_route(req: BuildRequest, request: Request):
 
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+code_limiter = RateLimiter(per_minute=8)
+
+
+@app.post("/api/codecheck")
+async def codecheck_route(req: CodeCheckRequest, request: Request):
+    """Explain + review pasted code: real parser and rules first, then Nemotron, every finding pinned to real code."""
+    if req.language not in CODE_LANGS:
+        raise HTTPException(400, f"Unknown language. Use one of {list(CODE_LANGS)}")
+    code = req.code.replace("\r\n", "\n").strip("\n")
+    if not code.strip():
+        raise HTTPException(400, "Paste some code to review.")
+    n_lines = code.count("\n") + 1
+    if len(code) > CODE_MAX_CHARS or n_lines > CODE_MAX_LINES:
+        raise HTTPException(413, f"That's too long to review in one go ({n_lines} lines). Paste up to "
+                                 f"{CODE_MAX_LINES} lines / {CODE_MAX_CHARS // 1000}k characters, for example one function or file.")
+    client_ip = request.client.host if request.client else "anon"
+    if not code_limiter.allow(client_ip):
+        raise HTTPException(429, "Review limit reached (8 per minute). Wait a moment.")
+    try:
+        return await run_code_review(request.app.state.engine, code, req.language, req.filename)
+    except Exception as e:
+        log.exception("code review failed")
+        raise HTTPException(502, f"Code review failed: {type(e).__name__}. Try again in a moment.")
 
 
 @app.post("/api/agreement")
