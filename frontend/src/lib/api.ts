@@ -416,3 +416,80 @@ export function imageModelLabel(img: { model: string; provider?: string }) {
     return "Google " + name.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
   return `NVIDIA · ${name}`;
 }
+
+export type Edition = {
+  lang: string; label: string; dir: "ltr" | "rtl"; exists: boolean; title: string | null; intro: string;
+  url: string | null; chars: number; years: number[]; article_bytes?: number | null; error?: boolean;
+};
+export type PerspectiveResult = {
+  topic: string; found: boolean; title?: string; home?: string; editions: Edition[];
+  years: { year: number; langs: string[]; all: boolean }[];
+  common: { text: string; langs: string[] }[];
+  per_edition: Record<string, { emphasis: string; unique: string[] }>;
+  differences: { aspect: string; views: { lang: string; says: string; quote: string; quote_found: boolean }[] }[];
+  model: string | null; nvidia: boolean; warnings: string[]; note: string;
+  stats?: { editions: number; differences: number; quotes: number; quotes_found: number };
+  timings?: Record<string, number>; ms: number;
+};
+
+/** How six language editions of Wikipedia describe one topic (NVIDIA Nemotron compares them). */
+export async function getPerspectives(topic: string): Promise<PerspectiveResult> {
+  const r = await fetch(`${BASE}/api/perspectives`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic }),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
+export type DebatePoint = { text: string; cites: number[]; overlap: number; status: "backed" | "cited" | "none"; target?: number | null };
+export type DebateEvidence = { n: number; title: string; url: string; domain: string; source: string; passage: string; score: number | null };
+export type DebateTally = { backed: number; cited: number; none: number; score: number };
+export type DebateVerdict = {
+  winner: "for" | "against" | null; label: string; margin: number; tally: { for: DebateTally; against: DebateTally };
+  note: string; models: { for: string | null; against: string | null; moderator: string | null; rerank: string | null }; total: number;
+};
+
+/** Debate mode: stream of evidence, opening statements, rebuttals and the evidence-count verdict. */
+export async function streamDebate(body: { motion: string; focus?: string }, onEvent: (e: any) => void, signal?: AbortSignal) {
+  const res = await fetch(`${BASE}/api/debate`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
+  });
+  if (!res.ok || !res.body) {
+    onEvent({ type: "error", message: res.status === 429 ? "Debate limit reached (4 per minute). Wait a moment." : await errorOf(res) });
+    return;
+  }
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n\n")) >= 0) {
+      const chunk = buf.slice(0, i);
+      buf = buf.slice(i + 2);
+      const line = chunk.split("\n").find((l) => l.startsWith("data: "));
+      if (line) {
+        try { onEvent(JSON.parse(line.slice(6))); } catch { /* ignore */ }
+      }
+    }
+  }
+}
+
+export type InfographicResult = {
+  title: string; subtitle: string; takeaway: string; question: string;
+  stats: { value: string; label: string; cite: number }[];
+  points: { text: string; cite: number | null }[];
+  sources: { n: number; title: string; domain: string; url: string }[];
+  dropped: number; mode: "nvidia" | "extractive"; model: string | null; note: string; cached?: boolean;
+};
+
+/** A shareable, cited infographic of a saved answer (numbers checked against the sources). */
+export async function getInfographic(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<InfographicResult> {
+  const r = await fetch(`${BASE}/api/infographic`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}

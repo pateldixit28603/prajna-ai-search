@@ -26,6 +26,9 @@ from .evidence import build_evidence, passages_by_source
 from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
 from .facts import FactsService
+from .perspectives import PerspectiveService
+from .debate import debate_stream
+from .infographic import infographic as run_infographic
 from .agreement import agreement as run_agreement
 from .builder import KINDS as BUILD_KINDS, build_stream
 from .codecheck import LANGS as CODE_LANGS, MAX_CHARS as CODE_MAX_CHARS, MAX_LINES as CODE_MAX_LINES, review as run_code_review
@@ -73,6 +76,8 @@ async def lifespan(app: FastAPI):
                                              api_key=settings.openalex_api_key)
     if not getattr(app.state, "facts", None):
         app.state.facts = FactsService(http, settings.user_agent, settings.http_timeout)
+    if not getattr(app.state, "perspectives", None):
+        app.state.perspectives = PerspectiveService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "images", None):
         app.state.images = ImageGenerator(settings)
     if not getattr(app.state, "store", None):
@@ -152,6 +157,16 @@ class FactsRequest(BaseModel):
     refresh: bool = False
 
 
+class PerspectivesRequest(BaseModel):
+    topic: str = Field(..., min_length=2, max_length=120)
+
+
+class DebateRequest(BaseModel):
+    motion: str = Field(..., min_length=5, max_length=200)
+    focus: str = "all"
+    lang: str | None = None
+
+
 class TranslateRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=12000)
     lang: str
@@ -177,7 +192,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic"],
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
         "image_provider": "gemini" if settings.gemini_api_key else "nvidia",
         "image_styles": {k: v[0] for k, v in STYLES.items()},
@@ -418,6 +433,68 @@ async def facts_route(req: FactsRequest, request: Request):
     if not out["warnings"]:            # don't pin a partial card
         store.save_meta(turn["id"], "facts", out)
     return out | {"cached": False}
+
+
+@app.post("/api/infographic")
+async def infographic_route(req: FactsRequest, request: Request):
+    """A shareable, cited one-page infographic of a stored answer (numbers checked against the sources)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") == "image":
+        raise HTTPException(404, "Answer not found. Ask the question again to make an infographic.")
+    cached = turn["meta"].get("infographic")
+    if cached and not req.refresh:
+        return cached | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await run_infographic(request.app.state.engine, turn)
+    except Exception as e:
+        log.exception("infographic failed")
+        raise HTTPException(502, f"Infographic failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] == "nvidia":
+        store.save_meta(turn["id"], "infographic", out)
+    return out | {"cached": False}
+
+
+@app.post("/api/perspectives")
+async def perspectives_route(req: PerspectivesRequest, request: Request):
+    """How the English, Chinese, Hindi, Spanish, Arabic and Russian Wikipedias describe one topic."""
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        return await request.app.state.perspectives.build(request.app.state.engine, req.topic)
+    except Exception as e:
+        log.warning("perspectives failed: %s", e)
+        raise HTTPException(502, "Wikipedia is unreachable right now. Try again in a moment.")
+
+
+debate_limiter = RateLimiter(per_minute=4)
+
+
+@app.post("/api/debate")
+async def debate_route(req: DebateRequest, request: Request):
+    """Two Nemotron agents argue a motion from the same evidence; code scores every point (streamed)."""
+    if req.focus not in FOCUS_MODES:
+        raise HTTPException(400, f"Unknown focus. Use one of {list(FOCUS_MODES)}")
+    client_ip = request.client.host if request.client else "anon"
+    if not debate_limiter.allow(client_ip):
+        raise HTTPException(429, "Debate limit reached (4 per minute). Wait a moment.")
+    lang = L.normalize(req.lang) if req.lang and req.lang != "auto" else None
+    engine: AnswerEngine = request.app.state.engine
+
+    async def events():
+        try:
+            async for ev in debate_stream(engine, req.motion, req.focus, lang):
+                yield sse(ev)
+        except Exception as e:
+            log.exception("debate failed")
+            yield sse({"type": "error", "message": f"Debate failed: {type(e).__name__}. Try again in a moment."})
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 @app.get("/api/research")

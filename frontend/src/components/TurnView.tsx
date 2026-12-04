@@ -5,6 +5,7 @@ import { LANGS, langDir, langName } from "../lib/langs";
 import Agreement from "./Agreement";
 import Answer from "./Answer";
 import FactCard from "./FactCard";
+import InfographicButton from "./Infographic";
 import GlassBox from "./GlassBox";
 import ResearchPanel from "./ResearchPanel";
 import Sources, { SourceList, SourceSkeleton } from "./Sources";
@@ -213,6 +214,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               <button onClick={copy} className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text">
                 {copied ? <Check size={13} className="text-nv" /> : <Copy size={13} />} {copied ? "Copied" : "Copy"}
               </button>
+              {turn.answer && <InfographicButton turnId={turn.turnId} threadId={threadId} />}
               {turn.meta?.total != null && (
                 <span className="flex items-center gap-1">
                   <Zap size={12} className={turn.meta.nvidia ? "text-nv" : ""} />

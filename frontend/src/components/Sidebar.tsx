@@ -1,4 +1,4 @@
-import { Code2, Columns2, ScanSearch, History, Cpu, Database, ImageIcon, MessageSquare, Plus, ShieldCheck, Trash2, Wand2, X } from "lucide-react";
+import { Code2, Columns2, ScanSearch, History, Cpu, Database, ImageIcon, MessageSquare, MessagesSquare, Globe2, Plus, ShieldCheck, Trash2, Wand2, X } from "lucide-react";
 import type { Health, ThreadSummary } from "../lib/api";
 
 type Props = {
@@ -12,6 +12,8 @@ type Props = {
   onFactCheck: () => void;
   onCompare: () => void;
   onTimeline: () => void;
+  onPerspectives: () => void;
+  onDebate: () => void;
   onBuild: () => void;
   onCode: () => void;
   onOpen: (id: string) => void;
@@ -31,7 +33,7 @@ export function Logo() {
   );
 }
 
-export default function Sidebar({ threads, current, health, open, onClose, onNew, onStudio, onFactCheck, onCompare, onTimeline, onBuild, onCode, onOpen, onDelete }: Props) {
+export default function Sidebar({ threads, current, health, open, onClose, onNew, onStudio, onFactCheck, onCompare, onTimeline, onPerspectives, onDebate, onBuild, onCode, onOpen, onDelete }: Props) {
   return (
     <>
       {open && <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={onClose} />}
@@ -63,6 +65,18 @@ export default function Sidebar({ threads, current, health, open, onClose, onNew
             className="mt-2 flex w-full items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm transition hover:border-nv/60"
           >
             <Columns2 size={15} className="text-nv" /> Compare two things
+          </button>
+          <button
+            onClick={onPerspectives}
+            className="mt-2 flex w-full items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm transition hover:border-nv/60"
+          >
+            <Globe2 size={15} className="text-nv" /> Perspective map
+          </button>
+          <button
+            onClick={onDebate}
+            className="mt-2 flex w-full items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm transition hover:border-nv/60"
+          >
+            <MessagesSquare size={15} className="text-nv" /> Debate mode
           </button>
           <button
             onClick={onTimeline}

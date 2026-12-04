@@ -285,6 +285,31 @@ async def main() -> None:
         from app.lang import citations
         return f"{len(fenced)} code block(s), {sum(citations(text).values())} citations, sources={srcs}"
     results.append(await probe("code:answer", code_answer(), timeout=150))
+    # Perspective map: real Wikipedias + the answer model comparing them
+    from app.perspectives import PerspectiveService
+    async def perspective_map():
+        async with _httpx.AsyncClient(follow_redirects=True) as http3:
+            out = await PerspectiveService(http3, settings.user_agent).build(SimpleNamespace(nv=nv, s=settings), "Taj Mahal")
+        st = out.get("stats") or {}
+        if st.get("editions", 0) < 3 or not out["nvidia"]:
+            raise RuntimeError(f"editions={st.get('editions')} nvidia={out['nvidia']} note={out['note']} warnings={out['warnings']}")
+        return (f"{(out['model'] or '').split('/')[-1]} editions={st['editions']} common={len(out['common'])} "
+                f"diffs={st['differences']} quotes={st['quotes_found']}/{st['quotes']}")
+    results.append(await probe("perspectives:map", perspective_map(), timeout=120))
+    # Debate mode: full debate from real retrieval
+    from app.debate import debate_stream
+    async def debate_run():
+        async with _httpx.AsyncClient(follow_redirects=True) as http4:
+            engine, _ = build_engine(http4)
+            evs = [e async for e in debate_stream(engine, "Nuclear power is a low-carbon source of electricity", "wiki")]
+            await engine.nv.aclose()
+        v = next((e for e in evs if e["type"] == "verdict"), None)
+        if not v:
+            err = next((e["message"] for e in evs if e["type"] == "error"), "no verdict")
+            raise RuntimeError(err)
+        t = v["tally"]
+        return f"{v['label']} for={t['for']['score']}({t['for']['backed']} backed) against={t['against']['score']}({t['against']['backed']} backed) {v['total']}s"
+    results.append(await probe("debate:run", debate_run(), timeout=180))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}

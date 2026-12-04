@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Code2, ScanSearch, Columns2, Cpu, Globe2, GraduationCap, Hammer, History, Menu, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight, BookOpen, Code2, ScanSearch, Columns2, Cpu, Globe2, GraduationCap, Hammer, History, Menu, MessagesSquare, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Build from "./components/Build";
 import CodeReview from "./components/CodeReview";
@@ -9,6 +9,8 @@ import SearchBox from "./components/SearchBox";
 import Sidebar, { Logo } from "./components/Sidebar";
 import Studio, { type StudioItem } from "./components/Studio";
 import Timeline, { type TimelineItem } from "./components/Timeline";
+import Perspectives from "./components/Perspectives";
+import Debate from "./components/Debate";
 import TurnView from "./components/TurnView";
 import { createImage, deleteThread, getHealth, getThread, listThreads, streamSearch, type Health, type ThreadSummary, type Turn } from "./lib/api";
 
@@ -19,8 +21,8 @@ const EXAMPLES = [
   { q: "How did India land Chandrayaan-3 near the Moon's south pole?", tag: "Science", icon: Globe2 },
 ];
 
-type View = "search" | "studio" | "factcheck" | "compare" | "timeline" | "build" | "code";
-const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare", timeline: "#timeline", build: "#build", code: "#code" };
+type View = "search" | "studio" | "factcheck" | "compare" | "timeline" | "build" | "code" | "perspectives" | "debate";
+const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare", timeline: "#timeline", build: "#build", code: "#code", perspectives: "#perspectives", debate: "#debate" };
 const viewFromHash = (): View =>
   (Object.keys(HASH) as View[]).find((v) => HASH[v] && HASH[v] === window.location.hash) ?? "search";
 
@@ -216,7 +218,7 @@ export default function App() {
   return (
     <div className="flex h-full">
       <Sidebar threads={threads} current={threadId} health={health} open={menu}
-        onClose={() => setMenu(false)} onNew={newThread} onStudio={() => setView("studio")} onFactCheck={() => setView("factcheck")} onCompare={() => setView("compare")} onTimeline={() => setView("timeline")} onBuild={() => setView("build")} onCode={() => setView("code")} onOpen={openThread} onDelete={removeThread} />
+        onClose={() => setMenu(false)} onNew={newThread} onStudio={() => setView("studio")} onFactCheck={() => setView("factcheck")} onCompare={() => setView("compare")} onTimeline={() => setView("timeline")} onBuild={() => setView("build")} onCode={() => setView("code")} onPerspectives={() => setView("perspectives")} onDebate={() => setView("debate")} onOpen={openThread} onDelete={removeThread} />
 
       <main className="relative flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-3 border-b border-line bg-ink/80 px-3 py-2.5 backdrop-blur md:px-6">
@@ -224,12 +226,13 @@ export default function App() {
           <span className="hidden sm:inline md:hidden"><Logo /></span>
           <nav className="scroll-thin mx-auto flex max-w-full overflow-x-auto rounded-xl border border-line bg-panel p-1 md:mx-0" aria-label="Mode">
             {([["search", "Search", "Search", Search], ["factcheck", "Fact-check", "Check", ShieldCheck], ["compare", "Compare", "Compare", Columns2],
+               ["perspectives", "Perspectives", "Views", Globe2], ["debate", "Debate", "Debate", MessagesSquare],
                ["timeline", "Timeline", "Timeline", History], ["build", "Build site", "Build", Code2], ["code", "Review code", "Code", ScanSearch], ["studio", "Create image", "Create", Wand2]] as const).map(([v, label, phone, Icon]) => (
               <button key={v} onClick={() => setView(v)} aria-current={view === v ? "page" : undefined}
                 className={`flex shrink-0 items-center gap-1.5 rounded-lg px-[7px] py-1.5 text-[12px] font-medium whitespace-nowrap transition min-[400px]:px-2 min-[400px]:text-[13px] sm:px-3 sm:text-sm ${
                   view === v ? "bg-nv text-ink" : "text-muted hover:text-text"
                 }`}>
-                <Icon size={14} className="hidden lg:block" /> <span className="sm:hidden">{phone}</span><span className="hidden sm:inline">{label}</span>
+                <Icon size={14} className="hidden lg:block" /> <span className="2xl:hidden">{phone}</span><span className="hidden 2xl:inline">{label}</span>
               </button>
             ))}
           </nav>
@@ -239,7 +242,11 @@ export default function App() {
           </span>
         </header>
 
-        {view === "code" ? (
+        {view === "perspectives" ? (
+          <Perspectives nvidia={health ? health.nvidia : null} />
+        ) : view === "debate" ? (
+          <Debate nvidia={health ? health.nvidia : null} />
+        ) : view === "code" ? (
           <CodeReview nvidia={health ? health.nvidia : null} />
         ) : view === "build" ? (
           <Build nvidia={health ? health.nvidia : null} />
@@ -279,8 +286,26 @@ export default function App() {
                 </button>
               ))}
             </div>
+            <div className="mt-4 grid w-full max-w-2xl gap-3 sm:grid-cols-2">
+              <button onClick={() => setView("perspectives")}
+                className="group flex items-start gap-3 rounded-2xl border border-nv/40 bg-gradient-to-br from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><Globe2 size={19} /></span>
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2 font-medium">Perspective map <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
+                  <span className="mt-0.5 block text-xs text-muted">How 6 language Wikipedias tell the same story, and where they differ</span>
+                </span>
+              </button>
+              <button onClick={() => setView("debate")}
+                className="group flex items-start gap-3 rounded-2xl border border-nv/40 bg-gradient-to-br from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><MessagesSquare size={19} /></span>
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2 font-medium">Debate mode <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
+                  <span className="mt-0.5 block text-xs text-muted">Two Nemotron agents argue from the same sources; every point is scored</span>
+                </span>
+              </button>
+            </div>
             <button onClick={() => setView("build")}
-              className="group mt-4 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-nv/40 bg-gradient-to-r from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
+              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-nv/40 bg-gradient-to-r from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><Hammer size={20} /></span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2 font-medium">Build a website from a sentence <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
