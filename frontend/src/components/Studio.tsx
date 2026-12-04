@@ -3,7 +3,7 @@ import {
   RefreshCw, Sparkles, Square, Wand2, X, Zap,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { ImageResult } from "../lib/api";
+import { imageModelLabel, type ImageResult } from "../lib/api";
 
 export type StudioItem = {
   id: string;
@@ -58,7 +58,7 @@ function ImageCard({ item, onOpen, onVariation, onReuse, busy }: {
         <div className="shimmer grid place-items-center" style={{ aspectRatio: RATIO[item.aspect] ?? "1 / 1" }}>
           <span className="flex flex-col items-center gap-2 text-xs text-muted">
             <Wand2 size={18} className="animate-pulse text-nv" />
-            Painting with NVIDIA visual GenAI…
+            Painting your image…
           </span>
         </div>
       ) : item.status === "error" ? (
@@ -91,7 +91,7 @@ function ImageCard({ item, onOpen, onVariation, onReuse, busy }: {
           <span className="rounded-full border border-line px-2 py-0.5">{ASPECTS.find((a) => a.id === item.aspect)?.hint}</span>
           {img && (
             <span className="flex items-center gap-1" title={`seed ${img.seed}`}>
-              <Zap size={11} className="text-nv" /> {img.total.toFixed(1)}s · {img.model.split("/")[1] ?? img.model}
+              <Zap size={11} className="text-nv" /> {img.total.toFixed(1)}s · {imageModelLabel(img)}
             </span>
           )}
         </div>
@@ -147,10 +147,11 @@ function Lightbox({ item, onClose }: { item: StudioItem; onClose: () => void }) 
   );
 }
 
-export default function Studio({ items, busy, nvidia, onGenerate }: {
-  items: StudioItem[]; busy: boolean; nvidia: boolean | null;
+export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
+  items: StudioItem[]; busy: boolean; nvidia: boolean | null; provider?: "gemini" | "nvidia";
   onGenerate: (idea: string, style: string, aspect: string, enhance: boolean) => void;
 }) {
+  const gem = provider === "gemini";
   const [idea, setIdea] = useState("");
   const [style, setStyle] = useState("none");
   const [aspect, setAspect] = useState("square");
@@ -184,13 +185,13 @@ export default function Studio({ items, busy, nvidia, onGenerate }: {
       <div className="mx-auto max-w-5xl px-4 pt-10 pb-24 md:px-8 md:pt-14">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-nv/40 bg-nv-soft px-3 py-1 text-xs font-medium text-nv">
-            <Sparkles size={12} /> Prajna Studio · NVIDIA FLUX + Nemotron
+            <Sparkles size={12} /> Prajna Studio · {gem ? "Google Gemini + NVIDIA Nemotron" : "NVIDIA FLUX + Nemotron"}
           </span>
           <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
             Describe it. <span className="text-nv">See it.</span>
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted md:text-base">
-            Describe anything, in any language. Nemotron turns your idea into a detailed prompt and NVIDIA FLUX paints it in seconds.
+            Describe anything, in any language. Nemotron turns your idea into a detailed prompt and {gem ? "Google Gemini paints it, with readable text, natural faces and hands (NVIDIA FLUX is the backup)" : "NVIDIA FLUX paints it in seconds"}.
           </p>
         </div>
 
@@ -243,7 +244,7 @@ export default function Studio({ items, busy, nvidia, onGenerate }: {
           </div>
         </div>
 
-        {nvidia === false && (
+        {nvidia === false && !gem && (
           <p className="mx-auto mt-3 max-w-3xl text-center text-xs text-amber-300/90">
             Image generation needs the NVIDIA API key on the server. It isn't connected right now.
           </p>
@@ -278,7 +279,7 @@ export default function Studio({ items, busy, nvidia, onGenerate }: {
             {[
               ["1 · Describe", "Write your idea in plain words, in any language."],
               ["2 · Nemotron writes", "Bolt expands it into a detailed image prompt."],
-              ["3 · FLUX paints", "NVIDIA visual GenAI returns the image in seconds."],
+              gem ? ["3 · Gemini paints", "Google's image model draws it, NVIDIA FLUX steps in if it is busy."] : ["3 · FLUX paints", "NVIDIA visual GenAI returns the image in seconds."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-xl border border-line p-4">
                 <p className="font-medium">{t}</p>

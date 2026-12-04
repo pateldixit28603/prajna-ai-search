@@ -69,6 +69,13 @@ class Settings:
         "black-forest-labs/flux.2-klein-4b,black-forest-labs/flux.1-schnell,black-forest-labs/flux.1-dev,"
         "stabilityai/stable-diffusion-3-medium").split(",") if m.strip()])
 
+    # Google Gemini image models (tried first when GEMINI_API_KEY is set; NVIDIA FLUX is the backup)
+    gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY", ""))
+    gemini_base_url: str = field(default_factory=lambda: os.getenv(
+        "GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"))
+    gemini_image_models: list[str] = field(default_factory=lambda: [m.strip() for m in os.getenv(
+        "GEMINI_IMAGE_MODELS", "gemini-2.5-flash-image").split(",") if m.strip()])
+
     # ---- Retrieval --------------------------------------------------------
     max_sources: int = field(default_factory=lambda: int(os.getenv("MAX_SOURCES", "8")))
     per_source_limit: int = field(default_factory=lambda: int(os.getenv("PER_SOURCE_LIMIT", "6")))

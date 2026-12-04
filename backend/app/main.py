@@ -178,7 +178,8 @@ async def health(request: Request):
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
         "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts"],
-        "image_models": settings.image_models,
+        "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
+        "image_provider": "gemini" if settings.gemini_api_key else "nvidia",
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
     }
@@ -437,7 +438,7 @@ async def research(q: str, request: Request):
 
 @app.post("/api/image")
 async def create_image(req: ImageRequest, request: Request):
-    """Generate an image with NVIDIA visual GenAI (FLUX / Stable Diffusion), saved into a thread."""
+    """Generate an image (Google Gemini first when configured, NVIDIA FLUX as backup), saved into a thread."""
     if req.aspect not in ASPECTS:
         raise HTTPException(400, f"Unknown aspect. Use one of {list(ASPECTS)}")
     if req.style not in STYLES:
@@ -458,8 +459,8 @@ async def create_image(req: ImageRequest, request: Request):
         raise HTTPException(e.status, str(e))
     meta = {"kind": "image", "image": out["image"], "model": out["model"], "seed": out["seed"],
             "aspect": out["aspect"], "prompt": prompt, "enhanced": req.enhance and prompt != apply_style(idea, req.style),
-            "style": req.style,
-            "total": time.perf_counter() - t0, "nvidia": True}
+            "style": req.style, "provider": out.get("provider", "nvidia"), "fallback_from": out.get("fallback_from"),
+            "total": time.perf_counter() - t0, "nvidia": out.get("provider", "nvidia") == "nvidia"}
     thread_id = req.thread_id if req.thread_id and store.exists(req.thread_id) else None
     if not thread_id:
         thread_id = store.create_thread(f"🎨 {idea}", "image")

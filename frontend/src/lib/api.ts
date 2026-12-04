@@ -60,7 +60,7 @@ export type Trace = {
 
 export type ImageResult = {
   image: string; model: string; seed: number; aspect: string; prompt: string; enhanced: boolean; total: number;
-  style?: string; idea?: string;
+  style?: string; idea?: string; provider?: "gemini" | "nvidia"; fallback_from?: string | null;
   thread_id?: string; turn_id?: number;
 };
 
@@ -109,6 +109,7 @@ export type Health = {
   models: Record<string, string>;
   local_index: { chunks: number; documents: number; dense: boolean } | null;
   focus_modes: Record<string, string>;
+  image_provider?: "gemini" | "nvidia";
 };
 
 const BASE = import.meta.env.VITE_API_URL ?? "";
@@ -406,4 +407,12 @@ export async function getFacts(body: { turn_id: number; thread_id: string; refre
   });
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
+}
+
+/** "google/gemini-2.5-flash-image" -> "Google Gemini 2.5 Flash Image"; "black-forest-labs/flux.2-klein-4b" -> "NVIDIA · flux.2-klein-4b" */
+export function imageModelLabel(img: { model: string; provider?: string }) {
+  const name = img.model.split("/").pop() ?? img.model;
+  if (img.provider === "gemini" || img.model.startsWith("google/"))
+    return "Google " + name.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+  return `NVIDIA · ${name}`;
 }

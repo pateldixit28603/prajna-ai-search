@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.config import settings  # noqa: E402
+from app.config import Settings, settings  # noqa: E402
 from app.nvidia import NvidiaClient  # noqa: E402
 
 FALLBACK_CHAT = [
@@ -106,6 +106,23 @@ async def main() -> None:
         results.append({"check": f"image:{model}", "ok": ok, "detail": info})
         if ok:
             break
+    # Google Gemini image models (Studio's first choice when GEMINI_API_KEY is set)
+    if settings.gemini_api_key:
+        from app.imagegen import ImageGenerator as _IG
+        for gm in settings.gemini_image_models:
+            gs = Settings()
+            gs.gemini_image_models, gs.image_models, gs.nvidia_api_key = [gm], [], ""
+            g = _IG(gs)
+            t0 = _t.perf_counter()
+            try:
+                out = await asyncio.wait_for(g.generate("A red apple on a wooden table, a sign that says PRAJNA", "square"), 100)
+                results.append({"check": f"image:google/{gm}", "ok": True,
+                                "detail": f"{out['provider']} in {_t.perf_counter() - t0:.1f}s, {len(out['image']) // 1365} KB"})
+            except Exception as e:
+                results.append({"check": f"image:google/{gm}", "ok": False, "detail": f"{type(e).__name__}: {str(e)[:200]}"})
+            await g.aclose()
+    else:
+        results.append({"check": "image:google", "ok": False, "detail": "GEMINI_API_KEY not set (Studio uses NVIDIA FLUX)"})
     await ig.aclose()
     # Research mode data source (not NVIDIA, but checked here so the daily status shows it)
     import httpx

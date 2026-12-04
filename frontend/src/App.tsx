@@ -252,7 +252,7 @@ export default function App() {
         ) : view === "factcheck" ? (
           <FactCheck nvidia={health ? health.nvidia : null} items={checks} setItems={setChecks} />
         ) : view === "studio" ? (
-          <Studio items={studioItems} busy={studioBusy} nvidia={health ? health.nvidia : null} onGenerate={generate} />
+          <Studio items={studioItems} busy={studioBusy} nvidia={health ? health.nvidia : null} provider={health?.image_provider} onGenerate={generate} />
         ) : turns.length === 0 ? (
           <section className="scroll-thin flex flex-1 flex-col items-center overflow-y-auto px-4 pt-[12vh] pb-16">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-muted">

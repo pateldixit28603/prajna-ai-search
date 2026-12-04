@@ -1,6 +1,6 @@
 import { AlertTriangle, Check, Copy, Download, Palette, RefreshCw, Wand2, Zap } from "lucide-react";
 import { useState } from "react";
-import type { Turn } from "../lib/api";
+import { imageModelLabel, type Turn } from "../lib/api";
 
 const RATIO: Record<string, string> = { square: "1 / 1", landscape: "16 / 9", portrait: "9 / 16" };
 
@@ -25,7 +25,7 @@ export default function ImageTurn({ turn, onVariation, busy }: {
           </a>
         ) : turn.stage === "error" ? null : (
           <div className="shimmer grid w-full place-items-center rounded-2xl text-xs text-muted" style={{ aspectRatio: RATIO[aspect] ?? "1 / 1" }}>
-            <span className="flex items-center gap-2"><Wand2 size={14} className="animate-pulse text-nv" /> Painting with NVIDIA visual GenAI…</span>
+            <span className="flex items-center gap-2"><Wand2 size={14} className="animate-pulse text-nv" /> Painting your image…</span>
           </div>
         )}
       </div>
@@ -57,7 +57,7 @@ export default function ImageTurn({ turn, onVariation, busy }: {
               {copied ? <Check size={13} className="text-nv" /> : <Copy size={13} />} {copied ? "Copied" : "Copy prompt"}
             </button>
             <span className="flex items-center gap-1" title={`seed ${img.seed}`}>
-              <Zap size={12} className="text-nv" /> {img.total.toFixed(1)}s · {img.model.split("/")[1] ?? img.model} on NVIDIA NIM
+              <Zap size={12} className="text-nv" /> {img.total.toFixed(1)}s · {imageModelLabel(img)}
             </span>
           </div>
         </>

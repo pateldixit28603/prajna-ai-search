@@ -48,6 +48,7 @@ def make_settings(tmp_path, key=""):
     s.embed_base_url = "https://nim.test/v1"
     s.rerank_url = "https://nim.test/v1/ranking"
     s.data_dir = tmp_path
+    s.gemini_api_key = ""
     return s
 
 

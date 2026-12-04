@@ -1,7 +1,9 @@
-"""AI image generation on NVIDIA's hosted visual-GenAI endpoints (FLUX / Stable Diffusion).
+"""AI image generation: Google Gemini image models first (when GEMINI_API_KEY is set), NVIDIA FLUX as backup.
 
   prompt ──► (optional) prompt enhancer: Nemotron Bolt turns a short idea into a detailed image prompt
-         ──► POST https://ai.api.nvidia.com/v1/genai/<publisher>/<model>
+         ──► Gemini: POST {GEMINI_BASE_URL}/models/<model>:generateContent (responseModalities IMAGE)
+             (much better at following the prompt, text inside images, faces and hands)
+         ──► backup / no Gemini key: POST https://ai.api.nvidia.com/v1/genai/<publisher>/<model>
          ──► base64 image back to the browser as a data: URL (nothing is stored on disk)
 
 Models are tried in order (IMAGE_MODELS); one that answers 404/403 (retired, or terms not accepted on
@@ -49,7 +51,8 @@ def apply_style(prompt: str, style: str) -> str:
 ENHANCE_SYSTEM = """You write prompts for an AI image generator.
 Turn the user's idea (any language) into ONE vivid English image prompt of at most 60 words:
 subject, setting, style, lighting, composition. Keep every concrete detail the user gave.
-Do not add text/letters to the image unless asked. Output ONLY the prompt."""
+Do not add text/letters to the image unless asked; if the user wants words in the image, keep them
+exactly as given, in double quotes. Output ONLY the prompt."""
 
 
 class ImageError(RuntimeError):
@@ -91,6 +94,30 @@ def mime_of(b64: str) -> str:
     return "image/jpeg"
 
 
+GEMINI_ASPECT = {"square": "1:1", "landscape": "16:9", "portrait": "9:16"}
+GEMINI_BLOCKED = {"SAFETY", "IMAGE_SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "IMAGE_PROHIBITED_CONTENT", "SPII"}
+
+
+def gemini_body(prompt: str, aspect: str) -> dict:
+    return {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["IMAGE"],
+                                 "imageConfig": {"aspectRatio": GEMINI_ASPECT.get(aspect, "1:1")}}}
+
+
+def parse_gemini(data: dict) -> tuple[str, str, str]:
+    """Return (base64, mime, block_reason) from a generateContent response."""
+    block = str((data.get("promptFeedback") or {}).get("blockReason") or "")
+    for cand in data.get("candidates") or []:
+        for part in ((cand.get("content") or {}).get("parts") or []):
+            inline = part.get("inlineData") or part.get("inline_data")
+            if inline and inline.get("data"):
+                return inline["data"], inline.get("mimeType") or inline.get("mime_type") or "image/png", ""
+        reason = str(cand.get("finishReason") or "")
+        if reason.upper() in GEMINI_BLOCKED:
+            block = block or reason
+    return "", "", block
+
+
 class ImageGenerator:
     def __init__(self, settings: Settings, client: httpx.AsyncClient | None = None):
         self.s = settings
@@ -99,10 +126,44 @@ class ImageGenerator:
 
     @property
     def enabled(self) -> bool:
-        return bool(self.s.nvidia_api_key) or "localhost" in self.s.image_base_url
+        return bool(self.s.nvidia_api_key) or bool(self.s.gemini_api_key) or "localhost" in self.s.image_base_url
+
+    @property
+    def gemini(self) -> bool:
+        return bool(self.s.gemini_api_key)
 
     def models(self) -> list[str]:
         return [m for m in self.s.image_models if m not in self.dead]
+
+    def gemini_models(self) -> list[str]:
+        return [m for m in self.s.gemini_image_models if m not in self.dead] if self.gemini else []
+
+    async def _gemini(self, prompt: str, aspect: str, errors: list[str]) -> dict | None:
+        """Try each Gemini image model. Returns a result, None to fall back to NVIDIA, or raises on a safety block."""
+        for model in self.gemini_models():
+            url = f"{self.s.gemini_base_url.rstrip('/')}/models/{model}:generateContent"
+            try:
+                r = await self._client.post(url, headers={"x-goog-api-key": self.s.gemini_api_key,
+                                                          "Content-Type": "application/json"},
+                                            json=gemini_body(prompt, aspect), timeout=90)
+            except httpx.HTTPError as e:
+                errors.append(f"{model}: {type(e).__name__}")
+                continue
+            if r.status_code in (403, 404):
+                self.dead.add(model)          # not enabled for this key / retired
+                errors.append(f"{model}: HTTP {r.status_code}")
+                continue
+            if r.status_code >= 400:           # 429 quota, 400 bad key, 5xx: let the next model / NVIDIA try
+                errors.append(f"{model}: HTTP {r.status_code} {r.text[:120]}")
+                continue
+            b64, mime, block = parse_gemini(r.json())
+            if block:
+                raise ImageError("Google's safety filter blocked this image. Try a different prompt.", 400)
+            if not b64:
+                errors.append(f"{model}: no image in reply")
+                continue
+            return {"image": f"data:{mime};base64,{b64}", "model": f"google/{model}", "provider": "gemini"}
+        return None
 
     async def enhance(self, nv, idea: str) -> str:
         """Nemotron Bolt rewrites a short idea into a detailed prompt. Falls back to the idea itself."""
@@ -122,12 +183,17 @@ class ImageGenerator:
 
     async def generate(self, prompt: str, aspect: str = "square", seed: int | None = None) -> dict:
         if not self.enabled:
-            raise ImageError("Image generation needs an NVIDIA API key (NVIDIA_API_KEY).", 503)
+            raise ImageError("Image generation needs an API key (GEMINI_API_KEY or NVIDIA_API_KEY).", 503)
         seed = seed if seed is not None else random.randint(1, 2**31 - 1)
+        w, h, _ = ASPECTS.get(aspect, ASPECTS["square"])
+        errors: list[str] = []
+        got = await self._gemini(prompt, aspect, errors)
+        if got:
+            return got | {"seed": seed, "aspect": aspect, "width": w, "height": h, "fallback_from": None}
+        gemini_failed = bool(errors)
         headers = {"Authorization": f"Bearer {self.s.nvidia_api_key}", "Accept": "application/json",
                    "Content-Type": "application/json"}
-        errors: list[str] = []
-        for model in self.models():
+        for model in (self.models() if (self.s.nvidia_api_key or "localhost" in self.s.image_base_url) else []):
             url = f"{self.s.image_base_url.rstrip('/')}/{model}"
             body = build_body(model, prompt, aspect, seed)
             try:
@@ -160,11 +226,13 @@ class ImageGenerator:
             if not b64:
                 errors.append(f"{model}: empty image")
                 continue
-            w, h, _ = ASPECTS.get(aspect, ASPECTS["square"])
-            return {"image": f"data:{mime_of(b64)};base64,{b64}", "model": model, "seed": seed,
-                    "aspect": aspect, "width": w, "height": h}
+            if gemini_failed:
+                log.warning("gemini image failed, used NVIDIA: %s", errors)
+            return {"image": f"data:{mime_of(b64)};base64,{b64}", "model": model, "seed": seed, "provider": "nvidia",
+                    "aspect": aspect, "width": w, "height": h,
+                    "fallback_from": "gemini" if gemini_failed else None}
         log.warning("image generation failed: %s", errors)
-        raise ImageError("No NVIDIA image model answered right now. " + "; ".join(errors)[:300], 502)
+        raise ImageError("No image model answered right now. " + "; ".join(errors)[:300], 502)
 
     async def _poll(self, r: httpx.Response, headers: dict, deadline: float = 80.0) -> httpx.Response:
         req_id = r.headers.get("NVCF-REQID") or r.headers.get("nvcf-reqid")
