@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04 01:00 UTC",
+  "date": "2026-12-04 16:35 UTC",
   "key_present": true,
   "results": [
     {
@@ -25,7 +25,12 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 4.5s, keys=['artifacts'], finish=SUCCESS, 58 KB"
+      "detail": "HTTP 200 in 17.6s, keys=['artifacts'], finish=SUCCESS, 66 KB"
+    },
+    {
+      "check": "image:google",
+      "ok": false,
+      "detail": "GEMINI_API_KEY not set (Studio uses NVIDIA FLUX)"
     },
     {
       "check": "research:openalex",
@@ -34,8 +39,8 @@
     },
     {
       "check": "source:arxiv",
-      "ok": false,
-      "detail": "HTTPStatusError: Client error '429 Unknown Error' for url 'https://export.arxiv.org/api/query?search_query=all%3Aretrieval+AND+all%3Aaugmented+AND+all%3Ageneration&start=0&max_results=3&sortBy=relevance'\nFor more information check: https"
+      "ok": true,
+      "detail": "3 papers"
     },
     {
       "check": "source:stackoverflow",
@@ -65,7 +70,7 @@
     {
       "check": "timeline:events",
       "ok": true,
-      "detail": "nemotron-3.5-bolt-e4b events=3 dated-in-source=3"
+      "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
     },
     {
       "check": "agreement:matrix",
@@ -75,17 +80,17 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 8.3s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 10.08s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.74"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.58"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 0 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 4 citations, sources=['stackoverflow']"
     }
   ],
   "catalog": [
