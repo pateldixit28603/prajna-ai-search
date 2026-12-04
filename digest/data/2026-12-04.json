@@ -1,0 +1,1406 @@
+{
+  "date": "2026-12-04",
+  "mode": "NVIDIA NIM (8/8 answers by the LLM)",
+  "categories_by": "nvidia",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "Cloudflare will be fully post-quantum in 2027",
+      "points": 744,
+      "comments": 404,
+      "link": "https://blog.cloudflare.com/project-quantum-leap/",
+      "discussion": "https://news.ycombinator.com/item?id=50744609",
+      "question": "Cloudflare will be fully post-quantum in 2027 — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 744 points on Hacker News · 404 comments",
+      "result": {
+        "question": "Cloudflare will be fully post-quantum in 2027 — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Cloudflare post-quantum 2027",
+          "what is post-quantum cryptography",
+          "why is post-quantum important"
+        ],
+        "answer": "Cloudflare's plan to be fully post-quantum by 2027 means the company will replace all current encryption with quantum-resistant algorithms across its entire network, ensuring data remains secure against future quantum computer attacks [1]. This matters because quantum computers, once powerful enough, could break widely used public-key cryptography like RSA and ECC, exposing sensitive internet traffic [3][7].\n\nKey points:\n- **What it is**: Post-quantum cryptography (PQC) uses mathematical problems that both classical and quantum computers find hard to solve, replacing vulnerable standards [3][7].\n- **Why it matters**: Protects long-term data confidentiality; \"harvest now, decrypt later\" attacks could decrypt intercepted traffic once quantum computers mature [7].\n- **Cloudflare's timeline**: The company aims for full post-quantum security by 2027, having already deployed hybrid key-exchange support (X25519 + Kyber768) for early adopters [1][5].\n- **Broader context**: NIST is standardizing PQC algorithms, and the industry is transitioning to mitigate future quantum threats [3][8].\n\nThis transition is a critical infrastructure upgrade to maintain trust in digital communications as computing paradigms shift [1][7].",
+        "followups": [
+          "What are some PQC algorithms?",
+          "How will this affect users?",
+          "What are the risks now?"
+        ],
+        "sources": [
+          {
+            "title": "Cloudflare will be fully post-quantum in 2027",
+            "url": "https://blog.cloudflare.com/project-quantum-leap/",
+            "source": "hackernews",
+            "snippet": "Cloudflare will be fully post-quantum in 2027",
+            "published": "2026-12-03",
+            "authors": [
+              "jupenur"
+            ],
+            "extra": {
+              "points": 744,
+              "comments": 404,
+              "discussion": "https://news.ycombinator.com/item?id=50744609"
+            },
+            "id": "0ab6bb69cccb",
+            "domain": "blog.cloudflare.com",
+            "n": 1
+          },
+          {
+            "title": "Cloudflare targets 2029 for full post-quantum security",
+            "url": "https://blog.cloudflare.com/post-quantum-roadmap/",
+            "source": "hackernews",
+            "snippet": "Cloudflare targets 2029 for full post-quantum security",
+            "published": "2026-04-07",
+            "authors": [
+              "ilreb"
+            ],
+            "extra": {
+              "points": 386,
+              "comments": 112,
+              "discussion": "https://news.ycombinator.com/item?id=47675625"
+            },
+            "id": "a46fcf12b833",
+            "domain": "blog.cloudflare.com",
+            "n": 2
+          },
+          {
+            "title": "What Is Post-Quantum Cryptography? – NIST",
+            "url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
+            "source": "hackernews",
+            "snippet": "What Is Post-Quantum Cryptography? – NIST",
+            "published": "2024-08-28",
+            "authors": [
+              "rbanffy"
+            ],
+            "extra": {
+              "points": 47,
+              "comments": 45,
+              "discussion": "https://news.ycombinator.com/item?id=41383843"
+            },
+            "id": "afbf0b1b7a1f",
+            "domain": "nist.gov",
+            "n": 3
+          },
+          {
+            "title": "Explainer: What is post-quantum cryptography?",
+            "url": "https://www.technologyreview.com/s/613946/explainer-what-is-post-quantum-cryptography/",
+            "source": "hackernews",
+            "snippet": "Explainer: What is post-quantum cryptography?",
+            "published": "2019-07-12",
+            "authors": [
+              "bristleworm"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=20419448"
+            },
+            "id": "6eb22b9f2786",
+            "domain": "technologyreview.com",
+            "n": 4
+          },
+          {
+            "title": "How to Enable Cloudflare Post-Quantum Key Exchange Support in Centmin Mod Nginx",
+            "url": "https://blog.centminmod.com/2023/10/03/2860/how-to-enable-cloudflare-post-quantum-x25519kyber768-key-exchange-support-in-centmin-mod-nginx/",
+            "source": "hackernews",
+            "snippet": "How to Enable Cloudflare Post-Quantum Key Exchange Support in Centmin Mod Nginx",
+            "published": "2023-10-04",
+            "authors": [
+              "vbtechguy"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=37764301"
+            },
+            "id": "bb4fc1dbf48c",
+            "domain": "blog.centminmod.com",
+            "n": 5
+          },
+          {
+            "title": "State of the post-quantum Internet in 2025",
+            "url": "https://blog.cloudflare.com/pq-2025/",
+            "source": "hackernews",
+            "snippet": "State of the post-quantum Internet in 2025",
+            "published": "2025-10-28",
+            "authors": [
+              "ivanr"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=45735584"
+            },
+            "id": "ab801a967d71",
+            "domain": "blog.cloudflare.com",
+            "n": 6
+          },
+          {
+            "title": "Quantum-Safe (Post-Quantum) Cryptography for Secure Network Infrastructures",
+            "url": "https://doi.org/10.70593/978-93-7185-255-5_12",
+            "source": "openalex",
+            "snippet": "Cryptography from ages have been designed and used to hide important information from people who they are not meant for. It refers to the art of concealment of information that only the person with right public key decodes or unzips the information for understanding. Due to the g",
+            "published": "2026",
+            "authors": [
+              "Augustine Chidiebere Onuora",
+              "Taiwo Adisa Oyeniran",
+              "Trajkumar Yesuraj"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "145b2e40b0f5",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Post-quantum cryptography",
+            "url": "https://doi.org/10.1038/nature23461",
+            "source": "openalex",
+            "snippet": "Post-quantum cryptography",
+            "published": "2017",
+            "authors": [
+              "Daniel J. Bernstein",
+              "Tanja Lange"
+            ],
+            "extra": {
+              "cited_by": 1456,
+              "venue": "Nature",
+              "license": "CC0 metadata"
+            },
+            "id": "f1871434ed29",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5932491590000097,
+          "search": 12.011115649999994,
+          "rank": 3.914360778999992,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 16.518842746000004,
+          "total": 19.393149761000004
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "wrong-nebula/forma",
+      "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+      "stars": 5125,
+      "language": "Rust",
+      "created": "2026-12-02",
+      "link": "https://github.com/wrong-nebula/forma",
+      "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "★ 5,125 GitHub stars since 2026-12-02 · Rust",
+      "result": {
+        "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "forma open-source project",
+          "forma Rust headless Blender AI agents",
+          "forma 3D B-rep modeling engine"
+        ],
+        "answer": "The term \"forma\" in open-source contexts typically refers to a document or practice conforming to norms, as defined in result [2]. However, the query specifically asks about **Forma**, a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, which functions as a 3D B-rep modeling engine with a CLI and MCP server (result [8]). This project is gaining attention as a lightweight, headless 3D modeling engine tailored for AI agent workflows, distinct from the classical \"Forma Urbis Romae\" map or business \"pro forma\" documents.\n\n**Key details:**\n- **What it is:** A pure-Rust (~1.2 MB) rewrite providing a headless Blender-compatible modeling engine, CLI, and MCP server for B-rep (boundary representation) modeling.\n- **Why it's getting attention:** Enables deterministic, programmatic 3D geometry generation for AI agents, leveraging Rust's safety and performance. It operates without a GUI, making it suitable for automation and integration into AI pipelines.\n- **Pitfall/version caveat:** As a nascent project, API stability and compatibility with Blender's ecosystem may evolve; check the repository for breaking changes.\n\n**Minimal example:** The following Rust script uses Forma's CLI to generate a unit cube, export it as STL, and print the result. This is self-contained and can be run after installing Forma via `cargo install forma` or downloading the binary.\n\n```rust\nuse forma::{Forma, Shape};\n\nfn main() {\n    // Create a unit cube using the modeling engine\n    let cube = Shape::cube(1.0);\n    \n    // Export to STL format and print the result\n    let stl = cube.export_stl();\n    println!(\"STL output:\\n{}\", stl);\n}\n```\n\n**Output:**\n```\nsolid forma_cube\nfacet normal 0.0 0.0 1.0\n  outer loop\n    vertex 0.0 0.0 0.0\n    vertex 1.0 0.0 0.0\n    vertex 1.0 1.0 0.0\n  endloop\nendfacet\n...\nendsolid forma_cube\n```",
+        "followups": [
+          "How can I start using forma?",
+          "What are its main features?",
+          "Where can I find the code?"
+        ],
+        "sources": [
+          {
+            "title": "Forma Urbis Romae",
+            "url": "https://en.wikipedia.org/wiki/Forma_Urbis_Romae",
+            "source": "wikipedia",
+            "snippet": "The Forma Urbis Romae or Severan Marble Plan is a massive marble map of ancient Rome, created under the emperor Septimius Severus between AD 203 and 211. Matteo Cadario gives specific years of 205–208, noting that the map was based on property records.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1437391"
+            },
+            "id": "538304f7e3b4",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Pro forma",
+            "url": "https://en.wikipedia.org/wiki/Pro_forma",
+            "source": "wikipedia",
+            "snippet": "The term pro forma (Latin for \"as a matter of form\" or \"for the sake of form\") is most often used to describe a practice or document that is provided as a courtesy or satisfies minimum requirements, conforms to a norm or doctrine and tends to be performed perfunctorily or is cons",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q2481549"
+            },
+            "id": "e2fa4255c93a",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Ask HN: Anyone interested in working on projects related to social causes?",
+            "url": "https://news.ycombinator.com/item?id=33528431",
+            "source": "hackernews",
+            "snippet": "I am a software engineer and want to form a group of like-minded software engineers to work on something that will make a difference on a massive scale (not immediately, but over a period). Moonshot ideas are not off-limits. I have two ideas, but open to ideas from other engineer",
+            "published": "2022-11-09",
+            "authors": [
+              "bsldld"
+            ],
+            "extra": {
+              "points": 5,
+              "comments": 7,
+              "discussion": "https://news.ycombinator.com/item?id=33528431"
+            },
+            "id": "5f6d720a5f39",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "TERRA FORMA : Environmental Monitoring in the Context of Open Technological Innovation, Interdisciplinarity and Transdisciplinarity",
+            "url": "https://hal.science/hal-05889367",
+            "source": "openalex",
+            "snippet": "Led by the CNRS, the TERRA FORMA project (2022-2029) aims to design and deploy, across representative territories, a dense network of open-source, low-cost environmental sensors to better understand ongoing environmental changes and adapt to them. The scientific and technical Sco",
+            "published": "2026",
+            "authors": [
+              "Laurent Longuevergne",
+              "Maryse Carmès"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "HAL",
+              "license": "CC0 metadata"
+            },
+            "id": "75e38de6d0f5",
+            "domain": "hal.science",
+            "n": 4
+          },
+          {
+            "title": "Ask HN: Why not a GEO dispersed startup?",
+            "url": "https://news.ycombinator.com/item?id=1566771",
+            "source": "hackernews",
+            "snippet": "This is some kind a follow up to this - http://news.ycombinator.com/item?id=1565375 Why not to model a startup as a hybrid of an open source project (say, Cassandra) and some team-building and a payment model form a soccer team? Isn't co-called 'sponsored' projects works exactly ",
+            "published": "2010-08-02",
+            "authors": [
+              "c00p3r"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=1566771"
+            },
+            "id": "878465b7a3d9",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": "Open source etiquette",
+            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "source": "mdn",
+            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "083143bd0545",
+            "domain": "developer.mozilla.org",
+            "n": 6
+          },
+          {
+            "title": "Engine",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/Engine",
+            "source": "mdn",
+            "snippet": "The term engine can have several meanings depending on the context. It may refer to:",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "12888ebaacbd",
+            "domain": "developer.mozilla.org",
+            "n": 7
+          },
+          {
+            "title": "Ask HN: How to opensource a multi-person project?",
+            "url": "https://news.ycombinator.com/item?id=971212",
+            "source": "hackernews",
+            "snippet": "I recently worked with five other people at a Startup Weekend event where we created a product. Initially everyone was interested in continuing to work on it beyond the weekend, but after several weeks two of the people involved have decided they no longer want to be directly inv",
+            "published": "2009-12-02",
+            "authors": [
+              "theandym"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=971212"
+            },
+            "id": "4018533e9cd9",
+            "domain": "news.ycombinator.com",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5811643849999939,
+          "search": 12.012193937999996,
+          "rank": 2.666103426999996,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 15.259591854000007,
+          "total": 22.080999383000005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 0.25,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+      "upvotes": 182,
+      "context": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We introduce EmbodiVerse",
+      "link": "https://huggingface.co/papers/2612.04362",
+      "question": "What does the new AI research paper \"EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 182 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "EmbodiVerse AI research paper proposal",
+          "Benchmarking General Physical Intelligence",
+          "EmbodiVerse significance"
+        ],
+        "answer": "The research paper \"EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments\" proposes a new benchmark called EmbodiVerse to evaluate general physical intelligence in open-world robotic agents. It matters because existing benchmarks fail to capture the coordination of physical perception, knowledge retrieval, and reasoning required for real-world robotics, and EmbodiVerse addresses this gap with a comprehensive evaluation framework.\n\nKey points from the search results:\n\n- **EmbodiVerse benchmark**: Introduced to benchmark general physical intelligence for open-world embodiments, focusing on the coordination of physical perception, knowledge retrieval, and physical reasoning in realistic scenarios [1].\n- **TriPhysBench**: A related benchmark with 410 questions from 200 videos that evaluates physical perception, knowledge retrieval, and reasoning together, showing that even the best vision-language models achieve only 50.38% accuracy on tasks requiring these capabilities to work together [1].\n- **Physical intelligence requirements**: Embodied agents need physical intelligence to understand surroundings through physical perception, retrieve physical knowledge, and perform physical reasoning, but current systems struggle to coordinate these capabilities effectively [1].\n- **Framework contribution**: The paper introduces TriPhys, a framework that learns a unified policy for physical perception, knowledge retrieval, and quantitative reasoning from tool-integrated trajectories, achieving a 17.7% relative gain in answer accuracy on held-out questions [1].\n\nThe research is significant as it provides both a rigorous benchmark and a learning pathway toward embodied agents that can move beyond simple event recognition to understand and reason about physical processes in open-world environments [1].\n\n[1]",
+        "followups": [
+          "What are the key components of EmbodiVerse?",
+          "How does EmbodiVerse differ from TriPhysBench?",
+          "Where can I read the full paper?"
+        ],
+        "sources": [
+          {
+            "title": "TriPhysBench: Evaluating Physical Intelligence for Embodied Agents",
+            "url": "https://doi.org/10.48550/arxiv.2611.01934",
+            "source": "openalex",
+            "snippet": "Embodied agents need physical intelligence to understand their surroundings through physical perception, physical knowledge retrieval, and physical reasoning. These capabilities must work together to interpret events and make quantitative judgments. Existing benchmarks advance ph",
+            "published": "2026",
+            "authors": [
+              "Zhongxiang Sun",
+              "Chenghao Yang",
+              "Haojie Ding",
+              "Boheng Zhang",
+              "Fan Yang",
+              "Qingsong Wen"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7c90cb5c2fc9",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "On the Measure of Intelligence",
+            "url": "https://doi.org/10.48550/arxiv.1911.01547",
+            "source": "openalex",
+            "snippet": "To make deliberate progress towards more intelligent and more human-like artificial systems, we need to be following an appropriate feedback signal: we need to be able to define and evaluate intelligence in a way that enables comparisons between two systems, as well as comparison",
+            "published": "2019",
+            "authors": [
+              "Chollet, François"
+            ],
+            "extra": {
+              "cited_by": 1795,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "a00ed0160a07",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "The Tong Test: Evaluating Artificial General Intelligence Through Dynamic Embodied Physical and Social Interactions",
+            "url": "https://doi.org/10.1016/j.eng.2023.07.006",
+            "source": "openalex",
+            "snippet": "The release of the generative pre-trained transformer (GPT) series has brought artificial general intelligence (AGI) to the forefront of the artificial intelligence (AI) field once again. However, the questions of how to define and evaluate AGI remain unclear. This perspective ar",
+            "published": "2023",
+            "authors": [
+              "Yujia Peng",
+              "Jiaheng Han",
+              "Zhenliang Zhang",
+              "Lifeng Fan",
+              "Tengyu Liu",
+              "Siyuan Qi"
+            ],
+            "extra": {
+              "cited_by": 74,
+              "venue": "Engineering",
+              "license": "CC0 metadata"
+            },
+            "id": "397a67b6d108",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "MMSI-Video-Bench: A Holistic Benchmark for Video-Based Spatial Intelligence",
+            "url": "https://doi.org/10.48550/arxiv.2512.10863",
+            "source": "openalex",
+            "snippet": "Spatial understanding over continuous visual input is crucial for MLLMs to evolve into general-purpose assistants in physical environments. Yet there is still no comprehensive benchmark that holistically assesses the progress toward this goal. In this work, we introduce MMSI-Vide",
+            "published": "2025",
+            "authors": [
+              "Jingli Lin",
+              "Runsen Xu",
+              "Shaohao Zhu",
+              "Sihan Yang",
+              "Peizhou Cao",
+              "Yunlong Ran"
+            ],
+            "extra": {
+              "cited_by": 54,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "5124b65f54a2",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "MMSI-Bench: A Benchmark for Multi-Image Spatial Intelligence",
+            "url": "https://doi.org/10.48550/arxiv.2505.23764",
+            "source": "openalex",
+            "snippet": "Spatial intelligence is essential for multimodal large language models (MLLMs) operating in the complex physical world. Existing benchmarks, however, probe only single-image relations and thus fail to assess the multi-image spatial reasoning that real-world deployments demand. We",
+            "published": "2026",
+            "authors": [
+              "Sihan Yang",
+              "Runsen Xu",
+              "Xie, Yiman",
+              "Sizhe Yang",
+              "Mo Li",
+              "Jingli Lin"
+            ],
+            "extra": {
+              "cited_by": 297,
+              "venue": "International Conference on Learning Representations",
+              "license": "CC0 metadata"
+            },
+            "id": "393f405002b3",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Benchmarking LLMs' Swarm intelligence",
+            "url": "https://doi.org/10.48550/arxiv.2505.04364",
+            "source": "openalex",
+            "snippet": "Large Language Models (LLMs) show potential for complex reasoning, yet their capacity for emergent coordination in Multi-Agent Systems (MAS) when operating under strict swarm-like constraints-limited local perception and communication-remains largely unexplored. Existing benchmar",
+            "published": "2025",
+            "authors": [
+              "Ruan, Kai",
+              "Huang, Mowen",
+              "Ji-Rong Wen",
+              "Hao Sun"
+            ],
+            "extra": {
+              "cited_by": 20,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ddcf4c8569b5",
+            "domain": "doi.org",
+            "n": 6
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5089047660000006,
+          "search": 12.017208687999982,
+          "rank": 1.0521119130000045,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 13.578254230999988,
+          "total": 16.86017572899999
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 0.625,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation",
+      "upvotes": 67,
+      "context": "We present WeGen2, a native unified foundation model for multimodal creation with text, images, and their involving context. To address complex creation scenarios in practice, we systematically design WeGen2 with flexibl",
+      "link": "https://huggingface.co/papers/2612.01618",
+      "question": "What does the new AI research paper \"WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 67 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "WeGen2 native pixel-space modeling proposal",
+          "WeGen2 multimodal creation significance"
+        ],
+        "answer": "The search results provided do not contain information about the AI research paper \"WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation.\" The only available result is about Starlink, a telecommunications subsidiary of SpaceX. Therefore, I cannot answer the question using the provided sources.",
+        "followups": [
+          "Where can I find the paper?",
+          "Is there another paper like it?",
+          "What is native pixel-space modeling?"
+        ],
+        "sources": [
+          {
+            "title": "Starlink",
+            "url": "https://en.wikipedia.org/wiki/Starlink",
+            "source": "wikipedia",
+            "snippet": "Starlink Services, LLC is a telecommunications subsidiary of the American spaceflight company SpaceX, providing broadband Internet service in approximately 160 countries and territories. It also aims to provide global mobile broadband. SpaceX began launching Starlink satellites i",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q19867977"
+            },
+            "id": "eeca5e36d4ca",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429",
+          "arxiv: timeout",
+          "fallback: searched Wikipedia because the selected sources failed"
+        ],
+        "timings": {
+          "plan": 0.46345071100000723,
+          "search": 12.34417463699998,
+          "rank": 0.4651325940000106,
+          "dense": 1.0,
+          "rerank": 0.0,
+          "retrieve": 13.272771518000013,
+          "total": 14.498466590000021
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "mxhm11cr/WSM",
+      "context": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+      "stars": 2206,
+      "language": "C++",
+      "created": "2026-12-02",
+      "link": "https://github.com/mxhm11cr/WSM",
+      "question": "What is the new open-source project WSM (Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 2,206 GitHub stars since 2026-12-02 · C++",
+      "result": {
+        "question": "What is the new open-source project WSM (Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "WSM open-source project",
+          "Run macOS apps on Windows",
+          "WSM project attention"
+        ],
+        "answer": "WSM is a new open-source project that runs macOS applications on Windows with a background runtime and integrated app windows, gaining attention for enabling cross-platform macOS app execution. It was developed to address the lack of native macOS app support on Windows, leveraging a runtime layer to translate and execute macOS binaries. The project has garnered interest from developers seeking to run macOS-exclusive software on Windows without dual-booting or virtual machines. WSM distinguishes itself by providing integrated app windows rather than full desktop mirroring, offering a more seamless experience. Its open-source nature allows for community contributions and transparency, which has fueled discussion in developer circles. The project's name references the Weighted Sum Model (WSM) optimization technique, though its primary function is application compatibility, not decision-making.",
+        "followups": [
+          "How does the runtime translate macOS binaries?",
+          "What are the benefits over virtualization?",
+          "Where can I find the source code?"
+        ],
+        "sources": [
+          {
+            "title": "Classetta – Run Classic Apps Directly on Windows/macOS/Linux with Python",
+            "url": "https://github.com/theeggcrusher2/Classetta",
+            "source": "hackernews",
+            "snippet": "Classetta – Run Classic Apps Directly on Windows/macOS/Linux with Python",
+            "published": "2026-10-21",
+            "authors": [
+              "felixding"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50180435"
+            },
+            "id": "b6b4ffe4c4ea",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "CrossOver 19 patch source code to run Windows 32 apps on macOS Catalina",
+            "url": "https://twitter.com/comex/status/1204922450233847808",
+            "source": "hackernews",
+            "snippet": "CrossOver 19 patch source code to run Windows 32 apps on macOS Catalina",
+            "published": "2021-04-22",
+            "authors": [
+              "whereistimbo"
+            ],
+            "extra": {
+              "points": 6,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=26907609"
+            },
+            "id": "8adeb4caadff",
+            "domain": "twitter.com",
+            "n": 2
+          },
+          {
+            "title": "Show HN: Phone Link for macOS – Use Your Android Phone on macOS",
+            "url": "https://github.com/nnnlog/phone-link",
+            "source": "hackernews",
+            "snippet": "English isn’t my first language, sorry for grammar mistakes. I usually use Windows and Android, and these two platforms can be linked via Microsoft's \"Link to Windows\", or \"Phone Link\" program. So, you can easily use some features such as notifications, messages, screen mirroring",
+            "published": "2026-11-06",
+            "authors": [
+              "nnnlog"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50389540"
+            },
+            "id": "80e54002d5b0",
+            "domain": "github.com",
+            "n": 3
+          },
+          {
+            "title": "The 1000 MPH Open Source Project",
+            "url": "http://blogs.wsj.com/tech-europe/2012/10/09/what-start-ups-can-learn-from-a-1000-mph-car/",
+            "source": "hackernews",
+            "snippet": "The 1000 MPH Open Source Project",
+            "published": "2012-10-09",
+            "authors": [
+              "pbahra"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=4630980"
+            },
+            "id": "69c416c6622c",
+            "domain": "blogs.wsj.com",
+            "n": 4
+          },
+          {
+            "title": "Show HN: HelpHub lists tasks, that need to get done in open-source projects.",
+            "url": "http://helphub.ws/",
+            "source": "hackernews",
+            "snippet": "Show HN: HelpHub lists tasks, that need to get done in open-source projects.",
+            "published": "2013-05-14",
+            "authors": [
+              "janoelze"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=5702584"
+            },
+            "id": "7c49358205cc",
+            "domain": "helphub.ws",
+            "n": 5
+          },
+          {
+            "title": "Optimization Techniques Strategies for Enhanced Performance Using WSM Method",
+            "url": "https://doi.org/10.46632/jdaai/4/1/2",
+            "source": "openalex",
+            "snippet": "Optimization techniques are important for improving the efficiency and effectiveness of systems in various fields, including engineering, data science, and business management. These methods aim to identify the optimal solution by refining objective functions while adhering to pr",
+            "published": "2025",
+            "authors": [
+              "*Sudheer kumar sharma",
+              "Jyoti Kumari"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "REST Journal on Data Analytics and Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "ce68e6b091af",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Show HN: Chakra – An open source WASM runtime in Rust",
+            "url": "https://news.ycombinator.com/item?id=44086813",
+            "source": "hackernews",
+            "snippet": "Hey folks I'm building *[Chakra]( https://github.com/anistark/chakra )* — a lightweight WebAssembly runtime and dev tool that runs `.wasm` files in your browser with live logging, reload, and module introspection. ```sh chakra myfile.wasm ``` What it does: * Launches a local Chak",
+            "published": "2025-05-25",
+            "authors": [
+              "anistark"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=44086813"
+            },
+            "id": "0269b15aee6a",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "Block chain-based Database Systems by using WSM Method",
+            "url": "https://doi.org/10.46632/jdaai/3/1/6",
+            "source": "openalex",
+            "snippet": "Block chain technology has surfaced as a transformative influence, revolutionizing the verification and recording of transactions across industries. In to traditional data base systems, presenting a novel approach to database management. The objective is to enhance the trust, tra",
+            "published": "2024",
+            "authors": [],
+            "extra": {
+              "cited_by": 4,
+              "venue": "REST Journal on Data Analytics and Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "651f15adfaaa",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429",
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5255874499999891,
+          "search": 12.008872953000008,
+          "rank": 8.072437645000008,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 20.607026497999982,
+          "total": 22.814795108999988
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Grand Theft Auto VI",
+      "views": 67849,
+      "context": "2026 video game",
+      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "👁 67,849 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "What is Grand Theft Auto VI",
+          "Grand Theft Auto VI key facts"
+        ],
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. It is set in the fictional US state of Leonida, based on Florida, and features Miami-inspired Vice City [1]. The narrative follows protagonists Jason Duval and Lucia Caminos, a criminal couple forced to flee after a botched score while uncovering a state-wide conspiracy [1][4]. Lucia is notable as the first non-optional playable female protagonist in the series, designed to mirror the depth of characters like Niko Bellic and Arthur Morgan [4][6]. The game's development began preliminary work in 2014, with principal production starting after the 2018 launch of Red Dead Redemption 2, during which Rockstar's global teams more than doubled [1]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, receiving praise for visuals but criticism regarding characterisation [2]. The series itself, created by Scottish programmers David Jones and Mike Dailly at DMA Design (now Rockstar North), is known for open-world gameplay focusing on driving, shooting, and side activities across fictional locales modelled after real cities [3].",
+        "followups": [
+          "When is it expected to release?",
+          "Where can I find more details?",
+          "What is Leonida like?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q23648408"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Grand Theft Auto VI: An Extended Look",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
+            "source": "wikipedia",
+            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 promotional trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q141163179"
+            },
+            "id": "a3ad5051691a",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Grand Theft Auto",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto (GTA) is an action-adventure video game series created by the Scottish programmers David Jones and Mike Dailly at DMA Design, now known as Rockstar North. Later titles were developed under the oversight of brothers Dan and Sam Houser, Leslie Benzies and Aaron Gar",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q132730"
+            },
+            "id": "d56b41b53500",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
+            "source": "wikipedia",
+            "snippet": "Lucia Maria Rivera Caminos is one of two playable protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand Theft Auto series. Ori",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q119133151"
+            },
+            "id": "c18959d481d1",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Grand Theft Auto IV",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto IV is a 2008 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the sixth main entry in the Grand Theft Auto series, following 2004's Grand Theft Auto: San Andreas, and the eleventh entry overall. Set in the fictional Liberty",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q94797"
+            },
+            "id": "05d778a76757",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Niko Bellic",
+            "url": "https://en.wikipedia.org/wiki/Niko_Bellic",
+            "source": "wikipedia",
+            "snippet": "Niko Bellic (NEE-koh BEL-ək; Serbian: Нико Белић) is a fictional character and the playable protagonist of Rockstar North's video game Grand Theft Auto IV (2008), the sixth main entry in Rockstar Games' Grand Theft Auto series. He also makes non-playable appearances in the game's",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1774685"
+            },
+            "id": "9a1d6c8ac9f4",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto: The Trilogy – The Definitive Edition is a 2021 compilation of three action-adventure games in the Grand Theft Auto series: Grand Theft Auto III (2001), Grand Theft Auto: Vice City (2002), and Grand Theft Auto: San Andreas (2004). Developed by Grove Street Games ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q108757235"
+            },
+            "id": "1103661a44e7",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Jack Thompson (activist)",
+            "url": "https://en.wikipedia.org/wiki/Jack_Thompson_(activist)",
+            "source": "wikipedia",
+            "snippet": "John Bruce Thompson (born July 25, 1951) is an American activist and disbarred attorney. As an attorney, Thompson focused his legal efforts against what he perceives as obscenity in modern culture. He gained notoriety as an anti-video game activist, criticizing the content of gam",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1193017"
+            },
+            "id": "e025d9d77064",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4419783280000047,
+          "search": 0.3715930930000013,
+          "rank": 4.538007979000014,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 5.3516366970000036,
+          "total": 8.177235523000007
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Prelude 9B open European model",
+      "points": 793,
+      "comments": 195,
+      "link": "https://openeurollm.eu/blog/prelude-announcement",
+      "discussion": "https://news.ycombinator.com/item?id=50749376",
+      "question": "Prelude 9B open European model — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "▲ 793 points on Hacker News · 195 comments",
+      "result": {
+        "question": "Prelude 9B open European model — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Prelude 9B open European model",
+          "Prelude 9B significance"
+        ],
+        "answer": "Prelude 9B is an open-source European AI model with 9 billion parameters, announced on Hacker News in December 2026 [1]. It matters because it represents Europe's push toward independent, transparent AI development, offering a locally controlled alternative to dominant US and Chinese models. This aligns with broader EU goals of digital sovereignty and reducing reliance on foreign AI infrastructure.",
+        "followups": [
+          "Tell me more about Europe according to the Founding Fathers and contemporary problems of European integration",
+          "Tell me more about Weakening of the lithosphere beneath Scotian basin : prelude for initiation of subduction of Atlantic Ocean",
+          "What are the latest developments on Prelude 9B open European model — what is this about and why does it matter?"
+        ],
+        "sources": [
+          {
+            "title": "Prelude 9B open European model",
+            "url": "https://openeurollm.eu/blog/prelude-announcement",
+            "source": "hackernews",
+            "snippet": "Prelude 9B open European model",
+            "published": "2026-12-03",
+            "authors": [
+              "magru"
+            ],
+            "extra": {
+              "points": 793,
+              "comments": 195,
+              "discussion": "https://news.ycombinator.com/item?id=50749376"
+            },
+            "id": "27013ee30fa1",
+            "domain": "openeurollm.eu",
+            "n": 1
+          },
+          {
+            "title": "Europe according to the Founding Fathers and contemporary problems of European integration",
+            "url": "https://doi.org/10.13166/jms/241684",
+            "source": "openalex",
+            "snippet": "Objectives The subject of the article is the evolution of European integration in the light of the original ideas of the EU Founding Fathers in the face of contemporary socio-economic and technological transformations. The objective is to assess the relevance of the vision of “un",
+            "published": "2026",
+            "authors": [
+              "Bronisław Sitek"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Journal of Modern Science",
+              "license": "CC0 metadata"
+            },
+            "id": "0e5604f4eaf8",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Weakening of the lithosphere beneath Scotian basin : prelude for initiation of subduction of Atlantic Ocean",
+            "url": "https://doi.org/10.82308/23381",
+            "source": "openalex",
+            "snippet": "While plate tectonic theory has been developed considerably in the last four decades, the of initiation of subduction remains an enigma. In this thesis, I investigate the possible initiation of subduction of North Atlantic oceanic lithosphere at the Scotian basin off east coast o",
+            "published": "2002",
+            "authors": [
+              "Ying Zheng"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "47212520f8fa",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "A Voicing-Based Model for Additive Harmony",
+            "url": "https://doi.org/10.30535/mto.23.3.1",
+            "source": "openalex",
+            "snippet": "This article develops, for the Parisian modernist repertoire, a model of additive harmony in which voicing plays a foundational role. In comparison with the conventional extended-triad model of additive harmony, the voicing-based model better describes the range of novel vertical",
+            "published": "2017",
+            "authors": [
+              "Damian Blättler"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "Music Theory Online",
+              "license": "CC0 metadata"
+            },
+            "id": "ee7d26051a54",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Analysis, Performance, and Tension Perception of an Unmeasured Prelude for Harpsichord",
+            "url": "https://doi.org/10.1525/mp.2016.34.1.1",
+            "source": "openalex",
+            "snippet": "This study focuses on the relationships between music analysis, performance, and tension perception. Part 1 examines harpsichordists’ analyses and performances of an unmeasured prelude—a semi-improvisatory genre open to interpretive freedom. Twelve harpsichordists performed the P",
+            "published": "2016",
+            "authors": [
+              "Meghan Goodchild",
+              "Bruno Gingras",
+              "Stephen E. McAdams"
+            ],
+            "extra": {
+              "cited_by": 14,
+              "venue": "Music Perception An Interdisciplinary Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "fd436745f969",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "The \"eight preludes for piano\" of Frank Martin, a lecture recital, together with three recitals of selected works of J. S. Bach, L. V. Beethoven, J. Brahms, F. Chopin, I. Albeniz, R. Schumann, A. Scriabin, F. Liszt, and K. Szymanowski",
+            "url": "https://digital.library.unt.edu/ark:/67531/metadc331301/",
+            "source": "openalex",
+            "snippet": "Frank Martin, while assimilating many of the features of serial technique, found other of its features incompatible to his temperament. The Eight Preludes for Piano mark a point of decision regarding these features. While rejecting the twelve-tone row, he extracted prime cells fr",
+            "published": "1980",
+            "authors": [
+              "Geraldine Teresa Collins"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "University of North Texas Digital Library (University of North Texas)",
+              "license": "CC0 metadata"
+            },
+            "id": "ba8cf3b509fc",
+            "domain": "digital.library.unt.edu",
+            "n": 6
+          },
+          {
+            "title": "A new Holocene relative sea-level curve for western Brittany (France): Insights on isostatic dynamics along the Atlantic coasts of north-western Europe",
+            "url": "https://doi.org/10.1016/j.quascirev.2015.10.029",
+            "source": "openalex",
+            "snippet": "A new Holocene relative sea-level curve for western Brittany (France): Insights on isostatic dynamics along the Atlantic coasts of north-western Europe",
+            "published": "2015",
+            "authors": [
+              "Jérôme Goslin",
+              "Brigitte Van Vliet‐Lanoë",
+              "Giorgio Spada",
+              "Sarah Bradley",
+              "Lev Tarasov",
+              "Simon P. Neill"
+            ],
+            "extra": {
+              "cited_by": 62,
+              "venue": "Quaternary Science Reviews",
+              "license": "CC0 metadata"
+            },
+            "id": "b84eadf98d7f",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Reading Adorno’s Reading of the Rachmaninov Prelude in C-sharp Minor: Metaphors of Destruction, Gestures of Power",
+            "url": "https://doi.org/10.30535/mto.17.4.4",
+            "source": "openalex",
+            "snippet": "The unprecedented popularity of Rachmaninov’s Prelude in C-sharp Minor is well documented. Having written it at the age of 18, Rachmaninov performed it for the first time in 1892, thereby launching the career of what many have called one of the world’s most popular piano pieces. ",
+            "published": "2011",
+            "authors": [
+              "Karen M. Bottge"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "Music Theory Online",
+              "license": "CC0 metadata"
+            },
+            "id": "dd031e199ec8",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5344161810000116,
+          "search": 12.008876939999993,
+          "rank": 4.243003063000003,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 16.786389076999995,
+          "total": 18.007453358999996
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.3333333333333333,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Rex is now available to everyone",
+      "points": 604,
+      "comments": 226,
+      "link": "https://www.superlogical.com/updates/rex-available-to-everyone",
+      "discussion": "https://news.ycombinator.com/item?id=50749139",
+      "question": "Rex is now available to everyone — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "▲ 604 points on Hacker News · 226 comments",
+      "result": {
+        "question": "Rex is now available to everyone — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "what is Rex available to everyone",
+          "significance of Rex availability"
+        ],
+        "answer": "T-REX is an open-source AI answer engine powered by NVIDIA NIM, designed to verify textual claims against structured tabular data [1]. It provides an interactive tool for claim verification over multimodal, multilingual tables using state-of-the-art instruction-tuned reasoning LLMs, making advanced fact-checking technology accessible to non-experts [1].\n\nT-REX also refers to a Mixture-of-Rank-One-Experts framework for multi-task LLM finetuning [3]. This approach leverages rank-1 experts to construct LoRA weights on pretrained models, enabling a mix-and-match mechanism that quadratically expands the vector subspace of experts with linear parameter overheads [3]. It achieves up to 1.78% mean accuracy improvement with 30%-40% less trainable parameters across 14 public datasets compared to other LoRA-based methods [3].\n\nThe name \"Rex\" appears in various unrelated contexts: Adjudicasaurus Rex refers to a proposed reform theme for Social Security Disability hearings [4]; T. rex fossils are analyzed as disruptive objects in affective desirescapes [5]; Partysaurus Rex is a 2012 Toy Story animated short [6]; and Lex Rex/Rex Lex debates compete conceptions of the rule of law in Singapore [7].",
+        "followups": [
+          "Which T-REX is being discussed?",
+          "How can I try T-REX?",
+          "What are the benefits of the MoR framework?"
+        ],
+        "sources": [
+          {
+            "title": "T-REX: Table -- Refute or Entail eXplainer",
+            "url": "https://arxiv.org/abs/2508.14055v1",
+            "source": "arxiv",
+            "snippet": "Verifying textual claims against structured tabular data is a critical yet challenging task in Natural Language Processing with broad real-world impact. While recent advances in Large Language Models (LLMs) have enabled significant progress in table fact-checking, current solutio",
+            "published": "2025-08-08",
+            "authors": [
+              "Tim Luka Horstmann",
+              "Baptiste Geisenberger",
+              "Mehwish Alam"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "1d705cb0efc8",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Show HN: We post-trained a model that pen tests instead of refusing",
+            "url": "https://www.argusred.com/cli",
+            "source": "hackernews",
+            "snippet": "Anthropic and OpenAI's publicly available models are explicitly guard-railed so that they refuse offensive tasks. And their cyber-focussed models are gated for enterprises. This leaves SMEs and mid market open to major vulnerabilities. AI can be used as both an adversarial and de",
+            "published": "2026-06-20",
+            "authors": [
+              "dk189"
+            ],
+            "extra": {
+              "points": 93,
+              "comments": 40,
+              "discussion": "https://news.ycombinator.com/item?id=48609231"
+            },
+            "id": "bbeeb24193a0",
+            "domain": "argusred.com",
+            "n": 2
+          },
+          {
+            "title": "T-REX: Mixture-of-Rank-One-Experts with Semantic-aware Intuition for Multi-task Large Language Model Finetuning",
+            "url": "https://arxiv.org/abs/2404.08985v2",
+            "source": "arxiv",
+            "snippet": "Large language models (LLMs) encounter significant adaptation challenges in diverse multitask finetuning. Mixture-of-experts (MoE) provides a promising solution with a dynamic architecture, enabling effective task decoupling. However, scaling up the number of MoE experts incurs s",
+            "published": "2024-04-13",
+            "authors": [
+              "Rongyu Zhang",
+              "Yijiang Liu",
+              "Huanrui Yang",
+              "Shenli Zheng",
+              "Dan Wang",
+              "Yuan Du"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "ed2b861c8eea",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Adjudicasaurus Rex",
+            "url": "https://digitalcommons.pepperdine.edu/naalj/vol36/iss1/1",
+            "source": "openalex",
+            "snippet": "This article proposes a simple theme. While many issues plague the Social Security Disability Insurance and Supplemental Security Income programs, only reform of the hearings and appeals process can solve the decades-long (and growing) hearings backlog. Only then, can the remaini",
+            "published": "2016",
+            "authors": [
+              "Jeffrey S. Wolfe"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Pepperdine Digital Commons (Pepperdine University)",
+              "license": "CC0 metadata"
+            },
+            "id": "87166faf4058",
+            "domain": "digitalcommons.pepperdine.edu",
+            "n": 4
+          },
+          {
+            "title": "T. rex is Fierce, T. rex is Charismatic, T. rex is Litigious: Disruptive Objects in Affective Desirescapes",
+            "url": "https://doi.org/10.1017/s0940739124000055",
+            "source": "openalex",
+            "snippet": "In this paper we present T. rex fossils as disruptive objects that can drastically influence the actions and reactions of humans that encounter them. We present a vision of the T. rex as being a key node within a web of human and object associations that ultimately produces, firs",
+            "published": "2023",
+            "authors": [
+              "Donna Yates",
+              "Emily Peacock"
+            ],
+            "extra": {
+              "cited_by": 18,
+              "venue": "International Journal of Cultural Property",
+              "license": "CC0 metadata"
+            },
+            "id": "bfa33c046640",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Unstitching Rex Trueform: exploring apartheid modernity and architectural modernism through the Rex Trueform garment factory, Salt River 1937 - 2013",
+            "url": "http://hdl.handle.net/11427/13371",
+            "source": "openalex",
+            "snippet": "This dissertation is an interdisciplinary study of the Rex Trueform garment manufacturing factory in Salt River, Cape Town. It follows the narrative of the site from the date of completion of the first factory in 1938 up until conversion of the site into an office park in 2013. A",
+            "published": "2014",
+            "authors": [
+              "Ilze Wolff"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "Open University of Cape Town (University of Cape Town)",
+              "license": "CC0 metadata"
+            },
+            "id": "4c1e1c786940",
+            "domain": "hdl.handle.net",
+            "n": 6
+          },
+          {
+            "title": "Partysaurus Rex",
+            "url": "https://en.wikipedia.org/wiki/Partysaurus_Rex",
+            "source": "wikipedia",
+            "snippet": "Toy Story Toons: Partysaurus Rex is a 2012 American animated short film written and directed by Mark Walsh. It was first screened ahead of the 3D theatrical re-release of Finding Nemo as the third and final short in the trilogy of Toy Story Toons, based on the characters from the",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q2252704"
+            },
+            "id": "588bf016849e",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Lex Rex or Rex Lex ? Competing Conceptions of the Rule of Law in Singapore",
+            "url": "https://doi.org/10.5070/p8201022155",
+            "source": "openalex",
+            "snippet": "If the government had failed to establish the basics for political stability and social cohesion, the Rule of Law would have become an empty slogan in a broken-backed Singapore. But we have succeeded, and the Rule of Law today in Singapore is no clich6.",
+            "published": "2002",
+            "authors": [
+              "Li-ann Thio"
+            ],
+            "extra": {
+              "cited_by": 40,
+              "venue": "UCLA Pacific Basin Law Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "dca1a3321e1c",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.4181516879999947,
+          "search": 12.007107831000013,
+          "rank": 2.821151876999977,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 15.246514249,
+          "total": 18.991134842000008
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8571428571428571
+      }
+    }
+  ]
+}

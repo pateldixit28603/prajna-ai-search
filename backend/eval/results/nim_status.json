@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03 13:31 UTC",
+  "date": "2026-12-04 01:00 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,12 +20,12 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4414563179016113, -3.176227569580078]"
+      "detail": "[-2.443920612335205, -3.176544666290283]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 9.7s, keys=['artifacts'], finish=SUCCESS, 73 KB"
+      "detail": "HTTP 200 in 4.5s, keys=['artifacts'], finish=SUCCESS, 58 KB"
     },
     {
       "check": "research:openalex",
@@ -34,8 +34,8 @@
     },
     {
       "check": "source:arxiv",
-      "ok": true,
-      "detail": "3 papers"
+      "ok": false,
+      "detail": "HTTPStatusError: Client error '429 Unknown Error' for url 'https://export.arxiv.org/api/query?search_query=all%3Aretrieval+AND+all%3Aaugmented+AND+all%3Ageneration&start=0&max_results=3&sortBy=relevance'\nFor more information check: https"
     },
     {
       "check": "source:stackoverflow",
@@ -46,6 +46,11 @@
       "check": "source:mdn",
       "ok": true,
       "detail": "3 pages, first: Fetch API (2613 chars)"
+    },
+    {
+      "check": "facts:wikidata",
+      "ok": true,
+      "detail": "Q182477 nvidia facts=10 ref=7 check={'match': 1, 'differs': 0, 'checked': 1}"
     },
     {
       "check": "factcheck:judge",
@@ -60,7 +65,7 @@
     {
       "check": "timeline:events",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
+      "detail": "nemotron-3.5-bolt-e4b events=3 dated-in-source=3"
     },
     {
       "check": "agreement:matrix",
@@ -70,17 +75,17 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 12.45s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 8.3s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.99"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.74"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 3 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 0 citations, sources=['stackoverflow']"
     }
   ],
   "catalog": [
