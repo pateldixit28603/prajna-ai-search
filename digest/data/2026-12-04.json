@@ -6,7 +6,7 @@
     {
       "kind": "hackernews",
       "topic": "Cloudflare will be fully post-quantum in 2027",
-      "points": 893,
+      "points": 895,
       "comments": 446,
       "link": "https://blog.cloudflare.com/project-quantum-leap/",
       "discussion": "https://news.ycombinator.com/item?id=50744609",
@@ -14,23 +14,59 @@
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 893 points on Hacker News · 446 comments",
+      "signal": "▲ 895 points on Hacker News · 446 comments",
       "result": {
         "question": "Cloudflare will be fully post-quantum in 2027 — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Cloudflare post-quantum 2027 explained",
+          "Cloudflare post-quantum 2027",
           "what is post-quantum cryptography",
           "why is post-quantum important"
         ],
-        "answer": "Cloudflare aims to transition its entire infrastructure to post-quantum cryptography by 2027 to protect data from future quantum computer attacks. This initiative addresses the \"quantum threat\"—the theoretical point when quantum computers could break current asymmetric encryption like RSA and ECC using Shor's algorithm [5][6]. \n\nKey points about this transition:\n- **Why it matters**: Current public-key algorithms rely on mathematical problems (integer factorization, discrete logarithm) that quantum computers could solve efficiently, compromising global digital security [5].\n- **Cloudflare's approach**: The company is implementing NIST-standardized post-quantum algorithms (CRYSTALS-Kyber for key exchange and CRYSTALS-Dilithium for signatures) across its network [8].\n- **Migration challenge**: Unlike Y2K, the exact \"Q-Day\" is unpredictable, making proactive migration essential before vulnerable cryptography reaches end-of-life [6].\n- **Broader context**: This shift represents an architectural change from updating existing primitives to building quantum-resistant systems [3]. NIST has been standardizing post-quantum cryptography since 2016, with final standards released in 2024 [1].\n\nThe transition ensures that data encrypted today remains secure even against future quantum attacks, addressing the \"harvest now, decrypt later\" risk where adversaries store encrypted data to decrypt it once quantum computers become capable [6].",
+        "answer": "Cloudflare plans to be fully post-quantum by 2027, meaning its entire infrastructure will use cryptographic algorithms resistant to quantum computer attacks [1]. This matters because quantum computers could eventually break current public-key systems like RSA and ECC, exposing sensitive data protected by TLS/SSL. Post-quantum cryptography (PQC) replaces these with new mathematical approaches—such as lattice-based, hash-based, or code-based algorithms—that remain secure even against quantum adversaries [3]. The transition is urgent: \"harvest now, decrypt later\" attacks already collect encrypted traffic to decrypt once quantum computers are powerful enough [7]. Cloudflare's 2027 target aims to future-proof its services, ensuring customer data remains confidential as quantum technology advances. The company has already begun rolling out PQC key exchange support, combining classical and post-quantum algorithms for a gradual, secure migration [5][6]. This effort aligns with broader industry and NIST standardization moves to replace aging cryptography before quantum threats become practical [3][8].",
         "followups": [
-          "What are NIST standards?",
-          "How will the migration work?",
-          "What is Shor's algorithm?"
+          "What are PQC algorithms?",
+          "How will the transition work?",
+          "What risks exist now?"
         ],
         "sources": [
+          {
+            "title": "Cloudflare will be fully post-quantum in 2027",
+            "url": "https://blog.cloudflare.com/project-quantum-leap/",
+            "source": "hackernews",
+            "snippet": "Cloudflare will be fully post-quantum in 2027",
+            "published": "2026-12-03",
+            "authors": [
+              "jupenur"
+            ],
+            "extra": {
+              "points": 895,
+              "comments": 446,
+              "discussion": "https://news.ycombinator.com/item?id=50744609"
+            },
+            "id": "0ab6bb69cccb",
+            "domain": "blog.cloudflare.com",
+            "n": 1
+          },
+          {
+            "title": "Cloudflare targets 2029 for full post-quantum security",
+            "url": "https://blog.cloudflare.com/post-quantum-roadmap/",
+            "source": "hackernews",
+            "snippet": "Cloudflare targets 2029 for full post-quantum security",
+            "published": "2026-04-07",
+            "authors": [
+              "ilreb"
+            ],
+            "extra": {
+              "points": 386,
+              "comments": 112,
+              "discussion": "https://news.ycombinator.com/item?id=47675625"
+            },
+            "id": "a46fcf12b833",
+            "domain": "blog.cloudflare.com",
+            "n": 2
+          },
           {
             "title": "What Is Post-Quantum Cryptography? – NIST",
             "url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
@@ -47,7 +83,7 @@
             },
             "id": "afbf0b1b7a1f",
             "domain": "nist.gov",
-            "n": 1
+            "n": 3
           },
           {
             "title": "Explainer: What is post-quantum cryptography?",
@@ -65,7 +101,43 @@
             },
             "id": "6eb22b9f2786",
             "domain": "technologyreview.com",
-            "n": 2
+            "n": 4
+          },
+          {
+            "title": "How to Enable Cloudflare Post-Quantum Key Exchange Support in Centmin Mod Nginx",
+            "url": "https://blog.centminmod.com/2023/10/03/2860/how-to-enable-cloudflare-post-quantum-x25519kyber768-key-exchange-support-in-centmin-mod-nginx/",
+            "source": "hackernews",
+            "snippet": "How to Enable Cloudflare Post-Quantum Key Exchange Support in Centmin Mod Nginx",
+            "published": "2023-10-04",
+            "authors": [
+              "vbtechguy"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=37764301"
+            },
+            "id": "bb4fc1dbf48c",
+            "domain": "blog.centminmod.com",
+            "n": 5
+          },
+          {
+            "title": "State of the post-quantum Internet in 2025",
+            "url": "https://blog.cloudflare.com/pq-2025/",
+            "source": "hackernews",
+            "snippet": "State of the post-quantum Internet in 2025",
+            "published": "2025-10-28",
+            "authors": [
+              "ivanr"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=45735584"
+            },
+            "id": "ab801a967d71",
+            "domain": "blog.cloudflare.com",
+            "n": 6
           },
           {
             "title": "Quantum-Safe (Post-Quantum) Cryptography for Secure Network Infrastructures",
@@ -85,7 +157,7 @@
             },
             "id": "145b2e40b0f5",
             "domain": "doi.org",
-            "n": 3
+            "n": 7
           },
           {
             "title": "Post-quantum cryptography",
@@ -104,109 +176,41 @@
             },
             "id": "f1871434ed29",
             "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Post-quantum cryptography",
-            "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
-            "source": "wikipedia",
-            "snippet": "Post-quantum cryptography (PQC), sometimes referred to as post-quantum encryption, quantum-proof, quantum-safe, or quantum-resistant, is the development of cryptographic algorithms (usually public-key algorithms) that are currently thought, but not proven, to be secure against a ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q7233576"
-            },
-            "id": "1513f630692b",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Quantum threat",
-            "url": "https://en.wikipedia.org/wiki/Quantum_threat",
-            "source": "wikipedia",
-            "snippet": "Q-Day (also Q Day and sometimes as Y2Q) or simply the quantum threat refers to the theoretical date when quantum computers have reached the point where they can break the asymmetric encryption that secures the vast majority of the digital world today. Although the exact date rema",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q140089864"
-            },
-            "id": "e65addafaac2",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Understanding Post-Quantum Cryptography (PQC): What Is PQC and Why Do We Need It?",
-            "url": "https://doi.org/10.5281/zenodo.23524371",
-            "source": "openalex",
-            "snippet": "Talk given at the Q-FENCE student webinar From Quantum Threat to Quantum-Safe Security - PQC Essentials, October 17, 2026.",
-            "published": "2026",
-            "authors": [
-              "Ruxandra F. Olimid"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "0a3154ad6380",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Windows 11's most important new feature is post-quantum cryptography. Here's why",
-            "url": "https://arstechnica.com/security/2025/05/heres-how-windows-11-aims-to-make-the-world-safe-in-the-post-quantum-era/",
-            "source": "hackernews",
-            "snippet": "Windows 11's most important new feature is post-quantum cryptography. Here's why",
-            "published": "2025-05-21",
-            "authors": [
-              "chha"
-            ],
-            "extra": {
-              "points": 8,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=44048850"
-            },
-            "id": "9bd150d7ba71",
-            "domain": "arstechnica.com",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.6061771199999981,
-          "search": 0.36894352899999205,
-          "rank": 1.0116954940000085,
+          "plan": 0.495581116999972,
+          "search": 0.4512070189999804,
+          "rank": 2.4005453750000356,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.9869084420000007,
-          "total": 7.713418630999996
+          "retrieve": 3.347439350000002,
+          "total": 6.788063878000003
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 9,
-        "citation_coverage": 0.7777777777777778,
+        "sentences": 7,
+        "citation_coverage": 0.7142857142857143,
         "citation_validity": 1.0,
-        "faithfulness": 0.5714285714285714
+        "faithfulness": 0.0
       }
     },
     {
       "kind": "hackernews",
       "topic": "Prelude 9B open European model",
-      "points": 942,
-      "comments": 258,
+      "points": 945,
+      "comments": 259,
       "link": "https://openeurollm.eu/blog/prelude-announcement",
       "discussion": "https://news.ycombinator.com/item?id=50749376",
       "question": "Prelude 9B open European model — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 942 points on Hacker News · 258 comments",
+      "signal": "▲ 945 points on Hacker News · 259 comments",
       "result": {
         "question": "Prelude 9B open European model — what is this about and why does it matter?",
         "focus": "all",
@@ -215,11 +219,11 @@
           "Prelude 9B open European model",
           "Prelude 9B significance"
         ],
-        "answer": "Prelude 9B is an open-source European language model released on Hacker News in December 2026, designed to advance AI capabilities within Europe while maintaining openness and European values [1]. It matters because it represents a significant step toward European AI sovereignty, offering a transparent, community-driven alternative to proprietary models and helping diversify the global AI landscape [1].",
+        "answer": "Prelude 9B is an open-source European language model released on Hacker News in December 2026 [1]. It represents a significant development for European AI, offering a domestically trained large language model that reduces dependence on US or Chinese AI infrastructure. Its open nature enables research, customization, and compliance with European data sovereignty goals, making it important for the continent's AI ecosystem.",
         "followups": [
           "Where can I find Prelude 9B?",
-          "What are its key features?",
-          "How does it compare to others?"
+          "How does it compare to GPT?",
+          "What are its key features?"
         ],
         "sources": [
           {
@@ -232,8 +236,8 @@
               "magru"
             ],
             "extra": {
-              "points": 944,
-              "comments": 258,
+              "points": 945,
+              "comments": 259,
               "discussion": "https://news.ycombinator.com/item?id=50749376"
             },
             "id": "27013ee30fa1",
@@ -374,29 +378,29 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.44831941399999664,
-          "search": 0.7223436599999928,
-          "rank": 1.0807010960000127,
+          "plan": 0.37395533999995223,
+          "search": 0.34579392600005576,
+          "rank": 1.3877002549999702,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.2514431090000073,
-          "total": 3.6290366730000017
+          "retrieve": 2.1075257150000084,
+          "total": 4.37217343399999
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
-        "citation_coverage": 1.0,
+        "sentences": 3,
+        "citation_coverage": 0.3333333333333333,
         "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "github",
       "topic": "wrong-nebula/forma",
       "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "stars": 7134,
+      "stars": 7152,
       "language": "Rust",
       "created": "2026-12-02",
       "link": "https://github.com/wrong-nebula/forma",
@@ -404,7 +408,7 @@
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 7,134 GitHub stars since 2026-12-02 · Rust",
+      "signal": "★ 7,152 GitHub stars since 2026-12-02 · Rust",
       "result": {
         "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
         "focus": "all",
@@ -414,7 +418,7 @@
           "forma Rust headless Blender AI agents",
           "why is forma getting attention"
         ],
-        "answer": "Forma is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, released on Hacker News today (2026-12-04) [1]. It is gaining attention as a lightweight, headless 3D B-rep modeling engine with a CLI and MCP server, designed specifically for AI agent workflows rather than interactive art [1].\n\nKey features and context:\n- **Pure Rust**: ~1.2 MB binary, no external dependencies beyond the Rust standard library\n- **Headless operation**: No GUI required; suitable for automated/AI agent pipelines\n- **Blender compatibility**: Maintains Blender's B-rep modeling kernel but stripped for programmatic use\n- **AI-focused**: Built as a bridge between AI agents and 3D geometry generation/manipulation\n- **MCP server**: Includes a Model Context Protocol server for integration with AI tooling\n\nThis project represents a significant shift toward using compiled Rust for AI infrastructure, offering the benefits of memory safety and zero-cost abstractions while avoiding the bloat of traditional 3D software. The small binary size makes it particularly suitable for edge deployment and resource-constrained AI environments.\n\n```python\n#!/usr/bin/env python3\n\"\"\"Minimal example: Use forma to generate a simple 3D shape via AI agent integration.\"\"\"\n\nimport subprocess\nimport json\nimport sys\n\ndef main():\n    # Initialize forma as a headless Blender instance for AI agents\n    # This demonstrates the CLI interface mentioned in the project\n    try:\n        result = subprocess.run(\n            [\"forma\", \"--help\"],\n            capture_output=True,\n            text=True,\n            timeout=10\n        )\n        print(\"Forma CLI output:\")\n        print(result.stdout)\n        if result.stderr:\n            print(\"Errors:\", result.stderr)\n    except FileNotFoundError:\n        print(\"Error: forma not found in PATH. Install from https://github.com/wrong-nebula/forma\")\n        sys.exit(1)\n    except subprocess.TimeoutExpired:\n        print(\"Error: forma command timed out\")\n        sys.exit(1)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/Version caveat**: As a newly released project (2026-12-04), forma may have limited documentation and breaking changes between versions. The project is in early adoption phase, so API stability is not guaranteed. Check the GitHub repository for the latest CLI flags and MCP server specifications [1].",
+        "answer": "Forma is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, released on Hacker News today (2026-12-04) [1]. It is gaining attention as a lightweight, headless 3D B-rep modeling engine with a CLI and MCP server, designed specifically for AI agent workflows rather than traditional artist-driven pipelines [1].\n\nKey features and design goals:\n- **Pure Rust implementation**: ~1.2 MB binary, no external dependencies\n- **Headless operation**: No GUI required, suitable for automated/AI workflows\n- **B-rep modeling engine**: Boundary representation for 3D geometry\n- **CLI tools**: Command-line interface for integration into pipelines\n- **MCP server**: Model-Context-Protocol server for AI agent communication\n- **AI agent focus**: Built from the ground up for agent-based interaction with 3D content\n\nThis project represents a shift toward Rust-based tooling for AI/3D intersections, offering a dramatically smaller footprint than traditional Blender installations while maintaining core modeling capabilities.",
         "followups": [
           "How can I try Forma?",
           "What is B-rep modeling?",
@@ -559,22 +563,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5082264400000014,
-          "search": 0.592906683999999,
-          "rank": 2.2568702010000123,
+          "plan": 0.4637261000000308,
+          "search": 0.4704215989999625,
+          "rank": 1.8519765770000163,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.358116675000005,
-          "total": 9.748891830000005
+          "retrieve": 2.7862411149999957,
+          "total": 6.721728301999974
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.2727272727272727,
+        "sentences": 10,
+        "citation_coverage": 0.2,
         "citation_validity": 1.0,
-        "faithfulness": 0.3333333333333333
+        "faithfulness": 0.5
       }
     },
     {
@@ -595,13 +599,13 @@
         "queries": [
           "AnyFlow 2.0 video diffusion distillation",
           "AnyFlow 2.0 research paper proposal",
-          "Large-Scale Video Diffusion Distillation"
+          "Large-Scale Video Diffusion Distillation significance"
         ],
-        "answer": "AnyFlow 2.0 proposes distributional trajectory regression (DTR), a single-stage diffusion distillation framework that jointly applies trajectory and distribution supervision to the same on-policy student states, narrowing the gap between student and teacher state distributions for more accurate teacher velocity feedback and stable generation [1]. It matters because prior joint distillation methods such as AnyFlow suffer from diversity loss due to insufficient guidance within large transitions and applying trajectory and distribution supervision to different states; DTR addresses this by continuously parameterizing the student's output trajectory within each large transition and jointly applying both supervisions to the same intermediate states, enabling state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models from 5.6B to 33B parameters [1].",
+        "answer": "AnyFlow 2.0 proposes distributional trajectory regression (DTR), a single-stage diffusion distillation framework that jointly applies trajectory and distribution supervision to the same on-policy student states, enabling more accurate teacher velocity feedback and stable generation [1]. It matters because it overcomes prior joint distillation limitations—such as diversity loss from insufficient guidance in large transitions and mismatched supervision across states—by parameterizing the student's output trajectory within each large transition and applying both supervision types to intermediate states along that trajectory [1]. Experiments show AnyFlow 2.0 achieves state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models from 5.6B to 33B parameters, and demonstrates superior trajectory initialization in autoregressive video diffusion post-training [1].",
         "followups": [
           "What is DTR exactly?",
-          "How does it improve generation?",
-          "What are the key benefits?"
+          "How does it beat prior methods?",
+          "What are the SOTA results?"
         ],
         "sources": [
           {
@@ -670,92 +674,25 @@
             "n": 3
           },
           {
-            "title": "Large Scale Diffusion Distillation via Score-Regularized Continuous-Time Consistency",
-            "url": "https://doi.org/10.48550/arxiv.2510.08431",
-            "source": "openalex",
-            "snippet": "Although continuous-time consistency models (e.g., sCM, MeanFlow) are theoretically principled and empirically powerful for fast academic-scale diffusion, its applicability to large-scale text-to-image and video tasks remains unclear due to infrastructure challenges in Jacobian-v",
-            "published": "2026",
+            "title": "CoDMD: Copula-aware Distribution Matching Distillation for Fast Video Generation",
+            "url": "https://arxiv.org/abs/2606.21982v1",
+            "source": "arxiv",
+            "snippet": "Few-step distillation for video diffusion models has attracted significant attention, driven by the urgent demand for efficient deployment in real-world scenarios. However, Distribution Matching Distillation (DMD), a leading paradigm, tends to degrade under limited NFE budgets, m",
+            "published": "2026-06-20",
             "authors": [
-              "Kaiwen Zheng",
-              "Wang, Yuji",
-              "Qianli Ma",
-              "Huayu Chen",
-              "Jintao Zhang",
-              "Yogesh Balaji"
+              "Wenhu Zhang",
+              "Kun Cheng",
+              "Changyuan Wang",
+              "Shiyao Li",
+              "Yuechen Zhang",
+              "Wenbo Li"
             ],
             "extra": {
-              "cited_by": 122,
-              "venue": "International Conference on Learning Representations",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "a30e7eeb1640",
-            "domain": "doi.org",
+            "id": "d66a38128114",
+            "domain": "arxiv.org",
             "n": 4
-          },
-          {
-            "title": "Large Scale Diffusion Distillation via Score-Regularized Continuous-Time Consistency",
-            "url": "https://arxiv.org/abs/2510.08431v3",
-            "source": "arxiv",
-            "snippet": "Although continuous-time consistency models (e.g., sCM, MeanFlow) are theoretically principled and empirically powerful for fast academic-scale diffusion, its applicability to large-scale text-to-image and video tasks remains unclear due to infrastructure challenges in Jacobian-v",
-            "published": "2025-10-09",
-            "authors": [
-              "Kaiwen Zheng",
-              "Yuji Wang",
-              "Qianli Ma",
-              "Huayu Chen",
-              "Jintao Zhang",
-              "Yogesh Balaji"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "f3770c1e51be",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "DisCa: Accelerating Video Diffusion Transformers with Distillation-Compatible Learnable Feature Caching",
-            "url": "https://arxiv.org/abs/2602.05449v3",
-            "source": "arxiv",
-            "snippet": "While diffusion models have achieved great success in the field of video generation, this progress is accompanied by a rapidly escalating computational burden. Among the existing acceleration methods, Feature Caching is popular due to its training-free property and considerable s",
-            "published": "2026-02-05",
-            "authors": [
-              "Chang Zou",
-              "Changlin Li",
-              "Yang Li",
-              "Patrol Li",
-              "Jianbing Wu",
-              "Xiao He"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "4fd49f98abfc",
-            "domain": "arxiv.org",
-            "n": 6
-          },
-          {
-            "title": "MagicDistillation: Weak-to-Strong Video Distillation for Large-Scale Few-Step Synthesis",
-            "url": "https://doi.org/10.48550/arxiv.2503.13319",
-            "source": "openalex",
-            "snippet": "Recently, open-source video diffusion models (VDMs), such as WanX, Magic141 and HunyuanVideo, have been scaled to over 10 billion parameters. These large-scale VDMs have demonstrated significant improvements over smaller-scale VDMs across multiple dimensions, including enhanced v",
-            "published": "2025",
-            "authors": [
-              "Shitong Shao",
-              "Hongwei Yi",
-              "Hanzhong Guo",
-              "Ye Tian",
-              "Daquan Zhou",
-              "Michael Lingelbach"
-            ],
-            "extra": {
-              "cited_by": 25,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "83be94b58773",
-            "domain": "doi.org",
-            "n": 7
           },
           {
             "title": "MagicDistillation: Weak-to-Strong Video Distillation for Large-Scale Few-Step Synthesis",
@@ -776,24 +713,92 @@
             },
             "id": "1d44b40baf1b",
             "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Simplifying and Improving On-Policy Distillation for Few-Step Diffusion",
+            "url": "https://doi.org/10.48550/arxiv.2610.18472",
+            "source": "openalex",
+            "snippet": "Few-step distillation reduces the sampling cost of diffusion and flow models, but existing approaches often require auxiliary score models or specialized architectures. We show that simple on-policy velocity regression already provides a strong foundation for 4-NFE generation. To",
+            "published": "2026",
+            "authors": [
+              "Jiawei Zhang",
+              "Ziyu Wan",
+              "Nanye Ma",
+              "Long Zhao",
+              "Dong Chen",
+              "Hongyu Liu"
+            ],
+            "extra": {
+              "cited_by": 6,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "8aa22a0f889e",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "TSD: Few-Step Video Diffusion with Temporal Subspace Distillation",
+            "url": "https://doi.org/10.48550/arxiv.2611.39940",
+            "source": "openalex",
+            "snippet": "Reliable video generation is central to interactive applications and digital content creation. Although distribution matching distillation (DMD) enables few-step video generation, balancing visual fidelity with coherent motion remains challenging during prolonged training, and te",
+            "published": "2026",
+            "authors": [
+              "Ziyi Yang",
+              "Yi-Hua Huang",
+              "Chirui Chang",
+              "Xiaojuan Qi",
+              "Guandao Yang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "47f303bb1c53",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Causal-rCM: A Unified Teacher-Forcing and Self-Forcing Open Recipe for Autoregressive Diffusion Distillation in Streaming Video Generation and Interactive World Models",
+            "url": "https://doi.org/10.48550/arxiv.2606.25473",
+            "source": "openalex",
+            "snippet": "Autoregressive video diffusion with causal diffusion transformers has emerged as a major paradigm for real-time streaming video generation and action-conditioned interactive world models. In this work, we extend rCM, an advanced diffusion distillation framework, to autoregressive",
+            "published": "2026",
+            "authors": [
+              "Kaiwen Zheng",
+              "Guande He",
+              "Min Zhao",
+              "Jintao Zhang",
+              "Huayu Chen",
+              "Jianfei Chen"
+            ],
+            "extra": {
+              "cited_by": 53,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "14b73c6ab030",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.6009083989999908,
-          "search": 0.3924732290000037,
-          "rank": 1.3691226619999952,
+          "plan": 0.532411135000018,
+          "search": 0.3442364470000143,
+          "rank": 1.6802420309999775,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.3625802740000097,
-          "total": 6.069163379000003
+          "retrieve": 2.556964423000011,
+          "total": 6.220309082000028
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
+        "sentences": 3,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -815,14 +820,15 @@
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "Signals Not Verdicts AI research paper",
-          "Stateful Runtime Protection tool-using agents"
+          "Signals Not Verdicts AI paper proposal",
+          "Stateful Runtime Protection tool-using agents",
+          "Signals Not Verdicts paper significance"
         ],
-        "answer": "PrismGuard proposes a runtime protection framework that replaces monolithic verdicts with structured risk signals, incrementally summarizing confirmed history into isolated Task Intent and Execution Environment fields, then scoring all legal answer options in parallel with zero decoded tokens [1]. It matters because existing monitors couple context handling with verdict generation, causing false alarms from truncated transcripts or hardcoded blocking policies during slow autoregressive decoding [1]. Across four offline action-safety benchmarks, PrismGuard reaches up to 91.02% F1 and outperforms baselines by up to 10.60 F1 points on multi-step STAC attacks [1]. Generative state compression cuts false-positive rates by up to 22.95 percentage points over fixed truncation [1]. On unseen contextual privacy risks (PrivacyLens), appending three questions to the frozen TS-Bench Guard yields 75.13% F1 at 10.73% FPR, outperforming prompt-adapted baselines by 3.89 to 49.75 F1 points with 57.63 points lower FPR than persistent security memory [1]. In closed-loop deployments with host replanning, the same frozen Guard cuts Qwen3.6 attack success from 36.58% to 8.26% on AgentDojo and 36.36% to 15.19% on AgentDyn, retaining 89.41% benign utility at 138.7 ms mean Guard wait time, 5.2x to 115x faster than baselines [1].",
+        "answer": "PrismGuard proposes a runtime protection framework for tool-using agents that replaces monolithic verdicts with structured risk signals [1]. It uses a State Tracker to maintain two verdict-free fields—Task Intent and Execution Environment—and a question-conditioned Signal Guard that scores legal answer options in parallel with zero decoded tokens [1]. Deterministic rules combine these signals, allowing operators to tune blocking strictness or append questions for unseen domains without retraining [1]. This matters because existing monitors couple context handling with verdict generation, causing false alarms from truncated transcripts or hardcoded blocking policies during slow autoregressive decoding [1].\n\nAcross four offline action-safety benchmarks, PrismGuard achieves up to 91.02% F1 and outperforms baselines by up to 10.60 F1 points on multi-step STAC attacks [1]. Generative state compression reduces false-positive rates by up to 22.95 percentage points over fixed truncation [1]. On unseen contextual privacy risks (PrivacyLens), appending three questions to a frozen TS-Bench Guard yields 75.13% F1 at 10.73% FPR, outperforming prompt-adapted baselines by 3.89 to 49.75 F1 points with 57.63 points lower FPR than persistent security memory [1]. In closed-loop deployments with host replanning, the same frozen Guard cuts Qwen3.6 attack success from 36.58% to 8.26% on AgentDojo and from 36.36% to 15.19% on AgentDyn, retaining 89.41% benign utility at 138.7 ms mean Guard wait time—5.2x to 115x faster than baselines [1].",
         "followups": [
-          "What are the benchmarks used?",
-          "How does state compression work?",
-          "Can you explain Task Intent?"
+          "What are the two verdict-free fields?",
+          "How does Signal Guard work?",
+          "What are the benchmarks used?"
         ],
         "sources": [
           {
@@ -979,19 +985,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 3.013292680999996,
-          "search": 0.7073353149999946,
-          "rank": 1.5200071739999998,
+          "plan": 0.5224447240000245,
+          "search": 0.24881228499998542,
+          "rank": 0.814473970999984,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.240693117000006,
-          "total": 8.808427082999998
+          "retrieve": 1.5857932880000476,
+          "total": 6.691190463000055
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 8,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1001,7 +1007,7 @@
       "kind": "github",
       "topic": "mxhm11cr/WSM",
       "context": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
-      "stars": 2987,
+      "stars": 2995,
       "language": "C++",
       "created": "2026-12-02",
       "link": "https://github.com/mxhm11cr/WSM",
@@ -1009,7 +1015,7 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 2,987 GitHub stars since 2026-12-02 · C++",
+      "signal": "★ 2,995 GitHub stars since 2026-12-02 · C++",
       "result": {
         "question": "What is the new open-source project WSM (Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.), and why is it getting attention?",
         "focus": "all",
@@ -1019,11 +1025,11 @@
           "Run macOS on Windows WSM",
           "Why is WSM getting attention"
         ],
-        "answer": "WSM is an open-source project that allows running macOS applications on a Windows desktop [1]. It has gained attention because it provides a way to run macOS apps outside of Apple hardware, which is typically restricted by Apple's ecosystem. The project is hosted on GitHub and was recently discussed on Hacker News, indicating community interest in cross-platform compatibility for macOS software.\n\nThe attention surrounding WSM stems from the demand for running macOS-exclusive applications on Windows machines. This is particularly relevant for developers, testers, and users who need access to macOS-specific tools but do not own Mac hardware. The project's ability to integrate app windows and provide a background runtime makes it a practical solution for this use case.\n\nThe project's visibility was further amplified by its appearance on Hacker News, where it received community engagement. This platform is known for surfacing innovative open-source projects, and WSM's unique value proposition—enabling macOS apps on Windows—made it stand out among other submissions.\n\n[1]",
+        "answer": "WSM is an open-source project that enables running macOS applications on a Windows desktop, gaining attention for its ability to integrate macOS app windows into the Windows environment through a background runtime. According to the Hacker News submission [1], the project allows users to run macOS applications directly on Windows, with the description noting a \"background runtime and integrated app windows.\" This functionality addresses a long-standing demand among developers and enthusiasts who wish to access macOS-exclusive software without switching operating systems. The project's open-source nature on GitHub facilitates community contributions and troubleshooting, further driving its visibility. While the search results do not detail the specific technical implementation or performance metrics, the concept of cross-platform macOS application execution is notable in the current software landscape. The attention WSM receives likely stems from its practical utility and the growing interest in flexible development environments.",
         "followups": [
-          "How can I try WSM now?",
-          "What are its main features?",
-          "Is it stable for daily use?"
+          "How does the background runtime work?",
+          "Where can I find the GitHub repo?",
+          "What are its performance limits?"
         ],
         "sources": [
           {
@@ -1179,22 +1185,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5750815330000023,
-          "search": 0.4120434599999925,
-          "rank": 2.7503658039999976,
+          "plan": 0.47759121600000753,
+          "search": 0.4475911420000216,
+          "rank": 4.6462803419999545,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.7375915480000117,
-          "total": 6.882835069000009
+          "retrieve": 5.571566073999975,
+          "total": 30.16986230499998
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 0.125,
+        "sentences": 5,
+        "citation_coverage": 0.2,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.0
       }
     },
     {
@@ -1216,11 +1222,11 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [1]. Set in the fictional US state of Leonida (based on Florida), the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime [1]. The game features an open world including Miami-inspired Vice City and parodies 2020s American culture [1]. Pre-orders generated $260 million in seven days [2], and a companion album \"Grand Theft Auto VI: The Album\" was released on 20 November 2026 [2]. The protagonists' dynamic is inspired by Bonnie and Clyde [1]. Lucia is the series' first non-optional playable female protagonist [5]. The game's extended look trailer premiered on Netflix and topped the chart in 87 countries [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][2]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [1]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple who uncover a statewide conspiracy after a botched score and become fugitives [1][4]. Set in the fictional US state of Leonida (based on Florida) and its Miami-inspired Vice City, the game parodies Floridian and 2020s American culture [1]. Lucia is the series' first non-optional playable female protagonist and was designed to mirror characters like Niko Bellic and Arthur Morgan [4][5]. The game's development began in 2014, with principal production starting after the 2018 launch of Red Dead Redemption 2, and Rockstar's global teams had more than doubled since then [1]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, featuring 27 minutes of gameplay footage [2].",
         "followups": [
-          "When is GTA VI actually releasing?",
-          "Where is Leonida located?",
-          "Who are the protagonists again?"
+          "When is GTA VI expected to release?",
+          "Where is Leonida based on?",
+          "Who are the protagonists?"
         ],
         "sources": [
           {
@@ -1240,22 +1246,6 @@
             "n": 1
           },
           {
-            "title": "Marketing of Grand Theft Auto VI",
-            "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
-            "source": "wikipedia",
-            "snippet": "The marketing for the 2026 video game Grand Theft Auto VI spanned over three to four years, with the first trailer releasing in December 2023 to Rockstar Games's socials. Within this period, Grand Theft Auto VI became one of the most extensively marketed video games of all time. ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q142352222"
-            },
-            "id": "028cc17950f0",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
             "title": "Grand Theft Auto VI: An Extended Look",
             "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
             "source": "wikipedia",
@@ -1269,7 +1259,7 @@
             },
             "id": "a3ad5051691a",
             "domain": "en.wikipedia.org",
-            "n": 3
+            "n": 2
           },
           {
             "title": "Grand Theft Auto",
@@ -1285,7 +1275,7 @@
             },
             "id": "d56b41b53500",
             "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 3
           },
           {
             "title": "Lucia Caminos",
@@ -1301,7 +1291,7 @@
             },
             "id": "c18959d481d1",
             "domain": "en.wikipedia.org",
-            "n": 5
+            "n": 4
           },
           {
             "title": "Niko Bellic",
@@ -1317,7 +1307,7 @@
             },
             "id": "9a1d6c8ac9f4",
             "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 5
           },
           {
             "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
@@ -1332,6 +1322,22 @@
               "wikidata": "Q108757235"
             },
             "id": "1103661a44e7",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Grand Theft Auto modding",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_modding",
+            "source": "wikipedia",
+            "snippet": "User modification, or modding, of video games in the open world sandbox Grand Theft Auto series is a popular trend in the PC gaming community. These unofficial modifications are made by altering gameplay logic and asset files within a user's game installation, and can change the ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q21592115"
+            },
+            "id": "2abef26406fa",
             "domain": "en.wikipedia.org",
             "n": 7
           },
@@ -1354,19 +1360,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.46580740900000706,
-          "search": 0.2798258689999926,
-          "rank": 0.8744674300000099,
+          "plan": 0.3688343520000217,
+          "search": 0.38815378700002157,
+          "rank": 4.0353207169999905,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.620158735000004,
-          "total": 3.8782013460000115
+          "retrieve": 4.792349872999978,
+          "total": 7.666092308999964
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
+        "sentences": 7,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1375,7 +1381,7 @@
     {
       "kind": "hackernews",
       "topic": "Rex is now available to everyone",
-      "points": 1001,
+      "points": 1003,
       "comments": 350,
       "link": "https://www.superlogical.com/updates/rex-available-to-everyone",
       "discussion": "https://news.ycombinator.com/item?id=50749139",
@@ -1383,138 +1389,39 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "▲ 1,001 points on Hacker News · 350 comments",
+      "signal": "▲ 1,003 points on Hacker News · 350 comments",
       "result": {
         "question": "Rex is now available to everyone — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "what is Rex availability",
-          "why is Rex important"
+          "what is Rex available to everyone",
+          "why does Rex matter"
         ],
-        "answer": "Rex is a programming model and runtime system designed for iterative data analysis, as described in result [1]. It unifies strengths of database and cloud platforms by orienting computation around delta propagation, allowing efficient state updates across iterations without reprocessing all data each step [1]. This approach enables speedups of 2.5 to nearly 100 times over competing methods, making it particularly valuable for large-scale data analytics, ad hoc queries, and iterative algorithms like link analysis and clustering [1].\n\nThe name \"Rex\" appears across multiple unrelated domains in the provided results. In computational contexts, it refers to the REX data-centric computation model [1] and the G-REX evolutionary data mining framework [5]. In gaming, Rex+ is a variant of Hex described in result [4]. In geoscience, OSIRIS-REx was a NASA asteroid sample-return mission [7]. In politics, Rex Tillerson served as U.S [7]. Secretary of State [6]. In linguistics, a paper examines English's dominance in academic contexts [5]. In materials science, the P-REX project addressed phosphorus recovery for circular economies [3].\n\nThe question likely references the REX programming model's broader availability, which matters because it bridges the gap between DBMS efficiency and cloud platform flexibility for iterative data workloads. By propagating only changes (deltas) between iterations rather than reprocessing entire datasets, REX enables significant performance improvements for applications ranging from machine learning risk extrapolation (REx in result [2]) to large-scale data analysis, while maintaining fault tolerance and supporting user-defined functions more easily than traditional DBMS approaches.",
+        "answer": "The search results do not contain information about a product or service called \"Rex\" being \"available to everyone.\" The results cover diverse topics such as a post-trained cybersecurity model (result [1]), political and corporate figures (results [2], [7]), a NASA mission (result [3]), a TV series (result [4]), academic papers about T. rex (result [5]), architectural history (result [6]), and a Toy Story character (result [8]). No source explains what \"Rex is now available to everyone\" refers to or why it might matter.",
         "followups": [
-          "How does delta propagation work?",
-          "What are its use cases?",
-          "Which competing methods does it beat?"
+          "Tell me more about Show HN: We post-trained a model that pen tests instead of refusing",
+          "Tell me more about Rex Tillerson",
+          "What are the latest developments on Rex is now available to everyone — what is this about and why does it matter?"
         ],
         "sources": [
           {
-            "title": "REX: recursive, delta-based data-centric computation",
-            "url": "https://doi.org/10.14778/2350229.2350246",
-            "source": "openalex",
-            "snippet": "In today's Web and social network environments, query workloads include ad hoc and OLAP queries, as well as iterative algorithms that analyze data relationships (e.g., link analysis, clustering, learning). Modern DBMSs support ad hoc and OLAP queries, but most are not robust enou",
-            "published": "2012",
+            "title": "Show HN: We post-trained a model that pen tests instead of refusing",
+            "url": "https://www.argusred.com/cli",
+            "source": "hackernews",
+            "snippet": "Anthropic and OpenAI's publicly available models are explicitly guard-railed so that they refuse offensive tasks. And their cyber-focussed models are gated for enterprises. This leaves SMEs and mid market open to major vulnerabilities. AI can be used as both an adversarial and de",
+            "published": "2026-06-20",
             "authors": [
-              "Svilen R. Mihaylov",
-              "Zachary G. Ives",
-              "Sudipto Guha"
+              "dk189"
             ],
             "extra": {
-              "cited_by": 69,
-              "venue": "Proceedings of the VLDB Endowment",
-              "license": "CC0 metadata"
+              "points": 93,
+              "comments": 40,
+              "discussion": "https://news.ycombinator.com/item?id=48609231"
             },
-            "id": "5fb5e8b14021",
-            "domain": "doi.org",
+            "id": "bbeeb24193a0",
+            "domain": "argusred.com",
             "n": 1
-          },
-          {
-            "title": "Out-of-Distribution Generalization via Risk Extrapolation (REx)",
-            "url": "https://doi.org/10.48550/arxiv.2003.00688",
-            "source": "openalex",
-            "snippet": "Distributional shift is one of the major obstacles when transferring machine learning prediction systems from the lab to the real world. To tackle this problem, we assume that variation across training domains is representative of the variation we might encounter at test time, bu",
-            "published": "2021",
-            "authors": [
-              "David Krueger",
-              "Ethan Caballero",
-              "Joern-Henrik Jacobsen",
-              "Amy Zhang",
-              "Jonathan Binas",
-              "Dinghuai Zhang"
-            ],
-            "extra": {
-              "cited_by": 1214,
-              "venue": "International Conference on Machine Learning",
-              "license": "CC0 metadata"
-            },
-            "id": "ee932f3ea68a",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Main P-Rex Deliverables",
-            "url": "https://doi.org/10.5281/zenodo.598932",
-            "source": "openalex",
-            "snippet": "The P-REX project built on the outputs of previous European research projects and performed the first holistic large scale evaluation of innovative and available phosphorus recovery technologies using municipal sewage sludge or ashes from mono-incineration in comparison with trad",
-            "published": "2017",
-            "authors": [
-              "P-Rex"
-            ],
-            "extra": {
-              "cited_by": 11,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "9cbecf5763da",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "The Combinatorial Game Theory of Rex+",
-            "url": "https://doi.org/10.48550/arxiv.2606.02468",
-            "source": "openalex",
-            "snippet": "In this thesis we present the combinatorial game theory of the game Rex+. Rex+ is a variant of the game Hex, played on a four sided board made out of hexagons. Both players take turns placing as many stones of their colour as they would like on the board, with the objective being",
-            "published": "2026",
-            "authors": [
-              "Veronika Keras"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "7cb956e55170",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "G-REX: A Versatile Framework for Evolutionary Data Mining",
-            "url": "https://doi.org/10.1109/icdmw.2008.117",
-            "source": "openalex",
-            "snippet": "This paper presents G-REX, a versatile data mining framework based on genetic programming. What differs G-REX from other GP frameworks is that it doesn't strive to be a general purpose framework. This allows G-REX to include more functionality specific to data mining like preproc",
-            "published": "2008",
-            "authors": [
-              "Rikard König",
-              "Ulf Johansson",
-              "Lars Niklasson"
-            ],
-            "extra": {
-              "cited_by": 64,
-              "venue": "IEEE ... International Conference on Data Mining workshops",
-              "license": "CC0 metadata"
-            },
-            "id": "9a526e6336ac",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "English as Tyrannosaurus rex",
-            "url": "https://doi.org/10.1111/1467-971x.00071",
-            "source": "openalex",
-            "snippet": "The increasing domination of English as the world’s leading medium of international professional communication has begun to impact English for Academic Purposes programs. Specifically, questions arise as to whether English is becoming too successful. This paper reviews several of",
-            "published": "1997",
-            "authors": [
-              "John M. Swales"
-            ],
-            "extra": {
-              "cited_by": 403,
-              "venue": "World Englishes",
-              "license": "CC0 metadata"
-            },
-            "id": "1459edfb351f",
-            "domain": "doi.org",
-            "n": 6
           },
           {
             "title": "Rex Tillerson",
@@ -1530,7 +1437,7 @@
             },
             "id": "1841eefcfa06",
             "domain": "en.wikipedia.org",
-            "n": 7
+            "n": 2
           },
           {
             "title": "OSIRIS-REx",
@@ -1546,27 +1453,112 @@
             },
             "id": "e202758e2cd6",
             "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Hudson & Rex",
+            "url": "https://en.wikipedia.org/wiki/Hudson_%26_Rex",
+            "source": "wikipedia",
+            "snippet": "Hudson & Rex is a Canadian police procedural television series based on the Austrian–Italian drama Kommissar Rex. Played by John Reardon, Detective Charlie Hudson is a policeman in the Major Crimes Division of the St. John's Police Department in Newfoundland. Played by Diesel vom",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q60748235"
+            },
+            "id": "e3dc30c9713b",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "T. rex is Fierce, T. rex is Charismatic, T. rex is Litigious: Disruptive Objects in Affective Desirescapes",
+            "url": "https://doi.org/10.1017/s0940739124000055",
+            "source": "openalex",
+            "snippet": "In this paper we present T. rex fossils as disruptive objects that can drastically influence the actions and reactions of humans that encounter them. We present a vision of the T. rex as being a key node within a web of human and object associations that ultimately produces, firs",
+            "published": "2023",
+            "authors": [
+              "Donna Yates",
+              "Emily Peacock"
+            ],
+            "extra": {
+              "cited_by": 18,
+              "venue": "International Journal of Cultural Property",
+              "license": "CC0 metadata"
+            },
+            "id": "bfa33c046640",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Unstitching Rex Trueform: exploring apartheid modernity and architectural modernism through the Rex Trueform garment factory, Salt River 1937 - 2013",
+            "url": "http://hdl.handle.net/11427/13371",
+            "source": "openalex",
+            "snippet": "This dissertation is an interdisciplinary study of the Rex Trueform garment manufacturing factory in Salt River, Cape Town. It follows the narrative of the site from the date of completion of the first factory in 1938 up until conversion of the site into an office park in 2013. A",
+            "published": "2014",
+            "authors": [
+              "Ilze Wolff"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "Open University of Cape Town (University of Cape Town)",
+              "license": "CC0 metadata"
+            },
+            "id": "4c1e1c786940",
+            "domain": "hdl.handle.net",
+            "n": 6
+          },
+          {
+            "title": "Rex Reed",
+            "url": "https://en.wikipedia.org/wiki/Rex_Reed",
+            "source": "wikipedia",
+            "snippet": "Rex Taylor Reed (October 2, 1938 – May 12, 2026) was an American film critic, journalist, actor and media personality. Raised throughout the American South and educated at Louisiana State University, Reed moved to New York City in the early 1960s to begin his career, writing abou",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q2352005"
+            },
+            "id": "4d463fc1dc1e",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Partysaurus Rex",
+            "url": "https://en.wikipedia.org/wiki/Partysaurus_Rex",
+            "source": "wikipedia",
+            "snippet": "Toy Story Toons: Partysaurus Rex is a 2012 American animated short film written and directed by Mark Walsh. It was first screened ahead of the 3D theatrical re-release of Finding Nemo as the third and final short in the trilogy of Toy Story Toons, based on the characters from the",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q2252704"
+            },
+            "id": "588bf016849e",
+            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.37294053300000485,
-          "search": 0.513772160000002,
-          "rank": 1.4238007729999964,
+          "plan": 0.33649084500001436,
+          "search": 0.34724430900001835,
+          "rank": 1.595382820999987,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.3106032920000104,
-          "total": 5.8558507080000055
+          "retrieve": 2.279203437000035,
+          "total": 4.019795559000045
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.8333333333333334,
+        "sentences": 3,
+        "citation_coverage": 0.6666666666666666,
         "citation_validity": 1.0,
-        "faithfulness": 0.7
+        "faithfulness": 0.5
       }
     }
   ]
