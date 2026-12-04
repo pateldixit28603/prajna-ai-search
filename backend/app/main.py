@@ -25,6 +25,7 @@ from .imagegen import ASPECTS, STYLES, ImageError, ImageGenerator, apply_style
 from .evidence import build_evidence, passages_by_source
 from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
+from .facts import FactsService
 from .agreement import agreement as run_agreement
 from .builder import KINDS as BUILD_KINDS, build_stream
 from .codecheck import LANGS as CODE_LANGS, MAX_CHARS as CODE_MAX_CHARS, MAX_LINES as CODE_MAX_LINES, review as run_code_review
@@ -70,6 +71,8 @@ async def lifespan(app: FastAPI):
     if not getattr(app.state, "research", None):
         app.state.research = ResearchService(http, settings.user_agent, settings.contact_email, settings.http_timeout,
                                              api_key=settings.openalex_api_key)
+    if not getattr(app.state, "facts", None):
+        app.state.facts = FactsService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "images", None):
         app.state.images = ImageGenerator(settings)
     if not getattr(app.state, "store", None):
@@ -143,6 +146,12 @@ class AgreementRequest(BaseModel):
     refresh: bool = False
 
 
+class FactsRequest(BaseModel):
+    turn_id: int
+    thread_id: str = Field(..., min_length=1, max_length=64)
+    refresh: bool = False
+
+
 class TranslateRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=12000)
     lang: str
@@ -168,7 +177,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts"],
         "image_models": settings.image_models,
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
@@ -382,6 +391,31 @@ async def agreement_route(req: AgreementRequest, request: Request):
         raise HTTPException(502, f"Agreement check failed: {type(e).__name__}. Try again in a moment.")
     if out["mode"] == "nvidia":          # don't cache the word-overlap fallback; retry the model next time
         store.save_meta(turn["id"], "agreement", out)
+    return out | {"cached": False}
+
+
+@app.post("/api/facts")
+async def facts_route(req: FactsRequest, request: Request):
+    """Wikidata fact card for the entity a stored answer is about, checked against the answer (cached on the turn)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") == "image":
+        raise HTTPException(404, "Answer not found. Ask the question again to see its fact card.")
+    cached = turn["meta"].get("facts")
+    if cached and not req.refresh:
+        return cached | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    engine = request.app.state.engine
+    try:
+        out = await request.app.state.facts.card(engine.nv, settings.rerank_model, turn["question"],
+                                                 turn["answer"], turn["sources"])
+    except Exception as e:
+        log.warning("facts failed: %s", e)
+        raise HTTPException(502, "Wikidata is unreachable right now. Try again in a moment.")
+    if not out["warnings"]:            # don't pin a partial card
+        store.save_meta(turn["id"], "facts", out)
     return out | {"cached": False}
 
 

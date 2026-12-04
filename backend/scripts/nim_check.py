@@ -145,6 +145,21 @@ async def main() -> None:
                 raise RuntimeError("MDN returned no pages")
             return f"{len(docs)} pages, first: {docs[0].title[:40]} ({len(docs[0].content)} chars)"
         results.append(await probe("source:mdn", mdn_docs()))
+        # Fact card: Wikipedia pages carry their Wikidata item, Rerank 8B picks it, the card checks the answer
+        from app.facts import FactsService
+        from app.sources.wikipedia import WikipediaSource
+        wp, fs = WikipediaSource(http, settings.user_agent), FactsService(http, settings.user_agent)
+        async def fact_card():
+            docs = await wp.search("Nvidia corporation", 3)
+            if not any(d.extra.get("wikidata") for d in docs):
+                raise RuntimeError("Wikipedia pages came back without a Wikidata item")
+            out = await fs.card(nv, settings.rerank_model, "When was Nvidia founded?",
+                                "Nvidia was founded in 1993 by Jensen Huang [1].", [{"extra": d.extra} for d in docs])
+            if not out["entity"] or len(out["facts"]) < 4:
+                raise RuntimeError(f"no usable card: {out.get('note')} warnings={out['warnings']}")
+            return (f"{out['entity']['id']} {out['picked_by']['mode']} facts={len(out['facts'])} "
+                    f"ref={out['referenced']} check={out['check']}")
+        results.append(await probe("facts:wikidata", fact_card()))
     # Fact-check mode: the answer model must label passage stances as parseable JSON
     from types import SimpleNamespace
     from app.factcheck import judge

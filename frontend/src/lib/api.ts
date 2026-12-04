@@ -377,3 +377,33 @@ export async function reviewCode(body: { code: string; language: string }): Prom
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
 }
+
+export type FactValue = { text: string; qid?: string; url?: string };
+export type Fact = {
+  pid: string; label: string; values: FactValue[]; more: number; as_of: string;
+  ref: { label: string; url: string } | null; referenced: boolean; kind: string;
+  check: { status: "match" | "differs"; answer_says: string | null } | null;
+};
+export type FactCardResult = {
+  entity: {
+    id: string; label: string; description: string; url: string; wikipedia: string | null;
+    image: string | null; image_page: string | null; website: string | null;
+  } | null;
+  facts: Fact[];
+  check: { match: number; differs: number; checked: number } | null;
+  referenced?: number;
+  picked_by: {
+    mode: "nvidia" | "lexical"; model: string | null; origin: "sources" | "search"; chosen: string;
+    candidates: { id: string; label: string; description: string; score: number | null }[];
+  } | null;
+  warnings: string[]; note: string; ms: number; cached?: boolean;
+};
+
+/** Wikidata fact card for the entity a saved answer is about, checked against the answer (cached on the answer). */
+export async function getFacts(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<FactCardResult> {
+  const r = await fetch(`${BASE}/api/facts`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}

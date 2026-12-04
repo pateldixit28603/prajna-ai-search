@@ -53,6 +53,7 @@ class WikipediaSource(HttpSource):
                 content=text,
                 snippet=text[:280],
                 source=self.name,
-                extra={"lang": lang, "license": "CC BY-SA 4.0"},
+                extra={"lang": lang, "license": "CC BY-SA 4.0",
+                       **({"wikidata": qid} if (qid := (p.get("pageprops") or {}).get("wikibase_item")) else {})},
             ))
         return docs
