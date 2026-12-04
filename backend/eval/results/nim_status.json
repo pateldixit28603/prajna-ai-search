@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04 16:43 UTC",
+  "date": "2026-12-04 19:47 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,12 +20,27 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4414563179016113, -3.1762280464172363]"
+      "detail": "[-2.443920612335205, -3.176544666290283]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
-      "ok": true,
-      "detail": "HTTP 200 in 7.0s, keys=['artifacts'], finish=SUCCESS, 56 KB"
+      "ok": false,
+      "detail": "ReadTimeout after 60.1s"
+    },
+    {
+      "check": "image:black-forest-labs/flux.1-schnell",
+      "ok": false,
+      "detail": "ReadTimeout after 60.1s"
+    },
+    {
+      "check": "image:black-forest-labs/flux.1-dev",
+      "ok": false,
+      "detail": "ReadTimeout after 60.1s"
+    },
+    {
+      "check": "image:stabilityai/stable-diffusion-3-medium",
+      "ok": false,
+      "detail": "HTTP 404 in 0.1s: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '1a89a4d9-bbf6-432c-95ca-4ab78fb02f28': Not found for account 'y_vONxGPuSQnSvZqLmzvHtHbP7P07gw2okHLGH8QYsI'"
     },
     {
       "check": "image:google",
@@ -80,27 +95,27 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 8.43s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 8.24s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.48"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.27"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 4 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 5 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=6/6"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=8/8"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=4.5(2 backed) against=5.5(2 backed) 12.2s"
+      "detail": "Too close to call for=6.0(3 backed) against=7.0(3 backed) 5.2s"
     }
   ],
   "catalog": [

@@ -1,20 +1,20 @@
 {
   "date": "2026-12-04",
-  "mode": "NVIDIA NIM (8/8 answers by the LLM)",
+  "mode": "NVIDIA NIM (7/7 answers by the LLM)",
   "categories_by": "nvidia",
   "items": [
     {
       "kind": "hackernews",
       "topic": "Cloudflare will be fully post-quantum in 2027",
-      "points": 895,
-      "comments": 446,
+      "points": 906,
+      "comments": 450,
       "link": "https://blog.cloudflare.com/project-quantum-leap/",
       "discussion": "https://news.ycombinator.com/item?id=50744609",
       "question": "Cloudflare will be fully post-quantum in 2027 — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 895 points on Hacker News · 446 comments",
+      "signal": "▲ 906 points on Hacker News · 450 comments",
       "result": {
         "question": "Cloudflare will be fully post-quantum in 2027 — what is this about and why does it matter?",
         "focus": "all",
@@ -24,11 +24,11 @@
           "what is post-quantum cryptography",
           "why is post-quantum important"
         ],
-        "answer": "Cloudflare plans to be fully post-quantum by 2027, meaning its entire infrastructure will use cryptographic algorithms resistant to quantum computer attacks [1]. This matters because quantum computers could eventually break current public-key systems like RSA and ECC, exposing sensitive data protected by TLS/SSL. Post-quantum cryptography (PQC) replaces these with new mathematical approaches—such as lattice-based, hash-based, or code-based algorithms—that remain secure even against quantum adversaries [3]. The transition is urgent: \"harvest now, decrypt later\" attacks already collect encrypted traffic to decrypt once quantum computers are powerful enough [7]. Cloudflare's 2027 target aims to future-proof its services, ensuring customer data remains confidential as quantum technology advances. The company has already begun rolling out PQC key exchange support, combining classical and post-quantum algorithms for a gradual, secure migration [5][6]. This effort aligns with broader industry and NIST standardization moves to replace aging cryptography before quantum threats become practical [3][8].",
+        "answer": "Cloudflare announced it will be fully post-quantum in 2027, meaning its entire infrastructure will use cryptography resistant to quantum computer attacks [1]. This matters because quantum computers could eventually break current public-key systems like RSA and ECC, exposing sensitive data protected by those standards.\n\nThe transition involves replacing vulnerable key-exchange mechanisms with post-quantum algorithms. Cloudflare has already begun deploying hybrid key-exchange support combining X25519 (classical) with Kyber768 (post-quantum) [5], ensuring backward compatibility while adding quantum resistance. The company’s roadmap originally targeted full post-quantum security by 2029 [2], but an earlier 2027 deadline reflects an accelerated timeline.\n\nPost-quantum cryptography itself refers to algorithms designed to run on classical computers but remain secure against quantum adversaries [3][7]. Unlike current systems that rely on the difficulty of factoring large numbers or computing discrete logarithms, post-quantum schemes like Kyber rely on mathematical problems—such as module learning with errors—that quantum computers cannot efficiently solve.\n\nThe urgency stems from the \"harvest now, decrypt later\" threat: adversaries can store encrypted traffic today and decrypt it once sufficiently powerful quantum computers emerge. By 2027, Cloudflare aims to ensure that even if quantum computers arrive sooner, the vast majority of its traffic will already be protected by quantum-safe cryptography [1][6].",
         "followups": [
-          "What are PQC algorithms?",
-          "How will the transition work?",
-          "What risks exist now?"
+          "What are post-quantum algorithms?",
+          "How does hybrid key-exchange work?",
+          "What are the risks of quantum computers?"
         ],
         "sources": [
           {
@@ -41,8 +41,8 @@
               "jupenur"
             ],
             "extra": {
-              "points": 895,
-              "comments": 446,
+              "points": 906,
+              "comments": 450,
               "discussion": "https://news.ycombinator.com/item?id=50744609"
             },
             "id": "0ab6bb69cccb",
@@ -181,226 +181,232 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.495581116999972,
-          "search": 0.4512070189999804,
-          "rank": 2.4005453750000356,
+          "plan": 0.506666488999997,
+          "search": 0.3894637459999899,
+          "rank": 0.9493959260000224,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.347439350000002,
-          "total": 6.788063878000003
+          "retrieve": 1.8456438000000048,
+          "total": 4.8808551989999955
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
-        "citation_coverage": 0.7142857142857143,
+        "sentences": 9,
+        "citation_coverage": 0.5555555555555556,
         "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "faithfulness": 0.2
       }
     },
     {
       "kind": "hackernews",
-      "topic": "Prelude 9B open European model",
-      "points": 945,
-      "comments": 259,
-      "link": "https://openeurollm.eu/blog/prelude-announcement",
-      "discussion": "https://news.ycombinator.com/item?id=50749376",
-      "question": "Prelude 9B open European model — what is this about and why does it matter?",
+      "topic": "How far behind are open-weight models?",
+      "points": 789,
+      "comments": 611,
+      "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "discussion": "https://news.ycombinator.com/item?id=50748168",
+      "question": "How far behind are open-weight models? — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 945 points on Hacker News · 259 comments",
+      "signal": "▲ 789 points on Hacker News · 611 comments",
       "result": {
-        "question": "Prelude 9B open European model — what is this about and why does it matter?",
+        "question": "How far behind are open-weight models? — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Prelude 9B open European model",
-          "Prelude 9B significance"
+          "open-weight models performance gap",
+          "significance of open-weight models",
+          "what are open-weight models"
         ],
-        "answer": "Prelude 9B is an open-source European language model released on Hacker News in December 2026 [1]. It represents a significant development for European AI, offering a domestically trained large language model that reduces dependence on US or Chinese AI infrastructure. Its open nature enables research, customization, and compliance with European data sovereignty goals, making it important for the continent's AI ecosystem.",
+        "answer": "Open-weight models are AI models whose learned parameters (weights and biases) are publicly available for download and use, though modification rights depend on the license [2]. They differ from open-source AI, which also releases source code, training data, and documentation [2]. These models are a major geopolitical issue, with Chinese companies like DeepSeek using permissive licenses, while US companies like OpenAI take different approaches [2].\n\nOpen-weight models enable broader access and research but pose risk management challenges since they cannot be recalled once released and safeguards can be bypassed via fine-tuning or jailbreaking [4]. The field lacks commonly adopted standards for determining when advanced models should be released openly [4]. A tiered, safety-anchored approach is proposed, where openness depends on rigorous risk assessment rather than ideology or commercial pressure [4].\n\nLeading open-weight models now offer credible alternatives to proprietary models at substantially lower access prices, creating value for firms, particularly in Europe [5][7]. However, tighter licenses, declining competition among inference providers, and insufficient financing could threaten these advantages [5]. Open-weight models have found production use in platforms like Vercel, governments pursuing sovereign AI, and companies like Shopify [3]. Recent evaluations show the best open-weight models performing close to frontier models on certain tasks, though proprietary models like Claude still hold an edge [7].",
         "followups": [
-          "Where can I find Prelude 9B?",
-          "How does it compare to GPT?",
-          "What are its key features?"
+          "What are the license differences?",
+          "What are the risks?",
+          "Which companies lead this?"
         ],
         "sources": [
           {
-            "title": "Prelude 9B open European model",
-            "url": "https://openeurollm.eu/blog/prelude-announcement",
-            "source": "hackernews",
-            "snippet": "Prelude 9B open European model",
-            "published": "2026-12-03",
+            "title": "Open Technical Problems in Open-Weight AI Model Risk Management",
+            "url": "https://doi.org/10.2139/ssrn.5705186",
+            "source": "openalex",
+            "snippet": "Frontier AI models with openly available weights are steadily becoming more powerful and widely adopted. However, compared to proprietary models, open-weight models pose different opportunities and challenges for effective risk management. For example, they allow for more open re",
+            "published": "2025",
             "authors": [
-              "magru"
+              "Stephen Casper",
+              "Kyle H. O’Brien",
+              "Shayne Longpre",
+              "Elizabeth Seger",
+              "Kevin Klyman",
+              "Rishi Bommasani"
             ],
             "extra": {
-              "points": 945,
-              "comments": 259,
-              "discussion": "https://news.ycombinator.com/item?id=50749376"
+              "cited_by": 33,
+              "venue": "Transactions on machine learning research",
+              "license": "CC0 metadata"
             },
-            "id": "27013ee30fa1",
-            "domain": "openeurollm.eu",
+            "id": "b949c68a6e9d",
+            "domain": "doi.org",
             "n": 1
           },
           {
-            "title": "Europe according to the Founding Fathers and contemporary problems of European integration",
-            "url": "https://doi.org/10.13166/jms/241684",
-            "source": "openalex",
-            "snippet": "Objectives The subject of the article is the evolution of European integration in the light of the original ideas of the EU Founding Fathers in the face of contemporary socio-economic and technological transformations. The objective is to assess the relevance of the vision of “un",
-            "published": "2026",
-            "authors": [
-              "Bronisław Sitek"
-            ],
+            "title": "Open weights",
+            "url": "https://en.wikipedia.org/wiki/Open_weights",
+            "source": "wikipedia",
+            "snippet": "Open weights are the publicly released learned parameters of a trained artificial intelligence model, principally its weights and biases. In an artificial neural network, weights are numerical values that determine how strongly inputs contribute to the network's calculations. Pub",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 0,
-              "venue": "Journal of Modern Science",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q140928105"
             },
-            "id": "0e5604f4eaf8",
-            "domain": "doi.org",
+            "id": "c3c1625655d7",
+            "domain": "en.wikipedia.org",
             "n": 2
           },
           {
-            "title": "CASCADE: LLM-Powered JavaScript Deobfuscator at Google",
-            "url": "https://arxiv.org/abs/2507.17691v2",
-            "source": "arxiv",
-            "snippet": "Software obfuscation, particularly prevalent in JavaScript, hinders code comprehension and analysis, posing significant challenges to software testing, static analysis, and malware detection. This paper introduces CASCADE, a novel hybrid approach that integrates the advanced codi",
-            "published": "2025-07-23",
+            "title": "Ask HN: Are open-weight models like Qwen used in production?",
+            "url": "https://news.ycombinator.com/item?id=50533464",
+            "source": "hackernews",
+            "snippet": "I've seen some mentions of open weight models api usage going up on Vercel and governments pushing for sovereign AI and also Shopify using open weight and frontier models. But what's still not clear to me are the use cases for such models and whether they're really deployed in pr",
+            "published": "2026-11-17",
             "authors": [
-              "Shan Jiang",
-              "Pranoy Kovuri",
-              "David Tao",
-              "Zhixun Tan"
+              "k-thimmaraju"
             ],
             "extra": {
-              "license": "arXiv"
+              "points": 2,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=50533464"
             },
-            "id": "a71d56c8c095",
-            "domain": "arxiv.org",
+            "id": "cb333b848590",
+            "domain": "news.ycombinator.com",
             "n": 3
           },
           {
-            "title": "Weakening of the lithosphere beneath Scotian basin : prelude for initiation of subduction of Atlantic Ocean",
-            "url": "https://doi.org/10.82308/23381",
-            "source": "openalex",
-            "snippet": "While plate tectonic theory has been developed considerably in the last four decades, the of initiation of subduction remains an enigma. In this thesis, I investigate the possible initiation of subduction of North Atlantic oceanic lithosphere at the Scotian basin off east coast o",
-            "published": "2002",
-            "authors": [
-              "Ying Zheng"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": null,
-              "license": "CC0 metadata"
-            },
-            "id": "47212520f8fa",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "The Prelude to the Deep Minimum between Solar Cycles 23 and 24: Interplanetary Scintillation Signatures in the Inner Heliosphere",
-            "url": "https://arxiv.org/abs/1110.0437v2",
+            "title": "Beyond the Binary: A nuanced path for open-weight advanced AI",
+            "url": "https://arxiv.org/abs/2602.19682v1",
             "source": "arxiv",
-            "snippet": "Extensive interplanetary scintillation (IPS) observations at 327 MHz obtained between 1983 and 2009 clearly show a steady and significant drop in the turbulence levels in the entire inner heliosphere starting from around ~1995. We believe that this large-scale IPS signature, in t",
-            "published": "2011-10-03",
+            "snippet": "Open-weight advanced AI models -- systems whose parameters are freely available for download and adaptation -- are reshaping the global AI landscape. As these models rapidly close the performance gap with closed alternatives, they enable breakthrough research and broaden access t",
+            "published": "2026-02-23",
             "authors": [
-              "P. Janardhan",
-              "Susanta Kumar Bisoi",
-              "S. Ananthakrishnan",
-              "M. Tokumaru",
-              "K. Fujiki"
+              "Bengüsu Özcan",
+              "Alex Petropoulos",
+              "Max Reddel"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "6491d20aeb6b",
+            "id": "6737894f21ef",
             "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Tell HN: We've come a long way since GPT-3 days",
+            "url": "https://news.ycombinator.com/item?id=43859572",
+            "source": "hackernews",
+            "snippet": "I remember the old days when the only open-weight model out there was BLOOM, a 176B parameter model WITHOUT QUANTIZATION that wasn't comparable to GPT-3 but still gave us hope that the future would be bright! I remember when the local AI community was just a few thousand enthusia",
+            "published": "2025-05-01",
+            "authors": [
+              "behnamoh"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=43859572"
+            },
+            "id": "1a655aa43829",
+            "domain": "news.ycombinator.com",
             "n": 5
           },
           {
-            "title": "A Voicing-Based Model for Additive Harmony",
-            "url": "https://doi.org/10.30535/mto.23.3.1",
+            "title": "AI Value Creation and Open-Weight Models",
+            "url": "https://doi.org/10.11586/2026144",
             "source": "openalex",
-            "snippet": "This article develops, for the Parisian modernist repertoire, a model of additive harmony in which voicing plays a foundational role. In comparison with the conventional extended-triad model of additive harmony, the voicing-based model better describes the range of novel vertical",
-            "published": "2017",
+            "snippet": "Europe’s AI strategy has focused heavily on expanding computing capacity and developing advanced models. Whether these investments generate economic benefits depends on how firms use AI and which capabilities they actually need. Our study examines these questions in software prod",
+            "published": "2026",
             "authors": [
-              "Damian Blättler"
+              "Felix Sieker",
+              "Max Schulze"
             ],
             "extra": {
-              "cited_by": 7,
-              "venue": "Music Theory Online",
+              "cited_by": 0,
+              "venue": "Bertelsmann Stiftung",
               "license": "CC0 metadata"
             },
-            "id": "ee7d26051a54",
+            "id": "f392a538b7da",
             "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "Analysis, Performance, and Tension Perception of an Unmeasured Prelude for Harpsichord",
-            "url": "https://doi.org/10.1525/mp.2016.34.1.1",
-            "source": "openalex",
-            "snippet": "This study focuses on the relationships between music analysis, performance, and tension perception. Part 1 examines harpsichordists’ analyses and performances of an unmeasured prelude—a semi-improvisatory genre open to interpretive freedom. Twelve harpsichordists performed the P",
-            "published": "2016",
+            "title": "Evaluating Frontier-Model Agent Skills with Open-Weight Models in a Science Gateway",
+            "url": "https://arxiv.org/abs/2611.31480v1",
+            "source": "arxiv",
+            "snippet": "Scientific analyses that span many jobs and computing sites depend on workflow management systems to run reliably, but writing a production workflow requires expertise in such a system, which many domain scientists do not have. Coding agents can supply this expertise when they ar",
+            "published": "2026-11-23",
             "authors": [
-              "Meghan Goodchild",
-              "Bruno Gingras",
-              "Stephen E. McAdams"
+              "Komal Thareja",
+              "Mats Rynge",
+              "Anirban Mandal",
+              "Ewa Deelman"
             ],
             "extra": {
-              "cited_by": 14,
-              "venue": "Music Perception An Interdisciplinary Journal",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "fd436745f969",
-            "domain": "doi.org",
+            "id": "743dabcf0b13",
+            "domain": "arxiv.org",
             "n": 7
           },
           {
-            "title": "The \"eight preludes for piano\" of Frank Martin, a lecture recital, together with three recitals of selected works of J. S. Bach, L. V. Beethoven, J. Brahms, F. Chopin, I. Albeniz, R. Schumann, A. Scriabin, F. Liszt, and K. Szymanowski",
-            "url": "https://digital.library.unt.edu/ark:/67531/metadc331301/",
+            "title": "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models",
+            "url": "https://doi.org/10.1109/cvpr52734.2025.00018",
             "source": "openalex",
-            "snippet": "Frank Martin, while assimilating many of the features of serial technique, found other of its features incompatible to his temperament. The Eight Preludes for Piano mark a point of decision regarding these features. While rejecting the twelve-tone row, he extracted prime cells fr",
-            "published": "1980",
+            "snippet": "Today’s most advanced vision-language models (VLMs) remain proprietary. The strongest open-weight models rely heavily on synthetic data from proprietary VLMs to achieve good performance, effectively distilling these closed VLMs into open ones. As a result, the community has been ",
+            "published": "2025",
             "authors": [
-              "Geraldine Teresa Collins"
+              "Matt Deitke",
+              "Christopher Clark",
+              "Sang-Ho Lee",
+              "Rohun Tripathi",
+              "Yue Yang",
+              "Jae Sung Park"
             ],
             "extra": {
-              "cited_by": 4,
-              "venue": "University of North Texas Digital Library (University of North Texas)",
+              "cited_by": 1063,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
               "license": "CC0 metadata"
             },
-            "id": "ba8cf3b509fc",
-            "domain": "digital.library.unt.edu",
+            "id": "e7680a8a35b4",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.37395533999995223,
-          "search": 0.34579392600005576,
-          "rank": 1.3877002549999702,
+          "plan": 0.43026450600001453,
+          "search": 0.6672064429999978,
+          "rank": 1.3095825230000173,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.1075257150000084,
-          "total": 4.37217343399999
+          "retrieve": 2.407167845999993,
+          "total": 4.937528186999998
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.3333333333333333,
+        "sentences": 10,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.7
       }
     },
     {
       "kind": "github",
       "topic": "wrong-nebula/forma",
       "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "stars": 7152,
+      "stars": 7416,
       "language": "Rust",
       "created": "2026-12-02",
       "link": "https://github.com/wrong-nebula/forma",
@@ -408,20 +414,20 @@
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 7,152 GitHub stars since 2026-12-02 · Rust",
+      "signal": "★ 7,416 GitHub stars since 2026-12-02 · Rust",
       "result": {
         "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "forma open-source project details",
+          "forma open-source project",
           "forma Rust headless Blender AI agents",
-          "why is forma getting attention"
+          "forma 3D B-rep modeling engine"
         ],
-        "answer": "Forma is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, released on Hacker News today (2026-12-04) [1]. It is gaining attention as a lightweight, headless 3D B-rep modeling engine with a CLI and MCP server, designed specifically for AI agent workflows rather than traditional artist-driven pipelines [1].\n\nKey features and design goals:\n- **Pure Rust implementation**: ~1.2 MB binary, no external dependencies\n- **Headless operation**: No GUI required, suitable for automated/AI workflows\n- **B-rep modeling engine**: Boundary representation for 3D geometry\n- **CLI tools**: Command-line interface for integration into pipelines\n- **MCP server**: Model-Context-Protocol server for AI agent communication\n- **AI agent focus**: Built from the ground up for agent-based interaction with 3D content\n\nThis project represents a shift toward Rust-based tooling for AI/3D intersections, offering a dramatically smaller footprint than traditional Blender installations while maintaining core modeling capabilities.",
+        "answer": "Forma is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, released on Hacker News on 2026-12-04 [1]. It is gaining attention as a lightweight, headless 3D B-rep modeling engine with a CLI and MCP server, designed specifically for AI agent workflows rather than interactive art or animation [1].\n\nUnlike Blender's traditional Python API, Forma is written in Rust, making it suitable for embedding in AI pipelines where low overhead and deterministic behavior are critical. Its small binary size and headless nature allow it to run on servers or edge devices without a GPU or display, enabling programmatic 3D model generation and manipulation as part of agent training or simulation environments.\n\nKey features highlighted in the project include:\n- Pure Rust implementation with no external dependencies beyond the standard library\n- Command-line interface for model generation and transformation\n- Model Context Protocol (MCP) server for integration with AI agents\n- B-rep (boundary representation) modeling capabilities for precise geometric operations\n\nThe project represents a shift toward Rust-based tools in the AI/3D intersection, offering an alternative to Blender's established but heavier Python-centric ecosystem for automated 3D content creation.",
         "followups": [
-          "How can I try Forma?",
-          "What is B-rep modeling?",
+          "How does it compare to Blender?",
+          "What are its main use cases?",
           "Where can I find the code?"
         ],
         "sources": [
@@ -460,24 +466,6 @@
             "n": 2
           },
           {
-            "title": "Show HN: Marvin – build AI functions that use an LLM as a runtime",
-            "url": "https://github.com/PrefectHQ/marvin",
-            "source": "hackernews",
-            "snippet": "Hey HN! We're excited to share our new open-source project, Marvin. Marvin is a high-level library for building AI-powered software. We developed it to address the challenges of integrating LLMs into more traditional applications. One of the biggest issues is the fact that LLMs o",
-            "published": "2023-03-30",
-            "authors": [
-              "jlowin"
-            ],
-            "extra": {
-              "points": 127,
-              "comments": 44,
-              "discussion": "https://news.ycombinator.com/item?id=35366838"
-            },
-            "id": "035a46c06080",
-            "domain": "github.com",
-            "n": 3
-          },
-          {
             "title": "Pro forma",
             "url": "https://en.wikipedia.org/wiki/Pro_forma",
             "source": "wikipedia",
@@ -491,27 +479,62 @@
             },
             "id": "e2fa4255c93a",
             "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Ask HN: Anyone interested in working on projects related to social causes?",
+            "url": "https://news.ycombinator.com/item?id=33528431",
+            "source": "hackernews",
+            "snippet": "I am a software engineer and want to form a group of like-minded software engineers to work on something that will make a difference on a massive scale (not immediately, but over a period). Moonshot ideas are not off-limits. I have two ideas, but open to ideas from other engineer",
+            "published": "2022-11-09",
+            "authors": [
+              "bsldld"
+            ],
+            "extra": {
+              "points": 5,
+              "comments": 7,
+              "discussion": "https://news.ycombinator.com/item?id=33528431"
+            },
+            "id": "5f6d720a5f39",
+            "domain": "news.ycombinator.com",
             "n": 4
           },
           {
-            "title": "The Predictive Value of Expenses Excluded from Pro Forma Earnings",
-            "url": "https://doi.org/10.1023/a:1024472210359",
+            "title": "TERRA FORMA : Environmental Monitoring in the Context of Open Technological Innovation, Interdisciplinarity and Transdisciplinarity",
+            "url": "https://hal.science/hal-05889367",
             "source": "openalex",
-            "snippet": "The Predictive Value of Expenses Excluded from Pro Forma Earnings",
-            "published": "2003",
+            "snippet": "Led by the CNRS, the TERRA FORMA project (2022-2029) aims to design and deploy, across representative territories, a dense network of open-source, low-cost environmental sensors to better understand ongoing environmental changes and adapt to them. The scientific and technical Sco",
+            "published": "2026",
             "authors": [
-              "Jeffrey T. Doyle",
-              "Russell J. Lundholm",
-              "Mark T. Soliman"
+              "Laurent Longuevergne",
+              "Maryse Carmès"
             ],
             "extra": {
-              "cited_by": 590,
-              "venue": "Review of Accounting Studies",
+              "cited_by": 0,
+              "venue": "HAL",
               "license": "CC0 metadata"
             },
-            "id": "fc67815bebb6",
-            "domain": "doi.org",
+            "id": "75e38de6d0f5",
+            "domain": "hal.science",
             "n": 5
+          },
+          {
+            "title": "Ask HN: Why not a GEO dispersed startup?",
+            "url": "https://news.ycombinator.com/item?id=1566771",
+            "source": "hackernews",
+            "snippet": "This is some kind a follow up to this - http://news.ycombinator.com/item?id=1565375 Why not to model a startup as a hybrid of an open source project (say, Cassandra) and some team-building and a payment model form a soccer team? Isn't co-called 'sponsored' projects works exactly ",
+            "published": "2010-08-02",
+            "authors": [
+              "c00p3r"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=1566771"
+            },
+            "id": "878465b7a3d9",
+            "domain": "news.ycombinator.com",
+            "n": 6
           },
           {
             "title": "Open source etiquette",
@@ -525,51 +548,32 @@
             },
             "id": "083143bd0545",
             "domain": "developer.mozilla.org",
-            "n": 6
-          },
-          {
-            "title": "Usability Evaluation of Open Source Learning Management Systems",
-            "url": "https://doi.org/10.14569/ijacsa.2020.0110652",
-            "source": "openalex",
-            "snippet": "Advancements in Information and Communications Technology has enabled learning to be conducted online frequently through Learning Management Systems (LMS). The use of Learning Management Systems (LMS) as tools for learning in the present Internet age is seen as an important solut",
-            "published": "2020",
-            "authors": [
-              "Seren Başaran",
-              "Rafia Khalleefah"
-            ],
-            "extra": {
-              "cited_by": 38,
-              "venue": "International Journal of Advanced Computer Science and Applications",
-              "license": "CC0 metadata"
-            },
-            "id": "0cebd5d99761",
-            "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Compiling from Rust to WebAssembly",
-            "url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Rust_to_Wasm",
+            "title": "Engine",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/Engine",
             "source": "mdn",
-            "snippet": "This tutorial shows you how to compile a Rust project into WebAssembly and use it in an existing web app.",
+            "snippet": "The term engine can have several meanings depending on the context. It may refer to:",
             "published": null,
             "authors": [],
             "extra": {
               "license": "CC BY-SA"
             },
-            "id": "74cde385ee29",
+            "id": "12888ebaacbd",
             "domain": "developer.mozilla.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4637261000000308,
-          "search": 0.4704215989999625,
-          "rank": 1.8519765770000163,
+          "plan": 0.5229398729999843,
+          "search": 0.49719631099998196,
+          "rank": 1.2019854640000176,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.7862411149999957,
-          "total": 6.721728301999974
+          "retrieve": 2.2222220649999826,
+          "total": 4.710708124000007
         },
         "nvidia": true,
         "llm_error": ""
@@ -583,421 +587,228 @@
     },
     {
       "kind": "paper",
-      "topic": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
-      "upvotes": 36,
-      "context": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow",
-      "link": "https://huggingface.co/papers/2612.05524",
-      "question": "What does the new AI research paper \"AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression\" propose, and why does it matter?",
+      "topic": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
+      "upvotes": 12,
+      "context": "We introduce Lumine 2, an open generalist agent that completes full-length modern AAA games in real time and generalizes across seen and unseen worlds. Operating directly from raw pixels to keyboard and mouse actions, Lu",
+      "link": "https://huggingface.co/papers/2612.02332",
+      "question": "What does the new AI research paper \"Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 36 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 12 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "AnyFlow 2.0 video diffusion distillation",
-          "AnyFlow 2.0 research paper proposal",
-          "Large-Scale Video Diffusion Distillation significance"
+          "Lumine 2 AI research paper proposal",
+          "Lumine 2 open generalist agent AAA games",
+          "significance of Lumine 2 AI"
         ],
-        "answer": "AnyFlow 2.0 proposes distributional trajectory regression (DTR), a single-stage diffusion distillation framework that jointly applies trajectory and distribution supervision to the same on-policy student states, enabling more accurate teacher velocity feedback and stable generation [1]. It matters because it overcomes prior joint distillation limitations—such as diversity loss from insufficient guidance in large transitions and mismatched supervision across states—by parameterizing the student's output trajectory within each large transition and applying both supervision types to intermediate states along that trajectory [1]. Experiments show AnyFlow 2.0 achieves state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models from 5.6B to 33B parameters, and demonstrates superior trajectory initialization in autoregressive video diffusion post-training [1].",
+        "answer": "Lumine 2 proposes an open generalist agent that completes full-length modern AAA games in real time by operating directly from raw pixels to keyboard and mouse actions, pairing a 24-second recent history with multi-minute episodic history via a Sliding-And-Sawtooth Hybrid (SASH) inference engine that maintains two-timescale memory over arbitrarily long sessions on a single RTX 5090 GPU [1][2]. It matters because Lumine 2 is, to the authors' knowledge, the first agent to complete entire main storylines of modern AAA games, finishing Cyberpunk 2077 in 23.7 hours and Spider-Man 2 in about 23 hours, while also completing the Mondstadt storyline of Genshin Impact starting from a fresh account in 14.3 hours and the never-before-seen Cyberpunk 2077: Phantom Liberty expansion [1][2]. Beyond these completions, it makes meaningful progress across 30+ additional games and demonstrates generalization to unseen titles like Honkai: Star Rail and Phantom Blade Zero, shifting the bottleneck from low-level control to multimodal memory and in-context learning [1][2]. The system's ability to run in real time on consumer hardware while achieving full-game completion represents a significant advance toward generalist AI agents capable of mastering complex, long-horizon tasks in diverse virtual environments [1][2][3].",
         "followups": [
-          "What is DTR exactly?",
-          "How does it beat prior methods?",
-          "What are the SOTA results?"
+          "What is the SASH engine?",
+          "How long did it take for Cyberpunk?",
+          "Is it open source?"
         ],
         "sources": [
           {
-            "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
-            "url": "https://arxiv.org/abs/2612.05524v1",
-            "source": "arxiv",
-            "snippet": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insu",
-            "published": "2026-12-03",
+            "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
+            "url": "https://doi.org/10.48550/arxiv.2612.02332",
+            "source": "openalex",
+            "snippet": "We introduce Lumine 2, an open generalist agent that completes full-length modern AAA games in real time and generalizes across seen and unseen worlds. Operating directly from raw pixels to keyboard and mouse actions, Lumine 2 pairs a 24-second recent history with a multi-minute ",
+            "published": "2026",
             "authors": [
-              "Yuchao Gu",
-              "Guian Fang",
-              "Yiren Song",
-              "Junyi Wu",
-              "Lan Chen",
-              "Jingyu Xin"
+              "Weihao Tan",
+              "Zhiyuan Hu",
+              "Bairen Yi",
+              "Longtao Zheng",
+              "Yuze Ma",
+              "Wentao Zhang"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "3a36c2324e2a",
-            "domain": "arxiv.org",
+            "id": "656e4e7ae10b",
+            "domain": "doi.org",
             "n": 1
           },
           {
-            "title": "AnyFlow: Any-Step Video Diffusion Model with On-Policy Flow Map Distillation",
-            "url": "https://arxiv.org/abs/2605.13724v1",
+            "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
+            "url": "https://arxiv.org/abs/2612.02332v1",
             "source": "arxiv",
-            "snippet": "Few-step video generation has been significantly advanced by consistency distillation. However, the performance of consistency-distilled models often degrades as more sampling steps are allocated at test time, limiting their effectiveness for any-step video diffusion. This limita",
-            "published": "2026-05-13",
+            "snippet": "We introduce Lumine 2, an open generalist agent that completes full-length modern AAA games in real time and generalizes across seen and unseen worlds. Operating directly from raw pixels to keyboard and mouse actions, Lumine 2 pairs a 24-second recent history with a multi-minute ",
+            "published": "2026-12-01",
             "authors": [
-              "Yuchao Gu",
-              "Guian Fang",
-              "Yuxin Jiang",
-              "Weijia Mao",
-              "Song Han",
-              "Han Cai"
+              "Weihao Tan",
+              "Zhiyuan Hu",
+              "Bairen Yi",
+              "Longtao Zheng",
+              "Yuze Ma",
+              "Wentao Zhang"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "e1972257a3fa",
+            "id": "ab41102728b1",
             "domain": "arxiv.org",
             "n": 2
           },
           {
-            "title": "Parametric Trajectory Distillation for Few-Step Video Generation",
-            "url": "https://doi.org/10.48550/arxiv.2610.11498",
+            "title": "Lumine: An Open Recipe for Building Generalist Agents in 3D Open Worlds",
+            "url": "https://doi.org/10.48550/arxiv.2511.08892",
             "source": "openalex",
-            "snippet": "Video diffusion and flow models require many sequential evaluations, making generation computationally expensive. Few-step distillation reduces this cost but poses a capacity allocation problem: a student must match the teacher's iterative generation with far less sequential comp",
+            "snippet": "We introduce Lumine, the first open recipe for developing generalist agents capable of completing hours-long complex missions in real time within challenging 3D open-world environments. Lumine adopts a human-like interaction paradigm that unifies perception, reasoning, and action",
+            "published": "2025",
+            "authors": [
+              "Weihao Tan",
+              "Xiangyang Li",
+              "Yunhao Fang",
+              "Heyuan Yao",
+              "Shi Yan",
+              "Hao Luo"
+            ],
+            "extra": {
+              "cited_by": 42,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "1b321c7a147d",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Towards Generalist Game Agents: A Survey of Foundation Models in Virtual Worlds",
+            "url": "https://doi.org/10.48550/arxiv.2605.09965",
+            "source": "openalex",
+            "snippet": "The real world unfolds along a single set of physics laws, yet human intelligence demonstrates a remarkable capacity to generalize experiences from this singular physical existence into a multiverse of games, each governed by entirely different rules, aesthetics, physics, and obj",
             "published": "2026",
             "authors": [
-              "Lan Feng",
-              "Péter Karkus",
-              "Maximilian Igl",
-              "Julius Berner",
-              "Yuxiao Chen",
-              "Shuhan Tan"
+              "Kuan Zhang",
+              "Dongchen Liu",
+              "Qiyue Zhao",
+              "Tianyu Xin",
+              "Yue Su",
+              "Haisheng Wang"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "Transactions on machine learning research",
+              "license": "CC0 metadata"
+            },
+            "id": "373865921bb9",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent",
+            "url": "https://doi.org/10.48550/arxiv.2611.36517",
+            "source": "openalex",
+            "snippet": "Frontier AAA games provide a challenging testbed for artificial general intelligence (AGI), requiring agents to master diverse skills, interact with dynamic environments in real time, and pursue complex objectives over extended temporal horizons. While recent game agents have dem",
+            "published": "2026",
+            "authors": [
+              "Jiahao Lu",
+              "Shicheng Fang",
+              "Jiajun Chen",
+              "Chuanyuan Tan",
+              "Chunbiao Feng",
+              "JingJing Gong"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "c21536782f09",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "GTAGym: AAA Game Tasks Environment for Evaluation and Reinforcement Learning",
+            "url": "https://doi.org/10.48550/arxiv.2611.13028",
+            "source": "openalex",
+            "snippet": "AAA games offer a rich testbed for evaluating agent perception, reasoning, and control. However, evaluating whether agents can complete tasks in AAA games is challenging and often human-annotated because task outcomes are often difficult to verify automatically, let alone applyin",
+            "published": "2026",
+            "authors": [
+              "Jiajun Chen",
+              "Shicheng Fang",
+              "Jiahao Lu",
+              "Yuxin Wang",
+              "Xipeng Qiu"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "e6362de8eba2",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "GameDojo: Benchmarking Real-Time Interactive Agents in Video Games",
+            "url": "https://doi.org/10.48550/arxiv.2611.30771",
+            "source": "openalex",
+            "snippet": "Interactive intelligence requires agents to act on observations and adapt to the consequences of actions. Studying these abilities calls for diverse, challenging tasks under controlled conditions. We introduce GameDojo, a controllable interactive gameplay benchmark of 120 boss en",
+            "published": "2026",
+            "authors": [
+              "Kuan Zhang",
+              "Zhihao Yang",
+              "Yukun Chen",
+              "Xingyilang Yin",
+              "Mingyu Ouyang",
+              "Yue Su"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "57c79a3c6a01",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Research on World Models Is Not Merely Injecting World Knowledge into Specific Tasks",
+            "url": "https://doi.org/10.48550/arxiv.2602.01630",
+            "source": "openalex",
+            "snippet": "World models have emerged as a critical frontier in AI research, aiming to enhance large models by infusing them with physical dynamics and world knowledge. The core objective is to enable agents to understand, predict, and interact with complex environments. However, current res",
+            "published": "2026",
+            "authors": [
+              "Bohan Zeng",
+              "Kaixin Zhu",
+              "D. M. Hua",
+              "Bozhou Li",
+              "Chengzhuo Tong",
+              "Yuran Wang"
             ],
             "extra": {
               "cited_by": 5,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "996af36b11e5",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "CoDMD: Copula-aware Distribution Matching Distillation for Fast Video Generation",
-            "url": "https://arxiv.org/abs/2606.21982v1",
-            "source": "arxiv",
-            "snippet": "Few-step distillation for video diffusion models has attracted significant attention, driven by the urgent demand for efficient deployment in real-world scenarios. However, Distribution Matching Distillation (DMD), a leading paradigm, tends to degrade under limited NFE budgets, m",
-            "published": "2026-06-20",
-            "authors": [
-              "Wenhu Zhang",
-              "Kun Cheng",
-              "Changyuan Wang",
-              "Shiyao Li",
-              "Yuechen Zhang",
-              "Wenbo Li"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "d66a38128114",
-            "domain": "arxiv.org",
-            "n": 4
-          },
-          {
-            "title": "MagicDistillation: Weak-to-Strong Video Distillation for Large-Scale Few-Step Synthesis",
-            "url": "https://arxiv.org/abs/2503.13319v2",
-            "source": "arxiv",
-            "snippet": "Recently, open-source video diffusion models (VDMs), such as WanX, Magic141 and HunyuanVideo, have been scaled to over 10 billion parameters. These large-scale VDMs have demonstrated significant improvements over smaller-scale VDMs across multiple dimensions, including enhanced v",
-            "published": "2025-03-17",
-            "authors": [
-              "Shitong Shao",
-              "Hongwei Yi",
-              "Hanzhong Guo",
-              "Tian Ye",
-              "Daquan Zhou",
-              "Michael Lingelbach"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "1d44b40baf1b",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "Simplifying and Improving On-Policy Distillation for Few-Step Diffusion",
-            "url": "https://doi.org/10.48550/arxiv.2610.18472",
-            "source": "openalex",
-            "snippet": "Few-step distillation reduces the sampling cost of diffusion and flow models, but existing approaches often require auxiliary score models or specialized architectures. We show that simple on-policy velocity regression already provides a strong foundation for 4-NFE generation. To",
-            "published": "2026",
-            "authors": [
-              "Jiawei Zhang",
-              "Ziyu Wan",
-              "Nanye Ma",
-              "Long Zhao",
-              "Dong Chen",
-              "Hongyu Liu"
-            ],
-            "extra": {
-              "cited_by": 6,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "8aa22a0f889e",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "TSD: Few-Step Video Diffusion with Temporal Subspace Distillation",
-            "url": "https://doi.org/10.48550/arxiv.2611.39940",
-            "source": "openalex",
-            "snippet": "Reliable video generation is central to interactive applications and digital content creation. Although distribution matching distillation (DMD) enables few-step video generation, balancing visual fidelity with coherent motion remains challenging during prolonged training, and te",
-            "published": "2026",
-            "authors": [
-              "Ziyi Yang",
-              "Yi-Hua Huang",
-              "Chirui Chang",
-              "Xiaojuan Qi",
-              "Guandao Yang"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "47f303bb1c53",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Causal-rCM: A Unified Teacher-Forcing and Self-Forcing Open Recipe for Autoregressive Diffusion Distillation in Streaming Video Generation and Interactive World Models",
-            "url": "https://doi.org/10.48550/arxiv.2606.25473",
-            "source": "openalex",
-            "snippet": "Autoregressive video diffusion with causal diffusion transformers has emerged as a major paradigm for real-time streaming video generation and action-conditioned interactive world models. In this work, we extend rCM, an advanced diffusion distillation framework, to autoregressive",
-            "published": "2026",
-            "authors": [
-              "Kaiwen Zheng",
-              "Guande He",
-              "Min Zhao",
-              "Jintao Zhang",
-              "Huayu Chen",
-              "Jianfei Chen"
-            ],
-            "extra": {
-              "cited_by": 53,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "14b73c6ab030",
+            "id": "fa0182bcb8be",
             "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.532411135000018,
-          "search": 0.3442364470000143,
-          "rank": 1.6802420309999775,
+          "plan": 0.5749534469999844,
+          "search": 0.3141455680000149,
+          "rank": 0.9969806230000131,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.556964423000011,
-          "total": 6.220309082000028
+          "retrieve": 1.886168123999994,
+          "total": 4.589326770000014
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
-      "upvotes": 28,
-      "context": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints and raise false ala",
-      "link": "https://huggingface.co/papers/2612.06137",
-      "question": "What does the new AI research paper \"Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 28 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "Signals Not Verdicts AI paper proposal",
-          "Stateful Runtime Protection tool-using agents",
-          "Signals Not Verdicts paper significance"
-        ],
-        "answer": "PrismGuard proposes a runtime protection framework for tool-using agents that replaces monolithic verdicts with structured risk signals [1]. It uses a State Tracker to maintain two verdict-free fields—Task Intent and Execution Environment—and a question-conditioned Signal Guard that scores legal answer options in parallel with zero decoded tokens [1]. Deterministic rules combine these signals, allowing operators to tune blocking strictness or append questions for unseen domains without retraining [1]. This matters because existing monitors couple context handling with verdict generation, causing false alarms from truncated transcripts or hardcoded blocking policies during slow autoregressive decoding [1].\n\nAcross four offline action-safety benchmarks, PrismGuard achieves up to 91.02% F1 and outperforms baselines by up to 10.60 F1 points on multi-step STAC attacks [1]. Generative state compression reduces false-positive rates by up to 22.95 percentage points over fixed truncation [1]. On unseen contextual privacy risks (PrivacyLens), appending three questions to a frozen TS-Bench Guard yields 75.13% F1 at 10.73% FPR, outperforming prompt-adapted baselines by 3.89 to 49.75 F1 points with 57.63 points lower FPR than persistent security memory [1]. In closed-loop deployments with host replanning, the same frozen Guard cuts Qwen3.6 attack success from 36.58% to 8.26% on AgentDojo and from 36.36% to 15.19% on AgentDyn, retaining 89.41% benign utility at 138.7 ms mean Guard wait time—5.2x to 115x faster than baselines [1].",
-        "followups": [
-          "What are the two verdict-free fields?",
-          "How does Signal Guard work?",
-          "What are the benchmarks used?"
-        ],
-        "sources": [
-          {
-            "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
-            "url": "https://arxiv.org/abs/2612.06137v1",
-            "source": "arxiv",
-            "snippet": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints and raise false alarms, while slow autoregressive decoding hardcodes one blocki",
-            "published": "2026-12-03",
-            "authors": [
-              "Tiancheng Zhu",
-              "Mingjie Chen",
-              "Mingxue Zhang",
-              "Tian Gao",
-              "Rui Yang",
-              "Yuxuan Xi"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "c5dfaa4b3eb5",
-            "domain": "arxiv.org",
-            "n": 1
-          },
-          {
-            "title": "SafeAgent: A Runtime Protection Architecture for Agentic Systems",
-            "url": "https://doi.org/10.48550/arxiv.2604.17562",
-            "source": "openalex",
-            "snippet": "Large language model (LLM) agents are vulnerable to prompt-injection attacks that propagate through multi-step workflows, tool interactions, and persistent context, making input-output filtering alone insufficient for reliable protection. This paper presents SafeAgent, a runtime ",
-            "published": "2026",
-            "authors": [
-              "Hailin Liu",
-              "Eugene Ilyushin",
-              "Jie Ni",
-              "Min Zhu"
-            ],
-            "extra": {
-              "cited_by": 15,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "084f32db6265",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Stateful Governance for Concurrent Agentic Systems",
-            "url": "https://doi.org/10.48550/arxiv.2608.02764",
-            "source": "openalex",
-            "snippet": "AI agents are moving from advisory interfaces into systems that execute consequential operations: issuing refunds, reserving scarce inventory, provisioning cloud resources, and initiating financial transfers. These workflows require governance over effects, not only over model ou",
-            "published": "2026",
-            "authors": [
-              "Yuxiang Peng",
-              "Xiaodi Wu"
-            ],
-            "extra": {
-              "cited_by": 8,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "ff3cdb1e413d",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "From Tool Connection to Execution Control: Benchmarking Security Invariants in MCP-Style Agent Runtimes",
-            "url": "https://arxiv.org/abs/2606.29073v2",
-            "source": "arxiv",
-            "snippet": "Tool-connected agents need execution-time invariants that hold even when a model follows an adversarial instruction. We formulate eight execution-layer invariants (I1-I8) covering structured authority, canonical resource resolution, principal and delegation binding, handle lifecy",
-            "published": "2026-06-27",
-            "authors": [
-              "Ting Liu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "cbb943e17100",
-            "domain": "arxiv.org",
-            "n": 4
-          },
-          {
-            "title": "Runtime Authorization of Self-Generated Subgoals in Long-Horizon Tool-Using AI Agents",
-            "url": "https://arxiv.org/abs/2610.04975v1",
-            "source": "arxiv",
-            "snippet": "Long-horizon tool-using AI agents create subgoals, replan, delegate work, and compose sibling results. Per-tool permission checks cannot establish that a changing goal graph remains within the principal-approved task. We address this authorization gap in a finite structured domai",
-            "published": "2026-10-04",
-            "authors": [
-              "Genliang Zhu",
-              "Chu Wang"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "bd4284334273",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "Metis: Typed Runtime Mediation for Tool-Using Software Agents",
-            "url": "https://doi.org/10.48550/arxiv.2608.25322",
-            "source": "openalex",
-            "snippet": "Software agents connect probabilistic model output to operations that change repositories, processes, networks, and graphical applications. We present Metis, a multi-provider runtime that converts provider streams into typed events before admitted calls reach external effects. It",
-            "published": "2026",
-            "authors": [
-              "Jun Yu"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "6ccfe0b0c3a3",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Runtime Authorization of Self-Generated Subgoals in Long-Horizon Tool-Using AI Agents",
-            "url": "https://doi.org/10.2139/ssrn.7559180",
-            "source": "openalex",
-            "snippet": "Runtime Authorization of Self-Generated Subgoals in Long-Horizon Tool-Using AI Agents",
-            "published": "2026",
-            "authors": [
-              "Genliang Zhu",
-              "Chu Wang"
-            ],
-            "extra": {
-              "cited_by": 4,
-              "venue": "SSRN Electronic Journal",
-              "license": "CC0 metadata"
-            },
-            "id": "969a16ff854c",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "AID-Guard: Stateful Authorization for Delegated Agent Effects",
-            "url": "https://doi.org/10.48550/arxiv.2608.21159",
-            "source": "openalex",
-            "snippet": "Tool-using AI agents turn delegated tasks into provider effects, yet authorization often ends at admission while provider state, delivery, retry, and recovery evolve. A request may change before commit, or response loss may cause a replacement to create a second effect from one a",
-            "published": "2026",
-            "authors": [
-              "Yingzhe Tong",
-              "Leyu Dai",
-              "Songhui Guo"
-            ],
-            "extra": {
-              "cited_by": 16,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "9b5a2954c9bd",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.5224447240000245,
-          "search": 0.24881228499998542,
-          "rank": 0.814473970999984,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 1.5857932880000476,
-          "total": 6.691190463000055
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 8,
+        "sentences": 4,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1007,7 +818,7 @@
       "kind": "github",
       "topic": "mxhm11cr/WSM",
       "context": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
-      "stars": 2995,
+      "stars": 3069,
       "language": "C++",
       "created": "2026-12-02",
       "link": "https://github.com/mxhm11cr/WSM",
@@ -1015,7 +826,7 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 2,995 GitHub stars since 2026-12-02 · C++",
+      "signal": "★ 3,069 GitHub stars since 2026-12-02 · C++",
       "result": {
         "question": "What is the new open-source project WSM (Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.), and why is it getting attention?",
         "focus": "all",
@@ -1023,13 +834,13 @@
         "queries": [
           "WSM open-source project",
           "Run macOS on Windows WSM",
-          "Why is WSM getting attention"
+          "why is WSM getting attention"
         ],
-        "answer": "WSM is an open-source project that enables running macOS applications on a Windows desktop, gaining attention for its ability to integrate macOS app windows into the Windows environment through a background runtime. According to the Hacker News submission [1], the project allows users to run macOS applications directly on Windows, with the description noting a \"background runtime and integrated app windows.\" This functionality addresses a long-standing demand among developers and enthusiasts who wish to access macOS-exclusive software without switching operating systems. The project's open-source nature on GitHub facilitates community contributions and troubleshooting, further driving its visibility. While the search results do not detail the specific technical implementation or performance metrics, the concept of cross-platform macOS application execution is notable in the current software landscape. The attention WSM receives likely stems from its practical utility and the growing interest in flexible development environments.",
+        "answer": "WSM is an open-source project that allows running macOS applications on a Windows desktop, gaining attention for enabling cross-platform access to macOS software without requiring a Hackintosh setup. It provides a background runtime and integrated app windows, making macOS apps feel native on Windows [1].\n\nThe project's appeal stems from the demand for macOS applications on Windows, a niche traditionally served by virtual machines or Hackintoshes. By offering a lighter-weight alternative, WSM attracts developers and enthusiasts seeking to run specific macOS tools or games on their existing Windows hardware [1].\n\nWhile the search results do not detail the technical implementation or performance benchmarks of WSM, the initiative fits into a broader trend of open-source tools bridging platform gaps. Its recent appearance on Hacker News indicates active community interest and potential for rapid development [1].\n\n[1]",
         "followups": [
-          "How does the background runtime work?",
-          "Where can I find the GitHub repo?",
-          "What are its performance limits?"
+          "How does WSM avoid Hackintosh issues?",
+          "What are some popular macOS apps it supports?",
+          "Where can I find the WSM project?"
         ],
         "sources": [
           {
@@ -1185,20 +996,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.47759121600000753,
-          "search": 0.4475911420000216,
-          "rank": 4.6462803419999545,
+          "plan": 1.20263942400004,
+          "search": 0.37307943799999066,
+          "rank": 1.1155327019999959,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.571566073999975,
-          "total": 30.16986230499998
+          "retrieve": 2.6913553069999807,
+          "total": 5.802024678000009
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.2,
+        "sentences": 6,
+        "citation_coverage": 0.5,
         "citation_validity": 1.0,
         "faithfulness": 0.0
       }
@@ -1222,11 +1033,11 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][2]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [1]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple who uncover a statewide conspiracy after a botched score and become fugitives [1][4]. Set in the fictional US state of Leonida (based on Florida) and its Miami-inspired Vice City, the game parodies Floridian and 2020s American culture [1]. Lucia is the series' first non-optional playable female protagonist and was designed to mirror characters like Niko Bellic and Arthur Morgan [4][5]. The game's development began in 2014, with principal production starting after the 2018 launch of Red Dead Redemption 2, and Rockstar's global teams had more than doubled since then [1]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, featuring 27 minutes of gameplay footage [2].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. It is set in the fictional US state of Leonida, based on Florida, and features Miami-inspired Vice City [1]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple forced to flee after a botched score uncovers a statewide conspiracy [1][4]. Lucia is the first non-optional playable female protagonist in the series, designed as an independent, stoic fighter mirroring characters like Niko Bellic and Arthur Morgan [4][5]. The game's development began in 2014, with principal production starting after Red Dead Redemption 2's 2018 launch; Rockstar's teams had more than doubled in size by then [1]. The promotional trailer \"An Extended Look\" premiered on Netflix and YouTube in August 2026, receiving praise for visuals but criticism regarding Jason's characterisation [2]. The series itself, created by Scottish programmers David Jones and Mike Dailly at DMA Design (now Rockstar North), focuses on open-world gameplay involving driving, shooting, and side activities across fictional locales modelled after real cities [3].",
         "followups": [
-          "When is GTA VI expected to release?",
-          "Where is Leonida based on?",
-          "Who are the protagonists?"
+          "When is it expected to release?",
+          "Where can I find more details?",
+          "Who are the protagonists again?"
         ],
         "sources": [
           {
@@ -1360,13 +1171,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3688343520000217,
-          "search": 0.38815378700002157,
-          "rank": 4.0353207169999905,
+          "plan": 0.34015192099997194,
+          "search": 0.37049732299999505,
+          "rank": 0.41074753500004135,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.792349872999978,
-          "total": 7.666092308999964
+          "retrieve": 1.1214355010000077,
+          "total": 6.2699520590000475
         },
         "nvidia": true,
         "llm_error": ""
@@ -1381,30 +1192,48 @@
     {
       "kind": "hackernews",
       "topic": "Rex is now available to everyone",
-      "points": 1003,
-      "comments": 350,
+      "points": 1047,
+      "comments": 366,
       "link": "https://www.superlogical.com/updates/rex-available-to-everyone",
       "discussion": "https://news.ycombinator.com/item?id=50749139",
       "question": "Rex is now available to everyone — what is this about and why does it matter?",
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "▲ 1,003 points on Hacker News · 350 comments",
+      "signal": "▲ 1,047 points on Hacker News · 366 comments",
       "result": {
         "question": "Rex is now available to everyone — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "what is Rex available to everyone",
-          "why does Rex matter"
+          "significance of Rex availability"
         ],
-        "answer": "The search results do not contain information about a product or service called \"Rex\" being \"available to everyone.\" The results cover diverse topics such as a post-trained cybersecurity model (result [1]), political and corporate figures (results [2], [7]), a NASA mission (result [3]), a TV series (result [4]), academic papers about T. rex (result [5]), architectural history (result [6]), and a Toy Story character (result [8]). No source explains what \"Rex is now available to everyone\" refers to or why it might matter.",
+        "answer": "Rex is a name used across diverse fields, from paleontology to administrative law and AI tools. The search results show \"Rex\" appears in contexts ranging from dinosaur fossils and administrative adjudication to a 2012 animated short and cybersecurity post-training. Below is a summary organized by topic.\n\n### T. rex in Paleontology and Popular Culture\n- **T. rex fossils** are described as \"disruptive objects\" that influence human actions, often inspiring extreme desire and leading to disputes, lawsuits, or crime [5].\n- **Partysaurus Rex** is a 2012 American animated short film from the Toy Story Toons trilogy, depicting Rex befriending bath toys [7].\n\n### Administrative and Legal Context\n- **Adjudicasaurus Rex** is a proposed theme for reforming Social Security Disability Insurance and Supplemental Security Income hearings processes, criticized as an antiquated \"dinosaur\" system [4].\n- **Lex Rex or Rex Lex?** examines competing conceptions of the rule of law in Singapore, questioning whether law or government commands authority [6].\n\n### AI and Cybersecurity\n- A **post-trained model for penetration testing** was demonstrated via CLI, capable of security scans and active adversarial testing on live systems in sandboxed environments [2]. It was trained on a decade of capture-the-flag contests and is currently gated for responsible SMEs/mid-market companies [2].\n- **T-REX (Table -- Refute or Entail eXplainer)** is an interactive tool for verifying textual claims against multimodal, multilingual tables using instruction-tuned LLMs, designed for non-expert access [1].\n- **T-REX (Mixture-of-Rank-One-Experts)** is a framework for multi-task LLM finetuning that achieves up to 1.78% mean accuracy improvement with 30%-40% fewer trainable parameters compared to LoRA-based methods [3].\n\n### Comparison of T-REX Systems\n\n| Aspect | T-REX: Table Verification [1] | T-REX: MoE Finetuning [3] |\n|---|---|---|\n| Purpose | Claim verification over tables | LLM multitask finetuning |\n| Key Feature | Interactive, multimodal/multilingual | Rank-1 experts, semantic-aware routing |\n| Benefit | Non-expert access to fact-checking | Up to 1.78% accuracy gain, 30-40% fewer parameters |\n\nRex-related topics span from fossil studies and legal reform to AI-powered verification and cybersecurity tools, with no single unifying definition beyond the name's usage across disciplines.\n\n[1][3][4][5][6][7]",
         "followups": [
-          "Tell me more about Show HN: We post-trained a model that pen tests instead of refusing",
-          "Tell me more about Rex Tillerson",
-          "What are the latest developments on Rex is now available to everyone — what is this about and why does it matter?"
+          "Which field are you most interested in?",
+          "Can you elaborate on the AI tool?",
+          "What is the legal context for Rex?"
         ],
         "sources": [
+          {
+            "title": "T-REX: Table -- Refute or Entail eXplainer",
+            "url": "https://arxiv.org/abs/2508.14055v1",
+            "source": "arxiv",
+            "snippet": "Verifying textual claims against structured tabular data is a critical yet challenging task in Natural Language Processing with broad real-world impact. While recent advances in Large Language Models (LLMs) have enabled significant progress in table fact-checking, current solutio",
+            "published": "2025-08-08",
+            "authors": [
+              "Tim Luka Horstmann",
+              "Baptiste Geisenberger",
+              "Mehwish Alam"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "1d705cb0efc8",
+            "domain": "arxiv.org",
+            "n": 1
+          },
           {
             "title": "Show HN: We post-trained a model that pen tests instead of refusing",
             "url": "https://www.argusred.com/cli",
@@ -1421,54 +1250,45 @@
             },
             "id": "bbeeb24193a0",
             "domain": "argusred.com",
-            "n": 1
-          },
-          {
-            "title": "Rex Tillerson",
-            "url": "https://en.wikipedia.org/wiki/Rex_Tillerson",
-            "source": "wikipedia",
-            "snippet": "Rex Wayne Tillerson (born March 23, 1952) is an American energy executive and former diplomat who served as the 69th United States secretary of state from 2017 to 2018 in the first administration of Donald Trump. From 2006 to 2016, he was chairman and chief executive officer (CEO",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q331401"
-            },
-            "id": "1841eefcfa06",
-            "domain": "en.wikipedia.org",
             "n": 2
           },
           {
-            "title": "OSIRIS-REx",
-            "url": "https://en.wikipedia.org/wiki/OSIRIS-REx",
-            "source": "wikipedia",
-            "snippet": "OSIRIS-REx was a NASA asteroid-study and sample-return mission that visited and collected samples from 101955 Bennu, a carbonaceous near-Earth asteroid. The material, returned in September 2023, is expected to enable scientists to learn more about the formation and evolution of t",
-            "published": null,
-            "authors": [],
+            "title": "T-REX: Mixture-of-Rank-One-Experts with Semantic-aware Intuition for Multi-task Large Language Model Finetuning",
+            "url": "https://arxiv.org/abs/2404.08985v2",
+            "source": "arxiv",
+            "snippet": "Large language models (LLMs) encounter significant adaptation challenges in diverse multitask finetuning. Mixture-of-experts (MoE) provides a promising solution with a dynamic architecture, enabling effective task decoupling. However, scaling up the number of MoE experts incurs s",
+            "published": "2024-04-13",
+            "authors": [
+              "Rongyu Zhang",
+              "Yijiang Liu",
+              "Huanrui Yang",
+              "Shenli Zheng",
+              "Dan Wang",
+              "Yuan Du"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q604428"
+              "license": "arXiv"
             },
-            "id": "e202758e2cd6",
-            "domain": "en.wikipedia.org",
+            "id": "ed2b861c8eea",
+            "domain": "arxiv.org",
             "n": 3
           },
           {
-            "title": "Hudson & Rex",
-            "url": "https://en.wikipedia.org/wiki/Hudson_%26_Rex",
-            "source": "wikipedia",
-            "snippet": "Hudson & Rex is a Canadian police procedural television series based on the Austrian–Italian drama Kommissar Rex. Played by John Reardon, Detective Charlie Hudson is a policeman in the Major Crimes Division of the St. John's Police Department in Newfoundland. Played by Diesel vom",
-            "published": null,
-            "authors": [],
+            "title": "Adjudicasaurus Rex",
+            "url": "https://digitalcommons.pepperdine.edu/naalj/vol36/iss1/1",
+            "source": "openalex",
+            "snippet": "This article proposes a simple theme. While many issues plague the Social Security Disability Insurance and Supplemental Security Income programs, only reform of the hearings and appeals process can solve the decades-long (and growing) hearings backlog. Only then, can the remaini",
+            "published": "2016",
+            "authors": [
+              "Jeffrey S. Wolfe"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q60748235"
+              "cited_by": 0,
+              "venue": "Pepperdine Digital Commons (Pepperdine University)",
+              "license": "CC0 metadata"
             },
-            "id": "e3dc30c9713b",
-            "domain": "en.wikipedia.org",
+            "id": "87166faf4058",
+            "domain": "digitalcommons.pepperdine.edu",
             "n": 4
           },
           {
@@ -1509,22 +1329,6 @@
             "n": 6
           },
           {
-            "title": "Rex Reed",
-            "url": "https://en.wikipedia.org/wiki/Rex_Reed",
-            "source": "wikipedia",
-            "snippet": "Rex Taylor Reed (October 2, 1938 – May 12, 2026) was an American film critic, journalist, actor and media personality. Raised throughout the American South and educated at Louisiana State University, Reed moved to New York City in the early 1960s to begin his career, writing abou",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q2352005"
-            },
-            "id": "4d463fc1dc1e",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
             "title": "Partysaurus Rex",
             "url": "https://en.wikipedia.org/wiki/Partysaurus_Rex",
             "source": "wikipedia",
@@ -1538,27 +1342,45 @@
             },
             "id": "588bf016849e",
             "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Lex Rex or Rex Lex ? Competing Conceptions of the Rule of Law in Singapore",
+            "url": "https://doi.org/10.5070/p8201022155",
+            "source": "openalex",
+            "snippet": "If the government had failed to establish the basics for political stability and social cohesion, the Rule of Law would have become an empty slogan in a broken-backed Singapore. But we have succeeded, and the Rule of Law today in Singapore is no clich6.",
+            "published": "2002",
+            "authors": [
+              "Li-ann Thio"
+            ],
+            "extra": {
+              "cited_by": 40,
+              "venue": "UCLA Pacific Basin Law Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "dca1a3321e1c",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.33649084500001436,
-          "search": 0.34724430900001835,
-          "rank": 1.595382820999987,
+          "plan": 0.38899974500000667,
+          "search": 0.6030929199999946,
+          "rank": 0.8736494970000024,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.279203437000035,
-          "total": 4.019795559000045
+          "retrieve": 1.8658359080000082,
+          "total": 7.179665589000024
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.6666666666666666,
+        "sentences": 19,
+        "citation_coverage": 0.47368421052631576,
         "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 0.8888888888888888
       }
     }
   ]
