@@ -5,404 +5,202 @@
   "items": [
     {
       "kind": "hackernews",
-      "topic": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-      "points": 735,
-      "comments": 524,
-      "link": "https://an.dywa.ng/ecc.html",
-      "discussion": "https://news.ycombinator.com/item?id=50762585",
-      "question": "Did AI rediscover a cryptographic attack NSA had known since 2015? — what is this about and why does it matter?",
+      "topic": "Your Attention Costs $100k",
+      "points": 880,
+      "comments": 399,
+      "link": "https://tornikeo.com/your-attention-costs-100k/",
+      "discussion": "https://news.ycombinator.com/item?id=50772169",
+      "question": "Your Attention Costs $100k — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 735 points on Hacker News · 524 comments",
+      "signal": "▲ 880 points on Hacker News · 399 comments",
       "result": {
-        "question": "Did AI rediscover a cryptographic attack NSA had known since 2015? — what is this about and why does it matter?",
+        "question": "Your Attention Costs $100k — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "AI rediscover cryptographic attack NSA 2015",
-          "NSA known cryptographic attack 2015",
-          "significance of AI cryptographic attack"
+          "Attention costs $100k meaning",
+          "why does attention cost matter"
         ],
-        "answer": "The question refers to a recent Hacker News story claiming that AI rediscovered a cryptographic attack that the NSA had known since 2015 [1]. The story links to an article at an.dywa.ng/ecc.html, which likely discusses how a modern AI system independently found a cryptanalytic technique that the intelligence agency had kept secret for a decade. This matters because it highlights the accelerating pace of AI-driven cryptanalysis and the difficulty of keeping security vulnerabilities classified in the age of powerful language models.\n\nThe broader context comes from a 2026 OpenAlex paper on post-AI cryptography [2], which formalizes the \"cryptanalytic discovery gap\"—the difference between the best known attack and the best possible one. The paper notes that in 2026, frontier language models led to the withdrawal of a lattice signature candidate from the NIST process, improved an attack on seven-round AES-128, and produced quasi-polynomial quantum algorithms for small-rank module lattices [2]. While none of these individually threaten deployed standards, together they show that security parameters are calibrated against the best known attacks while the rate at which better attacks are found is no longer constant [2]. This paradigm shift means cryptographic systems must now account for AI-augmented adversaries who can discover, optimize, and operationalize cryptanalytic methods at unprecedented speeds [2].\n\nThe implications are significant: the confidence premium—the protection owed only to attacks not yet found—is eroded whenever a discovery mechanism is complete in the limit [2]. The discovery-aware security level states in bits what holds over a protection horizon when AI may speed up discovery, enlarge individual improvements, or open new lines of attack [2]. For practitioners, this means cryptographic parameters must be reevaluated not just against current best attacks, but with margin for AI-accelerated future discoveries. The field is moving toward \"Post-AI Cryptography,\" a research paradigm for the design, evaluation, and lifecycle management of cryptographic systems under adversaries that use AI [2].\n\n[[1][2]]",
+        "answer": "The phrase \"Your Attention Costs $100k\" appears to reference the computational and operational costs of deploying advanced AI models that process ultra-long sequences or require significant human attention. Based on the search results, this likely connects to the high resource demands of long-context modeling and the economic implications of attention in AI systems.\n\nHere is a breakdown of the relevant concepts from the provided results:\n\n**Attention Economy and AI Systems**\n- The attention economy treats human attention as a scarce commodity maximized by advertising-driven companies [1].\n- In AI, attention mechanisms determine how models process information, with computational costs scaling significantly for long contexts [8].\n\n**Long-Context Modeling Costs**\n- SequenceO1 framework processes 100K-scale user histories in recommendation systems, demonstrating the feasibility of ultra-long sequence modeling [5].\n- Transformer-based world models can operate effectively with 100k interactions, showing sample efficiency in reinforcement learning [6].\n- MoBA (Mixture of Block Attention) enables efficient long-context processing for LLMs by transitioning between full and sparse attention [8].\n\n**Prioritization and Resource Allocation**\n- Machine learning systems often fail at prioritization problems, optimizing for accuracy rather than useful ranking [4].\n- The top of ranked lists matters far more than global accuracy, affecting decision-making in resource-constrained settings [4].\n\n**Human Attention in Evaluation**\n- Human A/B votes in robot arena testing are costly, with each vote requiring a robot session and person's attention [3].\n- Cheap video-language models can approximate human judgment but with varying accuracy rates [3].\n\nThe \"$100k\" figure likely represents either the computational budget for training long-context models, the cost of human evaluation sessions, or the economic value of attention in AI-driven systems. The results show that efficient attention mechanisms and caching strategies are essential for making ultra-long sequence modeling practical at scale [5].",
         "followups": [
-          "What is the specific attack?",
-          "Why was it secret?",
-          "What are the risks now?"
+          "What are long-context modeling costs?",
+          "How does AI attention work?",
+          "What is SequenceO1?"
         ],
         "sources": [
           {
-            "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-            "url": "https://an.dywa.ng/ecc.html",
-            "source": "hackernews",
-            "snippet": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-            "published": "2026-12-04",
-            "authors": [
-              "cbeuw"
-            ],
+            "title": "Attention economy",
+            "url": "https://en.wikipedia.org/wiki/Attention_economy",
+            "source": "wikipedia",
+            "snippet": "The attention economy refers to the incentives of advertising-driven companies, in particular, to maximize the time and attention their users give to their product. Attention economics is an approach to the management of information that treats human attention as a scarce commodi",
+            "published": null,
+            "authors": [],
             "extra": {
-              "points": 738,
-              "comments": 524,
-              "discussion": "https://news.ycombinator.com/item?id=50762585"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q295287"
             },
-            "id": "28b623dd60bf",
-            "domain": "an.dywa.ng",
+            "id": "4f2ccd3f16a8",
+            "domain": "en.wikipedia.org",
             "n": 1
           },
           {
-            "title": "Post-AI Cryptography: Is Cryptographic Security Ready for AI-Driven Cryptanalysis?",
-            "url": "https://doi.org/10.48550/arxiv.2612.00760",
-            "source": "openalex",
-            "snippet": "Advances in artificial intelligence affect both the cost of cryptanalytic attacks and the process of discovering them. In 2026, research with frontier language models led to the withdrawal of a lattice signature candidate from the NIST process, improved an attack on seven-round A",
-            "published": "2026",
+            "title": "Show HN: A fair Product Hunt alternative",
+            "url": "https://simplelister.com/",
+            "source": "hackernews",
+            "snippet": "Over the past few weeks, I’ve been developing Simple Lister, a platform built to support indie product creators and give them a fair shot. If you’ve launched on Product Hunt recently, you might have noticed that only featured products get the spotlight, while others struggle for ",
+            "published": "2024-10-16",
             "authors": [
-              "Ali Mohammadi Ruzbahani",
-              "Abbas Yazdinejad",
-              "Hadis Karimipour"
+              "denizhdzh"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "points": 160,
+              "comments": 66,
+              "discussion": "https://news.ycombinator.com/item?id=41860810"
             },
-            "id": "0bb223963450",
-            "domain": "doi.org",
+            "id": "9696441bf6a3",
+            "domain": "simplelister.com",
             "n": 2
           },
           {
-            "title": "AI-Driven Detection of Adversarial Attacks in Post- Quantum Cryptographic Systems",
-            "url": "https://doi.org/10.21275/sr25302093317",
-            "source": "openalex",
-            "snippet": "The rise of quantum computing threatens traditional cryptographic systems, necessitating the development of post - quantum cryptographic (PQC) algorithms. However, these algorithms remain susceptible to adversarial attacks, including chosen ciphertext attacks (CCA), side - channe",
-            "published": "2025",
-            "authors": [
-              "Omkar Reddy Polu"
-            ],
-            "extra": {
-              "cited_by": 2,
-              "venue": "International Journal of Science and Research (IJSR)",
-              "license": "CC0 metadata"
-            },
-            "id": "5dbab20064cd",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "AI-Driven Detection of Adversarial Attacks in Post-Quantum Cryptographic Systems",
-            "url": "https://doi.org/10.53469/jrse.2026.08(03).23",
-            "source": "openalex",
-            "snippet": "The rise of quantum computing threatens traditional cryptographic systems, necessitating the development of post - quantum cryptographic (PQC) algorithms. However, these algorithms remain susceptible to adversarial attacks, including chosen ciphertext attacks (CCA), side - channe",
-            "published": "2026",
-            "authors": [
-              "Rajendraprasad Chittimalla"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Journal of Research in Science and Engineering",
-              "license": "CC0 metadata"
-            },
-            "id": "90ffdf2335eb",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Secure Hash Algorithms",
-            "url": "https://en.wikipedia.org/wiki/Secure_Hash_Algorithms",
-            "source": "wikipedia",
-            "snippet": "The Secure Hash Algorithms are a family of cryptographic hash functions published by the National Institute of Standards and Technology (NIST) as a U.S. Federal Information Processing Standard (FIPS), including: SHA-0: A retronym applied to the original version of the 160-bit has",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q387688"
-            },
-            "id": "29d65f91c1e0",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Padding oracle attack",
-            "url": "https://en.wikipedia.org/wiki/Padding_oracle_attack",
-            "source": "wikipedia",
-            "snippet": "In cryptography, a padding oracle attack is an attack which uses the padding validation of a cryptographic message to decrypt the ciphertext. In cryptography, variable-length plaintext messages often have to be padded (expanded) to be compatible with the underlying cryptographic ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q7123320"
-            },
-            "id": "d44b5b095dfa",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "AI-Driven Attack Detection and Cryptographic Privacy Protection for Cyber-Resilient Industrial Control Systems",
-            "url": "https://doi.org/10.3390/iot6030056",
-            "source": "openalex",
-            "snippet": "Industrial control systems (ICS) are increasingly vulnerable to evolving cyber threats due to the convergence of operational and information technologies. This research presents a robust cybersecurity framework that integrates machine learning-based anomaly detection with advance",
-            "published": "2025",
-            "authors": [
-              "Archana Pallakonda",
-              "Kabilan Kaliyannan",
-              "Rahul Loganathan Sumathi",
-              "Rayappa David Amar Raj",
-              "Rama Muni Reddy Yanamala",
-              "Christian Napoli"
-            ],
-            "extra": {
-              "cited_by": 27,
-              "venue": "IoT",
-              "license": "CC0 metadata"
-            },
-            "id": "18e75316701f",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Reversible Logic to Cryptographic Hardware: A New Paradigm",
-            "url": "https://arxiv.org/abs/cs/0610089v1",
+            "title": "Judging the Robot Arena: Cheap Video-Language Models versus Human A/B Votes",
+            "url": "https://arxiv.org/abs/2612.02846v1",
             "source": "arxiv",
-            "snippet": "Differential Power Analysis (DPA) presents a major challenge to mathematically-secure cryptographic protocols. Attackers can break the encryption by measuring the energy consumed in the working digital circuit. To prevent this type of attack, this paper proposes the use of revers",
-            "published": "2006-10-14",
+            "snippet": "Crowd-sourced real-robot arenas rank generalist policies from human A/B votes, but each vote costs a robot session and a person's attention. We ask whether off-the-shelf video-language models (VLMs) can cast those votes, a hard test of fine-grained, multi-view robot video underst",
+            "published": "2026-12-01",
             "authors": [
-              "Himanshu Thapliyal",
-              "Mark Zwolinski"
+              "Soovadeep Bakshi",
+              "Apurba Bose"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "296207736b26",
+            "id": "312bbea520d0",
             "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Why machine learning fails at prioritization problems",
+            "url": "https://news.ycombinator.com/item?id=46521799",
+            "source": "hackernews",
+            "snippet": "Why Machine Learning Fails at Prioritization Problems Machine learning has been enormously successful at perception tasks: vision, speech, translation, classification. But over the last few months, I’ve become convinced it’s the wrong abstraction for a large class of problems tha",
+            "published": "2026-01-07",
+            "authors": [
+              "hunter-seeker"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=46521799"
+            },
+            "id": "b9b9cdabb8ac",
+            "domain": "news.ycombinator.com",
+            "n": 4
+          },
+          {
+            "title": "SequenceO1: End-to-End Ultra-Long (100K) Sequence Modeling in Recommendation with Low-Rank Caching",
+            "url": "https://doi.org/10.1145/3773078.3831864",
+            "source": "openalex",
+            "snippet": "Modern short-video recommenders must exploit ultra-long user histories—which can reach hundreds of thousands or even millions of interactions per user—but are constrained by strict latency and training-throughput budgets. As a result, production systems typically truncate histori",
+            "published": "2026",
+            "authors": [
+              "Lin Guan",
+              "Jia‐Qi Yang",
+              "Zhishan Zhao",
+              "Jiaqi Huang",
+              "Hangyu Wang",
+              "Longbin Li"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "ACM Conference on Recommender Systems (RecSys)",
+              "license": "CC0 metadata"
+            },
+            "id": "587a75efb2e3",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Transformer-based World Models Are Happy With 100k Interactions",
+            "url": "https://doi.org/10.48550/arxiv.2303.07109",
+            "source": "openalex",
+            "snippet": "Deep neural networks have been successful in many reinforcement learning settings. However, compared to human learners they are overly data hungry. To build a sample-efficient world model, we apply a transformer to real-world episodes in an autoregressive manner: not only the com",
+            "published": "2023",
+            "authors": [
+              "Jan Robine",
+              "Marc Höftmann",
+              "Tobias Uelwer",
+              "Stefan Harmeling"
+            ],
+            "extra": {
+              "cited_by": 213,
+              "venue": "International Conference on Learning Representations",
+              "license": "CC0 metadata"
+            },
+            "id": "825553546713",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Becoming a Forest Civilisation",
+            "url": "https://news.ycombinator.com/item?id=47361981",
+            "source": "hackernews",
+            "snippet": "A forest is not one tree. It is many different things growing in the same place, competing, cooperating, dying, regrowing. No single species runs it. It holds together because the diversity itself is the structure. Human civilisations tend toward monocultures. One way of thinking",
+            "published": "2026-03-13",
+            "authors": [
+              "rando77"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47361981"
+            },
+            "id": "250063eba811",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "MoBA: Mixture of Block Attention for Long-Context LLMs",
+            "url": "https://doi.org/10.52202/085713-0602",
+            "source": "openalex",
+            "snippet": "Scaling the effective context length is essential for advancing large language models (LLMs) toward artificial general intelligence (AGI). However, the quadratic increase in computational complexity inherent in traditional attention mechanisms presents a prohibitive overhead. Exi",
+            "published": "2025",
+            "authors": [
+              "Enzhe Lu",
+              "Zhejun Jiang",
+              "Jingyuan Liu",
+              "Yulun Du",
+              "Tao Jiang",
+              "Chao Hong"
+            ],
+            "extra": {
+              "cited_by": 343,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "1ac63531a2d5",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4814956749999624,
-          "search": 0.976362886000004,
-          "rank": 0.21179791399998749,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 1.6697551149999867,
-          "total": 6.583748265999986
+          "plan": 0.43781077700003834,
+          "search": 0.8621545749999768,
+          "rank": 2.405330713000012,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.7054215290000343,
+          "total": 7.181606187999989
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.7272727272727273,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit",
-      "points": 652,
-      "comments": 251,
-      "link": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
-      "discussion": "https://news.ycombinator.com/item?id=50759957",
-      "question": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "security",
-      "category_by": "nvidia",
-      "signal": "▲ 652 points on Hacker News · 251 comments",
-      "result": {
-        "question": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "US banks sending hashed SSNs to X Reddit",
-          "data sharing by US banks with social media",
-          "risks of bank data sharing with Reddit"
-        ],
-        "answer": "Based on the search results, there is no direct evidence linking U.S. banks to sending hashed SSN data to X or Reddit [1]. However, result [2] reveals that gig work platforms extensively collect and share sensitive data—including reversible hashes of worker Social Security Numbers (SSNs)—with 60 third parties. This finding, confirmed by platform mitigation after disclosure, underscores the broader risk of sensitive identifiers being mishandled in digital ecosystems. While the specific bank-to-Reddit scenario is not documented, the gig work study illustrates how SSN hashing practices can expose privacy risks when shared across platforms [2]. The paper emphasizes that such data sharing constitutes a privacy dark pattern, and that independent audits can verify platform responses to these issues [2].",
-        "followups": [
-          "Are there other data sharing risks?",
-          "What is a privacy dark pattern?",
-          "How can I check my bank's practices?"
-        ],
-        "sources": [
-          {
-            "title": "Democratization of Retail Trading: Can Reddit's WallStreetBets Outperform Investment Bank Analysts?",
-            "url": "https://doi.org/10.48550/arxiv.2301.00170",
-            "source": "openalex",
-            "snippet": "The recent hype around Reddit's WallStreetBets (WSB) community has inspired research on its impact on our economy and society. Still, one important question remains: Can WSB's community of anonymous contributors actually provide valuable investment advice and possibly even outper",
-            "published": "2023",
-            "authors": [
-              "Tolga Buz",
-              "Gerard de Melo"
-            ],
-            "extra": {
-              "cited_by": 3,
-              "venue": "RePEc: Research Papers in Economics",
-              "license": "CC0 metadata"
-            },
-            "id": "f6419c9fb2c6",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "Gig Work at What Cost? Exploring Privacy Risks of Gig Work Platform Participation in the U.S.",
-            "url": "https://doi.org/10.56553/popets-2025-0027",
-            "source": "openalex",
-            "snippet": "In recent years, \"gig work\" platforms have gained popularity as a way for individuals to earn money; as of 2021, 16% of Americans have at some point earned money from such platforms. Despite their popularity and their history of unfair data collection practices and worker safety,",
-            "published": "2025",
-            "authors": [
-              "Amogh Pradeep",
-              "Johanna Gunawan",
-              "Álvaro Feal",
-              "Woodrow Hartzog",
-              "David Choffnes"
-            ],
-            "extra": {
-              "cited_by": 13,
-              "venue": "Proceedings on Privacy Enhancing Technologies",
-              "license": "CC0 metadata"
-            },
-            "id": "c3f4fc7b0fe8",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Empowering Financial Education by Banks—Social Media as a Modern Channel",
-            "url": "https://doi.org/10.3390/jrfm14030118",
-            "source": "openalex",
-            "snippet": "Financial literacy is extremely important, both from the perspective of the financial well-being of individuals and the stability of the financial market and the whole economy. The more financially literate a bank’s customers are, the more frequently and consciously they use fina",
-            "published": "2021",
-            "authors": [
-              "Iwa Kuchciak",
-              "Justyna Wiktorowicz"
-            ],
-            "extra": {
-              "cited_by": 77,
-              "venue": "Journal of risk and financial management",
-              "license": "CC0 metadata"
-            },
-            "id": "ff3494e06e63",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Central bank communication and social media: From silence to Twitter",
-            "url": "https://doi.org/10.1111/joes.12550",
-            "source": "openalex",
-            "snippet": "This paper discusses the evolution of central bank communication, focusing on recent efforts by central banks to engage with a wider audience via social media. We document the social media presence of major central banks and discuss how analyzing Twitter content by and about mone",
-            "published": "2023",
-            "authors": [
-              "Donato Masciandaro",
-              "Oana Peia",
-              "Davide Romelli"
-            ],
-            "extra": {
-              "cited_by": 67,
-              "venue": "Journal of Economic Surveys",
-              "license": "CC0 metadata"
-            },
-            "id": "d4e14a491978",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Imagine All the People: Characterizing Social Music Sharing on Reddit",
-            "url": "https://doi.org/10.1609/icwsm.v15i1.18099",
-            "source": "openalex",
-            "snippet": "Music shapes our individual and collective identities, and in turn is shaped by the social and cultural contexts it occurs in. Qualitative approaches to the study of music have uncovered rich connections between music and social context but are limited in scale, while computation",
-            "published": "2021",
-            "authors": [
-              "Veniamin Veselovsky",
-              "Isaac Waller",
-              "Ashton Anderson"
-            ],
-            "extra": {
-              "cited_by": 9,
-              "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
-              "license": "CC0 metadata"
-            },
-            "id": "303823a2a32f",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Reddit",
-            "url": "https://en.wikipedia.org/wiki/Reddit",
-            "source": "wikipedia",
-            "snippet": "Reddit ( RED-it, stylized reddit) is an American social news website, news aggregator, forum and social media platform. Registered users (commonly referred to as \"redditors\") submit content to the site such as links, text posts, images, and videos, which are then voted up or down",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "wikidata": "Q1136"
-            },
-            "id": "cc99a574994c",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Exploring Climate Change Discourse: Measurements and Analysis of Reddit Data",
-            "url": "https://doi.org/10.48550/arxiv.2412.01111",
-            "source": "openalex",
-            "snippet": "Social media is very popular for facilitating conversations about important topics and bringing forth insights and issues related to these topics. Reddit serves as a platform that fosters social interactions and hosts engaging discussions on a wide array of topics, thus forming n",
-            "published": "2024",
-            "authors": [
-              "Smriti Janaswamy",
-              "Jeremy Blackburn"
-            ],
-            "extra": {
-              "cited_by": 4,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "5996efb0a361",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Characterization of time-variant and time-invariant assessment of suicidality on Reddit using C-SSRS",
-            "url": "https://doi.org/10.1371/journal.pone.0250448",
-            "source": "openalex",
-            "snippet": "Suicide is the 10th leading cause of death in the U.S (1999-2019). However, predicting when someone will attempt suicide has been nearly impossible. In the modern world, many individuals suffering from mental illness seek emotional support and advice on well-known and easily-acce",
-            "published": "2021",
-            "authors": [
-              "Manas Gaur",
-              "Vamsi Aribandi",
-              "Amanuel Alambo",
-              "Ugur Kursuncu",
-              "Krishnaprasad Thirunarayan",
-              "Jonathan Beich"
-            ],
-            "extra": {
-              "cited_by": 60,
-              "venue": "PLoS ONE",
-              "license": "CC0 metadata"
-            },
-            "id": "f3d92364f20b",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
-        "timings": {
-          "plan": 0.5523220270000024,
-          "search": 12.018453227000009,
-          "rank": 0.4195222559999934,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 12.990386139000009,
-          "total": 14.744915644000002
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 6,
-        "citation_coverage": 0.6666666666666666,
+        "sentences": 14,
+        "citation_coverage": 0.7142857142857143,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -426,11 +224,11 @@
           "What is post-quantum cryptography",
           "key facts about post-quantum cryptography"
         ],
-        "answer": "Post-quantum cryptography (PQC) refers to cryptographic algorithms designed to be secure against attacks by quantum computers, which could break widely used public-key systems like RSA and ECC using Shor's algorithm [1][2]. Unlike current cryptography, PQC aims to protect data before quantum computers reach the capability to break existing encryption—a theoretical milestone known as Q-Day [2]. NIST is leading a standardization effort that has selected five algorithms across multiple rounds, including lattice-based, hash-based, and isogeny-based schemes [3]. PQC is distinct from quantum cryptography, which uses quantum-mechanical properties like entanglement for secure key distribution [4][5]. Key facts include that most current public-key algorithms rely on integer factorization or discrete logarithms, which quantum computers could solve efficiently [1]; PQC migration is urgent because Q-Day's timing is unknown, and cryptography must be updated before it reaches end-of-life [2]; and the five NIST-standardized algorithms provide a foundation for future-proofing digital security [3].",
+        "answer": "Post-quantum cryptography (PQC) refers to cryptographic algorithms designed to be secure against attacks by quantum computers, particularly those running Shor's algorithm [1][2]. Most widely used public-key algorithms rely on mathematical problems like integer factorization, discrete logarithms, or elliptic-curve discrete logarithms, which quantum computers could solve efficiently [1][7]. The NIST Post-Quantum Cryptography Standardization program is updating standards to include PQC, having run through multiple rounds and selected its first four algorithms in 2022, with a fifth in 2025 [3]. Unlike quantum cryptography, which exploits quantum-mechanical properties for secure communication [4][5], PQC focuses on classical algorithms that resist quantum attacks. The \"quantum threat\" or Q-Day is the theoretical date when quantum computers can break current asymmetric encryption, though its timing remains uncertain [2]. PQC designs either have a security reduction proof or rely on years of failed attacks [1].",
         "followups": [
-          "What are the selected NIST algorithms?",
+          "What are the selected PQC algorithms?",
           "When is Q-Day expected?",
-          "How is PQC different from quantum cryptography?"
+          "How does PQC differ from quantum cryptography?"
         ],
         "sources": [
           {
@@ -564,36 +362,36 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3377163089999726,
-          "search": 0.263350709000008,
-          "rank": 3.1862002230000144,
+          "plan": 0.4586949069999946,
+          "search": 0.2581630969999651,
+          "rank": 0.6145747030000166,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.7873002509999765,
-          "total": 6.337464112999953
+          "retrieve": 1.3314627560000645,
+          "total": 3.8197795840000026
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 6,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.6
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "hackernews",
       "topic": "Intellectual Debt After Generative AI",
-      "points": 463,
-      "comments": 341,
+      "points": 664,
+      "comments": 448,
       "link": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
       "discussion": "https://news.ycombinator.com/item?id=50757517",
       "question": "Intellectual Debt After Generative AI — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 463 points on Hacker News · 341 comments",
+      "signal": "▲ 664 points on Hacker News · 448 comments",
       "result": {
         "question": "Intellectual Debt After Generative AI — what is this about and why does it matter?",
         "focus": "all",
@@ -603,11 +401,11 @@
           "what is intellectual debt",
           "why does intellectual debt matter"
         ],
-        "answer": "Intellectual debt after generative AI refers to the growing obligation to understand and verify system behavior when users rely on opaque AI outputs without maintaining first-principles knowledge. It matters because, as Zittrain warns [4], this debt compounds quickly in AI, making it difficult to detect malfunctions or manipulation, and risks creating a society reliant on \"oracle AI\" that cannot be audited. The concept also extends to cognitive domains: students using genAI report lower cognitive engagement [7], and formal models show AI substitution erodes unaided cognitive capital [6]. Unlike technical debt, intellectual debt is not just a code maintenance issue but a civilizational risk where accumulated ignorance about how systems work threatens autonomy and safety. Design can keep this debt legible and bounded [2][3], but only if users and institutions actively service it through scrutiny and balanced AI use.",
+        "answer": "Intellectual debt after generative AI refers to the accumulated obligations of unverified reasoning and lost understanding that occur when people rely on AI outputs without maintaining the cognitive engagement needed to verify them. It matters because this debt compounds quickly, erodes human expertise, and creates systemic fragility when multiple AI-dependent systems interact without auditability.\n\nThe concept originates from Jonathan Zittrain’s 2022 chapter \"Intellectual Debt: With Great Power Comes Great Ignorance,\" which warns that relying on AI answers we cannot explain accrues compounding intellectual debt, especially in machine learning where we get efficient results without knowing why models reach their conclusions [4]. This debt becomes dangerous as society moves toward reliance on \"oracle AI\" that we trust despite our inability to audit its trustworthiness [4].\n\nRecent research distinguishes intellectual debt from related but different concepts [5]. The \"debt of generativity\" tracks the gap between a project as an evolutionary process and its person's original vision, separate from technical, intellectual, or cognitive debt [2][3]. Cognitive debt specifically is \"the stock of unverified reasoning obligations that accumulates when individuals use AI as a substitute rather than a complement for first-principles cognition\" [6]. Studies show students who trust and routinely use generative AI report significantly lower cognitive engagement, creating a potential cognitive debt cycle where routine use weakens intellectual habits [7].\n\nThe phenomenon matters because it threatens the very cognitive competencies it presupposes. As one essay argues, the historical record shows no documented moment where losing a cognitive figure meant losing the human—such as the Greek transition from orality to literacy [5]. However, the emerging configuration of brains, bodies, tools, and AI must sustain the practices it draws upon or risk depleting them [5]. Design can keep intellectual debt legible and bounded, but only if we acknowledge it as the price of real capacity rather than ignoring it [2][3].",
         "followups": [
           "How can we reduce this debt?",
           "What are practical solutions?",
-          "What are the risks to autonomy?"
+          "Give an example of this debt."
         ],
         "sources": [
           {
@@ -620,8 +418,8 @@
               "theanonymousone"
             ],
             "extra": {
-              "points": 464,
-              "comments": 342,
+              "points": 664,
+              "comments": 448,
               "discussion": "https://news.ycombinator.com/item?id=50757517"
             },
             "id": "f199246e9990",
@@ -674,7 +472,7 @@
               "Jonathan L. Zittrain"
             ],
             "extra": {
-              "cited_by": 11,
+              "cited_by": 12,
               "venue": "Cambridge University Press eBooks",
               "license": "CC0 metadata"
             },
@@ -756,29 +554,29 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4168108150000194,
-          "search": 0.5968674339999893,
-          "rank": 3.724888356000008,
+          "plan": 0.46555963999998085,
+          "search": 0.47017638800002715,
+          "rank": 2.274685445999978,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.738691162999999,
-          "total": 6.637383714000009
+          "retrieve": 3.2105159230000027,
+          "total": 8.489966651999964
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.6,
+        "sentences": 12,
+        "citation_coverage": 0.75,
         "citation_validity": 1.0,
-        "faithfulness": 0.6666666666666666
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "github",
       "topic": "wrong-nebula/forma",
       "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "stars": 7752,
+      "stars": 9395,
       "language": "Rust",
       "created": "2026-12-02",
       "link": "https://github.com/wrong-nebula/forma",
@@ -786,7 +584,7 @@
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 7,752 GitHub stars since 2026-12-02 · Rust",
+      "signal": "★ 9,395 GitHub stars since 2026-12-02 · Rust",
       "result": {
         "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
         "focus": "all",
@@ -796,11 +594,11 @@
           "forma Rust headless Blender AI agents",
           "forma 3D B-rep modeling engine"
         ],
-        "answer": "Forma is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server [1]. It is gaining attention because its tiny binary size and Rust implementation make it ideal for embedding in AI agent workflows where Blender's traditional Python/C++ stack would be too heavyweight.\n\nForma exposes a B-rep modeling kernel and a command-line interface that can be invoked programmatically, allowing AI agents to generate and manipulate 3D geometry without the overhead of a full GUI or Python interpreter. The project's MCP (Model-Context-Protocol) server integration further enables tool-use patterns where LLMs can call forma commands to create or modify 3D assets as part of a reasoning loop. This aligns with a broader trend of lightweight, Rust-based 3D tooling for agentic systems.\n\n```python\n#!/usr/bin/env python3\n\"\"\"Minimal example: invoke forma CLI from Python to export a simple cube.\"\"\"\n\nimport subprocess\nimport sys\nimport json\n\ndef main():\n    # forma is assumed to be installed or on PATH; this exercises the CLI\n    result = subprocess.run(\n        [\"forma\", \"mesh\", \"cube\", \"--size\", \"2.0\", \"--output\", \"cube.glb\"],\n        capture_output=True,\n        text=True,\n    )\n    print(\"STDOUT:\", result.stdout)\n    if result.returncode != 0:\n        print(\"STDERR:\", result.stderr)\n        sys.exit(result.returncode)\n    print(\"Mesh exported successfully.\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThe CLI uses subcommands like `forma mesh cube --size 2.0 --output cube.glb` to generate geometry. Ensure you have the forma binary on your PATH; the project's README provides build instructions for the Rust source. A known caveat is that the current implementation targets headless rendering and B-rep operations, so texture or material outputs may be limited compared to full Blender.",
+        "answer": "**Forma** is a 1.2 MB pure-Rust rewrite of a headless Blender built for AI agents, released on Hacker News in 2026-12-04 [1]. It is gaining attention as a lightweight 3D B-rep modeling engine with a CLI and MCP server, designed specifically for AI agent workflows rather than traditional artistic use.\n\nKey points:\n- **Size & Language**: At only 1.2 MB, it is a pure-Rust implementation, making it highly portable and easy to integrate into AI pipelines.\n- **Purpose**: Unlike Blender's standard GUI-focused design, forma is headless and tailored for AI agents, providing programmatic 3D modeling capabilities.\n- **Components**: It includes a CLI for command-line operations and an MCP (Model Control Protocol) server for agent communication.\n\nThis project represents a shift toward minimal, Rust-based 3D tooling for the AI agent ecosystem, contrasting with the larger, feature-rich Blender suite.\n\n```python\n#!/usr/bin/env python3\n\"\"\"Minimal example: list Blender objects using forma's Rust-backed CLI.\"\"\"\nimport subprocess\nimport sys\n\ndef main():\n    # forma provides a CLI; this assumes it is installed and on PATH.\n    # The CLI prints object names; we capture the output.\n    result = subprocess.run([\"forma\", \"list\"], capture_output=True, text=True)\n    if result.returncode != 0:\n        print(\"Error:\", result.stderr, file=sys.stderr)\n        sys.exit(1)\n    objects = result.stdout.strip().splitlines()\n    if not objects:\n        print(\"No objects found.\")\n    else:\n        print(f\"Objects ({len(objects)}):\")\n        for obj in objects:\n            print(f\" - {obj}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/Version caveat**: The forma project is at version 0.x as of the 2026-12-04 release [1]; APIs and CLI commands may change rapidly. Ensure you are using the latest release from the GitHub repository and check the project's README for breaking changes before integrating into production pipelines.",
         "followups": [
-          "How can I start using Forma?",
-          "What are its key features?",
-          "Where can I find the code?"
+          "Where can I find forma?",
+          "How does it differ from Blender?",
+          "What are its main use cases?"
         ],
         "sources": [
           {
@@ -813,7 +611,7 @@
               "SweetSoftPillow"
             ],
             "extra": {
-              "points": 2,
+              "points": 3,
               "comments": 1,
               "discussion": "https://news.ycombinator.com/item?id=50758319"
             },
@@ -939,67 +737,70 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.480363925000006,
-          "search": 0.6427919509999924,
-          "rank": 3.470457935000013,
+          "plan": 0.5547808330000521,
+          "search": 0.7317964680000273,
+          "rank": 2.114526393999995,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.593766226000014,
-          "total": 8.099730361000013
+          "retrieve": 3.4011945140000535,
+          "total": 7.477668276000031
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 0.125,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "sentences": 6,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
       }
     },
     {
       "kind": "paper",
       "topic": "Probabilistic Transformers for Generative Models",
-      "upvotes": 10,
+      "upvotes": 13,
       "context": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate",
       "link": "https://huggingface.co/papers/2612.05810",
       "question": "What does the new AI research paper \"Probabilistic Transformers for Generative Models\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 10 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 13 upvotes on Hugging Face Daily Papers",
       "result": {
         "question": "What does the new AI research paper \"Probabilistic Transformers for Generative Models\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
           "Probabilistic Transformers for Generative Models proposal",
-          "Probabilistic Transformers for Generative Models significance"
+          "Probabilistic Transformers significance"
         ],
-        "answer": "The paper \"Probabilistic Transformers for Generative Models\" proposes a hierarchical latent distribution to enhance Transformer models, enabling them to model ambiguities and data distributions inherent in natural processes like RNA folding and molecule design [1]. It matters because it improves state-of-the-art results in RNA folding on ambiguous data and demonstrates generative capabilities in molecule design by implicitly learning underlying distributions, outperforming existing work [1]. The approach is evaluated on synthetic tasks, RNA folding, and property-based molecule design, showing benefits in modeling hidden data distributions [1].",
+        "answer": "Probabilistic Transformers for Generative Models proposes ProbFormer, a framework that explicitly represents and propagates token-level uncertainty through pretrained Transformer blocks without additional training [1]. Each probabilistic token is modeled as a Gaussian centered at its deterministic representation, with variance characterizing uncertainty [1]. This approach enables fine-grained control across three visual generation tasks—image refinement, video refinement, and image diversification—while high-uncertainty regions align with visible artifacts, suggesting the method captures localized instability [1]. ProbFormer consistently outperforms state-of-the-art baselines across diverse benchmarks, confirming that propagated uncertainty provides informative signals beyond deterministic features [1].\n\nThe significance of this work lies in addressing a fundamental limitation of standard Transformers, which process information through deterministic token representations and leave uncertainty implicit [1]. By making uncertainty explicit and analytically propagating it through existing architectures, ProbFormer opens new possibilities for controlling generative outputs, detecting and mitigating artifacts, and improving reliability in applications where understanding the confidence of generated content is critical. The method's ability to outperform existing baselines while requiring no additional training makes it particularly practical for deployment with current model infrastructure.",
         "followups": [
-          "How does the hierarchical latent distribution work?",
-          "What are the state-of-the-art results?",
-          "Can you explain RNA folding application?"
+          "How is uncertainty modeled?",
+          "What are the tasks?",
+          "Does it need extra training?"
         ],
         "sources": [
           {
-            "title": "Probabilistic Transformer: Modelling Ambiguities and Distributions for RNA Folding and Molecule Design",
-            "url": "https://doi.org/10.52202/068431-1947",
+            "title": "Probabilistic Transformers for Generative Models",
+            "url": "https://doi.org/10.48550/arxiv.2612.05810",
             "source": "openalex",
-            "snippet": "Our world is ambiguous and this is reflected in the data we use to train our algorithms. This is particularly true when we try to model natural processes where collected data is affected by noisy measurements and differences in measurement techniques. Sometimes, the process itsel",
-            "published": "2022",
+            "snippet": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training. Each pr",
+            "published": "2026",
             "authors": [
-              "Jörg K. H. Franke",
-              "Frederic Runge",
-              "Frank Hutter"
+              "Hyunsoo Lee",
+              "Jihwan Kim",
+              "Sanghyeok Chu",
+              "Jin Young Choi",
+              "Sungsu Hur",
+              "Bohyung Han"
             ],
             "extra": {
-              "cited_by": 16,
-              "venue": "neural information processing systems",
+              "cited_by": 0,
+              "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "3e1d76ede887",
+            "id": "9ea2cbf18613",
             "domain": "doi.org",
             "n": 1
           },
@@ -1025,69 +826,6 @@
             "n": 2
           },
           {
-            "title": "Deep Generative Transformers for Probabilistic Time Series and Spatiotemporal Forecasting",
-            "url": "https://doi.org/10.48550/arxiv.2603.11909",
-            "source": "openalex",
-            "snippet": "Reliable uncertainty quantification is paramount for forecasting multivariate time series and spatiotemporal data. While Transformer architectures excel at sequence modeling, current probabilistic approaches typically rely on restrictive parametric likelihoods or quantile-based o",
-            "published": "2026",
-            "authors": [
-              "Rajdeep Pathak",
-              "Rahul Goswami",
-              "Madhurima Panja",
-              "Palash Ghosh",
-              "Tanujit Chakraborty"
-            ],
-            "extra": {
-              "cited_by": 3,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "ccb356a920f1",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "From Turing to Transformers: A Comprehensive Review and Tutorial on the Evolution and Applications of Generative Transformer Models",
-            "url": "https://doi.org/10.3390/sci5040046",
-            "source": "openalex",
-            "snippet": "In recent years, generative transformers have become increasingly prevalent in the field of artificial intelligence, especially within the scope of natural language processing. This paper provides a comprehensive overview of these models, beginning with the foundational theories ",
-            "published": "2023",
-            "authors": [
-              "Emma Yann Zhang",
-              "Adrian David Cheok",
-              "Zhigeng Pan",
-              "Jun Cai",
-              "Ying Yan"
-            ],
-            "extra": {
-              "cited_by": 112,
-              "venue": "Sci",
-              "license": "CC0 metadata"
-            },
-            "id": "e2026d7c4a47",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "From Turing to Transformers: A Comprehensive Review and Tutorial on the Evolution and Applications of Generative Transformer Models",
-            "url": "https://doi.org/10.32388/3ntolq.2",
-            "source": "openalex",
-            "snippet": "Generative transformers have revolutionized the realm of artificial intelligence, particularly in the domain of natural language processing. This paper embarks on a historical journey, tracing the roots of computational theory with Alan Turing and culminating in the sophisticated",
-            "published": "2023",
-            "authors": [
-              "Adrian David Cheok",
-              "Emma Yann Zhang"
-            ],
-            "extra": {
-              "cited_by": 5,
-              "venue": "Qeios",
-              "license": "CC0 metadata"
-            },
-            "id": "e2e16b94d8ef",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
             "title": "Advancements in Generative AI: A Comprehensive Review of GANs, GPT, Autoencoders, Diffusion Model, and Transformers",
             "url": "https://doi.org/10.1109/access.2024.3397775",
             "source": "openalex",
@@ -1102,13 +840,13 @@
               "Timothy Oladunni"
             ],
             "extra": {
-              "cited_by": 613,
+              "cited_by": 615,
               "venue": "IEEE Access",
               "license": "CC0 metadata"
             },
             "id": "c3d48b1d40a2",
             "domain": "doi.org",
-            "n": 6
+            "n": 3
           },
           {
             "title": "PROB: Probabilistic Objectness for Open World Object Detection",
@@ -1128,6 +866,67 @@
             },
             "id": "3720e5233690",
             "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Probabilistic thermal stability prediction through sparsity promoting transformer representation",
+            "url": "https://arxiv.org/abs/2211.05698v1",
+            "source": "arxiv",
+            "snippet": "Pre-trained protein language models have demonstrated significant applicability in different protein engineering task. A general usage of these pre-trained transformer models latent representation is to use a mean pool across residue positions to reduce the feature dimensions to ",
+            "published": "2022-11-10",
+            "authors": [
+              "Yevgen Zainchkovskyy",
+              "Jesper Ferkinghoff-Borg",
+              "Anja Bennett",
+              "Thomas Egebjerg",
+              "Nikolai Lorenzen",
+              "Per Jr. Greisen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b3f4975bb51c",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Latent Diffusion Transformer for Probabilistic Time Series Forecasting",
+            "url": "https://doi.org/10.1609/aaai.v38i11.29085",
+            "source": "openalex",
+            "snippet": "The probability prediction of multivariate time series is a notoriously challenging but practical task. This research proposes to condense high-dimensional multivariate time series forecasting into a problem of latent space time series generation, to improve the expressiveness of",
+            "published": "2024",
+            "authors": [
+              "Shibo Feng",
+              "Chunyan Miao",
+              "Zhong Zhang",
+              "Peilin Zhao"
+            ],
+            "extra": {
+              "cited_by": 102,
+              "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "b10d9b00c970",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Autoregressive Transformer Neural Network for Simulating Open Quantum Systems via a Probabilistic Formulation",
+            "url": "https://arxiv.org/abs/2009.05580v4",
+            "source": "arxiv",
+            "snippet": "The theory of open quantum systems lays the foundations for a substantial part of modern research in quantum science and engineering. Rooted in the dimensionality of their extended Hilbert spaces, the high computational complexity of simulating open quantum systems calls for the ",
+            "published": "2020-09-11",
+            "authors": [
+              "Di Luo",
+              "Zhuo Chen",
+              "Juan Carrasquilla",
+              "Bryan K. Clark"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "0c3d182204ad",
+            "domain": "arxiv.org",
             "n": 7
           },
           {
@@ -1153,24 +952,22 @@
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.41611218899998903,
-          "search": 12.006155731000035,
-          "rank": 2.596710219999977,
+          "plan": 0.4329480640000156,
+          "search": 0.6022778410000456,
+          "rank": 3.9069910079999772,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 15.019020939999962,
-          "total": 16.354479183999956
+          "retrieve": 4.942280657999959,
+          "total": 7.662449411000011
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 1.0,
+        "sentences": 7,
+        "citation_coverage": 0.7142857142857143,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1178,14 +975,14 @@
     {
       "kind": "paper",
       "topic": "Programmatic Multimodal Memory: Learning to Read Long Videos with Code",
-      "upvotes": 10,
+      "upvotes": 13,
       "context": "Answering questions about hours- or days-long videos requires finding a few seconds of evidence in recordings far longer than any model can read at once. Most memory systems decide what matters at write time. Before any",
       "link": "https://huggingface.co/papers/2611.41408",
       "question": "What does the new AI research paper \"Programmatic Multimodal Memory: Learning to Read Long Videos with Code\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 10 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 13 upvotes on Hugging Face Daily Papers",
       "result": {
         "question": "What does the new AI research paper \"Programmatic Multimodal Memory: Learning to Read Long Videos with Code\" propose, and why does it matter?",
         "focus": "academic",
@@ -1195,11 +992,11 @@
           "Learning to Read Long Videos with Code",
           "AI research paper significance"
         ],
-        "answer": "The paper proposes Programmatic Multimodal Memory (PMM), a system that writes a multi-scale temporal memory of timestamped captions and transcripts once without consolidation, keeping it aligned with raw video [1]. A Root model reads this memory with code over multiple turns in a persistent Python REPL, filtering records across days, querying frozen submodels in batches, and inspecting raw frames on demand [1]. This matters because most memory systems decide what matters at write time and lose details needed for later questions; PMM defers this decision to read time, allowing the Root model to coordinate code search and frame inspection effectively [1]. The resulting PMM-9B gains 12.1 points over its zero-shot version and outperforms every open-source model and agent baseline on all five personal-memory and long-video benchmarks [1]. It also beats standalone GPT-5 and Gemini 2.5 Pro on average, and by nearly 20 points on week-long EgoLifeQA [1]. Open-source baselines that use more input tokens per question than PMM-9B are all less accurate, and those that use fewer score at least 16.6 points lower [1].",
+        "answer": "Programmatic Multimodal Memory (PMM) proposes a system that writes a multi-scale temporal memory of timestamped captions and transcripts from long videos once, without consolidation, and keeps it aligned with the raw video [1]. A Root model reads this memory with code over multiple turns in a persistent Python REPL, filtering records across days, querying frozen submodels in batches, and inspecting raw frames on demand [1]. This matters because most existing memory systems decide what matters at write time, compressing video into banks or graphs and losing details needed for later questions; PMM defers this decision to read time, allowing more flexible evidence retrieval [1]. The authors train Qwen3.5-9B as the Root using evidence-grounded supervised fine-tuning and outcome-reward reinforcement learning, resulting in PMM-9B gaining 12.1 points over its zero-shot version and outperforming every open-source model and agent baseline on all five personal-memory and long-video benchmarks [1]. It also beats standalone GPT-5 and Gemini 2.5 Pro on average, and by nearly 20 points on week-long EgoLifeQA [1]. Open-source baselines using more input tokens per question than PMM-9B are less accurate, while those using fewer score at least 16.6 points lower [1].",
         "followups": [
-          "How does PMM work specifically?",
-          "What are the key benefits?",
-          "Where can I read the paper?"
+          "How does PMM handle long videos?",
+          "What is the benefit of read-time decision?",
+          "Which model is trained as the Root?"
         ],
         "sources": [
           {
@@ -1350,7 +1147,7 @@
               "Radu Soricut"
             ],
             "extra": {
-              "cited_by": 13151,
+              "cited_by": 13170,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
@@ -1384,13 +1181,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.41164321299999074,
-          "search": 0.5602721590000215,
-          "rank": 1.6759095919999822,
+          "plan": 0.6883411640000077,
+          "search": 0.8239037060000101,
+          "rank": 1.0862728199999765,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.6479145370000197,
-          "total": 4.628700153000011
+          "retrieve": 2.5985748379999905,
+          "total": 6.681780112999945
         },
         "nvidia": true,
         "llm_error": ""
@@ -1406,7 +1203,7 @@
       "kind": "github",
       "topic": "mxhm11cr/WSM",
       "context": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
-      "stars": 3182,
+      "stars": 3643,
       "language": "C++",
       "created": "2026-12-02",
       "link": "https://github.com/mxhm11cr/WSM",
@@ -1414,7 +1211,7 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 3,182 GitHub stars since 2026-12-02 · C++",
+      "signal": "★ 3,643 GitHub stars since 2026-12-02 · C++",
       "result": {
         "question": "What is the new open-source project WSM (Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.), and why is it getting attention?",
         "focus": "all",
@@ -1424,11 +1221,11 @@
           "Run macOS apps on Windows",
           "WSM project attention"
         ],
-        "answer": "WSM (Windows Subsystem for macOS) is an open-source project that allows running macOS applications on a Windows desktop with a background runtime and integrated app windows. It is gaining attention as a cross-platform solution for users who want to access macOS apps without leaving Windows [1].\n\nThe project works by providing a compatibility layer that translates macOS application calls to run on Windows. This enables users to run native macOS software alongside Windows applications, effectively bridging the gap between the two operating systems [1].\n\nKey features of WSM include:\n- Background runtime that facilitates macOS app execution\n- Integrated app windows that appear as native Windows applications\n- Support for running classic macOS applications on Windows desktops\n\nThe attention WSM is receiving stems from the growing demand for cross-platform compatibility and the ability to use macOS-exclusive software on Windows systems. This is particularly relevant for developers, designers, and power users who may have workflows that depend on specific macOS applications but prefer the Windows operating environment.\n\nThe project represents an open-source approach to solving the long-standing compatibility challenges between macOS and Windows applications, potentially offering an alternative to virtualization or dual-boot solutions.\n\n[1]",
+        "answer": "WSM (Windows Subsystem for macOS) is a new open-source project that allows running macOS applications directly on the Windows desktop with integrated app windows and a background runtime. It is gaining attention because it enables cross-platform compatibility between macOS and Windows, allowing users to run native macOS apps on Windows without requiring a virtual machine or dual-boot setup. The project is open-source and has been discussed on platforms like Hacker News, where users are exploring its potential for development and daily use.\n\nThe project's architecture likely involves a compatibility layer or runtime that translates macOS system calls and frameworks to work on Windows, similar to how Wine translates Windows APIs to Linux. This approach allows macOS applications to run as native Windows applications, integrating with the Windows desktop environment rather than running in a separate window or virtual machine.\n\nThe attention WSM is receiving stems from the growing demand for cross-platform development tools and the desire to break down barriers between different operating systems. Developers and power users are interested in testing macOS-specific software on Windows machines, and the open-source nature of the project allows for community contributions and improvements.\n\nHowever, the search results provided do not contain specific technical details about WSM's architecture, implementation, or current status. The results include information about other open-source projects like Classetta (running classic apps on multiple platforms with Python), Phone Link for macOS (connecting Android phones to macOS), and Chakra (a WebAssembly runtime in Rust), but none directly describe WSM's functionality or development progress.\n\nFor those interested in learning more about WSM, additional research would be needed to understand its technical approach, supported applications, and community development status. The project appears to be relatively new and may still be in active development or early adoption phases.",
         "followups": [
           "How does the compatibility layer work?",
-          "What are its limitations?",
-          "Where can I find the project?"
+          "Where can I find the source code?",
+          "Is it stable for daily use?"
         ],
         "sources": [
           {
@@ -1577,22 +1374,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.45103556399999434,
-          "search": 0.30029271799998014,
-          "rank": 0.9990489709999792,
+          "plan": 0.5195974789999127,
+          "search": 0.6504662020000751,
+          "rank": 2.0921339619999344,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.7505132479999475,
-          "total": 3.956689396999991
+          "retrieve": 3.2623091069999646,
+          "total": 6.7793937179999375
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 11,
-        "citation_coverage": 0.18181818181818182,
-        "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
       }
     },
     {
@@ -1614,10 +1411,10 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth entry overall [1]. Set in the fictional US state of Leonida (based on Florida), the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a statewide conspiracy [1][4]. The game features an open world including Vice City (Miami-inspired) and parodies 2020s American culture [1]. It was the first GTA title with a non-optional female protagonist, Lucia, who is a skilled fighter originally from Liberty City [4]. The protagonists' dynamic is inspired by Bonnie and Clyde [1].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. It is set in the fictional US state of Leonida, based on Florida, and follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a statewide conspiracy after a botched score [1]. Key facts include that it is the first game in the series with a non-optional female protagonist, Lucia, who is skilled in combat and driven by a desire for a better life [4]; the game's world extensively parodies Floridian and 2020s American culture [1]; and the protagonists' dynamic is inspired by Bonnie and Clyde [1]. Development began preliminary work in 2014 after GTA V, with principal production starting after Red Dead Redemption 2 in 2018, during which Rockstar's global teams more than doubled [1]. The game was preceded by a 27-minute promotional trailer, \"Grand Theft Auto VI: An Extended Look,\" released on Netflix and YouTube in August 2026 [2].",
         "followups": [
           "When is GTA VI releasing?",
-          "Where is Leonida based?",
+          "What is Leonida like?",
           "Who are the protagonists?"
         ],
         "sources": [
@@ -1752,20 +1549,203 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.35684947699996883,
-          "search": 0.2700881940000386,
-          "rank": 2.7049502899999993,
+          "plan": 0.4450355620000437,
+          "search": 0.36852701700001944,
+          "rank": 0.8293834920000336,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.3319364680000376,
-          "total": 4.931387034000011
+          "retrieve": 1.6429765579999867,
+          "total": 4.383989156999974
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 5,
         "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Google Play Integrity locks out alternative operating systems",
+      "points": 657,
+      "comments": 296,
+      "link": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "discussion": "https://news.ycombinator.com/item?id=50770970",
+      "question": "Google Play Integrity locks out alternative operating systems — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "bigtech",
+      "category_by": "nvidia",
+      "signal": "▲ 657 points on Hacker News · 296 comments",
+      "result": {
+        "question": "Google Play Integrity locks out alternative operating systems — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Google Play Integrity alternative operating systems",
+          "Google Play Integrity impact on custom OS"
+        ],
+        "answer": "Google Play Integrity is a security API that verifies whether a device is running a legitimate, unmodified Android environment [2]. It performs \"attestation\" to check device integrity, app verification, and reCAPTCHA verification, and it is used by apps to enforce DRM and block access to security-sensitive functions [2]. The system is designed to protect against tampered devices, but it also blocks alternative operating systems that pass the Android compatibility tests but are not officially certified by Google, such as GrapheneOS and LineageOS. This matters because it restricts user choice, limits the usability of privacy-focused and community-developed OSes, and creates a barrier for users who want to run modified Android versions on certified hardware.",
+        "followups": [
+          "Can I bypass Play Integrity checks?",
+          "Which OSes are supported?",
+          "Are there workarounds for this?"
+        ],
+        "sources": [
+          {
+            "title": "Google Play Integrity locks out alternative operating systems",
+            "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+            "source": "hackernews",
+            "snippet": "Google Play Integrity locks out alternative operating systems",
+            "published": "2026-12-05",
+            "authors": [
+              "DeepLogin"
+            ],
+            "extra": {
+              "points": 657,
+              "comments": 296,
+              "discussion": "https://news.ycombinator.com/item?id=50770970"
+            },
+            "id": "0994248539d0",
+            "domain": "consumerrights.wiki",
+            "n": 1
+          },
+          {
+            "title": "Play Integrity API",
+            "url": "https://en.wikipedia.org/wiki/Play_Integrity_API",
+            "source": "wikipedia",
+            "snippet": "Play Integrity API (formerly known as SafetyNet) consists of several application programming interfaces (APIs) offered by the Google Play Services to support security sensitive applications and enforce DRM. Currently, these APIs include device integrity verification, app verifica",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q130287054"
+            },
+            "id": "1d612934c28d",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Google Play",
+            "url": "https://en.wikipedia.org/wiki/Google_Play",
+            "source": "wikipedia",
+            "snippet": "Google Play, also known as the Google Play Store or Play Store, and formerly known as the Android Market, is a digital distribution service operated and developed by Google. A core component of Google Mobile Services (GMS), it serves as the official app store for certified device",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q79576"
+            },
+            "id": "a28c93d90716",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "GrapheneOS",
+            "url": "https://en.wikipedia.org/wiki/GrapheneOS",
+            "source": "wikipedia",
+            "snippet": "GrapheneOS () is an open-source mobile operating system focused on security and privacy, available for Google Pixel and future Motorola devices, including smartphones, tablets, and foldables. It is built on the Android Open Source Project (AOSP) and was first released in 2016. Th",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q85764357"
+            },
+            "id": "77d42f404ee6",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Android (operating system)",
+            "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
+            "source": "wikipedia",
+            "snippet": "Android is an operating system developed by Google, designed primarily for smartphones and tablets (touchscreen-based mobile devices originally; later for other devices, such as TVs), based on a modified version of the Linux kernel and other open-source software. First released i",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q94"
+            },
+            "id": "137e27e720f2",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "LineageOS",
+            "url": "https://en.wikipedia.org/wiki/LineageOS",
+            "source": "wikipedia",
+            "snippet": "LineageOS is an open source Android-based operating system for smartphones, tablets, and set-top boxes. It is community-developed and serves as the successor to CyanogenMod, from which it was forked in December 2016. As of 2025, there are about 4.5 million devices running Lineage",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q28059734"
+            },
+            "id": "814dedb63734",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "ChromeOS",
+            "url": "https://en.wikipedia.org/wiki/ChromeOS",
+            "source": "wikipedia",
+            "snippet": "ChromeOS (sometimes styled as chromeOS and formerly styled as Chrome OS) is a proprietary operating system designed and developed by Google. It is derived from the open-source ChromiumOS operating system (which itself is derived from Gentoo Linux), and uses the Google Chrome web ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q79531"
+            },
+            "id": "b3a64d3388b0",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Trust, But Verify: A Longitudinal Analysis Of Android OEM Compliance and Customization",
+            "url": "https://doi.org/10.1109/sp40001.2021.00074",
+            "source": "openalex",
+            "snippet": "Nowadays, more than two billions of mobile devices run Android OS. At the core of this success are the open source nature of the Android Open Source Project and vendors’ ability to customize the code base and ship it on their own devices. While the possibility of customizations i",
+            "published": "2021",
+            "authors": [
+              "Andrea Possemato",
+              "Simone Aonzo",
+              "Davide Balzarotti",
+              "Yanick Fratantonio"
+            ],
+            "extra": {
+              "cited_by": 53,
+              "venue": "IEEE Symposium on Security and Privacy (S&P)",
+              "license": "CC0 metadata"
+            },
+            "id": "adc3180f32f1",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.45535393099999055,
+          "search": 0.577572009999983,
+          "rank": 1.566657016000022,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.5996498620000352,
+          "total": 8.168389320000017
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 0.5,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
