@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04 19:47 UTC",
+  "date": "2026-12-05 00:55 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,7 +20,7 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.443920612335205, -3.176544666290283]"
+      "detail": "[-2.4414563179016113, -3.1762280464172363]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
@@ -95,27 +95,27 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 8.24s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 5KB in 11.73s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.27"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.37"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 5 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 11 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=8/8"
+      "detail": "nemotron-3.5-bolt-e4b editions=6 common=5 diffs=2 quotes=8/8"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=6.0(3 backed) against=7.0(3 backed) 5.2s"
+      "detail": "Too close to call for=4.5(2 backed) against=5.5(2 backed) 9.5s"
     }
   ],
   "catalog": [

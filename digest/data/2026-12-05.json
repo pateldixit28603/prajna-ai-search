@@ -1,0 +1,1774 @@
+{
+  "date": "2026-12-05",
+  "mode": "NVIDIA NIM (9/9 answers by the LLM)",
+  "categories_by": "nvidia",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "points": 735,
+      "comments": 524,
+      "link": "https://an.dywa.ng/ecc.html",
+      "discussion": "https://news.ycombinator.com/item?id=50762585",
+      "question": "Did AI rediscover a cryptographic attack NSA had known since 2015? — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 735 points on Hacker News · 524 comments",
+      "result": {
+        "question": "Did AI rediscover a cryptographic attack NSA had known since 2015? — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "AI rediscover cryptographic attack NSA 2015",
+          "NSA known cryptographic attack 2015",
+          "significance of AI cryptographic attack"
+        ],
+        "answer": "The question refers to a recent Hacker News story claiming that AI rediscovered a cryptographic attack that the NSA had known since 2015 [1]. The story links to an article at an.dywa.ng/ecc.html, which likely discusses how a modern AI system independently found a cryptanalytic technique that the intelligence agency had kept secret for a decade. This matters because it highlights the accelerating pace of AI-driven cryptanalysis and the difficulty of keeping security vulnerabilities classified in the age of powerful language models.\n\nThe broader context comes from a 2026 OpenAlex paper on post-AI cryptography [2], which formalizes the \"cryptanalytic discovery gap\"—the difference between the best known attack and the best possible one. The paper notes that in 2026, frontier language models led to the withdrawal of a lattice signature candidate from the NIST process, improved an attack on seven-round AES-128, and produced quasi-polynomial quantum algorithms for small-rank module lattices [2]. While none of these individually threaten deployed standards, together they show that security parameters are calibrated against the best known attacks while the rate at which better attacks are found is no longer constant [2]. This paradigm shift means cryptographic systems must now account for AI-augmented adversaries who can discover, optimize, and operationalize cryptanalytic methods at unprecedented speeds [2].\n\nThe implications are significant: the confidence premium—the protection owed only to attacks not yet found—is eroded whenever a discovery mechanism is complete in the limit [2]. The discovery-aware security level states in bits what holds over a protection horizon when AI may speed up discovery, enlarge individual improvements, or open new lines of attack [2]. For practitioners, this means cryptographic parameters must be reevaluated not just against current best attacks, but with margin for AI-accelerated future discoveries. The field is moving toward \"Post-AI Cryptography,\" a research paradigm for the design, evaluation, and lifecycle management of cryptographic systems under adversaries that use AI [2].\n\n[[1][2]]",
+        "followups": [
+          "What is the specific attack?",
+          "Why was it secret?",
+          "What are the risks now?"
+        ],
+        "sources": [
+          {
+            "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+            "url": "https://an.dywa.ng/ecc.html",
+            "source": "hackernews",
+            "snippet": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+            "published": "2026-12-04",
+            "authors": [
+              "cbeuw"
+            ],
+            "extra": {
+              "points": 738,
+              "comments": 524,
+              "discussion": "https://news.ycombinator.com/item?id=50762585"
+            },
+            "id": "28b623dd60bf",
+            "domain": "an.dywa.ng",
+            "n": 1
+          },
+          {
+            "title": "Post-AI Cryptography: Is Cryptographic Security Ready for AI-Driven Cryptanalysis?",
+            "url": "https://doi.org/10.48550/arxiv.2612.00760",
+            "source": "openalex",
+            "snippet": "Advances in artificial intelligence affect both the cost of cryptanalytic attacks and the process of discovering them. In 2026, research with frontier language models led to the withdrawal of a lattice signature candidate from the NIST process, improved an attack on seven-round A",
+            "published": "2026",
+            "authors": [
+              "Ali Mohammadi Ruzbahani",
+              "Abbas Yazdinejad",
+              "Hadis Karimipour"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "0bb223963450",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "AI-Driven Detection of Adversarial Attacks in Post- Quantum Cryptographic Systems",
+            "url": "https://doi.org/10.21275/sr25302093317",
+            "source": "openalex",
+            "snippet": "The rise of quantum computing threatens traditional cryptographic systems, necessitating the development of post - quantum cryptographic (PQC) algorithms. However, these algorithms remain susceptible to adversarial attacks, including chosen ciphertext attacks (CCA), side - channe",
+            "published": "2025",
+            "authors": [
+              "Omkar Reddy Polu"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "International Journal of Science and Research (IJSR)",
+              "license": "CC0 metadata"
+            },
+            "id": "5dbab20064cd",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "AI-Driven Detection of Adversarial Attacks in Post-Quantum Cryptographic Systems",
+            "url": "https://doi.org/10.53469/jrse.2026.08(03).23",
+            "source": "openalex",
+            "snippet": "The rise of quantum computing threatens traditional cryptographic systems, necessitating the development of post - quantum cryptographic (PQC) algorithms. However, these algorithms remain susceptible to adversarial attacks, including chosen ciphertext attacks (CCA), side - channe",
+            "published": "2026",
+            "authors": [
+              "Rajendraprasad Chittimalla"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Journal of Research in Science and Engineering",
+              "license": "CC0 metadata"
+            },
+            "id": "90ffdf2335eb",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Secure Hash Algorithms",
+            "url": "https://en.wikipedia.org/wiki/Secure_Hash_Algorithms",
+            "source": "wikipedia",
+            "snippet": "The Secure Hash Algorithms are a family of cryptographic hash functions published by the National Institute of Standards and Technology (NIST) as a U.S. Federal Information Processing Standard (FIPS), including: SHA-0: A retronym applied to the original version of the 160-bit has",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q387688"
+            },
+            "id": "29d65f91c1e0",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Padding oracle attack",
+            "url": "https://en.wikipedia.org/wiki/Padding_oracle_attack",
+            "source": "wikipedia",
+            "snippet": "In cryptography, a padding oracle attack is an attack which uses the padding validation of a cryptographic message to decrypt the ciphertext. In cryptography, variable-length plaintext messages often have to be padded (expanded) to be compatible with the underlying cryptographic ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q7123320"
+            },
+            "id": "d44b5b095dfa",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "AI-Driven Attack Detection and Cryptographic Privacy Protection for Cyber-Resilient Industrial Control Systems",
+            "url": "https://doi.org/10.3390/iot6030056",
+            "source": "openalex",
+            "snippet": "Industrial control systems (ICS) are increasingly vulnerable to evolving cyber threats due to the convergence of operational and information technologies. This research presents a robust cybersecurity framework that integrates machine learning-based anomaly detection with advance",
+            "published": "2025",
+            "authors": [
+              "Archana Pallakonda",
+              "Kabilan Kaliyannan",
+              "Rahul Loganathan Sumathi",
+              "Rayappa David Amar Raj",
+              "Rama Muni Reddy Yanamala",
+              "Christian Napoli"
+            ],
+            "extra": {
+              "cited_by": 27,
+              "venue": "IoT",
+              "license": "CC0 metadata"
+            },
+            "id": "18e75316701f",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Reversible Logic to Cryptographic Hardware: A New Paradigm",
+            "url": "https://arxiv.org/abs/cs/0610089v1",
+            "source": "arxiv",
+            "snippet": "Differential Power Analysis (DPA) presents a major challenge to mathematically-secure cryptographic protocols. Attackers can break the encryption by measuring the energy consumed in the working digital circuit. To prevent this type of attack, this paper proposes the use of revers",
+            "published": "2006-10-14",
+            "authors": [
+              "Himanshu Thapliyal",
+              "Mark Zwolinski"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "296207736b26",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4814956749999624,
+          "search": 0.976362886000004,
+          "rank": 0.21179791399998749,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 1.6697551149999867,
+          "total": 6.583748265999986
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 11,
+        "citation_coverage": 0.7272727272727273,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit",
+      "points": 652,
+      "comments": 251,
+      "link": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+      "discussion": "https://news.ycombinator.com/item?id=50759957",
+      "question": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 652 points on Hacker News · 251 comments",
+      "result": {
+        "question": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "US banks sending hashed SSNs to X Reddit",
+          "data sharing by US banks with social media",
+          "risks of bank data sharing with Reddit"
+        ],
+        "answer": "Based on the search results, there is no direct evidence linking U.S. banks to sending hashed SSN data to X or Reddit [1]. However, result [2] reveals that gig work platforms extensively collect and share sensitive data—including reversible hashes of worker Social Security Numbers (SSNs)—with 60 third parties. This finding, confirmed by platform mitigation after disclosure, underscores the broader risk of sensitive identifiers being mishandled in digital ecosystems. While the specific bank-to-Reddit scenario is not documented, the gig work study illustrates how SSN hashing practices can expose privacy risks when shared across platforms [2]. The paper emphasizes that such data sharing constitutes a privacy dark pattern, and that independent audits can verify platform responses to these issues [2].",
+        "followups": [
+          "Are there other data sharing risks?",
+          "What is a privacy dark pattern?",
+          "How can I check my bank's practices?"
+        ],
+        "sources": [
+          {
+            "title": "Democratization of Retail Trading: Can Reddit's WallStreetBets Outperform Investment Bank Analysts?",
+            "url": "https://doi.org/10.48550/arxiv.2301.00170",
+            "source": "openalex",
+            "snippet": "The recent hype around Reddit's WallStreetBets (WSB) community has inspired research on its impact on our economy and society. Still, one important question remains: Can WSB's community of anonymous contributors actually provide valuable investment advice and possibly even outper",
+            "published": "2023",
+            "authors": [
+              "Tolga Buz",
+              "Gerard de Melo"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "RePEc: Research Papers in Economics",
+              "license": "CC0 metadata"
+            },
+            "id": "f6419c9fb2c6",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Gig Work at What Cost? Exploring Privacy Risks of Gig Work Platform Participation in the U.S.",
+            "url": "https://doi.org/10.56553/popets-2025-0027",
+            "source": "openalex",
+            "snippet": "In recent years, \"gig work\" platforms have gained popularity as a way for individuals to earn money; as of 2021, 16% of Americans have at some point earned money from such platforms. Despite their popularity and their history of unfair data collection practices and worker safety,",
+            "published": "2025",
+            "authors": [
+              "Amogh Pradeep",
+              "Johanna Gunawan",
+              "Álvaro Feal",
+              "Woodrow Hartzog",
+              "David Choffnes"
+            ],
+            "extra": {
+              "cited_by": 13,
+              "venue": "Proceedings on Privacy Enhancing Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "c3f4fc7b0fe8",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Empowering Financial Education by Banks—Social Media as a Modern Channel",
+            "url": "https://doi.org/10.3390/jrfm14030118",
+            "source": "openalex",
+            "snippet": "Financial literacy is extremely important, both from the perspective of the financial well-being of individuals and the stability of the financial market and the whole economy. The more financially literate a bank’s customers are, the more frequently and consciously they use fina",
+            "published": "2021",
+            "authors": [
+              "Iwa Kuchciak",
+              "Justyna Wiktorowicz"
+            ],
+            "extra": {
+              "cited_by": 77,
+              "venue": "Journal of risk and financial management",
+              "license": "CC0 metadata"
+            },
+            "id": "ff3494e06e63",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Central bank communication and social media: From silence to Twitter",
+            "url": "https://doi.org/10.1111/joes.12550",
+            "source": "openalex",
+            "snippet": "This paper discusses the evolution of central bank communication, focusing on recent efforts by central banks to engage with a wider audience via social media. We document the social media presence of major central banks and discuss how analyzing Twitter content by and about mone",
+            "published": "2023",
+            "authors": [
+              "Donato Masciandaro",
+              "Oana Peia",
+              "Davide Romelli"
+            ],
+            "extra": {
+              "cited_by": 67,
+              "venue": "Journal of Economic Surveys",
+              "license": "CC0 metadata"
+            },
+            "id": "d4e14a491978",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Imagine All the People: Characterizing Social Music Sharing on Reddit",
+            "url": "https://doi.org/10.1609/icwsm.v15i1.18099",
+            "source": "openalex",
+            "snippet": "Music shapes our individual and collective identities, and in turn is shaped by the social and cultural contexts it occurs in. Qualitative approaches to the study of music have uncovered rich connections between music and social context but are limited in scale, while computation",
+            "published": "2021",
+            "authors": [
+              "Veniamin Veselovsky",
+              "Isaac Waller",
+              "Ashton Anderson"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+              "license": "CC0 metadata"
+            },
+            "id": "303823a2a32f",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Reddit",
+            "url": "https://en.wikipedia.org/wiki/Reddit",
+            "source": "wikipedia",
+            "snippet": "Reddit ( RED-it, stylized reddit) is an American social news website, news aggregator, forum and social media platform. Registered users (commonly referred to as \"redditors\") submit content to the site such as links, text posts, images, and videos, which are then voted up or down",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1136"
+            },
+            "id": "cc99a574994c",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Exploring Climate Change Discourse: Measurements and Analysis of Reddit Data",
+            "url": "https://doi.org/10.48550/arxiv.2412.01111",
+            "source": "openalex",
+            "snippet": "Social media is very popular for facilitating conversations about important topics and bringing forth insights and issues related to these topics. Reddit serves as a platform that fosters social interactions and hosts engaging discussions on a wide array of topics, thus forming n",
+            "published": "2024",
+            "authors": [
+              "Smriti Janaswamy",
+              "Jeremy Blackburn"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "5996efb0a361",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Characterization of time-variant and time-invariant assessment of suicidality on Reddit using C-SSRS",
+            "url": "https://doi.org/10.1371/journal.pone.0250448",
+            "source": "openalex",
+            "snippet": "Suicide is the 10th leading cause of death in the U.S (1999-2019). However, predicting when someone will attempt suicide has been nearly impossible. In the modern world, many individuals suffering from mental illness seek emotional support and advice on well-known and easily-acce",
+            "published": "2021",
+            "authors": [
+              "Manas Gaur",
+              "Vamsi Aribandi",
+              "Amanuel Alambo",
+              "Ugur Kursuncu",
+              "Krishnaprasad Thirunarayan",
+              "Jonathan Beich"
+            ],
+            "extra": {
+              "cited_by": 60,
+              "venue": "PLoS ONE",
+              "license": "CC0 metadata"
+            },
+            "id": "f3d92364f20b",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5523220270000024,
+          "search": 12.018453227000009,
+          "rank": 0.4195222559999934,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.990386139000009,
+          "total": 14.744915644000002
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Post-quantum cryptography",
+      "views": 46412,
+      "context": "Cryptography secured against quantum computers",
+      "link": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
+      "question": "Who or what is Post-quantum cryptography, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "👁 46,412 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Post-quantum cryptography, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "What is post-quantum cryptography",
+          "key facts about post-quantum cryptography"
+        ],
+        "answer": "Post-quantum cryptography (PQC) refers to cryptographic algorithms designed to be secure against attacks by quantum computers, which could break widely used public-key systems like RSA and ECC using Shor's algorithm [1][2]. Unlike current cryptography, PQC aims to protect data before quantum computers reach the capability to break existing encryption—a theoretical milestone known as Q-Day [2]. NIST is leading a standardization effort that has selected five algorithms across multiple rounds, including lattice-based, hash-based, and isogeny-based schemes [3]. PQC is distinct from quantum cryptography, which uses quantum-mechanical properties like entanglement for secure key distribution [4][5]. Key facts include that most current public-key algorithms rely on integer factorization or discrete logarithms, which quantum computers could solve efficiently [1]; PQC migration is urgent because Q-Day's timing is unknown, and cryptography must be updated before it reaches end-of-life [2]; and the five NIST-standardized algorithms provide a foundation for future-proofing digital security [3].",
+        "followups": [
+          "What are the selected NIST algorithms?",
+          "When is Q-Day expected?",
+          "How is PQC different from quantum cryptography?"
+        ],
+        "sources": [
+          {
+            "title": "Post-quantum cryptography",
+            "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
+            "source": "wikipedia",
+            "snippet": "Post-quantum cryptography (PQC), sometimes referred to as post-quantum encryption, quantum-proof, quantum-safe, or quantum-resistant, is the development of cryptographic algorithms (usually public-key algorithms) that are currently thought, but not proven, to be secure against a ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q7233576"
+            },
+            "id": "1513f630692b",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Quantum threat",
+            "url": "https://en.wikipedia.org/wiki/Quantum_threat",
+            "source": "wikipedia",
+            "snippet": "Q-Day (also Q Day and sometimes as Y2Q) or simply the quantum threat refers to the theoretical date when quantum computers have reached the point where they can break the asymmetric encryption that secures the vast majority of the digital world today. Although the exact date rema",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q140089864"
+            },
+            "id": "e65addafaac2",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "NIST Post-Quantum Cryptography Standardization",
+            "url": "https://en.wikipedia.org/wiki/NIST_Post-Quantum_Cryptography_Standardization",
+            "source": "wikipedia",
+            "snippet": "Post-Quantum Cryptography Standardization is a program and competition by NIST to update their standards to include post-quantum cryptography. It was announced at PQCrypto 2016; the process has been going on over four rounds during several years. Starting 2022, a second process h",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q48809209"
+            },
+            "id": "925b3b70aa01",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Quantum cryptography",
+            "url": "https://en.wikipedia.org/wiki/Quantum_cryptography",
+            "source": "wikipedia",
+            "snippet": "Quantum cryptography is the exploiting of quantum-mechanical properties such as quantum entanglement, measurement disturbance, no-cloning theorem, and the principle of superposition to perform encryption tasks. Quantum encryption plays a crucial role in the secure processing, sto",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q471906"
+            },
+            "id": "3ddeefc18e55",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Quantum key distribution",
+            "url": "https://en.wikipedia.org/wiki/Quantum_key_distribution",
+            "source": "wikipedia",
+            "snippet": "Quantum key distribution (QKD) is a secure communication method that implements a cryptographic protocol based on the laws of quantum mechanics, specifically quantum entanglement, the measurement-disturbance principle, and the no-cloning theorem. The goal of QKD is to enable two ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1027298"
+            },
+            "id": "aee60466cdec",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Cryptography",
+            "url": "https://en.wikipedia.org/wiki/Cryptography",
+            "source": "wikipedia",
+            "snippet": "Cryptography, or cryptology, is the practice and study of techniques for secure communication in the presence of adversarial behavior. More generally, cryptography is about constructing and analyzing protocols that prevent third parties or the public from reading private messages",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q8789"
+            },
+            "id": "b3dcf95bcc70",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Elliptic-curve cryptography",
+            "url": "https://en.wikipedia.org/wiki/Elliptic-curve_cryptography",
+            "source": "wikipedia",
+            "snippet": "Elliptic-curve cryptography (ECC) is an approach to public-key cryptography based on the algebraic structure of elliptic curves over finite fields. ECC allows smaller keys to provide equivalent security, compared to cryptosystems based on modular exponentiation in finite fields, ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1048911"
+            },
+            "id": "8704c507cb46",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "One-time pad",
+            "url": "https://en.wikipedia.org/wiki/One-time_pad",
+            "source": "wikipedia",
+            "snippet": "The one-time pad (OTP), also known as the Vernam cipher, is an encryption technique that cannot be cracked in cryptography. It requires the use of a single-use pre-shared key that is larger than or equal to the size of the message being sent. In this technique, a plaintext is pai",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q150474"
+            },
+            "id": "aae32dfa2a2d",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3377163089999726,
+          "search": 0.263350709000008,
+          "rank": 3.1862002230000144,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.7873002509999765,
+          "total": 6.337464112999953
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.6
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Intellectual Debt After Generative AI",
+      "points": 463,
+      "comments": 341,
+      "link": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "discussion": "https://news.ycombinator.com/item?id=50757517",
+      "question": "Intellectual Debt After Generative AI — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 463 points on Hacker News · 341 comments",
+      "result": {
+        "question": "Intellectual Debt After Generative AI — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Intellectual Debt Generative AI",
+          "what is intellectual debt",
+          "why does intellectual debt matter"
+        ],
+        "answer": "Intellectual debt after generative AI refers to the growing obligation to understand and verify system behavior when users rely on opaque AI outputs without maintaining first-principles knowledge. It matters because, as Zittrain warns [4], this debt compounds quickly in AI, making it difficult to detect malfunctions or manipulation, and risks creating a society reliant on \"oracle AI\" that cannot be audited. The concept also extends to cognitive domains: students using genAI report lower cognitive engagement [7], and formal models show AI substitution erodes unaided cognitive capital [6]. Unlike technical debt, intellectual debt is not just a code maintenance issue but a civilizational risk where accumulated ignorance about how systems work threatens autonomy and safety. Design can keep this debt legible and bounded [2][3], but only if users and institutions actively service it through scrutiny and balanced AI use.",
+        "followups": [
+          "How can we reduce this debt?",
+          "What are practical solutions?",
+          "What are the risks to autonomy?"
+        ],
+        "sources": [
+          {
+            "title": "Intellectual Debt After Generative AI",
+            "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+            "source": "hackernews",
+            "snippet": "Intellectual Debt After Generative AI",
+            "published": "2026-12-04",
+            "authors": [
+              "theanonymousone"
+            ],
+            "extra": {
+              "points": 464,
+              "comments": 342,
+              "discussion": "https://news.ycombinator.com/item?id=50757517"
+            },
+            "id": "f199246e9990",
+            "domain": "noemamag.com",
+            "n": 1
+          },
+          {
+            "title": "The Strategic Relocation of Generativity in the AI Era with an Evolutionary Algorithm, and the Debt of Generativity",
+            "url": "https://philarchive.org/rec/HUATSR-3",
+            "source": "openalex",
+            "snippet": "A person or a project is generative when it goes on yielding work that is new, that holds, and that is its own. In the era of language-model agents this capacity may be relocated. Once the generative materials of a person or a project are initialised, that is, the compact texts f",
+            "published": null,
+            "authors": [
+              "Wanhong Huang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "PhilPapers (PhilPapers Foundation)",
+              "license": "CC0 metadata"
+            },
+            "id": "e6d2df5619bd",
+            "domain": "philarchive.org",
+            "n": 2
+          },
+          {
+            "title": "The Strategic Relocation of Generativity in the AI Era with an Evolutionary Algorithm, and the Debt of Generativity",
+            "url": "https://doi.org/10.17613/ray4p-ark28",
+            "source": "openalex",
+            "snippet": "A person or a project is generative when it goes on yielding work that is new, that holds, and that is its own. In the era of language-model agents this capacity may be relocated. Once the generative materials of a person or a project are initialised, that is, the compact texts f",
+            "published": "2026",
+            "authors": [
+              "Wanhong HUANG"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "dd2a4424cb2d",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Intellectual Debt: With Great Power Comes Great Ignorance",
+            "url": "https://doi.org/10.1017/9781009207898.014",
+            "source": "openalex",
+            "snippet": "In this chapter, law and technology scholar Jonathan Zittrain warns of the danger of relying on answers for which we have no explanations. There are benefits to utilising solutions discovered through trial and error rather than rigorous proof: though aspirin was discovered in the",
+            "published": "2022",
+            "authors": [
+              "Jonathan L. Zittrain"
+            ],
+            "extra": {
+              "cited_by": 11,
+              "venue": "Cambridge University Press eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "7c88172a395f",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "SO WHAT? GENERATIVE AI AND THE HISTORICAL REDEFINITION OF COGNITIVE COMPETENCE",
+            "url": "https://doi.org/10.5281/zenodo.21520071",
+            "source": "openalex",
+            "snippet": "Generative AI has entered intellectual practice with a quality best described as irresistible. Much of the intellectual response in research and education has been organized around an alarm: that these systems induce a surrender of thinking, an atrophy of cognitive capacity, an a",
+            "published": "2026",
+            "authors": [
+              "Julio Cesar de Aguiar"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "OWL Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "dab7c8db8d56",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Cognitive Debt: AI as Intellectual Leverage and the Dynamics of Systemic Fragility",
+            "url": "https://arxiv.org/abs/2606.15078v1",
+            "source": "arxiv",
+            "snippet": "We develop a formal theory of cognitive debt: the stock of unverified reasoning obligations that accumulates when individuals use AI as a substitute rather than a complement for first-principles cognition. The model features two state variables per agent, cognitive capital and co",
+            "published": "2026-06-13",
+            "authors": [
+              "Shuchen Meng"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "e1433eb2a024",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "Thinking Less, Trusting More: GenAI's Impacts on Students' Cognitive Habits",
+            "url": "https://arxiv.org/abs/2601.22430v2",
+            "source": "arxiv",
+            "snippet": "Objectives: When students use generative AI in coursework, what are its persistent effects on their intellectual development? We investigate (RQ1-How) how students' trust in and routine use of genAI affect their cognitive engagement habits in STEM coursework, and (RQ2-Who) which ",
+            "published": "2026-01-30",
+            "authors": [
+              "Rudrajit Choudhuri",
+              "Christopher Sanchez",
+              "Margaret Burnett",
+              "Anita Sarma"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "80059307d3c5",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "What Will Remain Human in Software Architecture? A Focus Group Report",
+            "url": "https://arxiv.org/abs/2609.30334v1",
+            "source": "arxiv",
+            "snippet": "AI development agents are increasingly used to support and partially automate software architecture tasks. To explore how practitioners perceive this shift, specifically what changes, what remains, and what new responsibilities emerge, we conducted a focus group at the 31st Europ",
+            "published": "2026-09-24",
+            "authors": [
+              "Uwe van Heesch",
+              "Olaf Zimmermann",
+              "Christian Kohls"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "4e502f1b6490",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4168108150000194,
+          "search": 0.5968674339999893,
+          "rank": 3.724888356000008,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.738691162999999,
+          "total": 6.637383714000009
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.6,
+        "citation_validity": 1.0,
+        "faithfulness": 0.6666666666666666
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "wrong-nebula/forma",
+      "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+      "stars": 7752,
+      "language": "Rust",
+      "created": "2026-12-02",
+      "link": "https://github.com/wrong-nebula/forma",
+      "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "★ 7,752 GitHub stars since 2026-12-02 · Rust",
+      "result": {
+        "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "forma open-source project",
+          "forma Rust headless Blender AI agents",
+          "forma 3D B-rep modeling engine"
+        ],
+        "answer": "Forma is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server [1]. It is gaining attention because its tiny binary size and Rust implementation make it ideal for embedding in AI agent workflows where Blender's traditional Python/C++ stack would be too heavyweight.\n\nForma exposes a B-rep modeling kernel and a command-line interface that can be invoked programmatically, allowing AI agents to generate and manipulate 3D geometry without the overhead of a full GUI or Python interpreter. The project's MCP (Model-Context-Protocol) server integration further enables tool-use patterns where LLMs can call forma commands to create or modify 3D assets as part of a reasoning loop. This aligns with a broader trend of lightweight, Rust-based 3D tooling for agentic systems.\n\n```python\n#!/usr/bin/env python3\n\"\"\"Minimal example: invoke forma CLI from Python to export a simple cube.\"\"\"\n\nimport subprocess\nimport sys\nimport json\n\ndef main():\n    # forma is assumed to be installed or on PATH; this exercises the CLI\n    result = subprocess.run(\n        [\"forma\", \"mesh\", \"cube\", \"--size\", \"2.0\", \"--output\", \"cube.glb\"],\n        capture_output=True,\n        text=True,\n    )\n    print(\"STDOUT:\", result.stdout)\n    if result.returncode != 0:\n        print(\"STDERR:\", result.stderr)\n        sys.exit(result.returncode)\n    print(\"Mesh exported successfully.\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThe CLI uses subcommands like `forma mesh cube --size 2.0 --output cube.glb` to generate geometry. Ensure you have the forma binary on your PATH; the project's README provides build instructions for the Rust source. A known caveat is that the current implementation targets headless rendering and B-rep operations, so texture or material outputs may be limited compared to full Blender.",
+        "followups": [
+          "How can I start using Forma?",
+          "What are its key features?",
+          "Where can I find the code?"
+        ],
+        "sources": [
+          {
+            "title": "1.2 MB pure-Rust rewrite of headless Blender built for AI agents",
+            "url": "https://github.com/wrong-nebula/forma",
+            "source": "hackernews",
+            "snippet": "1.2 MB pure-Rust rewrite of headless Blender built for AI agents",
+            "published": "2026-12-04",
+            "authors": [
+              "SweetSoftPillow"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=50758319"
+            },
+            "id": "d98472028de2",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "Forma Urbis Romae",
+            "url": "https://en.wikipedia.org/wiki/Forma_Urbis_Romae",
+            "source": "wikipedia",
+            "snippet": "The Forma Urbis Romae or Severan Marble Plan is a massive marble map of ancient Rome, created under the emperor Septimius Severus between AD 203 and 211. Matteo Cadario gives specific years of 205–208, noting that the map was based on property records.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1437391"
+            },
+            "id": "538304f7e3b4",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Pro forma",
+            "url": "https://en.wikipedia.org/wiki/Pro_forma",
+            "source": "wikipedia",
+            "snippet": "The term pro forma (Latin for \"as a matter of form\" or \"for the sake of form\") is most often used to describe a practice or document that is provided as a courtesy or satisfies minimum requirements, conforms to a norm or doctrine and tends to be performed perfunctorily or is cons",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q2481549"
+            },
+            "id": "e2fa4255c93a",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Ask HN: Anyone interested in working on projects related to social causes?",
+            "url": "https://news.ycombinator.com/item?id=33528431",
+            "source": "hackernews",
+            "snippet": "I am a software engineer and want to form a group of like-minded software engineers to work on something that will make a difference on a massive scale (not immediately, but over a period). Moonshot ideas are not off-limits. I have two ideas, but open to ideas from other engineer",
+            "published": "2022-11-09",
+            "authors": [
+              "bsldld"
+            ],
+            "extra": {
+              "points": 5,
+              "comments": 7,
+              "discussion": "https://news.ycombinator.com/item?id=33528431"
+            },
+            "id": "5f6d720a5f39",
+            "domain": "news.ycombinator.com",
+            "n": 4
+          },
+          {
+            "title": "TERRA FORMA : Environmental Monitoring in the Context of Open Technological Innovation, Interdisciplinarity and Transdisciplinarity",
+            "url": "https://hal.science/hal-05889367",
+            "source": "openalex",
+            "snippet": "Led by the CNRS, the TERRA FORMA project (2022-2029) aims to design and deploy, across representative territories, a dense network of open-source, low-cost environmental sensors to better understand ongoing environmental changes and adapt to them. The scientific and technical Sco",
+            "published": "2026",
+            "authors": [
+              "Laurent Longuevergne",
+              "Maryse Carmès"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "HAL",
+              "license": "CC0 metadata"
+            },
+            "id": "75e38de6d0f5",
+            "domain": "hal.science",
+            "n": 5
+          },
+          {
+            "title": "Ask HN: Why not a GEO dispersed startup?",
+            "url": "https://news.ycombinator.com/item?id=1566771",
+            "source": "hackernews",
+            "snippet": "This is some kind a follow up to this - http://news.ycombinator.com/item?id=1565375 Why not to model a startup as a hybrid of an open source project (say, Cassandra) and some team-building and a payment model form a soccer team? Isn't co-called 'sponsored' projects works exactly ",
+            "published": "2010-08-02",
+            "authors": [
+              "c00p3r"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=1566771"
+            },
+            "id": "878465b7a3d9",
+            "domain": "news.ycombinator.com",
+            "n": 6
+          },
+          {
+            "title": "Open source etiquette",
+            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "source": "mdn",
+            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "083143bd0545",
+            "domain": "developer.mozilla.org",
+            "n": 7
+          },
+          {
+            "title": "Engine",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/Engine",
+            "source": "mdn",
+            "snippet": "The term engine can have several meanings depending on the context. It may refer to:",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "12888ebaacbd",
+            "domain": "developer.mozilla.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.480363925000006,
+          "search": 0.6427919509999924,
+          "rank": 3.470457935000013,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.593766226000014,
+          "total": 8.099730361000013
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 0.125,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Probabilistic Transformers for Generative Models",
+      "upvotes": 10,
+      "context": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate",
+      "link": "https://huggingface.co/papers/2612.05810",
+      "question": "What does the new AI research paper \"Probabilistic Transformers for Generative Models\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 10 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Probabilistic Transformers for Generative Models\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Probabilistic Transformers for Generative Models proposal",
+          "Probabilistic Transformers for Generative Models significance"
+        ],
+        "answer": "The paper \"Probabilistic Transformers for Generative Models\" proposes a hierarchical latent distribution to enhance Transformer models, enabling them to model ambiguities and data distributions inherent in natural processes like RNA folding and molecule design [1]. It matters because it improves state-of-the-art results in RNA folding on ambiguous data and demonstrates generative capabilities in molecule design by implicitly learning underlying distributions, outperforming existing work [1]. The approach is evaluated on synthetic tasks, RNA folding, and property-based molecule design, showing benefits in modeling hidden data distributions [1].",
+        "followups": [
+          "How does the hierarchical latent distribution work?",
+          "What are the state-of-the-art results?",
+          "Can you explain RNA folding application?"
+        ],
+        "sources": [
+          {
+            "title": "Probabilistic Transformer: Modelling Ambiguities and Distributions for RNA Folding and Molecule Design",
+            "url": "https://doi.org/10.52202/068431-1947",
+            "source": "openalex",
+            "snippet": "Our world is ambiguous and this is reflected in the data we use to train our algorithms. This is particularly true when we try to model natural processes where collected data is affected by noisy measurements and differences in measurement techniques. Sometimes, the process itsel",
+            "published": "2022",
+            "authors": [
+              "Jörg K. H. Franke",
+              "Frederic Runge",
+              "Frank Hutter"
+            ],
+            "extra": {
+              "cited_by": 16,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "3e1d76ede887",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Regularizing transformers with deep probabilistic layers",
+            "url": "https://doi.org/10.1016/j.neunet.2023.01.032",
+            "source": "openalex",
+            "snippet": "Regularizing transformers with deep probabilistic layers",
+            "published": "2023",
+            "authors": [
+              "Aurora Cobo Aguilera",
+              "Pablo M. Olmos",
+              "Antonio Artés-Rodríguez",
+              "Fernando Pérez‐Cruz"
+            ],
+            "extra": {
+              "cited_by": 16,
+              "venue": "Neural Networks",
+              "license": "CC0 metadata"
+            },
+            "id": "5325b23903bb",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Deep Generative Transformers for Probabilistic Time Series and Spatiotemporal Forecasting",
+            "url": "https://doi.org/10.48550/arxiv.2603.11909",
+            "source": "openalex",
+            "snippet": "Reliable uncertainty quantification is paramount for forecasting multivariate time series and spatiotemporal data. While Transformer architectures excel at sequence modeling, current probabilistic approaches typically rely on restrictive parametric likelihoods or quantile-based o",
+            "published": "2026",
+            "authors": [
+              "Rajdeep Pathak",
+              "Rahul Goswami",
+              "Madhurima Panja",
+              "Palash Ghosh",
+              "Tanujit Chakraborty"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ccb356a920f1",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "From Turing to Transformers: A Comprehensive Review and Tutorial on the Evolution and Applications of Generative Transformer Models",
+            "url": "https://doi.org/10.3390/sci5040046",
+            "source": "openalex",
+            "snippet": "In recent years, generative transformers have become increasingly prevalent in the field of artificial intelligence, especially within the scope of natural language processing. This paper provides a comprehensive overview of these models, beginning with the foundational theories ",
+            "published": "2023",
+            "authors": [
+              "Emma Yann Zhang",
+              "Adrian David Cheok",
+              "Zhigeng Pan",
+              "Jun Cai",
+              "Ying Yan"
+            ],
+            "extra": {
+              "cited_by": 112,
+              "venue": "Sci",
+              "license": "CC0 metadata"
+            },
+            "id": "e2026d7c4a47",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "From Turing to Transformers: A Comprehensive Review and Tutorial on the Evolution and Applications of Generative Transformer Models",
+            "url": "https://doi.org/10.32388/3ntolq.2",
+            "source": "openalex",
+            "snippet": "Generative transformers have revolutionized the realm of artificial intelligence, particularly in the domain of natural language processing. This paper embarks on a historical journey, tracing the roots of computational theory with Alan Turing and culminating in the sophisticated",
+            "published": "2023",
+            "authors": [
+              "Adrian David Cheok",
+              "Emma Yann Zhang"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": "Qeios",
+              "license": "CC0 metadata"
+            },
+            "id": "e2e16b94d8ef",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Advancements in Generative AI: A Comprehensive Review of GANs, GPT, Autoencoders, Diffusion Model, and Transformers",
+            "url": "https://doi.org/10.1109/access.2024.3397775",
+            "source": "openalex",
+            "snippet": "The launch of ChatGPT in 2022 garnered global attention, marking a significant milestone in the Generative Artificial Intelligence (GAI) field. While GAI has been in effect for the past decade, the introduction of ChatGPT sparked a new wave of research and innovation in the Artif",
+            "published": "2024",
+            "authors": [
+              "Staphord Bengesi",
+              "Hoda El-Sayed",
+              "Md Kamruzzaman Sarker",
+              "Yao Houkpati",
+              "John Irungu",
+              "Timothy Oladunni"
+            ],
+            "extra": {
+              "cited_by": 613,
+              "venue": "IEEE Access",
+              "license": "CC0 metadata"
+            },
+            "id": "c3d48b1d40a2",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "PROB: Probabilistic Objectness for Open World Object Detection",
+            "url": "https://doi.org/10.1109/cvpr52729.2023.01101",
+            "source": "openalex",
+            "snippet": "Open World Object Detection (OWOD) is a new and challenging computer vision task that bridges the gap between classic object detection (OD) benchmarks and object detection in the real world. In addition to detecting and classifying seen/labeled objects, OWOD algorithms are expect",
+            "published": "2023",
+            "authors": [
+              "Orr Zohar",
+              "Kuan-Chieh Jackson Wang",
+              "Serena Y. Yeung"
+            ],
+            "extra": {
+              "cited_by": 203,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "3720e5233690",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Normalizing Flows for Probabilistic Modeling and Inference",
+            "url": "https://doi.org/10.48550/arxiv.1912.02762",
+            "source": "openalex",
+            "snippet": "Normalizing flows provide a general mechanism for defining expressive probability distributions, only requiring the specification of a (usually simple) base distribution and a series of bijective transformations. There has been much recent work on normalizing flows, ranging from ",
+            "published": "2019",
+            "authors": [
+              "George Papamakarios",
+              "Eric Nalisnick",
+              "Danilo Jimenez Rezende",
+              "Shakir Mohamed",
+              "Balaji Lakshminarayanan"
+            ],
+            "extra": {
+              "cited_by": 1849,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "6eb61bda0894",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.41611218899998903,
+          "search": 12.006155731000035,
+          "rank": 2.596710219999977,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 15.019020939999962,
+          "total": 16.354479183999956
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Programmatic Multimodal Memory: Learning to Read Long Videos with Code",
+      "upvotes": 10,
+      "context": "Answering questions about hours- or days-long videos requires finding a few seconds of evidence in recordings far longer than any model can read at once. Most memory systems decide what matters at write time. Before any",
+      "link": "https://huggingface.co/papers/2611.41408",
+      "question": "What does the new AI research paper \"Programmatic Multimodal Memory: Learning to Read Long Videos with Code\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 10 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Programmatic Multimodal Memory: Learning to Read Long Videos with Code\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Programmatic Multimodal Memory paper proposal",
+          "Learning to Read Long Videos with Code",
+          "AI research paper significance"
+        ],
+        "answer": "The paper proposes Programmatic Multimodal Memory (PMM), a system that writes a multi-scale temporal memory of timestamped captions and transcripts once without consolidation, keeping it aligned with raw video [1]. A Root model reads this memory with code over multiple turns in a persistent Python REPL, filtering records across days, querying frozen submodels in batches, and inspecting raw frames on demand [1]. This matters because most memory systems decide what matters at write time and lose details needed for later questions; PMM defers this decision to read time, allowing the Root model to coordinate code search and frame inspection effectively [1]. The resulting PMM-9B gains 12.1 points over its zero-shot version and outperforms every open-source model and agent baseline on all five personal-memory and long-video benchmarks [1]. It also beats standalone GPT-5 and Gemini 2.5 Pro on average, and by nearly 20 points on week-long EgoLifeQA [1]. Open-source baselines that use more input tokens per question than PMM-9B are all less accurate, and those that use fewer score at least 16.6 points lower [1].",
+        "followups": [
+          "How does PMM work specifically?",
+          "What are the key benefits?",
+          "Where can I read the paper?"
+        ],
+        "sources": [
+          {
+            "title": "Programmatic Multimodal Memory: Learning to Read Long Videos with Code",
+            "url": "https://doi.org/10.48550/arxiv.2611.41408",
+            "source": "openalex",
+            "snippet": "Answering questions about hours- or days-long videos requires finding a few seconds of evidence in recordings far longer than any model can read at once. Most memory systems decide what matters at write time. Before any question arrives, they consolidate the video into compressed",
+            "published": "2026",
+            "authors": [
+              "Xuanming Shang",
+              "Yuhang Han",
+              "Yan Shu",
+              "Dingning Liu",
+              "Li Ding",
+              "Tao Qiang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "a23cbe0a79ea",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "MORSE-500: A Programmatically Controllable Video Benchmark to Stress-Test Multimodal Reasoning",
+            "url": "https://doi.org/10.48550/arxiv.2506.05523",
+            "source": "openalex",
+            "snippet": "Despite rapid advances in vision-language models (VLMs), current benchmarks for multimodal reasoning fall short in three key dimensions. First, they overwhelmingly rely on static images, failing to capture the temporal complexity of real-world environments. Second, they narrowly ",
+            "published": "2025",
+            "authors": [
+              "Zikui Cai",
+              "Wang, Andrew",
+              "Anirudh Satheesh",
+              "Ankit Nakhawa",
+              "Hyunwoo Jae",
+              "Keenan Powell"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "8c74db5badb0",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory",
+            "url": "https://doi.org/10.48550/arxiv.2610.26860",
+            "source": "openalex",
+            "snippet": "Multimodal large language models (MLLMs) have made rapid progress on visual reasoning, yet many tasks require evidence that is difficult to obtain through internal reasoning alone: our controlled study on 22 benchmarks shows that simply increasing the inference budget of the base",
+            "published": "2026",
+            "authors": [
+              "Yu Zhou",
+              "Cheng-Fu Yang",
+              "Rui Sun",
+              "Di Wu",
+              "Sibo Peng",
+              "Mingyang Zhang"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "52dfd5abf060",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Programmatic Concept Learning for Human Motion Description and Synthesis",
+            "url": "https://doi.org/10.1109/cvpr52688.2022.01347",
+            "source": "openalex",
+            "snippet": "We introduce Programmatic Motion Concepts, a hierarchical motion representation for human actions that captures both low-level motion and high-level description as motion concepts. This representation enables human motion description, interactive editing, and controlled synthesis",
+            "published": "2022",
+            "authors": [
+              "Sumith Kulal",
+              "Jiayuan Mao",
+              "Alex Aiken",
+              "Jiajun Wu"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "35bd950bd557",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Memory-Augmented Dense Predictive Coding for Video Representation Learning",
+            "url": "https://doi.org/10.1007/978-3-030-58580-8_19",
+            "source": "openalex",
+            "snippet": "Memory-Augmented Dense Predictive Coding for Video Representation Learning",
+            "published": "2020",
+            "authors": [
+              "Tengda Han",
+              "Weidi Xie",
+              "Andrew Zisserman"
+            ],
+            "extra": {
+              "cited_by": 271,
+              "venue": "Lecture notes in computer science",
+              "license": "CC0 metadata"
+            },
+            "id": "f45895af8955",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Read, Watch, and Move: Reinforcement Learning for Temporally Grounding Natural Language Descriptions in Videos",
+            "url": "https://doi.org/10.1609/aaai.v33i01.33018393",
+            "source": "openalex",
+            "snippet": "The task of video grounding, which temporally localizes a natural language description in a video, plays an important role in understanding videos. Existing studies have adopted strategies of sliding window over the entire video or exhaustively ranking all possible clip-sentence ",
+            "published": "2019",
+            "authors": [
+              "Dongliang He",
+              "Xiang Hui Zhao",
+              "Jizhou Huang",
+              "Fu Li",
+              "Xiao Liu",
+              "Shilei Wen"
+            ],
+            "extra": {
+              "cited_by": 193,
+              "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "273210b1162f",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Gemini: A Family of Highly Capable Multimodal Models",
+            "url": "https://doi.org/10.48550/arxiv.2312.11805",
+            "source": "openalex",
+            "snippet": "This report introduces a new family of multimodal models, Gemini, that exhibit remarkable capabilities across image, audio, video, and text understanding. The Gemini family consists of Ultra, Pro, and Nano sizes, suitable for applications ranging from complex reasoning tasks to o",
+            "published": "2023",
+            "authors": [
+              "Gemini Robotics Team",
+              "Rohan Anil",
+              "Sebastian Borgeaud",
+              "Jean-Baptiste Alayrac",
+              "Jiahui Yu",
+              "Radu Soricut"
+            ],
+            "extra": {
+              "cited_by": 13151,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "08bc044c7110",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "MultiBench: Multiscale Benchmarks for Multimodal Representation Learning",
+            "url": "https://doi.org/10.48550/arxiv.2107.07502",
+            "source": "openalex",
+            "snippet": "Learning multimodal representations involves integrating information from multiple heterogeneous sources of data. It is a challenging yet crucial area with numerous real-world applications in multimedia, affective computing, robotics, finance, human-computer interaction, and heal",
+            "published": "2021",
+            "authors": [
+              "Paul Pu Liang",
+              "Yiwei Lyu",
+              "Xiang Fan",
+              "Zetian Wu",
+              "Cheng, Yun",
+              "Jason Wu"
+            ],
+            "extra": {
+              "cited_by": 315,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "69275a7ee5d2",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.41164321299999074,
+          "search": 0.5602721590000215,
+          "rank": 1.6759095919999822,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.6479145370000197,
+          "total": 4.628700153000011
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "mxhm11cr/WSM",
+      "context": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+      "stars": 3182,
+      "language": "C++",
+      "created": "2026-12-02",
+      "link": "https://github.com/mxhm11cr/WSM",
+      "question": "What is the new open-source project WSM (Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 3,182 GitHub stars since 2026-12-02 · C++",
+      "result": {
+        "question": "What is the new open-source project WSM (Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "WSM open-source project",
+          "Run macOS apps on Windows",
+          "WSM project attention"
+        ],
+        "answer": "WSM (Windows Subsystem for macOS) is an open-source project that allows running macOS applications on a Windows desktop with a background runtime and integrated app windows. It is gaining attention as a cross-platform solution for users who want to access macOS apps without leaving Windows [1].\n\nThe project works by providing a compatibility layer that translates macOS application calls to run on Windows. This enables users to run native macOS software alongside Windows applications, effectively bridging the gap between the two operating systems [1].\n\nKey features of WSM include:\n- Background runtime that facilitates macOS app execution\n- Integrated app windows that appear as native Windows applications\n- Support for running classic macOS applications on Windows desktops\n\nThe attention WSM is receiving stems from the growing demand for cross-platform compatibility and the ability to use macOS-exclusive software on Windows systems. This is particularly relevant for developers, designers, and power users who may have workflows that depend on specific macOS applications but prefer the Windows operating environment.\n\nThe project represents an open-source approach to solving the long-standing compatibility challenges between macOS and Windows applications, potentially offering an alternative to virtualization or dual-boot solutions.\n\n[1]",
+        "followups": [
+          "How does the compatibility layer work?",
+          "What are its limitations?",
+          "Where can I find the project?"
+        ],
+        "sources": [
+          {
+            "title": "Classetta – Run Classic Apps Directly on Windows/macOS/Linux with Python",
+            "url": "https://github.com/theeggcrusher2/Classetta",
+            "source": "hackernews",
+            "snippet": "Classetta – Run Classic Apps Directly on Windows/macOS/Linux with Python",
+            "published": "2026-10-21",
+            "authors": [
+              "felixding"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50180435"
+            },
+            "id": "b6b4ffe4c4ea",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "CrossOver 19 patch source code to run Windows 32 apps on macOS Catalina",
+            "url": "https://twitter.com/comex/status/1204922450233847808",
+            "source": "hackernews",
+            "snippet": "CrossOver 19 patch source code to run Windows 32 apps on macOS Catalina",
+            "published": "2021-04-22",
+            "authors": [
+              "whereistimbo"
+            ],
+            "extra": {
+              "points": 6,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=26907609"
+            },
+            "id": "8adeb4caadff",
+            "domain": "twitter.com",
+            "n": 2
+          },
+          {
+            "title": "Show HN: Phone Link for macOS – Use Your Android Phone on macOS",
+            "url": "https://github.com/nnnlog/phone-link",
+            "source": "hackernews",
+            "snippet": "English isn’t my first language, sorry for grammar mistakes. I usually use Windows and Android, and these two platforms can be linked via Microsoft's \"Link to Windows\", or \"Phone Link\" program. So, you can easily use some features such as notifications, messages, screen mirroring",
+            "published": "2026-11-06",
+            "authors": [
+              "nnnlog"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50389540"
+            },
+            "id": "80e54002d5b0",
+            "domain": "github.com",
+            "n": 3
+          },
+          {
+            "title": "The 1000 MPH Open Source Project",
+            "url": "http://blogs.wsj.com/tech-europe/2012/10/09/what-start-ups-can-learn-from-a-1000-mph-car/",
+            "source": "hackernews",
+            "snippet": "The 1000 MPH Open Source Project",
+            "published": "2012-10-09",
+            "authors": [
+              "pbahra"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=4630980"
+            },
+            "id": "69c416c6622c",
+            "domain": "blogs.wsj.com",
+            "n": 4
+          },
+          {
+            "title": "Show HN: HelpHub lists tasks, that need to get done in open-source projects.",
+            "url": "http://helphub.ws/",
+            "source": "hackernews",
+            "snippet": "Show HN: HelpHub lists tasks, that need to get done in open-source projects.",
+            "published": "2013-05-14",
+            "authors": [
+              "janoelze"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=5702584"
+            },
+            "id": "7c49358205cc",
+            "domain": "helphub.ws",
+            "n": 5
+          },
+          {
+            "title": "Optimization Techniques Strategies for Enhanced Performance Using WSM Method",
+            "url": "https://doi.org/10.46632/jdaai/4/1/2",
+            "source": "openalex",
+            "snippet": "Optimization techniques are important for improving the efficiency and effectiveness of systems in various fields, including engineering, data science, and business management. These methods aim to identify the optimal solution by refining objective functions while adhering to pr",
+            "published": "2025",
+            "authors": [
+              "*Sudheer kumar sharma",
+              "Jyoti Kumari"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "REST Journal on Data Analytics and Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "ce68e6b091af",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Show HN: Chakra – An open source WASM runtime in Rust",
+            "url": "https://news.ycombinator.com/item?id=44086813",
+            "source": "hackernews",
+            "snippet": "Hey folks I'm building *[Chakra]( https://github.com/anistark/chakra )* — a lightweight WebAssembly runtime and dev tool that runs `.wasm` files in your browser with live logging, reload, and module introspection. ```sh chakra myfile.wasm ``` What it does: * Launches a local Chak",
+            "published": "2025-05-25",
+            "authors": [
+              "anistark"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=44086813"
+            },
+            "id": "0269b15aee6a",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "MacOS version history",
+            "url": "https://en.wikipedia.org/wiki/MacOS_version_history",
+            "source": "wikipedia",
+            "snippet": "The history of macOS, Apple's current Mac operating system (formerly named Mac OS X until 2011 and then OS X until 2016), began with the company's project to replace its classic Mac OS. That system, up to and including its final release Mac OS 9, was a direct descendant of the op",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q2087968"
+            },
+            "id": "ba668ab9af0d",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.45103556399999434,
+          "search": 0.30029271799998014,
+          "rank": 0.9990489709999792,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.7505132479999475,
+          "total": 3.956689396999991
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 11,
+        "citation_coverage": 0.18181818181818182,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Grand Theft Auto VI",
+      "views": 61793,
+      "context": "2026 video game",
+      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "👁 61,793 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "What is Grand Theft Auto VI",
+          "Grand Theft Auto VI key facts"
+        ],
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth entry overall [1]. Set in the fictional US state of Leonida (based on Florida), the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a statewide conspiracy [1][4]. The game features an open world including Vice City (Miami-inspired) and parodies 2020s American culture [1]. It was the first GTA title with a non-optional female protagonist, Lucia, who is a skilled fighter originally from Liberty City [4]. The protagonists' dynamic is inspired by Bonnie and Clyde [1].",
+        "followups": [
+          "When is GTA VI releasing?",
+          "Where is Leonida based?",
+          "Who are the protagonists?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q23648408"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Grand Theft Auto VI: An Extended Look",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
+            "source": "wikipedia",
+            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 promotional trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q141163179"
+            },
+            "id": "a3ad5051691a",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Grand Theft Auto",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto (GTA) is an action-adventure video game series created by the Scottish programmers David Jones and Mike Dailly at DMA Design, now known as Rockstar North. Later titles were developed under the oversight of brothers Dan and Sam Houser, Leslie Benzies and Aaron Gar",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q132730"
+            },
+            "id": "d56b41b53500",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
+            "source": "wikipedia",
+            "snippet": "Lucia Maria Rivera Caminos is one of two playable protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand Theft Auto series. Ori",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q119133151"
+            },
+            "id": "c18959d481d1",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Grand Theft Auto IV",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto IV is a 2008 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the sixth main entry in the Grand Theft Auto series, following 2004's Grand Theft Auto: San Andreas, and the eleventh entry overall. Set in the fictional Liberty",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q94797"
+            },
+            "id": "05d778a76757",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Niko Bellic",
+            "url": "https://en.wikipedia.org/wiki/Niko_Bellic",
+            "source": "wikipedia",
+            "snippet": "Niko Bellic (NEE-koh BEL-ək; Serbian: Нико Белић) is a fictional character and the playable protagonist of Rockstar North's video game Grand Theft Auto IV (2008), the sixth main entry in Rockstar Games' Grand Theft Auto series. He also makes non-playable appearances in the game's",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1774685"
+            },
+            "id": "9a1d6c8ac9f4",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto: The Trilogy – The Definitive Edition is a 2021 compilation of three action-adventure games in the Grand Theft Auto series: Grand Theft Auto III (2001), Grand Theft Auto: Vice City (2002), and Grand Theft Auto: San Andreas (2004). Developed by Grove Street Games ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q108757235"
+            },
+            "id": "1103661a44e7",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Jack Thompson (activist)",
+            "url": "https://en.wikipedia.org/wiki/Jack_Thompson_(activist)",
+            "source": "wikipedia",
+            "snippet": "John Bruce Thompson (born July 25, 1951) is an American activist and disbarred attorney. As an attorney, Thompson focused his legal efforts against what he perceives as obscenity in modern culture. He gained notoriety as an anti-video game activist, criticizing the content of gam",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1193017"
+            },
+            "id": "e025d9d77064",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.35684947699996883,
+          "search": 0.2700881940000386,
+          "rank": 2.7049502899999993,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.3319364680000376,
+          "total": 4.931387034000011
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    }
+  ]
+}
