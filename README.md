@@ -21,6 +21,7 @@ Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a qu
 
 | Feature | How |
 |---|---|
+| **Share & export (signed permalinks)** 🆕 | A *Share* button on every answer gives a link that **carries the whole answer** (question, answer, numbered sources with their passages, which NVIDIA model did each step, what was checked, and when), compressed into the link itself, so it keeps working after the server restarts. Prajna **signs** it (HMAC-SHA256): whoever opens it sees *Verified: unchanged* or a warning that the text was edited. Also **Download Markdown** (every `[n]` links to its source) and **Save as PDF** (a clean, light print layout with sources and an "as of" date) |
 | **Perspective map** 🆕 | A *Perspectives* page (`/#perspectives`). One topic, read in the English, Chinese, Hindi, Spanish, Arabic and Russian Wikipedias: which editions cover it, where they differ (English paraphrase + each edition's own words, every quote looked up in the original), what they all agree on, what each one leads with, and the years each opening mentions. Nemotron Lightning compares all six in one call; quotes and years are checked in code |
 | **Debate mode** 🆕 | A *Debate* page (`/#debate`). Two Nemotron agents argue for and against a motion from the same 10 reranked passages, then rebut each other. Every point is checked against the passage it cites (backed / weakly cited / no evidence) and the verdict is counted in code, not declared by a model |
 | **Answer → infographic** 🆕 | An *Infographic* button on every answer: Nemotron Bolt picks the headline numbers and key points, every number is checked against its cited passage (unfound ones are dropped), and the browser draws a shareable card with the sources on it (Download PNG) |
@@ -154,6 +155,8 @@ You can swap in a bigger answer model by setting `LLM_MODEL`, for example `nvidi
 | `POST` | `/api/search` | `{query, focus, thread_id?}` → **SSE** events: `status`, `lang`, `queries`, `sources`, `token`, `replace`, `evidence`, `followups`, `trace` (Glass-box mode), `done`, `error` |
 | `POST` | `/api/factcheck` | `{claim, focus?, lang?}` → verdict, confidence, stance counts, agreement, summary, evidence (stance + reason + passage per source), models, timings |
 | `POST` | `/api/compare` | `{a, b}` or `{query: "A vs B"}`, plus `focus?, lang?, aspects?` → rows (aspect + cited cell per side), summary, coverage, evidence tagged by side, models, timings |
+| `POST` | `/api/share` | `{turn_id, thread_id, lang?}` → signed snapshot of a stored answer (for a `/#s=…` link) + Markdown export |
+| `POST` | `/api/share/verify` | `{snapshot}` → `verified` / `modified` / `unsigned` / `unknown`, + Markdown |
 | `GET` | `/api/threads` | recent threads |
 | `GET` | `/api/threads/{id}` | full thread with turns, sources, timings |
 | `DELETE` | `/api/threads/{id}` | delete thread |

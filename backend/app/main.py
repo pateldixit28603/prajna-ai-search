@@ -45,6 +45,7 @@ from .sources.stackoverflow import StackOverflowSource
 from .sources.openalex import OpenAlexSource
 from .sources.wikipedia import WikipediaSource
 from .store import ThreadStore
+from . import share as S
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("prajna")
@@ -157,6 +158,17 @@ class FactsRequest(BaseModel):
     refresh: bool = False
 
 
+class ShareRequest(BaseModel):
+    turn_id: int
+    thread_id: str = Field(..., min_length=1, max_length=64)
+    lang: str | None = None
+    link_base: str = Field("", max_length=200)
+
+
+class VerifyRequest(BaseModel):
+    snapshot: dict
+
+
 class PerspectivesRequest(BaseModel):
     topic: str = Field(..., min_length=2, max_length=120)
 
@@ -192,7 +204,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share"],
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
         "image_provider": "gemini" if settings.gemini_api_key else "nvidia",
         "image_styles": {k: v[0] for k, v in STYLES.items()},
@@ -456,6 +468,31 @@ async def infographic_route(req: FactsRequest, request: Request):
     if out["mode"] == "nvidia":
         store.save_meta(turn["id"], "infographic", out)
     return out | {"cached": False}
+
+
+def _share_key() -> bytes | None:
+    return S.signing_key(settings.share_secret, settings.nvidia_api_key)
+
+
+@app.post("/api/share")
+async def share_route(req: ShareRequest, request: Request):
+    """A signed snapshot of a stored answer for a self-contained permalink, plus a Markdown export."""
+    turn = request.app.state.store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") == "image" or not turn["answer"]:
+        raise HTTPException(404, "Answer not found. Ask the question again to share it.")
+    snap = S.sign(S.build_snapshot(turn, L.normalize(req.lang)), _share_key())
+    return {"snapshot": snap, "signed": "sig" in snap,
+            "markdown": S.to_markdown(snap, req.link_base)}
+
+
+@app.post("/api/share/verify")
+async def share_verify(req: VerifyRequest):
+    """Check a shared snapshot's signature: verified, modified, unsigned or unknown."""
+    snap = req.snapshot
+    if len(json.dumps(snap, ensure_ascii=False)) > 60000 or not S.valid_snapshot(snap):
+        raise HTTPException(400, "This shared link is damaged or from an unsupported version.")
+    status = S.verify(snap, _share_key())
+    return {"status": status, "markdown": S.to_markdown(snap)}
 
 
 @app.post("/api/perspectives")

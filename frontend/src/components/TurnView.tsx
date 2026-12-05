@@ -8,6 +8,7 @@ import FactCard from "./FactCard";
 import InfographicButton from "./Infographic";
 import GlassBox from "./GlassBox";
 import ResearchPanel from "./ResearchPanel";
+import { ShareButton } from "./Share";
 import Sources, { SourceList, SourceSkeleton } from "./Sources";
 
 const STEPS = [
@@ -215,6 +216,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                 {copied ? <Check size={13} className="text-nv" /> : <Copy size={13} />} {copied ? "Copied" : "Copy"}
               </button>
               {turn.answer && <InfographicButton turnId={turn.turnId} threadId={threadId} />}
+              {turn.answer && <ShareButton turnId={turn.turnId} threadId={threadId} lang={shown} />}
               {turn.meta?.total != null && (
                 <span className="flex items-center gap-1">
                   <Zap size={12} className={turn.meta.nvidia ? "text-nv" : ""} />

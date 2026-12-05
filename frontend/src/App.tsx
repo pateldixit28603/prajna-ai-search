@@ -12,6 +12,7 @@ import Timeline, { type TimelineItem } from "./components/Timeline";
 import Perspectives from "./components/Perspectives";
 import Debate from "./components/Debate";
 import TurnView from "./components/TurnView";
+import { SharedAnswer } from "./components/Share";
 import { createImage, deleteThread, getHealth, getThread, listThreads, streamSearch, type Health, type ThreadSummary, type Turn } from "./lib/api";
 
 const EXAMPLES = [
@@ -25,6 +26,8 @@ type View = "search" | "studio" | "factcheck" | "compare" | "timeline" | "build"
 const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare", timeline: "#timeline", build: "#build", code: "#code", perspectives: "#perspectives", debate: "#debate" };
 const viewFromHash = (): View =>
   (Object.keys(HASH) as View[]).find((v) => HASH[v] && HASH[v] === window.location.hash) ?? "search";
+
+const sharedFromHash = () => (window.location.hash.startsWith("#s=") ? window.location.hash.slice(3) : null);
 
 const emptyTurn = (question: string): Turn => ({
   question, answer: "", sources: [], followups: [], queries: [], status: "Starting…", stage: "planning", warnings: [],
@@ -41,6 +44,7 @@ export default function App() {
   const [health, setHealth] = useState<Health | null>(null);
   const [menu, setMenu] = useState(false);
   const [view, setViewState] = useState<View>(viewFromHash);
+  const [shared, setShared] = useState<string | null>(sharedFromHash);
   const [studioItems, setStudioItems] = useState<StudioItem[]>([]);
   const [studioThread, setStudioThread] = useState<string | null>(null);
   const [studioBusy, setStudioBusy] = useState(false);
@@ -54,13 +58,14 @@ export default function App() {
 
   const setView = (v: View) => {
     setViewState(v);
+    setShared(null);
     setMenu(false);
     const hash = HASH[v];
     if (window.location.hash !== hash) history.replaceState(null, "", hash || window.location.pathname);
   };
 
   useEffect(() => {
-    const on = () => setViewState(viewFromHash());
+    const on = () => { setViewState(viewFromHash()); setShared(sharedFromHash()); };
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
@@ -228,9 +233,9 @@ export default function App() {
             {([["search", "Search", "Search", Search], ["factcheck", "Fact-check", "Check", ShieldCheck], ["compare", "Compare", "Compare", Columns2],
                ["perspectives", "Perspectives", "Views", Globe2], ["debate", "Debate", "Debate", MessagesSquare],
                ["timeline", "Timeline", "Timeline", History], ["build", "Build site", "Build", Code2], ["code", "Review code", "Code", ScanSearch], ["studio", "Create image", "Create", Wand2]] as const).map(([v, label, phone, Icon]) => (
-              <button key={v} onClick={() => setView(v)} aria-current={view === v ? "page" : undefined}
+              <button key={v} onClick={() => setView(v)} aria-current={view === v && !shared ? "page" : undefined}
                 className={`flex shrink-0 items-center gap-1.5 rounded-lg px-[7px] py-1.5 text-[12px] font-medium whitespace-nowrap transition min-[400px]:px-2 min-[400px]:text-[13px] sm:px-3 sm:text-sm ${
-                  view === v ? "bg-nv text-ink" : "text-muted hover:text-text"
+                  view === v && !shared ? "bg-nv text-ink" : "text-muted hover:text-text"
                 }`}>
                 <Icon size={14} className="hidden lg:block" /> <span className="2xl:hidden">{phone}</span><span className="hidden 2xl:inline">{label}</span>
               </button>
@@ -242,7 +247,9 @@ export default function App() {
           </span>
         </header>
 
-        {view === "perspectives" ? (
+        {shared ? (
+          <SharedAnswer data={shared} onAsk={(q) => ask(q)} onClose={() => setView("search")} />
+        ) : view === "perspectives" ? (
           <Perspectives nvidia={health ? health.nvidia : null} />
         ) : view === "debate" ? (
           <Debate nvidia={health ? health.nvidia : null} />

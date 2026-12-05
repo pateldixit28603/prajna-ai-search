@@ -90,6 +90,8 @@ class Settings:
     data_dir: Path = field(default_factory=lambda: Path(os.getenv("DATA_DIR", str(BASE_DIR / "data"))))
     # OpenAlex needs a free API key for steady use (https://openalex.org/settings/api); optional
     openalex_api_key: str = field(default_factory=lambda: os.getenv("OPENALEX_API_KEY", ""))
+    # HMAC secret that signs shared answer links (falls back to a key derived from NVIDIA_API_KEY)
+    share_secret: str = field(default_factory=lambda: os.getenv("SHARE_SECRET", ""))
     contact_email: str = field(default_factory=lambda: os.getenv("CONTACT_EMAIL", "prajna@example.com"))
     cors_origins: list[str] = field(default_factory=lambda: [
         o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()
