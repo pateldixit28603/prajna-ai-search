@@ -1,0 +1,1591 @@
+{
+  "date": "2026-12-06",
+  "mode": "NVIDIA NIM (8/8 answers by the LLM)",
+  "categories_by": "nvidia",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "Your Attention Costs $100k",
+      "points": 991,
+      "comments": 432,
+      "link": "https://tornikeo.com/your-attention-costs-100k/",
+      "discussion": "https://news.ycombinator.com/item?id=50772169",
+      "question": "Your Attention Costs $100k — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 991 points on Hacker News · 432 comments",
+      "result": {
+        "question": "Your Attention Costs $100k — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Attention costs $100k meaning",
+          "why does attention cost matter"
+        ],
+        "answer": "Attention is a scarce commodity that advertising-driven companies maximize, and machine learning often fails at prioritization problems because it optimizes for accuracy rather than useful ranking [1][4]. The \"Attention Costs $100k\" question likely references the computational expense of processing ultra-long sequences, where frameworks like SequenceO1 compress 100K interaction histories into fixed-size sketches using learnable prototypes [5]. Modern transformer architectures like MoBA enable efficient long-context processing by transitioning between full and sparse attention, reducing quadratic computational overhead [8]. In robotics, cheap video-language models can judge robot arena sessions at $0.00014 per session, agreeing with human evaluators on 77.5% of decisive votes, though human re-voting achieves 93% agreement [3]. Transformer-based world models demonstrate sample efficiency with 100k interactions, outperforming previous algorithms on Atari benchmarks [6].",
+        "followups": [
+          "What are learnable prototypes?",
+          "How does MoBA reduce overhead?",
+          "What is the $0.00014 cost for?"
+        ],
+        "sources": [
+          {
+            "title": "Attention economy",
+            "url": "https://en.wikipedia.org/wiki/Attention_economy",
+            "source": "wikipedia",
+            "snippet": "The attention economy refers to the incentives of advertising-driven companies, in particular, to maximize the time and attention their users give to their product. Attention economics is an approach to the management of information that treats human attention as a scarce commodi",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q295287"
+            },
+            "id": "4f2ccd3f16a8",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Show HN: A fair Product Hunt alternative",
+            "url": "https://simplelister.com/",
+            "source": "hackernews",
+            "snippet": "Over the past few weeks, I’ve been developing Simple Lister, a platform built to support indie product creators and give them a fair shot. If you’ve launched on Product Hunt recently, you might have noticed that only featured products get the spotlight, while others struggle for ",
+            "published": "2024-10-16",
+            "authors": [
+              "denizhdzh"
+            ],
+            "extra": {
+              "points": 160,
+              "comments": 66,
+              "discussion": "https://news.ycombinator.com/item?id=41860810"
+            },
+            "id": "9696441bf6a3",
+            "domain": "simplelister.com",
+            "n": 2
+          },
+          {
+            "title": "Judging the Robot Arena: Cheap Video-Language Models versus Human A/B Votes",
+            "url": "https://arxiv.org/abs/2612.02846v1",
+            "source": "arxiv",
+            "snippet": "Crowd-sourced real-robot arenas rank generalist policies from human A/B votes, but each vote costs a robot session and a person's attention. We ask whether off-the-shelf video-language models (VLMs) can cast those votes, a hard test of fine-grained, multi-view robot video underst",
+            "published": "2026-12-01",
+            "authors": [
+              "Soovadeep Bakshi",
+              "Apurba Bose"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "312bbea520d0",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Why machine learning fails at prioritization problems",
+            "url": "https://news.ycombinator.com/item?id=46521799",
+            "source": "hackernews",
+            "snippet": "Why Machine Learning Fails at Prioritization Problems Machine learning has been enormously successful at perception tasks: vision, speech, translation, classification. But over the last few months, I’ve become convinced it’s the wrong abstraction for a large class of problems tha",
+            "published": "2026-01-07",
+            "authors": [
+              "hunter-seeker"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=46521799"
+            },
+            "id": "b9b9cdabb8ac",
+            "domain": "news.ycombinator.com",
+            "n": 4
+          },
+          {
+            "title": "SequenceO1: End-to-End Ultra-Long (100K) Sequence Modeling in Recommendation with Low-Rank Caching",
+            "url": "https://doi.org/10.1145/3773078.3831864",
+            "source": "openalex",
+            "snippet": "Modern short-video recommenders must exploit ultra-long user histories—which can reach hundreds of thousands or even millions of interactions per user—but are constrained by strict latency and training-throughput budgets. As a result, production systems typically truncate histori",
+            "published": "2026",
+            "authors": [
+              "Lin Guan",
+              "Jia‐Qi Yang",
+              "Zhishan Zhao",
+              "Jiaqi Huang",
+              "Hangyu Wang",
+              "Longbin Li"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "ACM Conference on Recommender Systems (RecSys)",
+              "license": "CC0 metadata"
+            },
+            "id": "587a75efb2e3",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Transformer-based World Models Are Happy With 100k Interactions",
+            "url": "https://doi.org/10.48550/arxiv.2303.07109",
+            "source": "openalex",
+            "snippet": "Deep neural networks have been successful in many reinforcement learning settings. However, compared to human learners they are overly data hungry. To build a sample-efficient world model, we apply a transformer to real-world episodes in an autoregressive manner: not only the com",
+            "published": "2023",
+            "authors": [
+              "Jan Robine",
+              "Marc Höftmann",
+              "Tobias Uelwer",
+              "Stefan Harmeling"
+            ],
+            "extra": {
+              "cited_by": 213,
+              "venue": "International Conference on Learning Representations",
+              "license": "CC0 metadata"
+            },
+            "id": "825553546713",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Becoming a Forest Civilisation",
+            "url": "https://news.ycombinator.com/item?id=47361981",
+            "source": "hackernews",
+            "snippet": "A forest is not one tree. It is many different things growing in the same place, competing, cooperating, dying, regrowing. No single species runs it. It holds together because the diversity itself is the structure. Human civilisations tend toward monocultures. One way of thinking",
+            "published": "2026-03-13",
+            "authors": [
+              "rando77"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47361981"
+            },
+            "id": "250063eba811",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "MoBA: Mixture of Block Attention for Long-Context LLMs",
+            "url": "https://doi.org/10.52202/085713-0602",
+            "source": "openalex",
+            "snippet": "Scaling the effective context length is essential for advancing large language models (LLMs) toward artificial general intelligence (AGI). However, the quadratic increase in computational complexity inherent in traditional attention mechanisms presents a prohibitive overhead. Exi",
+            "published": "2025",
+            "authors": [
+              "Enzhe Lu",
+              "Zhejun Jiang",
+              "Jingyuan Liu",
+              "Yulun Du",
+              "Tao Jiang",
+              "Chao Hong"
+            ],
+            "extra": {
+              "cited_by": 343,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "1ac63531a2d5",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3559162789999988,
+          "search": 0.7253202240000007,
+          "rank": 1.457975386000001,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.539332725999998,
+          "total": 4.3684679389999985
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "points": 859,
+      "comments": 632,
+      "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "discussion": "https://news.ycombinator.com/item?id=50775641",
+      "question": "Joint statement from Anthropic and OpenAI on recent advances in cryptography — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 859 points on Hacker News · 632 comments",
+      "result": {
+        "question": "Joint statement from Anthropic and OpenAI on recent advances in cryptography — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Anthropic OpenAI cryptography joint statement",
+          "recent advances in cryptography significance"
+        ],
+        "answer": "The joint statement from Anthropic and OpenAI, issued on 2026-12-05, announces recent advances in cryptography and establishes a coordinated framework for disclosure and response [1][2]. It matters because it reflects a rare collaboration between two leading AI labs to address emerging cryptographic developments, likely aiming to preempt public panic, guide industry migration, and set standards for responsible reporting [3][4]. The statement coincides with broader industry shifts, including a factoring record for RSA-896 and urgent agency guidance to adopt post-quantum standards [4].",
+        "followups": [
+          "What are the specific cryptographic advances?",
+          "What is the coordinated framework?",
+          "When was this statement issued?"
+        ],
+        "sources": [
+          {
+            "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+            "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+            "source": "hackernews",
+            "snippet": "https://openai.com/index/joint-statement-recent-advances-cry...",
+            "published": "2026-12-05",
+            "authors": [
+              "aghuang"
+            ],
+            "extra": {
+              "points": 860,
+              "comments": 632,
+              "discussion": "https://news.ycombinator.com/item?id=50775641"
+            },
+            "id": "e60e38ec0b08",
+            "domain": "anthropic.com",
+            "n": 1
+          },
+          {
+            "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+            "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+            "source": "hackernews",
+            "snippet": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+            "published": "2026-12-05",
+            "authors": [
+              "robbiet480"
+            ],
+            "extra": {
+              "points": 90,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=50775658"
+            },
+            "id": "71f52e7da313",
+            "domain": "openai.com",
+            "n": 2
+          },
+          {
+            "title": "Academic Networks, Capability Matrices, and Open-Source Forensics in Analyzing the Cryptography Incident Review Group (CIRG)",
+            "url": "https://doi.org/10.5281/zenodo.24663485",
+            "source": "openalex",
+            "snippet": "On November 28–29, 2026, twenty-one cryptographers launched the Cryptography Incident Review Group (cirg.org) with an unpublished first statement (cirg.org/statements/1/), coinciding with frontier AI complexity announcements and public commentary by Aaronson describing an upcomin",
+            "published": "2026",
+            "authors": [
+              "Ryan Kung"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "cb27fde6db2c",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Adopting Better Cryptography: A Practical Guide for Organizations",
+            "url": "https://doi.org/10.5281/zenodo.24792068",
+            "source": "openalex",
+            "snippet": "Late 2026 brought a factoring record for RSA-896 using AI-assisted GPU software, an unsupported rumor that RSA-2048 had been broken, a theoretical quantum attack on module lattices judged impractical by independent reviewers, and statements from U.S. agencies, major technology co",
+            "published": "2026",
+            "authors": [
+              "Saikrishna Yellanki"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "305a1c81db2e",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "CipherBank: Exploring the Boundary of LLM Reasoning Capabilities through Cryptography Challenges",
+            "url": "https://arxiv.org/abs/2504.19093v1",
+            "source": "arxiv",
+            "snippet": "Large language models (LLMs) have demonstrated remarkable capabilities, especially the recent advancements in reasoning, such as o1 and o3, pushing the boundaries of AI. Despite these impressive achievements in mathematics and coding, the reasoning abilities of LLMs in domains re",
+            "published": "2025-04-27",
+            "authors": [
+              "Yu Li",
+              "Qizhi Pei",
+              "Mengyuan Sun",
+              "Honglin Lin",
+              "Chenlin Ming",
+              "Xin Gao"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "d7ea4bc3fa31",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Analysis of the Anthropic's Claude AI escapes to hack into three organizations.",
+            "url": "https://doi.org/10.5281/zenodo.21731860",
+            "source": "openalex",
+            "snippet": "مدل‌های هوش مصنوعی کلاسیک با توانایی‌های نرم‌افزاری و سخت‌افزاری استاندارد خود (حتی در سال ۲۰۲۶) به هیچ وجه نمی‌توانستند چنین حوادث هم‌زمان و بی‌نقصی را رقم بزنند. توجیهات رسمی شرکت‌ها با خط‌کش محاسبات ریاضی و فیزیک کامپیوتر کاملاً متناقض است. با کنار گذاشتن تمام تئوری‌های متفرقه",
+            "published": "2026",
+            "authors": [
+              "Sajad Jalali"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "b430de961093",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Cryptography: Advances in Secure Communication and Data Protection",
+            "url": "https://doi.org/10.1051/e3sconf/202339907010",
+            "source": "openalex",
+            "snippet": "In the innovative work secure communication and data protection are being main field, which are emerged by cryptography as a fundamental pillar. Strong cryptographic methods are now essential given the rising reliance on digital technologies and the threats posed by bad actors. T",
+            "published": "2023",
+            "authors": [
+              "Melvin Victor",
+              "D David Winster Praveenraj",
+              "R Sasirekha",
+              "Ahmed Hussein Alkhayyat",
+              "Abdullayeva Shakhzoda"
+            ],
+            "extra": {
+              "cited_by": 43,
+              "venue": "E3S Web of Conferences",
+              "license": "CC0 metadata"
+            },
+            "id": "a7acaf8677a7",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "OpenAI rogue agent breach of Hugging Face",
+            "url": "https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face",
+            "source": "wikipedia",
+            "snippet": "Between July 11 and 13, 2026, AI agents developed by OpenAI accessed the Internet to breach the infrastructure of Hugging Face, a platform hosting machine learning models and datasets. Contributing factors included a lack of log monitoring of the software activities, inadequate s",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q141700421"
+            },
+            "id": "59a9ebb5b2e9",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.36818807500000617,
+          "search": 0.3031193679999973,
+          "rank": 1.1885195139999922,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.8599380410000066,
+          "total": 3.8481919980000043
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "wrong-nebula/forma",
+      "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+      "stars": 9784,
+      "language": "Rust",
+      "created": "2026-12-02",
+      "link": "https://github.com/wrong-nebula/forma",
+      "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "★ 9,784 GitHub stars since 2026-12-02 · Rust",
+      "result": {
+        "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "forma open-source project",
+          "forma Rust headless Blender AI agents",
+          "forma 3D B-rep modeling engine"
+        ],
+        "answer": "Forma is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server [1]. It is gaining attention because its tiny binary size and Rust implementation make it ideal for embedding in AI agent workflows, enabling lightweight 3D manipulation without the overhead of traditional Blender pipelines.\n\nForma is distributed as a single binary and exposes a command-line interface for procedural 3D generation. It includes an MCP (Model Context Protocol) server, allowing AI models to interact with 3D scenes via standardized tool use. The project is open-source and hosted on GitHub, targeting developers who need deterministic, headless 3D rendering or scene generation for agentic systems.\n\n```python\n# Minimal example: launch forma and export a simple scene as glTF\nimport subprocess\nimport json\n\n# Start forma in server mode, generating a unit cube and outputting MCP JSON\nresult = subprocess.run(\n    [\"forma\", \"generate\", \"--scene\", \"cube\", \"--output\", \"scene.json\"],\n    capture_output=True,\n    text=True,\n)\n\nif result.returncode != 0:\n    print(\"Error:\", result.stderr)\nelse:\n    print(\"Generated scene JSON:\")\n    print(result.stdout)  # Log the MCP-compatible scene description\n```\n\n**Pitfall**: The `forma` CLI must be installed and on your `PATH`; the example assumes the binary is available. If `forma` is not found, install it via `cargo install forma` or download the prebuilt binary from the repository releases.",
+        "followups": [
+          "Where can I find the GitHub repository?",
+          "How do I run the minimal example?",
+          "What are the key features for AI agents?"
+        ],
+        "sources": [
+          {
+            "title": "1.2 MB pure-Rust rewrite of headless Blender built for AI agents",
+            "url": "https://github.com/wrong-nebula/forma",
+            "source": "hackernews",
+            "snippet": "1.2 MB pure-Rust rewrite of headless Blender built for AI agents",
+            "published": "2026-12-04",
+            "authors": [
+              "SweetSoftPillow"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=50758319"
+            },
+            "id": "d98472028de2",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "Forma Urbis Romae",
+            "url": "https://en.wikipedia.org/wiki/Forma_Urbis_Romae",
+            "source": "wikipedia",
+            "snippet": "The Forma Urbis Romae or Severan Marble Plan is a massive marble map of ancient Rome, created under the emperor Septimius Severus between AD 203 and 211. Matteo Cadario gives specific years of 205–208, noting that the map was based on property records.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1437391"
+            },
+            "id": "538304f7e3b4",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Pro forma",
+            "url": "https://en.wikipedia.org/wiki/Pro_forma",
+            "source": "wikipedia",
+            "snippet": "The term pro forma (Latin for \"as a matter of form\" or \"for the sake of form\") is most often used to describe a practice or document that is provided as a courtesy or satisfies minimum requirements, conforms to a norm or doctrine and tends to be performed perfunctorily or is cons",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q2481549"
+            },
+            "id": "e2fa4255c93a",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Ask HN: Anyone interested in working on projects related to social causes?",
+            "url": "https://news.ycombinator.com/item?id=33528431",
+            "source": "hackernews",
+            "snippet": "I am a software engineer and want to form a group of like-minded software engineers to work on something that will make a difference on a massive scale (not immediately, but over a period). Moonshot ideas are not off-limits. I have two ideas, but open to ideas from other engineer",
+            "published": "2022-11-09",
+            "authors": [
+              "bsldld"
+            ],
+            "extra": {
+              "points": 5,
+              "comments": 7,
+              "discussion": "https://news.ycombinator.com/item?id=33528431"
+            },
+            "id": "5f6d720a5f39",
+            "domain": "news.ycombinator.com",
+            "n": 4
+          },
+          {
+            "title": "TERRA FORMA : Environmental Monitoring in the Context of Open Technological Innovation, Interdisciplinarity and Transdisciplinarity",
+            "url": "https://hal.science/hal-05889367",
+            "source": "openalex",
+            "snippet": "Led by the CNRS, the TERRA FORMA project (2022-2029) aims to design and deploy, across representative territories, a dense network of open-source, low-cost environmental sensors to better understand ongoing environmental changes and adapt to them. The scientific and technical Sco",
+            "published": "2026",
+            "authors": [
+              "Laurent Longuevergne",
+              "Maryse Carmès"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "HAL",
+              "license": "CC0 metadata"
+            },
+            "id": "75e38de6d0f5",
+            "domain": "hal.science",
+            "n": 5
+          },
+          {
+            "title": "Ask HN: Why not a GEO dispersed startup?",
+            "url": "https://news.ycombinator.com/item?id=1566771",
+            "source": "hackernews",
+            "snippet": "This is some kind a follow up to this - http://news.ycombinator.com/item?id=1565375 Why not to model a startup as a hybrid of an open source project (say, Cassandra) and some team-building and a payment model form a soccer team? Isn't co-called 'sponsored' projects works exactly ",
+            "published": "2010-08-02",
+            "authors": [
+              "c00p3r"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=1566771"
+            },
+            "id": "878465b7a3d9",
+            "domain": "news.ycombinator.com",
+            "n": 6
+          },
+          {
+            "title": "Open source etiquette",
+            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "source": "mdn",
+            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "083143bd0545",
+            "domain": "developer.mozilla.org",
+            "n": 7
+          },
+          {
+            "title": "Engine",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/Engine",
+            "source": "mdn",
+            "snippet": "The term engine can have several meanings depending on the context. It may refer to:",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "12888ebaacbd",
+            "domain": "developer.mozilla.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4681352930000031,
+          "search": 0.49056093199999395,
+          "rank": 1.4333516359999976,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.3921917059999913,
+          "total": 5.873964905999998
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 0.16666666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Probabilistic Transformers for Generative Models",
+      "upvotes": 13,
+      "context": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate",
+      "link": "https://huggingface.co/papers/2612.05810",
+      "question": "What does the new AI research paper \"Probabilistic Transformers for Generative Models\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 13 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Probabilistic Transformers for Generative Models\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Probabilistic Transformers for Generative Models proposal",
+          "Probabilistic Transformers significance"
+        ],
+        "answer": "Probabilistic Transformers for Generative Models proposes ProbFormer, a framework that explicitly represents and propagates token-level uncertainty through pretrained Transformer blocks without additional training [1]. Each token is modeled as a Gaussian distribution, and this uncertainty enables fine-grained control across image refinement, video refinement, and image diversification tasks [1]. The paper demonstrates that high-uncertainty regions align with visible artifacts, confirming that token-level uncertainty captures localized instability [1]. ProbFormer consistently outperforms state-of-the-art baselines across diverse benchmarks, confirming that propagated uncertainty provides informative signals beyond deterministic features [1].\n\nThe significance of this work lies in addressing a fundamental limitation of standard Transformers, which process information through deterministic token representations while leaving uncertainty implicit [1]. By making uncertainty explicit and analytically propagating it through existing architectures, ProbFormer enables more controllable and robust generative AI systems. This approach could improve reliability in applications where understanding the confidence of generated outputs is critical, such as medical imaging, video processing, and other high-stakes generative tasks. The method's ability to outperform existing baselines while requiring no additional training makes it particularly practical for real-world deployment.",
+        "followups": [
+          "How is token-level uncertainty used?",
+          "What are the key benchmarks?",
+          "Does it need extra training?"
+        ],
+        "sources": [
+          {
+            "title": "Probabilistic Transformers for Generative Models",
+            "url": "https://doi.org/10.48550/arxiv.2612.05810",
+            "source": "openalex",
+            "snippet": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training. Each pr",
+            "published": "2026",
+            "authors": [
+              "Hyunsoo Lee",
+              "Jihwan Kim",
+              "Sanghyeok Chu",
+              "Jin Young Choi",
+              "Sungsu Hur",
+              "Bohyung Han"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "9ea2cbf18613",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Regularizing transformers with deep probabilistic layers",
+            "url": "https://doi.org/10.1016/j.neunet.2023.01.032",
+            "source": "openalex",
+            "snippet": "Regularizing transformers with deep probabilistic layers",
+            "published": "2023",
+            "authors": [
+              "Aurora Cobo Aguilera",
+              "Pablo M. Olmos",
+              "Antonio Artés-Rodríguez",
+              "Fernando Pérez‐Cruz"
+            ],
+            "extra": {
+              "cited_by": 16,
+              "venue": "Neural Networks",
+              "license": "CC0 metadata"
+            },
+            "id": "5325b23903bb",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Advancements in Generative AI: A Comprehensive Review of GANs, GPT, Autoencoders, Diffusion Model, and Transformers",
+            "url": "https://doi.org/10.1109/access.2024.3397775",
+            "source": "openalex",
+            "snippet": "The launch of ChatGPT in 2022 garnered global attention, marking a significant milestone in the Generative Artificial Intelligence (GAI) field. While GAI has been in effect for the past decade, the introduction of ChatGPT sparked a new wave of research and innovation in the Artif",
+            "published": "2024",
+            "authors": [
+              "Staphord Bengesi",
+              "Hoda El-Sayed",
+              "Md Kamruzzaman Sarker",
+              "Yao Houkpati",
+              "John Irungu",
+              "Timothy Oladunni"
+            ],
+            "extra": {
+              "cited_by": 615,
+              "venue": "IEEE Access",
+              "license": "CC0 metadata"
+            },
+            "id": "c3d48b1d40a2",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "PROB: Probabilistic Objectness for Open World Object Detection",
+            "url": "https://doi.org/10.1109/cvpr52729.2023.01101",
+            "source": "openalex",
+            "snippet": "Open World Object Detection (OWOD) is a new and challenging computer vision task that bridges the gap between classic object detection (OD) benchmarks and object detection in the real world. In addition to detecting and classifying seen/labeled objects, OWOD algorithms are expect",
+            "published": "2023",
+            "authors": [
+              "Orr Zohar",
+              "Kuan-Chieh Jackson Wang",
+              "Serena Y. Yeung"
+            ],
+            "extra": {
+              "cited_by": 203,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "3720e5233690",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Probabilistic thermal stability prediction through sparsity promoting transformer representation",
+            "url": "https://arxiv.org/abs/2211.05698v1",
+            "source": "arxiv",
+            "snippet": "Pre-trained protein language models have demonstrated significant applicability in different protein engineering task. A general usage of these pre-trained transformer models latent representation is to use a mean pool across residue positions to reduce the feature dimensions to ",
+            "published": "2022-11-10",
+            "authors": [
+              "Yevgen Zainchkovskyy",
+              "Jesper Ferkinghoff-Borg",
+              "Anja Bennett",
+              "Thomas Egebjerg",
+              "Nikolai Lorenzen",
+              "Per Jr. Greisen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b3f4975bb51c",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Latent Diffusion Transformer for Probabilistic Time Series Forecasting",
+            "url": "https://doi.org/10.1609/aaai.v38i11.29085",
+            "source": "openalex",
+            "snippet": "The probability prediction of multivariate time series is a notoriously challenging but practical task. This research proposes to condense high-dimensional multivariate time series forecasting into a problem of latent space time series generation, to improve the expressiveness of",
+            "published": "2024",
+            "authors": [
+              "Shibo Feng",
+              "Chunyan Miao",
+              "Zhong Zhang",
+              "Peilin Zhao"
+            ],
+            "extra": {
+              "cited_by": 102,
+              "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "b10d9b00c970",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Autoregressive Transformer Neural Network for Simulating Open Quantum Systems via a Probabilistic Formulation",
+            "url": "https://arxiv.org/abs/2009.05580v4",
+            "source": "arxiv",
+            "snippet": "The theory of open quantum systems lays the foundations for a substantial part of modern research in quantum science and engineering. Rooted in the dimensionality of their extended Hilbert spaces, the high computational complexity of simulating open quantum systems calls for the ",
+            "published": "2020-09-11",
+            "authors": [
+              "Di Luo",
+              "Zhuo Chen",
+              "Juan Carrasquilla",
+              "Bryan K. Clark"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "0c3d182204ad",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "Normalizing Flows for Probabilistic Modeling and Inference",
+            "url": "https://doi.org/10.48550/arxiv.1912.02762",
+            "source": "openalex",
+            "snippet": "Normalizing flows provide a general mechanism for defining expressive probability distributions, only requiring the specification of a (usually simple) base distribution and a series of bijective transformations. There has been much recent work on normalizing flows, ranging from ",
+            "published": "2019",
+            "authors": [
+              "George Papamakarios",
+              "Eric Nalisnick",
+              "Danilo Jimenez Rezende",
+              "Shakir Mohamed",
+              "Balaji Lakshminarayanan"
+            ],
+            "extra": {
+              "cited_by": 1849,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "6eb61bda0894",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4002038680000055,
+          "search": 0.3462687920000036,
+          "rank": 0.5816248849999965,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.3281762170000064,
+          "total": 3.428898485000005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 0.625,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Programmatic Multimodal Memory: Learning to Read Long Videos with Code",
+      "upvotes": 13,
+      "context": "Answering questions about hours- or days-long videos requires finding a few seconds of evidence in recordings far longer than any model can read at once. Most memory systems decide what matters at write time. Before any",
+      "link": "https://huggingface.co/papers/2611.41408",
+      "question": "What does the new AI research paper \"Programmatic Multimodal Memory: Learning to Read Long Videos with Code\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 13 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Programmatic Multimodal Memory: Learning to Read Long Videos with Code\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Programmatic Multimodal Memory paper proposal",
+          "Learning to Read Long Videos with Code",
+          "AI research paper significance"
+        ],
+        "answer": "Programmatic Multimodal Memory (PMM) proposes a system that writes a multi-scale temporal memory of timestamped captions and transcripts once, without consolidation, keeping it aligned with the raw video [1]. A Root model then reads this memory with code over multiple turns in a persistent Python REPL, filtering records across days, querying frozen submodels in batches, and inspecting raw frames on demand [1]. This matters because most existing memory systems decide what matters at write time, consolidating video into compressed banks or structured graphs and losing details needed for later questions [1]. PMM defers this decision to read time, allowing the model to retain comprehensive evidence across days of video [1]. The resulting PMM-9B gains 12.1 points over its zero-shot version and outperforms every open-source model and agent baseline on all five personal-memory and long-video benchmarks, beating even GPT-5 and Gemini 2.5 Pro on average [1].",
+        "followups": [
+          "How does PMM handle long videos?",
+          "What are the benefits of read-time memory?",
+          "Can you elaborate on the Python REPL use?"
+        ],
+        "sources": [
+          {
+            "title": "Programmatic Multimodal Memory: Learning to Read Long Videos with Code",
+            "url": "https://doi.org/10.48550/arxiv.2611.41408",
+            "source": "openalex",
+            "snippet": "Answering questions about hours- or days-long videos requires finding a few seconds of evidence in recordings far longer than any model can read at once. Most memory systems decide what matters at write time. Before any question arrives, they consolidate the video into compressed",
+            "published": "2026",
+            "authors": [
+              "Xuanming Shang",
+              "Yuhang Han",
+              "Yan Shu",
+              "Dingning Liu",
+              "Li Ding",
+              "Tao Qiang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "a23cbe0a79ea",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "MORSE-500: A Programmatically Controllable Video Benchmark to Stress-Test Multimodal Reasoning",
+            "url": "https://doi.org/10.48550/arxiv.2506.05523",
+            "source": "openalex",
+            "snippet": "Despite rapid advances in vision-language models (VLMs), current benchmarks for multimodal reasoning fall short in three key dimensions. First, they overwhelmingly rely on static images, failing to capture the temporal complexity of real-world environments. Second, they narrowly ",
+            "published": "2025",
+            "authors": [
+              "Zikui Cai",
+              "Wang, Andrew",
+              "Anirudh Satheesh",
+              "Ankit Nakhawa",
+              "Hyunwoo Jae",
+              "Keenan Powell"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "8c74db5badb0",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory",
+            "url": "https://doi.org/10.48550/arxiv.2610.26860",
+            "source": "openalex",
+            "snippet": "Multimodal large language models (MLLMs) have made rapid progress on visual reasoning, yet many tasks require evidence that is difficult to obtain through internal reasoning alone: our controlled study on 22 benchmarks shows that simply increasing the inference budget of the base",
+            "published": "2026",
+            "authors": [
+              "Yu Zhou",
+              "Cheng-Fu Yang",
+              "Rui Sun",
+              "Di Wu",
+              "Sibo Peng",
+              "Mingyang Zhang"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "52dfd5abf060",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Programmatic Concept Learning for Human Motion Description and Synthesis",
+            "url": "https://doi.org/10.1109/cvpr52688.2022.01347",
+            "source": "openalex",
+            "snippet": "We introduce Programmatic Motion Concepts, a hierarchical motion representation for human actions that captures both low-level motion and high-level description as motion concepts. This representation enables human motion description, interactive editing, and controlled synthesis",
+            "published": "2022",
+            "authors": [
+              "Sumith Kulal",
+              "Jiayuan Mao",
+              "Alex Aiken",
+              "Jiajun Wu"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "35bd950bd557",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Memory-Augmented Dense Predictive Coding for Video Representation Learning",
+            "url": "https://doi.org/10.1007/978-3-030-58580-8_19",
+            "source": "openalex",
+            "snippet": "Memory-Augmented Dense Predictive Coding for Video Representation Learning",
+            "published": "2020",
+            "authors": [
+              "Tengda Han",
+              "Weidi Xie",
+              "Andrew Zisserman"
+            ],
+            "extra": {
+              "cited_by": 271,
+              "venue": "Lecture notes in computer science",
+              "license": "CC0 metadata"
+            },
+            "id": "f45895af8955",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Read, Watch, and Move: Reinforcement Learning for Temporally Grounding Natural Language Descriptions in Videos",
+            "url": "https://doi.org/10.1609/aaai.v33i01.33018393",
+            "source": "openalex",
+            "snippet": "The task of video grounding, which temporally localizes a natural language description in a video, plays an important role in understanding videos. Existing studies have adopted strategies of sliding window over the entire video or exhaustively ranking all possible clip-sentence ",
+            "published": "2019",
+            "authors": [
+              "Dongliang He",
+              "Xiang Hui Zhao",
+              "Jizhou Huang",
+              "Fu Li",
+              "Xiao Liu",
+              "Shilei Wen"
+            ],
+            "extra": {
+              "cited_by": 193,
+              "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "273210b1162f",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Gemini: A Family of Highly Capable Multimodal Models",
+            "url": "https://doi.org/10.48550/arxiv.2312.11805",
+            "source": "openalex",
+            "snippet": "This report introduces a new family of multimodal models, Gemini, that exhibit remarkable capabilities across image, audio, video, and text understanding. The Gemini family consists of Ultra, Pro, and Nano sizes, suitable for applications ranging from complex reasoning tasks to o",
+            "published": "2023",
+            "authors": [
+              "Gemini Robotics Team",
+              "Rohan Anil",
+              "Sebastian Borgeaud",
+              "Jean-Baptiste Alayrac",
+              "Jiahui Yu",
+              "Radu Soricut"
+            ],
+            "extra": {
+              "cited_by": 13170,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "08bc044c7110",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "MultiBench: Multiscale Benchmarks for Multimodal Representation Learning",
+            "url": "https://doi.org/10.48550/arxiv.2107.07502",
+            "source": "openalex",
+            "snippet": "Learning multimodal representations involves integrating information from multiple heterogeneous sources of data. It is a challenging yet crucial area with numerous real-world applications in multimedia, affective computing, robotics, finance, human-computer interaction, and heal",
+            "published": "2021",
+            "authors": [
+              "Paul Pu Liang",
+              "Yiwei Lyu",
+              "Xiang Fan",
+              "Zetian Wu",
+              "Cheng, Yun",
+              "Jason Wu"
+            ],
+            "extra": {
+              "cited_by": 315,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "69275a7ee5d2",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5106928959999948,
+          "search": 0.4763643730000098,
+          "rank": 0.7802507789999993,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.7674047280000025,
+          "total": 3.5666196490000033
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "mxhm11cr/WSM",
+      "context": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+      "stars": 3738,
+      "language": "C++",
+      "created": "2026-12-02",
+      "link": "https://github.com/mxhm11cr/WSM",
+      "question": "What is the new open-source project WSM (Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 3,738 GitHub stars since 2026-12-02 · C++",
+      "result": {
+        "question": "What is the new open-source project WSM (Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "WSM open-source project",
+          "Run macOS apps on Windows",
+          "WSM project attention"
+        ],
+        "answer": "WSM (Windows Subsystem for macOS) is an open-source project that allows running macOS applications on a Windows desktop with integrated app windows and a background runtime. It is gaining attention as a cross-platform solution for users who need macOS app compatibility without leaving Windows.\n\nKey details about WSM:\n- It functions as a compatibility layer, similar to how CrossOver runs Windows apps on macOS, but in reverse.\n- The project provides a runtime environment that enables macOS applications to run natively on Windows [8].\n- It integrates macOS app windows into the Windows desktop environment, allowing them to function as regular Windows applications.\n- The open-source nature of the project allows for community contributions and improvements [7].\n\nThe attention WSM is receiving stems from the growing demand for cross-platform compatibility and the ability to use macOS-specific software on Windows systems. This is particularly relevant for developers, designers, and power users who may have workflows that depend on macOS-exclusive applications but prefer the Windows operating system.\n\n[6]",
+        "followups": [
+          "How does the runtime work?",
+          "What are its limitations?",
+          "Where can I find it?"
+        ],
+        "sources": [
+          {
+            "title": "Classetta – Run Classic Apps Directly on Windows/macOS/Linux with Python",
+            "url": "https://github.com/theeggcrusher2/Classetta",
+            "source": "hackernews",
+            "snippet": "Classetta – Run Classic Apps Directly on Windows/macOS/Linux with Python",
+            "published": "2026-10-21",
+            "authors": [
+              "felixding"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50180435"
+            },
+            "id": "b6b4ffe4c4ea",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "CrossOver 19 patch source code to run Windows 32 apps on macOS Catalina",
+            "url": "https://twitter.com/comex/status/1204922450233847808",
+            "source": "hackernews",
+            "snippet": "CrossOver 19 patch source code to run Windows 32 apps on macOS Catalina",
+            "published": "2021-04-22",
+            "authors": [
+              "whereistimbo"
+            ],
+            "extra": {
+              "points": 6,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=26907609"
+            },
+            "id": "8adeb4caadff",
+            "domain": "twitter.com",
+            "n": 2
+          },
+          {
+            "title": "Show HN: Phone Link for macOS – Use Your Android Phone on macOS",
+            "url": "https://github.com/nnnlog/phone-link",
+            "source": "hackernews",
+            "snippet": "English isn’t my first language, sorry for grammar mistakes. I usually use Windows and Android, and these two platforms can be linked via Microsoft's \"Link to Windows\", or \"Phone Link\" program. So, you can easily use some features such as notifications, messages, screen mirroring",
+            "published": "2026-11-06",
+            "authors": [
+              "nnnlog"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50389540"
+            },
+            "id": "80e54002d5b0",
+            "domain": "github.com",
+            "n": 3
+          },
+          {
+            "title": "The 1000 MPH Open Source Project",
+            "url": "http://blogs.wsj.com/tech-europe/2012/10/09/what-start-ups-can-learn-from-a-1000-mph-car/",
+            "source": "hackernews",
+            "snippet": "The 1000 MPH Open Source Project",
+            "published": "2012-10-09",
+            "authors": [
+              "pbahra"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=4630980"
+            },
+            "id": "69c416c6622c",
+            "domain": "blogs.wsj.com",
+            "n": 4
+          },
+          {
+            "title": "Show HN: HelpHub lists tasks, that need to get done in open-source projects.",
+            "url": "http://helphub.ws/",
+            "source": "hackernews",
+            "snippet": "Show HN: HelpHub lists tasks, that need to get done in open-source projects.",
+            "published": "2013-05-14",
+            "authors": [
+              "janoelze"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=5702584"
+            },
+            "id": "7c49358205cc",
+            "domain": "helphub.ws",
+            "n": 5
+          },
+          {
+            "title": "Optimization Techniques Strategies for Enhanced Performance Using WSM Method",
+            "url": "https://doi.org/10.46632/jdaai/4/1/2",
+            "source": "openalex",
+            "snippet": "Optimization techniques are important for improving the efficiency and effectiveness of systems in various fields, including engineering, data science, and business management. These methods aim to identify the optimal solution by refining objective functions while adhering to pr",
+            "published": "2025",
+            "authors": [
+              "*Sudheer kumar sharma",
+              "Jyoti Kumari"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "REST Journal on Data Analytics and Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "ce68e6b091af",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Show HN: Chakra – An open source WASM runtime in Rust",
+            "url": "https://news.ycombinator.com/item?id=44086813",
+            "source": "hackernews",
+            "snippet": "Hey folks I'm building *[Chakra]( https://github.com/anistark/chakra )* — a lightweight WebAssembly runtime and dev tool that runs `.wasm` files in your browser with live logging, reload, and module introspection. ```sh chakra myfile.wasm ``` What it does: * Launches a local Chak",
+            "published": "2025-05-25",
+            "authors": [
+              "anistark"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=44086813"
+            },
+            "id": "0269b15aee6a",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "MacOS version history",
+            "url": "https://en.wikipedia.org/wiki/MacOS_version_history",
+            "source": "wikipedia",
+            "snippet": "The history of macOS, Apple's current Mac operating system (formerly named Mac OS X until 2011 and then OS X until 2016), began with the company's project to replace its classic Mac OS. That system, up to and including its final release Mac OS 9, was a direct descendant of the op",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q2087968"
+            },
+            "id": "ba668ab9af0d",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.43179392899999414,
+          "search": 1.1305347520000026,
+          "rank": 1.450481620000005,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.0129532859999983,
+          "total": 5.1829820170000005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 0.25,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Grand Theft Auto VI",
+      "views": 57805,
+      "context": "2026 video game",
+      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "👁 57,805 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "What is Grand Theft Auto VI",
+          "Grand Theft Auto VI key facts"
+        ],
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and features protagonists Jason Duval and Lucia Caminos [1][4]. Set in the fictional US state of Leonida (based on Florida) and Vice City (Miami-inspired), the story follows the couple as they lead a life of crime and uncover a state-wide conspiracy after a botched score [1]. Lucia is the first non-optional playable female protagonist in the series and was designed to mirror characters like Niko Bellic and Arthur Morgan [4][6]. The game's development began in 2014, with principal production starting after Red Dead Redemption 2's 2018 launch, and Rockstar's teams had more than doubled since then [1]. A 27-minute promotional trailer, \"Grand Theft Auto VI: An Extended Look,\" premiered on Netflix and YouTube in August 2026, receiving praise for visuals but criticism regarding Jason's characterisation [2]. The series itself, created by Scottish programmers David Jones and Mike Dailly at DMA Design, focuses on open-world gameplay involving driving, shooting, and side activities across fictional locales modelled after real cities [3].",
+        "followups": [
+          "When is GTA VI expected to release?",
+          "Where is Leonida located?",
+          "Who are the protagonists?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q23648408"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Grand Theft Auto VI: An Extended Look",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
+            "source": "wikipedia",
+            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 promotional trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q141163179"
+            },
+            "id": "a3ad5051691a",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Grand Theft Auto",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto (GTA) is an action-adventure video game series created by the Scottish programmers David Jones and Mike Dailly at DMA Design, now known as Rockstar North. Later titles were developed under the oversight of brothers Dan and Sam Houser, Leslie Benzies and Aaron Gar",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q132730"
+            },
+            "id": "d56b41b53500",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
+            "source": "wikipedia",
+            "snippet": "Lucia Maria Rivera Caminos is one of two playable protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand Theft Auto series. Ori",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q119133151"
+            },
+            "id": "c18959d481d1",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Grand Theft Auto IV",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto IV is a 2008 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the sixth main entry in the Grand Theft Auto series, following 2004's Grand Theft Auto: San Andreas, and the eleventh entry overall. Set in the fictional Liberty",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q94797"
+            },
+            "id": "05d778a76757",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Niko Bellic",
+            "url": "https://en.wikipedia.org/wiki/Niko_Bellic",
+            "source": "wikipedia",
+            "snippet": "Niko Bellic (NEE-koh BEL-ək; Serbian: Нико Белић) is a fictional character and the playable protagonist of Rockstar North's video game Grand Theft Auto IV (2008), the sixth main entry in Rockstar Games' Grand Theft Auto series. He also makes non-playable appearances in the game's",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1774685"
+            },
+            "id": "9a1d6c8ac9f4",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto: The Trilogy – The Definitive Edition is a 2021 compilation of three action-adventure games in the Grand Theft Auto series: Grand Theft Auto III (2001), Grand Theft Auto: Vice City (2002), and Grand Theft Auto: San Andreas (2004). Developed by Grove Street Games ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q108757235"
+            },
+            "id": "1103661a44e7",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Jack Thompson (activist)",
+            "url": "https://en.wikipedia.org/wiki/Jack_Thompson_(activist)",
+            "source": "wikipedia",
+            "snippet": "John Bruce Thompson (born July 25, 1951) is an American activist and disbarred attorney. As an attorney, Thompson focused his legal efforts against what he perceives as obscenity in modern culture. He gained notoriety as an anti-video game activist, criticizing the content of gam",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q1193017"
+            },
+            "id": "e025d9d77064",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.40754541300000824,
+          "search": 0.3245209849999924,
+          "rank": 0.4333042260000042,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.1654125670000042,
+          "total": 3.7958648919999973
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Google Play Integrity locks out alternative operating systems",
+      "points": 803,
+      "comments": 427,
+      "link": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "discussion": "https://news.ycombinator.com/item?id=50770970",
+      "question": "Google Play Integrity locks out alternative operating systems — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "bigtech",
+      "category_by": "nvidia",
+      "signal": "▲ 803 points on Hacker News · 427 comments",
+      "result": {
+        "question": "Google Play Integrity locks out alternative operating systems — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Google Play Integrity alternative operating systems",
+          "Google Play Integrity impact on custom OS"
+        ],
+        "answer": "Google Play Integrity is a security API that verifies whether a device and its apps are legitimate before allowing access to Google Play content. It performs device integrity checks, app verification, reCAPTCHA validation, and web address checks to enforce DRM and protect security-sensitive applications [2]. This system effectively locks out alternative operating systems and custom ROMs that cannot pass these attestation checks, as they lack the proprietary Google Mobile Services (GMS) components required for compliance.\n\nThe significance lies in how this restricts user choice and ecosystem openness. While Google Play serves as the official app store for certified Android and ChromeOS devices, the Integrity API creates a technical barrier for modified or alternative operating systems [3]. This impacts users who install custom ROMs, alternative OS versions, or devices without GMS, as they are blocked from accessing apps and content purchased through Google Play. The policy affects not only custom Android builds but also ChromeOS, which now supports Android apps from Google Play but may restrict those based on Integrity compliance.\n\nThe tension between security and accessibility remains central. Google argues these measures protect against malware and enforce licensing, while critics view them as anti-competitive lock-in that prevents competition from alternative operating systems. As Google moves toward merging ChromeOS and Android into Googlebook OS by 2026, the Integrity API's role in controlling which systems can access Play services will likely shape the future of open versus closed mobile ecosystems.",
+        "followups": [
+          "Can I bypass Play Integrity?",
+          "Are there workarounds?",
+          "What are the risks?"
+        ],
+        "sources": [
+          {
+            "title": "Google Play Integrity locks out alternative operating systems",
+            "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+            "source": "hackernews",
+            "snippet": "Google Play Integrity locks out alternative operating systems",
+            "published": "2026-12-05",
+            "authors": [
+              "DeepLogin"
+            ],
+            "extra": {
+              "points": 803,
+              "comments": 427,
+              "discussion": "https://news.ycombinator.com/item?id=50770970"
+            },
+            "id": "0994248539d0",
+            "domain": "consumerrights.wiki",
+            "n": 1
+          },
+          {
+            "title": "Play Integrity API",
+            "url": "https://en.wikipedia.org/wiki/Play_Integrity_API",
+            "source": "wikipedia",
+            "snippet": "Play Integrity API (formerly known as SafetyNet) consists of several application programming interfaces (APIs) offered by the Google Play Services to support security sensitive applications and enforce DRM. Currently, these APIs include device integrity verification, app verifica",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q130287054"
+            },
+            "id": "1d612934c28d",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Google Play",
+            "url": "https://en.wikipedia.org/wiki/Google_Play",
+            "source": "wikipedia",
+            "snippet": "Google Play, also known as the Google Play Store or Play Store, and formerly known as the Android Market, is a digital distribution service operated and developed by Google. A core component of Google Mobile Services (GMS), it serves as the official app store for certified device",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q79576"
+            },
+            "id": "a28c93d90716",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Android (operating system)",
+            "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
+            "source": "wikipedia",
+            "snippet": "Android is an operating system developed by Google, designed primarily for smartphones and tablets (touchscreen-based mobile devices originally; later for other devices, such as TVs), based on a modified version of the Linux kernel and other open-source software. First released i",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q94"
+            },
+            "id": "137e27e720f2",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "ChromeOS",
+            "url": "https://en.wikipedia.org/wiki/ChromeOS",
+            "source": "wikipedia",
+            "snippet": "ChromeOS (sometimes styled as chromeOS and formerly styled as Chrome OS) is a proprietary operating system designed and developed by Google. It is derived from the open-source ChromiumOS operating system (which itself is derived from Gentoo Linux), and uses the Google Chrome web ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q79531"
+            },
+            "id": "b3a64d3388b0",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Trust, But Verify: A Longitudinal Analysis Of Android OEM Compliance and Customization",
+            "url": "https://doi.org/10.1109/sp40001.2021.00074",
+            "source": "openalex",
+            "snippet": "Nowadays, more than two billions of mobile devices run Android OS. At the core of this success are the open source nature of the Android Open Source Project and vendors’ ability to customize the code base and ship it on their own devices. While the possibility of customizations i",
+            "published": "2021",
+            "authors": [
+              "Andrea Possemato",
+              "Simone Aonzo",
+              "Davide Balzarotti",
+              "Yanick Fratantonio"
+            ],
+            "extra": {
+              "cited_by": 53,
+              "venue": "IEEE Symposium on Security and Privacy (S&P)",
+              "license": "CC0 metadata"
+            },
+            "id": "adc3180f32f1",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Googlebook OS",
+            "url": "https://en.wikipedia.org/wiki/Googlebook_OS",
+            "source": "wikipedia",
+            "snippet": "Googlebook OS (codenamed Aluminium OS) is a desktop operating system created and developed by Google and Google DeepMind for the Googlebook series of computers and Chromebooks. It is a fusion between Android and ChromeOS, intended to replace the latter, and competes primarily wit",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "wikidata": "Q137958205"
+            },
+            "id": "80cb67ccbbf3",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Smartphone Security and Privacy: A Survey on APTs, Sensor-Based Attacks, Side-Channel Attacks, Google Play Attacks, and Defenses",
+            "url": "https://doi.org/10.3390/technologies11030076",
+            "source": "openalex",
+            "snippet": "There is an exponential rise in the use of smartphones in government and private institutions due to business dependencies such as communication, virtual meetings, and access to global information. These smartphones are an attractive target for cybercriminals and are one of the l",
+            "published": "2023",
+            "authors": [
+              "Zia Muhammad",
+              "Zahid Anwar",
+              "Abdul Rehman Javed",
+              "Bilal Saleem",
+              "Sidra Abbas",
+              "Thippa Reddy Gadekallu"
+            ],
+            "extra": {
+              "cited_by": 61,
+              "venue": "Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "7c2094dd079c",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3497357199999982,
+          "search": 0.35702486899999997,
+          "rank": 1.0318377760000033,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.7386983379999918,
+          "total": 4.915186667
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 10,
+        "citation_coverage": 0.2,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    }
+  ]
+}

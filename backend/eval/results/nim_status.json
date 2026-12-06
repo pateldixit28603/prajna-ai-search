@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05 19:19 UTC",
+  "date": "2026-12-06 00:51 UTC",
   "key_present": true,
   "results": [
     {
@@ -25,7 +25,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 3.9s, keys=['artifacts'], finish=SUCCESS, 65 KB"
+      "detail": "HTTP 200 in 2.5s, keys=['artifacts'], finish=SUCCESS, 117 KB"
     },
     {
       "check": "image:google",
@@ -80,27 +80,27 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 7.29s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 5.89s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 9.2s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.55"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "2 code block(s), 4 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 4 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=9/10"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=8/8"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=6.5(3 backed) against=5.5(2 backed) 5.4s"
+      "detail": "For has the stronger evidence for=6.5(3 backed) against=4.5(2 backed) 4.1s"
     }
   ],
   "catalog": [
