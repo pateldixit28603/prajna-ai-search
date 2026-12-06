@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Code2, ScanSearch, Columns2, Cpu, Globe2, GraduationCap, Hammer, History, Menu, MessagesSquare, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight, BookOpen, Gauge, Code2, ScanSearch, Columns2, Cpu, Globe2, GraduationCap, Hammer, History, Menu, MessagesSquare, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Build from "./components/Build";
 import CodeReview from "./components/CodeReview";
@@ -11,6 +11,7 @@ import Studio, { type StudioItem } from "./components/Studio";
 import Timeline, { type TimelineItem } from "./components/Timeline";
 import Perspectives from "./components/Perspectives";
 import Debate from "./components/Debate";
+import Benchmark from "./components/Benchmark";
 import TurnView from "./components/TurnView";
 import { SharedAnswer } from "./components/Share";
 import { createImage, deleteThread, getHealth, getThread, listThreads, streamSearch, type Health, type ThreadSummary, type Turn } from "./lib/api";
@@ -22,8 +23,8 @@ const EXAMPLES = [
   { q: "How did India land Chandrayaan-3 near the Moon's south pole?", tag: "Science", icon: Globe2 },
 ];
 
-type View = "search" | "studio" | "factcheck" | "compare" | "timeline" | "build" | "code" | "perspectives" | "debate";
-const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare", timeline: "#timeline", build: "#build", code: "#code", perspectives: "#perspectives", debate: "#debate" };
+type View = "search" | "studio" | "factcheck" | "compare" | "timeline" | "build" | "code" | "perspectives" | "debate" | "scorecard";
+const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare", timeline: "#timeline", build: "#build", code: "#code", perspectives: "#perspectives", debate: "#debate", scorecard: "#scorecard" };
 const viewFromHash = (): View =>
   (Object.keys(HASH) as View[]).find((v) => HASH[v] && HASH[v] === window.location.hash) ?? "search";
 
@@ -116,8 +117,10 @@ export default function App() {
     }
   };
 
-  const ask = async (question: string) => {
+  const ask = async (question: string, focusOverride?: string) => {
     if (busy) return;
+    const useFocus = focusOverride ?? focus;
+    if (focusOverride) setFocus(focusOverride);
     setView("search");
     setBusy(true);
     setMenu(false);
@@ -126,7 +129,7 @@ export default function App() {
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     try {
-      await streamSearch({ query: question, focus, thread_id: threadId, lang: lang === "auto" ? null : lang }, (e) => {
+      await streamSearch({ query: question, focus: useFocus, thread_id: threadId, lang: lang === "auto" ? null : lang }, (e) => {
         switch (e.type) {
           case "status":
             patchLast((t) => ({ ...t, status: e.message, stage: e.stage }));
@@ -223,7 +226,7 @@ export default function App() {
   return (
     <div className="flex h-full">
       <Sidebar threads={threads} current={threadId} health={health} open={menu}
-        onClose={() => setMenu(false)} onNew={newThread} onStudio={() => setView("studio")} onFactCheck={() => setView("factcheck")} onCompare={() => setView("compare")} onTimeline={() => setView("timeline")} onBuild={() => setView("build")} onCode={() => setView("code")} onPerspectives={() => setView("perspectives")} onDebate={() => setView("debate")} onOpen={openThread} onDelete={removeThread} />
+        onClose={() => setMenu(false)} onNew={newThread} onStudio={() => setView("studio")} onFactCheck={() => setView("factcheck")} onCompare={() => setView("compare")} onTimeline={() => setView("timeline")} onBuild={() => setView("build")} onCode={() => setView("code")} onPerspectives={() => setView("perspectives")} onDebate={() => setView("debate")} onScorecard={() => setView("scorecard")} onOpen={openThread} onDelete={removeThread} />
 
       <main className="relative flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-3 border-b border-line bg-ink/80 px-3 py-2.5 backdrop-blur md:px-6">
@@ -241,14 +244,18 @@ export default function App() {
               </button>
             ))}
           </nav>
-          <span className="ms-auto hidden items-center gap-2 text-xs text-muted md:flex">
+          <button onClick={() => setView("scorecard")} title="See Prajna's daily scorecard"
+            className={`ms-auto hidden items-center gap-2 rounded-lg px-2 py-1 text-xs transition hover:bg-panel hover:text-text md:flex ${view === "scorecard" && !shared ? "text-text" : "text-muted"}`}>
             <span className={`h-2 w-2 rounded-full ${health?.nvidia ? "bg-nv shadow-[0_0_8px_#76b900]" : "bg-amber-500"}`} />
             {health ? (health.nvidia ? "NVIDIA NIM online" : "Extractive mode") : "Connecting…"}
-          </span>
+            <span className="flex items-center gap-1 border-s border-line ps-2"><Gauge size={13} /> Scorecard</span>
+          </button>
         </header>
 
         {shared ? (
           <SharedAnswer data={shared} onAsk={(q) => ask(q)} onClose={() => setView("search")} />
+        ) : view === "scorecard" ? (
+          <Benchmark onAsk={(q, f) => ask(q, f)} />
         ) : view === "perspectives" ? (
           <Perspectives nvidia={health ? health.nvidia : null} />
         ) : view === "debate" ? (
@@ -362,6 +369,15 @@ export default function App() {
               <span className="min-w-0 flex-1">
                 <span className="block font-medium">Create images with AI</span>
                 <span className="block text-xs text-muted">Type a prompt and get an image in seconds · NVIDIA FLUX + Nemotron, 9 styles</span>
+              </span>
+              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
+            </button>
+            <button onClick={() => setView("scorecard")}
+              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-nv/40 bg-gradient-to-r from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><Gauge size={20} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 font-medium">How good is Prajna, really? <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
+                <span className="block text-xs text-muted">The public scorecard: accuracy, citations and speed measured every day, every question, plus NVIDIA health</span>
               </span>
               <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
             </button>

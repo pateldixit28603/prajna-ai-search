@@ -1,4 +1,4 @@
-import { Code2, Columns2, ScanSearch, History, Cpu, Database, ImageIcon, MessageSquare, MessagesSquare, Globe2, Plus, ShieldCheck, Trash2, Wand2, X } from "lucide-react";
+import { Code2, Gauge, Columns2, ScanSearch, History, Cpu, Database, ImageIcon, MessageSquare, MessagesSquare, Globe2, Plus, ShieldCheck, Trash2, Wand2, X } from "lucide-react";
 import type { Health, ThreadSummary } from "../lib/api";
 
 type Props = {
@@ -14,6 +14,7 @@ type Props = {
   onTimeline: () => void;
   onPerspectives: () => void;
   onDebate: () => void;
+  onScorecard: () => void;
   onBuild: () => void;
   onCode: () => void;
   onOpen: (id: string) => void;
@@ -33,7 +34,7 @@ export function Logo() {
   );
 }
 
-export default function Sidebar({ threads, current, health, open, onClose, onNew, onStudio, onFactCheck, onCompare, onTimeline, onPerspectives, onDebate, onBuild, onCode, onOpen, onDelete }: Props) {
+export default function Sidebar({ threads, current, health, open, onClose, onNew, onStudio, onFactCheck, onCompare, onTimeline, onPerspectives, onDebate, onScorecard, onBuild, onCode, onOpen, onDelete }: Props) {
   return (
     <>
       {open && <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={onClose} />}
@@ -95,6 +96,12 @@ export default function Sidebar({ threads, current, health, open, onClose, onNew
             className="mt-2 flex w-full items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm transition hover:border-nv/60"
           >
             <ScanSearch size={15} className="text-nv" /> Review code
+          </button>
+          <button
+            onClick={onScorecard}
+            className="mt-2 flex w-full items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm transition hover:border-nv/60"
+          >
+            <Gauge size={15} className="text-nv" /> Daily scorecard
           </button>
           <button
             onClick={onStudio}

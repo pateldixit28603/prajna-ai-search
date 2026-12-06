@@ -30,6 +30,7 @@ from .perspectives import PerspectiveService
 from .debate import debate_stream
 from .infographic import infographic as run_infographic
 from .agreement import agreement as run_agreement
+from .benchmark import BenchmarkService
 from .builder import KINDS as BUILD_KINDS, build_stream
 from .codecheck import LANGS as CODE_LANGS, MAX_CHARS as CODE_MAX_CHARS, MAX_LINES as CODE_MAX_LINES, review as run_code_review
 from .timeline import timeline as run_timeline
@@ -79,6 +80,8 @@ async def lifespan(app: FastAPI):
         app.state.facts = FactsService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "perspectives", None):
         app.state.perspectives = PerspectiveService(http, settings.user_agent, settings.http_timeout)
+    if not getattr(app.state, "benchmark", None):
+        app.state.benchmark = BenchmarkService(http)
     if not getattr(app.state, "images", None):
         app.state.images = ImageGenerator(settings)
     if not getattr(app.state, "store", None):
@@ -204,7 +207,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share", "scorecard"],
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
         "image_provider": "gemini" if settings.gemini_api_key else "nvidia",
         "image_styles": {k: v[0] for k, v in STYLES.items()},
@@ -532,6 +535,15 @@ async def debate_route(req: DebateRequest, request: Request):
 
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@app.get("/api/benchmark")
+async def benchmark(request: Request, refresh: bool = False):
+    """Public scorecard: the daily benchmark, its history and today's NVIDIA health check."""
+    svc = getattr(request.app.state, "benchmark", None) or BenchmarkService(None)
+    if refresh and not limiter.allow(request.client.host if request.client else "anon"):
+        refresh = False
+    return await svc.scorecard(refresh=refresh)
 
 
 @app.get("/api/research")

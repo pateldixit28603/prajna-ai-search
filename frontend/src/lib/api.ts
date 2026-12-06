@@ -493,3 +493,33 @@ export async function getInfographic(body: { turn_id: number; thread_id: string;
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
 }
+
+// ---------------------------------------------------------------- Scorecard (public benchmark)
+export type ScoreMetric = {
+  key: string; label: string; what: string; unit: "pct" | "s"; higher_is_better: boolean;
+  value: number | null; previous: number | null; delta: number | null; trend: "better" | "worse" | "flat"; spark: number[];
+};
+export type ScoreQuestion = {
+  id: string; question: string; focus: string; expect: string[]; lang: string | null; english: string | null; status: "pass" | "weak" | "fail" | "error"; issues: string[];
+  answer_hit: boolean; source_hit: boolean; citation_coverage: number | null; faithfulness: number | null;
+  n_sources: number; latency: number | null; nvidia: boolean; rerank: boolean;
+};
+export type ScoreCheck = { check: string; group: "model" | "data" | "feature"; label: string; kind: string; status: "ok" | "fail" | "off"; detail: string };
+export type Scorecard = {
+  summary: { date: string; mode: string; nvidia: boolean; questions: number; errors: number; avg_sources: number | null };
+  metrics: ScoreMetric[];
+  history: ({ date: string; nvidia: boolean } & Record<string, number | null | string | boolean>)[];
+  questions: ScoreQuestion[];
+  counts: { pass: number; weak: number; fail: number; error: number };
+  focus: { focus: string; label: string; questions: number; answer_accuracy: number; faithfulness: number | null; latency_p50: number | null }[];
+  health: { date: string; checks: ScoreCheck[]; ok: number; total: number };
+  streak: { perfect_days: number; days_tracked: number; runs: number; first_day: string | null };
+  data_source: "github" | "bundled";
+  fetched_at: string;
+};
+
+export async function getScorecard(refresh = false): Promise<Scorecard> {
+  const r = await fetch(`${BASE}/api/benchmark${refresh ? "?refresh=true" : ""}`);
+  if (!r.ok) throw new Error(`The scorecard could not be loaded (HTTP ${r.status}).`);
+  return r.json();
+}
