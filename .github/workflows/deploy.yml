@@ -74,6 +74,9 @@ jobs:
                 else
                   echo "::notice title=UI bundle::Live UI bundle $js is current (6 languages, Review code tab)"
                 fi
+                # public scorecard: must answer with today's benchmark (from GitHub, or the bundled copy)
+                sc=$(curl -s -m 60 "$SITE/api/benchmark" | python3 -c "import json,sys; d=json.load(sys.stdin); s=d['summary']; print('run=%s questions=%s pass=%s health=%s/%s data=%s' % (s['date'], len(d['questions']), d['counts']['pass'], d['health']['ok'], d['health']['total'], d['data_source']))" 2>/dev/null || echo "")
+                if [ -n "$sc" ]; then echo "::notice title=Scorecard::$sc"; else echo "::warning title=Scorecard::/api/benchmark did not return a scorecard"; fi
                 echo "::notice::Live site is running $live"
                 exit 0
               fi
