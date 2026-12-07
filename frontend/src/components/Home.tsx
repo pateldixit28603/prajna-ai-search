@@ -1,6 +1,9 @@
-import { ArrowRight, AudioLines, BookOpen, Code2, Columns2, Cpu, Dices, Gauge, Globe2, GraduationCap, History, Layers, MessagesSquare, ScanSearch, ShieldCheck, Sparkles, Wand2, type LucideIcon } from "lucide-react";
+import { ArrowRight, AudioLines, BookOpen, Code2, Columns2, Cpu, Dices, Gauge, Globe2, GraduationCap, History, MessagesSquare, ScanSearch, ShieldCheck, Wand2, type LucideIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { getScorecard, type Scorecard } from "../lib/api";
+import PipelineBeam from "./PipelineBeam";
+import SourceOrbit from "./SourceOrbit";
+import ToolFan from "./ToolFan";
 
 export const EXAMPLES = [
   { q: "What is NVIDIA CUDA and why does it matter for AI?", tag: "Tech", icon: Cpu },
@@ -39,12 +42,6 @@ export const TOOLS: { view: ToolView; title: string; text: string; models: strin
   { view: "studio", title: "Create images", text: "Type an idea, pick one of 9 styles, get a picture in seconds.", models: "FLUX.2 · Bolt", icon: Wand2 },
 ];
 
-const STEPS = [
-  { n: "01", title: "Plan", text: "Nemotron Bolt turns your question into focused searches.", icon: Sparkles },
-  { n: "02", title: "Search", text: "Wikipedia, OpenAlex, arXiv, Hacker News, MDN and Stack Overflow.", icon: Globe2 },
-  { n: "03", title: "Rank", text: "Embed 1B and Rerank 8B pick the passages that actually answer it.", icon: Layers },
-  { n: "04", title: "Write & check", text: "Nemotron Lightning writes a cited answer; code checks every citation.", icon: ShieldCheck },
-];
 
 const WORDS = ["check.", "cite.", "hear.", "trust."];
 
@@ -80,42 +77,48 @@ export default function Home({ searchBox, onAsk, onOpen, onVoice, onSurprise }: 
   }, []);
 
   return (
-    <section className="scroll-thin relative flex-1 overflow-y-auto">
+    <section className="scroll-thin relative flex-1 overflow-x-hidden overflow-y-auto">
       <div className="hero-grid pointer-events-none absolute inset-x-0 top-0 h-[520px]" aria-hidden />
-      <div className="relative mx-auto w-full max-w-5xl px-4 md:px-8">
-        {/* Hero */}
-        <div className="flex flex-col items-center pt-[9vh] text-center fade-up">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs text-muted card-lift">
-            <span className="h-1.5 w-1.5 rounded-full bg-nv" /> Open-source answer engine on NVIDIA NIM
-          </span>
-          <h1 className="mt-6 font-display text-[2.6rem] leading-[1.05] font-semibold tracking-tight md:text-7xl">
-            Answers you can<br className="sm:hidden" />{" "}
-            <span key={word} className="word-swap text-nv">{WORDS[word]}</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted md:text-base">
-            Ask in your own words, or just say it. Prajna searches open sources, ranks them with NVIDIA Nemotron and
-            answers with a citation on every sentence, in 6 languages.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-9 w-full max-w-2xl fade-up" style={{ animationDelay: ".08s" }}>
-          {searchBox}
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[13px]">
-            <button onClick={onVoice}
-              className="inline-flex items-center gap-1.5 rounded-full bg-text px-3.5 py-1.5 font-medium text-ink transition hover:opacity-90">
-              <AudioLines size={14} /> Talk to Prajna
-            </button>
-            <button onClick={onSurprise}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel px-3.5 py-1.5 text-text/85 transition hover:border-nv/60 hover:text-text">
-              <Dices size={14} /> Surprise me
-            </button>
-            <span className="hidden items-center gap-1.5 text-xs text-muted sm:inline-flex">
-              <kbd className="rounded border border-line bg-panel px-1.5 font-mono text-[10px]">⌘K</kbd> jump anywhere
-            </span>
+      <div className="relative mx-auto w-full max-w-6xl px-4 md:px-8">
+        {/* Hero: words and search on the left, the NIM orbit on the right */}
+        <div className="grid items-center gap-4 pt-[7vh] lg:grid-cols-[1.12fr_.88fr] lg:gap-2">
+          <div className="min-w-0 text-center lg:text-left">
+            <div className="fade-up">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs text-muted card-lift">
+                <span className="h-1.5 w-1.5 rounded-full bg-nv" /> Open-source answer engine on NVIDIA NIM
+              </span>
+              <h1 className="mt-6 font-display text-[2.6rem] leading-[1.05] font-semibold tracking-tight md:text-7xl lg:text-[4.1rem]">
+                Answers you can<br />
+                <span key={word} className="word-swap text-nv">{WORDS[word]}</span>
+              </h1>
+              <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted md:text-base lg:mx-0">
+                Ask in your own words, or just say it. Prajna searches open sources, ranks them with NVIDIA Nemotron and
+                answers with a citation on every sentence, in 6 languages.
+              </p>
+            </div>
+            <div className="mx-auto mt-8 w-full max-w-2xl fade-up lg:mx-0" style={{ animationDelay: ".08s" }}>
+              {searchBox}
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[13px] lg:justify-start">
+                <button onClick={onVoice}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-text px-3.5 py-1.5 font-medium text-ink transition hover:opacity-90">
+                  <AudioLines size={14} /> Talk to Prajna
+                </button>
+                <button onClick={onSurprise}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel px-3.5 py-1.5 text-text/85 transition hover:border-nv/60 hover:text-text">
+                  <Dices size={14} /> Surprise me
+                </button>
+                <span className="hidden items-center gap-1.5 text-xs text-muted sm:inline-flex">
+                  <kbd className="rounded border border-line bg-panel px-1.5 font-mono text-[10px]">⌘K</kbd> jump anywhere
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="mx-auto w-full min-w-0 max-w-[300px] fade-up sm:max-w-[420px] lg:max-w-none" style={{ animationDelay: ".2s" }}>
+            <SourceOrbit />
           </div>
         </div>
 
-        <div className="mx-auto mt-8 grid w-full max-w-2xl gap-2 sm:grid-cols-2 fade-up" style={{ animationDelay: ".14s" }}>
+        <div className="mx-auto mt-6 grid w-full max-w-3xl gap-2 sm:grid-cols-2 fade-up" style={{ animationDelay: ".14s" }}>
           {EXAMPLES.map(({ q, tag, icon: Icon }) => (
             <button key={q} onClick={() => onAsk(q)} dir="auto"
               className="group flex items-start gap-3 rounded-xl border border-line bg-panel px-3.5 py-3 text-left transition hover:-translate-y-0.5 hover:border-nv/60 card-lift">
@@ -147,7 +150,9 @@ export default function Home({ searchBox, onAsk, onOpen, onVoice, onSurprise }: 
           <p className="text-xs font-medium tracking-[0.18em] text-nv uppercase">Beyond a chatbot</p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight md:text-4xl">Tools that show their work.</h2>
           <p className="mt-2 max-w-2xl text-[15px] text-muted">Every tool reads real sources first, then checks the model's output in code before you see it.</p>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 hidden lg:block"><ToolFan onOpen={onOpen} /></div>
+          <p className="mt-8 hidden text-center text-xs text-muted lg:block">Hover to fan · click a card to bring it forward · click again to open</p>
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:hidden">
             {TOOLS.map(({ view, title, text, models, icon: Icon }) => (
               <button key={view} onClick={() => onOpen(view)}
                 className="group flex flex-col rounded-2xl border border-line bg-panel p-4 text-left transition duration-200 hover:-translate-y-1 hover:border-nv/60 card-lift">
@@ -166,18 +171,7 @@ export default function Home({ searchBox, onAsk, onOpen, onVoice, onSurprise }: 
         <div className="mt-20">
           <p className="text-xs font-medium tracking-[0.18em] text-nv uppercase">How Prajna answers</p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight md:text-4xl">Four steps, all on NVIDIA NIM.</h2>
-          <ol className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map(({ n, title, text, icon: Icon }) => (
-              <li key={n} className="rounded-2xl border border-line bg-panel p-4 card-lift">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-muted">{n}</span>
-                  <Icon size={16} className="text-nv" />
-                </div>
-                <p className="mt-6 font-medium">{title}</p>
-                <p className="mt-1 text-[13px] leading-snug text-muted">{text}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-7"><PipelineBeam /></div>
         </div>
 
         <footer className="mt-20 mb-10 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row">

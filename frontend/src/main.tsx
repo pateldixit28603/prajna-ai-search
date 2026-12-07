@@ -2,6 +2,9 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./index.css";
+import { applyMotion } from "./lib/motion";
+
+applyMotion();
 
 /** Last line of defence: one broken panel must never blank the whole site. */
 class Boundary extends React.Component<{ children: React.ReactNode }, { error: Error | null }> {

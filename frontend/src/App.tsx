@@ -1,4 +1,4 @@
-import { AudioLines, Command as CommandIcon, Dices, Gauge, Code2, ScanSearch, Columns2, Globe2, History, Menu, MessageSquare, MessagesSquare, Monitor, Moon, Plus, Search, ShieldCheck, Sun, Wand2 } from "lucide-react";
+import { AudioLines, Command as CommandIcon, Dices, Gauge, Code2, ScanSearch, Columns2, Globe2, History, Menu, MessageSquare, MessagesSquare, Laptop, Monitor, Moon, Plus, Waves, Search, ShieldCheck, Sun, Wand2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Build from "./components/Build";
 import CodeReview from "./components/CodeReview";
@@ -11,6 +11,8 @@ import Home, { EXAMPLES, SURPRISES, TOOLS } from "./components/Home";
 import VoiceMode, { type VoiceAnswer } from "./components/VoiceMode";
 import { useTheme, type ThemePref } from "./lib/theme";
 import { unlockAudio } from "./lib/voice";
+import { calmMotion, setCalmMotion } from "./lib/motion";
+import LaptopIntro, { wantIntro } from "./components/LaptopIntro";
 import Sidebar, { Logo } from "./components/Sidebar";
 import Studio, { type StudioItem } from "./components/Studio";
 import Timeline, { type TimelineItem } from "./components/Timeline";
@@ -53,6 +55,7 @@ export default function App() {
   const [timelines, setTimelines] = useState<TimelineItem[]>([]);
   const [timelineSeed, setTimelineSeed] = useState<string | null>(null);
   const [voice, setVoice] = useState(false);
+  const [intro, setIntro] = useState(wantIntro);
   const [palette, setPalette] = useState(false);
   const [theme, setTheme] = useTheme();
   const abortRef = useRef<AbortController | null>(null);
@@ -194,6 +197,9 @@ export default function App() {
     ...TOOLS.map((t) => ({ id: `tool-${t.view}`, label: t.title, hint: t.models, group: "Tools", icon: t.icon, run: () => setView(t.view) })),
     { id: "scorecard", label: "Daily scorecard", hint: "Benchmark + NVIDIA health", group: "Tools", icon: Gauge, run: () => setView("scorecard") },
     ...THEMES.map((t) => ({ id: `theme-${t.id}`, label: `${t.label} theme`, group: "Appearance", icon: t.icon, run: () => setTheme(t.id) })),
+    { id: "motion", label: calmMotion() ? "Turn animations back on" : "Calm motion (turn off animations)", group: "Appearance", icon: Waves,
+      run: () => setCalmMotion(!calmMotion()) },
+    { id: "intro", label: "Replay the opening animation", group: "Appearance", icon: Laptop, run: () => setIntro(true) },
     ...EXAMPLES.map((e, i) => ({ id: `ex-${i}`, label: e.q, hint: e.tag, group: "Try asking", icon: e.icon, run: () => { ask(e.q); } })),
     ...threads.slice(0, 8).map((t) => ({ id: `th-${t.id}`, label: t.title, group: "Recent", icon: MessageSquare, run: () => { openThread(t.id); } })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -354,6 +360,7 @@ export default function App() {
           </>
         )}
       </main>
+      {intro && <LaptopIntro onDone={() => setIntro(false)} />}
       <VoiceMode open={voice} onClose={() => setVoice(false)} ask={(q) => ask(q)} lang={lang} />
       <CommandPalette open={palette} onClose={() => setPalette(false)} commands={commands} onSearch={(q) => ask(q)} />
     </div>

@@ -12,6 +12,7 @@ import GlassBox from "./GlassBox";
 import ResearchPanel from "./ResearchPanel";
 import { ShareButton } from "./Share";
 import Sources, { SourceList, SourceSkeleton } from "./Sources";
+import SearchProgress from "./SearchProgress";
 
 const STEPS = [
   { id: "planning", label: "Plan" },
@@ -162,8 +163,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
             {t === "sources" && turn.sources.length > 0 && <span className="font-mono text-xs text-muted">{turn.sources.length}</span>}
           </button>
         ))}
-        {!done && turn.stage !== "error" && (
-          <div className="ml-auto pb-2.5">
+        {!done && turn.stage !== "error" && turn.answer && (
+          <div className="ml-auto hidden pb-2.5 sm:block">
             <Steps stage={turn.stage} status={turn.status} />
           </div>
         )}
@@ -197,11 +198,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
             {turn.answer ? (
               <Answer text={text} sources={turn.sources} streaming={streaming} dir={dir} evidence={done ? turn.evidence : undefined} />
             ) : turn.stage !== "error" ? (
-              <div className="space-y-2.5">
-                <div className="shimmer h-4 w-11/12 rounded" />
-                <div className="shimmer h-4 w-full rounded" />
-                <div className="shimmer h-4 w-3/4 rounded" />
-              </div>
+              <SearchProgress turn={turn} />
             ) : null}
           </div>
 

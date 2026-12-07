@@ -2,6 +2,15 @@
 
 All notable changes to Prajna. Daily digest/benchmark commits from `prajna-bot` are not listed here.
 
+## 2026-12-08
+- **Prajna now opens like a laptop.** The first time you open the site in a session, a 3D laptop appears, its lid swings open, the screen boots with the Prajna logo and "Powered by NVIDIA NIM", and the camera flies into the screen, straight into the search engine. It takes about three seconds. Press **Skip intro**, click anywhere or press Esc/Enter to skip. It plays once per browser session, never for shared links, and not at all if your device asks for reduced motion. **Replay the opening animation** is in the ⌘K menu. It works in light and dark themes and on phones.
+- **A 3D orbit on the home page.** Next to the headline, the open sources (Wikipedia, arXiv, OpenAlex, Hacker News, Wikidata, Stack Overflow, MDN) and NVIDIA models (Nemotron Bolt, Lightning, Embed 1B, Rerank 8B, Magpie voice) circle a glowing NVIDIA NIM core. Chips in front are larger and sharp, chips behind are smaller and soft. Move the pointer to tilt it, and drag to spin it faster.
+- **Tools as a fanned deck of cards.** On larger screens, the eight tools (Fact-check, Compare, Perspectives, Debate, Timeline, Build a website, Review code, Create images) sit in a fanned deck, each with its own small illustration. Hover to spread the deck, click a card to bring it forward, and click again (or **Open**) to start. Phones keep the simple grid.
+- **The pipeline lights up.** In "How Prajna answers", light pulses travel along a line through Plan → Search → Rank → Write & check, with the NVIDIA model behind each step.
+- **Watch the search happen.** While an answer is being prepared, a live panel shows the three steps (Planning with Nemotron Bolt, Searching & ranking with Embed 1B and Rerank 8B, Writing with Nemotron Lightning), the searches it is running and how many sources were ranked, instead of grey placeholder bars.
+- **Calm motion.** The ⌘K menu has **Calm motion** to switch off all decorative animation (intro, orbit, beams). It follows your device's reduced-motion setting by default.
+- Everything is drawn with CSS and SVG (no 3D library), so the site stays light and fast.
+
 ## 2026-12-07 (night)
 - **Fix: "How are you?" now gets a real answer.** Small talk used to be sent to the search engine, which found nothing and replied "I couldn't find anything relevant", or stayed silent in Voice mode. Prajna now recognises conversation first: greetings, "How are you?", "What's up?", thanks, goodbyes, compliments, "Who are you?", "What can you do?", "Can you hear me?", "Tell me a joke", in English, Hinglish ("Kaise ho?", "Kya haal hai?", "Tum kaun ho?"), Hindi and the other answer languages. These get a warm, natural reply from **NVIDIA Nemotron**, in the same language and style you used, with no search and no sources, usually in under a second.
 - **Works everywhere.** In Voice mode the reply is spoken in the NVIDIA voice straight away, without the "Let me look that up" lead-in. In Search the small-talk reply appears as a clean answer, without the Sources, Agreement, Freshness and Fact card panels.

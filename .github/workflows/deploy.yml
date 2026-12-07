@@ -73,8 +73,10 @@ jobs:
                   echo "::warning title=Old UI::The served UI bundle $js has no Review code tab"
                 elif ! echo "$bundle" | grep -q 'Talk to Prajna'; then
                   echo "::warning title=Old UI::The served UI bundle $js has no Voice mode (Talk to Prajna)"
+                elif ! echo "$bundle" | grep -q 'Skip intro'; then
+                  echo "::warning title=Old UI::The served UI bundle $js has no laptop intro"
                 else
-                  echo "::notice title=UI bundle::Live UI bundle $js is current (6 languages, Review code tab, Voice mode, light theme)"
+                  echo "::notice title=UI bundle::Live UI bundle $js is current (6 languages, Review code tab, Voice mode, light theme, laptop intro)"
                 fi
                 # public scorecard: must answer with today's benchmark (from GitHub, or the bundled copy)
                 sc=$(curl -s -m 60 "$SITE/api/benchmark" | python3 -c "import json,sys; d=json.load(sys.stdin); s=d['summary']; print('run=%s questions=%s pass=%s health=%s/%s data=%s' % (s['date'], len(d['questions']), d['counts']['pass'], d['health']['ok'], d['health']['total'], d['data_source']))" 2>/dev/null || echo "")
