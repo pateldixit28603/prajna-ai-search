@@ -118,7 +118,7 @@ export default function Home({ searchBox, onAsk, onOpen, onVoice, onSurprise }: 
           </div>
         </div>
 
-        <div className="mx-auto mt-6 grid w-full max-w-3xl gap-2 sm:grid-cols-2 fade-up" style={{ animationDelay: ".14s" }}>
+        <div className="mx-auto mt-6 grid w-full max-w-3xl gap-2 sm:grid-cols-2 fade-up lg:mx-0" style={{ animationDelay: ".14s" }}>
           {EXAMPLES.map(({ q, tag, icon: Icon }) => (
             <button key={q} onClick={() => onAsk(q)} dir="auto"
               className="group flex items-start gap-3 rounded-xl border border-line bg-panel px-3.5 py-3 text-left transition hover:-translate-y-0.5 hover:border-nv/60 card-lift">

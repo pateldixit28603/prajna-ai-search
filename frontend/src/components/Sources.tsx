@@ -47,7 +47,7 @@ export default function Sources({ sources }: { sources: Source[] }) {
           href={s.url}
           target="_blank"
           rel="noreferrer"
-          className="group flex flex-col justify-between rounded-xl border border-line bg-panel p-3 transition hover:border-nv/60 hover:bg-panel-2"
+          className="group flex flex-col justify-between rounded-xl border border-line bg-panel p-3 transition card-lift hover:-translate-y-0.5 hover:border-nv/60 fade-up"
           title={s.snippet}
         >
           <p className="line-clamp-2 text-[13px] leading-snug font-medium">{s.title}</p>
