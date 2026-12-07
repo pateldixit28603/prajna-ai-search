@@ -554,3 +554,14 @@ export async function getFreshness(body: { turn_id: number; thread_id: string; r
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
 }
+
+export type Spoken = { text: string; mode: "nvidia" | "extractive" | "empty"; model: string | null; lang: string; cached?: boolean };
+
+/** Voice mode: a short, natural spoken version of a saved answer, written by NVIDIA Nemotron Bolt. */
+export async function getSpoken(body: { turn_id: number; thread_id: string; lang?: string | null }): Promise<Spoken> {
+  const r = await fetch(`${BASE}/api/speak`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}

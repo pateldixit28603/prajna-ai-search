@@ -32,6 +32,7 @@ from .debate import debate_stream
 from .infographic import infographic as run_infographic
 from .agreement import agreement as run_agreement
 from .freshness import freshness as run_freshness
+from .speak import spoken as run_spoken
 from .benchmark import BenchmarkService
 from .builder import KINDS as BUILD_KINDS, build_stream
 from .codecheck import LANGS as CODE_LANGS, MAX_CHARS as CODE_MAX_CHARS, MAX_LINES as CODE_MAX_LINES, review as run_code_review
@@ -158,6 +159,12 @@ class AgreementRequest(BaseModel):
     refresh: bool = False
 
 
+class SpeakRequest(BaseModel):
+    turn_id: int
+    thread_id: str = Field(..., min_length=1, max_length=64)
+    lang: str | None = None            # read the answer as shown in this language (a cached translation)
+
+
 class FactsRequest(BaseModel):
     turn_id: int
     thread_id: str = Field(..., min_length=1, max_length=64)
@@ -210,7 +217,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share", "scorecard", "freshness"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share", "scorecard", "freshness", "voice"],
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
         "image_provider": "gemini" if settings.gemini_api_key else "nvidia",
         "image_styles": {k: v[0] for k, v in STYLES.items()},
@@ -450,6 +457,29 @@ async def facts_route(req: FactsRequest, request: Request):
         raise HTTPException(502, "Wikidata is unreachable right now. Try again in a moment.")
     if not out["warnings"]:            # don't pin a partial card
         store.save_meta(turn["id"], "facts", out)
+    return out | {"cached": False}
+
+
+@app.post("/api/speak")
+async def speak_route(req: SpeakRequest, request: Request):
+    """Voice mode: a short, natural spoken version of a stored answer (Nemotron Bolt), cached per language."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") == "image":
+        raise HTTPException(404, "Answer not found. Ask the question again to hear it.")
+    meta = turn["meta"] or {}
+    lang = L.normalize(req.lang) or meta.get("lang") or "en"
+    cached = (meta.get("spoken") or {}).get(lang)
+    if cached:
+        return cached | {"cached": True}
+    answer = (meta.get("translations") or {}).get(lang) if lang != meta.get("lang") else None
+    answer = answer or turn["answer"]
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    out = await run_spoken(request.app.state.engine, answer, lang) | {"lang": lang}
+    if out["mode"] == "nvidia":
+        store.save_meta(turn["id"], "spoken", (meta.get("spoken") or {}) | {lang: out})
     return out | {"cached": False}
 
 

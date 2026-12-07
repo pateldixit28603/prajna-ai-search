@@ -61,7 +61,7 @@ export default function CodeBlock({ lang, code, streaming }: { lang: string; cod
   const stop = () => { runRef.current = null; setRun(null); };
 
   return (
-    <div className="not-prose my-4 overflow-hidden rounded-xl border border-line bg-[#070a08]">
+    <div className="not-prose my-4 overflow-hidden rounded-xl border border-line bg-code">
       <div className="flex items-center gap-2 border-b border-line bg-panel/60 px-3 py-1.5">
         <span className="font-mono text-[11px] text-muted">{LABEL[lang.toLowerCase()] ?? (lang || "Code")}</span>
         <span className="ms-auto flex items-center gap-1.5">

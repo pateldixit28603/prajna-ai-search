@@ -1,6 +1,7 @@
-import { ArrowUp, BookOpen, Code2, Cpu, Database, GraduationCap, Globe, Languages, Palette, RectangleHorizontal, RectangleVertical, Square } from "lucide-react";
+import { ArrowUp, AudioLines, Mic, BookOpen, Code2, Cpu, Database, GraduationCap, Globe, Languages, Palette, RectangleHorizontal, RectangleVertical, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LANGS } from "../lib/langs";
+import { canListen, speechLang, useDictation } from "../lib/voice";
 
 export const FOCUS = [
   { id: "all", label: "All", icon: Globe, hint: "Wikipedia, OpenAlex, arXiv, Hacker News (+ MDN and Stack Overflow for coding questions)" },
@@ -29,11 +30,24 @@ type Props = {
   busy?: boolean;
   compact?: boolean;
   placeholder?: string;
+  onVoice?: () => void;              // open Voice mode (talk to Prajna)
+  hints?: string[];                  // rotating example questions shown as the placeholder
 };
 
-export default function SearchBox({ onSubmit, focus, setFocus, lang, setLang, aspect, setAspect, busy, compact, placeholder }: Props) {
+export default function SearchBox({ onSubmit, focus, setFocus, lang, setLang, aspect, setAspect, busy, compact, placeholder, onVoice, hints }: Props) {
   const [q, setQ] = useState("");
+  const [hint, setHint] = useState(0);
   const ref = useRef<HTMLTextAreaElement>(null);
+  const dict = useDictation((text) => {
+    setQ((cur) => (cur.trim() ? `${cur.trim()} ${text}` : text));
+    ref.current?.focus();
+  });
+
+  useEffect(() => {
+    if (!hints?.length || q) return;
+    const t = setInterval(() => setHint((h) => (h + 1) % hints.length), 3200);
+    return () => clearInterval(t);
+  }, [hints, q]);
 
   useEffect(() => {
     const el = ref.current;
@@ -65,7 +79,7 @@ export default function SearchBox({ onSubmit, focus, setFocus, lang, setLang, as
       <textarea
         ref={ref}
         rows={compact ? 1 : 2}
-        value={q}
+        value={dict.listening && dict.interim ? `${q ? q + " " : ""}${dict.interim}` : q}
         autoFocus={!compact}
         onChange={(e) => setQ(e.target.value)}
         onKeyDown={(e) => {
@@ -74,25 +88,27 @@ export default function SearchBox({ onSubmit, focus, setFocus, lang, setLang, as
             submit();
           }
         }}
-        placeholder={focus === "image" ? "Describe an image… e.g. a tiger walking through Mumbai rain at night" : placeholder ?? "Ask anything…"}
+        placeholder={dict.listening ? "Listening… speak your question" : focus === "image" ? "Describe an image… e.g. a tiger walking through Mumbai rain at night" : placeholder ?? (hints?.length ? `Ask anything… e.g. ${hints[hint]}` : "Ask anything…")}
         className="w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-[1.02rem] outline-none placeholder:text-muted"
         aria-label="Search query"
       />
       <div className="flex items-center justify-between gap-2 px-2.5 pb-2.5">
-        <div className="flex flex-wrap gap-1">
+        <div className="scroll-thin flex min-w-0 gap-0.5 overflow-x-auto sm:flex-wrap">
           {FOCUS.filter((f) => f.id !== "image").map(({ id, label, icon: Icon, hint }) => (
             <button
               key={id}
               title={hint}
               onClick={() => setFocus(id)}
-              className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
-                focus === id ? "bg-nv-soft text-nv" : "text-muted hover:bg-panel-2 hover:text-text"
+              className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition ${
+                focus === id ? "shrink-0 bg-nv-soft text-nv" : "shrink-0 text-muted hover:bg-panel-2 hover:text-text"
               }`}
             >
               <Icon size={13} />
-              <span className={compact && id !== "image" ? "hidden sm:inline" : ""}>{label}</span>
+              <span className={focus === id && !compact ? "" : "hidden sm:inline"}>{label}</span>
             </button>
           ))}
+        </div>
+        <div className="flex shrink-0 items-center gap-1">
           {focus === "image" ? (
             <div className="flex items-center gap-0.5 ps-1" role="group" aria-label="Image shape">
               {ASPECTS.map(({ id, label, icon: Icon }) => (
@@ -123,7 +139,21 @@ export default function SearchBox({ onSubmit, focus, setFocus, lang, setLang, as
             </select>
           </label>
           )}
-        </div>
+        {canListen() && (
+          <button onClick={() => (dict.listening ? dict.stop() : dict.start(speechLang(lang === "auto" ? null : lang)))}
+            aria-label={dict.listening ? "Stop dictation" : "Dictate your question"} aria-pressed={dict.listening}
+            title={dict.listening ? "Stop listening" : "Speak your question"}
+            className={`relative grid h-9 w-8 place-items-center rounded-xl transition ${dict.listening ? "bg-red-500/15 text-red-400" : "text-muted hover:bg-panel-2 hover:text-text"}`}>
+            {dict.listening && <span className="absolute inset-0 animate-ping rounded-xl bg-red-400/20" />}
+            <Mic size={17} />
+          </button>
+        )}
+        {onVoice && (
+          <button onClick={onVoice} aria-label="Voice mode" title="Voice mode: talk to Prajna and hear the answers"
+            className="grid h-9 w-8 place-items-center rounded-xl text-muted transition hover:bg-panel-2 hover:text-nv">
+            <AudioLines size={17} />
+          </button>
+        )}
         <button
           onClick={submit}
           disabled={!q.trim() || busy}
@@ -132,7 +162,9 @@ export default function SearchBox({ onSubmit, focus, setFocus, lang, setLang, as
         >
           <ArrowUp size={18} strokeWidth={2.5} />
         </button>
+        </div>
       </div>
+      {dict.error && <p className="px-4 pb-2.5 text-xs text-amber-300">{dict.error}</p>}
     </div>
   );
 }

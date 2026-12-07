@@ -1,11 +1,15 @@
-import { ArrowRight, BookOpen, Gauge, Code2, ScanSearch, Columns2, Cpu, Globe2, GraduationCap, Hammer, History, Menu, MessagesSquare, Search, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { AudioLines, Command as CommandIcon, Dices, Gauge, Code2, ScanSearch, Columns2, Globe2, History, Menu, MessageSquare, MessagesSquare, Monitor, Moon, Plus, Search, ShieldCheck, Sun, Wand2 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Build from "./components/Build";
 import CodeReview from "./components/CodeReview";
 import Compare, { type CompareItem } from "./components/Compare";
 import FactCheck, { type CheckItem } from "./components/FactCheck";
 import ImageTurn from "./components/ImageTurn";
 import SearchBox from "./components/SearchBox";
+import CommandPalette, { type Command } from "./components/CommandPalette";
+import Home, { EXAMPLES, SURPRISES, TOOLS } from "./components/Home";
+import VoiceMode, { type VoiceAnswer } from "./components/VoiceMode";
+import { useTheme, type ThemePref } from "./lib/theme";
 import Sidebar, { Logo } from "./components/Sidebar";
 import Studio, { type StudioItem } from "./components/Studio";
 import Timeline, { type TimelineItem } from "./components/Timeline";
@@ -15,13 +19,6 @@ import Benchmark from "./components/Benchmark";
 import TurnView from "./components/TurnView";
 import { SharedAnswer } from "./components/Share";
 import { createImage, deleteThread, getHealth, getThread, listThreads, streamSearch, type Health, type ThreadSummary, type Turn } from "./lib/api";
-
-const EXAMPLES = [
-  { q: "What is NVIDIA CUDA and why does it matter for AI?", tag: "Tech", icon: Cpu },
-  { q: "How do retrieval-augmented generation systems reduce hallucinations?", tag: "Research", icon: GraduationCap },
-  { q: "What are the 18 chapters of the Bhagavad Gita?", tag: "Encyclopedia", icon: BookOpen },
-  { q: "How did India land Chandrayaan-3 near the Moon's south pole?", tag: "Science", icon: Globe2 },
-];
 
 type View = "search" | "studio" | "factcheck" | "compare" | "timeline" | "build" | "code" | "perspectives" | "debate" | "scorecard";
 const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare", timeline: "#timeline", build: "#build", code: "#code", perspectives: "#perspectives", debate: "#debate", scorecard: "#scorecard" };
@@ -54,6 +51,9 @@ export default function App() {
   const [compareSeed, setCompareSeed] = useState<[string, string] | null>(null);
   const [timelines, setTimelines] = useState<TimelineItem[]>([]);
   const [timelineSeed, setTimelineSeed] = useState<string | null>(null);
+  const [voice, setVoice] = useState(false);
+  const [palette, setPalette] = useState(false);
+  const [theme, setTheme] = useTheme();
   const abortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -117,8 +117,9 @@ export default function App() {
     }
   };
 
-  const ask = async (question: string, focusOverride?: string) => {
-    if (busy) return;
+  const ask = async (question: string, focusOverride?: string): Promise<VoiceAnswer | null> => {
+    if (busy) return null;
+    const out: VoiceAnswer = { answer: "", threadId, sources: [] };
     const useFocus = focusOverride ?? focus;
     if (focusOverride) setFocus(focusOverride);
     setView("search");
@@ -135,18 +136,22 @@ export default function App() {
             patchLast((t) => ({ ...t, status: e.message, stage: e.stage }));
             break;
           case "lang":
+            out.lang = e.lang;
             patchLast((t) => ({ ...t, lang: e.lang, shownLang: e.lang }));
             break;
           case "queries":
             patchLast((t) => ({ ...t, queries: e.queries }));
             break;
           case "sources":
+            out.sources = e.sources;
             patchLast((t) => ({ ...t, sources: e.sources, warnings: e.warnings ?? [] }));
             break;
           case "token":
+            out.answer += e.text;
             patchLast((t) => ({ ...t, answer: t.answer + e.text, stage: "writing" }));
             break;
           case "replace":
+            out.answer = e.text;
             patchLast((t) => ({ ...t, answer: e.text }));
             break;
           case "evidence":
@@ -159,22 +164,53 @@ export default function App() {
             patchLast((t) => ({ ...t, trace: e.trace }));
             break;
           case "done":
+            out.turnId = e.turn_id;
+            out.threadId = e.thread_id;
             patchLast((t) => ({ ...t, stage: "done", meta: e.meta, turnId: e.turn_id }));
             setThreadId(e.thread_id);
             refreshThreads();
             break;
           case "error":
+            out.answer = "";
             patchLast((t) => ({ ...t, stage: "error", error: e.message }));
             break;
         }
       }, ctrl.signal);
     } catch (err) {
+      out.answer = "";
       if ((err as Error).name !== "AbortError")
         patchLast((t) => ({ ...t, stage: "error", error: "Could not reach the Prajna backend. Is it running on :8000?" }));
     } finally {
       setBusy(false);
     }
+    return out.turnId != null ? out : null;
   };
+
+  const commands = useMemo<Command[]>(() => [
+    { id: "new", label: "New search", hint: "/", group: "Start", icon: Plus, run: () => newThread() },
+    { id: "voice", label: "Voice mode: talk to Prajna", hint: "V", group: "Start", icon: AudioLines, run: () => setVoice(true) },
+    { id: "surprise", label: "Surprise me with a question", group: "Start", icon: Dices, run: () => surprise() },
+    ...TOOLS.map((t) => ({ id: `tool-${t.view}`, label: t.title, hint: t.models, group: "Tools", icon: t.icon, run: () => setView(t.view) })),
+    { id: "scorecard", label: "Daily scorecard", hint: "Benchmark + NVIDIA health", group: "Tools", icon: Gauge, run: () => setView("scorecard") },
+    ...THEMES.map((t) => ({ id: `theme-${t.id}`, label: `${t.label} theme`, group: "Appearance", icon: t.icon, run: () => setTheme(t.id) })),
+    ...EXAMPLES.map((e, i) => ({ id: `ex-${i}`, label: e.q, hint: e.tag, group: "Try asking", icon: e.icon, run: () => { ask(e.q); } })),
+    ...threads.slice(0, 8).map((t) => ({ id: `th-${t.id}`, label: t.title, group: "Recent", icon: MessageSquare, run: () => { openThread(t.id); } })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  ], [threads, busy, threadId, focus, lang]);
+
+  const surprise = () => ask(SURPRISES[Math.floor(Math.random() * SURPRISES.length)]);
+
+  // keyboard: ⌘K / Ctrl+K opens the menu, V opens voice mode (when not typing)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement as HTMLElement | null)?.tagName ?? "")
+        || (document.activeElement as HTMLElement | null)?.isContentEditable;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((p) => !p); }
+      else if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "v" && !palette) { e.preventDefault(); setVoice(true); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [palette]);
 
   const newThread = () => {
     abortRef.current?.abort();
@@ -244,12 +280,22 @@ export default function App() {
               </button>
             ))}
           </nav>
-          <button onClick={() => setView("scorecard")} title="See Prajna's daily scorecard"
-            className={`ms-auto hidden items-center gap-2 rounded-lg px-2 py-1 text-xs transition hover:bg-panel hover:text-text md:flex ${view === "scorecard" && !shared ? "text-text" : "text-muted"}`}>
-            <span className={`h-2 w-2 rounded-full ${health?.nvidia ? "bg-nv shadow-[0_0_8px_#76b900]" : "bg-amber-500"}`} />
-            {health ? (health.nvidia ? "NVIDIA NIM online" : "Extractive mode") : "Connecting…"}
-            <span className="flex items-center gap-1 border-s border-line ps-2"><Gauge size={13} /> Scorecard</span>
-          </button>
+          <div className="ms-auto flex shrink-0 items-center gap-1.5">
+            <button onClick={() => setPalette(true)} title="Search or jump anywhere (Ctrl+K)"
+              className="hidden items-center gap-2 rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs text-muted transition hover:text-text 2xl:flex">
+              <Search size={13} /> Jump to… <kbd className="rounded border border-line px-1 font-mono text-[10px]">⌘K</kbd>
+            </button>
+            <button onClick={() => setPalette(true)} aria-label="Open menu of tools" title="Search or jump anywhere (Ctrl+K)" className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-panel hover:text-text 2xl:hidden">
+              <CommandIcon size={15} />
+            </button>
+            <ThemeSwitch value={theme} onChange={setTheme} />
+            <button onClick={() => setView("scorecard")} title="See Prajna's daily scorecard"
+              className={`hidden items-center gap-2 rounded-lg px-2 py-1 text-xs transition hover:bg-panel hover:text-text 2xl:flex ${view === "scorecard" && !shared ? "text-text" : "text-muted"}`}>
+              <span className={`h-2 w-2 rounded-full ${health?.nvidia ? "bg-nv shadow-[0_0_8px_#76b900]" : "bg-amber-500"}`} />
+              {health ? (health.nvidia ? "NVIDIA NIM online" : "Extractive mode") : "Connecting…"}
+              <span className="flex items-center gap-1 border-s border-line ps-2"><Gauge size={13} /> Scorecard</span>
+            </button>
+          </div>
         </header>
 
         {shared ? (
@@ -275,120 +321,8 @@ export default function App() {
         ) : view === "studio" ? (
           <Studio items={studioItems} busy={studioBusy} nvidia={health ? health.nvidia : null} provider={health?.image_provider} onGenerate={generate} />
         ) : turns.length === 0 ? (
-          <section className="scroll-thin flex flex-1 flex-col items-center overflow-y-auto px-4 pt-[12vh] pb-16">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-nv" /> Open-source answer engine on NVIDIA NIM
-            </span>
-            <h1 className="mt-5 text-center font-display text-4xl font-semibold tracking-tight md:text-6xl">
-              Where knowledge <span className="text-nv">begins.</span>
-            </h1>
-            <p className="mt-4 max-w-xl text-center text-sm text-muted md:text-base">
-              Cited answers from Wikipedia, OpenAlex, arXiv and Hacker News, searched, reranked and written by NVIDIA Nemotron, in 6 languages.
-            </p>
-            <div className="mt-9 w-full max-w-2xl">
-              <SearchBox onSubmit={ask} focus={focus} setFocus={setFocus} lang={lang} setLang={setLang} aspect={aspect} setAspect={setAspect} busy={busy} />
-            </div>
-            <div className="mt-5 grid w-full max-w-2xl gap-2 sm:grid-cols-2">
-              {EXAMPLES.map(({ q, tag, icon: Icon }) => (
-                <button key={q} onClick={() => ask(q)} dir="auto"
-                  className="group flex items-start gap-3 rounded-xl border border-line bg-panel/40 px-3.5 py-3 text-left transition hover:border-nv/60 hover:bg-panel">
-                  <Icon size={16} className="mt-0.5 shrink-0 text-muted group-hover:text-nv" />
-                  <span className="min-w-0">
-                    <span className="block text-[13px] text-text/85 group-hover:text-text">{q}</span>
-                    <span className="mt-1 block text-[11px] text-muted">{tag}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-            <div className="mt-4 grid w-full max-w-2xl gap-3 sm:grid-cols-2">
-              <button onClick={() => setView("perspectives")}
-                className="group flex items-start gap-3 rounded-2xl border border-nv/40 bg-gradient-to-br from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><Globe2 size={19} /></span>
-                <span className="min-w-0">
-                  <span className="flex items-center gap-2 font-medium">Perspective map <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
-                  <span className="mt-0.5 block text-xs text-muted">How 6 language Wikipedias tell the same story, and where they differ</span>
-                </span>
-              </button>
-              <button onClick={() => setView("debate")}
-                className="group flex items-start gap-3 rounded-2xl border border-nv/40 bg-gradient-to-br from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><MessagesSquare size={19} /></span>
-                <span className="min-w-0">
-                  <span className="flex items-center gap-2 font-medium">Debate mode <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
-                  <span className="mt-0.5 block text-xs text-muted">Two Nemotron agents argue from the same sources; every point is scored</span>
-                </span>
-              </button>
-            </div>
-            <button onClick={() => setView("build")}
-              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-nv/40 bg-gradient-to-r from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><Hammer size={20} /></span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2 font-medium">Build a website from a sentence <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
-                <span className="block text-xs text-muted">A working, single-file site with live preview, real cited facts and checked code · Nemotron + Rerank 8B</span>
-              </span>
-              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
-            </button>
-            <button onClick={() => setView("code")}
-              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-nv/40 bg-gradient-to-r from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><ScanSearch size={20} /></span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2 font-medium">Review code: bugs you can trust <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
-                <span className="block text-xs text-muted">Explanation, bug list and a checked fix; every finding pinned to a real line, plus a real parser · Nemotron</span>
-              </span>
-              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
-            </button>
-            <button onClick={() => setView("timeline")}
-              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-line bg-panel/60 p-4 text-left transition hover:border-nv/60">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><History size={20} /></span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2 font-medium">See a topic as a timeline</span>
-                <span className="block text-xs text-muted">"History of the Internet" becomes dated, cited events, each date checked against its source · Rerank 8B + Nemotron</span>
-              </span>
-              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
-            </button>
-            <button onClick={() => setView("compare")}
-              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-line bg-panel/60 p-4 text-left transition hover:border-nv/60">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><Columns2 size={20} /></span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-medium">Compare two things</span>
-                <span className="block text-xs text-muted">"CUDA vs OpenCL" becomes a side-by-side table where every cell is cited · Rerank 8B + Nemotron</span>
-              </span>
-              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
-            </button>
-            <button onClick={() => setView("factcheck")}
-              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-line bg-panel/60 p-4 text-left transition hover:border-nv/60">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><ShieldCheck size={20} /></span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-medium">Fact-check a claim</span>
-                <span className="block text-xs text-muted">Paste anything you heard and get a verdict with evidence for and against · Rerank 8B + Nemotron</span>
-              </span>
-              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
-            </button>
-            <button onClick={() => setView("studio")}
-              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-nv/40 bg-gradient-to-r from-nv/15 via-panel to-panel p-4 text-left transition hover:border-nv">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-nv text-ink"><Sparkles size={20} /></span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-medium">Create images with AI</span>
-                <span className="block text-xs text-muted">Type a prompt and get an image in seconds · NVIDIA FLUX + Nemotron, 9 styles</span>
-              </span>
-              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
-            </button>
-            <button onClick={() => setView("scorecard")}
-              className="group mt-3 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-nv/40 bg-gradient-to-r from-nv/10 via-panel/60 to-panel/60 p-4 text-left transition hover:border-nv">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-nv/50 bg-nv-soft text-nv"><Gauge size={20} /></span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2 font-medium">How good is Prajna, really? <span className="rounded bg-nv px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-ink uppercase">New</span></span>
-                <span className="block text-xs text-muted">The public scorecard: accuracy, citations and speed measured every day, every question, plus NVIDIA health</span>
-              </span>
-              <ArrowRight size={18} className="shrink-0 text-nv transition group-hover:translate-x-0.5" />
-            </button>
-            <div className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] text-muted">
-              <span><b className="font-medium text-text/80">Nemotron Bolt</b> plans queries</span>
-              <span><b className="font-medium text-text/80">Embed 1B + Rerank 8B</b> rank passages</span>
-              <span><b className="font-medium text-text/80">Nemotron Lightning</b> writes answers and judges claims</span>
-              <span><b className="font-medium text-text/80">Nemotron</b> writes and reviews code</span>
-              <span><b className="font-medium text-text/80">FLUX.2</b> creates images</span>
-            </div>
-          </section>
+          <Home onAsk={(q) => ask(q)} onOpen={(v) => setView(v)} onVoice={() => setVoice(true)} onSurprise={surprise}
+            searchBox={<SearchBox onSubmit={ask} focus={focus} setFocus={setFocus} lang={lang} setLang={setLang} aspect={aspect} setAspect={setAspect} busy={busy} onVoice={() => setVoice(true)} hints={SURPRISES} />} />
         ) : (
           <>
             <div className="scroll-thin flex-1 overflow-y-auto">
@@ -411,12 +345,31 @@ export default function App() {
             </div>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/95 to-transparent pt-10 pb-5">
               <div className="pointer-events-auto mx-auto max-w-3xl px-4 md:px-6">
-                <SearchBox compact onSubmit={ask} focus={focus} setFocus={setFocus} lang={lang} setLang={setLang} aspect={aspect} setAspect={setAspect} busy={busy} placeholder="Ask a follow-up…" />
+                <SearchBox compact onSubmit={ask} focus={focus} setFocus={setFocus} lang={lang} setLang={setLang} aspect={aspect} setAspect={setAspect} busy={busy} placeholder="Ask a follow-up…" onVoice={() => setVoice(true)} />
               </div>
             </div>
           </>
         )}
       </main>
+      <VoiceMode open={voice} onClose={() => setVoice(false)} ask={(q) => ask(q)} lang={lang} />
+      <CommandPalette open={palette} onClose={() => setPalette(false)} commands={commands} onSearch={(q) => ask(q)} />
+    </div>
+  );
+}
+
+const THEMES: { id: ThemePref; label: string; icon: typeof Sun }[] = [
+  { id: "light", label: "Light", icon: Sun }, { id: "dark", label: "Dark", icon: Moon }, { id: "auto", label: "Auto", icon: Monitor },
+];
+
+function ThemeSwitch({ value, onChange }: { value: ThemePref; onChange: (t: ThemePref) => void }) {
+  return (
+    <div className="flex items-center rounded-lg border border-line bg-panel p-0.5" role="radiogroup" aria-label="Theme">
+      {THEMES.map(({ id, label, icon: Icon }) => (
+        <button key={id} role="radio" aria-checked={value === id} title={`${label} theme`} onClick={() => onChange(id)}
+          className={`grid h-7 w-7 place-items-center rounded-md transition ${value === id ? "bg-panel-2 text-text" : "text-muted hover:text-text"} ${id === "auto" ? "hidden sm:grid" : ""}`}>
+          <Icon size={14} />
+        </button>
+      ))}
     </div>
   );
 }

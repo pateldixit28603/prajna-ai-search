@@ -133,6 +133,9 @@ def nim_transport():
                     rows.append(row)
                 rows.append({"c": 42, "supports": [1]})
                 return httpx.Response(200, json={"choices": [{"message": {"content": "OK " + json.dumps({"claims": rows})}}]})
+            if "what a friendly voice assistant would SAY" in sys_prompt:
+                content = "Spoken text: Nvidia was **founded** in 1993 [1], by Jensen Huang and two others [2]."
+                return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
             if "goes out of date" in sys_prompt:
                 user = body["messages"][1]["content"]
                 sens = [{"s": int(n), "why": "Office holders change"} for n, t in re.findall(r"^S(\d+): (.*)$", user, re.M)

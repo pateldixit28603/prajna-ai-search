@@ -133,7 +133,7 @@ function CodeView({ code, findings, focus, range }: { code: string; findings: Co
   findings.forEach((f) => f.line && byLine.set(f.line, [...(byLine.get(f.line) ?? []), f]));
   const w = String(lines.length).length;
   return (
-    <pre className="scroll-thin overflow-auto rounded-xl border border-line bg-[#070a08] py-2 font-mono [tab-size:4] text-[12.5px] leading-[1.6]">
+    <pre className="scroll-thin overflow-auto rounded-xl border border-line bg-code py-2 font-mono [tab-size:4] text-[12.5px] leading-[1.6]">
       {lines.map((l, i) => {
         const n = i + 1;
         const fs = byLine.get(n);
@@ -142,7 +142,7 @@ function CodeView({ code, findings, focus, range }: { code: string; findings: Co
         return (
           <div key={n} id={`code-line-${n}`}
             className={`flex min-w-max scroll-mt-24 pe-4 ${focus === n ? "bg-nv/20" : top ? SEV[top.severity].row : inRange ? "bg-nv/[0.07]" : ""}`}>
-            <span className="sticky left-0 flex shrink-0 items-center gap-1.5 bg-[#070a08] ps-2 pe-3 text-right text-muted/60 select-none">
+            <span className="sticky left-0 flex shrink-0 items-center gap-1.5 bg-code ps-2 pe-3 text-right text-muted/60 select-none">
               <span className={`h-1.5 w-1.5 rounded-full ${top ? SEV[top.severity].dot : "bg-transparent"}`} title={fs?.map((f) => f.title).join(" · ")} />
               <span style={{ minWidth: `${w}ch` }}>{n}</span>
             </span>
@@ -212,7 +212,7 @@ export default function CodeReview({ nvidia }: { nvidia: boolean | null }) {
           <textarea id="code-input" value={code} onChange={(e) => setCode(e.target.value)} rows={12} spellCheck={false}
             onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); }}
             placeholder="Paste a function or a file (up to 400 lines)…"
-            className="scroll-thin w-full resize-y rounded-lg bg-[#070a08] px-3 py-2.5 font-mono text-[13px] leading-relaxed placeholder:font-sans placeholder:text-muted/70 focus:outline-none focus-visible:ring-1 focus-visible:ring-nv/60" />
+            className="scroll-thin w-full resize-y rounded-lg bg-code px-3 py-2.5 font-mono text-[13px] leading-relaxed placeholder:font-sans placeholder:text-muted/70 focus:outline-none focus-visible:ring-1 focus-visible:ring-nv/60" />
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-xs text-muted">
               Language
@@ -398,9 +398,9 @@ export default function CodeReview({ nvidia }: { nvidia: boolean | null }) {
               </div>
               {fix.remaining.length > 0 && <p className="mt-2 text-[11.5px] text-muted">Still flagged in the fix: {fix.remaining.join(" · ")}</p>}
               {fixView === "diff" ? (
-                <pre className="scroll-thin mt-3 max-h-[50vh] overflow-auto rounded-lg border border-line bg-[#070a08] py-2 font-mono [tab-size:4] text-[12px] leading-[1.6]">
+                <pre className="scroll-thin mt-3 max-h-[50vh] overflow-auto rounded-lg border border-line bg-code py-2 font-mono [tab-size:4] text-[12px] leading-[1.6]">
                   {fix.diff.map((d, i) => (
-                    <div key={i} className={`min-w-max px-3 whitespace-pre ${d.type === "add" ? "bg-nv/10 text-[#b5e36b]" : d.type === "del" ? "bg-red-500/10 text-red-300" : d.type === "hunk" ? "text-sky-300/70" : "text-text/60"}`}>
+                    <div key={i} className={`min-w-max px-3 whitespace-pre ${d.type === "add" ? "bg-nv/10 text-nv" : d.type === "del" ? "bg-red-500/10 text-red-300" : d.type === "hunk" ? "text-sky-300/70" : "text-text/60"}`}>
                       {d.type === "add" ? "+ " : d.type === "del" ? "- " : d.type === "hunk" ? "" : "  "}{d.text || " "}
                     </div>
                   ))}

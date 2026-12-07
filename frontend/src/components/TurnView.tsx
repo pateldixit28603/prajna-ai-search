@@ -7,6 +7,7 @@ import Answer from "./Answer";
 import FactCard from "./FactCard";
 import Freshness from "./Freshness";
 import InfographicButton from "./Infographic";
+import ListenButton from "./Listen";
 import GlassBox from "./GlassBox";
 import ResearchPanel from "./ResearchPanel";
 import { ShareButton } from "./Share";
@@ -216,6 +217,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               <button onClick={copy} className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text">
                 {copied ? <Check size={13} className="text-nv" /> : <Copy size={13} />} {copied ? "Copied" : "Copy"}
               </button>
+              {turn.answer && <ListenButton text={text} lang={shown} />}
               {turn.answer && <InfographicButton turnId={turn.turnId} threadId={threadId} />}
               {turn.answer && <ShareButton turnId={turn.turnId} threadId={threadId} lang={shown} />}
               {turn.meta?.total != null && (

@@ -13,7 +13,30 @@
   --color-text: #e7ede4;
   --color-nv: #76b900;          /* NVIDIA green */
   --color-nv-soft: #76b90022;
+  --color-code: #070a08;
 }
+
+/* Light theme (default). Dark stays available from the theme switch. Hard-coded Tailwind accent colours
+   (amber-300, red-300 …) were picked for the dark UI, so the light theme remaps them to readable shades. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f7f8f5;
+  --color-panel: #ffffff;
+  --color-panel-2: #f0f2ec;
+  --color-line: #e1e5dc;
+  --color-muted: #646e62;
+  --color-text: #161b15;
+  --color-nv: #5a8f00;
+  --color-nv-soft: #76b9001f;
+  --color-code: #f3f5ef;
+  --color-amber-200: #92400e; --color-amber-300: #a14b05; --color-amber-400: #d97706;
+  --color-amber-950: #fffbeb;
+  --color-red-200: #991b1b; --color-red-300: #b42318; --color-red-400: #dc2626;
+  --color-red-800: #fecaca; --color-red-900: #fecaca; --color-red-950: #fef2f2;
+  --color-sky-300: #0369a1; --color-orange-300: #c2410c;
+  --shadow-card: 0 1px 2px #1a22140d, 0 8px 24px -12px #1a221426;
+}
+:root[data-theme="dark"] { color-scheme: dark; --shadow-card: 0 0 0 1px transparent; }
 
 html, body, #root { height: 100%; }
 body {
@@ -36,7 +59,7 @@ body {
 .prose-answer ul { list-style: disc; } .prose-answer ol { list-style: decimal; }
 .prose-answer li { margin: 0.25em 0; padding-inline-start: 0.2em; }
 .prose-answer li::marker { color: var(--color-nv); }
-.prose-answer strong { color: #fff; font-weight: 600; }
+.prose-answer strong { color: var(--color-text); font-weight: 600; }
 .prose-answer code { font-family: var(--font-mono); font-size: 0.88em; background: var(--color-panel-2); padding: 0.1em 0.35em; border-radius: 4px; }
 .prose-answer pre { background: var(--color-panel); border: 1px solid var(--color-line); padding: 1em; border-radius: 10px; overflow-x: auto; margin-bottom: 1em; }
 .prose-answer pre code { background: none; padding: 0; }
@@ -68,6 +91,34 @@ body {
 @keyframes shimmer { to { background-position: -200% 0; } }
 
 .glow { box-shadow: 0 0 0 1px var(--color-line), 0 20px 60px -20px #76b90033; }
+:root[data-theme="light"] .glow { box-shadow: 0 0 0 1px var(--color-line), 0 2px 4px #1a22140a, 0 18px 50px -18px #3d5a0040; }
+.card-lift { box-shadow: var(--shadow-card); }
+
+/* Calm motion: entrances, the hero word swap and the voice orb. Off when the visitor prefers reduced motion. */
+.fade-up { animation: fadeUp .6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.word-swap { display: inline-block; animation: wordIn .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes wordIn { from { opacity: 0; transform: translateY(.35em); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.hero-grid {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  opacity: .55;
+}
+.voice-orb {
+  background: radial-gradient(circle at 35% 30%, #c8f169 0%, #76b900 45%, #3f6b00 100%);
+  box-shadow: 0 0 0 0 #76b90055, 0 30px 80px -20px #76b900aa;
+  transition: transform .12s ease-out;
+}
+.voice-orb.listening { animation: orbPulse 1.6s ease-in-out infinite; }
+.voice-orb.thinking { animation: orbSpin 2.4s linear infinite; background: conic-gradient(from 0deg, #76b900, #c8f169, #3f6b00, #76b900); }
+@keyframes orbPulse { 0%,100% { box-shadow: 0 0 0 0 #76b90055, 0 30px 80px -20px #76b900aa; } 50% { box-shadow: 0 0 0 22px #76b90000, 0 30px 80px -20px #76b900aa; } }
+@keyframes orbSpin { to { transform: rotate(360deg); } }
+.speaking-bar { animation: barBounce 1s ease-in-out infinite; transform-origin: bottom; }
+@keyframes barBounce { 0%,100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .word-swap, .voice-orb.listening, .voice-orb.thinking, .speaking-bar, .shimmer, .caret::after { animation: none !important; }
+}
 .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
 .scroll-thin::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 3px; }
 
