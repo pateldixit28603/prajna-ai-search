@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07 20:37 UTC",
+  "date": "2026-12-07 20:56 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,12 +20,12 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4414563179016113, -3.1762280464172363]"
+      "detail": "[-2.443920612335205, -3.176544666290283]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 37.3s, keys=['artifacts'], finish=SUCCESS, 78 KB"
+      "detail": "HTTP 200 in 23.5s, keys=['artifacts'], finish=SUCCESS, 79 KB"
     },
     {
       "check": "image:google",
@@ -80,32 +80,37 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 9.8s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 8.16s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.87"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 7.24"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 6 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 4 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=8/8"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=8/9"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=6.5(3 backed) against=5.5(2 backed) 12.0s"
+      "detail": "Against has the stronger evidence for=4.0(2 backed) against=5.5(2 backed) 5.4s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=192KB hi=90KB"
+      "detail": "magpie en=178KB hi=80KB"
+    },
+    {
+      "check": "chat:smalltalk",
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! How about yo"
     }
   ],
   "catalog": [

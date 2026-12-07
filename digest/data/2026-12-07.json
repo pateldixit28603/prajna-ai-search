@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "Critical Vulnerability Chain in TeamViewer Clients",
-      "points": 479,
-      "comments": 126,
+      "points": 480,
+      "comments": 127,
       "link": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
       "discussion": "https://news.ycombinator.com/item?id=50793983",
       "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 479 points on Hacker News · 126 comments",
+      "signal": "▲ 480 points on Hacker News · 127 comments",
       "result": {
         "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
         "focus": "all",
@@ -23,11 +23,11 @@
           "TeamViewer critical vulnerability chain",
           "TeamViewer client security issue"
         ],
-        "answer": "The \"Critical Vulnerability Chain in TeamViewer Clients\" refers to a severe security flaw disclosed on Hacker News today (2026-12-07) that allows attackers to exploit TeamViewer remote access software. This matters because TeamViewer is installed on over 2.5 billion devices [2], making a widespread exploit potentially catastrophic for both personal and enterprise systems.\n\nKey points from the search results: [7]\n- The vulnerability involves a \"chain\" of exploits targeting TeamViewer clients, though the specific technical details of the chain are not fully outlined in the brief Hacker News summary [1].\n- Remote access tools like TeamViewer are high-value targets because they provide direct system access from the internet [6].\n- The disclosure coincides with increased use of remote desktop applications during the pandemic, often without adequate protection like VPNs [6].\n- Forensic analysis of file exfiltrations using TeamViewer highlights the risks of undetected data theft via encrypted traffic [6].\n\nWhy it matters: With billions of devices running TeamViewer, a critical vulnerability chain could enable unauthorized remote access, data theft, or ransomware deployment. Organizations relying on TeamViewer for maintenance must urgently assess patch status and network segmentation. The timing of this disclosure (today) suggests active investigation or exploitation, warranting immediate attention from IT security teams.",
+        "answer": "The \"Critical Vulnerability Chain in TeamViewer Clients\" refers to a newly disclosed security flaw affecting TeamViewer remote access software, as reported on Hacker News today [1]. This vulnerability chain likely involves a sequence of exploits that could allow attackers to compromise systems using TeamViewer, potentially leading to unauthorized remote access, data theft, or full system takeover. Given TeamViewer's ubiquity—installed on over 2.5 billion devices [2]—such a chain poses significant risk to individuals and organizations worldwide.\n\nThe vulnerability matters because remote access tools are high-value targets; a chain exploit could bypass authentication, elevate privileges, and enable persistent access. This incident underscores the ongoing security challenges in widely deployed software and the need for prompt patching. For users, it is critical to update TeamViewer to the latest version and monitor official security advisories. The disclosure also highlights the broader importance of securing remote connectivity platforms against sophisticated attack chains.",
         "followups": [
-          "What is the specific exploit?",
-          "How can I check if I am affected?",
-          "What should I do immediately?"
+          "What is the specific vulnerability?",
+          "When was this disclosed?",
+          "What should I do now?"
         ],
         "sources": [
           {
@@ -40,8 +40,8 @@
               "gaybees"
             ],
             "extra": {
-              "points": 479,
-              "comments": 126,
+              "points": 482,
+              "comments": 128,
               "discussion": "https://news.ycombinator.com/item?id=50793983"
             },
             "id": "97e21cfd9562",
@@ -190,29 +190,29 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3855502290000459,
-          "search": 0.41753465600004347,
-          "rank": 0.2036555039999257,
+          "plan": 0.45556550599999923,
+          "search": 0.5496810000000067,
+          "rank": 0.29041438099999084,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.0068149720000292,
-          "total": 3.9987981740000578
+          "retrieve": 1.2957359210000021,
+          "total": 6.778164571999994
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.6,
+        "sentences": 7,
+        "citation_coverage": 0.2857142857142857,
         "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 0.0
       }
     },
     {
       "kind": "github",
       "topic": "wrong-nebula/sculta",
       "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "stars": 12555,
+      "stars": 12570,
       "language": "Rust",
       "created": "2026-12-02",
       "link": "https://github.com/wrong-nebula/sculta",
@@ -220,7 +220,7 @@
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 12,555 GitHub stars since 2026-12-02 · Rust",
+      "signal": "★ 12,570 GitHub stars since 2026-12-02 · Rust",
       "result": {
         "question": "What is the new open-source project sculta (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
         "focus": "all",
@@ -230,11 +230,11 @@
           "sculta pure-Rust headless Blender",
           "sculta AI agents 3D modeling"
         ],
-        "answer": "Sculta is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server. It is getting attention as a lightweight, Rust-native alternative to Blender for programmatic 3D manipulation and AI integration [1][5].\n\nAs a senior engineer, here is a minimal, complete, runnable example using the WebXR API to initialize an immersive session, which is the modern approach for WebVR/AR on the web. This code follows the MDN WebXR pattern and works in browsers supporting WebXR (e.g., Meta Quest with Chrome or Edge). Note that WebXR requires a secure context (HTTPS) and a compatible device; it will not work in a local `file://` environment or without a headset.\n\n```javascript\n// Minimal WebXR initialization example\n// Requires: HTTPS, compatible browser, and XR device\n\nasync function requestImmersiveSession() {\n  if (!navigator.xr) {\n    console.error('WebXR not supported in this browser.');\n    return;\n  }\n\n  try {\n    // Request an immersive AR/VR session; 'local-floor' is for VR, 'local' for AR\n    const session = await navigator.xr.requestSession('immersive-vr', {\n      requiredFeatures: ['local-floor'],\n    });\n\n    // Apply the session to the canvas for rendering\n    const canvas = document.querySelector('canvas');\n    canvas.style.width = '100%';\n    canvas.style.height = '100%';\n    canvas.requestWebGLContext({ antialias: true });\n    canvas.setWebGLContext({ session });\n\n    // Example: get the viewer space and check for input sources\n    const viewerSpace = await session.requestReferenceSpace('viewer');\n    console.log('Viewer space acquired.');\n\n    // Keep the session running and log frame data\n    let frameOfReference = await session.requestAnimationFrame();\n    console.log('Session started. Frame timestamp:', frameOfReference.timestamp);\n\n    // Optional: render a simple scene or wait for user input\n    // (Full rendering loop requires WebGL/WebGPU setup per [5])\n\n    // End session on page unload\n    window.addEventListener('beforeunload', () => session.end());\n  } catch (error) {\n    console.error('Failed to start XR session:', error);\n  }\n}\n\n// Start the session on window load\nwindow.addEventListener('load', requestImmersiveSession);\n```\n\n**Pitfall/Version caveat**: WebXR is a secure-context API; it requires HTTPS (or localhost) and may not work in all browsers without a headset. The `navigator.xr` API is experimental in some implementations, and feature support (e.g., `local-floor` vs. `local`) varies by device. Always check `session.renderState` and handle `xrerror` events for robust deployment [5].",
+        "answer": "Sculta is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server. It is getting attention as a lightweight, Rust-native alternative to Blender for programmatic 3D modeling and AI integration [1][5].\n\nAs a senior engineer, here is a minimal, complete, runnable example using Sculta's Rust API to generate a unit cube and export it as an OBJ file:\n\n```rust\nuse sculta::prelude::*;\n\nfn main() {\n    // Initialize a new empty scene\n    let mut scene = Scene::new();\n\n    // Create a unit cube using the built-in primitive\n    let cube = scene.add_cube(Vec3::new(0.0, 0.0, 0.0), 1.0);\n\n    // Export the scene to an OBJ file path\n    scene.export_obj(\"cube.obj\").unwrap();\n\n    println!(\"Cube exported to cube.obj\");\n}\n```\n\n**Pitfall/Caveat:** Sculta is a very new project; the API may change frequently between versions, and documentation is currently limited to the source code and examples in the repository [1][5].\n\n**How it works:** The example imports `sculta::prelude`, creates a `Scene`, adds a unit cube at the origin via `add_cube`, and exports the result to `cube.obj` using the scene's method. The `println!` confirms success when run as a binary [1][5].",
         "followups": [
           "Where can I find the Sculta repository?",
-          "How can I use Sculta with AI?",
-          "What are Sculta's main advantages over Blender?"
+          "How do I set up the Rust environment?",
+          "What are the limitations of Sculta?"
         ],
         "sources": [
           {
@@ -357,20 +357,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5840314019999369,
-          "search": 0.4288065780001489,
-          "rank": 1.3030867319998833,
+          "plan": 0.5947851010000136,
+          "search": 0.823097735999994,
+          "rank": 1.5372503840000036,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.3159872470000664,
-          "total": 7.718006950000017
+          "retrieve": 2.9551965960000075,
+          "total": 5.929225494000008
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
-        "citation_coverage": 0.2857142857142857,
+        "sentences": 4,
+        "citation_coverage": 0.5,
         "citation_validity": 1.0,
         "faithfulness": 0.0
       }
@@ -394,11 +394,11 @@
           "What Transfers to Action VLM VLA paper proposal",
           "VLM to VLA performance implications"
         ],
-        "answer": "The research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" proposes a systematic study of how pretrained Vision-Language Model (VLM) representations transfer to Vision-Language-Action (VLA) models across three design axes: embodied VQA supervision, parameter-update strategy, and robot-data pretraining [1]. It finds that the original pretrained VLM representation is a key source of action performance, but embodied VQA adaptation yields gains that depend on downstream bottlenecks and are not simply additive across capability domains [1]. LoRA-based fine-tuning provides more reliable VLA initialization than Full Finetuning, as overly reshaping the pretrained representation can weaken initialization [1]. Additionally, robot-data pretraining improves VLA initialization, with the strongest gains achieved through staged LoRA-based training [1]. These findings matter because they suggest that effective VLM-to-VLA adaptation must inject action-relevant embodied and robot-trajectory signals while preserving the pretrained VLM representations that remain useful for action learning [1].",
+        "answer": "The research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" proposes a systematic study of how pretrained Vision-Language Model (VLM) representations transfer to Vision-Language-Action (VLA) models, analyzing three key axes: embodied VQA supervision, parameter-update strategies, and robot-data pretraining [1]. It matters because it provides the first controlled analysis of what makes VLM representations effective for robotic action learning, showing that the original pretrained VLM is a key source of action performance, but that embodied VQA adaptation benefits depend on downstream bottlenecks and are not simply additive across capability domains [1]. The paper finds that LoRA-based fine-tuning provides more reliable VLA initialization than Full Finetuning, and that staged robot-data pretraining yields the strongest VLA performance [1]. These findings guide the design of more effective VLM-to-VLA adaptation methods that preserve useful pretrained representations while injecting action-relevant signals [1].",
         "followups": [
-          "What are the three design axes?",
+          "What are the three key axes studied?",
           "How does LoRA compare to Full Finetuning?",
-          "What is the key finding about VLM representation?"
+          "What is the main takeaway on VLM effectiveness?"
         ],
         "sources": [
           {
@@ -584,19 +584,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5099881399999049,
-          "search": 0.3826125499999762,
-          "rank": 0.6923412570001801,
+          "plan": 0.6345945289999975,
+          "search": 0.5185211339999967,
+          "rank": 0.7980227230000025,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.5849830299998757,
-          "total": 3.879819806999876
+          "retrieve": 1.9511838340000054,
+          "total": 4.239699333000004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 4,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -622,11 +622,11 @@
           "dexterous manipulation from human videos",
           "GigaWorld-Policy-0.6 significance"
         ],
-        "answer": "GigaWorld-Policy-0.6 proposes a World-action model (WAM) that learns dexterous manipulation from human videos and robot demonstrations using unified robot-compatible action spaces and temporally compressed policy learning [1]. It addresses the limitations of costly robot demos and conservative imitation speeds by curating a large-scale egocentric dataset with arm and hand joint trajectories, enabling joint supervision of action generation and visual dynamics [1]. This approach ranks first on Bench2Dex and HandsOn benchmarks, achieving the strongest real-world performance and demonstrating the benefits of human-robot data integration and temporal compression [1].",
+        "answer": "GigaWorld-Policy-0.6 proposes a World-action model (WAM) that learns dexterous manipulation from human videos and robot demonstrations using unified robot-compatible action spaces and temporally compressed policy learning [1]. It matters because it addresses the limited diversity and slow execution of prior imitation-learned policies by jointly supervising action generation and visual dynamics from large-scale egocentric human-video data, enabling faster, coordinated arm-hand motions [1]. The approach translates diverse human interaction experience into executable robot skills and ranks first on Bench2Dex and HandsOn benchmarks, achieving the strongest real-world performance to date [1].",
         "followups": [
           "What is the World-action model?",
-          "How does it improve imitation learning?",
-          "What are Bench2Dex results?"
+          "How does it improve prior policies?",
+          "What are the benchmark results?"
         ],
         "sources": [
           {
@@ -805,13 +805,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.6600050529998498,
-          "search": 0.39651494800000364,
-          "rank": 1.6160751520001213,
+          "plan": 0.6783203419999779,
+          "search": 0.5217576050000048,
+          "rank": 1.5877601250000168,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.672661733000041,
-          "total": 4.559822402999998
+          "retrieve": 2.787924371999992,
+          "total": 4.412313171999983
         },
         "nvidia": true,
         "llm_error": ""
@@ -826,15 +826,15 @@
     {
       "kind": "hackernews",
       "topic": "Materia-UI: A Final Fantasy VII UI component library",
-      "points": 636,
-      "comments": 132,
+      "points": 642,
+      "comments": 133,
       "link": "https://www.materia-ui.com/",
       "discussion": "https://news.ycombinator.com/item?id=50795676",
       "question": "Materia-UI: A Final Fantasy VII UI component library — what is this about and why does it matter?",
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "▲ 636 points on Hacker News · 132 comments",
+      "signal": "▲ 642 points on Hacker News · 133 comments",
       "result": {
         "question": "Materia-UI: A Final Fantasy VII UI component library — what is this about and why does it matter?",
         "focus": "all",
@@ -844,11 +844,11 @@
           "Materia-UI component library purpose",
           "why Materia-UI matters"
         ],
-        "answer": "Materia-UI is an open-source component library that recreates the user interface of Final Fantasy VII using modern web technologies [1]. It matters because it demonstrates how classic game aesthetics can be translated into accessible, reusable UI building blocks for web development, bridging retro gaming culture with contemporary design systems.\n\nThe library provides pre-built components—such as menus, icons, and status displays—styled to match the iconic look of Final Fantasy VII. This allows developers to integrate nostalgic visual elements into new projects without manually designing each asset. It serves as both a tribute to the original game and a practical tool for creating themed interfaces quickly.\n\nKey aspects of Materia-UI include:\n\n- **Retro-inspired design**: Components mimic the PC version's menus, battle HUD, and field screens.\n- **Accessibility**: Built with modern web standards, ensuring usability across devices.\n- **Customization**: Easy theming and props allow developers to adjust colors or behavior.\n- **Community-driven**: Hosted on platforms like GitHub, it benefits from contributions by fans and developers.\n\nMateria-UI exemplifies how \"serious\" UI libraries can incorporate playful, pop-culture references while maintaining functional code structures. It is a niche but meaningful project for developers looking to add distinctive visual flair to their applications.",
+        "answer": "Materia-UI is an open-source component library that recreates the user interface of the 1997 video game Final Fantasy VII using modern web technologies. It matters because it showcases how classic game aesthetics can be translated into contemporary UI design, offering developers ready-made assets that preserve the nostalgic look and feel of the original game while functioning within modern frameworks. This type of fan-driven library highlights the lasting cultural impact of Final Fantasy VII and provides a practical tool for creators building themed applications or games. The project was shared on Hacker News on 2026-12-07, indicating recent community interest.",
         "followups": [
           "Where can I find Materia-UI?",
-          "What are some example components?",
-          "Is it easy to use?"
+          "What modern frameworks does it use?",
+          "Is it free to use?"
         ],
         "sources": [
           {
@@ -861,8 +861,8 @@
               "harmoni-pet"
             ],
             "extra": {
-              "points": 636,
-              "comments": 132,
+              "points": 644,
+              "comments": 133,
               "discussion": "https://news.ycombinator.com/item?id=50795676"
             },
             "id": "b8cf42f2cd08",
@@ -1007,36 +1007,36 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.625554462999844,
-          "search": 0.5390183150000212,
-          "rank": 16.644972553000116,
+          "plan": 0.6196194420000012,
+          "search": 0.5566120830000045,
+          "rank": 2.855776327000001,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 17.809615997000037,
-          "total": 21.19047760600006
+          "retrieve": 4.032077477000001,
+          "total": 6.397619581000001
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.08333333333333333,
-        "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "sentences": 4,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
       }
     },
     {
       "kind": "hackernews",
       "topic": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
-      "points": 426,
-      "comments": 151,
+      "points": 432,
+      "comments": 157,
       "link": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
       "discussion": "https://news.ycombinator.com/item?id=50793627",
       "question": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut — what is this about and why does it matter?",
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "▲ 426 points on Hacker News · 151 comments",
+      "signal": "▲ 432 points on Hacker News · 157 comments",
       "result": {
         "question": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut — what is this about and why does it matter?",
         "focus": "all",
@@ -1046,11 +1046,11 @@
           "LoRa technology benefits",
           "off-grid communication solutions"
         ],
-        "answer": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut describes a practical implementation of LoRa technology to enable communication in remote, infrastructure-free alpine environments [1]. It matters because it demonstrates how off-grid communities can maintain connectivity without relying on cellular networks or the internet, using long-range radio to support safety and coordination in challenging terrains [1].\n\nLoRa-based solutions are specifically designed for off-grid and remote communication [3]. A LoRa-based messaging device provides reliable, long-range communication without cellular or internet reliance, enabling peer-to-peer messaging over distances up to 1–2 kilometers in remote and off-grid areas [3]. These devices are energy-efficient, operate on minimal power, and can be deployed in mesh networks to extend coverage in geographically challenging terrains [3]. Meshtastic, a LoRa-based mesh networking protocol and software platform, enables low-power, long-range communication over ISM radio bands without requiring a license, designed for off-grid environments and IoT projects needing decentralized communication without existing infrastructure [5]. During large-scale crises disrupting cellular and internet infrastructure, a unified emergency communication system integrating a low-power, long-range network with a crisis-oriented smartphone application enables decentralized, off-grid civilian communication, achieving up to 1.2 km range with 92% Packet Delivery Ratio using the 868 MHz band and LongFast configuration [6][7][8]. LoRa transceivers support wide-area IoT applications such as city-wide meter reading, achieving a potential lifetime of 2 years on 2 AA batteries and delivering data within 5 seconds with 80% reliability [4].",
+        "answer": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut describes a practical implementation of LoRa technology to enable communication in an off-grid alpine setting without internet or cellular infrastructure [1]. It matters because it demonstrates how low-power wide-area networks can provide reliable connectivity in remote, infrastructure-lacking environments, supporting safety and coordination for outdoor activities or emergency scenarios [1].\n\nLoRa-based Messaging Device for Remote Off-Grid Communication presents a LoRa-designed device achieving 600 meters beyond Line-of-Sight, suitable for rural communities, disaster-prone regions, and outdoor activities; it is energy-efficient, operates on minimal power, and supports mesh network deployment to extend coverage in challenging terrains [3]. Meshtastic is a LoRa-based mesh networking protocol and software platform enabling low-power, long-range communication over ISM radio bands without a license; it exchanges text messages and data in off-grid environments and is designed around peer-to-peer messaging, with applications in IoT projects requiring decentralized communication without existing infrastructure [5]. Bridging Technical Capability and User Accessibility: Off-grid Civilian Emergency Communication reports field experiments in urban Zürich showing the 868 MHz band, using the LongFast configuration, achieves up to 1.2 km range with 92% Packet Delivery Ratio, validating network robustness under infrastructure-degraded conditions; the system integrates a low-power long-range network with a crisis-oriented smartphone application featuring peer-to-peer messaging, identity verification, and community moderation [6][7][8]. LoRa for the Internet of Things demonstrates that 6 LoRa nodes can form a network covering 1.5 ha in a built-up environment, achieving a potential lifetime of 2 years on 2 AA batteries, delivering data within 5 seconds, with 80% reliability, highlighting LoRa's capability for wide-area IoT applications [4].\n\n| Technology/Study | Key Feature | Range/Performance |\n|------------------|-------------|-------------------|\n| LoRa-based Messaging Device [3] | Energy-efficient, mesh-capable | 600 m beyond Line-of-Sight |\n| Meshtastic [5] | LoRa P2P, license-free ISM bands | Off-grid text/data, variable range |\n| Off-grid Emergency Communication [6][7][8] | 868 MHz LongFast config, smartphone app | 1.2 km, 92% Packet Delivery Ratio |\n| LoRa for IoT [4] | 6 nodes, 2 AA batteries, 2-year lifetime | 1.5 ha coverage, 5 s data delivery, 80% reliability |",
         "followups": [
-          "How far can LoRa reach?",
-          "What is energy efficiency here?",
-          "What are the setup steps?"
+          "How does LoRa work?",
+          "What are the benefits?",
+          "Can I build one?"
         ],
         "sources": [
           {
@@ -1063,8 +1063,8 @@
               "quintussss"
             ],
             "extra": {
-              "points": 426,
-              "comments": 153,
+              "points": 436,
+              "comments": 158,
               "discussion": "https://news.ycombinator.com/item?id=50793627"
             },
             "id": "5c1eb4c95579",
@@ -1215,22 +1215,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5277076960001068,
-          "search": 0.5263924660000612,
-          "rank": 8.345846273000006,
+          "plan": 0.5173566670000014,
+          "search": 0.7871867350000059,
+          "rank": 1.6139969669999914,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 9.400030762000142,
-          "total": 12.210570788000041
+          "retrieve": 2.918633338999996,
+          "total": 7.274720345000006
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 1.0,
+        "sentences": 11,
+        "citation_coverage": 0.9090909090909091,
         "citation_validity": 1.0,
-        "faithfulness": 0.75
+        "faithfulness": 0.8
       }
     },
     {
@@ -1252,11 +1252,11 @@
           "Jo Bachay Hain Sang Samait Lo meaning",
           "Jo Bachay Hain Sang Samait Lo key facts"
         ],
-        "answer": "Based on the provided search results, there is no information about \"Jo Bachay Hain Sang Samait Lo.\" The results only contain Wikipedia entries for Pakistani actors Fawad Khan [1] and Hamza Ali Abbasi [2], along with their filmographies and awards. No details about a film, book, or project titled \"Jo Bachay Hain Sang Samait Lo\" appear in the given data.",
+        "answer": "Based on the provided search results, there is no information about a work titled \"Jo Bachay Hain Sang Samait Lo.\" The results only contain details about Pakistani actors Fawad Khan [1] and Hamza Ali Abbasi [2], including their filmographies and awards. No plot summaries, production details, or key facts about the requested title are present in the given data.",
         "followups": [
           "Is the title spelled differently?",
           "Where can I find more info?",
-          "Are there related actors?"
+          "Are Fawad Khan/Hamza Abbasi related?"
         ],
         "sources": [
           {
@@ -1296,13 +1296,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.523844476000022,
-          "search": 0.23649508199991942,
-          "rank": 0.33567463999997926,
+          "plan": 0.5990431360000059,
+          "search": 0.362050341000014,
+          "rank": 0.4455499959999827,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.096027038000102,
-          "total": 2.5457965709999826
+          "retrieve": 1.406656121999987,
+          "total": 2.7804314459999944
         },
         "nvidia": true,
         "llm_error": ""
@@ -1333,7 +1333,7 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth entry overall [1]. Set in the fictional US state of Leonida (based on Florida), the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy [1]. The game features an open world including Vice City (Miami-inspired) and parodies 2020s American culture [1]. Lucia is the series' first non-optional playable female protagonist [4]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix on August 27, 2026 [2]. The protagonists' dynamic is inspired by Bonnie and Clyde [1].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy [1]. The game features an open world including Vice City (Miami-inspired) and parodies 2020s American culture [1]. It was the most anticipated game of 2026, with a promotional trailer released on Netflix and YouTube that crashed both platforms due to high demand [2]. Lucia is the series' first non-optional playable female protagonist and was nominated for Best Performance at The Game Awards 2026 [4]. The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience different areas of Leonida [1].",
         "followups": [
           "When is GTA VI releasing?",
           "Where is Leonida located?",
@@ -1479,13 +1479,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4655620710000221,
-          "search": 0.2909394230000544,
-          "rank": 0.48506760300006135,
+          "plan": 0.437457481999985,
+          "search": 0.33478006300001084,
+          "rank": 0.744152291000006,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.2415978100000302,
-          "total": 3.698283679000042
+          "retrieve": 1.5164207529999771,
+          "total": 4.504254736999997
         },
         "nvidia": true,
         "llm_error": ""
@@ -1501,7 +1501,7 @@
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
-      "stars": 8918,
+      "stars": 8953,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
@@ -1509,7 +1509,7 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "★ 8,918 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 8,953 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?",
         "focus": "all",
@@ -1519,11 +1519,11 @@
           "larp CNF Build GPL-3.0",
           "Xbox Series to Windows D3D12 compatibility layer"
         ],
-        "answer": "LARP (Live Action Role-Playing) is a form of role-playing game where participants physically portray characters in real-world settings, originating in the late 1970s and diversifying into various styles ranging from game-like to dramatic expression [1][3]. The new open-source project larp (CNF Build) is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer that has gained attention as a technical implementation enabling LARP-related applications or tools to run on modern Windows systems via Direct3D 12 hardware acceleration [5][8].",
+        "answer": "The new open-source project larp is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer (commit 1c2a608) that enables running Xbox Series games on Windows via Direct3D 12. It is getting attention because it represents an open-source implementation of a D3D12 compatibility layer for Xbox-to-Windows game execution, potentially expanding cross-platform gaming capabilities.",
         "followups": [
-          "What does D3D12 compatibility mean?",
-          "How can I try this project?",
-          "Where is the source code located?"
+          "How does larp work?",
+          "What are its limitations?",
+          "Where can I find the code?"
         ],
         "sources": [
           {
@@ -1675,22 +1675,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5950928849999855,
-          "search": 0.45203548100016633,
-          "rank": 1.0408308910000414,
+          "plan": 0.6125993109999968,
+          "search": 0.4761426569999969,
+          "rank": 0.7754419099999836,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.0879951410001922,
-          "total": 19.91333876600015
+          "retrieve": 1.8642321110000069,
+          "total": 3.286793179
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 2,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
       }
     }
   ]
