@@ -4,6 +4,7 @@ Run:  uvicorn app.main:app --reload --port 8000
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import logging
@@ -30,6 +31,7 @@ from .perspectives import PerspectiveService
 from .debate import debate_stream
 from .infographic import infographic as run_infographic
 from .agreement import agreement as run_agreement
+from .freshness import freshness as run_freshness
 from .benchmark import BenchmarkService
 from .builder import KINDS as BUILD_KINDS, build_stream
 from .codecheck import LANGS as CODE_LANGS, MAX_CHARS as CODE_MAX_CHARS, MAX_LINES as CODE_MAX_LINES, review as run_code_review
@@ -71,6 +73,7 @@ def build_engine(http: httpx.AsyncClient) -> tuple[AnswerEngine, LocalIndex]:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     http = httpx.AsyncClient(follow_redirects=True, limits=httpx.Limits(max_connections=40))
+    app.state.http = http
     if not getattr(app.state, "engine", None):          # tests may inject their own engine
         app.state.engine, app.state.local = build_engine(http)
     if not getattr(app.state, "research", None):
@@ -207,7 +210,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share", "scorecard"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share", "scorecard", "freshness"],
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
         "image_provider": "gemini" if settings.gemini_api_key else "nvidia",
         "image_styles": {k: v[0] for k, v in STYLES.items()},
@@ -447,6 +450,30 @@ async def facts_route(req: FactsRequest, request: Request):
         raise HTTPException(502, "Wikidata is unreachable right now. Try again in a moment.")
     if not out["warnings"]:            # don't pin a partial card
         store.save_meta(turn["id"], "facts", out)
+    return out | {"cached": False}
+
+
+@app.post("/api/freshness")
+async def freshness_route(req: FactsRequest, request: Request):
+    """How current the sources behind a stored answer are, and how fast this kind of answer goes stale (cached)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") == "image":
+        raise HTTPException(404, "Answer not found. Ask the question again to check how current it is.")
+    cached = turn["meta"].get("freshness")
+    if cached and not req.refresh and cached.get("today") == dt.datetime.now(dt.timezone.utc).date().isoformat():
+        return cached | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await run_freshness(request.app.state.engine, turn, getattr(request.app.state, "http", None),
+                                  settings.user_agent)
+    except Exception as e:
+        log.exception("freshness failed")
+        raise HTTPException(502, f"Freshness check failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] == "nvidia" and not out["warnings"]:
+        store.save_meta(turn["id"], "freshness", out)
     return out | {"cached": False}
 
 

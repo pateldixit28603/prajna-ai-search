@@ -133,6 +133,13 @@ def nim_transport():
                     rows.append(row)
                 rows.append({"c": 42, "supports": [1]})
                 return httpx.Response(200, json={"choices": [{"message": {"content": "OK " + json.dumps({"claims": rows})}}]})
+            if "goes out of date" in sys_prompt:
+                user = body["messages"][1]["content"]
+                sens = [{"s": int(n), "why": "Office holders change"} for n, t in re.findall(r"^S(\d+): (.*)$", user, re.M)
+                        if "CEO" in t] + [{"s": 77, "why": "invented"}, "junk"]
+                vol = "fast" if "CEO" in user.split("STATEMENTS:")[0] else "stable"
+                content = json.dumps({"volatility": vol, "why": "Leadership can change", "sensitive": sens})
+                return httpx.Response(200, json={"choices": [{"message": {"content": "Sure. " + content}}]})
             if "chronological timeline" in sys_prompt:
                 content = json.dumps({"events": [
                     {"date": "2006", "title": "CUDA released", "detail": "Nvidia creates CUDA [2].", "cites": [2]},

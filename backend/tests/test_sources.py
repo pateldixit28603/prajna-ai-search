@@ -51,8 +51,10 @@ async def test_wikipedia_uses_hindi_edition_for_devanagari():
         seen.append(req.url.host)
         return httpx.Response(200, json={"query": {"pages": [{
             "title": "एनवीडिया", "index": 1, "fullurl": "https://hi.wikipedia.org/wiki/x",
+            "revisions": [{"timestamp": "2026-12-01T08:00:00Z"}],
             "extract": "एनवीडिया एक अमेरिकी प्रौद्योगिकी कंपनी है " * 5}]}})
 
     src = WikipediaSource(httpx.AsyncClient(transport=httpx.MockTransport(handler)), "ua")
     docs = await src.search("एनवीडिया क्या है", 3)
     assert seen[0] == "hi.wikipedia.org" and docs
+    assert docs[0].extra["edited"] == "2026-12-01T08:00:00Z"       # last-edit date for the Freshness check

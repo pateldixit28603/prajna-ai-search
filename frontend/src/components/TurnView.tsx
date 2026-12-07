@@ -5,6 +5,7 @@ import { LANGS, langDir, langName } from "../lib/langs";
 import Agreement from "./Agreement";
 import Answer from "./Answer";
 import FactCard from "./FactCard";
+import Freshness from "./Freshness";
 import InfographicButton from "./Infographic";
 import GlassBox from "./GlassBox";
 import ResearchPanel from "./ResearchPanel";
@@ -227,6 +228,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               {turn.warnings.length > 0 && <span title={turn.warnings.join(", ")}>· {turn.warnings.length} source(s) unavailable</span>}
             </div>
           )}
+
+          {done && turn.answer && <Freshness turnId={turn.turnId} threadId={threadId} />}
 
           {done && turn.answer && <FactCard turnId={turn.turnId} threadId={threadId} />}
 

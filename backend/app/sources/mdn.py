@@ -44,18 +44,21 @@ class MDNSource(HttpSource):
         r = await self.get(f"{BASE}/api/v1/search", q=query, locale="en-US", size=str(min(limit, 10)))
         hits = parse_search(r.json())[:limit]
 
-        async def full(h: dict) -> str:
+        async def full(h: dict) -> tuple[str, str | None]:
             try:
                 p = await self.get(f"{BASE}{h['path'].rstrip('/')}/index.json")
-                return page_text(p.json()) if p.status_code == 200 else ""
+                if p.status_code != 200:
+                    return "", None
+                data = p.json()
+                return page_text(data), ((data.get("doc") or {}).get("modified") or None)
             except Exception:
-                return ""          # the summary alone is still a useful passage
+                return "", None    # the summary alone is still a useful passage
 
         bodies = await asyncio.gather(*(full(h) for h in hits[:4]))
         docs = []
         for i, h in enumerate(hits):
-            body = bodies[i] if i < len(bodies) else ""
+            body, modified = bodies[i] if i < len(bodies) else ("", None)
             docs.append(Document(title=h["title"], url=f"{BASE}{h['path']}", source="mdn",
                                  content=f"{h['title']}. {h['summary']} {body}".strip(), snippet=h["summary"][:280],
-                                 extra={"license": "CC BY-SA"}))
+                                 extra={"license": "CC BY-SA", **({"edited": modified} if modified else {})}))
         return docs

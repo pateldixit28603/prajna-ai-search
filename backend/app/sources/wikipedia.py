@@ -35,8 +35,8 @@ class WikipediaSource(HttpSource):
             api,
             action="query", format="json", formatversion="2",
             generator="search", gsrsearch=query, gsrlimit=str(limit), gsrprop="snippet",
-            prop="extracts|info|pageprops", exintro="0", explaintext="1", exlimit="max",
-            exchars="6000", inprop="url",
+            prop="extracts|info|pageprops|revisions", exintro="0", explaintext="1", exlimit="max",
+            exchars="6000", inprop="url", rvprop="timestamp",
         )
         pages = r.json().get("query", {}).get("pages", [])
         pages.sort(key=lambda p: p.get("index", 999))
@@ -54,6 +54,7 @@ class WikipediaSource(HttpSource):
                 snippet=text[:280],
                 source=self.name,
                 extra={"lang": lang, "license": "CC BY-SA 4.0",
+                       **({"edited": ts} if (ts := ((p.get("revisions") or [{}])[0]).get("timestamp")) else {}),
                        **({"wikidata": qid} if (qid := (p.get("pageprops") or {}).get("wikibase_item")) else {})},
             ))
         return docs

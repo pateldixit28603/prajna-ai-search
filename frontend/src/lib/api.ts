@@ -523,3 +523,34 @@ export async function getScorecard(refresh = false): Promise<Scorecard> {
   if (!r.ok) throw new Error(`The scorecard could not be loaded (HTTP ${r.status}).`);
   return r.json();
 }
+
+export type FreshSource = {
+  n: number; title: string; url: string; domain: string; source: string;
+  date: string | null; precision?: "day" | "month" | "year"; kind: "edited" | "published" | null;
+  display: string | null; days: number | null; age: string | null;
+  band: "fresh" | "recent" | "aging" | "old" | null; band_label: string | null;
+};
+export type FreshStatement = {
+  c: number; text: string; cited: number[]; why: string; status: "current" | "stale" | "undated" | "uncited"; label: string;
+  newest: { n: number; display: string; kind: string; age: string; days: number } | null;
+};
+type FreshRef = { n: number; display: string; kind: string; age: string } | null;
+export type FreshnessResult = {
+  volatility: "live" | "fast" | "slow" | "stable"; why: string; headline: string; tone: "good" | "warn" | "info";
+  label: string; shelf_days: number | null; shelf_text: string;
+  newest: FreshRef; oldest: FreshRef;
+  bands: Record<"fresh" | "recent" | "aging" | "old", number>; dated: number; total: number;
+  counts: Record<"current" | "stale" | "undated" | "uncited", number>;
+  statements: FreshStatement[]; sources: FreshSource[];
+  answered: string | null; today: string;
+  mode: "nvidia" | "rules"; model: string | null; note: string; warnings: string[]; ms: number; cached?: boolean;
+};
+
+/** How current the sources behind a saved answer are, and how fast this kind of answer goes stale. */
+export async function getFreshness(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<FreshnessResult> {
+  const r = await fetch(`${BASE}/api/freshness`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}

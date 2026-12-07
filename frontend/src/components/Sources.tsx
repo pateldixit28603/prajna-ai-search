@@ -87,7 +87,7 @@ export function SourceList({ sources }: { sources: Source[] }) {
             </a>
             <p className="mt-0.5 text-xs text-muted">
               {s.domain}
-              {s.published ? ` · ${s.published}` : ""}
+              {s.published ? ` · ${s.published}` : typeof s.extra?.edited === "string" ? ` · edited ${s.extra.edited.slice(0, 10)}` : ""}
               {s.authors?.length ? ` · ${s.authors.slice(0, 3).join(", ")}` : ""}
               {typeof s.extra?.cited_by === "number" ? ` · ${s.extra.cited_by} citations` : ""}
               {typeof s.extra?.points === "number" ? ` · ${s.extra.points} points` : ""}
