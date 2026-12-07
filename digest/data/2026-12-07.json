@@ -5,536 +5,251 @@
   "items": [
     {
       "kind": "hackernews",
-      "topic": "LLM UI smells and how to avoid them",
-      "points": 683,
-      "comments": 277,
-      "link": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-      "discussion": "https://news.ycombinator.com/item?id=50783703",
-      "question": "LLM UI smells and how to avoid them — what is this about and why does it matter?",
+      "topic": "Critical Vulnerability Chain in TeamViewer Clients",
+      "points": 473,
+      "comments": 125,
+      "link": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "discussion": "https://news.ycombinator.com/item?id=50793983",
+      "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
       "focus": "all",
-      "category": "ai",
+      "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 683 points on Hacker News · 277 comments",
+      "signal": "▲ 473 points on Hacker News · 125 comments",
       "result": {
-        "question": "LLM UI smells and how to avoid them — what is this about and why does it matter?",
+        "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "LLM UI smells meaning",
-          "how to avoid LLM UI issues",
-          "why LLM UI matters"
+          "TeamViewer critical vulnerability chain",
+          "TeamViewer client security issue"
         ],
-        "answer": "LLM UI smells refer to design flaws in user interfaces generated or evaluated by Large Language Models (LLMs), ranging from accessibility violations to structural code issues [1]. These matters because LLMs increasingly drive UI creation, and unchecked flaws degrade usability, inclusivity, and maintainability.\n\nKey findings from the provided results:\n\n- **UISGPT** ([1]) introduces an end-to-end approach for automatically detecting UI design smells and explaining guideline violations in natural language, achieving an F1 score of 0.729. It formalizes design guidelines via few-shot learning and least-to-most prompting to avoid hallucinations [1].\n\n- **Generative UI** ([2]) shows that modern LLMs can robustly produce high-quality custom UIs, with generated results preferred over standard markdown output and comparable to human experts in 50% of cases. This ability is emergent, with substantial improvements from previous models [2].\n\n- **LLM Code Smells** ([3]) identifies a taxonomy of nine LLM code smells and reports that 73.5% of analyzed open-source systems (171,194 files) are affected, with detection precision of 91.3% and recall of 71.8%.\n\n- **LLM-as-Design-Critic** ([4]) finds that LLM-generated critiques align weakly with human judgment (Spearman = 0.194) unless shared comments and region evidence are incorporated; a fused model improves prediction (Spearman = 0.575).\n\n- **PerceptUI** ([5]) presents a framework for persona-conditioned UI/UX evaluation, predicting how specific users would respond to interface questions with natural-language rationales, improving alignment with human responses.\n\n- **A11yn** ([6]) is a post-training framework for web accessibility-aware UI generation that reduces inaccessibility rates by 87.5% and 58.1% under two WCAG auditors, maintaining semantic fidelity and visual quality.\n\n- **Code/Architectural Smells** ([7]) reveals that AI-generated software introduces a \"machine signature\" of defects, with code volume near-perfectly predicting structural degradation; neither functional correctness nor detailed prompting mitigates this decay.\n\n- **UI-Native Benchmarking** ([8]) focuses on evaluating mathematical reasoning in chat-based LLM systems under strict output directives, reporting accuracy and UI-layer failure modes.\n\n**Why it matters**: As LLMs automate UI generation and evaluation, these smells directly impact user experience, accessibility, and long-term maintainability. Detection tools (UISGPT, SpecDetect4LLM) and alignment frameworks (LLM-as-Design-Critic, PerceptUI) are active areas of research to ensure AI-generated interfaces are usable, inclusive, and maintainable.",
+        "answer": "The \"Critical Vulnerability Chain in TeamViewer Clients\" refers to a severe security flaw disclosed on Hacker News in 2026 [1]. It matters because TeamViewer is widely used remote access software installed on over 2.5 billion devices [2], making any vulnerability a high-impact risk for millions of users globally.\n\nKey points:\n- TeamViewer is proprietary remote access software first released in 2005, allowing maintenance of computers and other devices [2].\n- The vulnerability involves a \"chain\" of flaws that could allow attackers to compromise systems using TeamViewer [1].\n- Remote desktop applications like TeamViewer have increased greatly in use, especially due to telecommuting during the COVID-19 pandemic, raising data exfiltration risks [6].\n- The software is free for non-commercial use and is the core product of TeamViewer SE [2].\n\nThe vulnerability chain likely enables unauthorized access or privilege escalation, though specific technical details are not provided in the search results. Given TeamViewer's massive deployment and the critical nature of remote access tools, such vulnerabilities pose significant security risks for both personal and enterprise users.",
         "followups": [
-          "What are some common LLM UI smells?",
-          "How does UISGPT work?",
-          "Can LLMs create good UIs?"
+          "What specific flaws are in the chain?",
+          "When was this vulnerability patched?",
+          "Are there mitigation steps now?"
         ],
         "sources": [
           {
-            "title": "UISGPT: Automated Mobile UI Design Smell Detection with Large Language Models",
-            "url": "https://doi.org/10.3390/electronics13163127",
-            "source": "openalex",
-            "snippet": "Manual inspection and remediation of guideline violations (UI design smells) is a knowledge-intensive, time-consuming, and context-related task that requires a high level of expertise. This paper proposes UISGPT, a novel end-to-end approach for automatically detecting user interf",
-            "published": "2024",
+            "title": "Critical Vulnerability Chain in TeamViewer Clients",
+            "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+            "source": "hackernews",
+            "snippet": "Critical Vulnerability Chain in TeamViewer Clients",
+            "published": "2026-12-07",
             "authors": [
-              "Bo Yang",
-              "Shanping Li"
+              "gaybees"
             ],
             "extra": {
-              "cited_by": 12,
-              "venue": "Electronics",
-              "license": "CC0 metadata"
+              "points": 475,
+              "comments": 125,
+              "discussion": "https://news.ycombinator.com/item?id=50793983"
             },
-            "id": "cea50fce42c0",
-            "domain": "doi.org",
+            "id": "97e21cfd9562",
+            "domain": "teamviewer.com",
             "n": 1
           },
           {
-            "title": "Generative UI: LLMs are Effective UI Generators",
-            "url": "https://doi.org/10.48550/arxiv.2604.09577",
-            "source": "openalex",
-            "snippet": "AI models excel at creating content, but typically render it with static, predefined interfaces. Specifically, the output of LLMs is often a markdown \"wall of text\". Generative UI is a long standing promise, where the model generates not just the content, but the interface itself",
-            "published": "2026",
-            "authors": [
-              "Yaniv Leviathan",
-              "Dani Valevski",
-              "Matan Kalman",
-              "Danny Lumen",
-              "Eyal Segalis",
-              "Eyal Molad"
-            ],
+            "title": "TeamViewer",
+            "url": "https://en.wikipedia.org/wiki/TeamViewer",
+            "source": "wikipedia",
+            "snippet": "TeamViewer is a remote access and remote control computer software, allowing maintenance of computers and other devices. It was first released in 2005, and its functionality has expanded step by step. TeamViewer is proprietary software that requires registration and is free of ch",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 42,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-02T13:13:07Z",
+              "wikidata": "Q1066769"
             },
-            "id": "1d3557cdc1a7",
-            "domain": "doi.org",
+            "id": "f4c696e3cbad",
+            "domain": "en.wikipedia.org",
             "n": 2
           },
           {
-            "title": "LLM Code Smells: A Taxonomy and Detection Approach",
-            "url": "https://doi.org/10.48550/arxiv.2605.22976",
+            "title": "Teamviewer´s Ipo: is permira bringing a tech star to the German stock market?",
+            "url": "http://hdl.handle.net/10362/111613",
             "source": "openalex",
-            "snippet": "Large Language Models (LLMs) are increasingly integrated into software systems for diverse purposes, due to their versatility, flexibility, and ability to simulate human reasoning to some extent. However, poor integration of LLM inference in source code can undermine software sys",
-            "published": "2026",
+            "snippet": "This case study examines the IPO of software company TeamViewer, a provider of a cloud-based remote connectivity platform. In 2014 private equity firm Permira had bought TeamViewer and was listing the already profitable company on the Frankfurt Stock Exchange five years later. Th",
+            "published": "2020",
             "authors": [
-              "Zacharie Chenail-Larcher",
-              "Brahim Mahmoudi",
-              "Naouel Moha",
-              "Quentin Stiévenart",
-              "Florent Avellaneda"
+              "Hendrik Braun"
             ],
             "extra": {
               "cited_by": 0,
-              "venue": "arXiv",
+              "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
               "license": "CC0 metadata"
             },
-            "id": "66ffbbdf5c77",
-            "domain": "doi.org",
+            "id": "7a773e63e6df",
+            "domain": "hdl.handle.net",
             "n": 3
           },
           {
-            "title": "LLM-as-Design-Critic: Aligning AI-Generated UI Feedback with Human Graphic Design Judgment",
-            "url": "https://doi.org/10.51903/ijgd.v3i1.3661",
+            "title": "Sheep's Clothing, Wolf's Data: Detecting Server-Induced Client Vulnerabilities in IPC",
+            "url": "https://doi.org/10.14722/ndss.2025.241303",
             "source": "openalex",
-            "snippet": "This paper evaluates whether AI-authored mobile user-interface critiques align with human graphic design judgment. The study uses the public UICrit CSV derived from RICO mobile screens, containing 2,981 annotator rows, 1,000 distinct UI screens, 11,344 source-indexed design criti",
+            "snippet": "The Windows operating system employs various inter-process communication (IPC) mechanisms, typically involving a privileged server and a less privileged client. However, scenarios exist where the client has higher privileges, such as a performance monitor running as a domain cont",
             "published": "2025",
             "authors": [
-              "Yunhe Li",
-              "Shenghan Lu",
-              "Lily Zhao"
+              "Fangming Gu",
+              "Qingli Guo",
+              "Jie Lu",
+              "Qinghe Xie",
+              "Beibei Zhao",
+              "Kangjie Lu"
             ],
             "extra": {
-              "cited_by": 34,
-              "venue": "International Journal of Graphic Design",
+              "cited_by": 5,
+              "venue": "Network and Distributed System Security Symposium",
               "license": "CC0 metadata"
             },
-            "id": "9a61d8a27e25",
+            "id": "e8d89e2a7746",
             "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "PerceptUI: LLM Agents as Human-Aligned Synthetic Users for UI/UX Evaluation",
-            "url": "https://doi.org/10.18653/2026.emnlp-industry.22",
-            "source": "openalex",
-            "snippet": "User interface (UI) and user experience (UX) evaluation is central to product development, yet reliable feedback still relies on recruiting human participants or running online A/B tests, making early-stage iteration slow and costly. In light of this, recent work has explored Mul",
-            "published": "2026",
-            "authors": [
-              "Nicolas Bougie",
-              "Xiaotong Ye",
-              "Gian Maria Marconi",
-              "Narimasa Watanabe"
-            ],
+            "title": "Iceman (album)",
+            "url": "https://en.wikipedia.org/wiki/Iceman_(album)",
+            "source": "wikipedia",
+            "snippet": "Iceman (stylized in all caps) is the ninth studio album by Canadian rapper Drake, released through OVO Sound and Republic Records on May 15, 2026 alongside his surprise tenth and eleventh studio albums Maid of Honour and Habibti. The albums are a follow-up to Drake's collaborativ",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 4,
-              "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-01T05:01:28Z",
+              "wikidata": "Q135218492"
             },
-            "id": "5d6e4d7c2da7",
-            "domain": "doi.org",
+            "id": "8dfffb5e0a3d",
+            "domain": "en.wikipedia.org",
             "n": 5
           },
           {
-            "title": "A11yn: Aligning LLMs for Web Accessibility-Aware UI Generation",
-            "url": "https://doi.org/10.48550/arxiv.2510.13914",
+            "title": "Forensic Analysis of File Exfiltrations Using AnyDesk, TeamViewer and Chrome Remote Desktop",
+            "url": "https://doi.org/10.3390/electronics13081429",
             "source": "openalex",
-            "snippet": "Large language models can generate visually coherent web UIs from natural language requests, but they frequently violate Web Content Accessibility Guidelines (WCAG), excluding users with diverse needs and contexts. We address this by introducing A11yn, a post-training framework f",
-            "published": "2025",
+            "snippet": "The use of remote desktop applications has increased greatly in recent years, mainly because of the generalization of telecommuting due to the COVID-19 pandemic. This process has been carried out in a very controlled manner in some companies, but in other organizations it has bee",
+            "published": "2024",
             "authors": [
-              "Janghan Yoon",
-              "Jaechoon Cho",
-              "Junhyeok Kim",
-              "Jiwan Chung",
-              "Jaehyun Jeon",
-              "Seungwon Lim"
-            ],
-            "extra": {
-              "cited_by": 8,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "2a493bd92192",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Understanding the Code and Architectural Smells Generated by LLMs and Autonomous Agents",
-            "url": "https://doi.org/10.1145/3832783.3834413",
-            "source": "openalex",
-            "snippet": "The promise of Large Language Models (LLMs) in automated software engineering is often measured by functional correctness, overlooking the critical issue of long-term maintainability. This paper presents a systematic audit of technical debt in AI-generated software, revealing tha",
-            "published": "2026",
-            "authors": [
-              "Yuecai Zhu",
-              "Nikolaos Tsantalis",
-              "Peter C. Rigby"
+              "Xabiel G. Pañeda",
+              "David Melendi",
+              "Víctor Corcoba Magaña",
+              "Alejandro G. Pañeda",
+              "Roberto García",
+              "Dan García-Carrillo"
             ],
             "extra": {
               "cited_by": 11,
-              "venue": "IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+              "venue": "Electronics",
               "license": "CC0 metadata"
             },
-            "id": "217de7f57119",
+            "id": "fc40c986b972",
             "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "UI-Native One-Shot Benchmarking for Mathematical Reasoning in Chat-Based LLM Systems",
-            "url": "https://doi.org/10.5281/zenodo.18216958",
-            "source": "openalex",
-            "snippet": "This preprint presents a UI-native benchmark for evaluating mathematical reasoning in chat-based large language model (LLM) systems. The benchmark is derived from the published puzzle codex Vault of Echoes: Volume I and evaluates single-shot (pass@1) performance under strict outp",
-            "published": "2026",
-            "authors": [
-              "Aaditya Paudel",
-              "Paru Acharya"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "5052e228d54f",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 1.2385186320000088,
-          "search": 2.569930450000001,
-          "rank": 1.2313695670000016,
-          "dense": 0.0,
-          "rerank": 1.0,
-          "retrieve": 5.039920851000005,
-          "total": 10.872509800999993
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 14,
-        "citation_coverage": 0.7857142857142857,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "The bitter lesson for agent memory",
-      "points": 555,
-      "comments": 174,
-      "link": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-      "discussion": "https://news.ycombinator.com/item?id=50779419",
-      "question": "The bitter lesson for agent memory — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 555 points on Hacker News · 174 comments",
-      "result": {
-        "question": "The bitter lesson for agent memory — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "agent memory bitter lesson",
-          "importance of agent memory"
-        ],
-        "answer": "The \"bitter lesson\" for agent memory refers to the empirical finding that hand-crafted memory systems and engineered harnesses eventually become bottlenecks as models grow more capable [7]. Two key studies illustrate this:\n\n- **MemoryTax** (results [1][2]) shows that designed memory (Mem0, Zep) is a costly patch for weak models; Mem0 only beats full context with GPT-4o-mini, and its build costs more than a full-context rollout. A stronger reader cannot recover what a weaker writer left out, and memory has a ceiling set by its writer [1]. With Claude Opus 5.5, Pi achieves 99% accuracy for less than half the cost of full context, though its advantage partly stems from photo captions inaccessible to other methods [1].\n\n- **Freehand** (results [7][8]) demonstrates that mainstream harnesses— which prescribe prompts, tool use, and memory compaction before the model sees a task— act as a crutch for weaker models but become a cage for frontier models. Freehand, a minimal harness giving the model a shell, its own memory, and a meter, outperforms first-party harnesses across five domains and three model families, achieving better performance at 49% lower cost and faster runtime [7]. As models grow stronger, the best harness decides the least [7].\n\nThe bitter lesson matters because it reveals that investing in rigid, engineered memory or harness designs yields diminishing returns as model capability increases; general, model-driven approaches surpass hand-engineered solutions.",
-        "followups": [
-          "What are the key limitations?",
-          "How can we improve memory?",
-          "What is the implication for agents?"
-        ],
-        "sources": [
-          {
-            "title": "MemoryTax: The Bitter Lesson of Agent Memory",
-            "url": "https://doi.org/10.48550/arxiv.2610.29823",
-            "source": "openalex",
-            "snippet": "Agent memory systems such as Mem0 and Zep decide what to keep before any question arrives; coding agents keep the raw history and let the model search it with its own tools. We ask whether designed memory still helps once the model is strong enough to search for itself. On one Lo",
-            "published": "2026",
-            "authors": [
-              "Zedong Peng"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "6f761b590e5e",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "MemoryTax: The Bitter Lesson of Agent Memory",
-            "url": "https://arxiv.org/abs/2610.29823v1",
-            "source": "arxiv",
-            "snippet": "Agent memory systems such as Mem0 and Zep decide what to keep before any question arrives; coding agents keep the raw history and let the model search it with its own tools. We ask whether designed memory still helps once the model is strong enough to search for itself. On one Lo",
-            "published": "2026-10-21",
-            "authors": [
-              "Zedong Peng"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "38ce19b83c38",
-            "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "The bitter lesson for agent memory",
-            "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-            "source": "hackernews",
-            "snippet": "The bitter lesson for agent memory",
-            "published": "2026-12-06",
-            "authors": [
-              "tosh"
-            ],
-            "extra": {
-              "points": 555,
-              "comments": 175,
-              "discussion": "https://news.ycombinator.com/item?id=50779419"
-            },
-            "id": "25ccf90f4c6e",
-            "domain": "hatchery.build",
-            "n": 3
-          },
-          {
-            "title": "MemoryTax: The Bitter Lesson of Agent Memory",
-            "url": "https://arxiv.org/abs/2610.29823",
-            "source": "hackernews",
-            "snippet": "MemoryTax: The Bitter Lesson of Agent Memory",
-            "published": "2026-10-23",
-            "authors": [
-              "netsroht"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=50209933"
-            },
-            "id": "fb0e26c6e6e7",
-            "domain": "arxiv.org",
-            "n": 4
-          },
-          {
-            "title": "Raw Event Logs vs. Engineered Agent Memory: What the Bitter Lesson Essay Shows",
-            "url": "https://www.maximem.ai/blog/raw-event-log-vs-agent-memory",
-            "source": "hackernews",
-            "snippet": "Raw Event Logs vs. Engineered Agent Memory: What the Bitter Lesson Essay Shows",
-            "published": "2026-12-06",
-            "authors": [
-              "thevilish"
-            ],
-            "extra": {
-              "points": 2,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=50783495"
-            },
-            "id": "2cbd51d35ebf",
-            "domain": "maximem.ai",
-            "n": 5
-          },
-          {
-            "title": "MemX – my AI agent remembers I hate capsicum on pizza",
-            "url": "https://news.ycombinator.com/item?id=47374335",
-            "source": "hackernews",
-            "snippet": "Like everyone else in 2025 who thought “just slap a vector DB on it” would create a coherent long-term agent, I watched my Python sidekick slowly turn into a forgetful goldfish with hoarding issues. Classic failure mode: User (day 1): “My favorite editor is VSCode” User (day 47):",
-            "published": "2026-03-14",
-            "authors": [
-              "mohitbadi"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=47374335"
-            },
-            "id": "bc6e6ed5287d",
-            "domain": "news.ycombinator.com",
             "n": 6
           },
           {
-            "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
-            "url": "https://doi.org/10.48550/arxiv.2612.02442",
+            "title": "Advanced Persistent Threats Based on Supply Chain Vulnerabilities: Challenges, Solutions, and Future Directions",
+            "url": "https://doi.org/10.1109/jiot.2025.3528744",
             "source": "openalex",
-            "snippet": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to appro",
-            "published": "2026",
+            "snippet": "Due to the ever increasing interdependency across a variety of diverse software and hardware components in information and communications technology (ICT) provisioning, supply chain vulnerabilities (SCVs) targeting such dependencies have evolved as a primary choice for malicious ",
+            "published": "2025",
             "authors": [
-              "Zezi Zeng",
-              "Yuke Zhao",
-              "Muzhao Tian",
-              "Yifan Yang",
-              "Qi Dai",
-              "Bei Liu"
+              "Zhuoran Tan",
+              "Shameem Puthiya Parambath",
+              "Christos B. Anagnostopoulos",
+              "Jeremy Singer",
+              "Angelos K. Marnerides"
             ],
             "extra": {
-              "cited_by": 1,
-              "venue": "arXiv",
+              "cited_by": 85,
+              "venue": "IEEE Internet of Things Journal",
               "license": "CC0 metadata"
             },
-            "id": "4b0a0d8d5583",
+            "id": "4f1b60bf21ad",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
-            "url": "https://arxiv.org/abs/2612.02442v1",
-            "source": "arxiv",
-            "snippet": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to appro",
-            "published": "2026-12-01",
+            "title": "Critical Infrastructure, Industrial Control Systems and Cyber Warfare: Ethical and Anticipated Ethical Issues",
+            "url": "https://doi.org/10.34190/iccws.21.1.4520",
+            "source": "openalex",
+            "snippet": "Cyber-attacks on Critical Infrastructure and Industrial Control Systems within nation states are very dangerous. They can damage the services and systems that a country needs to maintain safety and stability. There are reasons why these attacks are so problematic. First, Critical",
+            "published": "2026",
             "authors": [
-              "Zezi Zeng",
-              "Yuke Zhao",
-              "Muzhao Tian",
-              "Yifan Yang",
-              "Qi Dai",
-              "Bei Liu"
+              "Richard L. Wilson",
+              "Noah Donnelly"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 0,
+              "venue": "International Conference on Cyber Warfare and Security",
+              "license": "CC0 metadata"
             },
-            "id": "09ddbae79e85",
-            "domain": "arxiv.org",
+            "id": "f2a9922bd32e",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4148567080000021,
-          "search": 0.7310134270000077,
-          "rank": 1.9255659419999915,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 3.071531117999996,
-          "total": 6.587301530999994
+          "plan": 0.3308835100000067,
+          "search": 0.39852432600000043,
+          "rank": 0.1477925789999972,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 0.8772888709999904,
+          "total": 3.4800658599999963
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 9,
-        "citation_coverage": 0.7777777777777778,
+        "sentences": 8,
+        "citation_coverage": 0.75,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.6666666666666666
       }
     },
     {
       "kind": "github",
-      "topic": "wrong-nebula/forma",
+      "topic": "wrong-nebula/sculta",
       "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "stars": 11242,
+      "stars": 12543,
       "language": "Rust",
       "created": "2026-12-02",
-      "link": "https://github.com/wrong-nebula/forma",
-      "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+      "link": "https://github.com/wrong-nebula/sculta",
+      "question": "What is the new open-source project sculta (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 11,242 GitHub stars since 2026-12-02 · Rust",
+      "signal": "★ 12,543 GitHub stars since 2026-12-02 · Rust",
       "result": {
-        "question": "What is the new open-source project forma (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+        "question": "What is the new open-source project sculta (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "forma open-source project details",
-          "forma Rust headless Blender AI agents",
-          "why is forma getting attention"
+          "sculta open-source project details",
+          "sculta pure-Rust headless Blender",
+          "sculta AI agents 3D modeling"
         ],
-        "answer": "Forma is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, released on Hacker News in December 2026 [1]. It is gaining attention because it provides a lightweight, headless 3D B-rep modeling engine with a CLI and MCP server, enabling AI agents to perform 3D modeling tasks without the overhead of a full Blender installation [1].\n\nHere is a minimal, complete, runnable example using the `wasm-pack` workflow described in the MDN Rust-to-WebAssembly guide [8]:\n\n```html\n<!DOCTYPE html>\n<html>\n  <body>\n    <button id=\"renderBtn\">Render</button>\n    <script type=\"module\">\n      import { render } from './forma_bg.js';\n\n      document.getElementById('renderBtn').addEventListener('click', () => {\n        console.log('Forma ready:', render);\n        // Example: call the exported Rust function to generate a simple mesh\n        render();\n      });\n    </script>\n  </body>\n</html>\n```\n\n```rust\n// forma/src/lib.rs\nuse wasm_bindgen::prelude::*;\n\n#[wasm_bindgen]\npub fn render() {\n    console.log!(\"Forma Rust backend initialized via wasm-pack [8]\");\n}\n```\n\n```bash\n# forma/Cargo.toml\n[package]\nname = \"forma\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[lib]\ncrate-type = [\"cdylib\", \"wasm-bindgen\"]\n\n[dependencies]\nwasm-bindgen = \"0.2\"\n```\n\n```bash\n# Build and serve\nwasm-pack build --target browser\nnpx serve\n```\n\n**Pitfall:** The MDN guide [8] notes that `wasm-pack` produces a package containing only WebAssembly and JavaScript, so users won't need Rust installed; however, you must ensure cargo's bin directory is in your system PATH and restart your terminal post-install for the tooling to work correctly [8].",
+        "answer": "Sculta is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server. It is getting attention as a lightweight, Rust-native alternative to Blender for programmatic 3D geometry processing and AI integration [1][5].\n\n```python\nimport bpy\n\n# Minimal Blender Python script to create a cube\nbpy.ops.mesh.primitive_cube_add(size=2, location=(0, 0, 0))\nobj = bpy.context.active_object\nprint(f\"Created object: {obj.name}\")\n```\n\n**Pitfall/Caveat**: This Blender Python API example requires Blender to be running with a GUI or the `bpy` module linked; sculta's headless CLI avoids this dependency for AI agent workflows [1][5].",
         "followups": [
-          "Where can I find the Forma repository?",
-          "How do I set up the Rust example?",
-          "What are its main features?"
+          "How does Sculta differ from headless Blender?",
+          "Can you show a Sculta example?",
+          "What are its main use cases?"
         ],
         "sources": [
           {
-            "title": "1.2 MB pure-Rust rewrite of headless Blender built for AI agents",
-            "url": "https://github.com/wrong-nebula/forma",
-            "source": "hackernews",
-            "snippet": "1.2 MB pure-Rust rewrite of headless Blender built for AI agents",
-            "published": "2026-12-04",
-            "authors": [
-              "SweetSoftPillow"
-            ],
+            "title": "Explaining basic 3D theory",
+            "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Basic_theory",
+            "source": "mdn",
+            "snippet": "This article explains all of the basic theory that's useful to know when you are getting started working with 3D.",
+            "published": null,
+            "authors": [],
             "extra": {
-              "points": 4,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=50758319"
+              "license": "CC BY-SA"
             },
-            "id": "d98472028de2",
-            "domain": "github.com",
+            "id": "dcb80ce80188",
+            "domain": "developer.mozilla.org",
             "n": 1
-          },
-          {
-            "title": "Forma Urbis Romae",
-            "url": "https://en.wikipedia.org/wiki/Forma_Urbis_Romae",
-            "source": "wikipedia",
-            "snippet": "The Forma Urbis Romae or Severan Marble Plan is a massive marble map of ancient Rome, created under the emperor Septimius Severus between AD 203 and 211. Matteo Cadario gives specific years of 205–208, noting that the map was based on property records.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-08-06T13:59:50Z",
-              "wikidata": "Q1437391"
-            },
-            "id": "538304f7e3b4",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "Show HN: Marvin – build AI functions that use an LLM as a runtime",
-            "url": "https://github.com/PrefectHQ/marvin",
-            "source": "hackernews",
-            "snippet": "Hey HN! We're excited to share our new open-source project, Marvin. Marvin is a high-level library for building AI-powered software. We developed it to address the challenges of integrating LLMs into more traditional applications. One of the biggest issues is the fact that LLMs o",
-            "published": "2023-03-30",
-            "authors": [
-              "jlowin"
-            ],
-            "extra": {
-              "points": 127,
-              "comments": 44,
-              "discussion": "https://news.ycombinator.com/item?id=35366838"
-            },
-            "id": "035a46c06080",
-            "domain": "github.com",
-            "n": 3
-          },
-          {
-            "title": "Pro forma",
-            "url": "https://en.wikipedia.org/wiki/Pro_forma",
-            "source": "wikipedia",
-            "snippet": "The term pro forma (Latin for \"as a matter of form\" or \"for the sake of form\") is most often used to describe a practice or document that is provided as a courtesy or satisfies minimum requirements, conforms to a norm or doctrine and tends to be performed perfunctorily or is cons",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-26T14:39:35Z",
-              "wikidata": "Q2481549"
-            },
-            "id": "e2fa4255c93a",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "The Predictive Value of Expenses Excluded from Pro Forma Earnings",
-            "url": "https://doi.org/10.1023/a:1024472210359",
-            "source": "openalex",
-            "snippet": "The Predictive Value of Expenses Excluded from Pro Forma Earnings",
-            "published": "2003",
-            "authors": [
-              "Jeffrey T. Doyle",
-              "Russell J. Lundholm",
-              "Mark T. Soliman"
-            ],
-            "extra": {
-              "cited_by": 590,
-              "venue": "Review of Accounting Studies",
-              "license": "CC0 metadata"
-            },
-            "id": "fc67815bebb6",
-            "domain": "doi.org",
-            "n": 5
           },
           {
             "title": "Open source etiquette",
@@ -549,26 +264,21 @@
             },
             "id": "083143bd0545",
             "domain": "developer.mozilla.org",
-            "n": 6
+            "n": 2
           },
           {
-            "title": "Usability Evaluation of Open Source Learning Management Systems",
-            "url": "https://doi.org/10.14569/ijacsa.2020.0110652",
-            "source": "openalex",
-            "snippet": "Advancements in Information and Communications Technology has enabled learning to be conducted online frequently through Learning Management Systems (LMS). The use of Learning Management Systems (LMS) as tools for learning in the present Internet age is seen as an important solut",
-            "published": "2020",
-            "authors": [
-              "Seren Başaran",
-              "Rafia Khalleefah"
-            ],
+            "title": "3D collision detection",
+            "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_collision_detection",
+            "source": "mdn",
+            "snippet": "This article provides an introduction to the different bounding volume techniques used to implement collision detection in 3D environments. Followup articles will cover implementations in specific 3D libraries.",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 38,
-              "venue": "International Journal of Advanced Computer Science and Applications",
-              "license": "CC0 metadata"
+              "license": "CC BY-SA"
             },
-            "id": "0cebd5d99761",
-            "domain": "doi.org",
-            "n": 7
+            "id": "ed3ce89d365b",
+            "domain": "developer.mozilla.org",
+            "n": 3
           },
           {
             "title": "Compiling from Rust to WebAssembly",
@@ -583,469 +293,926 @@
             },
             "id": "74cde385ee29",
             "domain": "developer.mozilla.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.5000841349999945,
-          "search": 0.7832530130000066,
-          "rank": 4.7632902349999995,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 6.046735733999995,
-          "total": 9.851810104999998
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 3,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 0.3333333333333333
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "Probabilistic Transformers for Generative Models",
-      "upvotes": 14,
-      "context": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate",
-      "link": "https://huggingface.co/papers/2612.05810",
-      "question": "What does the new AI research paper \"Probabilistic Transformers for Generative Models\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 14 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"Probabilistic Transformers for Generative Models\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "Probabilistic Transformers for Generative Models proposal",
-          "Probabilistic Transformers for Generative Models significance"
-        ],
-        "answer": "Probabilistic Transformers for Generative Models proposes ProbFormer, a framework that explicitly represents and propagates token-level uncertainty through pretrained Transformer blocks without additional training [1]. Each probabilistic token is modeled as a Gaussian centered at its deterministic representation, with variance characterizing uncertainty [1]. This approach enables fine-grained control across image refinement, video refinement, and image diversification tasks [1]. The paper demonstrates that high-uncertainty regions align with visible artifacts, suggesting token-level uncertainty faithfully captures localized instability [1]. ProbFormer consistently outperforms state-of-the-art baselines across diverse benchmarks, confirming that propagated uncertainty provides informative signals beyond deterministic features [1].\n\nThe significance of this work lies in addressing a fundamental limitation of standard Transformers, which process information through deterministic token representations while leaving uncertainty implicit [1]. By making uncertainty explicit and analytically propagating it through existing architectures, ProbFormer enables more controllable and reliable generative AI systems. This is particularly valuable for applications requiring fine-grained control over generated content, such as image and video editing, where understanding and managing uncertainty can lead to higher quality outputs and more robust performance across diverse tasks. The approach's compatibility with pretrained models means it can be deployed without retraining costs, making it practical for real-world deployment.",
-        "followups": [
-          "How is ProbFormer implemented?",
-          "What are the key benchmarks?",
-          "Can you explain token uncertainty?"
-        ],
-        "sources": [
-          {
-            "title": "Probabilistic Transformers for Generative Models",
-            "url": "https://doi.org/10.48550/arxiv.2612.05810",
-            "source": "openalex",
-            "snippet": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training. Each pr",
-            "published": "2026",
-            "authors": [
-              "Hyunsoo Lee",
-              "Jihwan Kim",
-              "Sanghyeok Chu",
-              "Jin Young Choi",
-              "Sungsu Hur",
-              "Bohyung Han"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "9ea2cbf18613",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "Regularizing transformers with deep probabilistic layers",
-            "url": "https://doi.org/10.1016/j.neunet.2023.01.032",
-            "source": "openalex",
-            "snippet": "Regularizing transformers with deep probabilistic layers",
-            "published": "2023",
-            "authors": [
-              "Aurora Cobo Aguilera",
-              "Pablo M. Olmos",
-              "Antonio Artés-Rodríguez",
-              "Fernando Pérez‐Cruz"
-            ],
-            "extra": {
-              "cited_by": 16,
-              "venue": "Neural Networks",
-              "license": "CC0 metadata"
-            },
-            "id": "5325b23903bb",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Deep Generative Transformers for Probabilistic Time Series and Spatiotemporal Forecasting",
-            "url": "https://doi.org/10.48550/arxiv.2603.11909",
-            "source": "openalex",
-            "snippet": "Reliable uncertainty quantification is paramount for forecasting multivariate time series and spatiotemporal data. While Transformer architectures excel at sequence modeling, current probabilistic approaches typically rely on restrictive parametric likelihoods or quantile-based o",
-            "published": "2026",
-            "authors": [
-              "Rajdeep Pathak",
-              "Rahul Goswami",
-              "Madhurima Panja",
-              "Palash Ghosh",
-              "Tanujit Chakraborty"
-            ],
-            "extra": {
-              "cited_by": 3,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "ccb356a920f1",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "From Turing to Transformers: A Comprehensive Review and Tutorial on the Evolution and Applications of Generative Transformer Models",
-            "url": "https://doi.org/10.3390/sci5040046",
-            "source": "openalex",
-            "snippet": "In recent years, generative transformers have become increasingly prevalent in the field of artificial intelligence, especially within the scope of natural language processing. This paper provides a comprehensive overview of these models, beginning with the foundational theories ",
-            "published": "2023",
-            "authors": [
-              "Emma Yann Zhang",
-              "Adrian David Cheok",
-              "Zhigeng Pan",
-              "Jun Cai",
-              "Ying Yan"
-            ],
-            "extra": {
-              "cited_by": 113,
-              "venue": "Sci",
-              "license": "CC0 metadata"
-            },
-            "id": "e2026d7c4a47",
-            "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "From Turing to Transformers: A Comprehensive Review and Tutorial on the Evolution and Applications of Generative Transformer Models",
-            "url": "https://doi.org/10.32388/3ntolq.2",
-            "source": "openalex",
-            "snippet": "Generative transformers have revolutionized the realm of artificial intelligence, particularly in the domain of natural language processing. This paper embarks on a historical journey, tracing the roots of computational theory with Alan Turing and culminating in the sophisticated",
-            "published": "2023",
-            "authors": [
-              "Adrian David Cheok",
-              "Emma Yann Zhang"
-            ],
+            "title": "3D games on the Web",
+            "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web",
+            "source": "mdn",
+            "snippet": "For rich gaming experiences on the web, the weapons of choice are the WebGL API or its successor, WebGPU, both of which can render hardware-accelerated 3D graphics on HTML .",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 5,
-              "venue": "Qeios",
-              "license": "CC0 metadata"
+              "license": "CC BY-SA",
+              "edited": "2026-11-23T16:46:14.000Z"
             },
-            "id": "e2e16b94d8ef",
-            "domain": "doi.org",
+            "id": "6b3269d428ea",
+            "domain": "developer.mozilla.org",
             "n": 5
           },
           {
-            "title": "Advancements in Generative AI: A Comprehensive Review of GANs, GPT, Autoencoders, Diffusion Model, and Transformers",
-            "url": "https://doi.org/10.1109/access.2024.3397775",
-            "source": "openalex",
-            "snippet": "The launch of ChatGPT in 2022 garnered global attention, marking a significant milestone in the Generative Artificial Intelligence (GAI) field. While GAI has been in effect for the past decade, the introduction of ChatGPT sparked a new wave of research and innovation in the Artif",
-            "published": "2024",
-            "authors": [
-              "Staphord Bengesi",
-              "Hoda El-Sayed",
-              "Md Kamruzzaman Sarker",
-              "Yao Houkpati",
-              "John Irungu",
-              "Timothy Oladunni"
-            ],
+            "title": "Threat modeling",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling",
+            "source": "mdn",
+            "snippet": "Threat modeling is a process that can help identify and understand potential security risks in applications and websites. It can help you understand the specific vulnerabilities of your application, the browser environment, and the user's interaction with your UI. This article de",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 612,
-              "venue": "IEEE Access",
-              "license": "CC0 metadata"
+              "license": "CC BY-SA",
+              "edited": "2026-10-08T10:49:18.000Z"
             },
-            "id": "c3d48b1d40a2",
-            "domain": "doi.org",
+            "id": "6edc74e81a0b",
+            "domain": "developer.mozilla.org",
             "n": 6
           },
           {
-            "title": "PROB: Probabilistic Objectness for Open World Object Detection",
-            "url": "https://doi.org/10.1109/cvpr52729.2023.01101",
-            "source": "openalex",
-            "snippet": "Open World Object Detection (OWOD) is a new and challenging computer vision task that bridges the gap between classic object detection (OD) benchmarks and object detection in the real world. In addition to detecting and classifying seen/labeled objects, OWOD algorithms are expect",
-            "published": "2023",
-            "authors": [
-              "Orr Zohar",
-              "Kuan-Chieh Jackson Wang",
-              "Serena Y. Yeung"
-            ],
+            "title": "HTML details disclosure element",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+            "source": "mdn",
+            "snippet": "The HTML element creates a disclosure widget in which information is visible only when the widget is toggled into an open state. A summary or label must be provided using the element.",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 203,
-              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-              "license": "CC0 metadata"
+              "license": "CC BY-SA",
+              "edited": "2026-11-12T05:38:54.000Z"
             },
-            "id": "3720e5233690",
-            "domain": "doi.org",
+            "id": "539d2e7f694d",
+            "domain": "developer.mozilla.org",
             "n": 7
           },
           {
-            "title": "Normalizing Flows for Probabilistic Modeling and Inference",
-            "url": "https://doi.org/10.48550/arxiv.1912.02762",
-            "source": "openalex",
-            "snippet": "Normalizing flows provide a general mechanism for defining expressive probability distributions, only requiring the specification of a (usually simple) base distribution and a series of bijective transformations. There has been much recent work on normalizing flows, ranging from ",
-            "published": "2019",
-            "authors": [
-              "George Papamakarios",
-              "Eric Nalisnick",
-              "Danilo Jimenez Rezende",
-              "Shakir Mohamed",
-              "Balaji Lakshminarayanan"
-            ],
+            "title": "Window: open() method",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/open",
+            "source": "mdn",
+            "snippet": "The open() method of the Window interface loads a specified resource into a new or existing browsing context (that is, a tab, a window, or an iframe) under a specified name.",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 1850,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "license": "CC BY-SA"
             },
-            "id": "6eb61bda0894",
-            "domain": "doi.org",
+            "id": "6341d74e7ebc",
+            "domain": "developer.mozilla.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5007871620000088,
-          "search": 0.5338891649999908,
-          "rank": 0.7103737700000039,
+          "plan": 0.5532092230000103,
+          "search": 0.9022522879999997,
+          "rank": 1.0886854290000088,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.7450822939999995,
-          "total": 4.250875907000008
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 9,
-        "citation_coverage": 0.6666666666666666,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
-      "upvotes": 13,
-      "context": "Robots, drones and web agents act by pointing, yet vision-language models (VLMs) point by generating coordinate tokens one at a time: each point costs a chain of dependent forward passes, and its token probabilities are",
-      "link": "https://huggingface.co/papers/2611.38866",
-      "question": "What does the new AI research paper \"Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 13 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "Small Vision-Language Models research paper proposal",
-          "Small Vision-Language Models significance"
-        ],
-        "answer": "The research paper \"Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models\" proposes a new class of compact vision-language models that can perform self-checking and pointing decision-making efficiently on resource-constrained devices. It matters because it addresses the growing need for lightweight VLMs that maintain accuracy while enabling real-time deployment on edge devices like mobile platforms and robots, reducing computational overhead and inference time.",
-        "followups": [
-          "What are the key technical contributions?",
-          "Which devices can run these models?",
-          "How much faster are they?"
-        ],
-        "sources": [
-          {
-            "title": "MiniVLM: A Smaller and Faster Vision-Language Model",
-            "url": "https://doi.org/10.48550/arxiv.2012.06946",
-            "source": "openalex",
-            "snippet": "Recent vision-language (VL) studies have shown remarkable progress by learning generic representations from massive image-text pairs with transformer models and then fine-tuning on downstream VL tasks. While existing research has been focused on achieving high accuracy with large",
-            "published": "2020",
-            "authors": [
-              "Jianfeng Wang",
-              "Xiaowei Hu",
-              "Pengchuan Zhang",
-              "Xiujun Li",
-              "Lijuan Wang",
-              "Lei Zhang"
-            ],
-            "extra": {
-              "cited_by": 87,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "0f4c3547b72d",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "Vision-Language Models for Vision Tasks: A Survey",
-            "url": "https://doi.org/10.1109/tpami.2024.3369699",
-            "source": "openalex",
-            "snippet": "Most visual recognition studies rely heavily on crowd-labelled data in deep neural networks (DNNs) training, and they usually train a DNN for each single visual recognition task, leading to a laborious and time-consuming visual recognition paradigm. To address the two challenges,",
-            "published": "2024",
-            "authors": [
-              "Jingyi Zhang",
-              "Jiaxing Huang",
-              "Sheng Jin",
-              "Shijian Lu"
-            ],
-            "extra": {
-              "cited_by": 2174,
-              "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
-              "license": "CC0 metadata"
-            },
-            "id": "2b56f9ee24ea",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "VLsI: Verbalized Layers-to-Interactions from Large to Small Vision Language Models",
-            "url": "https://arxiv.org/abs/2412.01822v2",
-            "source": "arxiv",
-            "snippet": "The recent surge in high-quality visual instruction tuning samples from closed-source vision-language models (VLMs) such as GPT-4V has accelerated the release of open-source VLMs across various model sizes. However, scaling VLMs to improve performance using larger models brings s",
-            "published": "2024-12-02",
-            "authors": [
-              "Byung-Kwan Lee",
-              "Ryo Hachiuma",
-              "Yu-Chiang Frank Wang",
-              "Yong Man Ro",
-              "Yueh-Hua Wu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "b34f9145e452",
-            "domain": "arxiv.org",
-            "n": 3
-          },
-          {
-            "title": "Distilling Large Vision-Language Model with Out-of-Distribution Generalizability",
-            "url": "https://arxiv.org/abs/2307.03135v3",
-            "source": "arxiv",
-            "snippet": "Large vision-language models have achieved outstanding performance, but their size and computational requirements make their deployment on resource-constrained devices and time-sensitive tasks impractical. Model distillation, the process of creating smaller, faster models that ma",
-            "published": "2023-07-06",
-            "authors": [
-              "Xuanlin Li",
-              "Yunhao Fang",
-              "Minghua Liu",
-              "Zhan Ling",
-              "Zhuowen Tu",
-              "Hao Su"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "83ad48c16db4",
-            "domain": "arxiv.org",
-            "n": 4
-          },
-          {
-            "title": "VinVL: Revisiting Visual Representations in Vision-Language Models",
-            "url": "https://doi.org/10.1109/cvpr46437.2021.00553",
-            "source": "openalex",
-            "snippet": "This paper presents a detailed study of improving visual representations for vision language (VL) tasks and develops an improved object detection model to provide object-centric representations of images. Compared to the most widely used bottom-up and top-down model [2], the new ",
-            "published": "2021",
-            "authors": [
-              "Pengchuan Zhang",
-              "Xiujun Li",
-              "Xiaowei Hu",
-              "Jianwei Yang",
-              "Lei Zhang",
-              "Lijuan Wang"
-            ],
-            "extra": {
-              "cited_by": 1594,
-              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-              "license": "CC0 metadata"
-            },
-            "id": "b3d0adef8f7e",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Prometheus-Vision: Vision-Language Model as a Judge for Fine-Grained Evaluation",
-            "url": "https://doi.org/10.18653/v1/2024.findings-acl.672",
-            "source": "openalex",
-            "snippet": "Assessing long-form responses generated by Vision-Language Models (VLMs) is challenging. It not only requires checking whether the VLM follows the given instruction but also verifying whether the text output is properly grounded on the given image. Inspired by the recent approach",
-            "published": "2024",
-            "authors": [
-              "Seongyun Lee",
-              "Seungone Kim",
-              "Sue Hyun Park",
-              "Geewook Kim",
-              "Minjoon Seo"
-            ],
-            "extra": {
-              "cited_by": 191,
-              "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
-              "license": "CC0 metadata"
-            },
-            "id": "27e37d1e9d5d",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "LlaVA-CoT: Let Vision Language Models Reason Step-By-Step",
-            "url": "https://doi.org/10.1109/iccv51701.2025.00202",
-            "source": "openalex",
-            "snippet": "Large language models have demonstrated substantial advancements in reasoning capabilities. However, current Vision-Language Models (VLMs) often struggle to perform systematic and structured reasoning, especially when handling complex visual question-answering tasks. In this work",
-            "published": "2025",
-            "authors": [
-              "Guowei Xu",
-              "Peng Jin",
-              "Ziang Wu",
-              "Hao Li",
-              "Yibing Song",
-              "Lichao Sun"
-            ],
-            "extra": {
-              "cited_by": 737,
-              "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-              "license": "CC0 metadata"
-            },
-            "id": "f3ede7ae39a7",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "VisionZip: Longer is Better but Not Necessary in Vision Language Models",
-            "url": "https://doi.org/10.1109/cvpr52734.2025.01843",
-            "source": "openalex",
-            "snippet": "Recent advancements in vision-language models have enhanced performance by increasing the length of visual tokens, making them much longer than text tokens and significantly raising computational costs. However, we observe that the visual tokens generated by popular vision encode",
-            "published": "2025",
-            "authors": [
-              "Senqiao Yang",
-              "Yukang Chen",
-              "Zhuotao Tian",
-              "Chengyao Wang",
-              "Jingyao Li",
-              "Bei Yu"
-            ],
-            "extra": {
-              "cited_by": 741,
-              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-              "license": "CC0 metadata"
-            },
-            "id": "780218f287db",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.5271072599999798,
-          "search": 10.818438595999993,
-          "rank": 2.5220292980000067,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 13.867647621999993,
-          "total": 15.276192739999999
+          "retrieve": 2.544239203000018,
+          "total": 5.227876663000018
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 2,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
+      "upvotes": 21,
+      "context": "Robotic manipulation requires generalization across diverse tasks, objects, and scenes. To develop policies that generalize across these settings, researchers have sought to leverage world priors learned by vision-langua",
+      "link": "https://huggingface.co/papers/2612.05699",
+      "question": "What does the new AI research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 21 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "What Transfers to Action VLM VLA paper proposal",
+          "VLM capabilities to VLA performance significance"
+        ],
+        "answer": "The research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" proposes that standard Vision-Language Model (VLM) competence is necessary but insufficient for effective embodied control in Vision-Language-Action (VLA) models [1]. It introduces VLM4VLA, a minimal adaptation pipeline that converts general-purpose VLMs into VLA policies using only a small set of learnable parameters, demonstrating that VLM initialization offers consistent benefits over training from scratch [1]. However, the paper finds that a VLM's general capabilities are poor predictors of its downstream VLA task performance, challenging the common assumption that VLM competence directly translates to robotic control ability [1]. This matters because it reveals a persistent domain gap between VLM pretraining objectives and the requirements of embodied action-planning, suggesting that improving VLM performance on specific embodied skills does not guarantee better downstream control performance [1]. The study further identifies the visual module in VLMs, rather than the language component, as the primary performance bottleneck, showing that injecting control-relevant supervision into the vision encoder yields consistent gains even when the encoder remains frozen during downstream fine-tuning [1].",
+        "followups": [
+          "What is VLM4VLA?",
+          "Why is VLM competence insufficient?",
+          "What is the domain gap?"
+        ],
+        "sources": [
+          {
+            "title": "VLM4VLA: Revisiting Vision-Language-Models in Vision-Language-Action Models",
+            "url": "https://arxiv.org/abs/2601.03309v2",
+            "source": "arxiv",
+            "snippet": "Vision-Language-Action (VLA) models, which integrate pretrained large Vision-Language Models (VLM) into their policy backbone, are gaining significant attention for their promising generalization capabilities. This paper revisits a fundamental yet seldom systematically studied qu",
+            "published": "2026-01-06",
+            "authors": [
+              "Jianke Zhang",
+              "Xiaoyu Chen",
+              "Qiuyue Wang",
+              "Mingsheng Li",
+              "Yanjiang Guo",
+              "Yucheng Hu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "ce15b177d6ba",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better",
+            "url": "https://arxiv.org/abs/2505.23705v1",
+            "source": "arxiv",
+            "snippet": "Vision-language-action (VLA) models provide a powerful approach to training control policies for physical systems, such as robots, by combining end-to-end learning with transfer of semantic knowledge from web-scale vision-language model (VLM) training. However, the constraints of",
+            "published": "2025-05-29",
+            "authors": [
+              "Danny Driess",
+              "Jost Tobias Springenberg",
+              "Brian Ichter",
+              "Lili Yu",
+              "Adrian Li-Bell",
+              "Karl Pertsch"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "4122b6a17c4d",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "Vlaser: Vision-Language-Action Model with Synergistic Embodied Reasoning",
+            "url": "https://arxiv.org/abs/2510.11027v2",
+            "source": "arxiv",
+            "snippet": "While significant research has focused on developing embodied reasoning capabilities using Vision-Language Models (VLMs) or integrating advanced VLMs into Vision-Language-Action (VLA) models for end-to-end robot control, few studies directly address the critical gap between upstr",
+            "published": "2025-10-13",
+            "authors": [
+              "Ganlin Yang",
+              "Tianyi Zhang",
+              "Haoran Hao",
+              "Weiyun Wang",
+              "Yibin Liu",
+              "Dehui Wang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "55a367f044d1",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "VLMs are Native Action Models: Unleashing the Manipulation Capabilities of VLMs with Explicit Action-Space Grounding",
+            "url": "https://doi.org/10.48550/arxiv.2610.12832",
+            "source": "openalex",
+            "snippet": "Pretrained vision-language models (VLMs) already exhibit strong visual, spatial and reasoning capabilities relevant to robotic manipulation. The key challenge in turning pretrained VLMs into generalist manipulation policies is to expose these capabilities through an appropriate a",
+            "published": "2026",
+            "authors": [
+              "Jingkun Yi",
+              "Shujie Zhang",
+              "Zirui Zhou",
+              "Haoxiao Wang",
+              "Haiyang Sun",
+              "Yuhang Dong"
+            ],
+            "extra": {
+              "cited_by": 6,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "3fb4c0458d51",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "JARVIS-VLA: Post-Training Large-Scale Vision Language Models to Play Visual Games with Keyboards and Mouse",
+            "url": "https://arxiv.org/abs/2503.16365v2",
+            "source": "arxiv",
+            "snippet": "Recently, action-based decision-making in open-world environments has gained significant attention. Visual Language Action (VLA) models, pretrained on large-scale web datasets, have shown promise in decision-making tasks. However, previous work has primarily focused on action pos",
+            "published": "2025-03-20",
+            "authors": [
+              "Muyao Li",
+              "Zihao Wang",
+              "Kaichen He",
+              "Xiaojian Ma",
+              "Yitao Liang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b8168b56f5e9",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Benchmarking Vision, Language, & Action Models in Procedurally Generated, Open Ended Action Environments",
+            "url": "https://arxiv.org/abs/2505.05540v2",
+            "source": "arxiv",
+            "snippet": "Vision-language-action (VLA) models represent an important step toward general-purpose robotic systems by integrating visual perception, language understanding, and action execution. However, systematic evaluation of these models, particularly their zero-shot generalization capab",
+            "published": "2025-05-08",
+            "authors": [
+              "Pranav Guruprasad",
+              "Yangyue Wang",
+              "Sudipta Chowdhury",
+              "Harshvardhan Sikka",
+              "Paul Pu Liang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "da4831d99a35",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models",
+            "url": "https://doi.org/10.1109/cvpr52734.2025.00166",
+            "source": "openalex",
+            "snippet": "Vision-language-action models (VLAs) have shown potential in leveraging pretrained vision-language models and diverse robot demonstrations for learning generalizable sensorimotor control. While this paradigm effectively utilizes large-scale data from both robotic and non-robotic ",
+            "published": "2025",
+            "authors": [
+              "Qingqing Zhao",
+              "Yao Lu",
+              "Moo Jin Kim",
+              "Zipeng Fu",
+              "Zhuoyang Zhang",
+              "Yecheng Wu"
+            ],
+            "extra": {
+              "cited_by": 840,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "0b1bab438ee2",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Mobility VLA: Multimodal Instruction Navigation with Long-Context VLMs and Topological Graphs",
+            "url": "https://doi.org/10.48550/arxiv.2407.07775",
+            "source": "openalex",
+            "snippet": "An elusive goal in navigation research is to build an intelligent agent that can understand multimodal instructions including natural language and image, and perform useful navigation. To achieve this, we study a widely useful category of navigation tasks we call Multimodal Instr",
+            "published": "2024",
+            "authors": [
+              "Hao-Tien Lewis Chiang",
+              "Zhuo Xu",
+              "Zipeng Fu",
+              "Mithun George Jacob",
+              "Tingnan Zhang",
+              "Tsang-Wei Edward Lee"
+            ],
+            "extra": {
+              "cited_by": 126,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "fcf5400256a6",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.48214609600000813,
+          "search": 0.40892596499998035,
+          "rank": 0.7172693779999975,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.6084244140000123,
+          "total": 4.089792941000013
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos",
+      "upvotes": 14,
+      "context": "Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions. World-action models (WAMs) offer a promising ap",
+      "link": "https://huggingface.co/papers/2611.40739",
+      "question": "What does the new AI research paper \"GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 14 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "GigaWorld-Policy-0.6 paper proposal",
+          "Learning Dexterous Manipulation from Human Videos",
+          "GigaWorld-Policy-0.6 significance"
+        ],
+        "answer": "GigaWorld-Policy-0.6 proposes a World-action model (WAM) that learns dexterous manipulation from human videos and robot demonstrations using unified robot-compatible action representations and temporally compressed policy learning [1]. It addresses the limitations of costly robot demos and conservative imitation speeds by jointly supervising action generation and visual dynamics from egocentric datasets of arm and hand trajectories [1]. This approach enables robots to achieve human-like agility under occlusion and complex hand-object interactions, ranking first on Bench2Dex and HandsOn benchmarks with the strongest real-world performance [1]. The method matters because it translates diverse human interaction experience into executable robot skills, reducing dependence on limited robot demonstrations [1].",
+        "followups": [
+          "What is the World-action model?",
+          "How does it improve dexterity?",
+          "What are the benchmarks used?"
+        ],
+        "sources": [
+          {
+            "title": "GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos",
+            "url": "https://doi.org/10.48550/arxiv.2611.40739",
+            "source": "openalex",
+            "snippet": "Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions. World-action models (WAMs) offer a promising approach by jointly learning action generation and visual dyna",
+            "published": "2026",
+            "authors": [
+              "Annabel Ma",
+              "Boyuan Wang",
+              "Bingyao Yu",
+              "Chaojun Ni",
+              "Fengnian Zhang",
+              "Guan Huang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "a677dd9cf8e6",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "V2P-Manip: Learning Dexterous Manipulation from Monocular Human Videos",
+            "url": "https://arxiv.org/abs/2606.16436v1",
+            "source": "arxiv",
+            "snippet": "Achieving autonomous robotic dexterous manipulation requires precise, human-like action sequences at scale. As a scalable supplement to costly teleoperation data, extracting trajectories with both visual fidelity and physical plausibility from monocular videos represents a promis",
+            "published": "2026-06-15",
+            "authors": [
+              "Kaihan Chen",
+              "Yanming Shao",
+              "Haifeng Ji",
+              "Xiaokang Yang",
+              "Yao Mu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b71d5b21b46f",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "DexMV: Imitation Learning for Dexterous Manipulation from Human Videos",
+            "url": "https://doi.org/10.48550/arxiv.2108.05877",
+            "source": "openalex",
+            "snippet": "While significant progress has been made on understanding hand-object interactions in computer vision, it is still very challenging for robots to perform complex dexterous manipulation. In this paper, we propose a new platform and pipeline DexMV (Dexterous Manipulation from Video",
+            "published": "2021",
+            "authors": [
+              "Yuzhe Qin",
+              "Yueh-Hua Wu",
+              "Shaowei Liu",
+              "Hanwen Jiang",
+              "Ruihan Yang",
+              "Yang Fu"
+            ],
+            "extra": {
+              "cited_by": 73,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "92dd0a7fd27a",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "DexMV: Imitation Learning for Dexterous Manipulation from Human Videos",
+            "url": "https://arxiv.org/abs/2108.05877v5",
+            "source": "arxiv",
+            "snippet": "While significant progress has been made on understanding hand-object interactions in computer vision, it is still very challenging for robots to perform complex dexterous manipulation. In this paper, we propose a new platform and pipeline DexMV (Dexterous Manipulation from Video",
+            "published": "2021-08-12",
+            "authors": [
+              "Yuzhe Qin",
+              "Yueh-Hua Wu",
+              "Shaowei Liu",
+              "Hanwen Jiang",
+              "Ruihan Yang",
+              "Yang Fu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "5df488862063",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "DexMan: Learning Bimanual Dexterous Manipulation from Human and Generated Videos",
+            "url": "https://arxiv.org/abs/2510.08475v1",
+            "source": "arxiv",
+            "snippet": "We present DexMan, an automated framework that converts human visual demonstrations into bimanual dexterous manipulation skills for humanoid robots in simulation. Operating directly on third-person videos of humans manipulating rigid objects, DexMan eliminates the need for camera",
+            "published": "2025-10-09",
+            "authors": [
+              "Jhen Hsieh",
+              "Kuan-Hsun Tu",
+              "Kuo-Han Hung",
+              "Tsung-Wei Ke"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "3506ca9caee8",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Dex-X: Learning Visual-Tactile Dexterous Manipulation From Human Videos with Simulated Interaction",
+            "url": "https://arxiv.org/abs/2609.07747v3",
+            "source": "arxiv",
+            "snippet": "Human videos are an abundant source of dexterous manipulation behaviors, but they lack tactile information that is crucial for contact-rich interaction. This raises a fundamental question: can robots learn deployable visual-tactile dexterous manipulation policies from human video",
+            "published": "2026-09-07",
+            "authors": [
+              "Ruoqu Chen",
+              "Feixiang Ruan",
+              "Liu Cao",
+              "Zihao Wang",
+              "Botian Xu",
+              "Shiqin Tong"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b1071ec62ee0",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "DexImit: Learning Bimanual Dexterous Manipulation from Monocular Human Videos",
+            "url": "https://doi.org/10.15607/rss.2026.xxii.003",
+            "source": "openalex",
+            "snippet": "Data scarcity fundamentally limits the generalization of bimanual dexterous manipulation, as real-world data collection for dexterous hands is expensive and labor-intensive. Human manipulation videos, as a direct carrier of manipulation knowledge, offer significant potential for ",
+            "published": "2026",
+            "authors": [
+              "Juncheng Mu",
+              "Sizhe Yang",
+              "Yiming Bao",
+              "Hojin Bae",
+              "Tianming Wei",
+              "Linning Xu"
+            ],
+            "extra": {
+              "cited_by": 37,
+              "venue": "Robotics: Science and Systems",
+              "license": "CC0 metadata"
+            },
+            "id": "5204a7abc4d7",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "DexImit: Learning Bimanual Dexterous Manipulation from Monocular Human Videos",
+            "url": "https://arxiv.org/abs/2602.10105v1",
+            "source": "arxiv",
+            "snippet": "Data scarcity fundamentally limits the generalization of bimanual dexterous manipulation, as real-world data collection for dexterous hands is expensive and labor-intensive. Human manipulation videos, as a direct carrier of manipulation knowledge, offer significant potential for ",
+            "published": "2026-02-10",
+            "authors": [
+              "Juncheng Mu",
+              "Sizhe Yang",
+              "Yiming Bao",
+              "Hojin Bae",
+              "Tianming Wei",
+              "Linning Xu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "c463b9d138bd",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.6303518850000103,
+          "search": 0.5164029549999896,
+          "rank": 0.8284823390000042,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.9753189519999808,
+          "total": 3.678573290999992
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Materia-UI: A Final Fantasy VII UI component library",
+      "points": 625,
+      "comments": 127,
+      "link": "https://www.materia-ui.com/",
+      "discussion": "https://news.ycombinator.com/item?id=50795676",
+      "question": "Materia-UI: A Final Fantasy VII UI component library — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "▲ 625 points on Hacker News · 127 comments",
+      "result": {
+        "question": "Materia-UI: A Final Fantasy VII UI component library — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Materia-UI Final Fantasy VII component library",
+          "Materia-UI purpose and significance"
+        ],
+        "answer": "Materia-UI is an open-source UI component library inspired by the visual style of Final Fantasy VII [1]. It was shared on Hacker News on 2026-12-07 and has garnered 625 points and 127 comments, indicating significant community interest. The project matters because it bridges classic gaming aesthetics with modern web development, offering pre-built components that help developers create interfaces evoking the iconic look of the 1997 RPG. This kind of themed UI library showcases how nostalgic design elements can be repurposed for contemporary applications, appealing to both retro gaming fans and designers seeking distinctive visual styles. The high engagement on Hacker News suggests it has found a niche audience interested in creative, genre-specific UI toolkits.",
+        "followups": [
+          "Where can I find Materia-UI?",
+          "What are some example components?",
+          "Is it actively maintained?"
+        ],
+        "sources": [
+          {
+            "title": "Materia-UI: A Final Fantasy VII UI component library",
+            "url": "https://www.materia-ui.com/",
+            "source": "hackernews",
+            "snippet": "Materia-UI: A Final Fantasy VII UI component library",
+            "published": "2026-12-07",
+            "authors": [
+              "harmoni-pet"
+            ],
+            "extra": {
+              "points": 625,
+              "comments": 127,
+              "discussion": "https://news.ycombinator.com/item?id=50795676"
+            },
+            "id": "b8cf42f2cd08",
+            "domain": "materia-ui.com",
+            "n": 1
+          },
+          {
+            "title": "Music in schools",
+            "url": "http://hdl.handle.net/11427/23485",
+            "source": "openalex",
+            "snippet": "Music in schools",
+            "published": "1938",
+            "authors": [
+              "Oscar D Wollheim"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Open University of Cape Town (University of Cape Town)",
+              "license": "CC0 metadata"
+            },
+            "id": "38bc135f8351",
+            "domain": "hdl.handle.net",
+            "n": 2
+          },
+          {
+            "title": "Nature of Historical Thinking and Aitihya: Problems of Significance",
+            "url": "http://journal.iias.ac.in/ojs/index.php/shss/article/view/713",
+            "source": "openalex",
+            "snippet": "Nature of Historical Thinking and Aitihya: Problems of Significance",
+            "published": "2020",
+            "authors": [
+              "N Saratchandra Singh"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Studies in Humanities and Social Sciences (SH&SS)",
+              "license": "CC0 metadata"
+            },
+            "id": "f43b764e55bc",
+            "domain": "journal.iias.ac.in",
+            "n": 3
+          },
+          {
+            "title": "Chemistry of Tropical Root Crops: Significance for Nutrition and Agriculture in the Pacific",
+            "url": "https://doi.org/10.22004/ag.econ.118050",
+            "source": "openalex",
+            "snippet": "Chemistry of Tropical Root Crops: Significance for Nutrition and Agriculture in the Pacific",
+            "published": "1988",
+            "authors": [
+              "Jane Bradbury",
+              "Warren D. Holloway"
+            ],
+            "extra": {
+              "cited_by": 337,
+              "venue": "RePEc: Research Papers in Economics",
+              "license": "CC0 metadata"
+            },
+            "id": "f6440e1d9ea8",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "A group analysis evaluation of the class Arachnida in terms of known materia medica",
+            "url": "https://doi.org/10.51415/10321/575",
+            "source": "openalex",
+            "snippet": "Two centuries ago it was possible to practice with only 100 remedies. Today with the constantly expanding materia medica, complexity itself tempts the homeopath to remain inside this range of remedies. It is due to the pioneering work of authors like Scholten (1993) and Sankaran ",
+            "published": "2010",
+            "authors": [
+              "Marion Weston"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "DUT Open Scholar (Durban University of Technology)",
+              "license": "CC0 metadata"
+            },
+            "id": "af385509565c",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Juego serio para estimulación física y cognitiva",
+            "url": "http://uvadoc.uva.es/handle/10324/15145",
+            "source": "openalex",
+            "snippet": "El Trabajo Fin de Grado desarrollado consiste en la realización de un módulo de evaluación dentro de un sistema enfocado como videojuego que pretende servir como complemento en la rehabilitación de personas con problemas de movilidad tras haber sufrido un ictus y a su vez, como a",
+            "published": "2015",
+            "authors": [
+              "Fernández San Román",
+              "María Victorina"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "UVaDOC UVaDOC University of Valladolid Documentary Repository (University of Valladolid)",
+              "license": "CC0 metadata"
+            },
+            "id": "1f2d5e4888f0",
+            "domain": "uvadoc.uva.es",
+            "n": 6
+          },
+          {
+            "title": "Some Plague Tractates (Fourteenth and Fifteenth Centuries)",
+            "url": "https://doi.org/10.1177/003591571600901618",
+            "source": "openalex",
+            "snippet": "Lost Tractates of John of Burgundy, before 1365 ...",
+            "published": "1916",
+            "authors": [
+              "Dorothea Waley Singer"
+            ],
+            "extra": {
+              "cited_by": 35,
+              "venue": "Proceedings of the Royal Society of Medicine",
+              "license": "CC0 metadata"
+            },
+            "id": "a3f2402feb60",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Why architects wear black and other grotesque and sublime mysteries : being a demonstration of eros & melancholy in the hermetical art of architecture with reference to the Hypnerotomachia Poliphili of Colonna wherein he showeth, that all things human are but a dream ; in the representation whereof are many things figured salutary and worthy in remembrance",
+            "url": "https://doi.org/10.82308/3015",
+            "source": "openalex",
+            "snippet": "A study of the symbolism of love and melancholy in the Hypnerotomachia Poliphili, an architectural treatise of the Italian Renaissance written as a dream, in which an alchemical narrative structures the shaping of an adept through the education of his cognitive faculties. This au",
+            "published": "1996",
+            "authors": [
+              "Tracey Eve Winton"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "d05dfab28046",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4116544329999954,
+          "search": 0.48250591600000803,
+          "rank": 2.46123622799999,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.3554597159999844,
+          "total": 5.570867067999984
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.2,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+      "points": 422,
+      "comments": 147,
+      "link": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+      "discussion": "https://news.ycombinator.com/item?id=50793627",
+      "question": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "▲ 422 points on Hacker News · 147 comments",
+      "result": {
+        "question": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "LoRa for off-grid alpine hut",
+          "LoRa technology benefits",
+          "off-grid communication solutions"
+        ],
+        "answer": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut describes a practical off-grid communication setup using LoRa technology to maintain connectivity in remote alpine environments without internet or cellular infrastructure [3]. It matters because it demonstrates how low-power, long-range radio can enable reliable communication in areas where traditional networks are unavailable, supporting safety and coordination for outdoor activities or emergency scenarios [3].\n\nKey points from the search results:\n\n- LoRa enables long-distance, off-grid communication without internet [1][3][4]\n- The technology supports peer-to-peer messaging and can form mesh networks to extend coverage [3][5]\n- LoRa-based devices are energy-efficient and can operate on minimal power, including solar charging [3][6]\n- Communication ranges demonstrated: 600 meters beyond Line-of-Sight in one study [3], up to 1.2 km with 92% Packet Delivery Ratio in urban field experiments [6][7][8]\n- LoRa nodes can form networks covering significant areas; one experiment showed 6 nodes covering 1.5 ha in a built environment [4]\n- Applications include disaster management, rural development, outdoor activities, and emergency communication [3][6][5]\n- The technology is license-free and designed for ISM radio bands, making it accessible for civilian use [5]\n- Mesh networking capability allows devices to rebroadcast messages, extending communication reach [5][6]\n\nThe system's value lies in its ability to provide critical connectivity in off-grid situations, from alpine huts to disaster zones, without relying on existing infrastructure [3].",
+        "followups": [
+          "How is LoRa used in the hut?",
+          "What are the benefits of LoRa?",
+          "Can this connect to other devices?"
+        ],
+        "sources": [
+          {
+            "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+            "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+            "source": "hackernews",
+            "snippet": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+            "published": "2026-12-07",
+            "authors": [
+              "quintussss"
+            ],
+            "extra": {
+              "points": 422,
+              "comments": 147,
+              "discussion": "https://news.ycombinator.com/item?id=50793627"
+            },
+            "id": "5c1eb4c95579",
+            "domain": "jakobmaier.at",
+            "n": 1
+          },
+          {
+            "title": "An off-grid communication solution capable of long distance transmission (10KM)",
+            "url": "https://hackaday.io/project/183966-off-grid-lora-communicator",
+            "source": "hackernews",
+            "snippet": "An off-grid communication solution capable of long distance transmission (10KM)",
+            "published": "2022-03-03",
+            "authors": [
+              "NotAWorkNick"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=30542331"
+            },
+            "id": "30a37314f801",
+            "domain": "hackaday.io",
+            "n": 2
+          },
+          {
+            "title": "LoRa-based Messaging Device for Remote Off-Grid Communication",
+            "url": "https://doi.org/10.1109/iciss63372.2025.11076414",
+            "source": "openalex",
+            "snippet": "This article presents the development of a LoRa-based Free Messaging Device designed to provide reliable, long-range communication in remote and off-grid areas without reliance on traditional cellular networks or internet connectivity. By leveraging LoRa (Long Range) technology, ",
+            "published": "2025",
+            "authors": [
+              "R. Naveen Kumar",
+              "M. Alex Benny",
+              "S Ajay",
+              "Jesswin Anto J",
+              "Abhishekh R. V"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "International Conference on Intelligent Sustainable Systems (ICISS)",
+              "license": "CC0 metadata"
+            },
+            "id": "21d3097ed00d",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "LoRa for the Internet of Things",
+            "url": "https://eprints.lancs.ac.uk/id/eprint/77615/1/MadCom2016_LoRa_MAC.pdf",
+            "source": "openalex",
+            "snippet": "New transceiver technologies have emerged which enable power efficient communication over very long distances. Examples of such Low-Power Wide-Area Network (LPWAN)technologies are LoRa, Sigfox and Weightless. A typicalapplication scenario for these technologies is city wide meter",
+            "published": "2016",
+            "authors": [
+              "Martin C. Bor",
+              "John Edward Vidler",
+              "Utz Roedig"
+            ],
+            "extra": {
+              "cited_by": 531,
+              "venue": "Lancaster EPrints (Lancaster University)",
+              "license": "CC0 metadata"
+            },
+            "id": "35b35666c463",
+            "domain": "eprints.lancs.ac.uk",
+            "n": 4
+          },
+          {
+            "title": "Meshtastic",
+            "url": "https://en.wikipedia.org/wiki/Meshtastic",
+            "source": "wikipedia",
+            "snippet": "Meshtastic is a LoRa-based mesh networking protocol and software platform. The main goal of the project is enabling low-power, long-range communication over ISM radio bands. It transmits at power levels which do not require a license to use. It is designed around exchanging text ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-02T23:45:14Z",
+              "wikidata": "Q115244018"
+            },
+            "id": "27230124f5d8",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Bridging Technical Capability and User Accessibility: Off-grid Civilian Emergency Communication",
+            "url": "https://doi.org/10.1145/3770501.3770505",
+            "source": "openalex",
+            "snippet": "During large-scale crises disrupting cellular and Internet infrastructure, civilians lack reliable methods for communication, aid coordination, and access to trustworthy information. This paper presents a unified emergency communication system integrating a low-power, long-range ",
+            "published": "2025",
+            "authors": [
+              "Karim Khamaisi",
+              "Oliver Kamer",
+              "Bruno Rodrigues",
+              "Jan von der Assen",
+              "Burkhard Stiller"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": "International Conference on the Internet of Things (IoT)",
+              "license": "CC0 metadata"
+            },
+            "id": "401bc81d7c88",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Bridging Technical Capability and User Accessibility: Off-grid Civilian Emergency Communication",
+            "url": "https://doi.org/10.5167/uzh-291915",
+            "source": "openalex",
+            "snippet": "During large-scale crises disrupting cellular and Internet infrastructure, civilians lack reliable methods for communication, aid coordination, and access to trustworthy information. This paper presents a unified emergency communication system integrating a low-power, long-range ",
+            "published": "2025",
+            "authors": [
+              "Karim Khamaisi",
+              "Oliver Kamer",
+              "Bruno Rodrigues",
+              "Jan von der Assen",
+              "Burkhard Stiller"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "Zurich Open Repository and Archive (University of Zurich)",
+              "license": "CC0 metadata"
+            },
+            "id": "25c4b7266f2a",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Bridging Technical Capability and User Accessibility: Off-grid Civilian Emergency Communication",
+            "url": "https://arxiv.org/abs/2509.22568v2",
+            "source": "arxiv",
+            "snippet": "During large-scale crises disrupting cellular and Internet infrastructure, civilians lack reliable methods for communication, aid coordination, and access to trustworthy information. This paper presents a unified emergency communication system integrating a low-power, long-range ",
+            "published": "2025-09-26",
+            "authors": [
+              "Karim Khamaisi",
+              "Oliver Kamer",
+              "Bruno Rodrigues",
+              "Jan von der Assen",
+              "Burkhard Stiller"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "0bcf3572b892",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.47848911299999486,
+          "search": 0.737803241999984,
+          "rank": 3.7262168320000058,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.942627608000009,
+          "total": 8.807071266999998
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 12,
+        "citation_coverage": 0.9166666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
@@ -1056,7 +1223,7 @@
       "link": "https://en.wikipedia.org/wiki/Jo_Bachay_Hain_Sang_Samait_Lo",
       "question": "Who or what is Jo Bachay Hain Sang Samait Lo, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "bigtech",
+      "category": "gadgets",
       "category_by": "nvidia",
       "signal": "👁 57,517 Wikipedia views yesterday",
       "result": {
@@ -1067,11 +1234,11 @@
           "Jo Bachay Hain Sang Samait Lo meaning",
           "Jo Bachay Hain Sang Samait Lo key facts"
         ],
-        "answer": "Based on the provided search results, there is no information about a work titled \"Jo Bachay Hain Sang Samait Lo.\" The results only contain details about Pakistani actors Fawad Khan [1] and Hamza Ali Abbasi [2], including their filmographies and awards. No plot summaries, production details, or key facts about \"Jo Bachay Hain Sang Samait Lo\" appear in the given text.",
+        "answer": "Jo Bachay Hain Sang Samait Lo! (JBHS) is a 2024 Pakistani adventure drama film directed by Shoaib Mansoor and produced by Hum Films. It is based on the 2018 novel of the same name by Farhat Ishtiaq [1].\n\nKey facts:\n- **Release**: Premiered in Pakistan on 25 December 2024 [1].\n- **Cast**: Features Hamza Ali Abbasi as Sikandar, Fawad Afzal Khan as Qasim, and Mahira Khan as Ainy [1][2].\n- **Plot**: A coming-of-age adventure following four friends—Qasim, Ainy, Sikandar, and Maryam—as they search for a lost treasure connected to their families' histories [1].\n- **Production**: Shot extensively in northern Pakistan, including Hunza and Kaghan Valley, marking one of the most ambitious local productions in recent years [1].\n- **Box office**: Became the highest-grossing Pakistani film of 2024 and the highest-grossing Urdu-language film to date [1].\n\nCast details:\n- **Hamza Ali Abbasi** (born 23 June 1986) plays Sikandar [2].\n- **Fawad Afzal Khan** (born 29 November 1981) plays Qasim [1].\n- **Mahira Khan** plays Ainy [1].",
         "followups": [
-          "Is the title spelled differently?",
-          "Where can I find more info?",
-          "Are Fawad Khan/Hamza Abbasi related?"
+          "Who directed this film?",
+          "When was it released?",
+          "Who are the main actors?"
         ],
         "sources": [
           {
@@ -1111,22 +1278,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4983096980000141,
-          "search": 0.3069781629999966,
-          "rank": 0.5037838599999986,
+          "plan": 0.4986334139999826,
+          "search": 0.23977471899999614,
+          "rank": 0.8753074060000188,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.3090856709999912,
-          "total": 2.7147838980000074
+          "retrieve": 1.6137322810000114,
+          "total": 4.125905157000005
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
-        "citation_coverage": 0.5,
+        "sentences": 11,
+        "citation_coverage": 0.8181818181818182,
         "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "faithfulness": 0.4444444444444444
       }
     },
     {
@@ -1137,7 +1304,7 @@
       "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
       "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "bigtech",
+      "category": "gadgets",
       "category_by": "nvidia",
       "signal": "👁 56,109 Wikipedia views yesterday",
       "result": {
@@ -1148,11 +1315,11 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth entry overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide criminal conspiracy [1]. The game features an open world including Vice City, a Miami-inspired location, and parodies Floridian and 2020s American culture [1]. Lucia is the first non-optional playable female protagonist in the series, designed as an independent, stoic character who mirrors the depth of Niko Bellic and Arthur Morgan [4][5]. The narrative dynamic contrasts the two protagonists: Jason wishes to reduce criminal engagement while Lucia pursues larger goals [4]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, featuring 27 minutes of gameplay footage [2]. The series was created by Scottish programmers David Jones and Mike Dailly at DMA Design, now Rockstar North [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), the narrative follows criminal couple Jason Duval and Lucia Caminos as they navigate a life of crime and uncover a state-wide conspiracy after a botched score [1]. Key facts include its dual-protagonist structure, with Lucia being the first non-optional female protagonist in the series [4], and its promotional trailer \"An Extended Look\" premiering on Netflix and YouTube in August 2026 [2]. The game's world parodies Floridian and 2020s American culture, and its protagonists' dynamic is inspired by Bonnie and Clyde [1].",
         "followups": [
-          "When is GTA VI releasing?",
-          "Where is Leonida located?",
-          "Who are the protagonists?"
+          "When is it expected to release?",
+          "Where is Leonida based?",
+          "Who are the main characters?"
         ],
         "sources": [
           {
@@ -1165,7 +1332,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-07T00:01:24Z",
+              "edited": "2026-12-07T16:15:04Z",
               "wikidata": "Q23648408"
             },
             "id": "e02dca2e6f61",
@@ -1199,7 +1366,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-05T08:16:16Z",
+              "edited": "2026-12-07T14:36:26Z",
               "wikidata": "Q132730"
             },
             "id": "d56b41b53500",
@@ -1216,7 +1383,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-06T12:30:37Z",
+              "edited": "2026-12-07T07:09:43Z",
               "wikidata": "Q119133151"
             },
             "id": "c18959d481d1",
@@ -1294,228 +1461,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.42378660200000695,
-          "search": 0.38391862200001015,
-          "rank": 0.7459577559999957,
+          "plan": 0.4188134719999823,
+          "search": 0.2821257760000151,
+          "rank": 0.6768918530000008,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.5536968290000175,
-          "total": 4.332782538000004
+          "retrieve": 1.3778732499999933,
+          "total": 3.387340953000006
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
+        "sentences": 4,
         "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Making open-source models reliable research assistants for mathematicians",
-      "points": 754,
-      "comments": 280,
-      "link": "https://hy.tencent.ai/research/hymath?langVersion=en",
-      "discussion": "https://news.ycombinator.com/item?id=50784883",
-      "question": "Making open-source models reliable research assistants for mathematicians — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "opensource",
-      "category_by": "nvidia",
-      "signal": "▲ 754 points on Hacker News · 280 comments",
-      "result": {
-        "question": "Making open-source models reliable research assistants for mathematicians — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "open-source models for mathematicians",
-          "reliable research assistants for math",
-          "importance of math AI models"
-        ],
-        "answer": "Making open-source models reliable research assistants for mathematicians refers to efforts to develop open-source large language models that can assist mathematicians with tasks like theorem proving, problem-solving, and mathematical reasoning. This matters because while LLMs show promise in mathematics, most cutting-edge progress has become closed-source due to lack of access to training data, limiting researchers' ability to understand and replicate advances [3]. Open-source models democratize access and enable broader scientific participation.\n\nKey developments include:\n\n- **OpenMathInstruct-2** ([3]) is a dataset of 14M question-solution pairs (≈600K unique questions), nearly eight times larger than previous open-source math reasoning datasets. Finetuning Llama-3.1-8B-Base on this dataset outperforms Llama3.1-8B-Instruct on MATH by an absolute 15.9% (51.9% → 67.8%) [3].\n\n- **MAmmoTH series** ([4]) substantially outperforms existing open-source models on nine mathematical reasoning datasets, with average accuracy gains of 16–32%. The MAmmoTH-7B model reaches 33% on MATH, exceeding the best open-source 7B model (WizardMath) by 23%, and MAmmoTH-34B achieves 44% accuracy, surpassing GPT-4's CoT result [4].\n\n- **Communicative nature of math** ([5]) highlights that math data reflects not just idealized entities but rich communicative intentions; models interpret the equals sign in a humanlike way and prefer proofs ordered naturally, even when other orders are logically equivalent.\n\n- **Agent Laboratory** ([8]) introduces an autonomous LLM-based framework that completes the entire research process—literature review, experimentation, and report writing—reducing research expenses by 84% and enabling researchers to focus on creative ideation.\n\nThese advances collectively aim to make open-source AI reliable assistants for mathematical research, addressing historical barriers of data access and model opacity.",
-        "followups": [
-          "What are the main challenges?",
-          "Which models are best for this?",
-          "Where can I find OpenMathInstruct-2?"
-        ],
-        "sources": [
-          {
-            "title": "Making open-source models reliable research assistants for mathematicians",
-            "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
-            "source": "hackernews",
-            "snippet": "Making open-source models reliable research assistants for mathematicians",
-            "published": "2026-12-06",
-            "authors": [
-              "iamjs"
-            ],
-            "extra": {
-              "points": 755,
-              "comments": 281,
-              "discussion": "https://news.ycombinator.com/item?id=50784883"
-            },
-            "id": "f2d94beae2b6",
-            "domain": "hy.tencent.ai",
-            "n": 1
-          },
-          {
-            "title": "Large Language Models for Mathematicians",
-            "url": "https://doi.org/10.48550/arxiv.2312.04556",
-            "source": "openalex",
-            "snippet": "Large language models (LLMs) such as ChatGPT have received immense interest for their general-purpose language understanding and, in particular, their ability to generate high-quality text or computer code. For many professions, LLMs represent an invaluable tool that can speed up",
-            "published": "2023",
-            "authors": [
-              "Simon Frieder",
-              "Julius Berner",
-              "Philipp Petersen",
-              "Thomas Lukasiewicz"
-            ],
-            "extra": {
-              "cited_by": 31,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "946a0e7b490f",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "OpenMathInstruct-2: Accelerating AI for Math with Massive Open-Source Instruction Data",
-            "url": "https://doi.org/10.48550/arxiv.2410.01560",
-            "source": "openalex",
-            "snippet": "Mathematical reasoning continues to be a critical challenge in large language model (LLM) development with significant interest. However, most of the cutting-edge progress in mathematical reasoning with LLMs has become \\emph{closed-source} due to lack of access to training data. ",
-            "published": "2025",
-            "authors": [
-              "Shubham Toshniwal",
-              "Wei Feng Du",
-              "Ivan Moshkov",
-              "Branislav Kisačanin",
-              "Alexan Ayrapetyan",
-              "Igor Gitman"
-            ],
-            "extra": {
-              "cited_by": 263,
-              "venue": "International Conference on Learning Representations",
-              "license": "CC0 metadata"
-            },
-            "id": "e8b0cf53ba50",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "MAmmoTH: Building Math Generalist Models through Hybrid Instruction Tuning",
-            "url": "https://arxiv.org/abs/2309.05653v3",
-            "source": "arxiv",
-            "snippet": "We introduce MAmmoTH, a series of open-source large language models (LLMs) specifically tailored for general math problem-solving. The MAmmoTH models are trained on MathInstruct, our meticulously curated instruction tuning dataset. MathInstruct is compiled from 13 math datasets w",
-            "published": "2023-09-11",
-            "authors": [
-              "Xiang Yue",
-              "Xingwei Qu",
-              "Ge Zhang",
-              "Yao Fu",
-              "Wenhao Huang",
-              "Huan Sun"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "790a7ee9471b",
-            "domain": "arxiv.org",
-            "n": 4
-          },
-          {
-            "title": "Models Can and Should Embrace the Communicative Nature of Human-Generated Math",
-            "url": "https://arxiv.org/abs/2409.17005v2",
-            "source": "arxiv",
-            "snippet": "Math is constructed by people for people: just as natural language corpora reflect not just propositions but the communicative goals of language users, the math data that models are trained on reflects not just idealized mathematical entities but rich communicative intentions. Wh",
-            "published": "2024-09-25",
-            "authors": [
-              "Sasha Boguraev",
-              "Ben Lipkin",
-              "Leonie Weissweiler",
-              "Kyle Mahowald"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "ce25c79ddd3a",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "Mathematics and artificial intelligence",
-            "url": "https://en.wikipedia.org/wiki/Mathematics_and_artificial_intelligence",
-            "source": "wikipedia",
-            "snippet": "Mathematics and artificial intelligence (AI) have been interrelated since the initial development of AI. On one hand, mathematics plays a key role in AI. For example, many AI algorithms use methods relying on optimization, statistics and linear algebra. On the other hand, researc",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-01T15:59:22Z",
-              "wikidata": "Q141306134"
-            },
-            "id": "4687c0c25b87",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "List of open-source software for mathematics",
-            "url": "https://en.wikipedia.org/wiki/List_of_open-source_software_for_mathematics",
-            "source": "wikipedia",
-            "snippet": "This is a list of open-source software to be used for high-order mathematical calculations. This software has played an important role in the field of mathematics. Open-source software in mathematics has become pivotal in education because of the high cost of textbooks.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-04T17:46:58Z",
-              "wikidata": "Q17004070"
-            },
-            "id": "7d8836b2810b",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Agent Laboratory: Using LLM Agents as Research Assistants",
-            "url": "https://doi.org/10.48550/arxiv.2501.04227",
-            "source": "openalex",
-            "snippet": "Historically, scientific discovery has been a lengthy and costly process, demanding substantial time and resources from initial conception to final results. To accelerate scientific discovery, reduce research costs, and improve research quality, we introduce Agent Laboratory, an ",
-            "published": "2025",
-            "authors": [
-              "Samuel Schmidgall",
-              "Yusheng Su",
-              "Ze Wang",
-              "Ximeng Sun",
-              "Jialian Wu",
-              "Xiaodong Yu"
-            ],
-            "extra": {
-              "cited_by": 472,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "4d0d25ccdb90",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.4768078709999912,
-          "search": 2.767854146000005,
-          "rank": 1.7983488109999968,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 5.043119458999996,
-          "total": 8.511728771999998
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.7,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1524,7 +1483,7 @@
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
-      "stars": 5836,
+      "stars": 8867,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
@@ -1532,46 +1491,23 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "★ 5,836 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 8,867 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "larp open-source project",
-          "larp CNF Build D3D12 compatibility layer",
-          "why is larp getting attention"
+          "larp CNF Build GPL-3.0",
+          "Xbox Series Windows D3D12 compatibility layer"
         ],
-        "answer": "The new open-source project named \"larp\" (CNF Build) is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer that has recently gained attention due to its source code commit 1c2a608. This project enables running Xbox Series games on Windows via D3D12, representing a significant development in cross-platform gaming compatibility.\n\nKey points about this project:\n\n- It's an open-source compatibility layer under the GPL-3.0-or-later license\n- Facilitates Xbox Series games running on Windows through D3D12\n- The attention stems from its recent source code commit (1c2a608)\n- Provides CNF (Compute Native Framework) build capabilities\n- Represents ongoing efforts in gaming emulation and compatibility layers\n\nThis project differs from the live action role-playing game context discussed in the search results, as it's a technical software project rather than a gaming format or hobby activity. The \"larp\" naming appears to be coincidental with the live action role-playing acronym, as this project focuses on D3D12 compatibility and Windows gaming rather than role-playing experiences.\n\nThe commitment to open-source licensing (GPL-3.0-or-later) and the technical achievement of enabling cross-platform game execution have likely contributed to the recent attention this project has received in gaming and development communities.",
+        "answer": "The new open-source project named **larp** (CNF Build) is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer that has recently gained attention as a source commit (1c2a608). It provides D3D12 compatibility for Xbox Series games on Windows without including game files, code, or assets. This project is getting attention because it enables running Xbox Series titles on Windows through a D3D12 translation layer, leveraging open-source development under the GPL-3.0-or-later license.",
         "followups": [
           "How does larp achieve D3D12 compatibility?",
           "Where can I find the larp source code?",
-          "What are the technical requirements to use it?"
+          "What are the technical benefits of larp?"
         ],
         "sources": [
-          {
-            "title": "Why Larp? A Synthesis Article on Live Action Roleplay in Relation to HCI Research and Practice",
-            "url": "https://doi.org/10.1145/3689045",
-            "source": "openalex",
-            "snippet": "Live action roleplay (larp) has a wide range of applications and can be relevant in relation to HCI. While there has been research about larp in relation to topics such as embodied interaction, playfulness, and futuring published in HCI venues since the early 2000s, there is not ",
-            "published": "2024",
-            "authors": [
-              "Karin Johansson",
-              "Raquel Robinson",
-              "Jon Back",
-              "Sarah Lynne Bowman",
-              "James Collin Fey",
-              "Elena Márquez Segura"
-            ],
-            "extra": {
-              "cited_by": 30,
-              "venue": "ACM Transactions on Computer-Human Interaction",
-              "license": "CC0 metadata"
-            },
-            "id": "4eedf8e8b200",
-            "domain": "doi.org",
-            "n": 1
-          },
           {
             "title": "Live action role-playing game",
             "url": "https://en.wikipedia.org/wiki/Live_action_role-playing_game",
@@ -1587,7 +1523,7 @@
             },
             "id": "ed26684afa0e",
             "domain": "en.wikipedia.org",
-            "n": 2
+            "n": 1
           },
           {
             "title": "Larp Festivals as Democratic Spaces",
@@ -1610,7 +1546,7 @@
             },
             "id": "5e49207a0b5c",
             "domain": "doi.org",
-            "n": 3
+            "n": 2
           },
           {
             "title": "History of live action role-playing games",
@@ -1627,7 +1563,7 @@
             },
             "id": "001c3c5881c7",
             "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 3
           },
           {
             "title": "Larp & Narrative",
@@ -1645,6 +1581,23 @@
             },
             "id": "b3531b9938d9",
             "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Direct3D",
+            "url": "https://en.wikipedia.org/wiki/Direct3D",
+            "source": "wikipedia",
+            "snippet": "Direct3D is a graphics application programming interface (API) for Microsoft Windows. Part of DirectX, Direct3D is used to render three-dimensional graphics in applications where performance is important, such as games. Direct3D uses hardware acceleration if available on the grap",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-28T17:12:20Z",
+              "wikidata": "Q939208"
+            },
+            "id": "d9c849068532",
+            "domain": "en.wikipedia.org",
             "n": 5
           },
           {
@@ -1666,24 +1619,6 @@
             "n": 6
           },
           {
-            "title": "Larp Safety Design Fundamentals",
-            "url": "https://doi.org/10.14989/jarps_1_03e",
-            "source": "openalex",
-            "snippet": "In this invited paper, leading experience designer Johanna Koljonen outlines basic considerations for larp safety design with a focus on opt-in/opt-out principles. She describes the history and application of three particular safety and calibration mechanics - the OK check-in, th",
-            "published": "2020",
-            "authors": [
-              "Johanna Koljonen"
-            ],
-            "extra": {
-              "cited_by": 16,
-              "venue": "Institutional Repositories DataBase (IRDB)",
-              "license": "CC0 metadata"
-            },
-            "id": "339af378f8ab",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
             "title": "Markers of Subjective Perception in Larp",
             "url": "https://doi.org/10.26503/dl.v2018i1.944",
             "source": "openalex",
@@ -1699,24 +1634,42 @@
             },
             "id": "029a6ddde9e3",
             "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Climate Larps: Environmental Design in Nordic Larp",
+            "url": "https://doi.org/10.5070/v7.980x80",
+            "source": "openalex",
+            "snippet": "This essay close reads three sets of environmental or climate larps: first, there are those that simulate political or diplomatic summits: Pig Grove, Tree of Life, Fortitude, Forecasters, Baltic Warriors; second are larps as pseudo-fictional workshops: Cyborg Gaia Allies, A Cerem",
+            "published": "2023",
+            "authors": [
+              "Laura op de Beke"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "Analog Game Studies",
+              "license": "CC0 metadata"
+            },
+            "id": "d90d22946b3f",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.6097698290000011,
-          "search": 1.346256033000003,
-          "rank": 1.5237147849999957,
+          "plan": 0.569092798000014,
+          "search": 1.8796136209999759,
+          "rank": 0.546500898000005,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.479804212000005,
-          "total": 6.451027403000012
+          "retrieve": 2.9952592239999944,
+          "total": 4.738990105999989
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
+        "sentences": 3,
         "citation_coverage": 0.0,
         "citation_validity": null,
         "faithfulness": null
