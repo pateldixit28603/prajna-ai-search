@@ -12,6 +12,8 @@ const FILLERS: Record<string, string[]> = {
   en: ["Let me look that up.", "Okay, give me a second.", "Good question. Let me check.", "Hmm, let me find that for you.", "Sure, one moment."],
   hi: ["अच्छा सवाल है, एक पल।", "ज़रा एक सेकंड।", "ठीक है, अभी देखते हैं।"],
 };
+// Obvious small talk gets an instant friendly reply from the server, so no "let me look that up" first.
+const SMALL_TALK = /^\s*(hi+|hello+|hey+|yo|namaste|good (morning|afternoon|evening|night)|how are (you|u)( doing)?( today)?|how'?s it going|what'?s up|sup|(aap |tum )?(kaise|kaisi|kese) (ho|hai|hain)|kya haal( hai)?|thanks?( you)?( so much)?|thank u|shukriya|dhanyavad|bye|good ?bye|who are you|what'?s your name|(tum|aap) kaun ho|what can you do|are you (there|a robot|human)|can you hear me|ok(ay)?|cool|nice|tell me a joke)( prajna| bhai| there)?[\s!?.,]*$/i;
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 const VOICES: { id: VoiceStyle; name: string; label: string; hello: string }[] = [
   { id: "female", name: "Aria", label: "Female", hello: "Hi, I'm Aria. Ask me anything." },
@@ -51,7 +53,7 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
     setLines((ls) => [...ls.slice(-6), { who: "you", text: q }]);
     setPhase("thinking");
     const fl = recLang.toLowerCase().startsWith("hi") ? "hi" : "en";
-    const filler = lastVoiceEngine() !== "browser" ? speakAsync(pick(FILLERS[fl]), { lang: fl }) : null;
+    const filler = lastVoiceEngine() !== "browser" && !SMALL_TALK.test(q) ? speakAsync(pick(FILLERS[fl]), { lang: fl }) : null;
     if (filler) stopRef.current = filler.stop;
     const res = await ask(q);
     if (!openRef.current || my !== token.current) return;
@@ -71,6 +73,7 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
         const sp = await getSpoken({ turn_id: res.turnId, thread_id: res.threadId, lang: res.lang });
         text = sp.text;
         if (sp.mode === "nvidia") by = "Reply written by NVIDIA Nemotron Bolt";
+        else if (sp.mode === "chat") by = sp.model ? "Reply by NVIDIA Nemotron" : "Reply by Prajna";
       } catch { /* fall back to the answer itself */ }
     }
     if (!text) text = toSpeech(res.answer).split(/(?<=[.!?।。؟])\s+/).slice(0, 3).join(" ");
@@ -198,7 +201,7 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
                       [{s.n}] {s.domain}
                     </a>
                   ))}
-                  <button onClick={onClose} className="underline underline-offset-2 hover:text-text">Full answer with sources</button>
+                  {!!l.sources?.length && <button onClick={onClose} className="underline underline-offset-2 hover:text-text">Full answer with sources</button>}
                 </p>
               )}
             </div>

@@ -319,6 +319,17 @@ async def main() -> None:
             hi = await v.synthesize("नमस्ते, मैं प्रज्ञा हूँ।", "hi")
         return f"magpie en={len(en) // 1024}KB hi={len(hi) // 1024}KB"
     results.append(await probe("tts:magpie", neural_voice(), timeout=60))
+    # Small talk: "How are you?" must get a friendly reply from Nemotron, not a search
+    from app.chat import chat_reply, route as chat_route
+    async def small_talk():
+        eng = SimpleNamespace(nv=nv, s=settings)
+        if await chat_route(eng, "How are you?") != "chat":
+            raise RuntimeError("not routed to chat")
+        reply, model = await chat_reply(eng, "How are you?")
+        if not model:
+            raise RuntimeError("built-in reply used (Nemotron failed)")
+        return f"{model.split('/')[-1]}: {reply[:80]}"
+    results.append(await probe("chat:smalltalk", small_talk(), timeout=40))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}

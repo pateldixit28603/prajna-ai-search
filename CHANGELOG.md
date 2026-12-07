@@ -2,6 +2,12 @@
 
 All notable changes to Prajna. Daily digest/benchmark commits from `prajna-bot` are not listed here.
 
+## 2026-12-07 (night)
+- **Fix: "How are you?" now gets a real answer.** Small talk used to be sent to the search engine, which found nothing and replied "I couldn't find anything relevant", or stayed silent in Voice mode. Prajna now recognises conversation first: greetings, "How are you?", "What's up?", thanks, goodbyes, compliments, "Who are you?", "What can you do?", "Can you hear me?", "Tell me a joke", in English, Hinglish ("Kaise ho?", "Kya haal hai?", "Tum kaun ho?"), Hindi and the other answer languages. These get a warm, natural reply from **NVIDIA Nemotron**, in the same language and style you used, with no search and no sources, usually in under a second.
+- **Works everywhere.** In Voice mode the reply is spoken in the NVIDIA voice straight away, without the "Let me look that up" lead-in. In Search the small-talk reply appears as a clean answer, without the Sources, Agreement, Freshness and Fact card panels.
+- Other short, personal messages ("I'm so tired", "do you like music?") are checked by one tiny Nemotron Bolt call (3-second limit) that decides between chatting and searching. Normal keyword searches ("Taj Mahal", "CUDA") skip that check, so they are not slowed down. Without NVIDIA, Prajna uses short built-in replies.
+- The daily NVIDIA health check now includes `chat:smalltalk`, and the Live site check asks the live site "How are you?" after every deploy.
+
 ## 2026-12-07 (evening)
 - **Voice mode now sounds like a person, not a robot.** Prajna speaks with **NVIDIA Magpie TTS Multilingual**, a neural voice model hosted on NVIDIA NIM, instead of the browser's built-in voice. Pick **Aria** (female) or **Leo** (male) at the top of Voice mode; each says hello when you choose it. English, Hindi, Chinese, Spanish and Arabic answers use the neural voice. Russian, or any time the NVIDIA voice is unavailable, falls back to the browser's voice automatically.
 - **Talks like a person, too.** The spoken reply is now written as natural conversation by Nemotron Bolt: contractions, short sentences, the direct answer first, no "according to the sources". While Prajna searches, it says a short "Let me look that up" or "Good question. Let me check." in the same voice, like a person would, instead of going silent.

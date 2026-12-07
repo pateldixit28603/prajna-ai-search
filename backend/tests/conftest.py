@@ -16,8 +16,10 @@ from app.sources.base import Document  # noqa: E402
 class FakeSource:
     def __init__(self, name, docs):
         self.name, self.label, self.docs = name, name, docs
+        self.calls = []
 
     async def search(self, query, limit):
+        self.calls.append(query)
         return self.docs[:limit]
 
 
@@ -133,6 +135,12 @@ def nim_transport():
                     rows.append(row)
                 rows.append({"c": 42, "supports": [1]})
                 return httpx.Response(200, json={"choices": [{"message": {"content": "OK " + json.dumps({"claims": rows})}}]})
+            if "Classify the user's message" in sys_prompt:
+                word = "CHAT" if "feeling" in body["messages"][1]["content"] else "SEARCH"
+                return httpx.Response(200, json={"choices": [{"message": {"content": word}}]})
+            if "the person is just\nchatting with you" in sys_prompt:
+                content = '"I\'m doing great, thanks for asking! **What** can I find for you? [1]"'
+                return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
             if "talking with someone out loud" in sys_prompt:
                 content = "Spoken text: Nvidia was **founded** in 1993 [1], by Jensen Huang and two others [2]."
                 return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})

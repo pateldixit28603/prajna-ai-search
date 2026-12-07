@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import os
 import logging
 import time
@@ -32,7 +33,8 @@ from .debate import debate_stream
 from .infographic import infographic as run_infographic
 from .agreement import agreement as run_agreement
 from .freshness import freshness as run_freshness
-from .speak import spoken as run_spoken
+from .speak import clean_spoken, spoken as run_spoken
+from .chat import chat_reply, route as chat_route
 from .tts import MAX_CHARS as TTS_MAX_CHARS, MODEL as TTS_MODEL, VOICES as TTS_VOICES, NeuralVoice, TTSUnavailable
 from .benchmark import BenchmarkService
 from .builder import KINDS as BUILD_KINDS, build_stream
@@ -259,6 +261,22 @@ async def search(req: SearchRequest, request: Request):
         try:
             yield sse({"type": "status", "stage": "planning", "message": "Understanding your question…"})
             yield sse({"type": "lang", "lang": lang, "source": lang_source})
+            # small talk ("How are you?", "Hi", "Thanks", "Kaise ho?") gets a friendly reply, not a search
+            if req.focus != "image" and await chat_route(engine, query) == "chat":
+                yield sse({"type": "queries", "queries": []})
+                yield sse({"type": "sources", "sources": [], "warnings": []})
+                yield sse({"type": "status", "stage": "writing", "message": "Replying…"})
+                reply, model = await chat_reply(engine, query, history, L.normalize(req.lang))
+                for piece in re.findall(r"\S+\s*", reply):
+                    yield sse({"type": "token", "text": piece})
+                yield sse({"type": "followups", "questions": []})
+                if not thread_id:
+                    thread_id = store.create_thread(query, req.focus, lang)
+                meta = {"kind": "chat", "queries": [], "focus": req.focus, "lang": lang, "model": model,
+                        "nvidia": bool(model), "total": time.perf_counter() - t0}
+                turn_id = store.add_turn(thread_id, query, reply, [], [], meta)
+                yield sse({"type": "done", "thread_id": thread_id, "turn_id": turn_id, "meta": meta})
+                return
             res = await engine.retrieve(query, req.focus, history, lang)
             yield sse({"type": "queries", "queries": res.queries})
             yield sse({"type": "status", "stage": "reading",
@@ -503,6 +521,8 @@ async def speak_route(req: SpeakRequest, request: Request):
     cached = (meta.get("spoken_v2") or {}).get(lang)
     if cached:
         return cached | {"cached": True}
+    if meta.get("kind") == "chat":            # small talk is already written to be said out loud
+        return {"text": clean_spoken(turn["answer"]), "mode": "chat", "model": meta.get("model"), "lang": lang, "cached": False}
     answer = (meta.get("translations") or {}).get(lang) if lang != meta.get("lang") else None
     answer = answer or turn["answer"]
     client_ip = request.client.host if request.client else "anon"

@@ -26,7 +26,7 @@ export type Turn = {
   status: string;
   stage: "planning" | "reading" | "writing" | "done" | "error";
   warnings: string[];
-  meta?: { total?: number; ttft?: number; nvidia?: boolean; timings?: Record<string, number>; lang?: string };
+  meta?: { total?: number; ttft?: number; nvidia?: boolean; timings?: Record<string, number>; lang?: string; kind?: string; model?: string | null };
   error?: string;
   /** language the answer was written in (detected from the question, or chosen) */
   lang?: string;
@@ -555,7 +555,7 @@ export async function getFreshness(body: { turn_id: number; thread_id: string; r
   return r.json();
 }
 
-export type Spoken = { text: string; mode: "nvidia" | "extractive" | "empty"; model: string | null; lang: string; cached?: boolean };
+export type Spoken = { text: string; mode: "nvidia" | "extractive" | "empty" | "chat"; model: string | null; lang: string; cached?: boolean };
 
 /** Voice mode: a short, natural spoken version of a saved answer, written by NVIDIA Nemotron Bolt. */
 export async function getSpoken(body: { turn_id: number; thread_id: string; lang?: string | null }): Promise<Spoken> {

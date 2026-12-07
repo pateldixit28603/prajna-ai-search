@@ -117,6 +117,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
   const [copied, setCopied] = useState(false);
   const streaming = live && turn.stage === "writing";
   const done = turn.stage === "done";
+  const chat = turn.meta?.kind === "chat";          // small talk: a friendly reply, nothing to check
   const shown = turn.shownLang ?? turn.lang;
   const text = (shown && shown !== turn.lang && turn.translations?.[shown]) || turn.answer;
   const dir = langDir(shown && turn.translations?.[shown] ? shown : turn.lang);
@@ -145,7 +146,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
       )}
 
       <div className="scroll-thin mt-4 flex items-center gap-3.5 overflow-x-auto border-b border-line text-[13px] sm:gap-5 sm:text-sm">
-        {TABS.map(({ id: t, label, icon: Icon }) => (
+        {TABS.filter((x) => !chat || x.id === "answer").map(({ id: t, label, icon: Icon }) => (
           <button
             key={t}
             onClick={() => setTab(t)}
@@ -218,7 +219,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                 {copied ? <Check size={13} className="text-nv" /> : <Copy size={13} />} {copied ? "Copied" : "Copy"}
               </button>
               {turn.answer && <ListenButton text={text} lang={shown} />}
-              {turn.answer && <InfographicButton turnId={turn.turnId} threadId={threadId} />}
+              {turn.answer && !chat && <InfographicButton turnId={turn.turnId} threadId={threadId} />}
               {turn.answer && <ShareButton turnId={turn.turnId} threadId={threadId} lang={shown} />}
               {turn.meta?.total != null && (
                 <span className="flex items-center gap-1">
@@ -231,9 +232,9 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
             </div>
           )}
 
-          {done && turn.answer && <Freshness turnId={turn.turnId} threadId={threadId} />}
+          {done && turn.answer && !chat && <Freshness turnId={turn.turnId} threadId={threadId} />}
 
-          {done && turn.answer && <FactCard turnId={turn.turnId} threadId={threadId} />}
+          {done && turn.answer && !chat && <FactCard turnId={turn.turnId} threadId={threadId} />}
 
           {done && turn.followups.length > 0 && (
             <div className="mt-7">
