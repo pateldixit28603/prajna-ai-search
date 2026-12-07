@@ -85,15 +85,7 @@ jobs:
                 if head -c 4 /tmp/voice.wav 2>/dev/null | grep -q RIFF; then echo "::notice title=Neural voice::/api/tts OK ($tts)"
                 else echo "::warning title=Neural voice::/api/tts did not return audio ($tts): $(head -c 300 /tmp/voice.wav 2>/dev/null)"; fi
                 # small talk: "How are you?" must get a friendly reply, not a search
-                chat=$(curl -s -m 60 -X POST "$SITE/api/search" -H "Content-Type: application/json" -d '{"query":"How are you?","focus":"all"}' | python3 -c "
-import json,sys
-toks,kind='',None
-for line in sys.stdin:
-    if line.startswith('data:'):
-        e=json.loads(line[5:])
-        if e.get('type')=='token': toks+=e['text']
-        if e.get('type')=='done': kind=(e.get('meta') or {}).get('kind')
-print(kind, '|', toks[:120])" 2>/dev/null || echo "")
+                chat=$(curl -s -m 60 -X POST "$SITE/api/search" -H "Content-Type: application/json" -d '{"query":"How are you?","focus":"all"}' | python3 -c "import json,sys; ev=[json.loads(l[5:]) for l in sys.stdin if l.startswith('data:')]; kind=next(((e.get('meta') or {}).get('kind') for e in ev if e.get('type')=='done'), None); print(kind, '|', ''.join(e['text'] for e in ev if e.get('type')=='token')[:120])" 2>/dev/null || echo "")
                 case "$chat" in chat*) echo "::notice title=Small talk::$chat";; *) echo "::warning title=Small talk::'How are you?' was not answered as conversation: $chat";; esac
                 echo "::notice::Live site is running $live"
                 exit 0
