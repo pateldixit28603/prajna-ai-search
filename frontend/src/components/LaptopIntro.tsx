@@ -12,10 +12,34 @@ export function wantIntro(): boolean {
   try { return !sessionStorage.getItem(KEY); } catch { return false; }
 }
 
-type Stage = "closed" | "open" | "boot" | "zoom" | "done";
-const ROWS = [14, 14, 13, 12, 9];
+type Stage = "closed" | "open" | "boot" | "align" | "zoom" | "done";
 
-/** Prajna opens like a laptop: the lid swings up, the screen boots, and the camera flies into the screen. */
+// keyboard: function row, number row, three letter rows, bottom row (wide keys as [flex])
+const MAIN: (number | [number])[][] = [
+  Array(15).fill(1),
+  [...Array(13).fill(1), [2]],
+  [[1.5], ...Array(12).fill(1), [1.5]],
+  [[1.8], ...Array(11).fill(1), [2.2]],
+  [[2.3], ...Array(10).fill(1), [2.7]],
+  [1, 1, 1, [1.3], [6], [1.3], 1, 1, 1],
+];
+const NUMPAD = [4, 4, 4, 4, 4, 4];
+
+function Keys({ rows }: { rows: (number | [number])[][] }) {
+  return (
+    <>
+      {rows.map((row, r) => (
+        <div key={r} className={`lx-row ${r === 0 ? "lx-fn" : ""}`}>
+          {row.map((k, i) => <span key={i} style={{ flex: Array.isArray(k) ? k[0] : 1 }} />)}
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** Prajna opens like a real laptop: a graphite workstation seen at three-quarter view. The lid swings up, the
+ *  screen boots, the camera swings round to face it and flies into the screen. Pure CSS 3D (real thickness:
+ *  every part is a box with front, back and edge faces). */
 export default function LaptopIntro({ onDone }: { onDone: () => void }) {
   const [stage, setStage] = useState<Stage>("closed");
   const rig = useRef<HTMLDivElement>(null);
@@ -27,25 +51,26 @@ export default function LaptopIntro({ onDone }: { onDone: () => void }) {
     finished.current = true;
     try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ }
     setStage("done");
-    setTimeout(onDone, 380);
+    setTimeout(onDone, 420);
   };
 
   useEffect(() => {
     const t = [
-      setTimeout(() => setStage("open"), 420),
-      setTimeout(() => setStage("boot"), 1500),
+      setTimeout(() => setStage("open"), 450),
+      setTimeout(() => setStage("boot"), 1650),
+      setTimeout(() => setStage("align"), 2650),
       setTimeout(() => {
-        // fly the camera into the screen: scale the laptop until its screen covers the viewport
+        // fly the camera into the screen: scale until the (now front-facing) screen covers the viewport
         const s = screen.current?.getBoundingClientRect();
         if (s && rig.current) {
-          const k = Math.max(window.innerWidth / s.width, window.innerHeight / s.height) * 1.06;
+          const k = Math.max(window.innerWidth / s.width, window.innerHeight / s.height) * 1.12;
           const dx = window.innerWidth / 2 - (s.left + s.width / 2);
           const dy = window.innerHeight / 2 - (s.top + s.height / 2);
           rig.current.style.transform = `translate(${dx * k}px, ${dy * k}px) scale(${k})`;
         }
         setStage("zoom");
-      }, 2600),
-      setTimeout(finish, 3400),
+      }, 3350),
+      setTimeout(finish, 4150),
     ];
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finish(); };
     window.addEventListener("keydown", onKey);
@@ -53,49 +78,63 @@ export default function LaptopIntro({ onDone }: { onDone: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const on = stage !== "closed" && stage !== "open";
   return (
-    <div className={`lt-overlay ${stage === "done" ? "lt-gone" : ""}`} role="dialog" aria-label="Prajna is opening" onClick={finish}>
-      <div className="lt-glow" aria-hidden />
-      <div ref={rig} className={`lt-rig ${stage === "zoom" || stage === "done" ? "lt-flying" : ""}`}>
-        <div className="lt-scene">
-          <div className={`lt-laptop lt-${stage}`}>
-            <div className="lt-lid">
-              <div className="lt-cover" aria-hidden>
-                <svg viewBox="0 0 32 32" width="44" height="44"><circle cx="16" cy="16" r="14" fill="#76b900" opacity=".9" /><circle cx="16" cy="16" r="6" fill="#0b0f0a" /><circle cx="16" cy="16" r="2.2" fill="#76b900" /></svg>
+    <div className={`lx-overlay ${stage === "done" ? "lx-gone" : ""}`} role="dialog" aria-label="Prajna is opening" onClick={finish}>
+      <div className={`lx-glow ${on ? "lx-lit" : ""}`} aria-hidden />
+      <div ref={rig} className="lx-rig">
+        <div className="lx-scene">
+          <div className={`lx-laptop lx-${stage}`}>
+            {/* ---------- base: deck, front edge, sides with ports, bottom, contact shadow ---------- */}
+            <div className="lx-base">
+              <div className="lx-shadow" aria-hidden />
+              <div className="lx-face lx-bottom" />
+              <div className="lx-face lx-deck">
+                <div className="lx-kbd">
+                  <div className="lx-main"><Keys rows={MAIN} /></div>
+                  <div className="lx-num"><Keys rows={NUMPAD.map((n) => Array(n).fill(1))} /></div>
+                </div>
+                <div className="lx-pad" />
+                <span className="lx-power" />
               </div>
-              <div className="lt-bezel">
-                <span className="lt-cam" aria-hidden />
-                <div ref={screen} className="lt-screen">
-                  <div className="lt-os">
-                    <svg viewBox="0 0 32 32" className="lt-logo" aria-hidden>
+              <div className="lx-face lx-front"><span className="lx-lip" /></div>
+              <div className="lx-face lx-side lx-left"><i /><i /></div>
+              <div className="lx-face lx-side lx-right"><i /><i className="lx-usb" /><i className="lx-usb" /></div>
+              <div className="lx-face lx-backedge" />
+            </div>
+            {/* ---------- lid: screen + bezel, aluminium cover, edges ---------- */}
+            <div className="lx-lid">
+              <div className="lx-face lx-screenface">
+                <div ref={screen} className="lx-screen">
+                  <div className="lx-os">
+                    <svg viewBox="0 0 32 32" className="lx-logo" aria-hidden>
                       <circle cx="16" cy="16" r="14" fill="#76b900" /><circle cx="16" cy="16" r="6" fill="#0b0f0a" /><circle cx="16" cy="16" r="2.2" fill="#76b900" />
                     </svg>
-                    <p className="lt-word">Prajna</p>
-                    <p className="lt-tag">Answers you can check.</p>
-                    <div className="lt-bar"><span /></div>
-                    <p className="lt-nv">Powered by NVIDIA NIM</p>
+                    <p className="lx-word">Prajna</p>
+                    <p className="lx-tag">Answers you can check.</p>
+                    <div className="lx-bar"><span /></div>
+                    <p className="lx-nv">Powered by NVIDIA NIM</p>
                   </div>
-                  <div className="lt-ui" aria-hidden>
-                    <div className="lt-ui-search"><span /><i /></div>
-                    <div className="lt-ui-row"><b /><b /><b /></div>
-                    <div className="lt-ui-lines"><em /><em /><em style={{ width: "62%" }} /></div>
+                  <div className="lx-ui" aria-hidden>
+                    <div className="lx-ui-search"><i /></div>
+                    <div className="lx-ui-row"><b /><b /><b /></div>
+                    <div className="lx-ui-lines"><em /><em /><em style={{ width: "62%" }} /></div>
                   </div>
+                  <div className="lx-glass" aria-hidden />
                 </div>
               </div>
+              <div className="lx-face lx-cover"><span className="lx-badge">
+                <svg viewBox="0 0 32 32" width="100%" height="100%"><circle cx="16" cy="16" r="14" fill="none" stroke="#9aa0a6" strokeWidth="2" /><circle cx="16" cy="16" r="5" fill="#9aa0a6" /></svg>
+              </span></div>
+              <div className="lx-face lx-ledge lx-ltop" />
+              <div className="lx-face lx-ledge lx-lleft" />
+              <div className="lx-face lx-ledge lx-lright" />
             </div>
-            <div className="lt-base" aria-hidden>
-              <div className="lt-keys">
-                {ROWS.map((n, r) => (
-                  <div key={r} className="lt-row">{Array.from({ length: n }, (_, i) => <span key={i} className={r === 4 && i === 4 ? "lt-space" : ""} />)}</div>
-                ))}
-              </div>
-              <div className="lt-pad" />
-            </div>
-            <div className="lt-shadow" aria-hidden />
+            <div className="lx-hinge" aria-hidden />
           </div>
         </div>
       </div>
-      <button className="lt-skip" onClick={(e) => { e.stopPropagation(); finish(); }}>Skip intro</button>
+      <button className="lx-skip" onClick={(e) => { e.stopPropagation(); finish(); }}>Skip intro</button>
     </div>
   );
 }

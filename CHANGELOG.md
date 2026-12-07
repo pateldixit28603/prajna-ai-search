@@ -2,6 +2,15 @@
 
 All notable changes to Prajna. Daily digest/benchmark commits from `prajna-bot` are not listed here.
 
+## 2026-12-08 (afternoon)
+- **The opening laptop now looks real.** The intro laptop was redrawn as a slim graphite workstation, inspired by a modern 16-inch pro laptop:
+  - It has real thickness. The lid, deck, front lip, sides (with ports on the right), back edge and bottom are separate 3D faces.
+  - Outside, a metal cover with a soft sheen and a hinge.
+  - The keyboard has a function row and a numeric keypad, plus a power key and a wide glass trackpad.
+  - The screen has thin bezels, a glass reflection, and a soft contact shadow underneath.
+- **A camera move, like a product film.** The laptop first appears closed at a three-quarter angle. The lid swings open, the screen boots with the Prajna logo and "Powered by NVIDIA NIM", the camera swings round to face the screen, then flies into it and lands on the search page. It takes about four seconds, and *Skip intro*, a click or Esc skips it. It still plays once per session and respects Calm motion.
+- Still drawn entirely with CSS 3D, with no images and no 3D library.
+
 ## 2026-12-08
 - **Prajna now opens like a laptop.** The first time you open the site in a session, a 3D laptop appears, its lid swings open, the screen boots with the Prajna logo and "Powered by NVIDIA NIM", and the camera flies into the screen, straight into the search engine. It takes about three seconds. Press **Skip intro**, click anywhere or press Esc/Enter to skip. It plays once per browser session, never for shared links, and not at all if your device asks for reduced motion. **Replay the opening animation** is in the ⌘K menu. It works in light and dark themes and on phones.
 - **A 3D orbit on the home page.** Next to the headline, the open sources (Wikipedia, arXiv, OpenAlex, Hacker News, Wikidata, Stack Overflow, MDN) and NVIDIA models (Nemotron Bolt, Lightning, Embed 1B, Rerank 8B, Magpie voice) circle a glowing NVIDIA NIM core. Chips in front are larger and sharp, chips behind are smaller and soft. Move the pointer to tilt it, and drag to spin it faster.
