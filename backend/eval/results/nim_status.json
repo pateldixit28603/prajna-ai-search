@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07 20:10 UTC",
+  "date": "2026-12-07 20:37 UTC",
   "key_present": true,
   "results": [
     {
@@ -25,7 +25,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 4.1s, keys=['artifacts'], finish=SUCCESS, 98 KB"
+      "detail": "HTTP 200 in 37.3s, keys=['artifacts'], finish=SUCCESS, 78 KB"
     },
     {
       "check": "image:google",
@@ -80,12 +80,12 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 5.95s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 9.8s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 5.42"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.87"
     },
     {
       "check": "code:answer",
@@ -94,13 +94,18 @@
     },
     {
       "check": "perspectives:map",
-      "ok": false,
-      "detail": "RuntimeError: editions=6 nvidia=False note=The NVIDIA model is unavailable right now, so only the editions themselves are shown. warnings=[]"
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=8/8"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "For has the stronger evidence for=6.0(3 backed) against=0(0 backed) 8.9s"
+      "detail": "Too close to call for=6.5(3 backed) against=5.5(2 backed) 12.0s"
+    },
+    {
+      "check": "tts:magpie",
+      "ok": true,
+      "detail": "magpie en=192KB hi=90KB"
     }
   ],
   "catalog": [

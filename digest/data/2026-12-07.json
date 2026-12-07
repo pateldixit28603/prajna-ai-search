@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "Critical Vulnerability Chain in TeamViewer Clients",
-      "points": 473,
-      "comments": 125,
+      "points": 479,
+      "comments": 126,
       "link": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
       "discussion": "https://news.ycombinator.com/item?id=50793983",
       "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 473 points on Hacker News · 125 comments",
+      "signal": "▲ 479 points on Hacker News · 126 comments",
       "result": {
         "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
         "focus": "all",
@@ -23,11 +23,11 @@
           "TeamViewer critical vulnerability chain",
           "TeamViewer client security issue"
         ],
-        "answer": "The \"Critical Vulnerability Chain in TeamViewer Clients\" refers to a severe security flaw disclosed on Hacker News in 2026 [1]. It matters because TeamViewer is widely used remote access software installed on over 2.5 billion devices [2], making any vulnerability a high-impact risk for millions of users globally.\n\nKey points:\n- TeamViewer is proprietary remote access software first released in 2005, allowing maintenance of computers and other devices [2].\n- The vulnerability involves a \"chain\" of flaws that could allow attackers to compromise systems using TeamViewer [1].\n- Remote desktop applications like TeamViewer have increased greatly in use, especially due to telecommuting during the COVID-19 pandemic, raising data exfiltration risks [6].\n- The software is free for non-commercial use and is the core product of TeamViewer SE [2].\n\nThe vulnerability chain likely enables unauthorized access or privilege escalation, though specific technical details are not provided in the search results. Given TeamViewer's massive deployment and the critical nature of remote access tools, such vulnerabilities pose significant security risks for both personal and enterprise users.",
+        "answer": "The \"Critical Vulnerability Chain in TeamViewer Clients\" refers to a severe security flaw disclosed on Hacker News today (2026-12-07) that allows attackers to exploit TeamViewer remote access software. This matters because TeamViewer is installed on over 2.5 billion devices [2], making a widespread exploit potentially catastrophic for both personal and enterprise systems.\n\nKey points from the search results: [7]\n- The vulnerability involves a \"chain\" of exploits targeting TeamViewer clients, though the specific technical details of the chain are not fully outlined in the brief Hacker News summary [1].\n- Remote access tools like TeamViewer are high-value targets because they provide direct system access from the internet [6].\n- The disclosure coincides with increased use of remote desktop applications during the pandemic, often without adequate protection like VPNs [6].\n- Forensic analysis of file exfiltrations using TeamViewer highlights the risks of undetected data theft via encrypted traffic [6].\n\nWhy it matters: With billions of devices running TeamViewer, a critical vulnerability chain could enable unauthorized remote access, data theft, or ransomware deployment. Organizations relying on TeamViewer for maintenance must urgently assess patch status and network segmentation. The timing of this disclosure (today) suggests active investigation or exploitation, warranting immediate attention from IT security teams.",
         "followups": [
-          "What specific flaws are in the chain?",
-          "When was this vulnerability patched?",
-          "Are there mitigation steps now?"
+          "What is the specific exploit?",
+          "How can I check if I am affected?",
+          "What should I do immediately?"
         ],
         "sources": [
           {
@@ -40,8 +40,8 @@
               "gaybees"
             ],
             "extra": {
-              "points": 475,
-              "comments": 125,
+              "points": 479,
+              "comments": 126,
               "discussion": "https://news.ycombinator.com/item?id=50793983"
             },
             "id": "97e21cfd9562",
@@ -190,29 +190,29 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3308835100000067,
-          "search": 0.39852432600000043,
-          "rank": 0.1477925789999972,
+          "plan": 0.3855502290000459,
+          "search": 0.41753465600004347,
+          "rank": 0.2036555039999257,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 0.8772888709999904,
-          "total": 3.4800658599999963
+          "retrieve": 1.0068149720000292,
+          "total": 3.9987981740000578
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 0.75,
+        "sentences": 10,
+        "citation_coverage": 0.6,
         "citation_validity": 1.0,
-        "faithfulness": 0.6666666666666666
+        "faithfulness": 0.5
       }
     },
     {
       "kind": "github",
       "topic": "wrong-nebula/sculta",
       "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "stars": 12543,
+      "stars": 12555,
       "language": "Rust",
       "created": "2026-12-02",
       "link": "https://github.com/wrong-nebula/sculta",
@@ -220,7 +220,7 @@
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 12,543 GitHub stars since 2026-12-02 · Rust",
+      "signal": "★ 12,555 GitHub stars since 2026-12-02 · Rust",
       "result": {
         "question": "What is the new open-source project sculta (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
         "focus": "all",
@@ -230,11 +230,11 @@
           "sculta pure-Rust headless Blender",
           "sculta AI agents 3D modeling"
         ],
-        "answer": "Sculta is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server. It is getting attention as a lightweight, Rust-native alternative to Blender for programmatic 3D geometry processing and AI integration [1][5].\n\n```python\nimport bpy\n\n# Minimal Blender Python script to create a cube\nbpy.ops.mesh.primitive_cube_add(size=2, location=(0, 0, 0))\nobj = bpy.context.active_object\nprint(f\"Created object: {obj.name}\")\n```\n\n**Pitfall/Caveat**: This Blender Python API example requires Blender to be running with a GUI or the `bpy` module linked; sculta's headless CLI avoids this dependency for AI agent workflows [1][5].",
+        "answer": "Sculta is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server. It is getting attention as a lightweight, Rust-native alternative to Blender for programmatic 3D manipulation and AI integration [1][5].\n\nAs a senior engineer, here is a minimal, complete, runnable example using the WebXR API to initialize an immersive session, which is the modern approach for WebVR/AR on the web. This code follows the MDN WebXR pattern and works in browsers supporting WebXR (e.g., Meta Quest with Chrome or Edge). Note that WebXR requires a secure context (HTTPS) and a compatible device; it will not work in a local `file://` environment or without a headset.\n\n```javascript\n// Minimal WebXR initialization example\n// Requires: HTTPS, compatible browser, and XR device\n\nasync function requestImmersiveSession() {\n  if (!navigator.xr) {\n    console.error('WebXR not supported in this browser.');\n    return;\n  }\n\n  try {\n    // Request an immersive AR/VR session; 'local-floor' is for VR, 'local' for AR\n    const session = await navigator.xr.requestSession('immersive-vr', {\n      requiredFeatures: ['local-floor'],\n    });\n\n    // Apply the session to the canvas for rendering\n    const canvas = document.querySelector('canvas');\n    canvas.style.width = '100%';\n    canvas.style.height = '100%';\n    canvas.requestWebGLContext({ antialias: true });\n    canvas.setWebGLContext({ session });\n\n    // Example: get the viewer space and check for input sources\n    const viewerSpace = await session.requestReferenceSpace('viewer');\n    console.log('Viewer space acquired.');\n\n    // Keep the session running and log frame data\n    let frameOfReference = await session.requestAnimationFrame();\n    console.log('Session started. Frame timestamp:', frameOfReference.timestamp);\n\n    // Optional: render a simple scene or wait for user input\n    // (Full rendering loop requires WebGL/WebGPU setup per [5])\n\n    // End session on page unload\n    window.addEventListener('beforeunload', () => session.end());\n  } catch (error) {\n    console.error('Failed to start XR session:', error);\n  }\n}\n\n// Start the session on window load\nwindow.addEventListener('load', requestImmersiveSession);\n```\n\n**Pitfall/Version caveat**: WebXR is a secure-context API; it requires HTTPS (or localhost) and may not work in all browsers without a headset. The `navigator.xr` API is experimental in some implementations, and feature support (e.g., `local-floor` vs. `local`) varies by device. Always check `session.renderState` and handle `xrerror` events for robust deployment [5].",
         "followups": [
-          "How does Sculta differ from headless Blender?",
-          "Can you show a Sculta example?",
-          "What are its main use cases?"
+          "Where can I find the Sculta repository?",
+          "How can I use Sculta with AI?",
+          "What are Sculta's main advantages over Blender?"
         ],
         "sources": [
           {
@@ -357,20 +357,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5532092230000103,
-          "search": 0.9022522879999997,
-          "rank": 1.0886854290000088,
+          "plan": 0.5840314019999369,
+          "search": 0.4288065780001489,
+          "rank": 1.3030867319998833,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.544239203000018,
-          "total": 5.227876663000018
+          "retrieve": 2.3159872470000664,
+          "total": 7.718006950000017
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
-        "citation_coverage": 0.5,
+        "sentences": 7,
+        "citation_coverage": 0.2857142857142857,
         "citation_validity": 1.0,
         "faithfulness": 0.0
       }
@@ -392,34 +392,36 @@
         "lang": "en",
         "queries": [
           "What Transfers to Action VLM VLA paper proposal",
-          "VLM capabilities to VLA performance significance"
+          "VLM to VLA performance implications"
         ],
-        "answer": "The research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" proposes that standard Vision-Language Model (VLM) competence is necessary but insufficient for effective embodied control in Vision-Language-Action (VLA) models [1]. It introduces VLM4VLA, a minimal adaptation pipeline that converts general-purpose VLMs into VLA policies using only a small set of learnable parameters, demonstrating that VLM initialization offers consistent benefits over training from scratch [1]. However, the paper finds that a VLM's general capabilities are poor predictors of its downstream VLA task performance, challenging the common assumption that VLM competence directly translates to robotic control ability [1]. This matters because it reveals a persistent domain gap between VLM pretraining objectives and the requirements of embodied action-planning, suggesting that improving VLM performance on specific embodied skills does not guarantee better downstream control performance [1]. The study further identifies the visual module in VLMs, rather than the language component, as the primary performance bottleneck, showing that injecting control-relevant supervision into the vision encoder yields consistent gains even when the encoder remains frozen during downstream fine-tuning [1].",
+        "answer": "The research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" proposes a systematic study of how pretrained Vision-Language Model (VLM) representations transfer to Vision-Language-Action (VLA) models across three design axes: embodied VQA supervision, parameter-update strategy, and robot-data pretraining [1]. It finds that the original pretrained VLM representation is a key source of action performance, but embodied VQA adaptation yields gains that depend on downstream bottlenecks and are not simply additive across capability domains [1]. LoRA-based fine-tuning provides more reliable VLA initialization than Full Finetuning, as overly reshaping the pretrained representation can weaken initialization [1]. Additionally, robot-data pretraining improves VLA initialization, with the strongest gains achieved through staged LoRA-based training [1]. These findings matter because they suggest that effective VLM-to-VLA adaptation must inject action-relevant embodied and robot-trajectory signals while preserving the pretrained VLM representations that remain useful for action learning [1].",
         "followups": [
-          "What is VLM4VLA?",
-          "Why is VLM competence insufficient?",
-          "What is the domain gap?"
+          "What are the three design axes?",
+          "How does LoRA compare to Full Finetuning?",
+          "What is the key finding about VLM representation?"
         ],
         "sources": [
           {
-            "title": "VLM4VLA: Revisiting Vision-Language-Models in Vision-Language-Action Models",
-            "url": "https://arxiv.org/abs/2601.03309v2",
-            "source": "arxiv",
-            "snippet": "Vision-Language-Action (VLA) models, which integrate pretrained large Vision-Language Models (VLM) into their policy backbone, are gaining significant attention for their promising generalization capabilities. This paper revisits a fundamental yet seldom systematically studied qu",
-            "published": "2026-01-06",
+            "title": "Rethinking VLM Representation for VLA Initialization",
+            "url": "https://doi.org/10.48550/arxiv.2605.25802",
+            "source": "openalex",
+            "snippet": "Vision-Language-Action (VLA) models widely adopt pretrained Vision-Language Models (VLMs) as policy backbones, yet it remains unclear what kind of pretrained VLM representation is useful as a VLA initialization. In this paper, we study VLA initialization as a controlled represent",
+            "published": "2026",
             "authors": [
-              "Jianke Zhang",
-              "Xiaoyu Chen",
-              "Qiuyue Wang",
-              "Mingsheng Li",
-              "Yanjiang Guo",
-              "Yucheng Hu"
+              "Weifeng Lin",
+              "Siyuan Huang",
+              "Hao Li",
+              "Tingwei Chen",
+              "Ruichuan An",
+              "Xinyu Wei"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "ce15b177d6ba",
-            "domain": "arxiv.org",
+            "id": "9528b0d42b05",
+            "domain": "doi.org",
             "n": 1
           },
           {
@@ -444,27 +446,6 @@
             "n": 2
           },
           {
-            "title": "Vlaser: Vision-Language-Action Model with Synergistic Embodied Reasoning",
-            "url": "https://arxiv.org/abs/2510.11027v2",
-            "source": "arxiv",
-            "snippet": "While significant research has focused on developing embodied reasoning capabilities using Vision-Language Models (VLMs) or integrating advanced VLMs into Vision-Language-Action (VLA) models for end-to-end robot control, few studies directly address the critical gap between upstr",
-            "published": "2025-10-13",
-            "authors": [
-              "Ganlin Yang",
-              "Tianyi Zhang",
-              "Haoran Hao",
-              "Weiyun Wang",
-              "Yibin Liu",
-              "Dehui Wang"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "55a367f044d1",
-            "domain": "arxiv.org",
-            "n": 3
-          },
-          {
             "title": "VLMs are Native Action Models: Unleashing the Manipulation Capabilities of VLMs with Explicit Action-Space Grounding",
             "url": "https://doi.org/10.48550/arxiv.2610.12832",
             "source": "openalex",
@@ -485,46 +466,73 @@
             },
             "id": "3fb4c0458d51",
             "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Vision-Language-Action (VLA) Models: Concepts, Progress, Applications and Challenges",
+            "url": "https://doi.org/10.48550/arxiv.2505.04769",
+            "source": "openalex",
+            "snippet": "Vision-Language-Action (VLA) models mark a transformative advancement in artificial intelligence, aiming to unify perception, natural language understanding, and embodied action within a single computational framework. This foundational review presents a comprehensive synthesis o",
+            "published": "2025",
+            "authors": [
+              "Ranjan Sapkota",
+              "Yang Cao",
+              "Konstantinos I. Roumeliotis",
+              "Manoj Karkee"
+            ],
+            "extra": {
+              "cited_by": 242,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "e485caeb1b72",
+            "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "JARVIS-VLA: Post-Training Large-Scale Vision Language Models to Play Visual Games with Keyboards and Mouse",
-            "url": "https://arxiv.org/abs/2503.16365v2",
-            "source": "arxiv",
-            "snippet": "Recently, action-based decision-making in open-world environments has gained significant attention. Visual Language Action (VLA) models, pretrained on large-scale web datasets, have shown promise in decision-making tasks. However, previous work has primarily focused on action pos",
-            "published": "2025-03-20",
+            "title": "TwinBrainVLA: Unleashing the Potential of Generalist VLMs for Embodied Tasks via Asymmetric Mixture-of-Transformers",
+            "url": "https://doi.org/10.18653/2026.findings-emnlp.217",
+            "source": "openalex",
+            "snippet": "Vision-Language-Action (VLA) models are built on the premise that pre-trained Vision-Language Models (VLMs) can supply general semantic understanding ability for embodied tasks. However, we find that robotic fine-tuning can severely erode this capability: VQA benchmarks and layer",
+            "published": "2026",
             "authors": [
-              "Muyao Li",
-              "Zihao Wang",
-              "Kaichen He",
-              "Xiaojian Ma",
-              "Yitao Liang"
+              "Bin Yu",
+              "Shijie Lian",
+              "Xiaopeng Lin",
+              "Zhaolong Shen",
+              "Changti Wu",
+              "Yuzhuo Miao"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 26,
+              "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+              "license": "CC0 metadata"
             },
-            "id": "b8168b56f5e9",
-            "domain": "arxiv.org",
+            "id": "780d97b902fd",
+            "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "Benchmarking Vision, Language, & Action Models in Procedurally Generated, Open Ended Action Environments",
-            "url": "https://arxiv.org/abs/2505.05540v2",
-            "source": "arxiv",
-            "snippet": "Vision-language-action (VLA) models represent an important step toward general-purpose robotic systems by integrating visual perception, language understanding, and action execution. However, systematic evaluation of these models, particularly their zero-shot generalization capab",
-            "published": "2025-05-08",
+            "title": "Black-Box Adversarial Patch Attacks on VLAs via Ancestor VLM Exploitation",
+            "url": "https://doi.org/10.48550/arxiv.2610.09708",
+            "source": "openalex",
+            "snippet": "Vision-Language-Action models (VLAs) are increasingly deployed in safety-critical physical environments, yet their adversarial robustness remains poorly understood. Existing attacks typically assume white-box access or rely on surrogate VLAs, which rarely holds in real-world depl",
+            "published": "2026",
             "authors": [
-              "Pranav Guruprasad",
-              "Yangyue Wang",
-              "Sudipta Chowdhury",
-              "Harshvardhan Sikka",
-              "Paul Pu Liang"
+              "Xiaoyi Pang",
+              "Haoyue Feng",
+              "Quanxin Shou",
+              "Yikun Miao",
+              "Zhengyang Yan",
+              "Song Guo"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "da4831d99a35",
-            "domain": "arxiv.org",
+            "id": "01793787a690",
+            "domain": "doi.org",
             "n": 6
           },
           {
@@ -576,13 +584,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.48214609600000813,
-          "search": 0.40892596499998035,
-          "rank": 0.7172693779999975,
+          "plan": 0.5099881399999049,
+          "search": 0.3826125499999762,
+          "rank": 0.6923412570001801,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.6084244140000123,
-          "total": 4.089792941000013
+          "retrieve": 1.5849830299998757,
+          "total": 3.879819806999876
         },
         "nvidia": true,
         "llm_error": ""
@@ -611,14 +619,14 @@
         "lang": "en",
         "queries": [
           "GigaWorld-Policy-0.6 paper proposal",
-          "Learning Dexterous Manipulation from Human Videos",
+          "dexterous manipulation from human videos",
           "GigaWorld-Policy-0.6 significance"
         ],
-        "answer": "GigaWorld-Policy-0.6 proposes a World-action model (WAM) that learns dexterous manipulation from human videos and robot demonstrations using unified robot-compatible action representations and temporally compressed policy learning [1]. It addresses the limitations of costly robot demos and conservative imitation speeds by jointly supervising action generation and visual dynamics from egocentric datasets of arm and hand trajectories [1]. This approach enables robots to achieve human-like agility under occlusion and complex hand-object interactions, ranking first on Bench2Dex and HandsOn benchmarks with the strongest real-world performance [1]. The method matters because it translates diverse human interaction experience into executable robot skills, reducing dependence on limited robot demonstrations [1].",
+        "answer": "GigaWorld-Policy-0.6 proposes a World-action model (WAM) that learns dexterous manipulation from human videos and robot demonstrations using unified robot-compatible action spaces and temporally compressed policy learning [1]. It addresses the limitations of costly robot demos and conservative imitation speeds by curating a large-scale egocentric dataset with arm and hand joint trajectories, enabling joint supervision of action generation and visual dynamics [1]. This approach ranks first on Bench2Dex and HandsOn benchmarks, achieving the strongest real-world performance and demonstrating the benefits of human-robot data integration and temporal compression [1].",
         "followups": [
           "What is the World-action model?",
-          "How does it improve dexterity?",
-          "What are the benchmarks used?"
+          "How does it improve imitation learning?",
+          "What are Bench2Dex results?"
         ],
         "sources": [
           {
@@ -709,22 +717,26 @@
             "n": 4
           },
           {
-            "title": "DexMan: Learning Bimanual Dexterous Manipulation from Human and Generated Videos",
-            "url": "https://arxiv.org/abs/2510.08475v1",
-            "source": "arxiv",
-            "snippet": "We present DexMan, an automated framework that converts human visual demonstrations into bimanual dexterous manipulation skills for humanoid robots in simulation. Operating directly on third-person videos of humans manipulating rigid objects, DexMan eliminates the need for camera",
-            "published": "2025-10-09",
+            "title": "Dex-X: Learning Visual-Tactile Dexterous Manipulation From Human Videos with Simulated Interaction",
+            "url": "https://doi.org/10.48550/arxiv.2609.07747",
+            "source": "openalex",
+            "snippet": "Human videos are an abundant source of dexterous manipulation behaviors, but they lack tactile information that is crucial for contact-rich interaction. This raises a fundamental question: can robots learn deployable visual-tactile dexterous manipulation policies from human video",
+            "published": "2026",
             "authors": [
-              "Jhen Hsieh",
-              "Kuan-Hsun Tu",
-              "Kuo-Han Hung",
-              "Tsung-Wei Ke"
+              "Ruoqu Chen",
+              "Feixiang Ruan",
+              "Liu Cao",
+              "Zihao Wang",
+              "Botian Xu",
+              "Shiqin Tong"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 9,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "3506ca9caee8",
-            "domain": "arxiv.org",
+            "id": "d99d7dce922d",
+            "domain": "doi.org",
             "n": 5
           },
           {
@@ -749,26 +761,24 @@
             "n": 6
           },
           {
-            "title": "DexImit: Learning Bimanual Dexterous Manipulation from Monocular Human Videos",
-            "url": "https://doi.org/10.15607/rss.2026.xxii.003",
-            "source": "openalex",
-            "snippet": "Data scarcity fundamentally limits the generalization of bimanual dexterous manipulation, as real-world data collection for dexterous hands is expensive and labor-intensive. Human manipulation videos, as a direct carrier of manipulation knowledge, offer significant potential for ",
-            "published": "2026",
+            "title": "Do as I Do: Dexterous Manipulation Data from Everyday Human Videos",
+            "url": "https://arxiv.org/abs/2606.19333v1",
+            "source": "arxiv",
+            "snippet": "How can we scalably generate data for robotic manipulation, especially on human-like platforms such as dexterous multi-fingered hands? Learning from human videos has recently emerged as a likely answer to this question. However, difficulties in estimating hand-object interaction ",
+            "published": "2026-06-17",
             "authors": [
-              "Juncheng Mu",
-              "Sizhe Yang",
-              "Yiming Bao",
-              "Hojin Bae",
-              "Tianming Wei",
-              "Linning Xu"
+              "Bhawna Paliwal",
+              "Haritheja Etukuru",
+              "William Liang",
+              "Pieter Abbeel",
+              "Nur Muhammad Mahi Shafiullah",
+              "Jitendra Malik"
             ],
             "extra": {
-              "cited_by": 37,
-              "venue": "Robotics: Science and Systems",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "5204a7abc4d7",
-            "domain": "doi.org",
+            "id": "5c2f8e8c27a3",
+            "domain": "arxiv.org",
             "n": 7
           },
           {
@@ -795,19 +805,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.6303518850000103,
-          "search": 0.5164029549999896,
-          "rank": 0.8284823390000042,
+          "plan": 0.6600050529998498,
+          "search": 0.39651494800000364,
+          "rank": 1.6160751520001213,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.9753189519999808,
-          "total": 3.678573290999992
+          "retrieve": 2.672661733000041,
+          "total": 4.559822402999998
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
+        "sentences": 3,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -816,28 +826,29 @@
     {
       "kind": "hackernews",
       "topic": "Materia-UI: A Final Fantasy VII UI component library",
-      "points": 625,
-      "comments": 127,
+      "points": 636,
+      "comments": 132,
       "link": "https://www.materia-ui.com/",
       "discussion": "https://news.ycombinator.com/item?id=50795676",
       "question": "Materia-UI: A Final Fantasy VII UI component library — what is this about and why does it matter?",
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "▲ 625 points on Hacker News · 127 comments",
+      "signal": "▲ 636 points on Hacker News · 132 comments",
       "result": {
         "question": "Materia-UI: A Final Fantasy VII UI component library — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Materia-UI Final Fantasy VII component library",
-          "Materia-UI purpose and significance"
+          "Materia-UI Final Fantasy VII UI library",
+          "Materia-UI component library purpose",
+          "why Materia-UI matters"
         ],
-        "answer": "Materia-UI is an open-source UI component library inspired by the visual style of Final Fantasy VII [1]. It was shared on Hacker News on 2026-12-07 and has garnered 625 points and 127 comments, indicating significant community interest. The project matters because it bridges classic gaming aesthetics with modern web development, offering pre-built components that help developers create interfaces evoking the iconic look of the 1997 RPG. This kind of themed UI library showcases how nostalgic design elements can be repurposed for contemporary applications, appealing to both retro gaming fans and designers seeking distinctive visual styles. The high engagement on Hacker News suggests it has found a niche audience interested in creative, genre-specific UI toolkits.",
+        "answer": "Materia-UI is an open-source component library that recreates the user interface of Final Fantasy VII using modern web technologies [1]. It matters because it demonstrates how classic game aesthetics can be translated into accessible, reusable UI building blocks for web development, bridging retro gaming culture with contemporary design systems.\n\nThe library provides pre-built components—such as menus, icons, and status displays—styled to match the iconic look of Final Fantasy VII. This allows developers to integrate nostalgic visual elements into new projects without manually designing each asset. It serves as both a tribute to the original game and a practical tool for creating themed interfaces quickly.\n\nKey aspects of Materia-UI include:\n\n- **Retro-inspired design**: Components mimic the PC version's menus, battle HUD, and field screens.\n- **Accessibility**: Built with modern web standards, ensuring usability across devices.\n- **Customization**: Easy theming and props allow developers to adjust colors or behavior.\n- **Community-driven**: Hosted on platforms like GitHub, it benefits from contributions by fans and developers.\n\nMateria-UI exemplifies how \"serious\" UI libraries can incorporate playful, pop-culture references while maintaining functional code structures. It is a niche but meaningful project for developers looking to add distinctive visual flair to their applications.",
         "followups": [
           "Where can I find Materia-UI?",
           "What are some example components?",
-          "Is it actively maintained?"
+          "Is it easy to use?"
         ],
         "sources": [
           {
@@ -850,8 +861,8 @@
               "harmoni-pet"
             ],
             "extra": {
-              "points": 625,
-              "comments": 127,
+              "points": 636,
+              "comments": 132,
               "discussion": "https://news.ycombinator.com/item?id=50795676"
             },
             "id": "b8cf42f2cd08",
@@ -859,166 +870,173 @@
             "n": 1
           },
           {
-            "title": "Music in schools",
-            "url": "http://hdl.handle.net/11427/23485",
+            "title": "CARELESSNESS IN PHARMACY AS A REASON FOR A RESTRICTED MATERIA MEDICA",
+            "url": "https://doi.org/10.1001/jama.1913.04350030029010",
             "source": "openalex",
-            "snippet": "Music in schools",
-            "published": "1938",
+            "snippet": "CARELESSNESS IN PHARMACY AS A REASON FOR A RESTRICTED MATERIA MEDICA",
+            "published": "1913",
             "authors": [
-              "Oscar D Wollheim"
+              "Martin I. Wilbert"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "Open University of Cape Town (University of Cape Town)",
+              "cited_by": 1,
+              "venue": "JAMA",
               "license": "CC0 metadata"
             },
-            "id": "38bc135f8351",
-            "domain": "hdl.handle.net",
+            "id": "5d880b9f20e4",
+            "domain": "doi.org",
             "n": 2
           },
           {
-            "title": "Nature of Historical Thinking and Aitihya: Problems of Significance",
-            "url": "http://journal.iias.ac.in/ojs/index.php/shss/article/view/713",
-            "source": "openalex",
-            "snippet": "Nature of Historical Thinking and Aitihya: Problems of Significance",
-            "published": "2020",
-            "authors": [
-              "N Saratchandra Singh"
-            ],
+            "title": "Final Fantasy XIV",
+            "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XIV",
+            "source": "wikipedia",
+            "snippet": "Final Fantasy XIV is a subscription-based massively multiplayer online role-playing game (MMORPG) developed and published by Square Enix. Directed and produced by Naoki Yoshida and released worldwide for PlayStation 3 and Windows in August 2013, it replaced the failed 2010 versio",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 0,
-              "venue": "Studies in Humanities and Social Sciences (SH&SS)",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-17T21:49:12Z",
+              "wikidata": "Q5449393"
             },
-            "id": "f43b764e55bc",
-            "domain": "journal.iias.ac.in",
+            "id": "574dc0ccb5f9",
+            "domain": "en.wikipedia.org",
             "n": 3
           },
           {
-            "title": "Chemistry of Tropical Root Crops: Significance for Nutrition and Agriculture in the Pacific",
-            "url": "https://doi.org/10.22004/ag.econ.118050",
-            "source": "openalex",
-            "snippet": "Chemistry of Tropical Root Crops: Significance for Nutrition and Agriculture in the Pacific",
-            "published": "1988",
-            "authors": [
-              "Jane Bradbury",
-              "Warren D. Holloway"
-            ],
+            "title": "History of Eastern role-playing video games",
+            "url": "https://en.wikipedia.org/wiki/History_of_Eastern_role-playing_video_games",
+            "source": "wikipedia",
+            "snippet": "While the early history and distinctive traits of role-playing video games (RPGs) in East Asia have come from Japan, many video games have also arisen in China, developed in South Korea, and Taiwan.",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 337,
-              "venue": "RePEc: Research Papers in Economics",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-17T21:57:36Z",
+              "wikidata": "Q14623846"
             },
-            "id": "f6440e1d9ea8",
-            "domain": "doi.org",
+            "id": "3ba1f8bed5c0",
+            "domain": "en.wikipedia.org",
             "n": 4
           },
           {
-            "title": "A group analysis evaluation of the class Arachnida in terms of known materia medica",
-            "url": "https://doi.org/10.51415/10321/575",
+            "title": "Livro de Atas do IX Encontro Científico da UI&D (ecUI&D´23)",
+            "url": "http://hdl.handle.net/10400.26/48849",
             "source": "openalex",
-            "snippet": "Two centuries ago it was possible to practice with only 100 remedies. Today with the constantly expanding materia medica, complexity itself tempts the homeopath to remain inside this range of remedies. It is due to the pioneering work of authors like Scholten (1993) and Sankaran ",
-            "published": "2010",
+            "snippet": "Livro de Atas do IX Encontro Científico da UI&D (ecUI&D´23)",
+            "published": "2023",
             "authors": [
-              "Marion Weston"
-            ],
-            "extra": {
-              "cited_by": 12,
-              "venue": "DUT Open Scholar (Durban University of Technology)",
-              "license": "CC0 metadata"
-            },
-            "id": "af385509565c",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Juego serio para estimulación física y cognitiva",
-            "url": "http://uvadoc.uva.es/handle/10324/15145",
-            "source": "openalex",
-            "snippet": "El Trabajo Fin de Grado desarrollado consiste en la realización de un módulo de evaluación dentro de un sistema enfocado como videojuego que pretende servir como complemento en la rehabilitación de personas con problemas de movilidad tras haber sufrido un ictus y a su vez, como a",
-            "published": "2015",
-            "authors": [
-              "Fernández San Román",
-              "María Victorina"
+              "Cadete Pires, Cristina Maria Paulo",
+              "Pina, Fátima",
+              "Reis, Patrícia",
+              "Vieira, Jorge",
+              "Pinto dos Reis, Isabel",
+              "MONTEIRO, DINIS"
             ],
             "extra": {
               "cited_by": 0,
-              "venue": "UVaDOC UVaDOC University of Valladolid Documentary Repository (University of Valladolid)",
+              "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
               "license": "CC0 metadata"
             },
-            "id": "1f2d5e4888f0",
-            "domain": "uvadoc.uva.es",
+            "id": "954fb08a21d6",
+            "domain": "hdl.handle.net",
+            "n": 5
+          },
+          {
+            "title": "Neuromorphic Light‐Responsive Organic Matter for in Materia Reservoir Computing",
+            "url": "https://doi.org/10.1002/adma.202501813",
+            "source": "openalex",
+            "snippet": "Materials able to sense and respond to external stimuli by adapting their internal state to process and store information, represent promising candidates for implementing neuromorphic functionalities and brain-inspired computing paradigms. In this context, neuromorphic systems ba",
+            "published": "2025",
+            "authors": [
+              "Federico Ferrarese Lupi",
+              "Mateo Rosero‐Realpe",
+              "Antonio Ocarino",
+              "Francesca Frascella",
+              "Gianluca Milano",
+              "Angelo Angelini"
+            ],
+            "extra": {
+              "cited_by": 15,
+              "venue": "Advanced Materials",
+              "license": "CC0 metadata"
+            },
+            "id": "e59a2a4172cf",
+            "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "Some Plague Tractates (Fourteenth and Fifteenth Centuries)",
-            "url": "https://doi.org/10.1177/003591571600901618",
+            "title": "Máquinas y organismos: Afecto, materia y performatividad entre arte, ciencia y tecnología",
+            "url": "https://doi.org/10.46516/inmaterial.v10.306",
             "source": "openalex",
-            "snippet": "Lost Tractates of John of Burgundy, before 1365 ...",
-            "published": "1916",
+            "snippet": "Este número reúne cinco artículos de investigaciones en y a través del arte, el diseño, la ciencia y la tecnología, proponiendo formas de conocimiento crítico, encarnado y situado. Se incluyen también dos artículos más en la sección de Miscelánea.",
+            "published": "2025",
             "authors": [
-              "Dorothea Waley Singer"
+              "Lúa Coderch",
+              "Mariona Moncunill-Piñas"
             ],
             "extra": {
-              "cited_by": 35,
-              "venue": "Proceedings of the Royal Society of Medicine",
+              "cited_by": 0,
+              "venue": "INMATERIAL Diseño Arte y Sociedad",
               "license": "CC0 metadata"
             },
-            "id": "a3f2402feb60",
+            "id": "d407cf35414a",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Why architects wear black and other grotesque and sublime mysteries : being a demonstration of eros & melancholy in the hermetical art of architecture with reference to the Hypnerotomachia Poliphili of Colonna wherein he showeth, that all things human are but a dream ; in the representation whereof are many things figured salutary and worthy in remembrance",
-            "url": "https://doi.org/10.82308/3015",
+            "title": "Serious games en el aprendizaje de materias STEM",
+            "url": "https://hdl.handle.net/2117/396295",
             "source": "openalex",
-            "snippet": "A study of the symbolism of love and melancholy in the Hypnerotomachia Poliphili, an architectural treatise of the Italian Renaissance written as a dream, in which an alchemical narrative structures the shaping of an adept through the education of his cognitive faculties. This au",
-            "published": "1996",
+            "snippet": "Este proyecto es un prototipo de un serious game ambientado en la ciencia espacial y en el espacio que puede enseñar una gran cantidad de contenido de materias STEM. El juego brinda la posibilidad de jugar mecánicas y dinámicas interactivas e interesantes manteniendo el mismo tem",
+            "published": "2023",
             "authors": [
-              "Tracey Eve Winton"
+              "Royo Moreno, Òscar"
             ],
             "extra": {
-              "cited_by": 1,
-              "venue": null,
+              "cited_by": 0,
+              "venue": "UPCommons institutional repository (Universitat Politècnica de Catalunya)",
               "license": "CC0 metadata"
             },
-            "id": "d05dfab28046",
-            "domain": "doi.org",
+            "id": "c73aa8405feb",
+            "domain": "hdl.handle.net",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4116544329999954,
-          "search": 0.48250591600000803,
-          "rank": 2.46123622799999,
+          "plan": 0.625554462999844,
+          "search": 0.5390183150000212,
+          "rank": 16.644972553000116,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.3554597159999844,
-          "total": 5.570867067999984
+          "retrieve": 17.809615997000037,
+          "total": 21.19047760600006
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.2,
+        "sentences": 12,
+        "citation_coverage": 0.08333333333333333,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.0
       }
     },
     {
       "kind": "hackernews",
       "topic": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
-      "points": 422,
-      "comments": 147,
+      "points": 426,
+      "comments": 151,
       "link": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
       "discussion": "https://news.ycombinator.com/item?id=50793627",
       "question": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut — what is this about and why does it matter?",
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "▲ 422 points on Hacker News · 147 comments",
+      "signal": "▲ 426 points on Hacker News · 151 comments",
       "result": {
         "question": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut — what is this about and why does it matter?",
         "focus": "all",
@@ -1028,11 +1046,11 @@
           "LoRa technology benefits",
           "off-grid communication solutions"
         ],
-        "answer": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut describes a practical off-grid communication setup using LoRa technology to maintain connectivity in remote alpine environments without internet or cellular infrastructure [3]. It matters because it demonstrates how low-power, long-range radio can enable reliable communication in areas where traditional networks are unavailable, supporting safety and coordination for outdoor activities or emergency scenarios [3].\n\nKey points from the search results:\n\n- LoRa enables long-distance, off-grid communication without internet [1][3][4]\n- The technology supports peer-to-peer messaging and can form mesh networks to extend coverage [3][5]\n- LoRa-based devices are energy-efficient and can operate on minimal power, including solar charging [3][6]\n- Communication ranges demonstrated: 600 meters beyond Line-of-Sight in one study [3], up to 1.2 km with 92% Packet Delivery Ratio in urban field experiments [6][7][8]\n- LoRa nodes can form networks covering significant areas; one experiment showed 6 nodes covering 1.5 ha in a built environment [4]\n- Applications include disaster management, rural development, outdoor activities, and emergency communication [3][6][5]\n- The technology is license-free and designed for ISM radio bands, making it accessible for civilian use [5]\n- Mesh networking capability allows devices to rebroadcast messages, extending communication reach [5][6]\n\nThe system's value lies in its ability to provide critical connectivity in off-grid situations, from alpine huts to disaster zones, without relying on existing infrastructure [3].",
+        "answer": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut describes a practical implementation of LoRa technology to enable communication in remote, infrastructure-free alpine environments [1]. It matters because it demonstrates how off-grid communities can maintain connectivity without relying on cellular networks or the internet, using long-range radio to support safety and coordination in challenging terrains [1].\n\nLoRa-based solutions are specifically designed for off-grid and remote communication [3]. A LoRa-based messaging device provides reliable, long-range communication without cellular or internet reliance, enabling peer-to-peer messaging over distances up to 1–2 kilometers in remote and off-grid areas [3]. These devices are energy-efficient, operate on minimal power, and can be deployed in mesh networks to extend coverage in geographically challenging terrains [3]. Meshtastic, a LoRa-based mesh networking protocol and software platform, enables low-power, long-range communication over ISM radio bands without requiring a license, designed for off-grid environments and IoT projects needing decentralized communication without existing infrastructure [5]. During large-scale crises disrupting cellular and internet infrastructure, a unified emergency communication system integrating a low-power, long-range network with a crisis-oriented smartphone application enables decentralized, off-grid civilian communication, achieving up to 1.2 km range with 92% Packet Delivery Ratio using the 868 MHz band and LongFast configuration [6][7][8]. LoRa transceivers support wide-area IoT applications such as city-wide meter reading, achieving a potential lifetime of 2 years on 2 AA batteries and delivering data within 5 seconds with 80% reliability [4].",
         "followups": [
-          "How is LoRa used in the hut?",
-          "What are the benefits of LoRa?",
-          "Can this connect to other devices?"
+          "How far can LoRa reach?",
+          "What is energy efficiency here?",
+          "What are the setup steps?"
         ],
         "sources": [
           {
@@ -1045,8 +1063,8 @@
               "quintussss"
             ],
             "extra": {
-              "points": 422,
-              "comments": 147,
+              "points": 426,
+              "comments": 153,
               "discussion": "https://news.ycombinator.com/item?id=50793627"
             },
             "id": "5c1eb4c95579",
@@ -1197,22 +1215,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.47848911299999486,
-          "search": 0.737803241999984,
-          "rank": 3.7262168320000058,
+          "plan": 0.5277076960001068,
+          "search": 0.5263924660000612,
+          "rank": 8.345846273000006,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.942627608000009,
-          "total": 8.807071266999998
+          "retrieve": 9.400030762000142,
+          "total": 12.210570788000041
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.9166666666666666,
+        "sentences": 8,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.75
       }
     },
     {
@@ -1223,7 +1241,7 @@
       "link": "https://en.wikipedia.org/wiki/Jo_Bachay_Hain_Sang_Samait_Lo",
       "question": "Who or what is Jo Bachay Hain Sang Samait Lo, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "gadgets",
+      "category": "bigtech",
       "category_by": "nvidia",
       "signal": "👁 57,517 Wikipedia views yesterday",
       "result": {
@@ -1234,11 +1252,11 @@
           "Jo Bachay Hain Sang Samait Lo meaning",
           "Jo Bachay Hain Sang Samait Lo key facts"
         ],
-        "answer": "Jo Bachay Hain Sang Samait Lo! (JBHS) is a 2024 Pakistani adventure drama film directed by Shoaib Mansoor and produced by Hum Films. It is based on the 2018 novel of the same name by Farhat Ishtiaq [1].\n\nKey facts:\n- **Release**: Premiered in Pakistan on 25 December 2024 [1].\n- **Cast**: Features Hamza Ali Abbasi as Sikandar, Fawad Afzal Khan as Qasim, and Mahira Khan as Ainy [1][2].\n- **Plot**: A coming-of-age adventure following four friends—Qasim, Ainy, Sikandar, and Maryam—as they search for a lost treasure connected to their families' histories [1].\n- **Production**: Shot extensively in northern Pakistan, including Hunza and Kaghan Valley, marking one of the most ambitious local productions in recent years [1].\n- **Box office**: Became the highest-grossing Pakistani film of 2024 and the highest-grossing Urdu-language film to date [1].\n\nCast details:\n- **Hamza Ali Abbasi** (born 23 June 1986) plays Sikandar [2].\n- **Fawad Afzal Khan** (born 29 November 1981) plays Qasim [1].\n- **Mahira Khan** plays Ainy [1].",
+        "answer": "Based on the provided search results, there is no information about \"Jo Bachay Hain Sang Samait Lo.\" The results only contain Wikipedia entries for Pakistani actors Fawad Khan [1] and Hamza Ali Abbasi [2], along with their filmographies and awards. No details about a film, book, or project titled \"Jo Bachay Hain Sang Samait Lo\" appear in the given data.",
         "followups": [
-          "Who directed this film?",
-          "When was it released?",
-          "Who are the main actors?"
+          "Is the title spelled differently?",
+          "Where can I find more info?",
+          "Are there related actors?"
         ],
         "sources": [
           {
@@ -1278,22 +1296,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4986334139999826,
-          "search": 0.23977471899999614,
-          "rank": 0.8753074060000188,
+          "plan": 0.523844476000022,
+          "search": 0.23649508199991942,
+          "rank": 0.33567463999997926,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.6137322810000114,
-          "total": 4.125905157000005
+          "retrieve": 1.096027038000102,
+          "total": 2.5457965709999826
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.8181818181818182,
+        "sentences": 2,
+        "citation_coverage": 0.5,
         "citation_validity": 1.0,
-        "faithfulness": 0.4444444444444444
+        "faithfulness": 0.0
       }
     },
     {
@@ -1304,7 +1322,7 @@
       "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
       "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "gadgets",
+      "category": "bigtech",
       "category_by": "nvidia",
       "signal": "👁 56,109 Wikipedia views yesterday",
       "result": {
@@ -1315,11 +1333,11 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), the narrative follows criminal couple Jason Duval and Lucia Caminos as they navigate a life of crime and uncover a state-wide conspiracy after a botched score [1]. Key facts include its dual-protagonist structure, with Lucia being the first non-optional female protagonist in the series [4], and its promotional trailer \"An Extended Look\" premiering on Netflix and YouTube in August 2026 [2]. The game's world parodies Floridian and 2020s American culture, and its protagonists' dynamic is inspired by Bonnie and Clyde [1].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth entry overall [1]. Set in the fictional US state of Leonida (based on Florida), the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy [1]. The game features an open world including Vice City (Miami-inspired) and parodies 2020s American culture [1]. Lucia is the series' first non-optional playable female protagonist [4]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix on August 27, 2026 [2]. The protagonists' dynamic is inspired by Bonnie and Clyde [1].",
         "followups": [
-          "When is it expected to release?",
-          "Where is Leonida based?",
-          "Who are the main characters?"
+          "When is GTA VI releasing?",
+          "Where is Leonida located?",
+          "Who are the protagonists?"
         ],
         "sources": [
           {
@@ -1461,19 +1479,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4188134719999823,
-          "search": 0.2821257760000151,
-          "rank": 0.6768918530000008,
+          "plan": 0.4655620710000221,
+          "search": 0.2909394230000544,
+          "rank": 0.48506760300006135,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.3778732499999933,
-          "total": 3.387340953000006
+          "retrieve": 1.2415978100000302,
+          "total": 3.698283679000042
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
+        "sentences": 7,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1483,7 +1501,7 @@
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
-      "stars": 8867,
+      "stars": 8918,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
@@ -1491,7 +1509,7 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "★ 8,867 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 8,918 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?",
         "focus": "all",
@@ -1499,13 +1517,13 @@
         "queries": [
           "larp open-source project",
           "larp CNF Build GPL-3.0",
-          "Xbox Series Windows D3D12 compatibility layer"
+          "Xbox Series to Windows D3D12 compatibility layer"
         ],
-        "answer": "The new open-source project named **larp** (CNF Build) is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer that has recently gained attention as a source commit (1c2a608). It provides D3D12 compatibility for Xbox Series games on Windows without including game files, code, or assets. This project is getting attention because it enables running Xbox Series titles on Windows through a D3D12 translation layer, leveraging open-source development under the GPL-3.0-or-later license.",
+        "answer": "LARP (Live Action Role-Playing) is a form of role-playing game where participants physically portray characters in real-world settings, originating in the late 1970s and diversifying into various styles ranging from game-like to dramatic expression [1][3]. The new open-source project larp (CNF Build) is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer that has gained attention as a technical implementation enabling LARP-related applications or tools to run on modern Windows systems via Direct3D 12 hardware acceleration [5][8].",
         "followups": [
-          "How does larp achieve D3D12 compatibility?",
-          "Where can I find the larp source code?",
-          "What are the technical benefits of larp?"
+          "What does D3D12 compatibility mean?",
+          "How can I try this project?",
+          "Where is the source code located?"
         ],
         "sources": [
           {
@@ -1657,22 +1675,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.569092798000014,
-          "search": 1.8796136209999759,
-          "rank": 0.546500898000005,
+          "plan": 0.5950928849999855,
+          "search": 0.45203548100016633,
+          "rank": 1.0408308910000414,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.9952592239999944,
-          "total": 4.738990105999989
+          "retrieve": 2.0879951410001922,
+          "total": 19.91333876600015
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "sentences": 2,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.5
       }
     }
   ]
