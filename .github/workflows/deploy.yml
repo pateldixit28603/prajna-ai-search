@@ -79,6 +79,11 @@ jobs:
                 # public scorecard: must answer with today's benchmark (from GitHub, or the bundled copy)
                 sc=$(curl -s -m 60 "$SITE/api/benchmark" | python3 -c "import json,sys; d=json.load(sys.stdin); s=d['summary']; print('run=%s questions=%s pass=%s health=%s/%s data=%s' % (s['date'], len(d['questions']), d['counts']['pass'], d['health']['ok'], d['health']['total'], d['data_source']))" 2>/dev/null || echo "")
                 if [ -n "$sc" ]; then echo "::notice title=Scorecard::$sc"; else echo "::warning title=Scorecard::/api/benchmark did not return a scorecard"; fi
+                # neural voice: NVIDIA Magpie TTS through the live server (needs NVIDIA_API_KEY on Render)
+                tts=$(curl -s -m 60 -o /tmp/voice.wav -w "%{http_code} %{content_type} %{size_download}" -X POST "$SITE/api/tts" \
+                  -H "Content-Type: application/json" -d '{"text":"Hi! This is Prajna, speaking with an NVIDIA neural voice.","lang":"en"}' || echo "000")
+                if head -c 4 /tmp/voice.wav 2>/dev/null | grep -q RIFF; then echo "::notice title=Neural voice::/api/tts OK ($tts)"
+                else echo "::warning title=Neural voice::/api/tts did not return audio ($tts): $(head -c 300 /tmp/voice.wav 2>/dev/null)"; fi
                 echo "::notice::Live site is running $live"
                 exit 0
               fi

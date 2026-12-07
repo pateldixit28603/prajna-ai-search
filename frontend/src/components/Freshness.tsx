@@ -139,7 +139,7 @@ export default function Freshness({ turnId, threadId }: { turnId?: number; threa
       </div>
     );
   }
-  if (!res) return null;
+  if (!res || !res.headline || !TONE[res.tone]) return null;
 
   const tone = TONE[res.tone];
   const ToneIcon = tone.icon;

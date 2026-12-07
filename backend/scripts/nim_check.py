@@ -310,6 +310,15 @@ async def main() -> None:
         t = v["tally"]
         return f"{v['label']} for={t['for']['score']}({t['for']['backed']} backed) against={t['against']['score']}({t['against']['backed']} backed) {v['total']}s"
     results.append(await probe("debate:run", debate_run(), timeout=180))
+    # Neural voice: NVIDIA Magpie TTS Multilingual (English + Hindi), as used by Voice mode and Listen
+    from app.tts import NeuralVoice
+    async def neural_voice():
+        async with _httpx.AsyncClient(follow_redirects=True) as http5:
+            v = NeuralVoice(http5, settings.nvidia_api_key)
+            en = await v.synthesize("Hi! Jensen Huang co-founded Nvidia in 1993.", "en")
+            hi = await v.synthesize("नमस्ते, मैं प्रज्ञा हूँ।", "hi")
+        return f"magpie en={len(en) // 1024}KB hi={len(hi) // 1024}KB"
+    results.append(await probe("tts:magpie", neural_voice(), timeout=60))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}

@@ -10,6 +10,7 @@ import CommandPalette, { type Command } from "./components/CommandPalette";
 import Home, { EXAMPLES, SURPRISES, TOOLS } from "./components/Home";
 import VoiceMode, { type VoiceAnswer } from "./components/VoiceMode";
 import { useTheme, type ThemePref } from "./lib/theme";
+import { unlockAudio } from "./lib/voice";
 import Sidebar, { Logo } from "./components/Sidebar";
 import Studio, { type StudioItem } from "./components/Studio";
 import Timeline, { type TimelineItem } from "./components/Timeline";
@@ -188,7 +189,7 @@ export default function App() {
 
   const commands = useMemo<Command[]>(() => [
     { id: "new", label: "New search", hint: "/", group: "Start", icon: Plus, run: () => newThread() },
-    { id: "voice", label: "Voice mode: talk to Prajna", hint: "V", group: "Start", icon: AudioLines, run: () => setVoice(true) },
+    { id: "voice", label: "Voice mode: talk to Prajna", hint: "V", group: "Start", icon: AudioLines, run: () => openVoice() },
     { id: "surprise", label: "Surprise me with a question", group: "Start", icon: Dices, run: () => surprise() },
     ...TOOLS.map((t) => ({ id: `tool-${t.view}`, label: t.title, hint: t.models, group: "Tools", icon: t.icon, run: () => setView(t.view) })),
     { id: "scorecard", label: "Daily scorecard", hint: "Benchmark + NVIDIA health", group: "Tools", icon: Gauge, run: () => setView("scorecard") },
@@ -198,6 +199,8 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [threads, busy, threadId, focus, lang]);
 
+  const openVoice = () => { unlockAudio(); setVoice(true); };
+
   const surprise = () => ask(SURPRISES[Math.floor(Math.random() * SURPRISES.length)]);
 
   // keyboard: ⌘K / Ctrl+K opens the menu, V opens voice mode (when not typing)
@@ -206,7 +209,7 @@ export default function App() {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement as HTMLElement | null)?.tagName ?? "")
         || (document.activeElement as HTMLElement | null)?.isContentEditable;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((p) => !p); }
-      else if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "v" && !palette) { e.preventDefault(); setVoice(true); }
+      else if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "v" && !palette) { e.preventDefault(); openVoice(); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -321,8 +324,8 @@ export default function App() {
         ) : view === "studio" ? (
           <Studio items={studioItems} busy={studioBusy} nvidia={health ? health.nvidia : null} provider={health?.image_provider} onGenerate={generate} />
         ) : turns.length === 0 ? (
-          <Home onAsk={(q) => ask(q)} onOpen={(v) => setView(v)} onVoice={() => setVoice(true)} onSurprise={surprise}
-            searchBox={<SearchBox onSubmit={ask} focus={focus} setFocus={setFocus} lang={lang} setLang={setLang} aspect={aspect} setAspect={setAspect} busy={busy} onVoice={() => setVoice(true)} hints={SURPRISES} />} />
+          <Home onAsk={(q) => ask(q)} onOpen={(v) => setView(v)} onVoice={() => openVoice()} onSurprise={surprise}
+            searchBox={<SearchBox onSubmit={ask} focus={focus} setFocus={setFocus} lang={lang} setLang={setLang} aspect={aspect} setAspect={setAspect} busy={busy} onVoice={() => openVoice()} hints={SURPRISES} />} />
         ) : (
           <>
             <div className="scroll-thin flex-1 overflow-y-auto">
@@ -345,7 +348,7 @@ export default function App() {
             </div>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/95 to-transparent pt-10 pb-5">
               <div className="pointer-events-auto mx-auto max-w-3xl px-4 md:px-6">
-                <SearchBox compact onSubmit={ask} focus={focus} setFocus={setFocus} lang={lang} setLang={setLang} aspect={aspect} setAspect={setAspect} busy={busy} placeholder="Ask a follow-up…" onVoice={() => setVoice(true)} />
+                <SearchBox compact onSubmit={ask} focus={focus} setFocus={setFocus} lang={lang} setLang={setLang} aspect={aspect} setAspect={setAspect} busy={busy} placeholder="Ask a follow-up…" onVoice={() => openVoice()} />
               </div>
             </div>
           </>

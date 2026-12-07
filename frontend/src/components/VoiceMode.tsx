@@ -1,11 +1,22 @@
 import { AudioLines, Keyboard, Loader2, Mic, MicOff, Send, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getSpoken, type Source } from "../lib/api";
-import { canListen, canSpeak, speak, speechLang, stopSpeaking, toSpeech, useDictation } from "../lib/voice";
+import { canListen, canSpeak, getVoiceStyle, lastVoiceEngine, setVoiceStyle, speakAsync, speechLang, stopSpeaking, toSpeech, unlockAudio, useDictation, voiceLevel, type SpeakEngine, type VoiceStyle } from "../lib/voice";
 
 export type VoiceAnswer = { answer: string; turnId?: number; threadId: string | null; lang?: string; sources: Source[] };
 type Phase = "idle" | "listening" | "thinking" | "speaking";
 type Line = { who: "you" | "prajna"; text: string; by?: string; sources?: Source[] };
+
+// What a person says while they look something up. Spoken only with the neural voice.
+const FILLERS: Record<string, string[]> = {
+  en: ["Let me look that up.", "Okay, give me a second.", "Good question. Let me check.", "Hmm, let me find that for you.", "Sure, one moment."],
+  hi: ["अच्छा सवाल है, एक पल।", "ज़रा एक सेकंड।", "ठीक है, अभी देखते हैं।"],
+};
+const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+const VOICES: { id: VoiceStyle; name: string; label: string; hello: string }[] = [
+  { id: "female", name: "Aria", label: "Female", hello: "Hi, I'm Aria. Ask me anything." },
+  { id: "male", name: "Leo", label: "Male", hello: "Hey, I'm Leo. What would you like to know?" },
+];
 
 const LABEL: Record<Phase, string> = {
   idle: "Tap the orb and ask anything",
@@ -29,15 +40,29 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
   openRef.current = open;
   const recLang = speechLang(lang === "auto" ? null : lang);
 
+  const [style, setStyle] = useState<VoiceStyle>(getVoiceStyle);
+  const [engine, setEngine] = useState<SpeakEngine | null>(null);
+  const token = useRef(0);                     // bumps on every interrupt, so a stopped reply never re-opens the mic
+  const orbRef = useRef<HTMLButtonElement>(null);
+
   const handle = useCallback(async (q: string) => {
     if (!q.trim()) return;
+    const my = ++token.current;
     setLines((ls) => [...ls.slice(-6), { who: "you", text: q }]);
     setPhase("thinking");
+    const fl = recLang.toLowerCase().startsWith("hi") ? "hi" : "en";
+    const filler = lastVoiceEngine() !== "browser" ? speakAsync(pick(FILLERS[fl]), { lang: fl }) : null;
+    if (filler) stopRef.current = filler.stop;
     const res = await ask(q);
-    if (!openRef.current) return;
+    if (!openRef.current || my !== token.current) return;
     if (!res || !res.answer.trim()) {
-      setLines((ls) => [...ls, { who: "prajna", text: "Sorry, I couldn't find an answer to that. Try asking another way." }]);
-      setPhase("idle");
+      const sorry = "Sorry, I couldn't find a good answer to that. Could you ask it another way?";
+      setLines((ls) => [...ls, { who: "prajna", text: sorry }]);
+      if (filler) await filler.done;
+      const s = speakAsync(sorry, { lang: "en", onStart: setEngine });
+      stopRef.current = s.stop;
+      await s.done;
+      if (openRef.current && my === token.current) setPhase("idle");
       return;
     }
     let text = "", by = "Read from the answer";
@@ -45,22 +70,22 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
       try {
         const sp = await getSpoken({ turn_id: res.turnId, thread_id: res.threadId, lang: res.lang });
         text = sp.text;
-        if (sp.mode === "nvidia") by = "Spoken reply by NVIDIA Nemotron Bolt";
+        if (sp.mode === "nvidia") by = "Reply written by NVIDIA Nemotron Bolt";
       } catch { /* fall back to the answer itself */ }
     }
     if (!text) text = toSpeech(res.answer).split(/(?<=[.!?।。؟])\s+/).slice(0, 3).join(" ");
-    if (!openRef.current) return;
+    if (filler) await filler.done;               // let the "let me check" finish, like a person would
+    if (!openRef.current || my !== token.current) return;
     setLines((ls) => [...ls, { who: "prajna", text, by, sources: res.sources.slice(0, 4) }]);
     setPhase("speaking");
-    stopRef.current = speak(text, {
-      lang: speechLang(res.lang),
-      onEnd: () => {
-        if (!openRef.current) return;
-        setPhase("idle");
-        if (handsFreeRef.current && canListen()) setTimeout(() => openRef.current && listenRef.current(), 350);
-      },
-    });
-  }, [ask]);
+    const s = speakAsync(text, { lang: res.lang, onStart: setEngine });
+    stopRef.current = s.stop;
+    await s.done;
+    if (!openRef.current || my !== token.current) return;
+    setPhase("idle");
+    if (handsFreeRef.current && canListen()) setTimeout(() => openRef.current && my === token.current && listenRef.current(), 450);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ask, recLang]);
 
   const dict = useDictation((t) => handle(t));
   const handsFreeRef = useRef(handsFree);
@@ -75,10 +100,22 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
       setLines([]);
       if (canListen()) listenRef.current();
     } else {
-      stopRef.current(); stopSpeaking(); dict.stop(); setPhase("idle");
+      token.current++; stopRef.current(); stopSpeaking(); dict.stop(); setPhase("idle");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  useEffect(() => {
+    if (phase !== "speaking") { if (orbRef.current) orbRef.current.style.transform = ""; return; }
+    let raf = 0;
+    const tick = () => {
+      const lv = voiceLevel();
+      if (orbRef.current) orbRef.current.style.transform = `scale(${1 + lv * 0.22})`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [phase]);
 
   useEffect(() => {
     if (!open) return;
@@ -90,12 +127,22 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
   if (!open) return null;
 
   const orb = () => {
-    if (phase === "speaking") { stopRef.current(); listenRef.current(); }
+    unlockAudio();
+    if (phase === "speaking" || phase === "thinking") { token.current++; stopRef.current(); listenRef.current(); }
     else if (phase === "listening") dict.stop();
     else if (phase === "idle") { if (canListen()) listenRef.current(); else setTyping(true); }
   };
 
-  const sendTyped = () => { const q = typed.trim(); if (q && phase !== "thinking") { setTyped(""); stopRef.current(); handle(q); } };
+  const sendTyped = () => { const q = typed.trim(); if (q && phase !== "thinking") { unlockAudio(); setTyped(""); token.current++; stopRef.current(); handle(q); } };
+  const chooseVoice = (v: (typeof VOICES)[number]) => {
+    unlockAudio();
+    setStyle(v.id); setVoiceStyle(v.id);
+    if (phase === "idle" || phase === "listening") {
+      dict.stop(); token.current++;
+      const s = speakAsync(v.hello, { lang: "en", onStart: setEngine });
+      stopRef.current = s.stop;
+    }
+  };
   const last = lines.slice(-4);
 
   return (
@@ -103,7 +150,15 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
       className="fixed inset-0 z-50 flex flex-col bg-ink/95 backdrop-blur-md fade-up">
       <header className="flex items-center justify-between px-4 py-3 md:px-6">
         <span className="flex items-center gap-2 text-sm font-medium"><AudioLines size={16} className="text-nv" /> Voice mode</span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center rounded-full border border-line bg-panel p-0.5 text-xs" role="radiogroup" aria-label="Voice">
+            {VOICES.map((v) => (
+              <button key={v.id} role="radio" aria-checked={style === v.id} onClick={() => chooseVoice(v)} title={`${v.name} (${v.label.toLowerCase()} voice)`}
+                className={`rounded-full px-2.5 py-1 transition ${style === v.id ? "bg-nv text-ink" : "text-muted hover:text-text"}`}>
+                {v.name}
+              </button>
+            ))}
+          </div>
           <label className="flex cursor-pointer items-center gap-2 text-xs text-muted" title="Start listening again after each answer">
             <input type="checkbox" checked={handsFree} onChange={(e) => setHandsFree(e.target.checked)} className="accent-[var(--color-nv)]" />
             Hands-free
@@ -113,8 +168,7 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
       </header>
 
       <div className="flex flex-1 flex-col items-center justify-center px-4">
-        <button onClick={orb} aria-label={phase === "listening" ? "Stop listening" : phase === "speaking" ? "Interrupt and ask" : "Start listening"}
-          disabled={phase === "thinking"}
+        <button ref={orbRef} onClick={orb} aria-label={phase === "listening" ? "Stop listening" : phase === "speaking" || phase === "thinking" ? "Interrupt and ask" : "Start listening"}
           className={`voice-orb grid h-36 w-36 place-items-center rounded-full md:h-44 md:w-44 ${phase === "listening" ? "listening" : phase === "thinking" ? "thinking" : ""}`}>
           {phase === "speaking" ? (
             <span className="flex h-12 items-end gap-1.5" aria-hidden>
@@ -138,7 +192,7 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
               </p>
               {l.who === "prajna" && (
                 <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
-                  {l.by}
+                  {l.by}{engine === "neural" ? " · voice: NVIDIA Magpie" : engine === "browser" ? " · browser voice" : ""}
                   {l.sources?.map((s) => (
                     <a key={s.n} href={s.url} target="_blank" rel="noreferrer" className="rounded-full border border-line px-2 py-0.5 hover:border-nv/60 hover:text-text">
                       [{s.n}] {s.domain}
@@ -178,7 +232,7 @@ export default function VoiceMode({ open, onClose, ask, lang }: {
           </div>
         )}
         <p className="mt-4 text-center text-[11px] text-muted">
-          Your voice is turned into text by your browser · answers come from open sources via NVIDIA NIM · Esc to close
+          Your speech is turned into text by your browser · answers from open sources, spoken by an NVIDIA neural voice · Esc to close
         </p>
       </footer>
     </div>

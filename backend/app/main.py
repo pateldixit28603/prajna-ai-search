@@ -15,7 +15,7 @@ from pathlib import Path
 import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -33,6 +33,7 @@ from .infographic import infographic as run_infographic
 from .agreement import agreement as run_agreement
 from .freshness import freshness as run_freshness
 from .speak import spoken as run_spoken
+from .tts import MAX_CHARS as TTS_MAX_CHARS, MODEL as TTS_MODEL, VOICES as TTS_VOICES, NeuralVoice, TTSUnavailable
 from .benchmark import BenchmarkService
 from .builder import KINDS as BUILD_KINDS, build_stream
 from .codecheck import LANGS as CODE_LANGS, MAX_CHARS as CODE_MAX_CHARS, MAX_LINES as CODE_MAX_LINES, review as run_code_review
@@ -75,6 +76,8 @@ def build_engine(http: httpx.AsyncClient) -> tuple[AnswerEngine, LocalIndex]:
 async def lifespan(app: FastAPI):
     http = httpx.AsyncClient(follow_redirects=True, limits=httpx.Limits(max_connections=40))
     app.state.http = http
+    if not getattr(app.state, "tts", None):
+        app.state.tts = NeuralVoice(http, settings.nvidia_api_key)
     if not getattr(app.state, "engine", None):          # tests may inject their own engine
         app.state.engine, app.state.local = build_engine(http)
     if not getattr(app.state, "research", None):
@@ -101,6 +104,7 @@ app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_cr
                    allow_methods=["*"], allow_headers=["*"])
 limiter = RateLimiter(per_minute=30)
 image_limiter = RateLimiter(per_minute=6)
+tts_limiter = RateLimiter(per_minute=90)          # one request per spoken sentence
 
 
 class SearchRequest(BaseModel):
@@ -157,6 +161,12 @@ class AgreementRequest(BaseModel):
     turn_id: int
     thread_id: str = Field(..., min_length=1, max_length=64)
     refresh: bool = False
+
+
+class TTSRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=TTS_MAX_CHARS)
+    lang: str | None = "en"
+    voice: str = "female"              # "female" (Aria) or "male" (Leo)
 
 
 class SpeakRequest(BaseModel):
@@ -217,7 +227,9 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share", "scorecard", "freshness", "voice"],
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
+                  "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
         "image_provider": "gemini" if settings.gemini_api_key else "nvidia",
         "image_styles": {k: v[0] for k, v in STYLES.items()},
@@ -460,6 +472,25 @@ async def facts_route(req: FactsRequest, request: Request):
     return out | {"cached": False}
 
 
+@app.post("/api/tts")
+async def tts_route(req: TTSRequest, request: Request):
+    """Human-sounding speech for one sentence: NVIDIA Magpie TTS Multilingual -> WAV.
+    503/422 tell the browser to use its own voice instead."""
+    client_ip = request.client.host if request.client else "anon"
+    if not tts_limiter.allow(client_ip):
+        raise HTTPException(429, "Too many voice requests — slow down a little.")
+    lang = L.normalize(req.lang) or "en"
+    voice: NeuralVoice = request.app.state.tts
+    if not voice.supports(lang):
+        raise HTTPException(422, "No neural voice for this language yet.")
+    try:
+        audio = await voice.synthesize(req.text, lang, req.voice)
+    except TTSUnavailable as e:
+        raise HTTPException(503, f"Neural voice unavailable: {e}")
+    return Response(audio, media_type="audio/wav",
+                    headers={"Cache-Control": "private, max-age=86400", "X-Voice-Model": TTS_MODEL})
+
+
 @app.post("/api/speak")
 async def speak_route(req: SpeakRequest, request: Request):
     """Voice mode: a short, natural spoken version of a stored answer (Nemotron Bolt), cached per language."""
@@ -469,7 +500,7 @@ async def speak_route(req: SpeakRequest, request: Request):
         raise HTTPException(404, "Answer not found. Ask the question again to hear it.")
     meta = turn["meta"] or {}
     lang = L.normalize(req.lang) or meta.get("lang") or "en"
-    cached = (meta.get("spoken") or {}).get(lang)
+    cached = (meta.get("spoken_v2") or {}).get(lang)
     if cached:
         return cached | {"cached": True}
     answer = (meta.get("translations") or {}).get(lang) if lang != meta.get("lang") else None
@@ -477,9 +508,9 @@ async def speak_route(req: SpeakRequest, request: Request):
     client_ip = request.client.host if request.client else "anon"
     if not limiter.allow(client_ip):
         raise HTTPException(429, "Too many requests — slow down a little.")
-    out = await run_spoken(request.app.state.engine, answer, lang) | {"lang": lang}
+    out = await run_spoken(request.app.state.engine, answer, lang, turn["question"]) | {"lang": lang}
     if out["mode"] == "nvidia":
-        store.save_meta(turn["id"], "spoken", (meta.get("spoken") or {}) | {lang: out})
+        store.save_meta(turn["id"], "spoken_v2", (meta.get("spoken_v2") or {}) | {lang: out})
     return out | {"cached": False}
 
 

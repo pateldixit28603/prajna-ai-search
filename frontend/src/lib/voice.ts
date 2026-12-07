@@ -1,5 +1,5 @@
-/** Voice for Prajna: speech-to-text (Web Speech API) and read-aloud (speechSynthesis), both in the browser.
- *  Nothing audio leaves the visitor's browser except through the browser's own speech service. */
+/** Voice for Prajna. Listening: the browser's speech recognition (Web Speech API).
+ *  Speaking: NVIDIA Magpie TTS (human-sounding neural voice, via /api/tts), with the browser's own voice as backup. */
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const BCP47: Record<string, string> = { en: "en-US", hi: "hi-IN", zh: "zh-CN", es: "es-ES", ar: "ar-SA", ru: "ru-RU" };
@@ -71,25 +71,173 @@ export function pickVoice(lang: string): SpeechSynthesisVoice | null {
   return pool.find((v) => NICE.test(v.name)) ?? pool.find((v) => v.localService) ?? pool[0] ?? null;
 }
 
-export type SpeakState = "idle" | "speaking" | "paused";
-type SpeakOpts = { lang: string; rate?: number; onEnd?: () => void; onProgress?: (i: number, n: number) => void };
+export type VoiceStyle = "female" | "male";
+export type SpeakEngine = "neural" | "browser";
+type SpeakOpts = {
+  lang?: string | null;              // answer language code (en, hi, zh, es, ar, ru)
+  rate?: number;
+  onEnd?: () => void;
+  onProgress?: (i: number, n: number) => void;
+  onStart?: (engine: SpeakEngine) => void;
+};
+
+const BASE = import.meta.env.VITE_API_URL ?? "";
+const STYLE_KEY = "prajna-voice";
+export function getVoiceStyle(): VoiceStyle {
+  try { return localStorage.getItem(STYLE_KEY) === "male" ? "male" : "female"; } catch { return "female"; }
+}
+export function setVoiceStyle(v: VoiceStyle) { try { localStorage.setItem(STYLE_KEY, v); } catch { /* ignore */ } }
+
+// ---- NVIDIA neural voice (Magpie TTS via /api/tts), played through Web Audio so it is gapless and measurable
+let ctx: AudioContext | null = null;
+let analyser: AnalyserNode | null = null;
+let neuralDownUntil = 0;
+const noNeural = new Set<string>();          // languages the neural voice doesn't speak (e.g. Russian)
+let lastEngine: SpeakEngine | null = null;
+
+function audio(): AudioContext | null {
+  if (typeof window === "undefined") return null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const AC = window.AudioContext || (window as any).webkitAudioContext;
+  if (!AC) return null;
+  if (!ctx) {
+    ctx = new AC();
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 512;
+    analyser.connect(ctx.destination);
+  }
+  return ctx;
+}
+
+/** Call from a click/tap: browsers only allow sound after a user gesture (iPhone especially). */
+export function unlockAudio() {
+  const c = audio();
+  if (c && c.state === "suspended") c.resume().catch(() => {});
+  if (c) {                                    // a 1-sample silent buffer fully unlocks iOS
+    const b = c.createBuffer(1, 1, 22050);
+    const src = c.createBufferSource();
+    src.buffer = b; src.connect(c.destination); src.start(0);
+  }
+}
+
+/** 0..1 loudness of the neural voice right now (for the speaking orb). */
+export function voiceLevel(): number {
+  if (!analyser) return 0;
+  const data = new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(data);
+  let sum = 0;
+  for (const v of data) { const x = (v - 128) / 128; sum += x * x; }
+  return Math.min(1, Math.sqrt(sum / data.length) * 3.2);
+}
+
+export const lastVoiceEngine = () => lastEngine;
+const neuralOk = (lang: string) => Date.now() > neuralDownUntil && !noNeural.has(lang) && !!audio();
+
+async function fetchClip(text: string, lang: string, style: VoiceStyle, signal: AbortSignal): Promise<AudioBuffer | null> {
+  try {
+    const r = await fetch(`${BASE}/api/tts`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal,
+      body: JSON.stringify({ text: text.slice(0, 600), lang, voice: style }),
+    });
+    if (r.status === 422) { noNeural.add(lang); return null; }
+    if (!r.ok) { neuralDownUntil = Date.now() + 60_000; return null; }
+    const buf = await r.arrayBuffer();
+    return await audio()!.decodeAudioData(buf);
+  } catch (e) {
+    if ((e as Error).name !== "AbortError") neuralDownUntil = Date.now() + 60_000;
+    return null;
+  }
+}
 
 let session = 0;
+let stopCurrent: () => void = () => {};
 
-/** Read text aloud, chunk by chunk. Returns a stop function. Only one thing speaks at a time. */
-export function speak(text: string, { lang, rate = 1, onEnd, onProgress }: SpeakOpts): () => void {
+/** Read text aloud with the NVIDIA neural voice (sentence by sentence, the next one fetched while the current
+ *  one plays), or the browser's voice when the neural voice is unavailable. Returns a stop function. */
+export function speak(text: string, opts: SpeakOpts = {}): () => void {
+  stopCurrent();
+  const my = ++session;
+  const lang = opts.lang && /^[a-z]{2}$/.test(opts.lang) ? opts.lang : "en";
+  const parts = chunks(text, 160);       // short pieces: the first sentence starts playing sooner
+  const ctrl = new AbortController();
+  let source: AudioBufferSourceNode | null = null;
+  let browserStop: (() => void) | null = null;
+  const alive = () => my === session;
+  const stop = () => {
+    if (!alive()) return;
+    session++;
+    ctrl.abort();
+    try { source?.stop(); } catch { /* ended */ }
+    browserStop?.();
+    if (canSpeak()) window.speechSynthesis.cancel();
+  };
+  stopCurrent = stop;
+  if (!parts.length) { opts.onEnd?.(); return stop; }
+
+  if (!neuralOk(lang)) {
+    lastEngine = "browser";
+    opts.onStart?.("browser");
+    browserStop = speakBrowser(parts, lang, opts, alive);
+    return stop;
+  }
+
+  const style = getVoiceStyle();
+  const clips: Promise<AudioBuffer | null>[] = [];
+  const want = (i: number) => { if (i < parts.length && !clips[i]) clips[i] = fetchClip(parts[i], lang, style, ctrl.signal); };
+  want(0); want(1);
+  let started = false;
+  const play = async (i: number) => {
+    if (!alive()) return;
+    if (i >= parts.length) { opts.onEnd?.(); return; }
+    want(i + 1); want(i + 2);
+    const buf = await clips[i];
+    if (!alive()) return;
+    if (!buf) {                                   // neural voice failed: finish with the browser voice
+      lastEngine = "browser";
+      if (!started) opts.onStart?.("browser");
+      browserStop = speakBrowser(parts.slice(i), lang, { ...opts, onProgress: (k, n) => opts.onProgress?.(i + k, i + n) }, alive);
+      return;
+    }
+    const c = audio()!;
+    if (c.state === "suspended") await c.resume().catch(() => {});
+    if (!started) { started = true; lastEngine = "neural"; opts.onStart?.("neural"); }
+    opts.onProgress?.(i, parts.length);
+    source = c.createBufferSource();
+    source.buffer = buf;
+    source.playbackRate.value = opts.rate ?? 1;
+    source.connect(analyser!);
+    source.onended = () => { if (alive()) setTimeout(() => play(i + 1), 90); };   // a breath between sentences
+    source.start();
+  };
+  play(0);
+  return stop;
+}
+
+/** Promise version: resolves when the text has been spoken (or was stopped). */
+export function speakAsync(text: string, opts: Omit<SpeakOpts, "onEnd"> = {}): { done: Promise<void>; stop: () => void } {
+  let stop = () => {};
+  const done = new Promise<void>((resolve) => {
+    let resolved = false;
+    const fin = () => { if (!resolved) { resolved = true; resolve(); } };
+    const s = speak(text, { ...opts, onEnd: fin });
+    stop = () => { s(); fin(); };
+  });
+  return { done, stop };
+}
+
+function speakBrowser(parts: string[], lang: string, { rate = 1, onEnd, onProgress }: SpeakOpts, alive: () => boolean): () => void {
   if (!canSpeak()) { onEnd?.(); return () => {}; }
   const synth = window.speechSynthesis;
   synth.cancel();
-  const my = ++session;
-  const parts = chunks(text);
-  const voice = pickVoice(lang);
+  const tag = speechLang(lang);
   let i = 0;
+  let cancelled = false;
   const next = () => {
-    if (my !== session) return;
+    if (cancelled || !alive()) return;
     if (i >= parts.length) { onEnd?.(); return; }
+    const voice = pickVoice(tag);
     const u = new SpeechSynthesisUtterance(parts[i]);
-    u.lang = voice?.lang ?? lang;
+    u.lang = voice?.lang ?? tag;
     if (voice) u.voice = voice;
     u.rate = rate;
     u.onend = () => { i += 1; next(); };
@@ -97,11 +245,13 @@ export function speak(text: string, { lang, rate = 1, onEnd, onProgress }: Speak
     onProgress?.(i, parts.length);
     synth.speak(u);
   };
-  next();
-  return () => { if (my === session) { session++; synth.cancel(); } };
+  // voices load asynchronously in Chrome: wait briefly so a good voice is picked, not the robotic default
+  if (voices().length) next(); else setTimeout(next, 400);
+  return () => { cancelled = true; synth.cancel(); };
 }
 
 export function stopSpeaking() {
+  stopCurrent();
   session++;
   if (canSpeak()) window.speechSynthesis.cancel();
 }
@@ -128,9 +278,12 @@ export function useDictation(onFinal: (text: string) => void) {
     const r = new R();
     r.lang = lang;
     r.interimResults = true;
-    r.continuous = false;
+    r.continuous = true;               // keep listening through short pauses, like a person would
     r.maxAlternatives = 1;
     let heard = "";
+    let quiet: ReturnType<typeof setTimeout> | undefined;
+    const hush = (ms: number) => { clearTimeout(quiet); quiet = setTimeout(() => { try { r.stop(); } catch { /* done */ } }, ms); };
+    hush(8000);                        // nothing said at all: give up after 8 s
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     r.onresult = (e: any) => {
       let fin = "", mid = "";
@@ -138,8 +291,9 @@ export function useDictation(onFinal: (text: string) => void) {
         const t = e.results[i][0].transcript;
         if (e.results[i].isFinal) fin += t; else mid += t;
       }
-      heard = (fin || heard).trim();
+      heard = (fin + " " + mid).trim() || heard;
       setInterim((fin + " " + mid).trim());
+      hush(mid ? 1600 : 1100);           // you've stopped talking: answer after a short, natural pause
     };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     r.onerror = (e: any) => {
@@ -150,6 +304,7 @@ export function useDictation(onFinal: (text: string) => void) {
         : code === "aborted" ? "" : "Voice input stopped unexpectedly. Try again.");
     };
     r.onend = () => {
+      clearTimeout(quiet);
       setListening(false);
       const text = heard.trim();
       setInterim("");

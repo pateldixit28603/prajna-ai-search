@@ -1,6 +1,6 @@
 import { Loader2, Pause, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { canSpeak, speak, speechLang, stopSpeaking, toSpeech } from "../lib/voice";
+import { canSpeak, speak, stopSpeaking, toSpeech, unlockAudio, type SpeakEngine } from "../lib/voice";
 
 const RATES = [1, 1.25, 1.5, 0.85];
 
@@ -9,15 +9,17 @@ export default function ListenButton({ text, lang }: { text: string; lang?: stri
   const [state, setState] = useState<"idle" | "starting" | "speaking">("idle");
   const [rate, setRate] = useState(1);
   const [progress, setProgress] = useState<[number, number]>([0, 0]);
+  const [engine, setEngine] = useState<SpeakEngine | null>(null);
   const stopRef = useRef<() => void>(() => {});
 
   useEffect(() => () => stopRef.current(), []);
-  if (!canSpeak() || !text.trim()) return null;
+  if ((!canSpeak() && !("AudioContext" in window)) || !text.trim()) return null;
 
   const start = (r = rate) => {
     setState("starting");
+    unlockAudio();
     stopRef.current = speak(toSpeech(text), {
-      lang: speechLang(lang), rate: r,
+      lang, rate: r, onStart: setEngine,
       onProgress: (i, n) => { setState("speaking"); setProgress([i, n]); },
       onEnd: () => { setState("idle"); setProgress([0, 0]); },
     });
@@ -34,7 +36,7 @@ export default function ListenButton({ text, lang }: { text: string; lang?: stri
   return (
     <span className="inline-flex items-center gap-0.5">
       <button onClick={active ? stop : () => start()} aria-pressed={active}
-        title={active ? "Stop reading" : "Read this answer aloud"}
+        title={active ? "Stop reading" : "Read this answer aloud with a natural NVIDIA voice"}
         className={`flex items-center gap-1.5 rounded-lg px-2 py-1 transition hover:bg-panel hover:text-text ${active ? "text-nv" : ""}`}>
         {state === "starting" ? <Loader2 size={13} className="animate-spin" />
           : active ? <Pause size={13} /> : <Volume2 size={13} />}
@@ -47,6 +49,7 @@ export default function ListenButton({ text, lang }: { text: string; lang?: stri
               ))}
             </span>
             {progress[1] > 1 && <span className="font-mono text-[10.5px] text-muted">{progress[0] + 1}/{progress[1]}</span>}
+            {engine === "neural" && <span className="hidden text-[10.5px] text-muted sm:inline">· NVIDIA voice</span>}
           </span>
         ) : "Listen"}
       </button>
