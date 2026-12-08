@@ -23,7 +23,6 @@ const MAIN: (number | [number])[][] = [
   [[2.3], ...Array(10).fill(1), [2.7]],
   [1, 1, 1, [1.3], [6], [1.3], 1, 1, 1],
 ];
-const NUMPAD = [4, 4, 4, 4, 4, 4];
 
 function Keys({ rows }: { rows: (number | [number])[][] }) {
   return (
@@ -90,9 +89,10 @@ export default function LaptopIntro({ onDone }: { onDone: () => void }) {
               <div className="lx-shadow" aria-hidden />
               <div className="lx-face lx-bottom" />
               <div className="lx-face lx-deck">
-                <div className="lx-kbd">
-                  <div className="lx-main"><Keys rows={MAIN} /></div>
-                  <div className="lx-num"><Keys rows={NUMPAD.map((n) => Array(n).fill(1))} /></div>
+                <div className="lx-kbdwrap">
+                  <span className="lx-spk" />
+                  <div className="lx-kbd"><div className="lx-main"><Keys rows={MAIN} /></div></div>
+                  <span className="lx-spk" />
                 </div>
                 <div className="lx-pad" />
                 <span className="lx-power" />
@@ -106,6 +106,7 @@ export default function LaptopIntro({ onDone }: { onDone: () => void }) {
             <div className="lx-lid">
               <div className="lx-face lx-screenface">
                 <div ref={screen} className="lx-screen">
+                  <div className="lx-wall" aria-hidden><i /><i /><i /><i /></div>
                   <div className="lx-os">
                     <svg viewBox="0 0 32 32" className="lx-logo" aria-hidden>
                       <circle cx="16" cy="16" r="14" fill="#76b900" /><circle cx="16" cy="16" r="6" fill="#0b0f0a" /><circle cx="16" cy="16" r="2.2" fill="#76b900" />
