@@ -309,6 +309,22 @@ export async function getAgreement(body: { turn_id: number; thread_id: string; r
   return r.json();
 }
 
+export type QuizQuestion = { q: string; options: string[]; answer: number; cite: number; quote: string; why: string };
+export type QuizResult = {
+  questions: QuizQuestion[]; dropped: number; question: string;
+  sources: { n: number; title: string; domain: string; url: string }[];
+  mode: "nvidia" | "extractive"; model: string | null; note: string; cached?: boolean;
+};
+
+/** Quiz me: multiple-choice questions on a saved answer, each proven by a quote from its source (cached on the answer). */
+export async function getQuiz(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<QuizResult> {
+  const r = await fetch(`${BASE}/api/quiz`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type BuildFact = { n: number; title: string; url: string; source: string; domain: string; text: string };
 export type BuildCheck = { id: string; label: string; ok: boolean; detail: string; level: "ok" | "warn" | "error" | "info" };
 export type BuildResult = {

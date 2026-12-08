@@ -1,5 +1,5 @@
-import { AlertTriangle, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale } from "lucide-react";
-import { useState } from "react";
+import { AlertTriangle, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale } from "lucide-react";
+import { useRef, useState } from "react";
 import { splitPair, timelineTopic, translateAnswer, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
 import Agreement from "./Agreement";
@@ -9,6 +9,7 @@ import Freshness from "./Freshness";
 import InfographicButton from "./Infographic";
 import ListenButton from "./Listen";
 import GlassBox from "./GlassBox";
+import Quiz from "./Quiz";
 import ResearchPanel from "./ResearchPanel";
 import { ShareButton } from "./Share";
 import Sources, { SourceList, SourceSkeleton } from "./Sources";
@@ -97,11 +98,12 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "sources" | "agreement" | "research" | "glassbox";
+type Tab = "answer" | "sources" | "agreement" | "quiz" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "sources", label: "Sources", icon: Layers },
   { id: "agreement", label: "Agreement", icon: Scale },
+  { id: "quiz", label: "Quiz", icon: BookOpenCheck },
   { id: "research", label: "Research", icon: GraduationCap },
   { id: "glassbox", label: "Glass box", icon: ScanEye },
 ];
@@ -115,6 +117,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
   const pair = splitPair(turn.question);
   const tlTopic = pair ? null : timelineTopic(turn.question);
   const [tab, setTab] = useState<Tab>("answer");
+  const top = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const streaming = live && turn.stage === "writing";
   const done = turn.stage === "done";
@@ -131,7 +134,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
   };
 
   return (
-    <article className="border-b border-line pb-10">
+    <article ref={top} className="scroll-mt-20 border-b border-line pb-10">
       <h2 dir="auto" className="font-display text-[1.7rem] leading-tight font-semibold tracking-tight md:text-3xl">{turn.question}</h2>
       {pair && onCompare && (
         <button onClick={() => onCompare(pair[0], pair[1])}
@@ -153,7 +156,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
             title={t === "glassbox" ? "See every step behind this answer: NVIDIA models, timings, rerank scores"
-              : t === "agreement" ? "Where the sources agree and disagree, claim by claim" : undefined}
+              : t === "agreement" ? "Where the sources agree and disagree, claim by claim"
+              : t === "quiz" ? "Test yourself on this answer: every question is proven by a quote from its source" : undefined}
             className={`-mb-px flex shrink-0 items-center gap-1.5 border-b-2 pb-2.5 transition ${
               tab === t ? "border-nv text-text" : "border-transparent text-muted hover:text-text"
             }`}
@@ -172,6 +176,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
 
       {tab === "agreement" ? (
         <Agreement turn={turn} threadId={threadId} />
+      ) : tab === "quiz" ? (
+        <Quiz turn={turn} threadId={threadId} />
       ) : tab === "glassbox" ? (
         <GlassBox turn={turn} />
       ) : tab === "research" ? (
@@ -216,6 +222,13 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                 {copied ? <Check size={13} className="text-nv" /> : <Copy size={13} />} {copied ? "Copied" : "Copy"}
               </button>
               {turn.answer && <ListenButton text={text} lang={shown} />}
+              {turn.answer && !chat && turn.turnId != null && (
+                <button onClick={() => { setTab("quiz"); top.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                  className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
+                  title="Test yourself: multiple-choice questions, each proven by a source">
+                  <BookOpenCheck size={13} /> Quiz me
+                </button>
+              )}
               {turn.answer && !chat && <InfographicButton turnId={turn.turnId} threadId={threadId} />}
               {turn.answer && <ShareButton turnId={turn.turnId} threadId={threadId} lang={shown} />}
               {turn.meta?.total != null && (

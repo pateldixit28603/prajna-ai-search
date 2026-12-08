@@ -236,6 +236,24 @@ async def main() -> None:
             raise RuntimeError(f"expected 'disputed' on the test claim, got {status}: {m}")
         return f"{model.split('/')[-1]} status={status}"
     results.append(await probe("agreement:matrix", agreement_matrix()))
+    # Quiz me: the answer model must write questions whose proof quotes are really in the cited passages
+    from app.quiz import quiz as run_quiz
+    async def quiz_questions():
+        turn = {"question": "When was Nvidia founded and what is CUDA?",
+                "answer": "Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem [1]. "
+                          "It created CUDA, a parallel computing platform, in 2006 [2].",
+                "sources": [{"n": 1, "title": "Nvidia", "url": "https://en.wikipedia.org/wiki/Nvidia", "domain": "en.wikipedia.org"},
+                            {"n": 2, "title": "CUDA", "url": "https://en.wikipedia.org/wiki/CUDA", "domain": "en.wikipedia.org"}],
+                "meta": {"passages": {"1": ["Nvidia Corporation is an American technology company headquartered in Santa Clara, "
+                                            "California. It was founded on April 5, 1993, by Jensen Huang, Chris Malachowsky "
+                                            "and Curtis Priem. It designs graphics processing units (GPUs)."],
+                                      "2": ["CUDA is a parallel computing platform and application programming interface "
+                                            "created by Nvidia in 2006. It lets software use GPUs for general-purpose processing."]}}}
+        r = await run_quiz(SimpleNamespace(nv=nv, s=settings), turn)
+        if r["mode"] != "nvidia":
+            raise RuntimeError(f"no usable quiz from the answer models ({len(r['questions'])} fallback questions)")
+        return f"{r['model'].split('/')[-1]} questions={len(r['questions'])} dropped={r['dropped']}"
+    results.append(await probe("quiz:questions", quiz_questions()))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
     from app.builder import build_stream
     async def build_html():

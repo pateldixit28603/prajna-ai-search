@@ -32,6 +32,7 @@ from .perspectives import PerspectiveService
 from .debate import debate_stream
 from .infographic import infographic as run_infographic
 from .agreement import agreement as run_agreement
+from .quiz import quiz as run_quiz
 from .freshness import freshness as run_freshness
 from .speak import clean_spoken, spoken as run_spoken
 from .chat import chat_reply, route as chat_route
@@ -229,7 +230,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -578,6 +579,29 @@ async def infographic_route(req: FactsRequest, request: Request):
         raise HTTPException(502, f"Infographic failed: {type(e).__name__}. Try again in a moment.")
     if out["mode"] == "nvidia":
         store.save_meta(turn["id"], "infographic", out)
+    return out | {"cached": False}
+
+
+@app.post("/api/quiz")
+async def quiz_route(req: FactsRequest, request: Request):
+    """Quiz me: multiple-choice questions on a stored answer, each proven by a quote from its source (cached on the turn)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat"):
+        raise HTTPException(404, "Answer not found. Ask the question again to make a quiz.")
+    cached = turn["meta"].get("quiz")
+    if cached and not req.refresh:
+        return cached | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await run_quiz(request.app.state.engine, turn)
+    except Exception as e:
+        log.exception("quiz failed")
+        raise HTTPException(502, f"Quiz failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] == "nvidia":          # don't cache the fill-in-the-blank fallback; retry the model next time
+        store.save_meta(turn["id"], "quiz", out)
     return out | {"cached": False}
 
 

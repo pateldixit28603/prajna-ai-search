@@ -183,3 +183,14 @@ def offline_nv(tmp_path):
 def online_nv(tmp_path):
     s = make_settings(tmp_path, key="nvapi-test")
     return s, NvidiaClient(s, client=httpx.AsyncClient(transport=nim_transport()))
+
+
+@pytest.fixture(autouse=True)
+def _fresh_rate_limits():
+    """Each test starts with empty rate-limit windows (the API limiters are module-level and shared)."""
+    from app import main
+    from app.ratelimit import RateLimiter
+    for v in vars(main).values():
+        if isinstance(v, RateLimiter):
+            v.hits.clear()
+    yield

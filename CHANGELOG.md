@@ -2,6 +2,13 @@
 
 All notable changes to Prajna. Daily digest/benchmark commits from `prajna-bot` are not listed here.
 
+## 2026-12-08 (night)
+- **Quiz me: test yourself on any answer, with proof for every question.** Every answer has a new **Quiz** tab (next to Agreement) and a **Quiz me** button next to *Copy*. Ask something, for example *"When was Nvidia founded?"* or *"How does photosynthesis work?"*, then open the quiz: up to 5 multiple-choice questions on the key facts of that answer. Pick an option and Prajna shows right or wrong straight away, a one-line explanation, and the **exact words from the source that prove the right option**, with a link to it. At the end you get your score; **Start over** or **New questions** whenever you like.
+- **Every question is checked before you see it.** Nemotron 3.5 Lightning (Bolt as backup) writes the questions from the passages the NVIDIA reranker picked. Prajna then checks each one in code: the proof quote must really be in the cited passage, the right option must be backed by it (every number in it must appear there), and the options must be different from each other. Questions that fail are removed and counted ("1 unproven question removed"). The order of the options is shuffled in code, so the right one isn't always A.
+- **Works without NVIDIA too.** If the model is unavailable, Prajna builds fill-in-the-blank questions in code from the numbers and years in the answer's cited sentences, with nearby numbers as the wrong options, and says so.
+- **Which gap this fills:** ChatGPT and Claude can write a quiz if you ask, but the "right" answers come from the model's memory, so a quiz can quietly teach you something wrong. In Prajna every right answer is tied to a quote from a real source you can open.
+- New API: `POST /api/quiz` (`{turn_id, thread_id, refresh?}`), cached with the answer. `/api/health` lists `quiz` under features, and the daily NVIDIA health check now includes a quiz probe.
+
 ## 2026-12-08 (afternoon)
 - **The opening laptop now looks real.** The intro laptop was redrawn as a slim graphite workstation, inspired by a modern 16-inch pro laptop:
   - It has real thickness. The lid, deck, front lip, sides (with ports on the right), back edge and bottom are separate 3D faces.

@@ -21,6 +21,7 @@ Prajna (Sanskrit: *wisdom*) is a Perplexity-style AI search engine. You ask a qu
 
 | Feature | How |
 |---|---|
+| **Quiz me** 🆕 | A *Quiz* tab and a *Quiz me* button on every answer: up to 5 multiple-choice questions on its key facts. After each pick you see right or wrong, a short explanation and the **exact quote from the source** that proves the right option, with a link. Nemotron Lightning writes the questions; code keeps only those whose quote is really in the cited passage and whose right option is backed by it (numbers must match), and shuffles the options. Without NVIDIA, fill-in-the-blank questions are built in code from the answer's cited numbers. API: `POST /api/quiz` |
 | **Laptop intro & 3D home** 🆕 | The site opens like a laptop (lid opens, screen boots, camera flies in; once per session, skippable, off for reduced motion). The home page has a draggable 3D orbit of open sources and NVIDIA models around a NIM core, a fanned deck of tool cards (hover to fan, click to bring forward), light beams along the answer pipeline, and a live search-progress panel. CSS and SVG only, with a *Calm motion* switch in ⌘K |
 | **Voice mode & new light design** 🆕 | *Talk to Prajna* (or **V**): ask out loud, hear a short, conversational answer (written by Nemotron Bolt) in a human-sounding **NVIDIA Magpie TTS** neural voice (Aria or Leo; English, Hindi, Chinese, Spanish, Arabic), and keep talking hands-free. A **Listen** button reads any answer aloud (citations and code skipped, 4 speeds), and a mic in every search box dictates your question. Speech recognition runs in the browser (Web Speech API); the browser's own voice is the backup. Light theme by default with a Light / Dark / Auto switch, a ⌘K command menu and *Surprise me*. APIs: `POST /api/speak`, `POST /api/tts` |
 | **Freshness check** 🆕 | Every answer gets a *Freshness check* panel: how fast this kind of answer goes stale (*Stable*, *Changes over years*, *within months*, *daily*, rated by Nemotron Bolt), which statements describe something that changes over time, and for each one the date of the newest source it cites, marked *Current* or *Check for updates*. Plus when the answer was made, the newest and oldest source, an age bar of all sources, and every source's date (Wikipedia/MDN last edit, publish date for papers and posts). Dates and verdicts are counted in code; keyword rules take over without NVIDIA. API: `POST /api/freshness` |
@@ -144,6 +145,7 @@ The GPU stack runs three NIM containers (`llama-3.1-8b-instruct`, `llama-3.2-nv-
 | Timeline events | `nvidia/nemotron-3.5-lightning-30b-a3b` (backup: Bolt) | `POST /v1/chat/completions` |
 | Code review (explain, findings, fix) | `nvidia/nemotron-3.5-lightning-30b-a3b` (`CODE_MODEL`; backups: answer model, Bolt) | `POST /v1/chat/completions` |
 | Compare tables | `nvidia/nemotron-3.5-lightning-30b-a3b` (backup: Bolt) | `POST /v1/chat/completions` |
+| Quiz questions | `nvidia/nemotron-3.5-lightning-30b-a3b` (backup: Bolt) | `POST /v1/chat/completions` |
 | Fact-check stance labels | `nvidia/nemotron-3.5-lightning-30b-a3b` (backup: Bolt) | `POST /v1/chat/completions` |
 | Reranking | `nvidia/nemotron-3.5-rerank-8b` | hosted `…/retrieval/…/reranking` or local `/v1/ranking` |
 
@@ -159,6 +161,7 @@ You can swap in a bigger answer model by setting `LLM_MODEL`, for example `nvidi
 | `POST` | `/api/search` | `{query, focus, thread_id?}` → **SSE** events: `status`, `lang`, `queries`, `sources`, `token`, `replace`, `evidence`, `followups`, `trace` (Glass-box mode), `done`, `error` |
 | `POST` | `/api/factcheck` | `{claim, focus?, lang?}` → verdict, confidence, stance counts, agreement, summary, evidence (stance + reason + passage per source), models, timings |
 | `POST` | `/api/compare` | `{a, b}` or `{query: "A vs B"}`, plus `focus?, lang?, aspects?` → rows (aspect + cited cell per side), summary, coverage, evidence tagged by side, models, timings |
+| `POST` | `/api/quiz` | `{turn_id, thread_id, refresh?}` → up to 5 multiple-choice questions on a stored answer, each with the source `[n]` and the quote that proves the right option; mode `nvidia` or `extractive` (cached on the answer) |
 | `POST` | `/api/share` | `{turn_id, thread_id, lang?}` → signed snapshot of a stored answer (for a `/#s=…` link) + Markdown export |
 | `POST` | `/api/share/verify` | `{snapshot}` → `verified` / `modified` / `unsigned` / `unknown`, + Markdown |
 | `GET` | `/api/threads` | recent threads |
