@@ -89,6 +89,13 @@ jobs:
                 # small talk: "How are you?" must get a friendly reply, not a search
                 chat=$(curl -s -m 60 -X POST "$SITE/api/search" -H "Content-Type: application/json" -d '{"query":"How are you?","focus":"all"}' | python3 -c "import json,sys; ev=[json.loads(l[5:]) for l in sys.stdin if l.startswith('data:')]; kind=next(((e.get('meta') or {}).get('kind') for e in ev if e.get('type')=='done'), None); print(kind, '|', ''.join(e['text'] for e in ev if e.get('type')=='token')[:120])" 2>/dev/null || echo "")
                 case "$chat" in chat*) echo "::notice title=Small talk::$chat";; *) echo "::warning title=Small talk::'How are you?' was not answered as conversation: $chat";; esac
+                # Quiz me: a real search, then a quiz on that answer (every question must carry a proof quote)
+                ids=$(curl -s -m 90 -X POST "$SITE/api/search" -H "Content-Type: application/json" -d '{"query":"When was Nvidia founded?","focus":"wiki"}' | python3 -c "import json,sys; ev=[json.loads(l[5:]) for l in sys.stdin if l.startswith('data:')]; d=next((e for e in ev if e.get('type')=='done'), {}); print(d.get('turn_id',''), d.get('thread_id',''))" 2>/dev/null || echo "")
+                set -- $ids
+                if [ -n "${2:-}" ]; then
+                  qz=$(curl -s -m 90 -X POST "$SITE/api/quiz" -H "Content-Type: application/json" -d "{\"turn_id\":$1,\"thread_id\":\"$2\"}" | python3 -c "import json,sys; d=json.load(sys.stdin); q=d['questions']; ok=all(x['quote'] and 0<=x['answer']<len(x['options']) for x in q); print('mode=%s model=%s questions=%d dropped=%d proven=%s | %s' % (d['mode'], (d['model'] or '-').split('/')[-1], len(q), d['dropped'], ok, (q[0]['q'] if q else '')[:90]))" 2>/dev/null || echo "")
+                  case "$qz" in mode=nvidia*proven=True*) echo "::notice title=Quiz me::$qz";; *) echo "::warning title=Quiz me::quiz on the live site was not an NVIDIA quiz with proof quotes: $qz";; esac
+                else echo "::warning title=Quiz me::search on the live site returned no answer to quiz"; fi
                 echo "::notice::Live site is running $live"
                 exit 0
               fi
