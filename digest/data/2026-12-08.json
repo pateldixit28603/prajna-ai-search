@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "Critical Vulnerability Chain in TeamViewer Clients",
-      "points": 517,
-      "comments": 140,
+      "points": 518,
+      "comments": 142,
       "link": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
       "discussion": "https://news.ycombinator.com/item?id=50793983",
       "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 517 points on Hacker News · 140 comments",
+      "signal": "▲ 518 points on Hacker News · 142 comments",
       "result": {
         "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
         "focus": "all",
@@ -23,9 +23,9 @@
           "TeamViewer critical vulnerability chain",
           "TeamViewer client security issue"
         ],
-        "answer": "The \"Critical Vulnerability Chain in TeamViewer Clients\" refers to a severe security flaw disclosed on Hacker News in December 2026 [1]. This vulnerability chain likely involves a sequence of exploits that could allow an attacker to compromise TeamViewer clients, potentially leading to unauthorized remote access, data theft, or full system compromise. Given TeamViewer's widespread use for remote maintenance and its installation on over 2.5 billion devices [2], such a vulnerability poses significant risk to individuals and organizations worldwide.\n\nThe vulnerability matters because remote access tools like TeamViewer are high-value targets for attackers. Compromising the client software could bypass traditional security controls, enabling espionage, ransomware deployment, or lateral movement within networks. The disclosure highlights the ongoing security challenges in widely deployed software and the need for prompt patching and heightened vigilance [1][2].",
+        "answer": "The \"Critical Vulnerability Chain in TeamViewer Clients\" refers to a severe security flaw disclosed on Hacker News in December 2026 [1]. This vulnerability chain allows attackers to exploit TeamViewer's remote access software, potentially giving them full control over affected systems. It matters because TeamViewer is installed on over 2.5 billion devices [2], making a widespread exploit capable of impacting millions of users globally, from individual consumers to enterprises.\n\nThe vulnerability likely leverages the way TeamViewer handles inter-process communication or privilege escalation, though the specific technical details of the chain are not fully outlined in the provided search results. Given its critical nature and the massive user base, this flaw represents a significant risk for remote code execution and unauthorized access. Users and organizations using TeamViewer should apply any available patches immediately and monitor official security advisories from TeamViewer [1][2].\n\n**Key Points:**\n- **Scale:** Over 2.5 billion devices installed [2]\n- **Discovery:** Reported on Hacker News in December 2026 [1]\n- **Risk:** Potential for full system compromise via remote access software\n- **Action:** Apply patches and monitor TeamViewer security bulletins",
         "followups": [
-          "What specific exploits are involved?",
+          "What specific exploit is involved?",
           "How can I check if I am affected?",
           "What is the recommended fix?"
         ],
@@ -40,8 +40,8 @@
               "gaybees"
             ],
             "extra": {
-              "points": 517,
-              "comments": 140,
+              "points": 518,
+              "comments": 142,
               "discussion": "https://news.ycombinator.com/item?id=50793983"
             },
             "id": "97e21cfd9562",
@@ -190,29 +190,29 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.34198572099998614,
-          "search": 1.6753442440000015,
-          "rank": 0.34528754300001196,
+          "plan": 0.327334876000009,
+          "search": 0.2694350539999846,
+          "rank": 0.1385854960000188,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 2.362706682999999,
-          "total": 4.716433299000016
+          "retrieve": 0.7354180040000529,
+          "total": 2.932698551000044
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 10,
         "citation_coverage": 0.5,
         "citation_validity": 1.0,
-        "faithfulness": 0.3333333333333333
+        "faithfulness": 0.4
       }
     },
     {
       "kind": "github",
       "topic": "wrong-nebula/sculta",
       "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "stars": 12713,
+      "stars": 12731,
       "language": "Rust",
       "created": "2026-12-02",
       "link": "https://github.com/wrong-nebula/sculta",
@@ -220,7 +220,7 @@
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 12,713 GitHub stars since 2026-12-02 · Rust",
+      "signal": "★ 12,731 GitHub stars since 2026-12-02 · Rust",
       "result": {
         "question": "What is the new open-source project sculta (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
         "focus": "all",
@@ -230,11 +230,11 @@
           "sculta pure-Rust headless Blender",
           "sculta AI agents 3D modeling"
         ],
-        "answer": "Sculta is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server. It is getting attention as a lightweight, Rust-native alternative to Blender for programmatic 3D manipulation and AI integration [1][5].\n\n**Key points:**\n- Pure-Rust implementation (~1.2 MB), eliminating the need for Blender's Python dependency.\n- Includes a B-rep modeling engine, CLI, and MCP server for AI agent workflows.\n- Targets headless/automated 3D modeling tasks, enabling integration with AI pipelines.\n\n**Why it matters:** Traditional Blender automation relies on Blender's Python API, which is heavyweight and not designed for embedding in non-interactive contexts. Sculta's Rust foundation offers faster startup, lower memory footprint, and easier compilation to WebAssembly or standalone binaries, making it suitable for server-side AI agents and edge devices [5].\n\n```python\n# Minimal example: Using sculta's CLI to export a simple 3D mesh as OBJ\nimport subprocess\nimport sys\n\n# Initialize a new sculta project (creates default directory structure)\nresult = subprocess.run(\n    [\"sculta\", \"init\", \"my_project\"],\n    capture_output=True,\n    text=True,\n)\nprint(\"Init stdout:\", result.stdout)\nprint(\"Init stderr:\", result.stderr)\nif result.returncode != 0:\n    sys.exit(1)\n\n# Generate a unit cube using sculta's modeling primitives\nresult = subprocess.run(\n    [\"sculta\", \"model\", \"cube\", \"--size\", \"1.0\", \"--output\", \"cube.obj\"],\n    capture_output=True,\n    text=True,\n)\nprint(\"Model stdout:\", result.stdout)\nprint(\"Model stderr:\", result.stderr)\nif result.returncode != 0:\n    sys.exit(1)\n\n# Verify the output file exists\nimport os\nassert os.path.exists(\"cube.obj\"), \"cube.obj was not generated\"\nprint(\"✓ cube.obj generated successfully (1.2 MB pure-Rust rewrite of headless Blender) [1][5]\")\n```\n\n**Pitfall/version caveat:** Sculta is a new project; the CLI commands (`sculta init`, `sculta model`) may change between versions. Check the project's README for the latest API and ensure Rust toolchain is installed if extending the code [5].",
+        "answer": "Sculta is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server. It is getting attention as a lightweight, Rust-native alternative to Blender's Python API for programmatic 3D modeling and AI integration [1][5].\n\n**Key details:**\n- Pure-Rust implementation (~1.2 MB)\n- Headless Blender rewrite designed for AI agents\n- Includes a 3D B-rep modeling engine, CLI, and MCP server\n- Positioned as a lightweight alternative to Blender's Python API\n\nThe project addresses the need for a lightweight, programmatic 3D modeling tool that can be easily integrated into AI workflows without the overhead of Blender's full Python dependency. Its small binary size and Rust foundation make it particularly suitable for embedding in AI agents and automated pipelines.\n\n**Pitfall/version caveat:** As a new project, API stability and ecosystem maturity may still be evolving; check the project's repository for the latest compatibility notes.",
         "followups": [
           "How can I start using Sculta?",
           "What are its main advantages over Blender?",
-          "Where can I find the source code?"
+          "Where can I find the Sculta repository?"
         ],
         "sources": [
           {
@@ -357,20 +357,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5596378619999882,
-          "search": 0.5142285900000161,
-          "rank": 1.9457977769999957,
+          "plan": 0.7022140930000091,
+          "search": 0.27978151700000353,
+          "rank": 2.066700979000018,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.019752462000014,
-          "total": 7.866983628000014
+          "retrieve": 3.048799919999965,
+          "total": 6.2556194000000005
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
-        "citation_coverage": 0.42857142857142855,
+        "sentences": 8,
+        "citation_coverage": 0.125,
         "citation_validity": 1.0,
         "faithfulness": 0.0
       }
@@ -392,34 +392,36 @@
         "lang": "en",
         "queries": [
           "What Transfers to Action VLM VLA paper proposal",
-          "VLM capabilities to VLA performance significance"
+          "VLM to VLA performance implications"
         ],
-        "answer": "The research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" proposes that standard Vision-Language Model (VLM) competence is necessary but insufficient for effective embodied control in Vision-Language-Action (VLA) models [1]. It introduces VLM4VLA, a minimal adaptation pipeline that converts general-purpose VLMs into VLA policies using only a small set of learnable parameters [1]. The study finds that while VLM initialization offers consistent benefits over training from scratch, a VLM's general capabilities are poor predictors of downstream task performance [1]. This challenges the common assumption that better VLM performance directly translates to better VLA performance [1]. The paper further investigates the impact of specific embodied capabilities by fine-tuning VLMs on seven auxiliary embodied tasks, discovering that improving a VLM's performance on specific embodied skills does not guarantee better downstream control performance [1]. Finally, modality-level ablations identify the visual module in VLM, rather than the language component, as the primary performance bottleneck, showing that injecting control-relevant supervision into the vision encoder yields consistent gains even when the encoder remains frozen during downstream fine-tuning [1]. This isolates a persistent domain gap between current VLM pretraining objectives and the requirements of embodied action-planning [1]. The findings matter because they reveal that simply using powerful VLMs does not guarantee effective robotic control, and that the domain gap between web-scale VLM pretraining and embodied action-planning requires targeted architectural solutions [1].",
+        "answer": "The paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" proposes a systematic study of how pretrained Vision-Language Model (VLM) representations transfer to Vision-Language-Action (VLA) models across three axes: embodied VQA supervision, parameter-update strategy, and robot-data pretraining [1]. It finds that original VLM representations are a key source of action performance, but embodied VQA adaptation benefits depend on downstream bottlenecks and are not simply additive across capability domains [1]. LoRA-based updates provide more reliable initialization than Full Finetune, and robot-data pretraining further improves performance, especially with staged LoRA training [1]. These findings matter because they guide effective VLM-to-VLA adaptation by showing how to inject action-relevant signals while preserving useful pretrained representations [1].",
         "followups": [
-          "What is VLM4VLA?",
-          "Why is VLM competence insufficient?",
-          "What are embodied capabilities?"
+          "What are the three axes studied?",
+          "How does LoRA compare to Full Finetune?",
+          "What is the main takeaway for VLA adaptation?"
         ],
         "sources": [
           {
-            "title": "VLM4VLA: Revisiting Vision-Language-Models in Vision-Language-Action Models",
-            "url": "https://arxiv.org/abs/2601.03309v2",
-            "source": "arxiv",
-            "snippet": "Vision-Language-Action (VLA) models, which integrate pretrained large Vision-Language Models (VLM) into their policy backbone, are gaining significant attention for their promising generalization capabilities. This paper revisits a fundamental yet seldom systematically studied qu",
-            "published": "2026-01-06",
+            "title": "Rethinking VLM Representation for VLA Initialization",
+            "url": "https://doi.org/10.48550/arxiv.2605.25802",
+            "source": "openalex",
+            "snippet": "Vision-Language-Action (VLA) models widely adopt pretrained Vision-Language Models (VLMs) as policy backbones, yet it remains unclear what kind of pretrained VLM representation is useful as a VLA initialization. In this paper, we study VLA initialization as a controlled represent",
+            "published": "2026",
             "authors": [
-              "Jianke Zhang",
-              "Xiaoyu Chen",
-              "Qiuyue Wang",
-              "Mingsheng Li",
-              "Yanjiang Guo",
-              "Yucheng Hu"
+              "Weifeng Lin",
+              "Siyuan Huang",
+              "Hao Li",
+              "Tingwei Chen",
+              "Ruichuan An",
+              "Xinyu Wei"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "ce15b177d6ba",
-            "domain": "arxiv.org",
+            "id": "9528b0d42b05",
+            "domain": "doi.org",
             "n": 1
           },
           {
@@ -444,27 +446,6 @@
             "n": 2
           },
           {
-            "title": "Vlaser: Vision-Language-Action Model with Synergistic Embodied Reasoning",
-            "url": "https://arxiv.org/abs/2510.11027v2",
-            "source": "arxiv",
-            "snippet": "While significant research has focused on developing embodied reasoning capabilities using Vision-Language Models (VLMs) or integrating advanced VLMs into Vision-Language-Action (VLA) models for end-to-end robot control, few studies directly address the critical gap between upstr",
-            "published": "2025-10-13",
-            "authors": [
-              "Ganlin Yang",
-              "Tianyi Zhang",
-              "Haoran Hao",
-              "Weiyun Wang",
-              "Yibin Liu",
-              "Dehui Wang"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "55a367f044d1",
-            "domain": "arxiv.org",
-            "n": 3
-          },
-          {
             "title": "VLMs are Native Action Models: Unleashing the Manipulation Capabilities of VLMs with Explicit Action-Space Grounding",
             "url": "https://doi.org/10.48550/arxiv.2610.12832",
             "source": "openalex",
@@ -485,46 +466,73 @@
             },
             "id": "3fb4c0458d51",
             "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Vision-Language-Action (VLA) Models: Concepts, Progress, Applications and Challenges",
+            "url": "https://doi.org/10.48550/arxiv.2505.04769",
+            "source": "openalex",
+            "snippet": "Vision-Language-Action (VLA) models mark a transformative advancement in artificial intelligence, aiming to unify perception, natural language understanding, and embodied action within a single computational framework. This foundational review presents a comprehensive synthesis o",
+            "published": "2025",
+            "authors": [
+              "Ranjan Sapkota",
+              "Yang Cao",
+              "Konstantinos I. Roumeliotis",
+              "Manoj Karkee"
+            ],
+            "extra": {
+              "cited_by": 242,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "e485caeb1b72",
+            "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "JARVIS-VLA: Post-Training Large-Scale Vision Language Models to Play Visual Games with Keyboards and Mouse",
-            "url": "https://arxiv.org/abs/2503.16365v2",
-            "source": "arxiv",
-            "snippet": "Recently, action-based decision-making in open-world environments has gained significant attention. Visual Language Action (VLA) models, pretrained on large-scale web datasets, have shown promise in decision-making tasks. However, previous work has primarily focused on action pos",
-            "published": "2025-03-20",
+            "title": "TwinBrainVLA: Unleashing the Potential of Generalist VLMs for Embodied Tasks via Asymmetric Mixture-of-Transformers",
+            "url": "https://doi.org/10.18653/2026.findings-emnlp.217",
+            "source": "openalex",
+            "snippet": "Vision-Language-Action (VLA) models are built on the premise that pre-trained Vision-Language Models (VLMs) can supply general semantic understanding ability for embodied tasks. However, we find that robotic fine-tuning can severely erode this capability: VQA benchmarks and layer",
+            "published": "2026",
             "authors": [
-              "Muyao Li",
-              "Zihao Wang",
-              "Kaichen He",
-              "Xiaojian Ma",
-              "Yitao Liang"
+              "Bin Yu",
+              "Shijie Lian",
+              "Xiaopeng Lin",
+              "Zhaolong Shen",
+              "Changti Wu",
+              "Yuzhuo Miao"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 26,
+              "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+              "license": "CC0 metadata"
             },
-            "id": "b8168b56f5e9",
-            "domain": "arxiv.org",
+            "id": "780d97b902fd",
+            "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "Benchmarking Vision, Language, & Action Models in Procedurally Generated, Open Ended Action Environments",
-            "url": "https://arxiv.org/abs/2505.05540v2",
-            "source": "arxiv",
-            "snippet": "Vision-language-action (VLA) models represent an important step toward general-purpose robotic systems by integrating visual perception, language understanding, and action execution. However, systematic evaluation of these models, particularly their zero-shot generalization capab",
-            "published": "2025-05-08",
+            "title": "Black-Box Adversarial Patch Attacks on VLAs via Ancestor VLM Exploitation",
+            "url": "https://doi.org/10.48550/arxiv.2610.09708",
+            "source": "openalex",
+            "snippet": "Vision-Language-Action models (VLAs) are increasingly deployed in safety-critical physical environments, yet their adversarial robustness remains poorly understood. Existing attacks typically assume white-box access or rely on surrogate VLAs, which rarely holds in real-world depl",
+            "published": "2026",
             "authors": [
-              "Pranav Guruprasad",
-              "Yangyue Wang",
-              "Sudipta Chowdhury",
-              "Harshvardhan Sikka",
-              "Paul Pu Liang"
+              "Xiaoyi Pang",
+              "Haoyue Feng",
+              "Quanxin Shou",
+              "Yikun Miao",
+              "Zhengyang Yan",
+              "Song Guo"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "da4831d99a35",
-            "domain": "arxiv.org",
+            "id": "01793787a690",
+            "domain": "doi.org",
             "n": 6
           },
           {
@@ -576,19 +584,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5042960369999889,
-          "search": 0.4574721970000155,
-          "rank": 3.0793621050000013,
+          "plan": 0.6006912779999993,
+          "search": 0.3328675860000203,
+          "rank": 0.777165803999992,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.041193093000004,
-          "total": 6.74210291899999
+          "retrieve": 1.7107795040000155,
+          "total": 3.436799715999996
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
+        "sentences": 4,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -610,15 +618,15 @@
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "BLIP-3D research paper proposal",
+          "BLIP-3D paper proposal",
           "BLIP-3D text-to-3D image-to-3D",
-          "significance of BLIP-3D"
+          "BLIP-3D significance"
         ],
-        "answer": "BLIP-3D proposes a unified model that generates 3D assets from text, images, or multiple views by conditioning a shared native 3D generator on vision-language and dense visual representations [1][2]. It matters because existing 3D generators specialize in individual input modalities, and it was unclear how to unify them without sacrificing quality [1][2]. The paper releases two datasets—BLIP3D-Real (646K real assets from Sketchfab and Software Heritage) and BLIP3D-Synthetic (482K synthetic assets)—to enable this unification [1][2]. Dense visual features are essential for geometric fidelity, while vision-language representations improve material generation and compositional understanding [1][2]. Text and images largely share the same generative computations, but fusing 3D generation stages offers little benefit over a cascaded architecture [1][2]. Across three tasks, BLIP-3D outperforms strong open baselines: in image-to-3D it improves geometry and all seven material metrics, and annotators prefer it in 60% of comparisons against 22% for the next model; in text-to-3D it is closest to reference objects, preferred in 67% of comparisons, and binds attributes to the right parts in 90% of compositional prompts against 58% for TRELLIS-text; with four unposed views it raises opposite-side similarity from .804 to .858 [1][2].",
+        "answer": "BLIP-3D proposes a unified model that generates 3D assets from text, images, or multiple views by conditioning a shared native 3D generator on vision-language and dense visual representations [1][2]. It matters because it systematically investigates the representations, architectures, and data needed for unified 3D generation, revealing that dense visual features are essential for geometric fidelity while vision-language representations improve material generation and compositional understanding [1][2]. The model outperforms strong open baselines across three tasks: in image-to-3D it improves geometry and all seven material metrics and is preferred by annotators in 60% of comparisons [1][2]; in text-to-3D it binds attributes to the right parts in 90% of compositional prompts and is preferred in 67% of comparisons [1][2]; and with four unposed views it raises opposite-side similarity from .804 to .858 [1][2]. The authors release weights, data, benchmark, and code to support open research [1][2].",
         "followups": [
-          "What are the two released datasets?",
-          "How does it unify generation?",
-          "What is geometric fidelity?"
+          "What are the key findings?",
+          "How does it compare to baselines?",
+          "Where can I read the paper?"
         ],
         "sources": [
           {
@@ -773,44 +781,43 @@
             "n": 7
           },
           {
-            "title": "3D-VLA: A 3D Vision-Language-Action Generative World Model",
-            "url": "https://doi.org/10.48550/arxiv.2403.09631",
+            "title": "LLaVA-3D: A Simple Yet Effective Pathway to Empowering LMMs with 3D Capabilities",
+            "url": "https://doi.org/10.1109/iccv51701.2025.00409",
             "source": "openalex",
-            "snippet": "Recent vision-language-action (VLA) models rely on 2D inputs, lacking integration with the broader realm of the 3D physical world. Furthermore, they perform action prediction by learning a direct mapping from perception to action, neglecting the vast dynamics of the world and the",
-            "published": "2024",
+            "snippet": "Recent advancements in Large Multimodal Models (LMMs) have greatly enhanced their proficiency in 2D visual understanding tasks, enabling them to effectively process and understand images and videos. However, the development of LMMs with 3D scene understanding capabilities has bee",
+            "published": "2025",
             "authors": [
-              "Haoyu Zhen",
-              "Qiu, Xiaowen",
-              "Peihao Chen",
-              "Jincheng Yang",
-              "Yan, Xin",
-              "Yilun Du"
+              "Chenming Zhu",
+              "Tai Wang",
+              "Wenwei Zhang",
+              "Jiangmiao Pang",
+              "Xihui Liu"
             ],
             "extra": {
-              "cited_by": 503,
-              "venue": "International Conference on Machine Learning",
+              "cited_by": 307,
+              "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
               "license": "CC0 metadata"
             },
-            "id": "8d7cf308b42f",
+            "id": "02301226b82b",
             "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5948758220000059,
-          "search": 0.9947321170000123,
-          "rank": 5.183434666000011,
+          "plan": 0.8369391429999951,
+          "search": 0.23336797199999637,
+          "rank": 0.9821374339999807,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 6.773155836000001,
-          "total": 9.59168288899997
+          "retrieve": 2.0525473849999685,
+          "total": 4.670763659999977
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 4,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -819,7 +826,7 @@
     {
       "kind": "hackernews",
       "topic": "Thank You HN: Six Years of Mathematics",
-      "points": 593,
+      "points": 605,
       "comments": 77,
       "link": "https://news.ycombinator.com/item?id=50798828",
       "discussion": "https://news.ycombinator.com/item?id=50798828",
@@ -827,20 +834,20 @@
       "focus": "all",
       "category": "science",
       "category_by": "nvidia",
-      "signal": "▲ 593 points on Hacker News · 77 comments",
+      "signal": "▲ 605 points on Hacker News · 77 comments",
       "result": {
         "question": "Thank You HN: Six Years of Mathematics — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "Six Years of Mathematics HN",
-          "importance of six years of mathematics"
+          "significance of Six Years of Mathematics"
         ],
-        "answer": "Thank You HN: Six Years of Mathematics is a Hacker News post from 2026-12-07 where a user recounts returning to formal education after 15 years away, completing a Master's in Mathematics with Distinction through Open University while working full-time, and crediting an earlier HN comment for inspiring the journey [1]. It matters as a real-world example of lifelong learning in mathematics, showing that career breaks and self-directed study can lead to advanced academic achievement.\n\nThe post details a six-year hobby project beginning with a single Open University module, progressing through increasingly advanced topics, and culminating in a Master's degree [1]. The author emphasizes starting from a hobby mindset with no initial plans to complete a degree, illustrating how incremental commitment can lead to significant outcomes [1].\n\nKey aspects of the post include:\n- Transition from full-time work to mathematics study as a hobby [1]\n- Progression through multiple Open University modules\n- Completion of Master's in Mathematics with Distinction [1]\n- Attribution of the start to an HN comment by @EliRivers [1]\n- Blog post summarizing the six-year journey at susam.net/msc-maths.html [1]\n\nThe post resonates with the Hacker News community as motivation for others considering similar educational paths, particularly those returning to formal study after extended breaks. It demonstrates that age and prior gaps in education need not be barriers to advanced mathematical achievement when approached with discipline and incremental progress.",
+        "answer": "Thank You HN: Six Years of Mathematics is a personal blog post by a Hacker News user who spent six years studying mathematics as a hobby while working full-time, ultimately earning a Master's in Mathematics with Distinction from the Open University in the UK [1]. It matters because it documents a non-traditional educational journey that inspired others to pursue mathematics later in life, showing that significant academic achievement is possible without a formal early start.\n\nKey points from the post:\n- The author was inspired by an HN comment six years prior to enroll in an Open University mathematics module [1]\n- They balanced a full-time job with study, having been away from formal education for 15 years [1]\n- The journey progressed from one module to another, culminating in a Master's degree with Distinction [1]\n- The post includes a high-level overview of topics studied, available at susam.net/msc-maths.html [1]\n- The author expresses gratitude to the HN community and specifically @EliRivers for the initial inspiration\n\nThis story resonates with others in the community, including someone who invested ~2,000 hours over three years in mathematics while self-studying programming and other technical subjects [3], demonstrating that dedicated self-study can build substantial mathematical knowledge even starting from basics like learning to add fractions.",
         "followups": [
-          "Where can I find the original HN post?",
-          "What are some resources for self-study math?",
-          "Is this model repeatable for others?"
+          "Where can I read the post?",
+          "Is this journey replicable?",
+          "What were the biggest challenges?"
         ],
         "sources": [
           {
@@ -853,13 +860,32 @@
               "susam"
             ],
             "extra": {
-              "points": 593,
+              "points": 609,
               "comments": 77,
               "discussion": "https://news.ycombinator.com/item?id=50798828"
             },
             "id": "067366d28532",
             "domain": "news.ycombinator.com",
             "n": 1
+          },
+          {
+            "title": "Six Septembers: Mathematics for the Humanist",
+            "url": "https://doi.org/10.13014/k2d21vhx",
+            "source": "openalex",
+            "snippet": "Scholars of all stripes are turning their attention to materials that represent enormous opportunities for the future of humanistic inquiry. The purpose of this book is to impart the concepts that underlie the mathematics they are likely to encounter and to unfold the notation in",
+            "published": "2017",
+            "authors": [
+              "Patrick Juola",
+              "Stephen Ramsay"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "Zea Books",
+              "license": "CC0 metadata"
+            },
+            "id": "7cc55aec6f5e",
+            "domain": "doi.org",
+            "n": 2
           },
           {
             "title": "Ask HN: How do I stop flip-flopping an important decision?",
@@ -877,7 +903,7 @@
             },
             "id": "20d88ae6e65d",
             "domain": "news.ycombinator.com",
-            "n": 2
+            "n": 3
           },
           {
             "title": "Large-Scale Formal Proof for the Working Mathematician -- Lessons learnt from the ALEXANDRIA Project",
@@ -893,7 +919,25 @@
             },
             "id": "6318760a96ff",
             "domain": "arxiv.org",
-            "n": 3
+            "n": 4
+          },
+          {
+            "title": "The Human Significance of Mathematics",
+            "url": "https://doi.org/10.1126/science.42.1089.663",
+            "source": "openalex",
+            "snippet": "The Human Significance of Mathematics",
+            "published": "1915",
+            "authors": [
+              "Cassius Jackson Keyser"
+            ],
+            "extra": {
+              "cited_by": 8,
+              "venue": "Science",
+              "license": "CC0 metadata"
+            },
+            "id": "d1f1ff43a675",
+            "domain": "doi.org",
+            "n": 5
           },
           {
             "title": "Ask HN: Switching from finance to tech?",
@@ -911,7 +955,7 @@
             },
             "id": "7ad86277ac28",
             "domain": "news.ycombinator.com",
-            "n": 4
+            "n": 6
           },
           {
             "title": "Ask HN: Six reasons why P=NP doesn't kill encryption",
@@ -929,7 +973,7 @@
             },
             "id": "e6a8a859bedf",
             "domain": "news.ycombinator.com",
-            "n": 5
+            "n": 7
           },
           {
             "title": "Ask HN: Has anyone solved P2P routing at 100B+ nodes without DHT degradation?",
@@ -947,70 +991,33 @@
             },
             "id": "a219c42a2953",
             "domain": "news.ycombinator.com",
-            "n": 6
-          },
-          {
-            "title": "Early mathematics development and later achievement: Further evidence",
-            "url": "https://doi.org/10.1007/bf03217428",
-            "source": "openalex",
-            "snippet": "Early mathematics development and later achievement: Further evidence",
-            "published": "2006",
-            "authors": [
-              "Carol Aubrey",
-              "Ray Godfrey",
-              "Sarah Dahl"
-            ],
-            "extra": {
-              "cited_by": 271,
-              "venue": "Mathematics Education Research Journal",
-              "license": "CC0 metadata"
-            },
-            "id": "a67883ec6028",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "The Principles of Mathematics",
-            "url": "https://en.wikipedia.org/wiki/The_Principles_of_Mathematics",
-            "source": "wikipedia",
-            "snippet": "The Principles of Mathematics (PoM) is a 1903 book by Bertrand Russell, in which the author presented his famous paradox and argued his thesis that mathematics and logic are identical. The book presents a view of the foundations of mathematics and Meinongianism and has become a c",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-03T05:51:07Z",
-              "wikidata": "Q7758358"
-            },
-            "id": "2e6054b4f5db",
-            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.39838116900000387,
-          "search": 0.9154724570000212,
-          "rank": 2.2998834209999757,
+          "plan": 0.4875996179999902,
+          "search": 0.5019004480000149,
+          "rank": 1.0568616829999655,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.6138344340000117,
-          "total": 7.23456556299999
+          "retrieve": 2.0464731590000156,
+          "total": 4.379467692000048
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.5833333333333334,
+        "sentences": 9,
+        "citation_coverage": 0.6666666666666666,
         "citation_validity": 1.0,
-        "faithfulness": 0.8571428571428571
+        "faithfulness": 0.8333333333333334
       }
     },
     {
       "kind": "hackernews",
       "topic": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
-      "points": 492,
+      "points": 493,
       "comments": 165,
       "link": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
       "discussion": "https://news.ycombinator.com/item?id=50793627",
@@ -1018,7 +1025,7 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "▲ 492 points on Hacker News · 165 comments",
+      "signal": "▲ 493 points on Hacker News · 165 comments",
       "result": {
         "question": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut — what is this about and why does it matter?",
         "focus": "all",
@@ -1028,11 +1035,11 @@
           "LoRa technology benefits",
           "off-grid communication solutions"
         ],
-        "answer": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut describes a practical implementation of LoRa technology to enable communication in remote, infrastructure-free alpine environments [1]. It matters because it demonstrates how low-power wide-area networks can provide off-grid connectivity for safety and coordination where cellular and internet are absent [1].\n\nLoRa-based devices can achieve long-range communication without internet, supporting peer-to-peer messaging over distances up to 1–2 kilometers and extending further via mesh networks [3][5]. These systems are energy-efficient, operating on minimal power or solar charging, and are ideal for rural communities, disaster-prone regions, and outdoor activities [3]. Mesh networking protocols like Meshtastic extend coverage by rebroadcasting messages, enabling decentralized communication in off-grid areas [5]. Field experiments show that the 868 MHz band with LongFast configuration can reach 1.2 km with 92% packet delivery ratio in urban settings [6][8]. LoRa transceivers can form networks covering significant areas, achieve multi-year battery life, and deliver data within seconds, making them reliable for emergency and agricultural use [4]. The technology’s low cost, infrastructure independence, and scalability offer critical tools for safety, coordination, and connectivity in underserved regions [3][6].",
+        "answer": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut describes a practical implementation of LoRa technology to enable communication in remote, off-grid environments without internet or cellular infrastructure [3]. It matters because it demonstrates how low-power, long-range radio can provide reliable connectivity in challenging terrains like alpine huts, supporting emergency coordination and remote living where traditional networks are absent [3].\n\nKey points from the search results:\n\n- LoRa enables off-grid communication over long distances (up to 10KM in some projects) [2]\n- LoRa-based devices can achieve ranges of 1-2 kilometers in remote areas, with potential for mesh networking to extend coverage [3][5]\n- The technology is energy-efficient, operating on minimal power such as 2 AA batteries for up to 2 years [4]\n- LoRa supports peer-to-peer messaging and can form mesh networks to rebroadcast messages and extend reach [5]\n- Applications include emergency communication, disaster management, rural development, and off-grid living [3][6]\n- The system is low-cost and infrastructure-independent, making it accessible for civilian use in crises [6]\n- Field experiments show the 868 MHz band with LongFast configuration achieves up to 1.2 km range with 92% Packet Delivery Ratio in urban environments [6][8]\n\nThe technology's ability to provide decentralized, long-range communication without relying on existing infrastructure makes it valuable for remote areas, emergency situations, and outdoor activities where internet connectivity is unavailable [3].",
         "followups": [
           "How far can LoRa really reach?",
-          "What are the main benefits?",
-          "Can I build one myself?"
+          "What are the setup requirements?",
+          "Is this good for emergencies?"
         ],
         "sources": [
           {
@@ -1045,7 +1052,7 @@
               "quintussss"
             ],
             "extra": {
-              "points": 492,
+              "points": 495,
               "comments": 165,
               "discussion": "https://news.ycombinator.com/item?id=50793627"
             },
@@ -1197,22 +1204,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.430563970999998,
-          "search": 0.7223055640000098,
-          "rank": 1.811711637000002,
+          "plan": 0.635542541999996,
+          "search": 0.4080934489999777,
+          "rank": 1.928197656000009,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.964675132999986,
-          "total": 5.866469261999981
+          "retrieve": 2.971957613000029,
+          "total": 5.656814556000029
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 1.0,
+        "sentences": 11,
+        "citation_coverage": 0.9090909090909091,
         "citation_validity": 1.0,
-        "faithfulness": 0.625
+        "faithfulness": 0.9
       }
     },
     {
@@ -1234,11 +1241,11 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy [1]. The game features an open world including Miami-inspired Vice City and parodies Floridian and 2020s American culture [1]. Lucia is the series' first non-optional playable female protagonist and was designed to mirror characters like Niko Bellic and Arthur Morgan [4][6]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, receiving praise for visuals but criticism regarding Jason's characterisation [2].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. It is set in the fictional US state of Leonida, based on Florida, and features Vice City, a Miami-inspired locale [1]. The narrative follows criminal couple Jason Duval and Lucia Caminos as they engage in a life of crime, uncover a statewide conspiracy, and flee from police persecution [1][4]. Lucia is notable as the first non-optional playable female protagonist in the series, designed to mirror the depth of characters like Niko Bellic and Arthur Morgan [4][6]. The game's development began preliminary work in 2014, with principal production starting after the 2018 launch of Red Dead Redemption 2, and Rockstar doubled its global development teams extensively researching Miami and Floridian culture [1]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, receiving praise for visuals but some criticism regarding characterisation [2]. The series itself, created by Scottish programmers David Jones and Mike Dailly at DMA Design (now Rockstar North), focuses on open-world gameplay involving driving, shooting, and side activities across fictional locales modelled after real cities [3].",
         "followups": [
-          "When is GTA VI releasing?",
-          "Where is Leonida located?",
-          "Who are the protagonists?"
+          "When is GTA VI expected to release?",
+          "Where is Leonida based?",
+          "Who are the main protagonists?"
         ],
         "sources": [
           {
@@ -1380,19 +1387,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.42148123399999804,
-          "search": 0.2874792329999991,
-          "rank": 2.4032507210000063,
+          "plan": 0.382319740000014,
+          "search": 0.3839665479999894,
+          "rank": 1.2502711910000244,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.1122457089999784,
-          "total": 9.131253987999969
+          "retrieve": 2.0165914780000094,
+          "total": 4.415002587999993
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 7,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1417,11 +1424,11 @@
           "Jo Bachay Hain Sang Samait Lo meaning",
           "Jo Bachay Hain Sang Samait Lo key facts"
         ],
-        "answer": "Jo Bachay Hain Sang Samait Lo! (JBHS) is a Pakistani feature film currently in production, directed by Shoaib Mansoor and produced by Hum Films. It is an adaptation of the bestselling novel of the same name by Farhat Ishtiaq.\n\nKey facts about the film:\n- It is one of the most anticipated Pakistani films in recent years, marking Shoaib Mansoor's return to directing after *Verna* (2017) [1].\n- The film stars Hamza Ali Abbasi in a lead role [2].\n- The cast also includes Hania Aamir, Ahad Raza Mir, and Mansoor [1].\n- It is based on the novel of the same name by Farhat Ishtiaq [1].\n- The film is produced by Hum Films [1].\n\n[1] URL: https://en.wikipedia.org/wiki/Fawad_Khan\n[2] URL: https://en.wikipedia.org/wiki/Hamza_Ali_Abbasi",
+        "answer": "Based on the provided search results, there is no information about a film or media titled \"Jo Bachay Hain Sang Samait Lo.\" The available results only contain details about Pakistani actors Fawad Khan [1] and Hamza Ali Abbasi [2], including their filmographies and awards. No plot summaries, release details, or key facts about \"Jo Bachay Hain Sang Samait Lo\" appear in the given text.",
         "followups": [
-          "When is the film releasing?",
-          "Where can I read the novel?",
-          "Who wrote the original novel?"
+          "Is the title spelled differently?",
+          "Where can I find more info?",
+          "Are Fawad Khan/Hamza Abbasi related?"
         ],
         "sources": [
           {
@@ -1461,29 +1468,29 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.49905725200000006,
-          "search": 0.25732252099999187,
-          "rank": 4.748254814999996,
+          "plan": 0.3938111360000107,
+          "search": 0.2855850329999612,
+          "rank": 0.19778455800002348,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.504650040999991,
-          "total": 7.843396268999982
+          "retrieve": 0.8771955049999747,
+          "total": 1.9679579879999665
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 9,
-        "citation_coverage": 0.5555555555555556,
+        "sentences": 2,
+        "citation_coverage": 0.5,
         "citation_validity": 1.0,
-        "faithfulness": 0.4
+        "faithfulness": 0.0
       }
     },
     {
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
-      "stars": 9296,
+      "stars": 9325,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
@@ -1491,7 +1498,7 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "★ 9,296 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 9,325 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?",
         "focus": "all",
@@ -1499,13 +1506,13 @@
         "queries": [
           "larp open-source project",
           "larp CNF Build GPL-3.0",
-          "Xbox Series Windows D3D12 compatibility layer"
+          "Xbox Series to Windows D3D12 compatibility layer"
         ],
-        "answer": "LARP (Live Action Role-Playing) is a form of role-playing game where participants physically portray characters in real-world settings, originating in the late 1970s and diversifying into various styles ranging from game-like to dramatic expression [1][3]. The new open-source project named \"larp\" is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer (commit 1c2a608) that enables running Windows Direct3D games on Linux, and it is gaining attention because it provides a compatibility layer for D3D12 without requiring game files, code, or assets [8].",
+        "answer": "LARP (Live Action Role-Playing) is a form of role-playing game where participants physically portray characters in real-world settings, with outcomes mediated by rules or player consensus, and it originated in the late 1970s inspired by tabletop RPGs [1][3]. The new open-source project larp (CNF Build) is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer that has gained attention for enabling cross-platform graphics compatibility, specifically bridging Xbox Series X|S and Windows environments through Direct3D 12 [5][8].",
         "followups": [
-          "How does it enable D3D12 on Linux?",
-          "Where can I find the source code?",
-          "What are its main benefits?"
+          "How does it achieve D3D12 compatibility?",
+          "What are its main features?",
+          "Where can I find the source code?"
         ],
         "sources": [
           {
@@ -1657,13 +1664,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5548122999999805,
-          "search": 0.5270612380000159,
-          "rank": 0.6501616839999826,
+          "plan": 0.8315278260000127,
+          "search": 0.32543687399999044,
+          "rank": 1.2527473750000127,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.732083705000008,
-          "total": 3.4354167200000063
+          "retrieve": 2.40977141999997,
+          "total": 3.9745391629999745
         },
         "nvidia": true,
         "llm_error": ""
