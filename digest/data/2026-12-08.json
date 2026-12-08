@@ -1,253 +1,249 @@
 {
   "date": "2026-12-08",
-  "mode": "NVIDIA NIM (9/9 answers by the LLM)",
+  "mode": "NVIDIA NIM (8/8 answers by the LLM)",
   "categories_by": "nvidia",
   "items": [
     {
       "kind": "hackernews",
-      "topic": "Critical Vulnerability Chain in TeamViewer Clients",
-      "points": 518,
-      "comments": 142,
-      "link": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
-      "discussion": "https://news.ycombinator.com/item?id=50793983",
-      "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
+      "topic": "Security Update Regarding HashiCorp CI Systems",
+      "points": 732,
+      "comments": 320,
+      "link": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "discussion": "https://news.ycombinator.com/item?id=50807594",
+      "question": "Security Update Regarding HashiCorp CI Systems — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 518 points on Hacker News · 142 comments",
+      "signal": "▲ 732 points on Hacker News · 320 comments",
       "result": {
-        "question": "Critical Vulnerability Chain in TeamViewer Clients — what is this about and why does it matter?",
+        "question": "Security Update Regarding HashiCorp CI Systems — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "TeamViewer critical vulnerability chain",
-          "TeamViewer client security issue"
+          "HashiCorp CI Security Update details",
+          "importance of HashiCorp CI update"
         ],
-        "answer": "The \"Critical Vulnerability Chain in TeamViewer Clients\" refers to a severe security flaw disclosed on Hacker News in December 2026 [1]. This vulnerability chain allows attackers to exploit TeamViewer's remote access software, potentially giving them full control over affected systems. It matters because TeamViewer is installed on over 2.5 billion devices [2], making a widespread exploit capable of impacting millions of users globally, from individual consumers to enterprises.\n\nThe vulnerability likely leverages the way TeamViewer handles inter-process communication or privilege escalation, though the specific technical details of the chain are not fully outlined in the provided search results. Given its critical nature and the massive user base, this flaw represents a significant risk for remote code execution and unauthorized access. Users and organizations using TeamViewer should apply any available patches immediately and monitor official security advisories from TeamViewer [1][2].\n\n**Key Points:**\n- **Scale:** Over 2.5 billion devices installed [2]\n- **Discovery:** Reported on Hacker News in December 2026 [1]\n- **Risk:** Potential for full system compromise via remote access software\n- **Action:** Apply patches and monitor TeamViewer security bulletins",
+        "answer": "Based on the search results, there is no specific document titled \"Security Update Regarding HashiCorp CI Systems.\" However, the results collectively illuminate HashiCorp's role in CI/CD security, particularly through Vault for credential management and the broader security challenges in CI systems.\n\n**What it is about:**\n- HashiCorp Vault is a central tool for secure credential management, as detailed in result [6]. It provides dynamic secret generation, encryption-as-a-service, and audit logging, specifically designed for financial services and Java-based microservices [6]. The framework mitigates the exposure window of sensitive credentials by several orders of magnitude and achieves sub-100ms response times at moderate loads [6].\n- Beyond Vault, result [4] discusses proactive monitoring and security in cloud infrastructure, leveraging tools like HashiCorp Vault alongside Prometheus and Grafana to enhance operational resilience and data security within DevOps workflows.\n- Result [5] introduces \"Security as Code\" (SaC) as a method to automate policy-driven Privileged Access Management (PAM) deployments in CI/CD pipelines, reducing manual errors and ensuring compliance.\n\n**Why it matters:**\n- **Credential exposure:** As result [1] notes, CI/CD pipelines are \"attacker's favorite targets\" due to sensitive information and operations. Unprotected scripts and delayed updates create opportunities for malicious code insertion, even from verified creators [1].\n- **Supply chain risks:** Result [2] highlights that rapid deployment and third-party dependencies introduce attack vectors like dependency confusion and artifact tampering, necessitating frameworks like SLSA for verifiable security controls.\n- **Operational efficiency:** Result [3] explains that self-hosted CI runners can reduce costs to near zero, but only if machines stay \"awake, patched and honest about whether it is online,\" underscoring the balance between cost, uptime, and security.\n- **Automation and compliance:** Results [4] and [5] emphasize that proactive monitoring, integrative security approaches, and automated policy deployment are essential for meeting regulatory demands and reducing human error in complex environments.\n\nIn summary, HashiCorp technologies (particularly Vault) and related CI/CD security practices matter because they address the fundamental tension between deployment speed and supply chain security, offering tools to manage secrets, monitor threats, and enforce compliance across modern software delivery pipelines.\n\n[4][5][6]",
         "followups": [
-          "What specific exploit is involved?",
-          "How can I check if I am affected?",
-          "What is the recommended fix?"
+          "Which HashiCorp tools are relevant?",
+          "What are common CI security risks?",
+          "Where can I find specific updates?"
         ],
         "sources": [
           {
-            "title": "Critical Vulnerability Chain in TeamViewer Clients",
-            "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
-            "source": "hackernews",
-            "snippet": "Critical Vulnerability Chain in TeamViewer Clients",
-            "published": "2026-12-07",
+            "title": "Ambush From All Sides: Understanding Security Threats in Open-Source Software CI/CD Pipelines",
+            "url": "https://doi.org/10.1109/tdsc.2023.3253572",
+            "source": "openalex",
+            "snippet": "The continuous integration and continuous deployment (CI/CD) pipeline has been widely used and is becoming popular on Internet hosting platforms, such as GitHub. While being popular, however, current CI/CD pipelines suffer from malicious code and severe vulnerabilities. Even wors",
+            "published": "2023",
             "authors": [
-              "gaybees"
+              "Ziyue Pan",
+              "Wenbo Shen",
+              "Xingkai Wang",
+              "Yutian Yang",
+              "Rui Chang",
+              "Yao Liu"
             ],
             "extra": {
-              "points": 518,
-              "comments": 142,
-              "discussion": "https://news.ycombinator.com/item?id=50793983"
+              "cited_by": 74,
+              "venue": "IEEE Transactions on Dependable and Secure Computing",
+              "license": "CC0 metadata"
             },
-            "id": "97e21cfd9562",
-            "domain": "teamviewer.com",
+            "id": "24140f352f8b",
+            "domain": "doi.org",
             "n": 1
           },
           {
-            "title": "TeamViewer",
-            "url": "https://en.wikipedia.org/wiki/TeamViewer",
-            "source": "wikipedia",
-            "snippet": "TeamViewer is a remote access and remote control computer software, allowing maintenance of computers and other devices. It was first released in 2005, and its functionality has expanded step by step. TeamViewer is proprietary software that requires registration and is free of ch",
-            "published": null,
-            "authors": [],
+            "title": "Software Supply Chain Security: Implementing SLSA Compliance in CI/CD Pipelines",
+            "url": "https://doi.org/10.56975/ijrti.v10i7.205129",
+            "source": "openalex",
+            "snippet": "Modern software development increasingly relies on Continuous Integration and Continuous Deployment (CI/CD) pipelines to accelerate innovation. These pipelines automate the integration of code changes, testing, and deployment, enabling developers to release software updates faste",
+            "published": "2025",
+            "authors": [
+              "Devashish Ghanshyambhai Patel"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-02T13:13:07Z",
-              "wikidata": "Q1066769"
+              "cited_by": 1,
+              "venue": "International Journal for Research Trends and Innovation",
+              "license": "CC0 metadata"
             },
-            "id": "f4c696e3cbad",
-            "domain": "en.wikipedia.org",
+            "id": "6ea1167fee2e",
+            "domain": "doi.org",
             "n": 2
           },
           {
-            "title": "Teamviewer´s Ipo: is permira bringing a tech star to the German stock market?",
-            "url": "http://hdl.handle.net/10362/111613",
+            "title": "Self-Hosted CI Runners: The Job That Waited for a Sleeping PC",
+            "url": "https://doi.org/10.5281/zenodo.23886508",
             "source": "openalex",
-            "snippet": "This case study examines the IPO of software company TeamViewer, a provider of a cloud-based remote connectivity platform. In 2014 private equity firm Permira had bought TeamViewer and was listing the already profitable company on the Frankfurt Stock Exchange five years later. Th",
-            "published": "2020",
+            "snippet": "A workflow pointed at a sleeping PC doesn't fail — it waits a day. Where CI spend goes, which runner hosts cut it, and the fallback that keeps work shipping. Running your build and test jobs on a computer you own, instead of one you rent by the minute, can take a CI bill close to",
+            "published": "2026",
             "authors": [
-              "Hendrik Braun"
+              "Jason Newell"
             ],
             "extra": {
               "cited_by": 0,
-              "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
               "license": "CC0 metadata"
             },
-            "id": "7a773e63e6df",
-            "domain": "hdl.handle.net",
+            "id": "9039e25432ab",
+            "domain": "doi.org",
             "n": 3
           },
           {
-            "title": "Sheep's Clothing, Wolf's Data: Detecting Server-Induced Client Vulnerabilities in IPC",
-            "url": "https://doi.org/10.14722/ndss.2025.241303",
+            "title": "Proactive monitoring and security in cloud infrastructure: leveraging tools like Prometheus, Grafana, and HashiCorp Vault for Robust DevOps Practices",
+            "url": "https://doi.org/10.30574/wjaets.2024.13.2.0543",
             "source": "openalex",
-            "snippet": "The Windows operating system employs various inter-process communication (IPC) mechanisms, typically involving a privileged server and a less privileged client. However, scenarios exist where the client has higher privileges, such as a performance monitor running as a domain cont",
-            "published": "2025",
+            "snippet": "This study investigates proactive monitoring and security within cloud infrastructure, focusing on implementing tools like Prometheus, Grafana, and HashiCorp Vault to enhance operational resilience and data security. As cloud adoption grows, so does the complexity of maintaining ",
+            "published": "2024",
             "authors": [
-              "Fangming Gu",
-              "Qingli Guo",
-              "Jie Lu",
-              "Qinghe Xie",
-              "Beibei Zhao",
-              "Kangjie Lu"
+              "Taiwo Joseph Akinbolaji",
+              "Godwin Nzeako",
+              "David Adedayo Akokodaripon",
+              "Akorede Victor Aderoju"
             ],
             "extra": {
-              "cited_by": 5,
-              "venue": "Network and Distributed System Security Symposium",
+              "cited_by": 43,
+              "venue": "World Journal of Advanced Engineering Technology and Sciences",
               "license": "CC0 metadata"
             },
-            "id": "e8d89e2a7746",
+            "id": "e1e5b533ddc8",
             "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "Iceman (album)",
-            "url": "https://en.wikipedia.org/wiki/Iceman_(album)",
-            "source": "wikipedia",
-            "snippet": "Iceman (stylized in all caps) is the ninth studio album by Canadian rapper Drake, released through OVO Sound and Republic Records on May 15, 2026 alongside his surprise tenth and eleventh studio albums Maid of Honour and Habibti. The albums are a follow-up to Drake's collaborativ",
-            "published": null,
-            "authors": [],
+            "title": "SECURITY AS CODE: AUTOMATING POLICY-DRIVEN PAM DEPLOYMENTS IN CI/CD PIPELINES",
+            "url": "https://doi.org/10.52710/ijam.v38i11s.2181",
+            "source": "openalex",
+            "snippet": "As more organizations are adopting DevOps and continuous integration/continuous deployment (CI/CD) pipelines, the need for effectively securing sensitive credentials and critical systems using privileged access management (PAM) has grown. Implementation models of conventional PAM",
+            "published": "2025",
+            "authors": [
+              "Ravi Kumar Kotapati"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-01T05:01:28Z",
-              "wikidata": "Q135218492"
+              "cited_by": 0,
+              "venue": "International journal of applied mathematics",
+              "license": "CC0 metadata"
             },
-            "id": "8dfffb5e0a3d",
-            "domain": "en.wikipedia.org",
+            "id": "5425335b8526",
+            "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "Forensic Analysis of File Exfiltrations Using AnyDesk, TeamViewer and Chrome Remote Desktop",
-            "url": "https://doi.org/10.3390/electronics13081429",
+            "title": "Implementing HashiCorp Vault for Secure Credential Management in Financial Services: A Java-Centric Approach",
+            "url": "https://doi.org/10.22399/ijcesen.2473",
             "source": "openalex",
-            "snippet": "The use of remote desktop applications has increased greatly in recent years, mainly because of the generalization of telecommuting due to the COVID-19 pandemic. This process has been carried out in a very controlled manner in some companies, but in other organizations it has bee",
-            "published": "2024",
+            "snippet": "Amid growing cyber-attacks and evolving regulatory expectations, financial institutions need a new approach to secure credential management. In this study, a comprehensive integration of HashiCorp Vault and Java-based microservices is introduced to minimize the possibilities of s",
+            "published": "2025",
             "authors": [
-              "Xabiel G. Pañeda",
-              "David Melendi",
-              "Víctor Corcoba Magaña",
-              "Alejandro G. Pañeda",
-              "Roberto García",
-              "Dan García-Carrillo"
+              "Aravind Raghu"
             ],
             "extra": {
-              "cited_by": 11,
-              "venue": "Electronics",
+              "cited_by": 4,
+              "venue": "International Journal of Computational and Experimental Science and Engineering",
               "license": "CC0 metadata"
             },
-            "id": "fc40c986b972",
+            "id": "4010fb7baae8",
             "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "Advanced Persistent Threats Based on Supply Chain Vulnerabilities: Challenges, Solutions, and Future Directions",
-            "url": "https://doi.org/10.1109/jiot.2025.3528744",
+            "title": "Efficient CI/CD Strategies: Integrating Git with automated testing and deployment",
+            "url": "https://doi.org/10.30574/wjarr.2023.20.2.2363",
             "source": "openalex",
-            "snippet": "Due to the ever increasing interdependency across a variety of diverse software and hardware components in information and communications technology (ICT) provisioning, supply chain vulnerabilities (SCVs) targeting such dependencies have evolved as a primary choice for malicious ",
-            "published": "2025",
+            "snippet": "Continuous Integration( CI) and Continuous Deployment (CD) allow prompt delivery of quality software with lesser disruption between development teams. With this simple yet effective Process, Git is a superb tool; the utility combination of Git with some YAML CI/CD templates makes",
+            "published": "2023",
             "authors": [
-              "Zhuoran Tan",
-              "Shameem Puthiya Parambath",
-              "Christos B. Anagnostopoulos",
-              "Jeremy Singer",
-              "Angelos K. Marnerides"
+              "Divya Kodi"
             ],
             "extra": {
-              "cited_by": 85,
-              "venue": "IEEE Internet of Things Journal",
+              "cited_by": 8,
+              "venue": "World Journal of Advanced Research and Reviews",
               "license": "CC0 metadata"
             },
-            "id": "4f1b60bf21ad",
+            "id": "aa47588148d5",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Critical Infrastructure, Industrial Control Systems and Cyber Warfare: Ethical and Anticipated Ethical Issues",
-            "url": "https://doi.org/10.34190/iccws.21.1.4520",
+            "title": "Optimizing CI/CD in Healthcare: Tried and True Techniques",
+            "url": "https://doi.org/10.63282/3050-922x.ijeret-v3i2p104",
             "source": "openalex",
-            "snippet": "Cyber-attacks on Critical Infrastructure and Industrial Control Systems within nation states are very dangerous. They can damage the services and systems that a country needs to maintain safety and stability. There are reasons why these attacks are so problematic. First, Critical",
-            "published": "2026",
+            "snippet": "In the healthcare industry, efficient and reliable software delivery is essential to meet the ever-growing demands of patient care, regulatory compliance, and evolving technologies. Continuous Integration and Continuous Delivery (CI/CD) have emerged as vital methodologies for hea",
+            "published": "2022",
             "authors": [
-              "Richard L. Wilson",
-              "Noah Donnelly"
+              "Vishnu Vardhan Reddy Boda",
+              "Jayaram Immaneni"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "International Conference on Cyber Warfare and Security",
+              "cited_by": 17,
+              "venue": "International Journal of Emerging Research in Engineering and Technology",
               "license": "CC0 metadata"
             },
-            "id": "f2a9922bd32e",
+            "id": "73432cc3e395",
             "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.327334876000009,
-          "search": 0.2694350539999846,
-          "rank": 0.1385854960000188,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 0.7354180040000529,
-          "total": 2.932698551000044
+          "plan": 0.4123064519999957,
+          "search": 0.4712071369999933,
+          "rank": 0.7838204520000147,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.6673916179999821,
+          "total": 6.334862300999987
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.5,
+        "sentences": 12,
+        "citation_coverage": 0.8333333333333334,
         "citation_validity": 1.0,
-        "faithfulness": 0.4
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "github",
       "topic": "wrong-nebula/sculta",
-      "context": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "stars": 12731,
+      "context": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "stars": 13885,
       "language": "Rust",
       "created": "2026-12-02",
       "link": "https://github.com/wrong-nebula/sculta",
-      "question": "What is the new open-source project sculta (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+      "question": "What is the new open-source project sculta (A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server), and why is it getting attention?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 12,731 GitHub stars since 2026-12-02 · Rust",
+      "signal": "★ 13,885 GitHub stars since 2026-12-02 · Rust",
       "result": {
-        "question": "What is the new open-source project sculta (A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server), and why is it getting attention?",
+        "question": "What is the new open-source project sculta (A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "sculta open-source project details",
-          "sculta pure-Rust headless Blender",
-          "sculta AI agents 3D modeling"
+          "sculta open-source project",
+          "sculta 3D modeling engine",
+          "sculta alternative to headless Blender"
         ],
-        "answer": "Sculta is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents, providing a 3D B-rep modeling engine, CLI, and MCP server. It is getting attention as a lightweight, Rust-native alternative to Blender's Python API for programmatic 3D modeling and AI integration [1][5].\n\n**Key details:**\n- Pure-Rust implementation (~1.2 MB)\n- Headless Blender rewrite designed for AI agents\n- Includes a 3D B-rep modeling engine, CLI, and MCP server\n- Positioned as a lightweight alternative to Blender's Python API\n\nThe project addresses the need for a lightweight, programmatic 3D modeling tool that can be easily integrated into AI workflows without the overhead of Blender's full Python dependency. Its small binary size and Rust foundation make it particularly suitable for embedding in AI agents and automated pipelines.\n\n**Pitfall/version caveat:** As a new project, API stability and ecosystem maturity may still be evolving; check the project's repository for the latest compatibility notes.",
+        "answer": "Sculta is a new open-source 3D modeling engine written in Rust, designed as a lightweight, headless alternative to Blender for AI agents. It provides B-rep modeling, a command-line interface, and an MCP server, all within a 1.2 MB package. It is gaining attention because it offers a programmable, scriptable 3D pipeline that AI agents can use to generate and manipulate 3D assets without the overhead of traditional GUI-based tools.\n\nUnlike Blender, sculta is framework-agnostic and can be embedded directly into AI workflows, enabling programmatic creation and transformation of 3D geometry. Its small footprint and Rust implementation ensure performance and safety, making it suitable for integration into larger agentic systems.\n\n```python\n# Minimal example: Using sculta's CLI to create a simple sphere\n# (Note: This assumes sculta is installed via `cargo install sculta` or similar)\n\nimport subprocess\nimport sys\n\ndef main():\n    # Create a sphere with radius 1.0 using sculta's CLI\n    result = subprocess.run(\n        [\"sculta\", \"sphere\", \"--radius\", \"1.0\", \"--output\", \"test_sphere.glb\"],\n        capture_output=True,\n        text=True,\n    )\n    print(\"STDOUT:\", result.stdout)\n    print(\"STDERR:\", result.stderr)\n    print(\"Return code:\", result.returncode)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/Caveat**: Sculta is a very new project (1.2 MB); the CLI commands and API may change rapidly as the project evolves. Always check the latest repository documentation for the exact syntax and available primitives.",
         "followups": [
-          "How can I start using Sculta?",
-          "What are its main advantages over Blender?",
-          "Where can I find the Sculta repository?"
+          "How do I start using sculta?",
+          "What are its key features?",
+          "Where can I find the code?"
         ],
         "sources": [
           {
-            "title": "Explaining basic 3D theory",
-            "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Basic_theory",
+            "title": "Search engine",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/Search_engine",
             "source": "mdn",
-            "snippet": "This article explains all of the basic theory that's useful to know when you are getting started working with 3D.",
+            "snippet": "A search engine is a software system that collects information from the World Wide Web and presents it to users who are looking for specific information.",
             "published": null,
             "authors": [],
             "extra": {
               "license": "CC BY-SA"
             },
-            "id": "dcb80ce80188",
+            "id": "ae6abb93a1d4",
             "domain": "developer.mozilla.org",
             "n": 1
           },
@@ -267,48 +263,76 @@
             "n": 2
           },
           {
-            "title": "3D collision detection",
-            "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_collision_detection",
+            "title": "Engine",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/Engine",
             "source": "mdn",
-            "snippet": "This article provides an introduction to the different bounding volume techniques used to implement collision detection in 3D environments. Followup articles will cover implementations in specific 3D libraries.",
+            "snippet": "The term engine can have several meanings depending on the context. It may refer to:",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2025-07-11T14:45:59.000Z"
+            },
+            "id": "12888ebaacbd",
+            "domain": "developer.mozilla.org",
+            "n": 3
+          },
+          {
+            "title": "Rendering engine",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/Engine/Rendering",
+            "source": "mdn",
+            "snippet": "Rendering engines (also known as layout engines or browser engines) are part of a web browser that transforms HTML, CSS, and other resources of a web page into a visual representation on a screen.",
             "published": null,
             "authors": [],
             "extra": {
               "license": "CC BY-SA"
             },
-            "id": "ed3ce89d365b",
-            "domain": "developer.mozilla.org",
-            "n": 3
-          },
-          {
-            "title": "Compiling from Rust to WebAssembly",
-            "url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Rust_to_Wasm",
-            "source": "mdn",
-            "snippet": "This tutorial shows you how to compile a Rust project into WebAssembly and use it in an existing web app.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA",
-              "edited": "2026-11-02T12:50:20.000Z"
-            },
-            "id": "74cde385ee29",
+            "id": "bb3a82b090c5",
             "domain": "developer.mozilla.org",
             "n": 4
           },
           {
-            "title": "3D games on the Web",
-            "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web",
+            "title": "OpenGL",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/OpenGL",
             "source": "mdn",
-            "snippet": "For rich gaming experiences on the web, the weapons of choice are the WebGL API or its successor, WebGPU, both of which can render hardware-accelerated 3D graphics on HTML .",
+            "snippet": "OpenGL (Open Graphics Library) is a cross-language, multi-platform application programming interface (API) for rendering 2D and 3D vector graphics. The API is typically used to interact with a graphics processing unit (GPU), to achieve hardware-accelerated rendering.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "4dbc3a69d670",
+            "domain": "developer.mozilla.org",
+            "n": 5
+          },
+          {
+            "title": "OpenSSL",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/OpenSSL",
+            "source": "mdn",
+            "snippet": "OpenSSL is an open-source implementation of TLS and SSL.",
             "published": null,
             "authors": [],
             "extra": {
               "license": "CC BY-SA",
-              "edited": "2026-11-23T16:46:14.000Z"
+              "edited": "2025-07-11T14:45:59.000Z"
             },
-            "id": "6b3269d428ea",
+            "id": "be794108e872",
             "domain": "developer.mozilla.org",
-            "n": 5
+            "n": 6
+          },
+          {
+            "title": "to",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/to",
+            "source": "mdn",
+            "snippet": "The to attribute indicates the final value of the attribute that will be modified during the animation.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "a58edebc94e4",
+            "domain": "developer.mozilla.org",
+            "n": 7
           },
           {
             "title": "Threat modeling",
@@ -323,903 +347,644 @@
             },
             "id": "6edc74e81a0b",
             "domain": "developer.mozilla.org",
-            "n": 6
-          },
-          {
-            "title": "HTML details disclosure element",
-            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
-            "source": "mdn",
-            "snippet": "The HTML element creates a disclosure widget in which information is visible only when the widget is toggled into an open state. A summary or label must be provided using the element.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA",
-              "edited": "2026-11-12T05:38:54.000Z"
-            },
-            "id": "539d2e7f694d",
-            "domain": "developer.mozilla.org",
-            "n": 7
-          },
-          {
-            "title": "Window: open() method",
-            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/open",
-            "source": "mdn",
-            "snippet": "The open() method of the Window interface loads a specified resource into a new or existing browsing context (that is, a tab, a window, or an iframe) under a specified name.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA"
-            },
-            "id": "6341d74e7ebc",
-            "domain": "developer.mozilla.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.7022140930000091,
-          "search": 0.27978151700000353,
-          "rank": 2.066700979000018,
+          "plan": 0.5499539840000125,
+          "search": 0.6133200599999782,
+          "rank": 1.5094163780000258,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.048799919999965,
-          "total": 6.2556194000000005
+          "retrieve": 2.6727700830000174,
+          "total": 6.898235763000002
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 0.125,
-        "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "sentences": 6,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
       }
     },
     {
       "kind": "paper",
-      "topic": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
-      "upvotes": 21,
-      "context": "Robotic manipulation requires generalization across diverse tasks, objects, and scenes. To develop policies that generalize across these settings, researchers have sought to leverage world priors learned by vision-langua",
-      "link": "https://huggingface.co/papers/2612.05699",
-      "question": "What does the new AI research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" propose, and why does it matter?",
+      "topic": "Knowledge Circuits for Knowledge Manipulation in Large Language Models",
+      "upvotes": 13,
+      "context": "Knowledge editing aims to update the factual knowledge of large language models (LLMs) without full retraining, while preserving unrelated knowledge and general capabilities. Recent methods inspired by the 'FFN-as-memory",
+      "link": "https://huggingface.co/papers/2612.09775",
+      "question": "What does the new AI research paper \"Knowledge Circuits for Knowledge Manipulation in Large Language Models\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 21 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 13 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"Knowledge Circuits for Knowledge Manipulation in Large Language Models\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "What Transfers to Action VLM VLA paper proposal",
-          "VLM to VLA performance implications"
+          "Knowledge Circuits for Knowledge Manipulation LLMs",
+          "new AI research paper proposal",
+          "importance of Knowledge Circuits LLMs"
         ],
-        "answer": "The paper \"What Transfers to Action: Linking VLM Capabilities to VLA Performance\" proposes a systematic study of how pretrained Vision-Language Model (VLM) representations transfer to Vision-Language-Action (VLA) models across three axes: embodied VQA supervision, parameter-update strategy, and robot-data pretraining [1]. It finds that original VLM representations are a key source of action performance, but embodied VQA adaptation benefits depend on downstream bottlenecks and are not simply additive across capability domains [1]. LoRA-based updates provide more reliable initialization than Full Finetune, and robot-data pretraining further improves performance, especially with staged LoRA training [1]. These findings matter because they guide effective VLM-to-VLA adaptation by showing how to inject action-relevant signals while preserving useful pretrained representations [1].",
+        "answer": "Knowledge circuits are sparse subnetworks within large language models (LLMs) that enable efficient knowledge storage, processing, and manipulation [1]. Research demonstrates that masking a small portion of attention heads in a knowledge circuit can significantly reduce a model's predictive ability, highlighting the critical role of knowledge flow within these circuits [1]. These circuits evolve throughout continual pre-training, exhibiting a distinct phase shift from formation to optimization and following a deep-to-shallow pattern [2]. Editing frameworks like SCAN use sparse circuit anchors to achieve lifelong knowledge editing, maintaining model integrity across thousands of sequential edits [3]. Additionally, conflict-guided localization frameworks like CLUE identify separate forget and retain circuits for precise LLM unlearning [6], while studies show linguistic and arithmetic circuits are largely dissociated in LLMs [5]. Instruction tuning reweights rather than rewires conflict-resolution circuits, preserving interpretability across model versions [8].\n\nThe significance of knowledge circuits lies in their potential to enable parameter-efficient fine-tuning, lifelong learning, and targeted model editing without catastrophic forgetting. Methods like HeadMap map critical head activations to enhance knowledge flow in the residual stream [1], while CLUE uses conjunctive normal forms to distinguish neurons requiring forgetting from those requiring retention [6]. This modular organization allows for improved continual pre-training strategies and more reliable unlearning frameworks, addressing core challenges in LLM adaptation and safety.",
         "followups": [
-          "What are the three axes studied?",
-          "How does LoRA compare to Full Finetune?",
-          "What is the main takeaway for VLA adaptation?"
+          "How do knowledge circuits work?",
+          "What is lifelong knowledge editing?",
+          "What are the circuit evolution phases?"
         ],
         "sources": [
           {
-            "title": "Rethinking VLM Representation for VLA Initialization",
-            "url": "https://doi.org/10.48550/arxiv.2605.25802",
+            "title": "HeadMap: Locating and Enhancing Knowledge Circuits in LLMs",
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/52fc02778520b240c57046b3f7588ba1-Abstract-Conference.html",
             "source": "openalex",
-            "snippet": "Vision-Language-Action (VLA) models widely adopt pretrained Vision-Language Models (VLMs) as policy backbones, yet it remains unclear what kind of pretrained VLM representation is useful as a VLA initialization. In this paper, we study VLA initialization as a controlled represent",
-            "published": "2026",
+            "snippet": "Large language models (LLMs), through pretraining on extensive corpora, encompass rich semantic knowledge and exhibit the potential for efficient adaptation to diverse downstream tasks. However, the intrinsic mechanisms underlying LLMs remain unexplored, limiting the efficacy of ",
+            "published": "2025",
             "authors": [
-              "Weifeng Lin",
-              "Siyuan Huang",
-              "Hao Li",
-              "Tingwei Chen",
-              "Ruichuan An",
-              "Xinyu Wei"
+              "Xuehao Wang",
+              "Liyuan Wang",
+              "Binghuai Lin",
+              "Yu Zhang"
             ],
             "extra": {
-              "cited_by": 1,
-              "venue": "arXiv",
+              "cited_by": 4,
+              "venue": "International Conference on Learning Representations",
               "license": "CC0 metadata"
             },
-            "id": "9528b0d42b05",
-            "domain": "doi.org",
+            "id": "21e0d3d8bd83",
+            "domain": "proceedings.iclr.cc",
             "n": 1
           },
           {
-            "title": "Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better",
-            "url": "https://arxiv.org/abs/2505.23705v1",
-            "source": "arxiv",
-            "snippet": "Vision-language-action (VLA) models provide a powerful approach to training control policies for physical systems, such as robots, by combining end-to-end learning with transfer of semantic knowledge from web-scale vision-language model (VLM) training. However, the constraints of",
-            "published": "2025-05-29",
+            "title": "How Do LLMs Acquire New Knowledge? A Knowledge Circuits Perspective on Continual Pre-Training",
+            "url": "https://doi.org/10.18653/v1/2025.findings-acl.1021",
+            "source": "openalex",
+            "snippet": "Despite exceptional capabilities in knowledge-intensive tasks, Large Language Models (LLMs) face a critical gap in understanding how they internalize new knowledge, particularly how acquired knowledge becomes structurally embedded in their neural computations. We address this iss",
+            "published": "2025",
             "authors": [
-              "Danny Driess",
-              "Jost Tobias Springenberg",
-              "Brian Ichter",
-              "Lili Yu",
-              "Adrian Li-Bell",
-              "Karl Pertsch"
+              "Yixin Ou",
+              "Yunzhi Yao",
+              "Ningyu Zhang",
+              "Hui Jin",
+              "Jiacheng Sun",
+              "Shumin Deng"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 35,
+              "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+              "license": "CC0 metadata"
             },
-            "id": "4122b6a17c4d",
-            "domain": "arxiv.org",
+            "id": "9976d7c77428",
+            "domain": "doi.org",
             "n": 2
           },
           {
-            "title": "VLMs are Native Action Models: Unleashing the Manipulation Capabilities of VLMs with Explicit Action-Space Grounding",
-            "url": "https://doi.org/10.48550/arxiv.2610.12832",
+            "title": "SCAN: Sparse Circuit Anchor Interpretable Neuron for Lifelong Knowledge Editing",
+            "url": "https://doi.org/10.48550/arxiv.2603.15226",
             "source": "openalex",
-            "snippet": "Pretrained vision-language models (VLMs) already exhibit strong visual, spatial and reasoning capabilities relevant to robotic manipulation. The key challenge in turning pretrained VLMs into generalist manipulation policies is to expose these capabilities through an appropriate a",
+            "snippet": "Large Language Models (LLMs) often suffer from catastrophic forgetting and collapse during sequential knowledge editing. This vulnerability stems from the prevailing dense editing paradigm, which treats models as black boxes and relies on coarse-grained parameter interventions th",
             "published": "2026",
             "authors": [
-              "Jingkun Yi",
-              "Shujie Zhang",
-              "Zirui Zhou",
-              "Haoxiao Wang",
-              "Haiyang Sun",
-              "Yuhang Dong"
-            ],
-            "extra": {
-              "cited_by": 6,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "3fb4c0458d51",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Vision-Language-Action (VLA) Models: Concepts, Progress, Applications and Challenges",
-            "url": "https://doi.org/10.48550/arxiv.2505.04769",
-            "source": "openalex",
-            "snippet": "Vision-Language-Action (VLA) models mark a transformative advancement in artificial intelligence, aiming to unify perception, natural language understanding, and embodied action within a single computational framework. This foundational review presents a comprehensive synthesis o",
-            "published": "2025",
-            "authors": [
-              "Ranjan Sapkota",
-              "Yang Cao",
-              "Konstantinos I. Roumeliotis",
-              "Manoj Karkee"
-            ],
-            "extra": {
-              "cited_by": 242,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "e485caeb1b72",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "TwinBrainVLA: Unleashing the Potential of Generalist VLMs for Embodied Tasks via Asymmetric Mixture-of-Transformers",
-            "url": "https://doi.org/10.18653/2026.findings-emnlp.217",
-            "source": "openalex",
-            "snippet": "Vision-Language-Action (VLA) models are built on the premise that pre-trained Vision-Language Models (VLMs) can supply general semantic understanding ability for embodied tasks. However, we find that robotic fine-tuning can severely erode this capability: VQA benchmarks and layer",
-            "published": "2026",
-            "authors": [
-              "Bin Yu",
-              "Shijie Lian",
-              "Xiaopeng Lin",
-              "Zhaolong Shen",
-              "Changti Wu",
-              "Yuzhuo Miao"
-            ],
-            "extra": {
-              "cited_by": 26,
-              "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
-              "license": "CC0 metadata"
-            },
-            "id": "780d97b902fd",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Black-Box Adversarial Patch Attacks on VLAs via Ancestor VLM Exploitation",
-            "url": "https://doi.org/10.48550/arxiv.2610.09708",
-            "source": "openalex",
-            "snippet": "Vision-Language-Action models (VLAs) are increasingly deployed in safety-critical physical environments, yet their adversarial robustness remains poorly understood. Existing attacks typically assume white-box access or rely on surrogate VLAs, which rarely holds in real-world depl",
-            "published": "2026",
-            "authors": [
-              "Xiaoyi Pang",
-              "Haoyue Feng",
-              "Quanxin Shou",
-              "Yikun Miao",
-              "Zhengyang Yan",
-              "Song Guo"
+              "Yuhuan Liu",
+              "Haitian Zhong",
+              "Xinyuan Xia",
+              "Qiang Liu",
+              "Shu Wu",
+              "Liang Wang"
             ],
             "extra": {
               "cited_by": 0,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "01793787a690",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models",
-            "url": "https://doi.org/10.1109/cvpr52734.2025.00166",
-            "source": "openalex",
-            "snippet": "Vision-language-action models (VLAs) have shown potential in leveraging pretrained vision-language models and diverse robot demonstrations for learning generalizable sensorimotor control. While this paradigm effectively utilizes large-scale data from both robotic and non-robotic ",
-            "published": "2025",
-            "authors": [
-              "Qingqing Zhao",
-              "Yao Lu",
-              "Moo Jin Kim",
-              "Zipeng Fu",
-              "Zhuoyang Zhang",
-              "Yecheng Wu"
-            ],
-            "extra": {
-              "cited_by": 840,
-              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-              "license": "CC0 metadata"
-            },
-            "id": "0b1bab438ee2",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Mobility VLA: Multimodal Instruction Navigation with Long-Context VLMs and Topological Graphs",
-            "url": "https://doi.org/10.48550/arxiv.2407.07775",
-            "source": "openalex",
-            "snippet": "An elusive goal in navigation research is to build an intelligent agent that can understand multimodal instructions including natural language and image, and perform useful navigation. To achieve this, we study a widely useful category of navigation tasks we call Multimodal Instr",
-            "published": "2024",
-            "authors": [
-              "Hao-Tien Lewis Chiang",
-              "Zhuo Xu",
-              "Zipeng Fu",
-              "Mithun George Jacob",
-              "Tingnan Zhang",
-              "Tsang-Wei Edward Lee"
-            ],
-            "extra": {
-              "cited_by": 126,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "fcf5400256a6",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.6006912779999993,
-          "search": 0.3328675860000203,
-          "rank": 0.777165803999992,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 1.7107795040000155,
-          "total": 3.436799715999996
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 4,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation",
-      "upvotes": 15,
-      "context": "Generating 3D assets from text, images, or multiple views requires reconciling semantic understanding with geometric precision. Yet existing 3D generators largely specialize in individual input modalities, and it remains",
-      "link": "https://huggingface.co/papers/2612.04855",
-      "question": "What does the new AI research paper \"BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 15 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "BLIP-3D paper proposal",
-          "BLIP-3D text-to-3D image-to-3D",
-          "BLIP-3D significance"
-        ],
-        "answer": "BLIP-3D proposes a unified model that generates 3D assets from text, images, or multiple views by conditioning a shared native 3D generator on vision-language and dense visual representations [1][2]. It matters because it systematically investigates the representations, architectures, and data needed for unified 3D generation, revealing that dense visual features are essential for geometric fidelity while vision-language representations improve material generation and compositional understanding [1][2]. The model outperforms strong open baselines across three tasks: in image-to-3D it improves geometry and all seven material metrics and is preferred by annotators in 60% of comparisons [1][2]; in text-to-3D it binds attributes to the right parts in 90% of compositional prompts and is preferred in 67% of comparisons [1][2]; and with four unposed views it raises opposite-side similarity from .804 to .858 [1][2]. The authors release weights, data, benchmark, and code to support open research [1][2].",
-        "followups": [
-          "What are the key findings?",
-          "How does it compare to baselines?",
-          "Where can I read the paper?"
-        ],
-        "sources": [
-          {
-            "title": "BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation",
-            "url": "https://doi.org/10.48550/arxiv.2612.04855",
-            "source": "openalex",
-            "snippet": "Generating 3D assets from text, images, or multiple views requires reconciling semantic understanding with geometric precision. Yet existing 3D generators largely specialize in individual input modalities, and it remains unclear how to unify them without sacrificing generation qu",
-            "published": "2026",
-            "authors": [
-              "Weikai Huang",
-              "An Yan",
-              "Luyu Yang",
-              "Jieyu Zhang",
-              "Ziqi Ma",
-              "Sijun Li"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "85b97a24cb01",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation",
-            "url": "https://arxiv.org/abs/2612.04855v1",
-            "source": "arxiv",
-            "snippet": "Generating 3D assets from text, images, or multiple views requires reconciling semantic understanding with geometric precision. Yet existing 3D generators largely specialize in individual input modalities, and it remains unclear how to unify them without sacrificing generation qu",
-            "published": "2026-12-03",
-            "authors": [
-              "Weikai Huang",
-              "An Yan",
-              "Luyu Yang",
-              "Jieyu Zhang",
-              "Ziqi Ma",
-              "Sijun Li"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "11db2f8b2d77",
-            "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "ViewDiff: 3D-Consistent Image Generation with Text-to-Image Models",
-            "url": "https://doi.org/10.1109/cvpr52733.2024.00482",
-            "source": "openalex",
-            "snippet": "3D asset generation is getting massive amounts of attention, inspired by the recent success of text-guided 2D content creation. Existing text-to-3D methods use pretrained text-to-image diffusion models in an optimization problem or fine-tune them on synthetic data, which often re",
-            "published": "2024",
-            "authors": [
-              "Lukas Höllein",
-              "Aljaž Božič",
-              "Norman E. Muller",
-              "David Novotný",
-              "Hung-Yu Tseng",
-              "Christian Richardt"
-            ],
-            "extra": {
-              "cited_by": 117,
-              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-              "license": "CC0 metadata"
-            },
-            "id": "d0c5501456d9",
+            "id": "22aca35ce52b",
             "domain": "doi.org",
             "n": 3
           },
           {
-            "title": "Anything-3D: Towards Single-view Anything Reconstruction in the Wild",
-            "url": "https://doi.org/10.48550/arxiv.2304.10261",
+            "title": "Hypothesis Testing the Circuit Hypothesis in LLMs",
+            "url": "https://doi.org/10.52202/079017-2997",
             "source": "openalex",
-            "snippet": "3D reconstruction from a single-RGB image in unconstrained real-world scenarios presents numerous challenges due to the inherent diversity and complexity of objects and environments. In this paper, we introduce Anything-3D, a methodical framework that ingeniously combines a serie",
-            "published": "2023",
+            "snippet": "Large language models (LLMs) demonstrate surprising capabilities, but we do not understand how they are implemented. One hypothesis suggests that these capabilities are primarily executed by small subnetworks within the LLM, known as circuits. But how can we evaluate this hypothe",
+            "published": "2024",
             "authors": [
-              "Qiuhong Shen",
-              "Xingyi Yang",
-              "Xinchao Wang"
+              "Claudia Shi",
+              "Nicolas Beltran-Velez",
+              "Achille Nazaret",
+              "Carolina Zheng",
+              "Adrià Garriga-Alonso",
+              "Andrew Jesson"
             ],
             "extra": {
-              "cited_by": 130,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "a962011141ca",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Anything-3D: Towards Single-view Anything Reconstruction in the Wild",
-            "url": "https://arxiv.org/abs/2304.10261v1",
-            "source": "arxiv",
-            "snippet": "3D reconstruction from a single-RGB image in unconstrained real-world scenarios presents numerous challenges due to the inherent diversity and complexity of objects and environments. In this paper, we introduce Anything-3D, a methodical framework that ingeniously combines a serie",
-            "published": "2023-04-19",
-            "authors": [
-              "Qiuhong Shen",
-              "Xingyi Yang",
-              "Xinchao Wang"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "ffffa91fa6e3",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "3D-LLM: Injecting the 3D World into Large Language Models",
-            "url": "https://doi.org/10.52202/075280-0900",
-            "source": "openalex",
-            "snippet": "Large language models (LLMs) and Vision-Language Models (VLMs) have been proven to excel at multiple tasks, such as commonsense reasoning. Powerful as these models can be, they are not grounded in the 3D physical world, which involves richer concepts such as spatial relationships",
-            "published": "2023",
-            "authors": [
-              "Yining Hong",
-              "Haoyu Zhen",
-              "Peihao Chen",
-              "Shuhong Zheng",
-              "Yilun Du",
-              "Zhenfang Chen"
-            ],
-            "extra": {
-              "cited_by": 994,
+              "cited_by": 45,
               "venue": "neural information processing systems",
               "license": "CC0 metadata"
             },
-            "id": "11846a1a3fcc",
+            "id": "5243f4e12357",
             "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Make-It-3D: High-Fidelity 3D Creation from A Single Image with Diffusion Prior",
-            "url": "https://doi.org/10.1109/iccv51070.2023.02086",
-            "source": "openalex",
-            "snippet": "In this work, we investigate the problem of creating high-fidelity 3D content from only a single image. This is inherently challenging: it essentially involves estimating the underlying 3D geometry while simultaneously hallucinating unseen textures. To address this challenge, we ",
-            "published": "2023",
-            "authors": [
-              "Junshu Tang",
-              "Tengfei Wang",
-              "Bo Zhang",
-              "Ting Zhang",
-              "Ran Yi",
-              "Lizhuang Ma"
-            ],
-            "extra": {
-              "cited_by": 464,
-              "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-              "license": "CC0 metadata"
-            },
-            "id": "bec3e9e44905",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "LLaVA-3D: A Simple Yet Effective Pathway to Empowering LMMs with 3D Capabilities",
-            "url": "https://doi.org/10.1109/iccv51701.2025.00409",
-            "source": "openalex",
-            "snippet": "Recent advancements in Large Multimodal Models (LMMs) have greatly enhanced their proficiency in 2D visual understanding tasks, enabling them to effectively process and understand images and videos. However, the development of LMMs with 3D scene understanding capabilities has bee",
-            "published": "2025",
-            "authors": [
-              "Chenming Zhu",
-              "Tai Wang",
-              "Wenwei Zhang",
-              "Jiangmiao Pang",
-              "Xihui Liu"
-            ],
-            "extra": {
-              "cited_by": 307,
-              "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-              "license": "CC0 metadata"
-            },
-            "id": "02301226b82b",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.8369391429999951,
-          "search": 0.23336797199999637,
-          "rank": 0.9821374339999807,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 2.0525473849999685,
-          "total": 4.670763659999977
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 4,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Thank You HN: Six Years of Mathematics",
-      "points": 605,
-      "comments": 77,
-      "link": "https://news.ycombinator.com/item?id=50798828",
-      "discussion": "https://news.ycombinator.com/item?id=50798828",
-      "question": "Thank You HN: Six Years of Mathematics — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "science",
-      "category_by": "nvidia",
-      "signal": "▲ 605 points on Hacker News · 77 comments",
-      "result": {
-        "question": "Thank You HN: Six Years of Mathematics — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Six Years of Mathematics HN",
-          "significance of Six Years of Mathematics"
-        ],
-        "answer": "Thank You HN: Six Years of Mathematics is a personal blog post by a Hacker News user who spent six years studying mathematics as a hobby while working full-time, ultimately earning a Master's in Mathematics with Distinction from the Open University in the UK [1]. It matters because it documents a non-traditional educational journey that inspired others to pursue mathematics later in life, showing that significant academic achievement is possible without a formal early start.\n\nKey points from the post:\n- The author was inspired by an HN comment six years prior to enroll in an Open University mathematics module [1]\n- They balanced a full-time job with study, having been away from formal education for 15 years [1]\n- The journey progressed from one module to another, culminating in a Master's degree with Distinction [1]\n- The post includes a high-level overview of topics studied, available at susam.net/msc-maths.html [1]\n- The author expresses gratitude to the HN community and specifically @EliRivers for the initial inspiration\n\nThis story resonates with others in the community, including someone who invested ~2,000 hours over three years in mathematics while self-studying programming and other technical subjects [3], demonstrating that dedicated self-study can build substantial mathematical knowledge even starting from basics like learning to add fractions.",
-        "followups": [
-          "Where can I read the post?",
-          "Is this journey replicable?",
-          "What were the biggest challenges?"
-        ],
-        "sources": [
-          {
-            "title": "Thank You HN: Six Years of Mathematics",
-            "url": "https://news.ycombinator.com/item?id=50798828",
-            "source": "hackernews",
-            "snippet": "Six years ago, the HN comment https://news.ycombinator.com/item?id=22407624 inspired me to sign up for a mathematics module at the Open University, Milton Keynes, United Kingdom. I had a full-time job and had been away from formal education for 15 years. I took up the study of ma",
-            "published": "2026-12-07",
-            "authors": [
-              "susam"
-            ],
-            "extra": {
-              "points": 609,
-              "comments": 77,
-              "discussion": "https://news.ycombinator.com/item?id=50798828"
-            },
-            "id": "067366d28532",
-            "domain": "news.ycombinator.com",
-            "n": 1
-          },
-          {
-            "title": "Six Septembers: Mathematics for the Humanist",
-            "url": "https://doi.org/10.13014/k2d21vhx",
-            "source": "openalex",
-            "snippet": "Scholars of all stripes are turning their attention to materials that represent enormous opportunities for the future of humanistic inquiry. The purpose of this book is to impart the concepts that underlie the mathematics they are likely to encounter and to unfold the notation in",
-            "published": "2017",
-            "authors": [
-              "Patrick Juola",
-              "Stephen Ramsay"
-            ],
-            "extra": {
-              "cited_by": 7,
-              "venue": "Zea Books",
-              "license": "CC0 metadata"
-            },
-            "id": "7cc55aec6f5e",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Ask HN: How do I stop flip-flopping an important decision?",
-            "url": "https://news.ycombinator.com/item?id=31743452",
-            "source": "hackernews",
-            "snippet": "I've been indeterministically bouncing from one state to another (and back again) for longer than I would like to admit. Frankly, I'm in a while(1) loop, and I desperately need someone to hand me a 'break.' I would love to settle on the decision and act upon it. For context, I'm ",
-            "published": "2022-06-14",
-            "authors": [
-              "overclk64"
-            ],
-            "extra": {
-              "points": 12,
-              "comments": 19,
-              "discussion": "https://news.ycombinator.com/item?id=31743452"
-            },
-            "id": "20d88ae6e65d",
-            "domain": "news.ycombinator.com",
-            "n": 3
-          },
-          {
-            "title": "Large-Scale Formal Proof for the Working Mathematician -- Lessons learnt from the ALEXANDRIA Project",
-            "url": "https://arxiv.org/abs/2305.14407v2",
-            "source": "arxiv",
-            "snippet": "ALEXANDRIA is an ERC-funded project that started in 2017, with the aim of bringing formal verification to mathematics. The past six years have seen great strides in the formalisation of mathematics and also in some relevant technologies, above all machine learning. Six years of i",
-            "published": "2023-05-23",
-            "authors": [
-              "Lawrence C Paulson"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "6318760a96ff",
-            "domain": "arxiv.org",
             "n": 4
           },
           {
-            "title": "The Human Significance of Mathematics",
-            "url": "https://doi.org/10.1126/science.42.1089.663",
+            "title": "Are Linguistic and Arithmetic Circuits Dissociated in LLMs?",
+            "url": "https://doi.org/10.18653/2026.aacl-long.8",
             "source": "openalex",
-            "snippet": "The Human Significance of Mathematics",
-            "published": "1915",
+            "snippet": "Large language models (LLMs) exhibit both knowledge of language, rendered by, for example, grammatical judgment ability, and abilities to perform tasks through language, such as math-word problem solving. Motivated by neurolinguistic studies of their neural dissociation in human ",
+            "published": "2026",
             "authors": [
-              "Cassius Jackson Keyser"
+              "Riku Kisako",
+              "Tatsuki Kuribayashi",
+              "Ryohei Sasano"
             ],
             "extra": {
-              "cited_by": 8,
-              "venue": "Science",
+              "cited_by": 0,
+              "venue": "International Joint Conference on Natural Language Processing and Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (IJCNLP-AACL)",
               "license": "CC0 metadata"
             },
-            "id": "d1f1ff43a675",
+            "id": "f4e7d5f635c4",
             "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "Ask HN: Switching from finance to tech?",
-            "url": "https://news.ycombinator.com/item?id=6501417",
-            "source": "hackernews",
-            "snippet": "I work in finance in a nontechnical role. Since I graduated from college six years ago, I have felt like I am on the wrong career path. I really feel like I need to switch industries. My job is very demanding. My heart isn't in my work and I feel like I'm underperforming as a res",
-            "published": "2013-10-05",
+            "title": "CLUE: Conflict-guided Localization for LLM Unlearning Framework",
+            "url": "https://arxiv.org/abs/2509.20977v1",
+            "source": "arxiv",
+            "snippet": "The LLM unlearning aims to eliminate the influence of undesirable data without affecting causally unrelated information. This process typically involves using a forget set to remove target information, alongside a retain set to maintain non-target capabilities. While recent local",
+            "published": "2025-09-25",
             "authors": [
-              "csdrane"
+              "Hang Chen",
+              "Jiaying Zhu",
+              "Xinyu Yang",
+              "Wenya Wang"
             ],
             "extra": {
-              "points": 2,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=6501417"
+              "license": "arXiv"
             },
-            "id": "7ad86277ac28",
-            "domain": "news.ycombinator.com",
+            "id": "54917f2b28da",
+            "domain": "arxiv.org",
             "n": 6
           },
           {
-            "title": "Ask HN: Six reasons why P=NP doesn't kill encryption",
-            "url": "https://news.ycombinator.com/item?id=1596494",
-            "source": "hackernews",
-            "snippet": "What if the proof that P!=NP is wrong and it turns out that P=NP? I've heard people say that this kills encryption, or at least public-key cryptography. But does it? Perhaps it wouldn't be as dreadful as people think. Here is my take on why cryptography will survive even if P=NP:",
-            "published": "2010-08-11",
+            "title": "Demystifying Variance in Circuit Discovery of LLMs",
+            "url": "https://doi.org/10.48550/arxiv.2606.16920",
+            "source": "openalex",
+            "snippet": "Circuit discovery is a key technique in mechanistic interpretability to pinpoint the model components that are crucial for performing a given task. Although the current state-of-the-art method (EAP-IG) performs well on the metric of (un)faithfulness, it suffers from substantial v",
+            "published": "2026",
             "authors": [
-              "alister"
+              "F. Wu",
+              "Francesco Tonin",
+              "Volkan Cevher"
             ],
             "extra": {
-              "points": 6,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=1596494"
+              "cited_by": 5,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "e6a8a859bedf",
-            "domain": "news.ycombinator.com",
+            "id": "6655a5a50193",
+            "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Ask HN: Has anyone solved P2P routing at 100B+ nodes without DHT degradation?",
-            "url": "https://news.ycombinator.com/item?id=49166652",
-            "source": "hackernews",
-            "snippet": "The two of us (PhD in Physics and Mathematics and Philosophical Anthropology) have spent many years working on a mathematically protected secret voting system suitable for making socially significant decisions. During the design process, we realized that such a system must be a p",
-            "published": "2026-08-04",
+            "title": "Rewired or Gated? How Instruction Tuning Shapes Knowledge-Conflict Circuits in LLMs",
+            "url": "https://doi.org/10.18653/2026.blackboxnlp-1.28",
+            "source": "openalex",
+            "snippet": "In language models, the choice between believing the prompt and believing the weights is made by a handful of identifiable attention heads. Instruction tuning changes how models behave under conflict, but whether it rewires the underlying circuit or merely gates/reweights already",
+            "published": "2026",
             "authors": [
-              "ikhrabry"
+              "Shubham Santosh Pandere",
+              "Gautam Ranka",
+              "Ritika Varshney",
+              "Navya Deshmukh",
+              "Roushni Sareen",
+              "Roshan Kumar Singh"
             ],
             "extra": {
-              "points": 6,
-              "comments": 13,
-              "discussion": "https://news.ycombinator.com/item?id=49166652"
+              "cited_by": 0,
+              "venue": "BlackboxNLP Workshop on Analyzing and Interpreting Neural Networks for NLP (BlackboxNLP)",
+              "license": "CC0 metadata"
             },
-            "id": "a219c42a2953",
-            "domain": "news.ycombinator.com",
+            "id": "1bd33c64f5e7",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4875996179999902,
-          "search": 0.5019004480000149,
-          "rank": 1.0568616829999655,
+          "plan": 0.4686880320000171,
+          "search": 0.6143102469999917,
+          "rank": 1.4756244390000006,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.0464731590000156,
-          "total": 4.379467692000048
+          "retrieve": 2.5587141070000143,
+          "total": 5.476410592999997
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 9,
-        "citation_coverage": 0.6666666666666666,
+        "citation_coverage": 0.7777777777777778,
         "citation_validity": 1.0,
-        "faithfulness": 0.8333333333333334
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "hackernews",
-      "topic": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
-      "points": 493,
-      "comments": 165,
-      "link": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
-      "discussion": "https://news.ycombinator.com/item?id=50793627",
-      "question": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut — what is this about and why does it matter?",
+      "topic": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+      "points": 712,
+      "comments": 675,
+      "link": "https://twitter.com/__alpoge__/status/2130080183470411888",
+      "discussion": "https://news.ycombinator.com/item?id=50802204",
+      "question": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures — what is this about and why does it matter?",
       "focus": "all",
-      "category": "gadgets",
+      "category": "science",
       "category_by": "nvidia",
-      "signal": "▲ 493 points on Hacker News · 165 comments",
+      "signal": "▲ 712 points on Hacker News · 675 comments",
       "result": {
-        "question": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut — what is this about and why does it matter?",
+        "question": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "LoRa for off-grid alpine hut",
-          "LoRa technology benefits",
-          "off-grid communication solutions"
+          "Alpöge number theory conjectures proofs",
+          "ABC conjecture Vojta conjecture significance"
         ],
-        "answer": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut describes a practical implementation of LoRa technology to enable communication in remote, off-grid environments without internet or cellular infrastructure [3]. It matters because it demonstrates how low-power, long-range radio can provide reliable connectivity in challenging terrains like alpine huts, supporting emergency coordination and remote living where traditional networks are absent [3].\n\nKey points from the search results:\n\n- LoRa enables off-grid communication over long distances (up to 10KM in some projects) [2]\n- LoRa-based devices can achieve ranges of 1-2 kilometers in remote areas, with potential for mesh networking to extend coverage [3][5]\n- The technology is energy-efficient, operating on minimal power such as 2 AA batteries for up to 2 years [4]\n- LoRa supports peer-to-peer messaging and can form mesh networks to rebroadcast messages and extend reach [5]\n- Applications include emergency communication, disaster management, rural development, and off-grid living [3][6]\n- The system is low-cost and infrastructure-independent, making it accessible for civilian use in crises [6]\n- Field experiments show the 868 MHz band with LongFast configuration achieves up to 1.2 km range with 92% Packet Delivery Ratio in urban environments [6][8]\n\nThe technology's ability to provide decentralized, long-range communication without relying on existing infrastructure makes it valuable for remote areas, emergency situations, and outdoor activities where internet connectivity is unavailable [3].",
+        "answer": "Alpöge, a mathematician at Anthropic, has claimed to have proven major number theory conjectures including the ABC conjecture, Vojta's conjecture, and the Riemann hypothesis [5]. His proof of the Riemann hypothesis, released on 20 November 2026, is formalized in Lean and has been verified by the Lean FRO and Mathlib Initiative [5]. Regarding the ABC and Vojta conjectures, Alpöge's claims appear alongside references to his broader work, which includes proofs leveraging inter-universal Teichmüller theory and arithmetic Teichmüller spaces [1][3][8]. The ABC conjecture, a central problem in number theory first proposed by Masser and Oesterlé in 1985, remains unproven by the mainstream mathematical community despite Shinichi Mochizuki's 2012 claim using IUTT [4][3]. Vojta's conjecture, which generalizes Diophantine approximation, has seen partial results but remains open in full generality [6]. Alpöge's claims, if verified, would represent a monumental shift in number theory, though the mathematical community typically requires extensive peer review and human-readable exposition before accepting such breakthroughs.",
         "followups": [
-          "How far can LoRa really reach?",
-          "What are the setup requirements?",
-          "Is this good for emergencies?"
+          "Is the proof peer-reviewed?",
+          "What is inter-universal Teichmüller theory?",
+          "Are the claims accepted by experts?"
         ],
         "sources": [
           {
-            "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
-            "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+            "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+            "url": "https://twitter.com/__alpoge__/status/2130080183470411888",
             "source": "hackernews",
-            "snippet": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+            "snippet": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements...",
             "published": "2026-12-07",
             "authors": [
-              "quintussss"
+              "magoghm"
             ],
             "extra": {
-              "points": 495,
-              "comments": 165,
-              "discussion": "https://news.ycombinator.com/item?id=50793627"
+              "points": 713,
+              "comments": 676,
+              "discussion": "https://news.ycombinator.com/item?id=50802204"
             },
-            "id": "5c1eb4c95579",
-            "domain": "jakobmaier.at",
+            "id": "c30163424069",
+            "domain": "twitter.com",
             "n": 1
           },
           {
-            "title": "An off-grid communication solution capable of long distance transmission (10KM)",
-            "url": "https://hackaday.io/project/183966-off-grid-lora-communicator",
-            "source": "hackernews",
-            "snippet": "An off-grid communication solution capable of long distance transmission (10KM)",
-            "published": "2022-03-03",
+            "title": "The abc -conjecture",
+            "url": "https://doi.org/10.1017/cbo9780511542879.014",
+            "source": "openalex",
+            "snippet": "Introduction The abc -conjecture of Masser and Oesterlé is a typical example of a simple statement that can be used to unify and motivate many results in number theory, which otherwise would be scattered statements without a common link. As such, it deserves to be discussed, firs",
+            "published": "2001",
             "authors": [
-              "NotAWorkNick"
+              "Enrico Bombieri",
+              "Walter Gubler"
             ],
             "extra": {
-              "points": 2,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=30542331"
+              "cited_by": 0,
+              "venue": "Cambridge University Press eBooks",
+              "license": "CC0 metadata"
             },
-            "id": "30a37314f801",
-            "domain": "hackaday.io",
+            "id": "6019544cddb2",
+            "domain": "doi.org",
             "n": 2
           },
           {
-            "title": "LoRa-based Messaging Device for Remote Off-Grid Communication",
-            "url": "https://doi.org/10.1109/iciss63372.2025.11076414",
-            "source": "openalex",
-            "snippet": "This article presents the development of a LoRa-based Free Messaging Device designed to provide reliable, long-range communication in remote and off-grid areas without reliance on traditional cellular networks or internet connectivity. By leveraging LoRa (Long Range) technology, ",
-            "published": "2025",
-            "authors": [
-              "R. Naveen Kumar",
-              "M. Alex Benny",
-              "S Ajay",
-              "Jesswin Anto J",
-              "Abhishekh R. V"
-            ],
-            "extra": {
-              "cited_by": 1,
-              "venue": "International Conference on Intelligent Sustainable Systems (ICISS)",
-              "license": "CC0 metadata"
-            },
-            "id": "21d3097ed00d",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "LoRa for the Internet of Things",
-            "url": "https://eprints.lancs.ac.uk/id/eprint/77615/1/MadCom2016_LoRa_MAC.pdf",
-            "source": "openalex",
-            "snippet": "New transceiver technologies have emerged which enable power efficient communication over very long distances. Examples of such Low-Power Wide-Area Network (LPWAN)technologies are LoRa, Sigfox and Weightless. A typicalapplication scenario for these technologies is city wide meter",
-            "published": "2016",
-            "authors": [
-              "Martin C. Bor",
-              "John Edward Vidler",
-              "Utz Roedig"
-            ],
-            "extra": {
-              "cited_by": 531,
-              "venue": "Lancaster EPrints (Lancaster University)",
-              "license": "CC0 metadata"
-            },
-            "id": "35b35666c463",
-            "domain": "eprints.lancs.ac.uk",
-            "n": 4
-          },
-          {
-            "title": "Meshtastic",
-            "url": "https://en.wikipedia.org/wiki/Meshtastic",
+            "title": "Inter-universal Teichmüller theory",
+            "url": "https://en.wikipedia.org/wiki/Inter-universal_Teichm%C3%BCller_theory",
             "source": "wikipedia",
-            "snippet": "Meshtastic is a LoRa-based mesh networking protocol and software platform. The main goal of the project is enabling low-power, long-range communication over ISM radio bands. It transmits at power levels which do not require a license to use. It is designed around exchanging text ",
+            "snippet": "Inter-universal Teichmüller theory (IUT or IUTT) is the name given by mathematician Shinichi Mochizuki to a theory he developed in the 2000s, following his earlier work in arithmetic geometry. According to Mochizuki, it is \"an arithmetic version of Teichmüller theory for number f",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-11-02T23:45:14Z",
-              "wikidata": "Q115244018"
+              "edited": "2026-12-08T09:14:10Z",
+              "wikidata": "Q19597596"
             },
-            "id": "27230124f5d8",
+            "id": "65ac896b6c50",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Abc conjecture",
+            "url": "https://en.wikipedia.org/wiki/Abc_conjecture",
+            "source": "wikipedia",
+            "snippet": "The abc conjecture (also known as the Oesterlé–Masser conjecture) is a conjecture in number theory that arose out of a discussion of Joseph Oesterlé and David Masser in 1985. It is stated in terms of three positive integers a,b and c (hence the name) that are relatively prime and",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-08T21:48:21Z",
+              "wikidata": "Q306393"
+            },
+            "id": "3aafc8eab563",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Alpöge's proof of the Riemann hypothesis",
+            "url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis",
+            "source": "wikipedia",
+            "snippet": "On 20 November 2026, Levent Alpöge released a formal proof of the Riemann hypothesis, a long-standing open problem in mathematics and one of the Millennium Prize Problems. Alpöge is a mathematician with a background in number theory who has been employed by artificial intelligenc",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-08T20:57:48Z",
+              "wikidata": "Q142274445"
+            },
+            "id": "064c1fa8e751",
             "domain": "en.wikipedia.org",
             "n": 5
           },
           {
-            "title": "Bridging Technical Capability and User Accessibility: Off-grid Civilian Emergency Communication",
-            "url": "https://doi.org/10.1145/3770501.3770505",
+            "title": "The exceptional set in Vojta’s conjecture for algebraic points of bounded degree",
+            "url": "https://doi.org/10.1090/s0002-9939-2011-11147-x",
             "source": "openalex",
-            "snippet": "During large-scale crises disrupting cellular and Internet infrastructure, civilians lack reliable methods for communication, aid coordination, and access to trustworthy information. This paper presents a unified emergency communication system integrating a low-power, long-range ",
-            "published": "2025",
+            "snippet": "We study the dependence on various parameters of the exceptional set in Vojta’s conjecture. In particular, by making use of certain elliptic surfaces, we answer in the negative the often-raised question of whether Vojta’s conjecture holds when extended to all algebraic points (th",
+            "published": "2011",
             "authors": [
-              "Karim Khamaisi",
-              "Oliver Kamer",
-              "Bruno Rodrigues",
-              "Jan von der Assen",
-              "Burkhard Stiller"
+              "Aaron Levin"
             ],
             "extra": {
               "cited_by": 5,
-              "venue": "International Conference on the Internet of Things (IoT)",
+              "venue": "Proceedings of the American Mathematical Society",
               "license": "CC0 metadata"
             },
-            "id": "401bc81d7c88",
+            "id": "c86bdd5f235f",
             "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "Bridging Technical Capability and User Accessibility: Off-grid Civilian Emergency Communication",
-            "url": "https://doi.org/10.5167/uzh-291915",
+            "title": "Two restricted ABC conjectures",
+            "url": "https://doi.org/10.1016/j.jnt.2020.10.020",
             "source": "openalex",
-            "snippet": "During large-scale crises disrupting cellular and Internet infrastructure, civilians lack reliable methods for communication, aid coordination, and access to trustworthy information. This paper presents a unified emergency communication system integrating a low-power, long-range ",
-            "published": "2025",
+            "snippet": "Two restricted ABC conjectures",
+            "published": "2020",
             "authors": [
-              "Karim Khamaisi",
-              "Oliver Kamer",
-              "Bruno Rodrigues",
-              "Jan von der Assen",
-              "Burkhard Stiller"
+              "Machiel van Frankenhuijsen"
             ],
             "extra": {
               "cited_by": 1,
-              "venue": "Zurich Open Repository and Archive (University of Zurich)",
+              "venue": "Journal of Number Theory",
               "license": "CC0 metadata"
             },
-            "id": "25c4b7266f2a",
+            "id": "02de99e41b13",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Bridging Technical Capability and User Accessibility: Off-grid Civilian Emergency Communication",
-            "url": "https://arxiv.org/abs/2509.22568v2",
-            "source": "arxiv",
-            "snippet": "During large-scale crises disrupting cellular and Internet infrastructure, civilians lack reliable methods for communication, aid coordination, and access to trustworthy information. This paper presents a unified emergency communication system integrating a low-power, long-range ",
-            "published": "2025-09-26",
+            "title": "Construction of Arithmetic Teichmuller Spaces IV: Proof of the abc-conjecture",
+            "url": "https://doi.org/10.48550/arxiv.2403.10430",
+            "source": "openalex",
+            "snippet": "This is a continuation of my work on Arithmetic Teichmuller Spaces developed in the present series of papers. In this paper, I show that the Theory of Arithmetic Teichmuller Spaces leads, using Shinichi Mochizuki's rubric, to a proof of the $abc$-conjecture (as asserted by Mochiz",
+            "published": "2024",
             "authors": [
-              "Karim Khamaisi",
-              "Oliver Kamer",
-              "Bruno Rodrigues",
-              "Jan von der Assen",
-              "Burkhard Stiller"
+              "Kirti Joshi"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "9fa1b8751152",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.42209531199998196,
+          "search": 0.6150453780000191,
+          "rank": 0.33200605700000096,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 1.3692227129999992,
+          "total": 4.273810649000012
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 0.8333333333333334,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Nano Banana 3",
+      "points": 704,
+      "comments": 357,
+      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "discussion": "https://news.ycombinator.com/item?id=50810966",
+      "question": "Nano Banana 3 — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "▲ 704 points on Hacker News · 357 comments",
+      "result": {
+        "question": "Nano Banana 3 — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Nano Banana 3 what is it",
+          "Nano Banana 3 significance"
+        ],
+        "answer": "Nano Banana 2 is a next-generation AI image model that delivers quality comparable to the Pro tier at Flash-tier speed and price, with generation times under two seconds [1]. It features precision text rendering, large-scale subject consistency (up to 5 characters and 14 objects), and real-world grounding via Google Search for logos, landmarks, and products [1][2]. The model supports 4K export, 10-image fusion for collages, and strong performance in CJK text rendering and practical prompts like ecommerce grids and infographics [2]. Imgity, an AI image platform, is powered by Nano Banana Pro, which provides high-fidelity results with physics-accurate lighting and consistent characters [4]. Notably, the lightweight 6B model Z-Image-Turbo, when enhanced with GEMS agent skills, surpasses Nano Banana 2 on GenEval2, showing that agent harnessing can extend model capabilities beyond original limits [8].",
+        "followups": [
+          "Where can I try Nano Banana 3?",
+          "What are its main advantages?",
+          "How does it compare to Nano Banana 2?"
+        ],
+        "sources": [
+          {
+            "title": "Nano Banana 2 Is Really Coming! Here's How to Access It Early",
+            "url": "https://news.ycombinator.com/item?id=47178063",
+            "source": "hackernews",
+            "snippet": "If you've been using Nano Banana Pro for image generation, you already know it's been the strongest model in its class since launch. Now Nano Banana 2 is coming, and early preview samples are already circulating. Here's what we know so far and how to get access to it What’s New &",
+            "published": "2026-02-27",
+            "authors": [
+              "zaaaaooo"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47178063"
+            },
+            "id": "cb625a754d9c",
+            "domain": "news.ycombinator.com",
+            "n": 1
+          },
+          {
+            "title": "Show HN: I built a Nano Banana 2 (Gempix2) playground for 4K AI images",
+            "url": "https://www.gempix2.site",
+            "source": "hackernews",
+            "snippet": "I’ve been building a small playground on top of Nano Banana 2 / Gempix2 and would love feedback from HN. Quick context: “Nano Banana 2” is the public name of a next‑gen image model; Gempix2 / GEMPIX2 is the internal codename on the Google side. I don’t run the model myself – the ",
+            "published": "2025-11-18",
+            "authors": [
+              "bryandoai"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=45962390"
+            },
+            "id": "6919b2b67ddd",
+            "domain": "gempix2.site",
+            "n": 2
+          },
+          {
+            "title": "The enumerative geometry and arithmetic of banana nano-manifolds",
+            "url": "https://doi.org/10.4310/cntp.250829232403",
+            "source": "openalex",
+            "snippet": "A banana manifold is a Calabi-Yau threefold fibered by Abelian surfaces whose singular fibers contain banana configurations: three rational curves meeting each other in two points. A nano-manifold is a Calabi-Yau threefold $X$ with very small Hodge numbers: $h^{1,1}(X)+h^{2,1}(X)",
+            "published": "2025",
+            "authors": [
+              "Jim Bryan",
+              "Stephen Pietromonaco",
+              "Mike Roth"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "Communications in Number Theory and Physics",
+              "license": "CC0 metadata"
+            },
+            "id": "d6f99afe0dac",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Show HN: Imgity – AI Image Creation and Editing Using Nano Banana Pro",
+            "url": "https://imgity.com/",
+            "source": "hackernews",
+            "snippet": "Hi HN Months Ago, we set out with one mission: make high-quality image creation feel effortless for developers, creators, and designers alike. Over countless nights of code, iterations, and real-world testing, we built Imgity, a new kind of AI image platform that blends generatio",
+            "published": "2026-01-06",
+            "authors": [
+              "SherlockShi"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=46510617"
+            },
+            "id": "35ac0522aad6",
+            "domain": "imgity.com",
+            "n": 4
+          },
+          {
+            "title": "Effects of nano silver on the growth of banana (Musa spp.) cultured in vitro",
+            "url": "https://doi.org/10.13141/jve.vol10.no2.pp92-98",
+            "source": "openalex",
+            "snippet": "Nano silver has positive effects on the growth and development of in vitro plants. In this study, shoots of in vitro banana with 1 cm in length were cut off the tip which was cultured in Murashige and Skoog (MS) medium supplemented with 30 g.L-1 sucrose, 15% coconut water (v/v), ",
+            "published": "2018",
+            "authors": [
+              "Dang Giap Do",
+              "Thi Kim Thuy Dang",
+              "Thi Huyen Trang Nguyen",
+              "Thi Duoc Nguyen",
+              "Trong Tuan Tran",
+              "Duong Duc Hieu"
+            ],
+            "extra": {
+              "cited_by": 22,
+              "venue": "Journal of Vietnamese Environment",
+              "license": "CC0 metadata"
+            },
+            "id": "0c087a8ae3e0",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Tell HN: Google increased existing finetuned model latency by 5x",
+            "url": "https://news.ycombinator.com/item?id=46042273",
+            "source": "hackernews",
+            "snippet": "Since 5 days ago, the latency of our Finetuned 2.5 Flash models has suddenly jumped by 5x. For those less familiar, such finetuned models are often used to get close to the performance of a big model at one specific task with much less latency and cost. This means they're usually",
+            "published": "2025-11-25",
+            "authors": [
+              "deaux"
+            ],
+            "extra": {
+              "points": 13,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=46042273"
+            },
+            "id": "d5ace1cac0fc",
+            "domain": "news.ycombinator.com",
+            "n": 6
+          },
+          {
+            "title": "Acclimatization of In Vitro Banana Seedlings Using Root-Applied Bio-Nanofertilizer of Copper and Selenium",
+            "url": "https://doi.org/10.3390/agronomy12020539",
+            "source": "openalex",
+            "snippet": "The production of in vitro banana transplants has become an important practice in the global banana production. Proper and enough nutrients are needed for banana production particularly during the acclimatization period. To avoid the environmental problem resulting from the chemi",
+            "published": "2022",
+            "authors": [
+              "Tarek Shalaby",
+              "Said M. El-Bialy",
+              "Mohammed E. El-Mahrouk",
+              "Alaa El-Dein Omara",
+              "Hossam Saad EL-BELTAGI",
+              "Hassan Ragab El-Ramady"
+            ],
+            "extra": {
+              "cited_by": 37,
+              "venue": "Agronomy",
+              "license": "CC0 metadata"
+            },
+            "id": "c350a49195f5",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "GEMS: Agent-Native Multimodal Generation with Memory and Skills",
+            "url": "https://arxiv.org/abs/2603.28088v1",
+            "source": "arxiv",
+            "snippet": "Recent multimodal generation models have achieved remarkable progress on general-purpose generation tasks, yet continue to struggle with complex instructions and specialized downstream tasks. Inspired by the success of advanced agent frameworks such as Claude Code, we propose \\te",
+            "published": "2026-03-30",
+            "authors": [
+              "Zefeng He",
+              "Siyuan Huang",
+              "Xiaoye Qu",
+              "Yafu Li",
+              "Tong Zhu",
+              "Yu Cheng"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "0bcf3572b892",
+            "id": "b23e3ee74b4a",
             "domain": "arxiv.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.635542541999996,
-          "search": 0.4080934489999777,
-          "rank": 1.928197656000009,
-          "dense": 1.0,
+          "plan": 0.4024193990000242,
+          "search": 0.678626061999978,
+          "rank": 1.0202325490000135,
+          "dense": 0.0,
           "rerank": 1.0,
-          "retrieve": 2.971957613000029,
-          "total": 5.656814556000029
+          "retrieve": 2.1013631299999815,
+          "total": 4.676957645999977
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.9090909090909091,
+        "sentences": 5,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.9
+        "faithfulness": 1.0
       }
     },
     {
@@ -1230,7 +995,7 @@
       "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
       "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "gadgets",
+      "category": "bigtech",
       "category_by": "nvidia",
       "signal": "👁 60,766 Wikipedia views yesterday",
       "result": {
@@ -1241,11 +1006,11 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. It is set in the fictional US state of Leonida, based on Florida, and features Vice City, a Miami-inspired locale [1]. The narrative follows criminal couple Jason Duval and Lucia Caminos as they engage in a life of crime, uncover a statewide conspiracy, and flee from police persecution [1][4]. Lucia is notable as the first non-optional playable female protagonist in the series, designed to mirror the depth of characters like Niko Bellic and Arthur Morgan [4][6]. The game's development began preliminary work in 2014, with principal production starting after the 2018 launch of Red Dead Redemption 2, and Rockstar doubled its global development teams extensively researching Miami and Floridian culture [1]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, receiving praise for visuals but some criticism regarding characterisation [2]. The series itself, created by Scottish programmers David Jones and Mike Dailly at DMA Design (now Rockstar North), focuses on open-world gameplay involving driving, shooting, and side activities across fictional locales modelled after real cities [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide criminal conspiracy [1]. The game features an open world including Vice City, a Miami-inspired location, and parodies Floridian and 2020s American culture [1]. Lucia is the first non-optional playable female protagonist in the series and was designed to mirror characters like Niko Bellic and Arthur Morgan [4][6]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026 [2].",
         "followups": [
-          "When is GTA VI expected to release?",
-          "Where is Leonida based?",
-          "Who are the main protagonists?"
+          "When is GTA VI releasing?",
+          "Where is Leonida located?",
+          "Who are the protagonists?"
         ],
         "sources": [
           {
@@ -1258,7 +1023,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-07T23:16:46Z",
+              "edited": "2026-12-08T20:55:29Z",
               "wikidata": "Q23648408"
             },
             "id": "e02dca2e6f61",
@@ -1292,7 +1057,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-07T14:36:26Z",
+              "edited": "2026-12-08T12:38:06Z",
               "wikidata": "Q132730"
             },
             "id": "d56b41b53500",
@@ -1309,7 +1074,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-07T07:09:43Z",
+              "edited": "2026-12-08T22:20:30Z",
               "wikidata": "Q119133151"
             },
             "id": "c18959d481d1",
@@ -1387,19 +1152,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.382319740000014,
-          "search": 0.3839665479999894,
-          "rank": 1.2502711910000244,
+          "plan": 0.4056428270000083,
+          "search": 0.3575751539999885,
+          "rank": 0.6693279620000112,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.0165914780000094,
-          "total": 4.415002587999993
+          "retrieve": 1.4325812470000017,
+          "total": 4.069662088000001
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
+        "sentences": 6,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1413,7 +1178,7 @@
       "link": "https://en.wikipedia.org/wiki/Jo_Bachay_Hain_Sang_Samait_Lo",
       "question": "Who or what is Jo Bachay Hain Sang Samait Lo, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "gadgets",
+      "category": "bigtech",
       "category_by": "nvidia",
       "signal": "👁 49,405 Wikipedia views yesterday",
       "result": {
@@ -1424,9 +1189,9 @@
           "Jo Bachay Hain Sang Samait Lo meaning",
           "Jo Bachay Hain Sang Samait Lo key facts"
         ],
-        "answer": "Based on the provided search results, there is no information about a film or media titled \"Jo Bachay Hain Sang Samait Lo.\" The available results only contain details about Pakistani actors Fawad Khan [1] and Hamza Ali Abbasi [2], including their filmographies and awards. No plot summaries, release details, or key facts about \"Jo Bachay Hain Sang Samait Lo\" appear in the given text.",
+        "answer": "Based on the provided search results, there is no information about \"Jo Bachay Hain Sang Samait Lo.\" The results only contain details about Pakistani actors Fawad Khan [1] and Hamza Ali Abbasi [2], including their filmographies and awards. No plot summaries, release dates, or production details for the mentioned title appear in the given data.",
         "followups": [
-          "Is the title spelled differently?",
+          "Is the title misspelled?",
           "Where can I find more info?",
           "Are Fawad Khan/Hamza Abbasi related?"
         ],
@@ -1441,7 +1206,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-05T10:55:42Z",
+              "edited": "2026-12-08T02:46:53Z",
               "wikidata": "Q5438694"
             },
             "id": "0d2a8ece4338",
@@ -1468,13 +1233,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3938111360000107,
-          "search": 0.2855850329999612,
-          "rank": 0.19778455800002348,
+          "plan": 0.46322856500000853,
+          "search": 0.1976052990000028,
+          "rank": 1.0161205910000035,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 0.8771955049999747,
-          "total": 1.9679579879999665
+          "retrieve": 1.6769704090000062,
+          "total": 2.9160004809999975
         },
         "nvidia": true,
         "llm_error": ""
@@ -1490,31 +1255,54 @@
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
-      "stars": 9325,
+      "stars": 11851,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
       "question": "What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?",
       "focus": "all",
-      "category": "opensource",
+      "category": "software",
       "category_by": "nvidia",
-      "signal": "★ 9,325 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 11,851 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "larp open-source project",
-          "larp CNF Build GPL-3.0",
-          "Xbox Series to Windows D3D12 compatibility layer"
+          "larp CNF Build D3D12 compatibility layer",
+          "why is larp getting attention"
         ],
-        "answer": "LARP (Live Action Role-Playing) is a form of role-playing game where participants physically portray characters in real-world settings, with outcomes mediated by rules or player consensus, and it originated in the late 1970s inspired by tabletop RPGs [1][3]. The new open-source project larp (CNF Build) is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer that has gained attention for enabling cross-platform graphics compatibility, specifically bridging Xbox Series X|S and Windows environments through Direct3D 12 [5][8].",
+        "answer": "LARP (Live Action Role-Playing) is a form of role-playing game where participants physically portray characters in fictional settings, with outcomes mediated by rules or player consensus, and it has diversified into styles ranging from game-like to artistic expression [2][5]. The new open-source project named \"larp\" is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer (commit 1c2a608) that enables running Windows games on Linux, and it is gaining attention as a compatibility layer for gaming rather than a role-playing activity [8]. LARP has applications in HCI research, exploring embodied interaction, playfulness, and futuring, with growing academic interest in its democratic and participatory potential [1][3]. Safety design in LARP employs opt-in/opt-out principles and mechanics like the OK check-in, tap-out, and lookdown to manage player well-being [7]. The activity originated in the late 1970s, inspired by tabletop RPGs, and spread internationally during the 1980s, diversifying into varied styles and production values [2][5].",
         "followups": [
-          "How does it achieve D3D12 compatibility?",
-          "What are its main features?",
-          "Where can I find the source code?"
+          "How does it enable Windows games on Linux?",
+          "Where can I find the source code?",
+          "What are its main features?"
         ],
         "sources": [
+          {
+            "title": "Why Larp? A Synthesis Article on Live Action Roleplay in Relation to HCI Research and Practice",
+            "url": "https://doi.org/10.1145/3689045",
+            "source": "openalex",
+            "snippet": "Live action roleplay (larp) has a wide range of applications and can be relevant in relation to HCI. While there has been research about larp in relation to topics such as embodied interaction, playfulness, and futuring published in HCI venues since the early 2000s, there is not ",
+            "published": "2024",
+            "authors": [
+              "Karin Johansson",
+              "Raquel Robinson",
+              "Jon Back",
+              "Sarah Lynne Bowman",
+              "James Collin Fey",
+              "Elena Márquez Segura"
+            ],
+            "extra": {
+              "cited_by": 30,
+              "venue": "ACM Transactions on Computer-Human Interaction",
+              "license": "CC0 metadata"
+            },
+            "id": "4eedf8e8b200",
+            "domain": "doi.org",
+            "n": 1
+          },
           {
             "title": "Live action role-playing game",
             "url": "https://en.wikipedia.org/wiki/Live_action_role-playing_game",
@@ -1530,7 +1318,7 @@
             },
             "id": "ed26684afa0e",
             "domain": "en.wikipedia.org",
-            "n": 1
+            "n": 2
           },
           {
             "title": "Larp Festivals as Democratic Spaces",
@@ -1553,23 +1341,6 @@
             },
             "id": "5e49207a0b5c",
             "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "History of live action role-playing games",
-            "url": "https://en.wikipedia.org/wiki/History_of_live_action_role-playing_games",
-            "source": "wikipedia",
-            "snippet": "Live action role-playing games, known as LARPs, are a form of role-playing game in which live players/actors assume roles as specific characters and play out a scenario in-character. Technically, many childhood games may be thought of as simple LARPs, as they often involve the as",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-16T05:39:51Z",
-              "wikidata": "Q5868090"
-            },
-            "id": "001c3c5881c7",
-            "domain": "en.wikipedia.org",
             "n": 3
           },
           {
@@ -1591,19 +1362,19 @@
             "n": 4
           },
           {
-            "title": "Direct3D",
-            "url": "https://en.wikipedia.org/wiki/Direct3D",
+            "title": "Role-playing game",
+            "url": "https://en.wikipedia.org/wiki/Role-playing_game",
             "source": "wikipedia",
-            "snippet": "Direct3D is a graphics application programming interface (API) for Microsoft Windows. Part of DirectX, Direct3D is used to render three-dimensional graphics in applications where performance is important, such as games. Direct3D uses hardware acceleration if available on the grap",
+            "snippet": "A role-playing game (sometimes spelled as roleplaying game or abbreviated as RPG) is a game in which players assume and play out the roles of characters in a fictional setting. Players take responsibility for acting out these roles within a narrative, either through literal actin",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-11-28T17:12:20Z",
-              "wikidata": "Q939208"
+              "edited": "2026-12-08T18:49:44Z",
+              "wikidata": "Q160738"
             },
-            "id": "d9c849068532",
+            "id": "ee46ca92377b",
             "domain": "en.wikipedia.org",
             "n": 5
           },
@@ -1626,6 +1397,24 @@
             "n": 6
           },
           {
+            "title": "Larp Safety Design Fundamentals",
+            "url": "https://doi.org/10.14989/jarps_1_03e",
+            "source": "openalex",
+            "snippet": "In this invited paper, leading experience designer Johanna Koljonen outlines basic considerations for larp safety design with a focus on opt-in/opt-out principles. She describes the history and application of three particular safety and calibration mechanics - the OK check-in, th",
+            "published": "2020",
+            "authors": [
+              "Johanna Koljonen"
+            ],
+            "extra": {
+              "cited_by": 16,
+              "venue": "Institutional Repositories DataBase (IRDB)",
+              "license": "CC0 metadata"
+            },
+            "id": "339af378f8ab",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
             "title": "Markers of Subjective Perception in Larp",
             "url": "https://doi.org/10.26503/dl.v2018i1.944",
             "source": "openalex",
@@ -1641,45 +1430,27 @@
             },
             "id": "029a6ddde9e3",
             "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Climate Larps: Environmental Design in Nordic Larp",
-            "url": "https://doi.org/10.5070/v7.980x80",
-            "source": "openalex",
-            "snippet": "This essay close reads three sets of environmental or climate larps: first, there are those that simulate political or diplomatic summits: Pig Grove, Tree of Life, Fortitude, Forecasters, Baltic Warriors; second are larps as pseudo-fictional workshops: Cyborg Gaia Allies, A Cerem",
-            "published": "2023",
-            "authors": [
-              "Laura op de Beke"
-            ],
-            "extra": {
-              "cited_by": 4,
-              "venue": "Analog Game Studies",
-              "license": "CC0 metadata"
-            },
-            "id": "d90d22946b3f",
-            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.8315278260000127,
-          "search": 0.32543687399999044,
-          "rank": 1.2527473750000127,
+          "plan": 0.5869471130000079,
+          "search": 0.6930796179999845,
+          "rank": 3.6992080010000166,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.40977141999997,
-          "total": 3.9745391629999745
+          "retrieve": 4.979306139000016,
+          "total": 7.418124465000005
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
+        "sentences": 5,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 0.8
       }
     }
   ]
