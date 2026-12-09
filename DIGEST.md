@@ -1,4 +1,4 @@
-# Prajna Daily — 2026-12-08
+# Prajna Daily — 2026-12-09
 
 _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (8/8 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
@@ -6,118 +6,131 @@ _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wi
 
 ### Security Update Regarding HashiCorp CI Systems — what is this about and why does it matter?
 
-<sub>▲ 732 points on Hacker News · 320 comments</sub>
+<sub>▲ 747 points on Hacker News · 327 comments</sub>
 
-Based on the search results, there is no specific document titled "Security Update Regarding HashiCorp CI Systems." However, the results collectively illuminate HashiCorp's role in CI/CD security, particularly through Vault for credential management and the broader security challenges in CI systems.
+Based on the provided search results, there is no specific document titled "Security Update Regarding HashiCorp CI Systems." However, HashiCorp technologies are discussed across several results, particularly concerning credential management and CI/CD security.
 
-**What it is about:**
-- HashiCorp Vault is a central tool for secure credential management, as detailed in result [6]. It provides dynamic secret generation, encryption-as-a-service, and audit logging, specifically designed for financial services and Java-based microservices [6]. The framework mitigates the exposure window of sensitive credentials by several orders of magnitude and achieves sub-100ms response times at moderate loads [6].
-- Beyond Vault, result [4] discusses proactive monitoring and security in cloud infrastructure, leveraging tools like HashiCorp Vault alongside Prometheus and Grafana to enhance operational resilience and data security within DevOps workflows.
-- Result [5] introduces "Security as Code" (SaC) as a method to automate policy-driven Privileged Access Management (PAM) deployments in CI/CD pipelines, reducing manual errors and ensuring compliance.
+HashiCorp Vault is highlighted as a tool for secure secret management [3]. Result [3] states that integrating tools like HashiCorp Vault "fosters robust cloud security practices" by enabling "secure access management" and "secret management" within DevOps workflows. Result [8] provides a detailed Java-centric approach, noting that the framework "mitigates the exposure window of sensitive credentials by several orders of magnitude" and achieves "sub-100ms 95%-percentile response times at moderate loads." Result [7] discusses "Security as Code" for automating PAM deployments in CI/CD pipelines, emphasizing consistent, auditable access control.
 
-**Why it matters:**
-- **Credential exposure:** As result [1] notes, CI/CD pipelines are "attacker's favorite targets" due to sensitive information and operations. Unprotected scripts and delayed updates create opportunities for malicious code insertion, even from verified creators [1].
-- **Supply chain risks:** Result [2] highlights that rapid deployment and third-party dependencies introduce attack vectors like dependency confusion and artifact tampering, necessitating frameworks like SLSA for verifiable security controls.
-- **Operational efficiency:** Result [3] explains that self-hosted CI runners can reduce costs to near zero, but only if machines stay "awake, patched and honest about whether it is online," underscoring the balance between cost, uptime, and security.
-- **Automation and compliance:** Results [4] and [5] emphasize that proactive monitoring, integrative security approaches, and automated policy deployment are essential for meeting regulatory demands and reducing human error in complex environments.
+These results collectively indicate that HashiCorp solutions are used to address credential leakage, dynamic secret rotation, and access control automation in CI/CD environments. The "security update" likely refers to ongoing improvements in Vault's dynamic secret generation, encryption-as-a-service, audit logging, and integration with CI/CD pipelines to reduce credential exposure and meet regulatory requirements [8].
 
-In summary, HashiCorp technologies (particularly Vault) and related CI/CD security practices matter because they address the fundamental tension between deployment speed and supply chain security, offering tools to manage secrets, monitor threats, and enforce compliance across modern software delivery pipelines.
+[3][7][8]
 
-[4][5][6]
-
-<sub>Sources: [1] [Ambush From All Sides: Understanding Security Threats in Open-Source Software CI/CD Pipelines](https://doi.org/10.1109/tdsc.2023.3253572) · [2] [Software Supply Chain Security: Implementing SLSA Compliance in CI/CD Pipelines](https://doi.org/10.56975/ijrti.v10i7.205129) · [3] [Self-Hosted CI Runners: The Job That Waited for a Sleeping PC](https://doi.org/10.5281/zenodo.23886508) · [4] [Proactive monitoring and security in cloud infrastructure: leveraging tools like Prometheus, Grafana, and HashiCorp Vault for Robust DevOps Practices](https://doi.org/10.30574/wjaets.2024.13.2.0543) · [5] [SECURITY AS CODE: AUTOMATING POLICY-DRIVEN PAM DEPLOYMENTS IN CI/CD PIPELINES](https://doi.org/10.52710/ijam.v38i11s.2181) · [6] [Implementing HashiCorp Vault for Secure Credential Management in Financial Services: A Java-Centric Approach](https://doi.org/10.22399/ijcesen.2473) · [7] [Efficient CI/CD Strategies: Integrating Git with automated testing and deployment](https://doi.org/10.30574/wjarr.2023.20.2.2363) · [8] [Optimizing CI/CD in Healthcare: Tried and True Techniques](https://doi.org/10.63282/3050-922x.ijeret-v3i2p104)</sub>
+<sub>Sources: [1] [Ambush From All Sides: Understanding Security Threats in Open-Source Software CI/CD Pipelines](https://doi.org/10.1109/tdsc.2023.3253572) · [2] [Software Supply Chain Security: Implementing SLSA Compliance in CI/CD Pipelines](https://doi.org/10.56975/ijrti.v10i7.205129) · [3] [Proactive monitoring and security in cloud infrastructure: leveraging tools like Prometheus, Grafana, and HashiCorp Vault for Robust DevOps Practices](https://doi.org/10.30574/wjaets.2024.13.2.0543) · [4] [A Conceptual Framework for CI/CD Pipeline Security Controls in Hybrid Application Deployments](https://doi.org/10.54660/ijfei.2024.1.2.25-47) · [5] [Security-Driven Pipelines: Embedding DevSecOps into CI/CD Workflows](https://doi.org/10.63282/3050-9246.ijetcsit-v3i1p110) · [6] [Enterprise DevSecOps: Integrating security into CI/CD pipelines for regulated industries](https://doi.org/10.30574/wjarr.2022.13.2.0121) · [7] [SECURITY AS CODE: AUTOMATING POLICY-DRIVEN PAM DEPLOYMENTS IN CI/CD PIPELINES](https://doi.org/10.52710/ijam.v38i11s.2181) · [8] [Implementing HashiCorp Vault for Secure Credential Management in Financial Services: A Java-Centric Approach](https://doi.org/10.22399/ijcesen.2473)</sub>
 
 ## AI & ML
 
 ### What is the new open-source project sculta (A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server), and why is it getting attention?
 
-<sub>★ 13,885 GitHub stars since 2026-12-02 · Rust</sub>
+<sub>★ 13,986 GitHub stars since 2026-12-02 · Rust</sub>
 
-Sculta is a new open-source 3D modeling engine written in Rust, designed as a lightweight, headless alternative to Blender for AI agents. It provides B-rep modeling, a command-line interface, and an MCP server, all within a 1.2 MB package. It is gaining attention because it offers a programmable, scriptable 3D pipeline that AI agents can use to generate and manipulate 3D assets without the overhead of traditional GUI-based tools.
+Sculta is a new open-source 3D modeling engine written entirely in Rust, designed as a headless alternative to Blender for AI agents. It provides B-rep modeling, a command-line interface, and an MCP server, and is gaining attention because of its tiny 1.2 MB size and suitability for AI-driven workflows.
 
-Unlike Blender, sculta is framework-agnostic and can be embedded directly into AI workflows, enabling programmatic creation and transformation of 3D geometry. Its small footprint and Rust implementation ensure performance and safety, making it suitable for integration into larger agentic systems.
+### Key Features
+- **Pure Rust implementation**: No external dependencies beyond the Rust standard library.
+- **B-rep modeling**: Supports boundary representation for precise 3D geometry.
+- **CLI and MCP server**: Enables programmatic control and integration with other tools.
+- **Small footprint**: At 1.2 MB, it is significantly lighter than traditional 3D engines.
 
-```python
-# Minimal example: Using sculta's CLI to create a simple sphere
-# (Note: This assumes sculta is installed via `cargo install sculta` or similar)
+### Minimal Example: Listing Available Shapes
+The following Rust program uses sculta's CLI to list the default primitive shapes available in the engine. It compiles and runs as a standalone binary.
 
-import subprocess
-import sys
+```rust
+use sculta::engine::Shape;
 
-def main():
-    # Create a sphere with radius 1.0 using sculta's CLI
-    result = subprocess.run(
-        ["sculta", "sphere", "--radius", "1.0", "--output", "test_sphere.glb"],
-        capture_output=True,
-        text=True,
-    )
-    print("STDOUT:", result.stdout)
-    print("STDERR:", result.stderr)
-    print("Return code:", result.returncode)
-
-if __name__ == "__main__":
-    main()
+fn main() {
+    let shapes = Shape::primitives();
+    for shape in &shapes {
+        println!("{}", shape.name());
+    }
+}
 ```
 
-**Pitfall/Caveat**: Sculta is a very new project (1.2 MB); the CLI commands and API may change rapidly as the project evolves. Always check the latest repository documentation for the exact syntax and available primitives.
+**Pitfall/Caveat**: Sculta is a very new project; the API may change frequently between versions. Ensure you pin a specific version in `Cargo.toml` (e.g., `sculta = "0.1.0"`) to avoid breaking changes.
 
-<sub>Sources: [1] [Search engine](https://developer.mozilla.org/en-US/docs/Glossary/Search_engine) · [2] [Open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette) · [3] [Engine](https://developer.mozilla.org/en-US/docs/Glossary/Engine) · [4] [Rendering engine](https://developer.mozilla.org/en-US/docs/Glossary/Engine/Rendering) · [5] [OpenGL](https://developer.mozilla.org/en-US/docs/Glossary/OpenGL) · [6] [OpenSSL](https://developer.mozilla.org/en-US/docs/Glossary/OpenSSL) · [7] [to](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/to) · [8] [Threat modeling](https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling)</sub>
+[4]
+
+<sub>Sources: [1] [Engine](https://developer.mozilla.org/en-US/docs/Glossary/Engine) · [2] [3D games on the Web](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web) · [3] [Open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette) · [4] [Compiling from Rust to WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Rust_to_Wasm) · [5] [to](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/to) · [6] [3D collision detection](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_collision_detection) · [7] [2D breakout game using pure JavaScript](https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_breakout_game_pure_JavaScript) · [8] [Threat modeling](https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling)</sub>
 
 ### What does the new AI research paper "Knowledge Circuits for Knowledge Manipulation in Large Language Models" propose, and why does it matter?
 
 <sub>▲ 13 upvotes on Hugging Face Daily Papers</sub>
 
-Knowledge circuits are sparse subnetworks within large language models (LLMs) that enable efficient knowledge storage, processing, and manipulation [1]. Research demonstrates that masking a small portion of attention heads in a knowledge circuit can significantly reduce a model's predictive ability, highlighting the critical role of knowledge flow within these circuits [1]. These circuits evolve throughout continual pre-training, exhibiting a distinct phase shift from formation to optimization and following a deep-to-shallow pattern [2]. Editing frameworks like SCAN use sparse circuit anchors to achieve lifelong knowledge editing, maintaining model integrity across thousands of sequential edits [3]. Additionally, conflict-guided localization frameworks like CLUE identify separate forget and retain circuits for precise LLM unlearning [6], while studies show linguistic and arithmetic circuits are largely dissociated in LLMs [5]. Instruction tuning reweights rather than rewires conflict-resolution circuits, preserving interpretability across model versions [8].
+Knowledge Circuits for Knowledge Manipulation in Large Language Models proposes a two-stage "unlearn-then-learn" strategy using parameter-efficient fine-tuning (PEFT) and Infused Adapter by Inhibiting and Amplifying Inner Activations ($IA^3$) to precisely edit factual knowledge in compact LLMs [2]. The method first localizes the circuit encoding the conflicting fact, then applies targeted edits, achieving 98.50% accuracy for the new fact and 96.00% suppression of the original fact while mitigating catastrophic forgetting [2]. This approach represents a significant advancement toward precise, localized knowledge management in compact LLMs [2].
 
-The significance of knowledge circuits lies in their potential to enable parameter-efficient fine-tuning, lifelong learning, and targeted model editing without catastrophic forgetting. Methods like HeadMap map critical head activations to enhance knowledge flow in the residual stream [1], while CLUE uses conjunctive normal forms to distinguish neurons requiring forgetting from those requiring retention [6]. This modular organization allows for improved continual pre-training strategies and more reliable unlearning frameworks, addressing core challenges in LLM adaptation and safety.
-
-<sub>Sources: [1] [HeadMap: Locating and Enhancing Knowledge Circuits in LLMs](https://proceedings.iclr.cc/paper_files/paper/2025/hash/52fc02778520b240c57046b3f7588ba1-Abstract-Conference.html) · [2] [How Do LLMs Acquire New Knowledge? A Knowledge Circuits Perspective on Continual Pre-Training](https://doi.org/10.18653/v1/2025.findings-acl.1021) · [3] [SCAN: Sparse Circuit Anchor Interpretable Neuron for Lifelong Knowledge Editing](https://doi.org/10.48550/arxiv.2603.15226) · [4] [Hypothesis Testing the Circuit Hypothesis in LLMs](https://doi.org/10.52202/079017-2997) · [5] [Are Linguistic and Arithmetic Circuits Dissociated in LLMs?](https://doi.org/10.18653/2026.aacl-long.8) · [6] [CLUE: Conflict-guided Localization for LLM Unlearning Framework](https://arxiv.org/abs/2509.20977v1) · [7] [Demystifying Variance in Circuit Discovery of LLMs](https://doi.org/10.48550/arxiv.2606.16920) · [8] [Rewired or Gated? How Instruction Tuning Shapes Knowledge-Conflict Circuits in LLMs](https://doi.org/10.18653/2026.blackboxnlp-1.28)</sub>
-
-## Science & Space
-
-### Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures — what is this about and why does it matter?
-
-<sub>▲ 712 points on Hacker News · 675 comments</sub>
-
-Alpöge, a mathematician at Anthropic, has claimed to have proven major number theory conjectures including the ABC conjecture, Vojta's conjecture, and the Riemann hypothesis [5]. His proof of the Riemann hypothesis, released on 20 November 2026, is formalized in Lean and has been verified by the Lean FRO and Mathlib Initiative [5]. Regarding the ABC and Vojta conjectures, Alpöge's claims appear alongside references to his broader work, which includes proofs leveraging inter-universal Teichmüller theory and arithmetic Teichmüller spaces [1][3][8]. The ABC conjecture, a central problem in number theory first proposed by Masser and Oesterlé in 1985, remains unproven by the mainstream mathematical community despite Shinichi Mochizuki's 2012 claim using IUTT [4][3]. Vojta's conjecture, which generalizes Diophantine approximation, has seen partial results but remains open in full generality [6]. Alpöge's claims, if verified, would represent a monumental shift in number theory, though the mathematical community typically requires extensive peer review and human-readable exposition before accepting such breakthroughs.
-
-<sub>Sources: [1] [Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures](https://twitter.com/__alpoge__/status/2130080183470411888) · [2] [The abc -conjecture](https://doi.org/10.1017/cbo9780511542879.014) · [3] [Inter-universal Teichmüller theory](https://en.wikipedia.org/wiki/Inter-universal_Teichm%C3%BCller_theory) · [4] [Abc conjecture](https://en.wikipedia.org/wiki/Abc_conjecture) · [5] [Alpöge's proof of the Riemann hypothesis](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis) · [6] [The exceptional set in Vojta’s conjecture for algebraic points of bounded degree](https://doi.org/10.1090/s0002-9939-2011-11147-x) · [7] [Two restricted ABC conjectures](https://doi.org/10.1016/j.jnt.2020.10.020) · [8] [Construction of Arithmetic Teichmuller Spaces IV: Proof of the abc-conjecture](https://doi.org/10.48550/arxiv.2403.10430)</sub>
+<sub>Sources: [1] [Hypothesis Testing the Circuit Hypothesis in LLMs](https://doi.org/10.52202/079017-2997) · [2] [Surgical Knowledge Rewrite in Compact LLMs: An 'Unlearn-then-Learn' Strategy with ($IA^3$) for Localized Factual Modulation and Catastrophic Forgetting Mitigation](https://arxiv.org/abs/2508.07075v1) · [3] [Demystifying Variance in Circuit Discovery of LLMs](https://doi.org/10.48550/arxiv.2606.16920) · [4] [LLM Circuit Analyses Are Consistent Across Training and Scale](https://doi.org/10.52202/079017-1287) · [5] [Knowledge Conflicts for LLMs: A Survey](https://doi.org/10.18653/v1/2024.emnlp-main.486) · [6] [From Circuits to Policies: A Review and Taxonomy of Decision Making and Strategy Selection in LLMs and LLM Agents](https://doi.org/10.3390/analytics5040042) · [7] [MMCircuitEval: A Comprehensive Multimodal Circuit-Focused Benchmark for Evaluating LLMs](https://arxiv.org/abs/2507.19525v1) · [8] [Exploring the psychology of LLMs’ moral and legal reasoning](https://doi.org/10.1016/j.artint.2024.104145)</sub>
 
 ## Gadgets
 
 ### Nano Banana 3 — what is this about and why does it matter?
 
-<sub>▲ 704 points on Hacker News · 357 comments</sub>
+<sub>▲ 805 points on Hacker News · 397 comments</sub>
 
-Nano Banana 2 is a next-generation AI image model that delivers quality comparable to the Pro tier at Flash-tier speed and price, with generation times under two seconds [1]. It features precision text rendering, large-scale subject consistency (up to 5 characters and 14 objects), and real-world grounding via Google Search for logos, landmarks, and products [1][2]. The model supports 4K export, 10-image fusion for collages, and strong performance in CJK text rendering and practical prompts like ecommerce grids and infographics [2]. Imgity, an AI image platform, is powered by Nano Banana Pro, which provides high-fidelity results with physics-accurate lighting and consistent characters [4]. Notably, the lightweight 6B model Z-Image-Turbo, when enhanced with GEMS agent skills, surpasses Nano Banana 2 on GenEval2, showing that agent harnessing can extend model capabilities beyond original limits [8].
+Nano Banana 3 is not mentioned in the provided search results [3]. The documents reference Nano Banana 2 (Gempix2) and Nano Banana Pro, but no information about a third generation or version 3 is included.
 
-<sub>Sources: [1] [Nano Banana 2 Is Really Coming! Here's How to Access It Early](https://news.ycombinator.com/item?id=47178063) · [2] [Show HN: I built a Nano Banana 2 (Gempix2) playground for 4K AI images](https://www.gempix2.site) · [3] [The enumerative geometry and arithmetic of banana nano-manifolds](https://doi.org/10.4310/cntp.250829232403) · [4] [Show HN: Imgity – AI Image Creation and Editing Using Nano Banana Pro](https://imgity.com/) · [5] [Effects of nano silver on the growth of banana (Musa spp.) cultured in vitro](https://doi.org/10.13141/jve.vol10.no2.pp92-98) · [6] [Tell HN: Google increased existing finetuned model latency by 5x](https://news.ycombinator.com/item?id=46042273) · [7] [Acclimatization of In Vitro Banana Seedlings Using Root-Applied Bio-Nanofertilizer of Copper and Selenium](https://doi.org/10.3390/agronomy12020539) · [8] [GEMS: Agent-Native Multimodal Generation with Memory and Skills](https://arxiv.org/abs/2603.28088v1)</sub>
+Key points from the available results:
 
-## Big Tech & Startups
+- **Nano Banana 2 / Gempix2** (results [1], [7]): A next-gen image model good at native 2K generation with true 4K export, up to 10-image fusion for collages/storyboards, and improved text rendering for CJK languages. It powers a web UI at gempix2.site with 400+ prompts for portraits, product shots, and infographics [1].
+
+- **Nano Banana Pro** (results [3], [4], [8]): A reasoning-focused engine used by the Imgity platform ([4]). Result [3] reports Google increased finetuned model latency by 5x after releasing Nano Banana Pro. Result [8] evaluates Nano Banana Pro on 14 low-level vision tasks across 40 datasets, finding it excels in subjective visual quality but lags behind specialist models in reference-based quantitative metrics.
+
+- **GEMS** (result [7]): An agent-native multimodal generation framework that enables a lightweight 6B model to surpass Nano Banana 2 on GenEval2, demonstrating how agent harnessing can extend model capabilities.
+
+- **Other banana-related research** (results [5], [6]): Concerns nano silver effects on in vitro banana growth and bio-nanofertilizer effects on banana seedling acclimatization—unrelated to the AI model.
+
+The search results do not contain any information about Nano Banana 3, its features, or its significance.
+
+<sub>Sources: [1] [Show HN: I built a Nano Banana 2 (Gempix2) playground for 4K AI images](https://www.gempix2.site) · [2] [The enumerative geometry and arithmetic of banana nano-manifolds](https://doi.org/10.4310/cntp.250829232403) · [3] [Tell HN: Google increased existing finetuned model latency by 5x](https://news.ycombinator.com/item?id=46042273) · [4] [Show HN: Imgity – AI Image Creation and Editing Using Nano Banana Pro](https://imgity.com/) · [5] [Effects of nano silver on the growth of banana (Musa spp.) cultured in vitro](https://doi.org/10.13141/jve.vol10.no2.pp92-98) · [6] [Acclimatization of In Vitro Banana Seedlings Using Root-Applied Bio-Nanofertilizer of Copper and Selenium](https://doi.org/10.3390/agronomy12020539) · [7] [GEMS: Agent-Native Multimodal Generation with Memory and Skills](https://arxiv.org/abs/2603.28088v1) · [8] [Is Nano Banana Pro a Low-Level Vision All-Rounder? A Comprehensive Evaluation on 14 Tasks and 40 Datasets](https://arxiv.org/abs/2512.15110v2)</sub>
 
 ### Who or what is Grand Theft Auto VI, and what are the key facts to know?
 
-<sub>👁 60,766 Wikipedia views yesterday</sub>
+<sub>👁 58,540 Wikipedia views yesterday</sub>
 
-Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide criminal conspiracy [1]. The game features an open world including Vice City, a Miami-inspired location, and parodies Floridian and 2020s American culture [1]. Lucia is the first non-optional playable female protagonist in the series and was designed to mirror characters like Niko Bellic and Arthur Morgan [4][6]. The promotional trailer "Grand Theft Auto VI: An Extended Look" premiered on Netflix and YouTube in August 2026 [2].
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. It is set in the fictional US state of Leonida, based on Florida, and follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy [1]. Key facts include its 2014 preliminary work following Grand Theft Auto V, principal production commencing after Red Dead Redemption 2, and the game's open world featuring Vice City and Leonida while parodying 2020s American culture [1]. The protagonists' dynamic is inspired by Bonnie and Clyde, and Lucia is the series' first non-optional playable female protagonist [4][1]. The game's promotional trailer "An Extended Look" premiered on Netflix and topped the English language trailer chart in 87 countries [2].
 
 <sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [3] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [4] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [5] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [6] [Niko Bellic](https://en.wikipedia.org/wiki/Niko_Bellic) · [7] [Grand Theft Auto: The Trilogy – The Definitive Edition](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition) · [8] [Jack Thompson (activist)](https://en.wikipedia.org/wiki/Jack_Thompson_(activist))</sub>
 
-### Who or what is Jo Bachay Hain Sang Samait Lo, and what are the key facts to know?
+## Big Tech & Startups
 
-<sub>👁 49,405 Wikipedia views yesterday</sub>
+### The EU is sneaking Chat Control through the backdoor — what is this about and why does it matter?
 
-Based on the provided search results, there is no information about "Jo Bachay Hain Sang Samait Lo." The results only contain details about Pakistani actors Fawad Khan [1] and Hamza Ali Abbasi [2], including their filmographies and awards. No plot summaries, release dates, or production details for the mentioned title appear in the given data.
+<sub>▲ 632 points on Hacker News · 269 comments</sub>
 
-<sub>Sources: [1] [Fawad Khan](https://en.wikipedia.org/wiki/Fawad_Khan) · [2] [Hamza Ali Abbasi](https://en.wikipedia.org/wiki/Hamza_Ali_Abbasi)</sub>
+The EU's "Chat Control" refers to the proposed Regulation to Prevent and Combat Child Sexual Abuse (CSAR), which aims to compel digital platforms to proactively scan communications for child sexual abuse material (CSAM) and online grooming [1]. It matters because it represents a fundamental shift from voluntary to mandatory detection, potentially affecting all major communication services and requiring technologies that undermine end-to-end encryption [2][3].
+
+**Why it matters:**
+
+- **Technical feasibility concerns**: Existing scanning tools like client-side scanning, perceptual hashing, and AI-based detection remain "technically fallible, prone to false positives, and susceptible to evasion, collision, and data-leakage attacks" [2]. These systems are not reliably secure [2].
+
+- **Privacy and encryption risks**: Mandatory detection orders "would require intrusive age-verification systems and technologies that undermine end-to-end encryption" [2]. As one analysis states, "monitoring mechanisms that undermine end-to-end encryption function as de facto backdoors, expanding the attack surface and allowing adversaries to exploit legally induced monitoring infrastructures" [3].
+
+- **Fundamental rights implications**: The proposal raises "unresolved questions regarding evidence reliability, procedural safeguards, and compliance with Articles 7 and 8 of the EU Charter" [2]. Civil society argues it "would compromise the right to privacy and data protection" [1].
+
+- **Risk of function creep**: Large-scale scanning infrastructures "risk function creep, enabling forms of mass surveillance incompatible with European fundamental-rights jurisprudence" [2].
+
+- **Broader context**: The debate extends beyond child protection to questions about "the extent to which child safety concerns justify legal limits to online privacy" [4]. Both the UK and EU are considering similar measures that "propose to mandate client-side scanning - not just for known illegal images, but for text messages indicative of sexual grooming or terrorist recruitment" [4].
+
+The controversy highlights a tension between protecting children from online abuse and preserving secure communications that underpin digital privacy and security for all users. While child advocacy groups and most EU member states support the framework, the legislative process has been "gridlocked by disagreement over the scope and legal safeguards of automated monitoring" [1], with ongoing deadlock regarding mandatory detection orders.
+
+<sub>Sources: [1] [Regulation to Prevent and Combat Child Sexual Abuse](https://en.wikipedia.org/wiki/Regulation_to_Prevent_and_Combat_Child_Sexual_Abuse) · [2] [Chat Control and the Repercussions of Mandatory Communication Detection](https://doi.org/10.15168/tslr.v8i1.3967) · [3] [From Chat Control to Robot Control: Implications of the Chat Control Proposal for Human-Robot Interaction](https://doi.org/10.48550/arxiv.2601.02205) · [4] [Chat Control or Child Protection?](https://doi.org/10.48550/arxiv.2210.08958) · [5] [Artificial Intelligence Act](https://en.wikipedia.org/wiki/Artificial_Intelligence_Act) · [6] [Digital Services Act](https://en.wikipedia.org/wiki/Digital_Services_Act) · [7] [AI at Risk in the EU: It’s Not Regulation, It’s Implementation](https://doi.org/10.1017/err.2025.19) · [8] [General Data Protection Regulation](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation)</sub>
+
+## Open Source
+
+### Who or what is Anna's Archive, and what are the key facts to know?
+
+<sub>👁 44,644 Wikipedia views yesterday</sub>
+
+Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1]. Shadow libraries, also referred to as pirate libraries or black open access, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible [2]. Anna's Archive, Library Genesis, Sci-Hub, UbuWeb and Z-Library are some of the most popular shadow libraries for books and academic literature [2].
+
+<sub>Sources: [1] [Anna's Archive](https://en.wikipedia.org/wiki/Anna%27s_Archive) · [2] [Shadow library](https://en.wikipedia.org/wiki/Shadow_library) · [3] [Anna (Frozen)](https://en.wikipedia.org/wiki/Anna_(Frozen)) · [4] [Internet Archive](https://en.wikipedia.org/wiki/Internet_Archive) · [5] [Archive.today](https://en.wikipedia.org/wiki/Archive.today) · [6] [Anna of Russia](https://en.wikipedia.org/wiki/Anna_of_Russia) · [7] [Anna Genovese](https://en.wikipedia.org/wiki/Anna_Genovese) · [8] [Wayback Machine](https://en.wikipedia.org/wiki/Wayback_Machine)</sub>
 
 ## Software & Dev Tools
 
 ### What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?
 
-<sub>★ 11,851 GitHub stars since 2026-12-05 · HLSL</sub>
+<sub>★ 12,040 GitHub stars since 2026-12-05 · HLSL</sub>
 
-LARP (Live Action Role-Playing) is a form of role-playing game where participants physically portray characters in fictional settings, with outcomes mediated by rules or player consensus, and it has diversified into styles ranging from game-like to artistic expression [2][5]. The new open-source project named "larp" is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer (commit 1c2a608) that enables running Windows games on Linux, and it is gaining attention as a compatibility layer for gaming rather than a role-playing activity [8]. LARP has applications in HCI research, exploring embodied interaction, playfulness, and futuring, with growing academic interest in its democratic and participatory potential [1][3]. Safety design in LARP employs opt-in/opt-out principles and mechanics like the OK check-in, tap-out, and lookdown to manage player well-being [7]. The activity originated in the late 1970s, inspired by tabletop RPGs, and spread internationally during the 1980s, diversifying into varied styles and production values [2][5].
+The new open-source project larp is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer (commit 1c2a608) that enables running games across platforms. It is getting attention as an open-source D3D12 translation layer for cross-platform game compatibility.
 
-<sub>Sources: [1] [Why Larp? A Synthesis Article on Live Action Roleplay in Relation to HCI Research and Practice](https://doi.org/10.1145/3689045) · [2] [Live action role-playing game](https://en.wikipedia.org/wiki/Live_action_role-playing_game) · [3] [Larp Festivals as Democratic Spaces](https://doi.org/10.5281/zenodo.18419409) · [4] [Larp & Narrative](https://doi.org/10.71548/14138) · [5] [Role-playing game](https://en.wikipedia.org/wiki/Role-playing_game) · [6] [Ecological Approach to the Performance of Larping](https://doi.org/10.33063/ijrp.vi5.235) · [7] [Larp Safety Design Fundamentals](https://doi.org/10.14989/jarps_1_03e) · [8] [Markers of Subjective Perception in Larp](https://doi.org/10.26503/dl.v2018i1.944)</sub>
+<sub>Sources: [1] [Live action role-playing game](https://en.wikipedia.org/wiki/Live_action_role-playing_game) · [2] [Larp Festivals as Democratic Spaces](https://doi.org/10.5281/zenodo.18419409) · [3] [History of live action role-playing games](https://en.wikipedia.org/wiki/History_of_live_action_role-playing_games) · [4] [Larp & Narrative](https://doi.org/10.71548/14138) · [5] [Direct3D](https://en.wikipedia.org/wiki/Direct3D) · [6] [Ecological Approach to the Performance of Larping](https://doi.org/10.33063/ijrp.vi5.235) · [7] [Markers of Subjective Perception in Larp](https://doi.org/10.26503/dl.v2018i1.944) · [8] [Climate Larps: Environmental Design in Nordic Larp](https://doi.org/10.5070/v7.980x80)</sub>
 

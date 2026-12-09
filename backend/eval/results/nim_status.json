@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08 22:27 UTC",
+  "date": "2026-12-09 00:54 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,27 +20,12 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4431047439575195, -3.177563428878784]"
+      "detail": "[-2.4418020248413086, -3.17915415763855]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
-      "ok": false,
-      "detail": "ReadTimeout after 60.2s"
-    },
-    {
-      "check": "image:black-forest-labs/flux.1-schnell",
-      "ok": false,
-      "detail": "HTTP 404 in 0.1s: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '105fe02c-924b-4dfa-9797-92d89c3936ad' version 'null': Specified function in account 'y_vONxGPuSQnSvZqLm"
-    },
-    {
-      "check": "image:black-forest-labs/flux.1-dev",
-      "ok": false,
-      "detail": "HTTP 404 in 0.0s: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '0c474133-6fd2-42f6-be29-8ebbbaeaaeb2' version 'null': Specified function in account 'y_vONxGPuSQnSvZqLm"
-    },
-    {
-      "check": "image:stabilityai/stable-diffusion-3-medium",
-      "ok": false,
-      "detail": "HTTP 404 in 0.1s: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '1a89a4d9-bbf6-432c-95ca-4ab78fb02f28': Not found for account 'y_vONxGPuSQnSvZqLmzvHtHbP7P07gw2okHLGH8QYsI'"
+      "ok": true,
+      "detail": "HTTP 200 in 3.6s, keys=['artifacts'], finish=SUCCESS, 56 KB"
     },
     {
       "check": "image:google",
@@ -98,14 +83,19 @@
       "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
     },
     {
+      "check": "places:map",
+      "ok": false,
+      "detail": "RuntimeError: expected the Taj Mahal on the map, got ['Agra', 'India', \"Humayun's tomb\"] warnings=[]"
+    },
+    {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 8.04s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 5KB in 11.19s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.71"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.72"
     },
     {
       "check": "code:answer",
@@ -115,17 +105,17 @@
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=6/8"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=4 quotes=8/8"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=6.0(3 backed) against=5.5(2 backed) 9.1s"
+      "detail": "Too close to call for=6.5(3 backed) against=7.0(3 backed) 5.6s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=194KB hi=64KB"
+      "detail": "magpie en=196KB hi=78KB"
     },
     {
       "check": "chat:smalltalk",
