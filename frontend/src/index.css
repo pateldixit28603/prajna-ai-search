@@ -345,3 +345,11 @@ button.cite { border: 0; cursor: pointer; }
 .chip-ping { animation: chipPing 1.8s ease-in-out infinite; }
 @keyframes chipPing { 0%, 100% { border-color: var(--color-line); color: var(--color-muted); } 40% { border-color: var(--color-nv); color: var(--color-text); box-shadow: 0 0 0 3px var(--color-nv-soft); } }
 @media (max-width: 640px) { .lx-laptop { --w: min(64vw, 52vh); } }
+
+/* Places map (OpenStreetMap tiles, drawn without a map library) */
+.map-tiles img { position: absolute; width: 256px; height: 256px; max-width: none; user-select: none; -webkit-user-drag: none; }
+:root[data-theme="dark"] .map-tiles { filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.6); }
+.map-pin { transform: translate(-50%, -100%); transition: transform 0.15s ease; }
+.map-pin[data-active="true"] { transform: translate(-50%, -100%) scale(1.18); z-index: 5; }
+:root[data-theme="dark"] .map-pin-dot { background: #e9efe3; --tw-ring-color: #0b0f0a; }
+:root[data-theme="dark"] .map-pin-dot > span { color: #10150e; }

@@ -254,6 +254,24 @@ async def main() -> None:
             raise RuntimeError(f"no usable quiz from the answer models ({len(r['questions'])} fallback questions)")
         return f"{r['model'].split('/')[-1]} questions={len(r['questions'])} dropped={r['dropped']}"
     results.append(await probe("quiz:questions", quiz_questions()))
+    # Places map: Nemotron must find the places an answer names, and Wikipedia must return their coordinates
+    from app.places import PlacesService
+    async def places_map():
+        import httpx as _httpx
+        turn = {"question": "Where is the Taj Mahal?",
+                "answer": "The Taj Mahal is a white marble mausoleum in Agra, India [1]. Its design draws on "
+                          "Humayun's Tomb in Delhi [2].",
+                "sources": [{"n": 1, "title": "Taj Mahal", "url": "https://en.wikipedia.org/wiki/Taj_Mahal", "domain": "en.wikipedia.org"},
+                            {"n": 2, "title": "Humayun's Tomb", "url": "https://en.wikipedia.org/wiki/Humayun%27s_Tomb", "domain": "en.wikipedia.org"}]}
+        async with _httpx.AsyncClient(follow_redirects=True) as http:
+            r = await PlacesService(http, settings.user_agent, settings.http_timeout).places(SimpleNamespace(nv=nv, s=settings), turn)
+        if r["mode"] != "nvidia":
+            raise RuntimeError("no usable place list from the answer models")
+        titles = [p["title"] for p in r["places"]]
+        if not any("Taj" in t for t in titles) or r["warnings"]:
+            raise RuntimeError(f"expected the Taj Mahal on the map, got {titles} warnings={r['warnings']}")
+        return f"{r['model'].split('/')[-1]} places={len(titles)} ({', '.join(titles)}) span={r['span_km']}km"
+    results.append(await probe("places:map", places_map()))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
     from app.builder import build_stream
     async def build_html():

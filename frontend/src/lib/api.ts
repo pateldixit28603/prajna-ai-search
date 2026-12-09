@@ -325,6 +325,27 @@ export async function getQuiz(body: { turn_id: number; thread_id: string; refres
   return r.json();
 }
 
+export type Place = {
+  n: number; name: string; title: string; description: string; why: string; country: string;
+  lat: number; lon: number; url: string; wikidata: string | null; osm: string; thumb: string | null;
+  mentions: { text: string; cites: number[] }[]; km_from_first: number;
+};
+export type PlacesResult = {
+  places: Place[]; dropped: number; unmatched: number; span_km: number;
+  mode: "nvidia" | "lexical"; model: string | null; rerank: string | null;
+  sources: { n: number; title: string; domain: string; url: string }[];
+  question: string; note: string; warnings: string[]; ms: number; attribution: string; cached?: boolean;
+};
+
+/** Places map: the real places a saved answer names, with coordinates and the sentence that names each (cached on the answer). */
+export async function getPlaces(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<PlacesResult> {
+  const r = await fetch(`${BASE}/api/places`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type BuildFact = { n: number; title: string; url: string; source: string; domain: string; text: string };
 export type BuildCheck = { id: string; label: string; ok: boolean; detail: string; level: "ok" | "warn" | "error" | "info" };
 export type BuildResult = {
