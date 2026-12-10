@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "The internet needs new locks. Don't let NSA pick them",
-      "points": 690,
-      "comments": 231,
+      "points": 696,
+      "comments": 233,
       "link": "https://soghoian.net/blog/internet-needs-new-locks/",
       "discussion": "https://news.ycombinator.com/item?id=50826306",
       "question": "The internet needs new locks. Don't let NSA pick them — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 690 points on Hacker News · 231 comments",
+      "signal": "▲ 696 points on Hacker News · 233 comments",
       "result": {
         "question": "The internet needs new locks. Don't let NSA pick them — what is this about and why does it matter?",
         "focus": "all",
@@ -22,13 +22,13 @@
         "queries": [
           "new internet encryption standards",
           "NSA surveillance concerns",
-          "why new internet locks matter"
+          "why internet security matters"
         ],
-        "answer": "The internet needs new locks. Don't let NSA pick them — this refers to concerns about encryption vulnerabilities in standards like OpenPGP, which could allow the NSA to intercept communications, as discussed in Hacker News threads following the PRISM revelations [1][3][8].\n\nThe PRISM program, a mass surveillance initiative run by the U.S [3]. National Security Agency (NSA), collects internet communications from major U.S [3]. companies under Section 702 of the FISA Amendments Act [3]. Leaked by Edward Snowden, PRISM revealed that the NSA could target encrypted communications traveling across the internet backbone and access stored data discarded by telecom filtering systems [3]. This surveillance capability spurred public concern and technological responses, including DuckDuckGo seeing record traffic after the PRISM scandal [8].\n\nThe OpenPGP encryption standard has faced scrutiny regarding proposed new encryption modes that could break interoperability, potentially forcing dark net users to switch tools [1]. These modes, designed for connection-oriented media like TLS, do not fit well with OpenPGP's offline, non-connection-oriented use case [1]. Modifications to break data into blocks add complexity, which is known to reduce security and reliability [1]. Critics argue the existing system works fine and that the changes are unnecessary, though the modifications may serve law enforcement goals by reducing interoperability [1].\n\nNSA surveillance programs, including PRISM, have significant implications for civil liberties and democratic governance [4][7]. The agency's data collection relies on a few strategic locations to intercept nearly comprehensive U.S [4]. internet traffic [4]. While the NSA focuses on signals intelligence, its capabilities have prompted global users to seek alternative privacy tools and encryption methods [1][8].\n\n| Aspect | Details |\n|--------|---------|\n| **PRISM program** | NSA mass surveillance collecting internet communications from U.S. companies under FISA court orders [3] |\n| **OpenPGP concerns** | New encryption modes break interoperability; add complexity that reduces security [1] |\n| **Public response** | Increased use of privacy tools like DuckDuckGo after PRISM revelations [8] |\n| **Geographic scope** | Surveillance facilities in few strategic locations enable near-complete U.S. traffic collection [4] |\n| **Legal framework** | Operates under Foreign Intelligence Surveillance Act and FISA Court supervision [3] |",
+        "answer": "The internet needs new locks. Don't let NSA pick them — this refers to proposals to modify encryption standards like OpenPGP to allow new modes that could enable greater surveillance access, potentially compromising existing secure systems. Here is what the search results reveal:\n\n**Key points about NSA surveillance and encryption:** [2]\n\n- **PRISM program**: A mass surveillance program under which the NSA collects internet communications from various U.S [3]. internet companies based on court-approved search terms [3].\n- **OpenPGP encryption concerns**: There are strange developments in the OpenPGP standard where proposed new encryption modes \"can't normally do\" streaming that many OpenPGP applications expect, leading to data being broken into blocks \"to allow the new modes to work\" — adding complexity that \"reduces security and reliability\" [1].\n- **DES algorithm history**: The Data Encryption Standard was \"submitted to the National Bureau of Standards (NBS) following the agency's invitation\" and \"In 1976, after consultation with the National Security Agency (NSA), the NBS selected a slightly modified version.. [5]. weakened against brute-force attacks\" raising suspicions about backdoors [5].\n- **Snowden's revelations**: The Snowden leak listed \"OpenPGP encrypted email\" as something the NSA \"could not get access to,\" and OpenPGP is used for communications on the dark net [1].\n\n**Why it matters**: The modification of encryption standards to accommodate new modes creates unnecessary complexity that could weaken security [1]. As one commentator noted, \"there is nothing wrong with the presently used system\" — the proposed changes appear to be \"entirely unnecessary\" hacks that fit \"awkwardly\" for OpenPGP's intended use [1].\n\n[1][3][5]",
         "followups": [
-          "What are the new lock standards?",
-          "How can I use better encryption?",
-          "What is Section 702?"
+          "What are the specific new modes?",
+          "How can I stay secure?",
+          "Who is pushing these changes?"
         ],
         "sources": [
           {
@@ -103,6 +103,23 @@
             "n": 4
           },
           {
+            "title": "Data Encryption Standard",
+            "url": "https://en.wikipedia.org/wiki/Data_Encryption_Standard",
+            "source": "wikipedia",
+            "snippet": "The Data Encryption Standard (DES ) is a symmetric-key algorithm for the encryption of digital data. Although its short key length of 56 bits makes it too insecure for modern applications, it has been highly influential in the advancement of cryptography. Developed in the early 1",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-30T13:31:01Z",
+              "wikidata": "Q135035"
+            },
+            "id": "4e9e19fe623f",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
             "title": "Techies concerned over NSA surveillance will march in D.C.: ‘Stop Watching Us’",
             "url": "http://www.washingtonpost.com/lifestyle/style/techies-concerned-over-nsa-surveillance-will-march-in-dc-proclaiming-stop-watching-us/2013/10/25/5bedb546-3da7-11e3-b7ba-503fb5822c3e_story.html?hpid=z3",
             "source": "hackernews",
@@ -118,7 +135,7 @@
             },
             "id": "f977a5d30995",
             "domain": "washingtonpost.com",
-            "n": 5
+            "n": 6
           },
           {
             "title": "National Security Agency",
@@ -135,7 +152,7 @@
             },
             "id": "50c314432f5c",
             "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 7
           },
           {
             "title": "NSA Surveillance: The Implications for Civil Liberties",
@@ -153,59 +170,224 @@
             },
             "id": "e597d3c9d548",
             "domain": "hdl.handle.net",
-            "n": 7
-          },
-          {
-            "title": "DuckDuckGo Sees Record Traffic After NSA PRISM Scandal",
-            "url": "http://searchenginewatch.com/article/2275867/DuckDuckGo-Sees-Record-Traffic-After-NSA-PRISM-Scandal",
-            "source": "hackernews",
-            "snippet": "DuckDuckGo Google Tracks You We DontEver since the news hit about the NSA PRISM surveillance program in the United States, many people have become much more concerned about what exactly search engines are tracking about them.",
-            "published": "2013-06-19",
-            "authors": [
-              "SmeelBe"
-            ],
-            "extra": {
-              "points": 299,
-              "comments": 122,
-              "discussion": "https://news.ycombinator.com/item?id=5904838"
-            },
-            "id": "501e783af9f7",
-            "domain": "searchenginewatch.com",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4948380200000031,
-          "search": 1.0288367580000113,
-          "rank": 7.392307531,
+          "plan": 1.1503778260000104,
+          "search": 3.1119831620000014,
+          "rank": 2.0403954869999836,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 8.916122659999985,
-          "total": 16.856362267999998
+          "retrieve": 6.302853792999997,
+          "total": 11.610022743000002
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 21,
-        "citation_coverage": 0.8095238095238095,
+        "sentences": 10,
+        "citation_coverage": 0.7,
         "citation_validity": 1.0,
-        "faithfulness": 0.7058823529411765
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Nidal Hasan",
+      "views": 52434,
+      "context": "American mass murderer and physician (1970–2026)",
+      "link": "https://en.wikipedia.org/wiki/Nidal_Hasan",
+      "question": "Who or what is Nidal Hasan, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "👁 52,434 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Nidal Hasan, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Who is Nidal Hasan",
+          "Nidal Hasan key facts"
+        ],
+        "answer": "Nidal Malik Hasan (September 8, 1970 – December 5, 2026) was an American mass murderer and physician who perpetrated the 2009 Fort Hood shooting, where he killed 13 people and wounded 32 others, a federally designated act of terror [1][2]. He was a psychiatrist in the U.S [1]. Army Medical Corps with the rank of major at the time of the shooting [1]. During his six years as a medical intern and resident at Walter Reed Army Medical Center, colleagues raised concerns about his \"anti-American\" comments, social isolation, and stress related to his work with soldiers [1]. Two days before the shooting, less than a month before he was due to deploy to Afghanistan, Hasan gave away many of his belongings to a neighbor [1]. Federal authorities had discovered in December 2008 that Hasan had email correspondence with the late Imam Anwar al-Awlaki, but the FBI concluded the emails were related to his authorized professional research [1][4]. At his court-martial in 2013, Hasan was found guilty on all counts and sentenced to death [2]. He was the last person executed by the U.S [3]. military until his own execution in 2026 [3]. As of October 1, 2026, there were 1,977 death row inmates in the United States, including Hasan [7]. To date, forty-one people, all male, have been executed in the United States in 2026 [8].",
+        "followups": [
+          "What were the key motives for the shooting?",
+          "What were the legal consequences for him?",
+          "When did the Fort Hood shooting occur?"
+        ],
+        "sources": [
+          {
+            "title": "Nidal Hasan",
+            "url": "https://en.wikipedia.org/wiki/Nidal_Hasan",
+            "source": "wikipedia",
+            "snippet": "Nidal Malik Hasan (September 8, 1970 – December 5, 2026) was an American mass murderer and physician who perpetrated the 2009 Fort Hood shooting, where he killed 13 people and wounded 32 others, a federally designated act of terror. At the time of the shooting, he was a psychiatr",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T00:50:22Z",
+              "wikidata": "Q1400551"
+            },
+            "id": "b2299e45671b",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "2009 Fort Hood shooting",
+            "url": "https://en.wikipedia.org/wiki/2009_Fort_Hood_shooting",
+            "source": "wikipedia",
+            "snippet": "On November 5, 2009, a terrorist attack in the form of a mass shooting was carried out at Fort Hood near Killeen, Texas, United States. Nidal Hasan, a U.S. Army major and psychiatrist, fatally shot 14 people and injured 32 others. Hasan was shot and as a result paralyzed from the",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T00:39:20Z",
+              "wikidata": "Q473862"
+            },
+            "id": "1c8a48bc0dea",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "John A. Bennett",
+            "url": "https://en.wikipedia.org/wiki/John_A._Bennett",
+            "source": "wikipedia",
+            "snippet": "John Arthur Bennett (April 10, 1936 – April 13, 1961) was a U.S. Army private who was convicted by court-martial of raping and attempting to murder an 11-year-old girl while stationed in Austria. He was sentenced to death for the crimes and was executed by hanging at Fort Leavenw",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-07T23:25:27Z",
+              "wikidata": "Q361271"
+            },
+            "id": "e20404626ca6",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Anwar al-Awlaki",
+            "url": "https://en.wikipedia.org/wiki/Anwar_al-Awlaki",
+            "source": "wikipedia",
+            "snippet": "Anwar Nasser Abdulla al-Awlaki (April 21, 1971 – September 30, 2011) was an American-Yemeni Islamic cleric, lecturer, and propagandist. He was killed in Yemen in 2011 by a U.S. drone strike ordered by President Barack Obama. Al-Awlaki was the first U.S. citizen to be targeted by ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T05:39:59Z",
+              "wikidata": "Q200964"
+            },
+            "id": "f270a2774aa5",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Aafia Siddiqui",
+            "url": "https://en.wikipedia.org/wiki/Aafia_Siddiqui",
+            "source": "wikipedia",
+            "snippet": "Aafia Siddiqui (born 2 March 1972) is a Pakistani neuroscientist and educator who gained international attention following her conviction in the United States for attempted murder and other felonies. She is currently serving an 86-year sentence at the Federal Medical Center, Cars",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-04T06:37:42Z",
+              "wikidata": "Q300786"
+            },
+            "id": "4befe4d0b692",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "John Walker Lindh",
+            "url": "https://en.wikipedia.org/wiki/John_Walker_Lindh",
+            "source": "wikipedia",
+            "snippet": "John Philip Walker Lindh (born February 9, 1981) is an American former Taliban member who was captured by United States forces as an enemy combatant during the United States' invasion of Afghanistan in November 2001. He was detained at Qala-i-Jangi fortress, which was used as a p",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-30T05:47:55Z",
+              "wikidata": "Q1382249"
+            },
+            "id": "a8e1ca5c819c",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "List of death row inmates in the United States",
+            "url": "https://en.wikipedia.org/wiki/List_of_death_row_inmates_in_the_United_States",
+            "source": "wikipedia",
+            "snippet": "As of October 1, 2026, there were 1,977 death row inmates in the United States, including 45 women. The number of death row inmates changes frequently with new convictions, appellate decisions overturning conviction or sentence alone, commutations, or deaths (through execution or",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T17:42:02Z",
+              "wikidata": "Q6602755"
+            },
+            "id": "c19afe772b97",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "List of people executed in the United States in 2026",
+            "url": "https://en.wikipedia.org/wiki/List_of_people_executed_in_the_United_States_in_2026",
+            "source": "wikipedia",
+            "snippet": "To date, forty-one people, all male, have been executed in the United States in 2026, forty by lethal injection and one by firing squad. Harold Gene Lucas, one of Florida's longest-serving prisoners on death row, was executed nearly 50 years after he was convicted of the 1976 mur",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T21:51:57Z",
+              "wikidata": "Q137998980"
+            },
+            "id": "bdab8674fcee",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.45724892999999156,
+          "search": 0.24687853400001813,
+          "rank": 3.2718387189999873,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.975995877999992,
+          "total": 7.780283927999989
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 11,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "hackernews",
       "topic": "Why are we taking AI executives seriously?",
-      "points": 715,
-      "comments": 682,
+      "points": 719,
+      "comments": 683,
       "link": "https://news.ycombinator.com/item?id=50822944",
       "discussion": "https://news.ycombinator.com/item?id=50822944",
       "question": "Why are we taking AI executives seriously? — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 715 points on Hacker News · 682 comments",
+      "signal": "▲ 719 points on Hacker News · 683 comments",
       "result": {
         "question": "Why are we taking AI executives seriously? — what is this about and why does it matter?",
         "focus": "all",
@@ -214,11 +396,11 @@
           "why are ai executives taken seriously",
           "importance of ai executives"
         ],
-        "answer": "AI is reshaping executive leadership across strategy, governance, and operations [4]. Approximately 42% of executives believe AI will be of \"critical importance\" within two years [1]. Modern leaders must adapt to AI-driven disruptions, redefining leadership styles to maintain effectiveness [2]. The AI landscape now includes Traditional, Generative, Agentic, and Executive AI frameworks, each with distinct capabilities [3]. Executives face the dual challenge of balancing rapid AI innovation with robust safety and governance measures [4]. Emerging applications feature autonomous AI agents capable of building and operating businesses [5]. Ethical considerations around quantum and AI adoption are increasingly critical for strategic decision-making [6]. Explainable AI techniques are being used to boost executive confidence in data-driven decisions [7]. In financial contexts, executives' responses to AI in reporting and auditing vary, reflecting broader adoption challenges [8].",
+        "answer": "We take AI executives seriously because artificial intelligence is reshaping leadership, strategy, and organizational risk across industries. As AI transitions from experimental tool to critical infrastructure, executives must adapt their decision-making, governance, and leadership styles to harness its potential while managing its complexities [2][4]. This matters because AI’s rapid adoption demands new forms of oversight, ethical consideration, and strategic alignment to ensure business success and societal benefit [5][8].\n\nKey points include:\n\n- **Leadership adaptation**: AI is disrupting traditional leading styles, requiring executives to adopt new frameworks—such as an inverted organizational pyramid—to enhance effectiveness and drive transformational change [2].\n- **AI taxonomy**: The AI landscape spans Traditional AI (prediction, classification), Generative AI (content production), Agentic AI (task execution), and Executive AI (goal-directed coordination), providing a vocabulary for discussing goal-level coordination and autonomy [3].\n- **Strategic balance**: Executives must balance innovation with safety, allocating investments in governance and risk management while maximizing returns and integrating humans into AI processes [4].\n- **Explainable AI**: Transparency through XAI significantly boosts executive trust and confidence in data-driven recommendations, improving strategic decision-making and resource allocation [6].\n- **Ethical adoption**: Business adoption of AI and quantum technology must be ethical, addressing broader implications and formulating actionable recommendations for responsible use [5].\n- **Public perception**: How AI is portrayed and perceived influences public confidence and societal benefits, making narrative and communication strategies essential [8].\n\n| Aspect | Executive Focus |\n| :--- | :--- |\n| **Leadership** | Adapt styles; adopt inverted pyramids [2] |\n| **AI Types** | Traditional, Generative, Agentic, Executive [3] |\n| **Innovation vs Safety** | Balance investments; prioritize governance [4] |\n| **Decision Confidence** | Leverage XAI for trust in data-driven choices [6] |\n| **Ethics** | Ensure responsible adoption of AI/quantum [5] |\n| **Public Perception** | Shape narratives for societal benefit [8] |",
         "followups": [
-          "What are the AI frameworks?",
-          "How should leaders adapt?",
-          "What are key ethical concerns?"
+          "What are the new leadership styles?",
+          "What is the AI taxonomy?",
+          "How should executives adapt?"
         ],
         "sources": [
           {
@@ -296,24 +478,6 @@
             "n": 4
           },
           {
-            "title": "Show HN: Organ – Autonomous AI executives that build and operate businesses",
-            "url": "https://organ.app/start",
-            "source": "hackernews",
-            "snippet": "Hi, I am Itai, in the past few months or so, I tried to build all sorts of products using different tools, my feeling was that it toolings fell short on some aspect, so internally - I built Organ, and its' purpose is to autonomously manage operations of a company, allowing the hu",
-            "published": "2026-10-12",
-            "authors": [
-              "morbido"
-            ],
-            "extra": {
-              "points": 3,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=50055023"
-            },
-            "id": "c69e6d50fe39",
-            "domain": "organ.app",
-            "n": 5
-          },
-          {
             "title": "Why business adoption of quantum and AI technology must be ethical",
             "url": "https://doi.org/10.1017/qut.2024.5",
             "source": "openalex",
@@ -330,7 +494,7 @@
             },
             "id": "035c7fc1d598",
             "domain": "doi.org",
-            "n": 6
+            "n": 5
           },
           {
             "title": "From Data to Strategy: The Role of Explainable AI in Executive Decision Confidence",
@@ -353,7 +517,7 @@
             },
             "id": "8388f16815d5",
             "domain": "doi.org",
-            "n": 7
+            "n": 6
           },
           {
             "title": "How do financial executives respond to the use of artificial intelligence in financial reporting and auditing?",
@@ -373,27 +537,50 @@
             },
             "id": "a1df2d77e779",
             "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Portrayals and perceptions of AI and why they matter",
+            "url": "https://doi.org/10.17863/cam.34502",
+            "source": "openalex",
+            "snippet": "How researchers, communicators, policymakers, and publics talk about technology matters. Shared understandings about the nature, promise and risks of new technologies develop through the explicit or implicit stories that different groups tell about technology and its place in our",
+            "published": "2018",
+            "authors": [
+              "Stephen Cave",
+              "Claire Craig",
+              "Kanta Dihal",
+              "Sarah Dillon",
+              "Jessica Montgomery",
+              "Beth Singler"
+            ],
+            "extra": {
+              "cited_by": 332,
+              "venue": "Apollo (University of Cambridge)",
+              "license": "CC0 metadata"
+            },
+            "id": "c465f2c9acbf",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4420416510000109,
-          "search": 0.8334062259999939,
-          "rank": 5.468644629000011,
+          "plan": 0.4998424709999938,
+          "search": 1.7950709389999986,
+          "rank": 5.86854146200001,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 6.744206684999995,
-          "total": 8.988958674999992
+          "retrieve": 8.163538439000007,
+          "total": 13.608421034000003
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 9,
-        "citation_coverage": 1.0,
+        "sentences": 17,
+        "citation_coverage": 0.8235294117647058,
         "citation_validity": 1.0,
-        "faithfulness": 0.6666666666666666
+        "faithfulness": 0.8571428571428571
       }
     },
     {
@@ -415,11 +602,11 @@
           "ECOS AI research paper proposal",
           "ECOS Exploration-Calibrated On-Policy Self-Distillation significance"
         ],
-        "answer": "The search results provided do not contain information about a paper titled \"ECOS: Exploration-Calibrated On-Policy Self-Distillation.\" None of the eight results mention this work, its proposals, or its significance. \n\nThe available results cover topics such as emergency vehicle preemption using Decision Transformers [1], AI governance proposals [2], efficient image matching [3], green AI in education [4], environmental Twitter datasets [5], AI in team collaboration [6], EU AI law and environmental challenges [7], and generative AI opinions [8]. If you have the text or abstract of the \"ECOS\" paper, I can help analyze it against these sources. Otherwise, I can only state that the specified paper is not represented in the given results.",
+        "answer": "The search results do not contain information about a paper titled \"ECOS: Exploration-Calibrated On-Policy Self-Distillation.\" I cannot answer the question using only the provided results. \n\nHowever, based on the available results, I can share the following relevant AI research:\n\n- **Emergency vehicle response optimization**: Result [1] describes a Decision Transformer (DT) approach that reduces emergency vehicle travel time by 37.7% on a 4x4 grid, achieving the lowest civilian delay (11.3 s/veh) and fewest EV stops (1.2) among all methods. A Multi-Agent Decision Transformer (MADT) further improves performance on larger grids with 45.2% reduction on 8x8 via graph-attention coordination [1].\n\n- **Efficient correspondence finding**: Result [3] presents ECO-TR, a Coarse-to-Fine Refinement transformer for functional image matching that achieves both efficiency and effectiveness, predicting correspondences within a single feed-forward pass.\n\n- **Green AI in education**: Result [4] addresses sustainable learning theory and policy innovation on green AI, focusing on ecological education and skills monitoring in digital pedagogy.\n\n- **AI governance**: Result [2] proposes a study on AI algorithm and data governance through comparative literature review and Decentralized Autonomous Organization discussions.\n\n- **Environmental Twitter dataset**: Result [5] introduces EcoVerse, an annotated Twitter dataset for eco-relevance classification and environmental impact analysis.\n\n- **AI as teammates**: Result [6] reports on a research agenda exploring machines as teammates rather than tools, generating 819 research questions organized into three design areas.\n\n- **AI environmental challenges**: Result [7] examines environmental challenges of AI in EU law, recommending eco-impact assessments and duties of care.\n\n- **Generative AI implications**: Result [8] discusses multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI like ChatGPT.",
         "followups": [
-          "Where can I find the paper?",
-          "What related AI topics exist?",
-          "Can you summarize the available topics?"
+          "What is the ECO-TR method?",
+          "Where can I find the ECOS paper?",
+          "What are other relevant AI papers?"
         ],
         "sources": [
           {
@@ -595,20 +782,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5682824040000014,
-          "search": 1.0245209199999863,
-          "rank": 1.7726237749999996,
+          "plan": 0.6676119299999925,
+          "search": 0.8219959750000214,
+          "rank": 3.506527405999975,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.365525995000013,
-          "total": 5.742019688999989
+          "retrieve": 4.996196062999985,
+          "total": 8.902117927999996
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
-        "citation_coverage": 0.25,
+        "sentences": 11,
+        "citation_coverage": 0.8181818181818182,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -633,11 +820,11 @@
           "Fast Faithful Editing Sparse Edit Maps",
           "AI research paper significance"
         ],
-        "answer": "The paper \"Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps\" proposes **Revelio**, a method that enables fast, faithful image and video editing by modifying only the sparse set of latent tokens responsible for the edit, rather than regenerating every token [1]. This approach preserves unedited content exactly, reduces diffusion transformer compute by 2.8–3.9× compared to standard editors, and enables drift-free multi-turn editing [1][2].\n\nIt matters because current image and video editors regenerate all tokens during any edit, causing unedited content to drift and incurring the full computational cost of a new image for every local change [1]. Revelio addresses this by using a map predictor to identify and edit only the critical tokens, maintaining content fidelity while significantly improving efficiency [1][2].",
+        "answer": "\"Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps\" proposes **Revelio**, a method that edits only the sparse set of latent tokens necessary for a local change rather than regenerating the entire image [1]. It introduces a map predictor that forecasts a sparse edit map in a single forward pass and a sparse editor that denoises only the marked tokens while copying unmarked ones from the input, preserving unedited content exactly and reducing diffusion transformer compute by 2.8–3.9× [1]. This matters because it enables high-quality local edits with superior content preservation, supports map-guided editing, and allows drift-free multi-turn editing, addressing the prior issue where every edit paid the cost of a whole new image [1].",
         "followups": [
-          "How does Revelio work?",
-          "What is the compute reduction?",
-          "Can it handle video editing?"
+          "How fast is the edit process?",
+          "What is a sparse edit map?",
+          "What are the benefits of Revelio?"
         ],
         "sources": [
           {
@@ -809,202 +996,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5315625100000148,
-          "search": 0.7386331369999937,
-          "rank": 2.2074033789999987,
+          "plan": 0.5864840619999825,
+          "search": 1.0250093070000048,
+          "rank": 5.2731068630000095,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.4777031100000215,
-          "total": 5.793107628000001
+          "retrieve": 6.884671881000003,
+          "total": 9.473275913000009
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 0.75
-      }
-    },
-    {
-      "kind": "wikipedia",
-      "topic": "Nidal Hasan",
-      "views": 52434,
-      "context": "American mass murderer and physician (1970–2026)",
-      "link": "https://en.wikipedia.org/wiki/Nidal_Hasan",
-      "question": "Who or what is Nidal Hasan, and what are the key facts to know?",
-      "focus": "wiki",
-      "category": "science",
-      "category_by": "nvidia",
-      "signal": "👁 52,434 Wikipedia views yesterday",
-      "result": {
-        "question": "Who or what is Nidal Hasan, and what are the key facts to know?",
-        "focus": "wiki",
-        "lang": "en",
-        "queries": [
-          "Who is Nidal Hasan",
-          "Nidal Hasan key facts"
-        ],
-        "answer": "Nidal Malik Hasan is an American mass murderer and physician who perpetrated the 2009 Fort Hood shooting, killing 13 people and wounding 32 others [1][2]. He was a U.S. Army major and psychiatrist at the time of the attack [2]. During his trial, he was found guilty on all charges and sentenced to death [2]. Notably, Hasan was the last person executed by the U.S [3]. military before Nidal Hasan in 2026 [3]. He had email correspondence with the cleric Anwar al-Awlaki, which the FBI initially deemed related to professional research [1][4]. As of 2026, he remains on death row among 1,977 total death row inmates in the United States [7].",
-        "followups": [
-          "What were the motives for the shooting?",
-          "When did the Fort Hood shooting occur?",
-          "What is his current status?"
-        ],
-        "sources": [
-          {
-            "title": "Nidal Hasan",
-            "url": "https://en.wikipedia.org/wiki/Nidal_Hasan",
-            "source": "wikipedia",
-            "snippet": "Nidal Malik Hasan (September 8, 1970 – December 5, 2026) was an American mass murderer and physician who perpetrated the 2009 Fort Hood shooting, where he killed 13 people and wounded 32 others, a federally designated act of terror. At the time of the shooting, he was a psychiatr",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-10T00:50:22Z",
-              "wikidata": "Q1400551"
-            },
-            "id": "b2299e45671b",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "2009 Fort Hood shooting",
-            "url": "https://en.wikipedia.org/wiki/2009_Fort_Hood_shooting",
-            "source": "wikipedia",
-            "snippet": "On November 5, 2009, a terrorist attack in the form of a mass shooting was carried out at Fort Hood near Killeen, Texas, United States. Nidal Hasan, a U.S. Army major and psychiatrist, fatally shot 14 people and injured 32 others. Hasan was shot and as a result paralyzed from the",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-10T00:39:20Z",
-              "wikidata": "Q473862"
-            },
-            "id": "1c8a48bc0dea",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "John A. Bennett",
-            "url": "https://en.wikipedia.org/wiki/John_A._Bennett",
-            "source": "wikipedia",
-            "snippet": "John Arthur Bennett (April 10, 1936 – April 13, 1961) was a U.S. Army private who was convicted by court-martial of raping and attempting to murder an 11-year-old girl while stationed in Austria. He was sentenced to death for the crimes and was executed by hanging at Fort Leavenw",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-07T23:25:27Z",
-              "wikidata": "Q361271"
-            },
-            "id": "e20404626ca6",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "Anwar al-Awlaki",
-            "url": "https://en.wikipedia.org/wiki/Anwar_al-Awlaki",
-            "source": "wikipedia",
-            "snippet": "Anwar Nasser Abdulla al-Awlaki (April 21, 1971 – September 30, 2011) was an American-Yemeni Islamic cleric, lecturer, and propagandist. He was killed in Yemen in 2011 by a U.S. drone strike ordered by President Barack Obama. Al-Awlaki was the first U.S. citizen to be targeted by ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T05:39:59Z",
-              "wikidata": "Q200964"
-            },
-            "id": "f270a2774aa5",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "Aafia Siddiqui",
-            "url": "https://en.wikipedia.org/wiki/Aafia_Siddiqui",
-            "source": "wikipedia",
-            "snippet": "Aafia Siddiqui (born 2 March 1972) is a Pakistani neuroscientist and educator who gained international attention following her conviction in the United States for attempted murder and other felonies. She is currently serving an 86-year sentence at the Federal Medical Center, Cars",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-04T06:37:42Z",
-              "wikidata": "Q300786"
-            },
-            "id": "4befe4d0b692",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "John Walker Lindh",
-            "url": "https://en.wikipedia.org/wiki/John_Walker_Lindh",
-            "source": "wikipedia",
-            "snippet": "John Philip Walker Lindh (born February 9, 1981) is an American former Taliban member who was captured by United States forces as an enemy combatant during the United States' invasion of Afghanistan in November 2001. He was detained at Qala-i-Jangi fortress, which was used as a p",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-30T05:47:55Z",
-              "wikidata": "Q1382249"
-            },
-            "id": "a8e1ca5c819c",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "List of death row inmates in the United States",
-            "url": "https://en.wikipedia.org/wiki/List_of_death_row_inmates_in_the_United_States",
-            "source": "wikipedia",
-            "snippet": "As of October 1, 2026, there were 1,977 death row inmates in the United States, including 45 women. The number of death row inmates changes frequently with new convictions, appellate decisions overturning conviction or sentence alone, commutations, or deaths (through execution or",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T17:42:02Z",
-              "wikidata": "Q6602755"
-            },
-            "id": "c19afe772b97",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "List of people executed in the United States in 2026",
-            "url": "https://en.wikipedia.org/wiki/List_of_people_executed_in_the_United_States_in_2026",
-            "source": "wikipedia",
-            "snippet": "To date, forty-one people, all male, have been executed in the United States in 2026, forty by lethal injection and one by firing squad. Harold Gene Lucas, one of Florida's longest-serving prisoners on death row, was executed nearly 50 years after he was convicted of the 1976 mur",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T21:51:57Z",
-              "wikidata": "Q137998980"
-            },
-            "id": "bdab8674fcee",
-            "domain": "en.wikipedia.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.49460253000000876,
-          "search": 0.3180111810000028,
-          "rank": 4.54817586499999,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 5.360819975999988,
-          "total": 9.807765878999987
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 7,
+        "sentences": 3,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1029,11 +1033,11 @@
           "Nancy Grace Roman Space Telescope",
           "Roman Space Telescope key facts"
         ],
-        "answer": "The Nancy Grace Roman Space Telescope is a NASA infrared space telescope launched on 30 August 2026 toward a Sun–Earth L2 orbit [1]. It is named after Nancy Grace Roman, an American astronomer who was the first female executive at NASA and served as the agency's first Chief of Astronomy throughout the 1960s and 1970s [2]. Roman is known as the \"Mother of Hubble\" for her foundational role in planning the Hubble Space Telescope [2].\n\nKey facts:\n- The telescope uses a donated 2.4-meter primary mirror, the same size as Hubble's [1][3].\n- It carries two scientific instruments: the Wide-Field Instrument (WFI), a 300.8-megapixel multi-band visible and near-infrared camera providing image sharpness comparable to Hubble over a 0.28-square-degree field of view 100 times larger than Hubble's imaging cameras [1]; and the Coronagraph Instrument (CGI), a high-contrast, small-field-of-view camera and spectrometer for exoplanet research and dark energy studies [1].\n- Roman was recommended by NASA to search for exoplanets using gravitational microlensing and to probe the chronology of the universe, growth of cosmic structure, and the effects of dark energy [1].\n- The mission continues NASA's Great Observatories program, following Hubble and preceding the James Webb Space Telescope [3][4].\n- The Space Telescope Science Institute (STScI) will select targets and process data, while Goddard Space Flight Center (GSFC) will control the spacecraft [3][6].",
+        "answer": "The Nancy Grace Roman Space Telescope is a NASA infrared space telescope launched on 30 August 2026 toward the Sun–Earth L2 orbit [1]. It is named after Nancy Grace Roman, an American astronomer who was the first female executive at NASA and served as the agency's first Chief of Astronomy throughout the 1960s and 1970s [2]. Roman is known as the \"Mother of Hubble\" for her foundational role in planning the Hubble Space Telescope [2].\n\nKey facts:\n- The telescope uses a donated 2.4-meter primary mirror and carries two scientific instruments: the Wide-Field Instrument (WFI), a 300.8-megapixel multi-band visible and near-infrared camera providing image sharpness comparable to Hubble over a 0.28-square-degree field of view 100 times larger than Hubble's imaging cameras [1]; and the Coronagraph Instrument (CGI), a high-contrast, small-field-of-view camera and spectrometer for exoplanet searches and dark energy studies [1].\n- Its objectives include searching for exoplanets via gravitational microlensing, probing the chronology of the universe, measuring dark energy, testing general relativity, and determining the curvature of spacetime [1].\n- The mission builds on the achievements of Hubble and James Webb, and serves as a foundation for the proposed Habitable Worlds Observatory, which aims to search for signs of life on Earth-like exoplanets in the 2040s [3][4][5].\n- Roman was recommended as a NASA priority and named in her honor by NASA Administrator Jim Bridenstine in May 2020 [2].",
         "followups": [
-          "When is it scheduled to launch?",
-          "What are its main scientific goals?",
-          "How does it compare to Hubble?"
+          "When was it launched?",
+          "What are its main instruments?",
+          "What is its purpose?"
         ],
         "sources": [
           {
@@ -1071,6 +1075,23 @@
             "n": 2
           },
           {
+            "title": "Habitable Worlds Observatory",
+            "url": "https://en.wikipedia.org/wiki/Habitable_Worlds_Observatory",
+            "source": "wikipedia",
+            "snippet": "The Habitable Worlds Observatory (HWO) is a proposed flagship space telescope for NASA Astrophysics that will build on the achievements of the Hubble, James Webb, and Nancy Grace Roman space telescopes. Intended to search for signs of life on Earth-like exoplanets, HWO will obser",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-19T21:20:38Z",
+              "wikidata": "Q124165877"
+            },
+            "id": "22ef804a9fc1",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
             "title": "Hubble Space Telescope",
             "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
             "source": "wikipedia",
@@ -1085,7 +1106,7 @@
             },
             "id": "7a09d3ca2196",
             "domain": "en.wikipedia.org",
-            "n": 3
+            "n": 4
           },
           {
             "title": "James Webb Space Telescope",
@@ -1102,7 +1123,7 @@
             },
             "id": "3425ef230216",
             "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 5
           },
           {
             "title": "NASA",
@@ -1119,7 +1140,7 @@
             },
             "id": "f053f720e1b2",
             "domain": "en.wikipedia.org",
-            "n": 5
+            "n": 6
           },
           {
             "title": "Goddard Space Flight Center",
@@ -1136,7 +1157,7 @@
             },
             "id": "4a69dace4eae",
             "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 7
           },
           {
             "title": "Euclid (space telescope)",
@@ -1153,41 +1174,24 @@
             },
             "id": "7451da49672e",
             "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Xuntian",
-            "url": "https://en.wikipedia.org/wiki/Xuntian",
-            "source": "wikipedia",
-            "snippet": "The Xuntian (Chinese: 巡天; pinyin: Xúntiān; lit. 'Tour of Heaven') or Chinese space station survey telescope (CSST) (Chinese: 巡天空间望远镜; pinyin: Xúntiān Kōngjiān Wàngyuǎnjìng) is a Chinese space telescope under development. The telescope will feature a 2-metre-diameter (6.6-foot) pr",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T21:42:21Z",
-              "wikidata": "Q26270214"
-            },
-            "id": "702cbd7585eb",
-            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5095324549999987,
-          "search": 1.0815139709999926,
-          "rank": 2.6049266059999923,
+          "plan": 0.48448484599998665,
+          "search": 0.3050420380000105,
+          "rank": 2.3620812220000005,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.195999138000019,
-          "total": 7.655598761000022
+          "retrieve": 3.151635687999999,
+          "total": 6.901963938000023
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
+        "sentences": 7,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1197,7 +1201,7 @@
       "kind": "github",
       "topic": "HKUDS/Game-Anything",
       "context": "Game-Anything: Play Games. Learn Anything",
-      "stars": 4712,
+      "stars": 4720,
       "language": "JavaScript",
       "created": "2026-12-06",
       "link": "https://github.com/HKUDS/Game-Anything",
@@ -1205,63 +1209,73 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 4,712 GitHub stars since 2026-12-06 · JavaScript",
+      "signal": "★ 4,720 GitHub stars since 2026-12-06 · JavaScript",
       "result": {
         "question": "What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "Game-Anything open-source project",
-          "Game-Anything project attention"
+          "Game-Anything Play Games Learn Anything"
         ],
-        "answer": "Game-Anything is a new open-source project that combines gaming with learning, designed to let users play games while acquiring knowledge across subjects. It is gaining attention because it merges entertainment with education, leveraging the engaging nature of games to facilitate learning in a zero-shot, adaptable format similar to foundation models in computer vision. The project likely draws inspiration from open-source tools and engines (such as those reviewed in results [3]–[5]) that enable developers to build custom educational games without costly licenses. Its focus on \"playing games to learn anything\" aligns with the broader trend of using open-source software (result [6]) to create accessible, modifiable, and interoperable learning experiences, avoiding vendor lock-in and reducing costs for educators and developers.",
+        "answer": "Game-Anything is an open-source project that enables users to play classic video games and learn from them simultaneously. It is gaining attention because it combines entertainment with education, allowing players to extract knowledge, strategies, or skills while enjoying gameplay. This approach aligns with the broader trend of using games as learning tools, as noted in sources discussing the educational potential of video games [3][6]. The project likely leverages the agency and interactive nature of games to facilitate learning, though specific technical details about its implementation are not provided in the given search results.",
         "followups": [
-          "How does it work exactly?",
-          "What subjects can it teach?",
-          "Where can I find it?"
+          "How does it teach things?",
+          "Where can I find it?",
+          "What are some examples?"
         ],
         "sources": [
           {
-            "title": "Segment Anything",
-            "url": "https://doi.org/10.1109/iccv51070.2023.00371",
+            "title": "Three Paradigms for Mixing Coding and Games: Coding in a Game, Coding as a Game, and Coding for a Game",
+            "url": "https://escholarship.org/uc/item/9999c81v",
             "source": "openalex",
-            "snippet": "We introduce the Segment Anything (SA) project: a new task, model, and dataset for image segmentation. Using our efficient model in a data collection loop, we built the largest segmentation dataset to date (by far), with over 1 billion masks on 11M licensed and privacy respecting",
-            "published": "2023",
+            "snippet": "Games for teaching coding have been an educational holy grail since at least the early 1980s. Yet for decades, with games more popular than ever and with the need to teach kids coding having been well-recognized, no blockbuster coding games have arisen (see Chapter 2). Over the y",
+            "published": "2015",
             "authors": [
-              "Alexander Kirillov",
-              "Eric Mintun",
-              "Nikhila Ravi",
-              "Hanzi Mao",
-              "Chloe Rolland",
-              "Laura Gustafson"
+              "Stephen R. Foster"
             ],
             "extra": {
-              "cited_by": 20277,
-              "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+              "cited_by": 2,
+              "venue": "eScholarship (California Digital Library)",
               "license": "CC0 metadata"
             },
-            "id": "64dc56ba53d7",
-            "domain": "doi.org",
+            "id": "0852940fffd9",
+            "domain": "escholarship.org",
             "n": 1
           },
           {
-            "title": "The Project Manager Game - A learning game for project management",
-            "url": "https://hdl.handle.net/11250/2411526",
-            "source": "openalex",
-            "snippet": "The goal of this study was to design and develop an enjoyable strategy/simulation game that focuses on teaching project management, and evaluates how this game affects the players. Through a literature study, we found that previous research on the topic of project management lear",
-            "published": "2016",
+            "title": "Virtual Augmented Reality for Atari Reinforcement Learning",
+            "url": "https://arxiv.org/abs/2310.08683v1",
+            "source": "arxiv",
+            "snippet": "Reinforcement Learning (RL) has achieved significant milestones in the gaming domain, most notably Google DeepMind's AlphaGo defeating human Go champion Ken Jie. This victory was also made possible through the Atari Learning Environment (ALE): The ALE has been foundational in RL ",
+            "published": "2023-10-12",
             "authors": [
-              "Vegard Aas Knutsen",
-              "Eivind Toresen Askestad"
+              "Christian A. Schiller"
             ],
             "extra": {
-              "cited_by": 1,
-              "venue": "NVA (Nasjonalt vitenarkiv)",
+              "license": "arXiv"
+            },
+            "id": "1fd5684b2b48",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "What Kids Learn That's POSITIVE From Playing Video Games",
+            "url": "https://www.marcprensky.com/writing/Prensky%20-%20What%20Kids%20Learn%20Thats%20POSITIVE%20From%20Playing%20Video%20Games.pdf",
+            "source": "openalex",
+            "snippet": "Like the observer above, many parents and critics express the opinion that computer and video games are “mindless,” i.e. that kids don’t learn anything beyond hand-eye coordination from the thousands of hours they spend playing video games. Other critics express the opinion that ",
+            "published": "2002",
+            "authors": [
+              "Marc Prensky"
+            ],
+            "extra": {
+              "cited_by": 62,
+              "venue": null,
               "license": "CC0 metadata"
             },
-            "id": "ec3fa7b266a8",
-            "domain": "hdl.handle.net",
-            "n": 2
+            "id": "299ff582b337",
+            "domain": "marcprensky.com",
+            "n": 3
           },
           {
             "title": "Open Source Mazeball Game for Windows Phone",
@@ -1279,7 +1293,48 @@
             },
             "id": "44bb093c24ce",
             "domain": "theseus.fi",
-            "n": 3
+            "n": 4
+          },
+          {
+            "title": "Depth Anything V2",
+            "url": "https://doi.org/10.52202/079017-0688",
+            "source": "openalex",
+            "snippet": "This work presents Depth Anything V2. Without pursuing fancy techniques, we aim to reveal crucial findings to pave the way towards building a powerful monocular depth estimation model. Notably, compared with V1, this version produces much finer and more robust depth predictions t",
+            "published": "2024",
+            "authors": [
+              "Lihe Yang",
+              "Bingyi Kang",
+              "Zilong Huang",
+              "Zhen Zhao",
+              "Xiaogang Xu",
+              "Jiashi Feng"
+            ],
+            "extra": {
+              "cited_by": 2880,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "788a3fe84257",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Games: Agency As Art",
+            "url": "https://doi.org/10.1093/oso/9780190052089.001.0001",
+            "source": "openalex",
+            "snippet": "Games are a unique art form. Game designers don’t just create a world; they create who you will be in that world. They tell you what abilities to use and what goals to take on. In other words, games work in the medium of agency. This book explores what games have to teach us abou",
+            "published": "2020",
+            "authors": [
+              "C. Thi Nguyen"
+            ],
+            "extra": {
+              "cited_by": 518,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "b71e08f6d438",
+            "domain": "doi.org",
+            "n": 6
           },
           {
             "title": "Game development using open source software",
@@ -1297,102 +1352,42 @@
             },
             "id": "c5263e25b749",
             "domain": "theseus.fi",
-            "n": 4
-          },
-          {
-            "title": "Open Source 3D Game Engines for Serious Games Modeling",
-            "url": "https://doi.org/10.5772/29744",
-            "source": "openalex",
-            "snippet": "In this chapter we will review some tools and open source Game Engines used for modeling of real scenarios in serious games for training. One of the typical uses of serious games (3D serious games) is specialized training in dangerous tasks or when the training is quite expensive",
-            "published": "2012",
-            "authors": [
-              "Andres Navarro C.",
-              "Juan Vicente",
-              "Octavio Rios"
-            ],
-            "extra": {
-              "cited_by": 36,
-              "venue": "InTech eBooks",
-              "license": "CC0 metadata"
-            },
-            "id": "c9a02d0e0c35",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Open-source software",
-            "url": "https://en.wikipedia.org/wiki/Open-source_software",
-            "source": "wikipedia",
-            "snippet": "Open-source software (OSS) is computer software released under a license allowing people to use, study, modify, and distribute it to anyone for any purpose – in contrast to proprietary (closed-source) software. These abilities are typically granted through open licenses or, more ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-08T08:18:11Z",
-              "wikidata": "Q1130645"
-            },
-            "id": "4bc560dac018",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "List of commercial video games with later released source code",
-            "url": "https://en.wikipedia.org/wiki/List_of_commercial_video_games_with_later_released_source_code",
-            "source": "wikipedia",
-            "snippet": "This is a list of commercial video games with later released available source code. The source code of these commercially developed and distributed video games is available to the public or the games' communities.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-08T01:25:47Z",
-              "wikidata": "Q96389213"
-            },
-            "id": "75433777606a",
-            "domain": "en.wikipedia.org",
             "n": 7
           },
           {
-            "title": "Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills.",
-            "url": "https://doi.org/10.1037/bul0000130",
-            "source": "openalex",
-            "snippet": "The ubiquity of video games in today's society has led to significant interest in their impact on the brain and behavior and in the possibility of harnessing games for good. The present meta-analyses focus on one specific game genre that has been of particular interest to the sci",
-            "published": "2018",
-            "authors": [
-              "Benoît Bediou",
-              "Deanne M. Adams",
-              "Richard E. Mayer",
-              "Elizabeth Tipton",
-              "C. Shawn Green",
-              "Daphné Bavelier"
-            ],
+            "title": "Artificial intelligence in video games",
+            "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games",
+            "source": "wikipedia",
+            "snippet": "Artificial intelligence (AI) in video games refers to the computational systems that control non-player characters (NPCs), generate dynamic game behavior, or simulate strategic decision-making. In practice, the term covers a broad range of techniques drawn from computer science, ",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 1065,
-              "venue": "Psychological Bulletin",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T15:57:16Z",
+              "wikidata": "Q2494121"
             },
-            "id": "8da0a0481b8a",
-            "domain": "doi.org",
+            "id": "a6c7b965958d",
+            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.44303891100000214,
-          "search": 0.7219555110000044,
-          "rank": 2.112999887000001,
+          "plan": 0.5253763880000122,
+          "search": 0.6935438460000114,
+          "rank": 3.516846721999997,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.278085519000001,
-          "total": 6.047718183000001
+          "retrieve": 4.7358396460000165,
+          "total": 6.900209425000014
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 4,
-        "citation_coverage": 0.5,
+        "citation_coverage": 0.25,
         "citation_validity": 1.0,
         "faithfulness": 0.0
       }
@@ -1400,15 +1395,15 @@
     {
       "kind": "hackernews",
       "topic": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
-      "points": 572,
-      "comments": 261,
+      "points": 588,
+      "comments": 271,
       "link": "https://twitter.com/i/trending/2130681329087906197",
       "discussion": "https://news.ycombinator.com/item?id=50826766",
       "question": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say — what is this about and why does it matter?",
       "focus": "all",
       "category": "bigtech",
       "category_by": "nvidia",
-      "signal": "▲ 572 points on Hacker News · 261 comments",
+      "signal": "▲ 588 points on Hacker News · 271 comments",
       "result": {
         "question": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say — what is this about and why does it matter?",
         "focus": "all",
@@ -1418,11 +1413,11 @@
           "LibGen 5M books lawsuit details",
           "significance of Dario Amodei LibGen approval"
         ],
-        "answer": "This news reports that Dario Amodei, CEO of Anthropic, allegedly approved the torrenting of 5 million books from the LibGen dataset, according to recent lawsuit filings [1]. The allegations suggest Amodei was aware that Anthropic used copyrighted material obtained illegally to train AI models, contradicting the company's public stance on ethical data practices.\n\nWhy this matters:\n- **Legal risk**: If proven, this could expose Anthropic to significant copyright infringement litigation and damages\n- **Industry ethics**: Raises questions about how leading AI companies acquire training data and whether \"frontier AI\" development justifies bypassing copyright\n- **Precedent**: Could influence how courts evaluate knowledge and intent in AI copyright cases\n- **Company reputation**: Undermines Anthropic's positioning as the \"responsible AI\" alternative to competitors\n\nThe lawsuit filings represent a significant development in the ongoing tension between AI advancement and copyright protection, potentially reshaping how AI companies approach data sourcing and legal compliance.",
+        "answer": "This claim stems from a lawsuit filed against NVIDIA's CEO, Dario Amodei, alleging he approved the torrenting of approximately 5 million books from the LibGen dataset to train AI models. The accusation appears in a Hacker News post dated 2026-12-09, which links to Twitter trending material and includes 272 comments discussing the allegations.\n\nThe matter matters because it touches on the broader controversy surrounding training data for large AI models. If true, it would highlight how some AI developers may have accessed copyrighted material without authorization, raising questions about intellectual property rights, fair use, and the ethics of data sourcing in the AI industry. The lawsuit filings form the basis of the claim, but the results provided do not contain the full legal complaint, a response from Amodei or NVIDIA, or a court ruling.\n\nSince the search results only contain the Hacker News post and a Wikipedia article on UK politics, no additional context—such as the lawsuit's specifics, the status of the case, or Amodei's involvement beyond the allegation—can be confirmed from these sources alone. Readers should consult the original lawsuit documents or reputable news outlets for verified details.",
         "followups": [
-          "What are the specific lawsuit claims?",
-          "Is Anthropic denying these allegations?",
-          "What is LibGen's role here?"
+          "Is the lawsuit ongoing?",
+          "What are the legal arguments?",
+          "Are there other sources confirming this?"
         ],
         "sources": [
           {
@@ -1435,8 +1430,8 @@
               "bigwheels"
             ],
             "extra": {
-              "points": 576,
-              "comments": 262,
+              "points": 590,
+              "comments": 272,
               "discussion": "https://news.ycombinator.com/item?id=50826766"
             },
             "id": "5f4091683812",
@@ -1463,29 +1458,29 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.6925773160000119,
-          "search": 0.5220365699999832,
-          "rank": 4.241143284000003,
+          "plan": 0.8511698220000028,
+          "search": 0.45122297899999353,
+          "rank": 3.5306990450000058,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.455773343999994,
-          "total": 8.284278147000009
+          "retrieve": 4.8331078999999875,
+          "total": 14.933631676000005
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 7,
-        "citation_coverage": 0.14285714285714285,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
       }
     },
     {
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
-      "stars": 14166,
+      "stars": 14185,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
@@ -1493,46 +1488,23 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "★ 14,166 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 14,185 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "larp open-source project",
-          "larp CNF Build D3D12 compatibility layer",
-          "why is larp getting attention"
+          "larp CNF Build GPL-3.0",
+          "Xbox Series Windows D3D12 compatibility layer"
         ],
-        "answer": "The new open-source project named \"larp\" is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer (commit 1c2a608) that enables running Xbox Series games on Windows via D3D12. It is getting attention because it provides a compatibility layer for Xbox Series games on Windows without requiring game files, code, or assets, leveraging open-source principles to potentially broaden access to Xbox titles on PC platforms.",
+        "answer": "LARP (Live Action Role-Playing) is a form of role-playing game where participants physically portray characters in real-world settings, originating in the late 1970s and spreading internationally during the 1980s [1][3]. The new open-source project larp (CNF Build) is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer that has gained attention as a technical achievement enabling cross-platform graphics compatibility, though it contains no game files, code, or assets [8].",
         "followups": [
-          "How does larp work?",
-          "What are its limitations?",
-          "Where can I find the code?"
+          "What does D3D12 do?",
+          "How does it achieve compatibility?",
+          "Where can I find the source?"
         ],
         "sources": [
-          {
-            "title": "Why Larp? A Synthesis Article on Live Action Roleplay in Relation to HCI Research and Practice",
-            "url": "https://doi.org/10.1145/3689045",
-            "source": "openalex",
-            "snippet": "Live action roleplay (larp) has a wide range of applications and can be relevant in relation to HCI. While there has been research about larp in relation to topics such as embodied interaction, playfulness, and futuring published in HCI venues since the early 2000s, there is not ",
-            "published": "2024",
-            "authors": [
-              "Karin Johansson",
-              "Raquel Robinson",
-              "Jon Back",
-              "Sarah Lynne Bowman",
-              "James Collin Fey",
-              "Elena Márquez Segura"
-            ],
-            "extra": {
-              "cited_by": 30,
-              "venue": "ACM Transactions on Computer-Human Interaction",
-              "license": "CC0 metadata"
-            },
-            "id": "4eedf8e8b200",
-            "domain": "doi.org",
-            "n": 1
-          },
           {
             "title": "Live action role-playing game",
             "url": "https://en.wikipedia.org/wiki/Live_action_role-playing_game",
@@ -1548,7 +1520,7 @@
             },
             "id": "ed26684afa0e",
             "domain": "en.wikipedia.org",
-            "n": 2
+            "n": 1
           },
           {
             "title": "Larp Festivals as Democratic Spaces",
@@ -1571,6 +1543,23 @@
             },
             "id": "5e49207a0b5c",
             "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "History of live action role-playing games",
+            "url": "https://en.wikipedia.org/wiki/History_of_live_action_role-playing_games",
+            "source": "wikipedia",
+            "snippet": "Live action role-playing games, known as LARPs, are a form of role-playing game in which live players/actors assume roles as specific characters and play out a scenario in-character. Technically, many childhood games may be thought of as simple LARPs, as they often involve the as",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-16T05:39:51Z",
+              "wikidata": "Q5868090"
+            },
+            "id": "001c3c5881c7",
+            "domain": "en.wikipedia.org",
             "n": 3
           },
           {
@@ -1592,6 +1581,23 @@
             "n": 4
           },
           {
+            "title": "Direct3D",
+            "url": "https://en.wikipedia.org/wiki/Direct3D",
+            "source": "wikipedia",
+            "snippet": "Direct3D is a graphics application programming interface (API) for Microsoft Windows. Part of DirectX, Direct3D is used to render three-dimensional graphics in applications where performance is important, such as games. Direct3D uses hardware acceleration if available on the grap",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T18:34:31Z",
+              "wikidata": "Q939208"
+            },
+            "id": "d9c849068532",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
             "title": "Ecological Approach to the Performance of Larping",
             "url": "https://doi.org/10.33063/ijrp.vi5.235",
             "source": "openalex",
@@ -1606,24 +1612,6 @@
               "license": "CC0 metadata"
             },
             "id": "0ecc6692f36d",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Larp Safety Design Fundamentals",
-            "url": "https://doi.org/10.14989/jarps_1_03e",
-            "source": "openalex",
-            "snippet": "In this invited paper, leading experience designer Johanna Koljonen outlines basic considerations for larp safety design with a focus on opt-in/opt-out principles. She describes the history and application of three particular safety and calibration mechanics - the OK check-in, th",
-            "published": "2020",
-            "authors": [
-              "Johanna Koljonen"
-            ],
-            "extra": {
-              "cited_by": 16,
-              "venue": "Institutional Repositories DataBase (IRDB)",
-              "license": "CC0 metadata"
-            },
-            "id": "339af378f8ab",
             "domain": "doi.org",
             "n": 6
           },
@@ -1666,22 +1654,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 1.0490688490000082,
-          "search": 0.5277221100000133,
-          "rank": 3.0940284090000034,
+          "plan": 0.8175057269999968,
+          "search": 7.679142855999999,
+          "rank": 5.101094791999998,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.670909335999994,
-          "total": 6.154777617000008
+          "retrieve": 13.597786318999994,
+          "total": 15.759321997
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 2,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.5
       }
     }
   ]
