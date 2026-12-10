@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10 01:05 UTC",
+  "date": "2026-12-10 01:34 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,12 +20,12 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4431047439575195, -3.177563428878784]"
+      "detail": "[-2.4431040287017822, -3.1775636672973633]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 7.7s, keys=['artifacts'], finish=SUCCESS, 104 KB"
+      "detail": "HTTP 200 in 7.7s, keys=['artifacts'], finish=SUCCESS, 56 KB"
     },
     {
       "check": "image:google",
@@ -70,7 +70,7 @@
     {
       "check": "timeline:events",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
+      "detail": "nemotron-3.5-bolt-e4b events=3 dated-in-source=3"
     },
     {
       "check": "agreement:matrix",
@@ -90,42 +90,42 @@
     {
       "check": "places:map",
       "ok": true,
-      "detail": "nemotron-3.5-bolt-e4b places=4 (Taj Mahal, Agra, India, Humayun's tomb) span=848"
+      "detail": "nemotron-3.5-bolt-e4b places=4 (Taj Mahal, Agra, Humayun's tomb, Delhi) span=178"
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 12.63s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 12.99s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.84"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 5.29"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 3 citations, sources=['stackoverflow']"
+      "detail": "2 code block(s), 3 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
-      "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=6/6"
+      "ok": false,
+      "detail": "RuntimeError: editions=6 nvidia=False note=The NVIDIA model is unavailable right now, so only the editions themselves are shown. warnings=[]"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "For has the stronger evidence for=10.0(5 backed) against=5.5(2 backed) 5.8s"
+      "detail": "Too close to call for=4.5(2 backed) against=4.5(2 backed) 8.4s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=190KB hi=82KB"
+      "detail": "magpie en=192KB hi=80KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! What's on yo"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? Wha"
     }
   ],
   "catalog": [
