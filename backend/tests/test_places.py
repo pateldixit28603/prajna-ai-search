@@ -222,4 +222,34 @@ def test_places_service_uses_direct_title_lookup(tmp_path):
 
     r = asyncio.run(run())
     assert [p["title"] for p in r["places"]] == ["Taj Mahal", "Agra"]
-    assert r["candidates"] == ["Taj Mahal", "Agra"] and r["unmatched_names"] == []
+    assert r["candidates"][:2] == ["Taj Mahal", "Agra"] and r["unmatched_names"] == []
+
+
+def test_places_service_adds_the_subject_the_model_skipped():
+    """The model listed only Agra; the Taj Mahal (a Wikipedia source the answer names) is added via its exact page,
+    while Humayun's Tomb without a direct page with coordinates is quietly left out, not counted as unmatched."""
+    def handler(req: httpx.Request):
+        title = req.url.params.get("titles")
+        if title:
+            pages = PAGES.get(title, [{"title": title, "missing": True}])
+            return httpx.Response(200, json={"query": {"pages": pages}})
+        q = req.url.params.get("gsrsearch", "")
+        return httpx.Response(200, json={"query": {"pages": PAGES.get(q.split(" ")[0], [])}})
+
+    class NV:
+        enabled = True
+        async def chat(self, msgs, **kw):
+            assert "main subject" in msgs[0]["content"]
+            return json.dumps({"places": [{"name": "Agra", "en": "Agra", "country": "India", "why": "city"}]})
+        async def rerank(self, q, docs):
+            return [0.0] * len(docs)
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+            eng = SimpleNamespace(nv=NV(), s=SimpleNamespace(llm_fast_model="b", llm_model="l", rerank_model="r"))
+            return await PlacesService(http, "test").places(eng, {"question": "Where is the Taj Mahal?", "answer": ANSWER,
+                                                                  "sources": SOURCES})
+
+    r = asyncio.run(run())
+    assert [p["title"] for p in r["places"]] == ["Taj Mahal", "Agra"]
+    assert r["unmatched"] == 0 and r["mode"] == "nvidia"

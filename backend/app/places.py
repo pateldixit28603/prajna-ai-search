@@ -40,6 +40,7 @@ Not people, companies, organisations, products, events, books or abstract things
 Return ONLY compact JSON:
 {"places": [{"name": "the place exactly as written in the answer", "en": "its usual English name",
   "country": "country it is in (English), or empty for a country/sea/continent", "why": "why it matters in the answer, max 8 words, English"}]}
+Include the main subject when it is a place (a building, monument or site counts, e.g. "Taj Mahal").
 List at most 8 places, most important first. "name" must be copied character for character from the ANSWER.
 If the answer names no places, return {"places": []}."""
 
@@ -167,6 +168,17 @@ def fallback_candidates(answer: str, sources: list[dict]) -> list[dict]:
     return sorted(out, key=lambda c: c["at"])[:MAX_PLACES]
 
 
+def merge_missed(cands: list[dict], answer: str, sources: list[dict]) -> list[dict]:
+    """Small models sometimes skip the subject itself ("The Taj Mahal is a mausoleum in Agra" -> only Agra).
+    Wikipedia source titles the answer names but the model left out are added as strict candidates: they are
+    kept only if Wikipedia files a page with coordinates under exactly that name (so people and things drop out)."""
+    have = {_norm(c["en"]) for c in cands} | {_norm(c["name"]) for c in cands}
+    extra = [c | {"strict": True} for c in fallback_candidates(answer, sources)
+             if _norm(c["en"]) not in have and any((s.get("source") or "").startswith("wiki") or "wikipedia.org" in (s.get("url") or "")
+                                                   for s in sources if _norm(re.sub(r"\s*\(.*?\)\s*$", "", s.get("title") or "")) == _norm(c["en"]))]
+    return sorted(cands + extra, key=lambda c: c["at"])[:MAX_PLACES]
+
+
 def title_matches(title: str, cand: dict) -> bool:
     """The page must be about the named place: it shares a real word with the English or the answer's name."""
     t = _tokens(re.sub(r"\(.*?\)", "", title))
@@ -254,7 +266,7 @@ class PlacesService:
                 data = _json_from(raw)
                 if isinstance(data.get("places"), list):
                     cands, dropped = check_candidates(data, answer)
-                    return cands, dropped, "nvidia", m
+                    return merge_missed(cands, answer, turn.get("sources") or []), dropped, "nvidia", m
         return fallback_candidates(answer, turn.get("sources") or []), 0, "lexical", None
 
     async def _resolve(self, nv, cand: dict, answer: str, warnings: list[str],
@@ -274,7 +286,7 @@ class PlacesService:
         titles = {h["title"] for h in exact}
         hits = exact + [h for h in hits if h["title"] not in titles]
         direct = pick_hit(exact, cand, avoid=avoid) if exact else None
-        if direct:
+        if direct or cand.get("strict"):
             return direct, False
         with_coords = [h for h in hits if valid_coord(h["lat"], h["lon"]) and title_matches(h["title"], cand)]
         if nv is not None and nv.enabled and len(with_coords) > 1:
@@ -300,6 +312,8 @@ class PlacesService:
                                           for c in cands))
         out, seen, reranked, unmatched, missing = [], set(), False, 0, []
         for cand, (hit, rr) in zip(cands, resolved):
+            if not hit and cand.get("strict"):
+                continue                     # a source title that isn't a place: quietly left out
             if not hit:
                 unmatched += 1
                 missing.append(cand["name"])
