@@ -238,6 +238,7 @@ async def main() -> None:
     results.append(await probe("agreement:matrix", agreement_matrix()))
     # Quiz me: the answer model must write questions whose proof quotes are really in the cited passages
     from app.quiz import quiz as run_quiz
+    quiz_turn: dict = {}
     async def quiz_questions():
         turn = {"question": "When was Nvidia founded and what is CUDA?",
                 "answer": "Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem [1]. "
@@ -249,11 +250,24 @@ async def main() -> None:
                                             "and Curtis Priem. It designs graphics processing units (GPUs)."],
                                       "2": ["CUDA is a parallel computing platform and application programming interface "
                                             "created by Nvidia in 2006. It lets software use GPUs for general-purpose processing."]}}}
+        quiz_turn.update(turn)
         r = await run_quiz(SimpleNamespace(nv=nv, s=settings), turn)
         if r["mode"] != "nvidia":
             raise RuntimeError(f"no usable quiz from the answer models ({len(r['questions'])} fallback questions)")
         return f"{r['model'].split('/')[-1]} questions={len(r['questions'])} dropped={r['dropped']}"
     results.append(await probe("quiz:questions", quiz_questions()))
+    # Mind map: the answer model must group the facts into branches whose proof quotes are really in the passages,
+    # and Rerank 8B must order the branches
+    from app.mindmap import mindmap as run_mindmap
+    async def mind_map():
+        if not quiz_turn:
+            raise RuntimeError("no test answer (quiz probe did not run)")
+        r = await run_mindmap(SimpleNamespace(nv=nv, s=settings), quiz_turn)
+        if r["mode"] != "nvidia":
+            raise RuntimeError(f"no usable mind map from the answer models ({r['facts']} fallback facts)")
+        return (f"{r['model'].split('/')[-1]} branches={len(r['branches'])} facts={r['facts']} dropped={r['dropped']}"
+                f" rerank={'yes' if r['rerank'] else 'no'}")
+    results.append(await probe("mindmap:branches", mind_map()))
     # Places map: Nemotron must find the places an answer names, and Wikipedia must return their coordinates
     from app.places import PlacesService
     async def places_map():
@@ -269,7 +283,8 @@ async def main() -> None:
             raise RuntimeError("no usable place list from the answer models")
         titles = [p["title"] for p in r["places"]]
         if not any("Taj" in t for t in titles) or r["warnings"]:
-            raise RuntimeError(f"expected the Taj Mahal on the map, got {titles} warnings={r['warnings']}")
+            raise RuntimeError(f"expected the Taj Mahal on the map, got {titles} from {r.get('candidates')} "
+                               f"(not placed: {r.get('unmatched_names')}) warnings={r['warnings']}")
         return f"{r['model'].split('/')[-1]} places={len(titles)} ({', '.join(titles)}) span={r['span_km']}km"
     results.append(await probe("places:map", places_map()))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks

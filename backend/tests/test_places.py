@@ -176,3 +176,50 @@ def test_places_api(tmp_path, reply, count):
             assert c.post("/api/places", json={"turn_id": 999, "thread_id": tid}).status_code == 404
     finally:
         app.state.places = None
+
+
+def test_pick_hit_prefers_direct_title_and_never_steals_another_places_page():
+    cand = {"name": "Taj Mahal", "en": "Taj Mahal, Agra", "country": "India"}
+    agra = parse_search({"query": {"pages": PAGES["Agra"]}})
+    # "Taj Mahal, Agra" shares the word "Agra" with the Agra page, but Agra is another named place on this map
+    assert pick_hit(agra, cand) is not None
+    assert pick_hit(agra, cand, avoid=frozenset({"agra"})) is None
+    taj = [h | {"index": 0, "exact": True} for h in parse_search({"query": {"pages": PAGES["Taj Mahal"]}})]
+    # a direct title hit beats any rerank score
+    assert pick_hit(taj + agra, cand, [-3.0, 9.0], frozenset({"agra"}))["title"] == "Taj Mahal"
+    # missing and disambiguation pages are dropped
+    assert parse_search({"query": {"pages": [{"title": "X", "missing": True},
+                                             {"title": "Georgia", "pageprops": {"disambiguation": ""}}]}}) == []
+
+
+def test_places_service_uses_direct_title_lookup(tmp_path):
+    """Search ranks the city first and the model wrote "Taj Mahal, Agra": the direct title lookup still finds the monument."""
+    def handler(req: httpx.Request):
+        title = req.url.params.get("titles")
+        if title:
+            pages = PAGES["Taj Mahal"] if title.startswith("Taj Mahal") and "," not in title else (
+                PAGES[title] if title in PAGES else [{"title": title, "missing": True}])
+            return httpx.Response(200, json={"query": {"pages": pages}})
+        q = req.url.params.get("gsrsearch", "")
+        pages = PAGES["Agra"] if q.startswith("Taj") else PAGES.get(q.split(" ")[0], [])
+        return httpx.Response(200, json={"query": {"pages": pages}})
+
+    reply = json.dumps({"places": [{"name": "Taj Mahal", "en": "Taj Mahal", "country": "India", "why": "subject"},
+                                   {"name": "Agra", "en": "Agra", "country": "India", "why": "city"}]})
+
+    class NV:
+        enabled = True
+        async def chat(self, msgs, **kw):
+            return reply
+        async def rerank(self, q, docs):
+            return [0.0] * len(docs)
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+            svc = PlacesService(http, "test")
+            eng = SimpleNamespace(nv=NV(), s=SimpleNamespace(llm_fast_model="b", llm_model="l", rerank_model="r"))
+            return await svc.places(eng, {"question": "Where is the Taj Mahal?", "answer": ANSWER, "sources": SOURCES})
+
+    r = asyncio.run(run())
+    assert [p["title"] for p in r["places"]] == ["Taj Mahal", "Agra"]
+    assert r["candidates"] == ["Taj Mahal", "Agra"] and r["unmatched_names"] == []

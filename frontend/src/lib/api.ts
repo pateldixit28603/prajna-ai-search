@@ -325,6 +325,23 @@ export async function getQuiz(body: { turn_id: number; thread_id: string; refres
   return r.json();
 }
 
+export type MindMapFact = { text: string; cite: number; quote: string };
+export type MindMapBranch = { label: string; facts: MindMapFact[]; relevance?: number };
+export type MindMapResult = {
+  center: string; branches: MindMapBranch[]; dropped: number; facts: number; question: string;
+  sources: { n: number; title: string; domain: string; url: string }[];
+  mode: "nvidia" | "extractive"; model: string | null; rerank: string | null; note: string; cached?: boolean;
+};
+
+/** Mind map: a saved answer's key facts grouped into branches, each fact proven by a quote from its source (cached on the answer). */
+export async function getMindMap(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<MindMapResult> {
+  const r = await fetch(`${BASE}/api/mindmap`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type Place = {
   n: number; name: string; title: string; description: string; why: string; country: string;
   lat: number; lon: number; url: string; wikidata: string | null; osm: string; thumb: string | null;

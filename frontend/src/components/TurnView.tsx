@@ -1,4 +1,4 @@
-import { AlertTriangle, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned } from "lucide-react";
+import { AlertTriangle, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network } from "lucide-react";
 import { useRef, useState } from "react";
 import { splitPair, timelineTopic, translateAnswer, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
@@ -11,6 +11,7 @@ import ListenButton from "./Listen";
 import GlassBox from "./GlassBox";
 import Quiz from "./Quiz";
 import Places from "./Places";
+import MindMap from "./MindMap";
 import ResearchPanel from "./ResearchPanel";
 import { ShareButton } from "./Share";
 import Sources, { SourceList, SourceSkeleton } from "./Sources";
@@ -99,12 +100,13 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "sources" | "agreement" | "quiz" | "map" | "research" | "glassbox";
+type Tab = "answer" | "sources" | "agreement" | "quiz" | "mindmap" | "map" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "sources", label: "Sources", icon: Layers },
   { id: "agreement", label: "Agreement", icon: Scale },
   { id: "quiz", label: "Quiz", icon: BookOpenCheck },
+  { id: "mindmap", label: "Mind map", icon: Network },
   { id: "map", label: "Map", icon: MapPinned },
   { id: "research", label: "Research", icon: GraduationCap },
   { id: "glassbox", label: "Glass box", icon: ScanEye },
@@ -160,6 +162,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
             title={t === "glassbox" ? "See every step behind this answer: NVIDIA models, timings, rerank scores"
               : t === "agreement" ? "Where the sources agree and disagree, claim by claim"
               : t === "quiz" ? "Test yourself on this answer: every question is proven by a quote from its source"
+              : t === "mindmap" ? "The answer's key facts as a mind map: every fact is backed by a quote from its source"
               : t === "map" ? "Every place this answer names, on a map, linked to the sentence and source that name it" : undefined}
             className={`-mb-px flex shrink-0 items-center gap-1.5 border-b-2 pb-2.5 transition ${
               tab === t ? "border-nv text-text" : "border-transparent text-muted hover:text-text"
@@ -181,6 +184,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         <Agreement turn={turn} threadId={threadId} />
       ) : tab === "quiz" ? (
         <Quiz turn={turn} threadId={threadId} />
+      ) : tab === "mindmap" ? (
+        <MindMap turn={turn} threadId={threadId} />
       ) : tab === "map" ? (
         <Places turn={turn} threadId={threadId} />
       ) : tab === "glassbox" ? (

@@ -173,11 +173,24 @@ def title_matches(title: str, cand: dict) -> bool:
     return bool(t & (_tokens(cand["en"]) | _tokens(cand["name"])))
 
 
-def pick_hit(hits: list[dict], cand: dict, scores: list[float] | None = None) -> dict | None:
-    """The best page with coordinates: highest rerank score if given, else search order; title must match."""
-    ok = [h for h in hits if valid_coord(h.get("lat"), h.get("lon")) and title_matches(h.get("title", ""), cand)]
+def _base(title: str) -> str:
+    return _norm(re.sub(r"\(.*?\)", "", title or ""))
+
+
+def pick_hit(hits: list[dict], cand: dict, scores: list[float] | None = None,
+             avoid: set[str] | frozenset = frozenset()) -> dict | None:
+    """The best page with coordinates. The page Wikipedia itself files under the place's exact name wins
+    (a direct title lookup, redirects followed); otherwise the highest rerank score if given, else search order.
+    The title must match the place, and a page that is exactly ANOTHER named place's page is never used
+    (the Taj Mahal must not land on the "Agra" pin just because the model wrote "Taj Mahal, Agra")."""
+    own = {_norm(cand["en"]), _norm(cand["name"])}
+    ok = [h for h in hits if valid_coord(h.get("lat"), h.get("lon")) and title_matches(h.get("title", ""), cand)
+          and not (_base(h.get("title", "")) in avoid and _base(h.get("title", "")) not in own)]
     if not ok:
         return None
+    direct = [h for h in ok if h.get("exact")]
+    if direct:
+        return direct[0]
     if scores is not None:
         by = {h["title"]: s for h, s in zip(hits, scores)}
         return max(ok, key=lambda h: (by.get(h["title"], -1e9), -h.get("index", 99)))
@@ -191,6 +204,8 @@ def parse_search(j: dict) -> list[dict]:
     for p in pages:
         co = [c for c in (p.get("coordinates") or []) if (c.get("globe") or "earth") == "earth"]
         c = co[0] if co else {}
+        if p.get("missing") or "disambiguation" in (p.get("pageprops") or {}):
+            continue
         hits.append({"title": p.get("title", ""), "index": p.get("index", 99), "description": p.get("description", ""),
                      "lat": c.get("lat"), "lon": c.get("lon"),
                      "qid": (p.get("pageprops") or {}).get("wikibase_item"),
@@ -214,6 +229,15 @@ class PlacesService:
             r = await polite_get(self.http, WP_API, params, self.headers, self.timeout)
         return parse_search(r.json())
 
+    async def _lookup(self, title: str) -> list[dict]:
+        """The page Wikipedia files under exactly this name (redirects followed, disambiguation pages skipped)."""
+        params = {"action": "query", "format": "json", "formatversion": "2", "titles": title[:200], "redirects": "1",
+                  "prop": "coordinates|pageprops|description|pageimages", "coprimary": "primary",
+                  "ppprop": "wikibase_item|disambiguation", "piprop": "thumbnail", "pithumbsize": "160"}
+        async with self.sem:
+            r = await polite_get(self.http, WP_API, params, self.headers, self.timeout)
+        return [h | {"index": 0, "exact": True} for h in parse_search(r.json())]
+
     async def _candidates(self, engine, turn: dict) -> tuple[list[dict], int, str, str | None]:
         answer = turn.get("answer") or ""
         nv = getattr(engine, "nv", None)
@@ -233,26 +257,36 @@ class PlacesService:
                     return cands, dropped, "nvidia", m
         return fallback_candidates(answer, turn.get("sources") or []), 0, "lexical", None
 
-    async def _resolve(self, nv, cand: dict, answer: str, warnings: list[str]) -> tuple[dict | None, bool]:
+    async def _resolve(self, nv, cand: dict, answer: str, warnings: list[str],
+                       avoid: frozenset = frozenset()) -> tuple[dict | None, bool]:
         q = cand["en"] + (f" {cand['country']}" if cand["country"] and _norm(cand["country"]) not in _norm(cand["en"]) else "")
         try:
-            hits = await self._search(q)
-            if not any(valid_coord(h["lat"], h["lon"]) for h in hits) and q != cand["en"]:
+            exact, hits = await asyncio.gather(self._lookup(cand["en"]), self._search(q), return_exceptions=True)
+            if isinstance(hits, Exception) and isinstance(exact, Exception):
+                raise hits
+            exact = [] if isinstance(exact, Exception) else exact
+            hits = [] if isinstance(hits, Exception) else hits
+            if not any(valid_coord(h["lat"], h["lon"]) for h in exact + hits) and q != cand["en"]:
                 hits = await self._search(cand["en"])
         except Exception as e:
             warnings.append(f"wikipedia ({err_label(e)})")
             return None, False
+        titles = {h["title"] for h in exact}
+        hits = exact + [h for h in hits if h["title"] not in titles]
+        direct = pick_hit(exact, cand, avoid=avoid) if exact else None
+        if direct:
+            return direct, False
         with_coords = [h for h in hits if valid_coord(h["lat"], h["lon"]) and title_matches(h["title"], cand)]
         if nv is not None and nv.enabled and len(with_coords) > 1:
             ment = mentions(answer, cand["name"], 1)
             query = f"{cand['en']}{', ' + cand['country'] if cand['country'] else ''}. " + (ment[0]["text"] if ment else "")
             try:
                 scores = await nv.rerank(query, [f"{h['title']}: {h['description']}" for h in hits])
-                return pick_hit(hits, cand, scores), True
+                return pick_hit(hits, cand, scores, avoid), True
             except Exception as e:
                 log.warning("places rerank failed: %s", e)
                 warnings.append(f"rerank ({err_label(e)})")
-        return pick_hit(hits, cand), False
+        return pick_hit(hits, cand, avoid=avoid), False
 
     async def places(self, engine, turn: dict) -> dict:
         t0 = time.perf_counter()
@@ -260,11 +294,15 @@ class PlacesService:
         answer = turn.get("answer") or ""
         cands, dropped, mode, model = await self._candidates(engine, turn)
         nv = getattr(engine, "nv", None)
-        resolved = await asyncio.gather(*(self._resolve(nv, c, answer, warnings) for c in cands))
-        out, seen, reranked, unmatched = [], set(), False, 0
+        names = {_norm(c["en"]) for c in cands} | {_norm(c["name"]) for c in cands}
+        resolved = await asyncio.gather(*(self._resolve(nv, c, answer, warnings,
+                                                        frozenset(names - {_norm(c["en"]), _norm(c["name"])}))
+                                          for c in cands))
+        out, seen, reranked, unmatched, missing = [], set(), False, 0, []
         for cand, (hit, rr) in zip(cands, resolved):
             if not hit:
                 unmatched += 1
+                missing.append(cand["name"])
                 continue
             if hit["title"] in seen:
                 continue
@@ -291,7 +329,8 @@ class PlacesService:
             note = "This answer doesn't name any places that can be put on a map."
         elif mode == "lexical":
             note = "Places were found with simple text rules because the NVIDIA model is unavailable, so some may be missing."
-        return {"places": out, "dropped": dropped, "unmatched": unmatched, "span_km": round(span),
+        return {"places": out, "dropped": dropped, "unmatched": unmatched, "unmatched_names": missing,
+                "candidates": [c["name"] for c in cands], "span_km": round(span),
                 "mode": mode, "model": model, "rerank": engine.s.rerank_model if reranked else None,
                 "sources": srcs, "question": turn.get("question", ""), "note": note,
                 "warnings": sorted(set(warnings)), "ms": int((time.perf_counter() - t0) * 1000),
