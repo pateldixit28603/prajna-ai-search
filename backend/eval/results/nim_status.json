@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09 00:54 UTC",
+  "date": "2026-12-10 00:54 UTC",
   "key_present": true,
   "results": [
     {
@@ -25,7 +25,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 3.6s, keys=['artifacts'], finish=SUCCESS, 56 KB"
+      "detail": "HTTP 200 in 3.6s, keys=['artifacts'], finish=SUCCESS, 85 KB"
     },
     {
       "check": "image:google",
@@ -80,22 +80,27 @@
     {
       "check": "quiz:questions",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
+      "detail": "nemotron-3.5-lightning-30b-a3b questions=4 dropped=1"
+    },
+    {
+      "check": "mindmap:branches",
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=3 facts=3 dropped=1 rerank=yes"
     },
     {
       "check": "places:map",
       "ok": false,
-      "detail": "RuntimeError: expected the Taj Mahal on the map, got ['Agra', 'India', \"Humayun's tomb\"] warnings=[]"
+      "detail": "RuntimeError: expected the Taj Mahal on the map, got ['Agra', 'India', \"Humayun's tomb\", 'Delhi'] from ['Agra', 'India', \"Humayun's Tomb\", 'Delhi'] (not placed: []) warnings=[]"
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 5KB in 11.19s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 5KB in 14.22s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.72"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.99"
     },
     {
       "check": "code:answer",
@@ -105,22 +110,22 @@
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=4 quotes=8/8"
+      "detail": "nemotron-3.5-bolt-e4b editions=6 common=4 diffs=3 quotes=9/9"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=6.5(3 backed) against=7.0(3 backed) 5.6s"
+      "detail": "Too close to call for=4.0(2 backed) against=5.0(2 backed) 7.4s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=196KB hi=78KB"
+      "detail": "magpie en=166KB hi=78KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? How"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! What can I h"
     }
   ],
   "catalog": [
@@ -154,6 +159,7 @@
     "poolside/laguna-xs-2.1",
     "snowflake/arctic-embed-l",
     "stepfun-ai/step-5-preview",
+    "thinkingmachines/inkling-2-mini",
     "thinkingmachines/inkling-2-small",
     "z-ai/glm-5.3-flash"
   ]

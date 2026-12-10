@@ -1,0 +1,1688 @@
+{
+  "date": "2026-12-10",
+  "mode": "NVIDIA NIM (9/9 answers by the LLM)",
+  "categories_by": "nvidia",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "The internet needs new locks. Don't let NSA pick them",
+      "points": 690,
+      "comments": 231,
+      "link": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "discussion": "https://news.ycombinator.com/item?id=50826306",
+      "question": "The internet needs new locks. Don't let NSA pick them — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 690 points on Hacker News · 231 comments",
+      "result": {
+        "question": "The internet needs new locks. Don't let NSA pick them — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "new internet encryption standards",
+          "NSA surveillance concerns",
+          "why new internet locks matter"
+        ],
+        "answer": "The internet needs new locks. Don't let NSA pick them — this refers to concerns about encryption vulnerabilities in standards like OpenPGP, which could allow the NSA to intercept communications, as discussed in Hacker News threads following the PRISM revelations [1][3][8].\n\nThe PRISM program, a mass surveillance initiative run by the U.S [3]. National Security Agency (NSA), collects internet communications from major U.S [3]. companies under Section 702 of the FISA Amendments Act [3]. Leaked by Edward Snowden, PRISM revealed that the NSA could target encrypted communications traveling across the internet backbone and access stored data discarded by telecom filtering systems [3]. This surveillance capability spurred public concern and technological responses, including DuckDuckGo seeing record traffic after the PRISM scandal [8].\n\nThe OpenPGP encryption standard has faced scrutiny regarding proposed new encryption modes that could break interoperability, potentially forcing dark net users to switch tools [1]. These modes, designed for connection-oriented media like TLS, do not fit well with OpenPGP's offline, non-connection-oriented use case [1]. Modifications to break data into blocks add complexity, which is known to reduce security and reliability [1]. Critics argue the existing system works fine and that the changes are unnecessary, though the modifications may serve law enforcement goals by reducing interoperability [1].\n\nNSA surveillance programs, including PRISM, have significant implications for civil liberties and democratic governance [4][7]. The agency's data collection relies on a few strategic locations to intercept nearly comprehensive U.S [4]. internet traffic [4]. While the NSA focuses on signals intelligence, its capabilities have prompted global users to seek alternative privacy tools and encryption methods [1][8].\n\n| Aspect | Details |\n|--------|---------|\n| **PRISM program** | NSA mass surveillance collecting internet communications from U.S. companies under FISA court orders [3] |\n| **OpenPGP concerns** | New encryption modes break interoperability; add complexity that reduces security [1] |\n| **Public response** | Increased use of privacy tools like DuckDuckGo after PRISM revelations [8] |\n| **Geographic scope** | Surveillance facilities in few strategic locations enable near-complete U.S. traffic collection [4] |\n| **Legal framework** | Operates under Foreign Intelligence Surveillance Act and FISA Court supervision [3] |",
+        "followups": [
+          "What are the new lock standards?",
+          "How can I use better encryption?",
+          "What is Section 702?"
+        ],
+        "sources": [
+          {
+            "title": "There's something odd going on with encryption in the OpenPGP standard",
+            "url": "https://news.ycombinator.com/item?id=32168089",
+            "source": "hackernews",
+            "snippet": "There is currently a committee associated with the IETF (Internet Engineering Task Force) diligently working to replace the block encryption mode used by OpenPGP with something else. The thing is, there is nothing actually wrong with the block encryption mode currently used by Op",
+            "published": "2022-07-20",
+            "authors": [
+              "upofadown"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=32168089"
+            },
+            "id": "a1895f373360",
+            "domain": "news.ycombinator.com",
+            "n": 1
+          },
+          {
+            "title": "Ask HN: Non-US citizen. Why should I care about NSA/PRISM?",
+            "url": "https://news.ycombinator.com/item?id=5897231",
+            "source": "hackernews",
+            "snippet": "Hacker News has been full of links about NSA and PRISM lately but I don't understand how that's relevant to me. I'm not a US citizen and live outside the US--I'm just a developer with some startup dreams and a lot of curiosity to learn new stuff, which is why I'm (sometimes) here",
+            "published": "2013-06-18",
+            "authors": [
+              "mattquiros"
+            ],
+            "extra": {
+              "points": 18,
+              "comments": 13,
+              "discussion": "https://news.ycombinator.com/item?id=5897231"
+            },
+            "id": "d2995c8a646c",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "PRISM",
+            "url": "https://en.wikipedia.org/wiki/PRISM",
+            "source": "wikipedia",
+            "snippet": "PRISM is a code name for a mass surveillance program under which the United States National Security Agency (NSA) collects internet communications from various U.S. internet companies. The program is also known by the SIGAD US-984XN. PRISM collects stored internet communications,",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-02T00:06:43Z",
+              "wikidata": "Q13420597"
+            },
+            "id": "7b033611aad2",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "NSA Surveillance: Exploring the Geographies of Internet Interception",
+            "url": "https://doi.org/10.9776/14119",
+            "source": "openalex",
+            "snippet": "The National Security Agency's various surveillance programs recently revealed by Edward Snowden are collectively arguably the largest personal data collection and analysis operation in history. While the foremost exemplar of a fine-grained, global information system, they also r",
+            "published": "2014",
+            "authors": [
+              "Andrew Clement"
+            ],
+            "extra": {
+              "cited_by": 21,
+              "venue": "iConference",
+              "license": "CC0 metadata"
+            },
+            "id": "5fcaecd847e7",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Techies concerned over NSA surveillance will march in D.C.: ‘Stop Watching Us’",
+            "url": "http://www.washingtonpost.com/lifestyle/style/techies-concerned-over-nsa-surveillance-will-march-in-dc-proclaiming-stop-watching-us/2013/10/25/5bedb546-3da7-11e3-b7ba-503fb5822c3e_story.html?hpid=z3",
+            "source": "hackernews",
+            "snippet": "Techies concerned over NSA surveillance will march in D.C.: ‘Stop Watching Us’",
+            "published": "2013-10-26",
+            "authors": [
+              "RougeFemme"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=6618363"
+            },
+            "id": "f977a5d30995",
+            "domain": "washingtonpost.com",
+            "n": 5
+          },
+          {
+            "title": "National Security Agency",
+            "url": "https://en.wikipedia.org/wiki/National_Security_Agency",
+            "source": "wikipedia",
+            "snippet": "The National Security Agency (NSA) is an intelligence agency of the United States Department of Defense, under the authority of the director of national intelligence (DNI). The NSA is responsible for global monitoring, collection, and processing of information and data for intell",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T19:33:07Z",
+              "wikidata": "Q121194"
+            },
+            "id": "50c314432f5c",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "NSA Surveillance: The Implications for Civil Liberties",
+            "url": "http://hdl.handle.net/1811/73358",
+            "source": "openalex",
+            "snippet": "NSA Surveillance: The Implications for Civil Liberties Shayana Kadidal What are the implications for civil liberties of the massive surveillance programs that have come to public attention as a result of Edward Snowden’s disclosures? The first challenge for anyone attempting to u",
+            "published": "2014",
+            "authors": [
+              "Shayana Kadidal"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "The Knowledge Bank (The Ohio State University)",
+              "license": "CC0 metadata"
+            },
+            "id": "e597d3c9d548",
+            "domain": "hdl.handle.net",
+            "n": 7
+          },
+          {
+            "title": "DuckDuckGo Sees Record Traffic After NSA PRISM Scandal",
+            "url": "http://searchenginewatch.com/article/2275867/DuckDuckGo-Sees-Record-Traffic-After-NSA-PRISM-Scandal",
+            "source": "hackernews",
+            "snippet": "DuckDuckGo Google Tracks You We DontEver since the news hit about the NSA PRISM surveillance program in the United States, many people have become much more concerned about what exactly search engines are tracking about them.",
+            "published": "2013-06-19",
+            "authors": [
+              "SmeelBe"
+            ],
+            "extra": {
+              "points": 299,
+              "comments": 122,
+              "discussion": "https://news.ycombinator.com/item?id=5904838"
+            },
+            "id": "501e783af9f7",
+            "domain": "searchenginewatch.com",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4948380200000031,
+          "search": 1.0288367580000113,
+          "rank": 7.392307531,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 8.916122659999985,
+          "total": 16.856362267999998
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 21,
+        "citation_coverage": 0.8095238095238095,
+        "citation_validity": 1.0,
+        "faithfulness": 0.7058823529411765
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Why are we taking AI executives seriously?",
+      "points": 715,
+      "comments": 682,
+      "link": "https://news.ycombinator.com/item?id=50822944",
+      "discussion": "https://news.ycombinator.com/item?id=50822944",
+      "question": "Why are we taking AI executives seriously? — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 715 points on Hacker News · 682 comments",
+      "result": {
+        "question": "Why are we taking AI executives seriously? — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "why are ai executives taken seriously",
+          "importance of ai executives"
+        ],
+        "answer": "AI is reshaping executive leadership across strategy, governance, and operations [4]. Approximately 42% of executives believe AI will be of \"critical importance\" within two years [1]. Modern leaders must adapt to AI-driven disruptions, redefining leadership styles to maintain effectiveness [2]. The AI landscape now includes Traditional, Generative, Agentic, and Executive AI frameworks, each with distinct capabilities [3]. Executives face the dual challenge of balancing rapid AI innovation with robust safety and governance measures [4]. Emerging applications feature autonomous AI agents capable of building and operating businesses [5]. Ethical considerations around quantum and AI adoption are increasingly critical for strategic decision-making [6]. Explainable AI techniques are being used to boost executive confidence in data-driven decisions [7]. In financial contexts, executives' responses to AI in reporting and auditing vary, reflecting broader adoption challenges [8].",
+        "followups": [
+          "What are the AI frameworks?",
+          "How should leaders adapt?",
+          "What are key ethical concerns?"
+        ],
+        "sources": [
+          {
+            "title": "42% of executives believe AI will be of 'critical importance' within 2 years",
+            "url": "https://venturebeat.com/2018/10/21/deloitte-42-percent-of-executives-believe-that-ai-will-be-of-critical-importance-within-two-years/",
+            "source": "hackernews",
+            "snippet": "42% of executives believe AI will be of 'critical importance' within 2 years",
+            "published": "2018-10-22",
+            "authors": [
+              "jonbaer"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=18278841"
+            },
+            "id": "97aab44bb402",
+            "domain": "venturebeat.com",
+            "n": 1
+          },
+          {
+            "title": "AI Is Changing Leadership — and Executives Need to Adapt.",
+            "url": "https://doi.org/10.28945/5253",
+            "source": "openalex",
+            "snippet": "Artificial intelligence is one of the most fascinating developments that the business world is facing. In the right hands, it could be positive while in the wrong hands, it could be devastating. In the 1990s, it was tech-savvy people that were in demand, today it is computer espi",
+            "published": "2024",
+            "authors": [
+              "Mostafa Sayyadi",
+              "Michael J. Provitera"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "Muma Business Review",
+              "license": "CC0 metadata"
+            },
+            "id": "a0bfe0a1030e",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "The Artificial Intelligence Revolution: From Intelligence to Execution. Traditional AI , Generative AI , Agentic AI and Executive AI.",
+            "url": "https://doi.org/10.5281/zenodo.23543883",
+            "source": "openalex",
+            "snippet": "Abstract Artificial Intelligence (AI) can encompass a system's ability to make predictions, create content, plan, use tools, and inform decisions. Furthermore, these capabilities tend to overlap, and the basic approach of treating each of these as four discrete steps risks creati",
+            "published": "2026",
+            "authors": [
+              "Medhat Zohery"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "39e3de833c53",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "The AI Precipice: An Executive Guide to Balancing AI Innovation and Safety",
+            "url": "https://doi.org/10.4324/9781003625520",
+            "source": "openalex",
+            "snippet": "This book fills a significant gap by providing a leadership guide to balance innovation and safety. With the rapid business transformation underway to leverage artificial intelligence (AI), executives must allocate substantial investments in governance, corporate purpose, and ris",
+            "published": "2026",
+            "authors": [
+              "Cathy Cobey",
+              "Cindy Marie Gordon"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Routledge eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "ecb0c181903b",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Show HN: Organ – Autonomous AI executives that build and operate businesses",
+            "url": "https://organ.app/start",
+            "source": "hackernews",
+            "snippet": "Hi, I am Itai, in the past few months or so, I tried to build all sorts of products using different tools, my feeling was that it toolings fell short on some aspect, so internally - I built Organ, and its' purpose is to autonomously manage operations of a company, allowing the hu",
+            "published": "2026-10-12",
+            "authors": [
+              "morbido"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50055023"
+            },
+            "id": "c69e6d50fe39",
+            "domain": "organ.app",
+            "n": 5
+          },
+          {
+            "title": "Why business adoption of quantum and AI technology must be ethical",
+            "url": "https://doi.org/10.1017/qut.2024.5",
+            "source": "openalex",
+            "snippet": "Artificial intelligence (AI) recently had its “iPhone moment” and adoption has drastically accelerated. Quantum computing appears poised to follow suit over the next years. However, while there has been discourse about how to use AI responsibly, there is still little appreciation",
+            "published": "2024",
+            "authors": [
+              "Christian Hugo Hoffmann",
+              "Frederik F. Flöther"
+            ],
+            "extra": {
+              "cited_by": 16,
+              "venue": "Research Directions Quantum Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "035c7fc1d598",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "From Data to Strategy: The Role of Explainable AI in Executive Decision Confidence",
+            "url": "https://doi.org/10.5281/zenodo.20005346",
+            "source": "openalex",
+            "snippet": "Abstract As companies become more dependent on artificial intelligence (AI) to conduct predictive analytics, executive managers are often obliged to make highly strategic decisions relying on the opaque outputs of machine learning. A significant number of sophisticated AI solutio",
+            "published": "2026",
+            "authors": [
+              "Md Mehedi Hassan Melon, Md Shahiduzzaman, Md Sumon Rana, Kallol Chakraborty Shekhor, Md Mahidur Rahman, Nayem Miah, MD Monirul Islam, Maria Kabtia, MD Mizanur Rahman",
+              "Md Shahiduzzaman",
+              "Md Sumon Rana",
+              "Kallol Chakraborty Shekhor",
+              "Md Mahidur Rahman",
+              "Nayem Miah"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "8388f16815d5",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "How do financial executives respond to the use of artificial intelligence in financial reporting and auditing?",
+            "url": "https://doi.org/10.1007/s11142-023-09771-y",
+            "source": "openalex",
+            "snippet": "How do financial executives respond to the use of artificial intelligence in financial reporting and auditing?",
+            "published": "2023",
+            "authors": [
+              "Cassandra Estep",
+              "Emily Elaine Griffith",
+              "Nikki L. MacKenzie"
+            ],
+            "extra": {
+              "cited_by": 191,
+              "venue": "Review of Accounting Studies",
+              "license": "CC0 metadata"
+            },
+            "id": "a1df2d77e779",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4420416510000109,
+          "search": 0.8334062259999939,
+          "rank": 5.468644629000011,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 6.744206684999995,
+          "total": 8.988958674999992
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.6666666666666666
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+      "upvotes": 79,
+      "context": "On-policy self-distillation (OPSD) provides dense token-level supervision on a student's own trajectories. Reward extrapolation strengthens this supervision by amplifying teacher--student log-probability gaps, producing",
+      "link": "https://huggingface.co/papers/2612.09310",
+      "question": "What does the new AI research paper \"ECOS: Exploration-Calibrated On-Policy Self-Distillation\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 79 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"ECOS: Exploration-Calibrated On-Policy Self-Distillation\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "ECOS AI research paper proposal",
+          "ECOS Exploration-Calibrated On-Policy Self-Distillation significance"
+        ],
+        "answer": "The search results provided do not contain information about a paper titled \"ECOS: Exploration-Calibrated On-Policy Self-Distillation.\" None of the eight results mention this work, its proposals, or its significance. \n\nThe available results cover topics such as emergency vehicle preemption using Decision Transformers [1], AI governance proposals [2], efficient image matching [3], green AI in education [4], environmental Twitter datasets [5], AI in team collaboration [6], EU AI law and environmental challenges [7], and generative AI opinions [8]. If you have the text or abstract of the \"ECOS\" paper, I can help analyze it against these sources. Otherwise, I can only state that the specified paper is not represented in the given results.",
+        "followups": [
+          "Where can I find the paper?",
+          "What related AI topics exist?",
+          "Can you summarize the available topics?"
+        ],
+        "sources": [
+          {
+            "title": "Emergency Preemption Without Online Exploration: A Decision Transformer Approach",
+            "url": "https://doi.org/10.48550/arxiv.2603.22315",
+            "source": "openalex",
+            "snippet": "Emergency vehicle (EV) response time is a critical determinant of survival outcomes, yet deployed signal preemption strategies remain reactive and uncontrollable. We propose a return-conditioned framework for emergency corridor optimization based on the Decision Transformer (DT).",
+            "published": "2026",
+            "authors": [
+              "Haoran Su",
+              "Hanxiao Deng",
+              "Yandong Sun"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "9d524b3bf7d5",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "A proposal to improve research in AI algorithm and data governance",
+            "url": "https://doi.org/10.31219/osf.io/sr7kt",
+            "source": "openalex",
+            "snippet": "This paper is a proposal to develop a study on governance of artificial intelligence algorithms and data from a comparative study of proposals available in the literature and experiences from Internet governance. Complementarily these studies will be made available for discussion",
+            "published": "2022",
+            "authors": [
+              "Julião Braga",
+              "Francisco S. Regateiro",
+              "Itana Stiubiener",
+              "Juliana Cristina Braga"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "OSF Preprints (OSF Preprints)",
+              "license": "CC0 metadata"
+            },
+            "id": "ac2bf47a2697",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "ECO-TR: Efficient Correspondences Finding Via Coarse-to-Fine Refinement",
+            "url": "https://arxiv.org/abs/2209.12213v1",
+            "source": "arxiv",
+            "snippet": "Modeling sparse and dense image matching within a unified functional correspondence model has recently attracted increasing research interest. However, existing efforts mainly focus on improving matching accuracy while ignoring its efficiency, which is crucial for realworld appli",
+            "published": "2022-09-25",
+            "authors": [
+              "Dongli Tan",
+              "Jiang-Jiang Liu",
+              "Xingyu Chen",
+              "Chao Chen",
+              "Ruixin Zhang",
+              "Yunhang Shen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "e24c4838fcad",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Green AI in Education: Leveraging AI for Sustainable Learning and Eco Skills Monitoring",
+            "url": "https://doi.org/10.1145/3789692.3789718",
+            "source": "openalex",
+            "snippet": "This paper contributes to sustainable learning theory development and policy innovation on green AI, by addressing the intersection of AI technologies, ecological education, and skills monitoring in the context of digital pedagogy, climate-responsive curricula, and educational tr",
+            "published": "2025",
+            "authors": [
+              "Nurmamatova Farangiz Irkinovna",
+              "Zukhra Aripova",
+              "Saidov Doniyor Abdullayevich",
+              "Alisher Vasiev",
+              "Худаярова Хуршида Абдуназаровна",
+              "Zokhida Adilova"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "International Conference on Future Networks and Distributed Systems (ICFNDS)",
+              "license": "CC0 metadata"
+            },
+            "id": "a0eac089541c",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "EcoVerse: An Annotated Twitter Dataset for Eco-Relevance Classification, Environmental Impact Analysis, and Stance Detection",
+            "url": "https://arxiv.org/abs/2404.05133v1",
+            "source": "arxiv",
+            "snippet": "Anthropogenic ecological crisis constitutes a significant challenge that all within the academy must urgently face, including the Natural Language Processing (NLP) community. While recent years have seen increasing work revolving around climate-centric discourse, crucial environm",
+            "published": "2024-04-08",
+            "authors": [
+              "Francesca Grasso",
+              "Stefano Locci",
+              "Giovanni Siragusa",
+              "Luigi Di Caro"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "eade4863bedc",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Machines as teammates: A research agenda on AI in team collaboration",
+            "url": "https://doi.org/10.1016/j.im.2019.103174",
+            "source": "openalex",
+            "snippet": "What if artificial intelligence (AI) machines became teammates rather than tools? This paper reports on an international initiative by 65 collaboration scientists to develop a research agenda for exploring the potential risks and benefits of machines as teammates (MaT). They gene",
+            "published": "2019",
+            "authors": [
+              "Isabella Seeber",
+              "Eva Alice Christiane Bittner",
+              "Robert Owen Briggs",
+              "Triparna de Vreede",
+              "Gert‐Jan de Vreede",
+              "Aaron C. Elkins"
+            ],
+            "extra": {
+              "cited_by": 1309,
+              "venue": "Information & Management",
+              "license": "CC0 metadata"
+            },
+            "id": "a4f4721fc991",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "The environmental challenges of AI in EU law: lessons learned from the Artificial Intelligence Act (AIA) with its drawbacks",
+            "url": "https://doi.org/10.1108/tg-07-2021-0121",
+            "source": "openalex",
+            "snippet": "Purpose The paper aims to examine the environmental challenges of artificial intelligence (AI) in EU law that regard both illicit uses of the technology, i.e. overuse or misuse of AI and its possible underuses. The aim of the paper is to show how such regulatory efforts of legisl",
+            "published": "2022",
+            "authors": [
+              "Ugo Pagallo",
+              "Jacopo Ciani",
+              "Massimo Durante"
+            ],
+            "extra": {
+              "cited_by": 114,
+              "venue": "Transforming Government People Process and Policy",
+              "license": "CC0 metadata"
+            },
+            "id": "b18ced810a1f",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy",
+            "url": "https://doi.org/10.1016/j.ijinfomgt.2023.102642",
+            "source": "openalex",
+            "snippet": "Transformative artificially intelligent tools, such as ChatGPT, designed to generate sophisticated text indistinguishable from that produced by a human, are applicable across a wide range of contexts. The technology presents opportunities as well as, often ethical and legal, chal",
+            "published": "2023",
+            "authors": [
+              "Yogesh Kumar Dwivedi",
+              "Nir Kshetri",
+              "Laurie Hughes",
+              "Emma Louise Slade",
+              "Anand Jeyaraj",
+              "Arpan Kumar Kar"
+            ],
+            "extra": {
+              "cited_by": 9077,
+              "venue": "International Journal of Information Management",
+              "license": "CC0 metadata"
+            },
+            "id": "b93370bae169",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5682824040000014,
+          "search": 1.0245209199999863,
+          "rank": 1.7726237749999996,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.365525995000013,
+          "total": 5.742019688999989
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 0.25,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps",
+      "upvotes": 21,
+      "context": "Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only th",
+      "link": "https://huggingface.co/papers/2612.11698",
+      "question": "What does the new AI research paper \"Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 21 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Fantastic Tokens research paper proposal",
+          "Fast Faithful Editing Sparse Edit Maps",
+          "AI research paper significance"
+        ],
+        "answer": "The paper \"Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps\" proposes **Revelio**, a method that enables fast, faithful image and video editing by modifying only the sparse set of latent tokens responsible for the edit, rather than regenerating every token [1]. This approach preserves unedited content exactly, reduces diffusion transformer compute by 2.8–3.9× compared to standard editors, and enables drift-free multi-turn editing [1][2].\n\nIt matters because current image and video editors regenerate all tokens during any edit, causing unedited content to drift and incurring the full computational cost of a new image for every local change [1]. Revelio addresses this by using a map predictor to identify and edit only the critical tokens, maintaining content fidelity while significantly improving efficiency [1][2].",
+        "followups": [
+          "How does Revelio work?",
+          "What is the compute reduction?",
+          "Can it handle video editing?"
+        ],
+        "sources": [
+          {
+            "title": "Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps",
+            "url": "https://doi.org/10.48550/arxiv.2612.11698",
+            "source": "openalex",
+            "snippet": "Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leav",
+            "published": "2026",
+            "authors": [
+              "Chih-Hao Lin",
+              "Jin Huang",
+              "Haoxiang Li",
+              "Shenlong Wang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "c807b051362e",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps",
+            "url": "https://arxiv.org/abs/2612.11698v1",
+            "source": "arxiv",
+            "snippet": "Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leav",
+            "published": "2026-12-07",
+            "authors": [
+              "Chih-Hao Lin",
+              "Jin Huang",
+              "Haoxiang Li",
+              "Shenlong Wang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "7c3eef2764f7",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "Efficient and Faithful High-Resolution Image Editing with Sparse Cross-Resolution Denoising",
+            "url": "https://doi.org/10.48550/arxiv.2611.04416",
+            "source": "openalex",
+            "snippet": "Instruction-based image editors still primarily operate at 1K, whereas practical editing increasingly requires faithful 2K/4K outputs. Dense high-resolution adaptation preserves the editing trajectory but incurs expensive target-source attention; editing at 1K followed by externa",
+            "published": "2026",
+            "authors": [
+              "Maosen Zhao",
+              "Xianfang Zeng",
+              "Pengtao Chen",
+              "Peng Ye",
+              "Gang Yu",
+              "Jiayuan Fan"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "9e095cf0ad4a",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "EDITBRIDGE: Towards Faithful and Efficient Ultra-High-Resolution Image Editing",
+            "url": "https://doi.org/10.48550/arxiv.2608.18063",
+            "source": "openalex",
+            "snippet": "High-resolution image editing is increasingly demanded in professional workflows, yet existing diffusion-based models remain constrained to resolutions below 1K due to quadratic attention complexity and prohibitive memory requirements. A prevalent workaround employs a two-stage p",
+            "published": "2026",
+            "authors": [
+              "Jiayi Song",
+              "Shijie Huang",
+              "Fangtai Wu",
+              "Yubo Huang",
+              "Zhenxiong Tan",
+              "Songhua Liu"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "65585f52a9a9",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Sparse and Faithful Explanations Without Sparse Models",
+            "url": "https://doi.org/10.48550/arxiv.2402.09702",
+            "source": "openalex",
+            "snippet": "Even if a model is not globally sparse, it is possible for decisions made from that model to be accurately and faithfully described by a small number of features. For instance, an application for a large loan might be denied to someone because they have no credit history, which o",
+            "published": "2024",
+            "authors": [
+              "Yiyang Sun",
+              "Zhi Chen",
+              "Vittorio Orlandi",
+              "Tong Wang",
+              "Cynthia D Rudin"
+            ],
+            "extra": {
+              "cited_by": 13,
+              "venue": "International Conference on Artificial Intelligence and Statistics",
+              "license": "CC0 metadata"
+            },
+            "id": "6fdc7d9caca0",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "A Narrowing of AI Research?",
+            "url": "https://doi.org/10.2139/ssrn.3698698",
+            "source": "openalex",
+            "snippet": "A Narrowing of AI Research?",
+            "published": "2020",
+            "authors": [
+              "J. A. Klinger",
+              "Juan C Mateos-Garcia",
+              "Konstantinos Stathoulopoulos"
+            ],
+            "extra": {
+              "cited_by": 113,
+              "venue": "SSRN Electronic Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "b76c020ba12a",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "IntrinsicGrid: Fast Material-Aware 3D Intrinsic Decomposition and Editing on Sparse Voxel Grids",
+            "url": "https://doi.org/10.48550/arxiv.2612.10270",
+            "source": "openalex",
+            "snippet": "3D intrinsic decomposition separates a scene into reflectance and shading from posed multi-view images for view-consistent editing, but the images constrain only the product of the two components. Existing methods address this ambiguity with 2D pixel priors that can cross surface",
+            "published": "2026",
+            "authors": [
+              "Z Zhang",
+              "Fumihiko Ino"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "d12f24be0837",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Real-World Gaps in AI Governance Research",
+            "url": "https://arxiv.org/abs/2505.00174v2",
+            "source": "arxiv",
+            "snippet": "Drawing on 1,178 safety and reliability papers from 9,439 generative AI papers (January 2020 - March 2025), we compare research outputs of leading AI companies (Anthropic, Google DeepMind, Meta, Microsoft, and OpenAI) and AI universities (CMU, MIT, NYU, Stanford, UC Berkeley, and",
+            "published": "2025-04-30",
+            "authors": [
+              "Ilan Strauss",
+              "Isobel Moure",
+              "Tim O'Reilly",
+              "Sruly Rosenblat"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "78c926746b22",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5315625100000148,
+          "search": 0.7386331369999937,
+          "rank": 2.2074033789999987,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.4777031100000215,
+          "total": 5.793107628000001
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.75
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Nidal Hasan",
+      "views": 52434,
+      "context": "American mass murderer and physician (1970–2026)",
+      "link": "https://en.wikipedia.org/wiki/Nidal_Hasan",
+      "question": "Who or what is Nidal Hasan, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "science",
+      "category_by": "nvidia",
+      "signal": "👁 52,434 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Nidal Hasan, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Who is Nidal Hasan",
+          "Nidal Hasan key facts"
+        ],
+        "answer": "Nidal Malik Hasan is an American mass murderer and physician who perpetrated the 2009 Fort Hood shooting, killing 13 people and wounding 32 others [1][2]. He was a U.S. Army major and psychiatrist at the time of the attack [2]. During his trial, he was found guilty on all charges and sentenced to death [2]. Notably, Hasan was the last person executed by the U.S [3]. military before Nidal Hasan in 2026 [3]. He had email correspondence with the cleric Anwar al-Awlaki, which the FBI initially deemed related to professional research [1][4]. As of 2026, he remains on death row among 1,977 total death row inmates in the United States [7].",
+        "followups": [
+          "What were the motives for the shooting?",
+          "When did the Fort Hood shooting occur?",
+          "What is his current status?"
+        ],
+        "sources": [
+          {
+            "title": "Nidal Hasan",
+            "url": "https://en.wikipedia.org/wiki/Nidal_Hasan",
+            "source": "wikipedia",
+            "snippet": "Nidal Malik Hasan (September 8, 1970 – December 5, 2026) was an American mass murderer and physician who perpetrated the 2009 Fort Hood shooting, where he killed 13 people and wounded 32 others, a federally designated act of terror. At the time of the shooting, he was a psychiatr",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T00:50:22Z",
+              "wikidata": "Q1400551"
+            },
+            "id": "b2299e45671b",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "2009 Fort Hood shooting",
+            "url": "https://en.wikipedia.org/wiki/2009_Fort_Hood_shooting",
+            "source": "wikipedia",
+            "snippet": "On November 5, 2009, a terrorist attack in the form of a mass shooting was carried out at Fort Hood near Killeen, Texas, United States. Nidal Hasan, a U.S. Army major and psychiatrist, fatally shot 14 people and injured 32 others. Hasan was shot and as a result paralyzed from the",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T00:39:20Z",
+              "wikidata": "Q473862"
+            },
+            "id": "1c8a48bc0dea",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "John A. Bennett",
+            "url": "https://en.wikipedia.org/wiki/John_A._Bennett",
+            "source": "wikipedia",
+            "snippet": "John Arthur Bennett (April 10, 1936 – April 13, 1961) was a U.S. Army private who was convicted by court-martial of raping and attempting to murder an 11-year-old girl while stationed in Austria. He was sentenced to death for the crimes and was executed by hanging at Fort Leavenw",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-07T23:25:27Z",
+              "wikidata": "Q361271"
+            },
+            "id": "e20404626ca6",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Anwar al-Awlaki",
+            "url": "https://en.wikipedia.org/wiki/Anwar_al-Awlaki",
+            "source": "wikipedia",
+            "snippet": "Anwar Nasser Abdulla al-Awlaki (April 21, 1971 – September 30, 2011) was an American-Yemeni Islamic cleric, lecturer, and propagandist. He was killed in Yemen in 2011 by a U.S. drone strike ordered by President Barack Obama. Al-Awlaki was the first U.S. citizen to be targeted by ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T05:39:59Z",
+              "wikidata": "Q200964"
+            },
+            "id": "f270a2774aa5",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Aafia Siddiqui",
+            "url": "https://en.wikipedia.org/wiki/Aafia_Siddiqui",
+            "source": "wikipedia",
+            "snippet": "Aafia Siddiqui (born 2 March 1972) is a Pakistani neuroscientist and educator who gained international attention following her conviction in the United States for attempted murder and other felonies. She is currently serving an 86-year sentence at the Federal Medical Center, Cars",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-04T06:37:42Z",
+              "wikidata": "Q300786"
+            },
+            "id": "4befe4d0b692",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "John Walker Lindh",
+            "url": "https://en.wikipedia.org/wiki/John_Walker_Lindh",
+            "source": "wikipedia",
+            "snippet": "John Philip Walker Lindh (born February 9, 1981) is an American former Taliban member who was captured by United States forces as an enemy combatant during the United States' invasion of Afghanistan in November 2001. He was detained at Qala-i-Jangi fortress, which was used as a p",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-30T05:47:55Z",
+              "wikidata": "Q1382249"
+            },
+            "id": "a8e1ca5c819c",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "List of death row inmates in the United States",
+            "url": "https://en.wikipedia.org/wiki/List_of_death_row_inmates_in_the_United_States",
+            "source": "wikipedia",
+            "snippet": "As of October 1, 2026, there were 1,977 death row inmates in the United States, including 45 women. The number of death row inmates changes frequently with new convictions, appellate decisions overturning conviction or sentence alone, commutations, or deaths (through execution or",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T17:42:02Z",
+              "wikidata": "Q6602755"
+            },
+            "id": "c19afe772b97",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "List of people executed in the United States in 2026",
+            "url": "https://en.wikipedia.org/wiki/List_of_people_executed_in_the_United_States_in_2026",
+            "source": "wikipedia",
+            "snippet": "To date, forty-one people, all male, have been executed in the United States in 2026, forty by lethal injection and one by firing squad. Harold Gene Lucas, one of Florida's longest-serving prisoners on death row, was executed nearly 50 years after he was convicted of the 1976 mur",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T21:51:57Z",
+              "wikidata": "Q137998980"
+            },
+            "id": "bdab8674fcee",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.49460253000000876,
+          "search": 0.3180111810000028,
+          "rank": 4.54817586499999,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 5.360819975999988,
+          "total": 9.807765878999987
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Nancy Grace Roman Space Telescope",
+      "views": 49950,
+      "context": "NASA infrared space telescope launched in 2026",
+      "link": "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope",
+      "question": "Who or what is Nancy Grace Roman Space Telescope, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "science",
+      "category_by": "nvidia",
+      "signal": "👁 49,950 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Nancy Grace Roman Space Telescope, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Nancy Grace Roman Space Telescope",
+          "Roman Space Telescope key facts"
+        ],
+        "answer": "The Nancy Grace Roman Space Telescope is a NASA infrared space telescope launched on 30 August 2026 toward a Sun–Earth L2 orbit [1]. It is named after Nancy Grace Roman, an American astronomer who was the first female executive at NASA and served as the agency's first Chief of Astronomy throughout the 1960s and 1970s [2]. Roman is known as the \"Mother of Hubble\" for her foundational role in planning the Hubble Space Telescope [2].\n\nKey facts:\n- The telescope uses a donated 2.4-meter primary mirror, the same size as Hubble's [1][3].\n- It carries two scientific instruments: the Wide-Field Instrument (WFI), a 300.8-megapixel multi-band visible and near-infrared camera providing image sharpness comparable to Hubble over a 0.28-square-degree field of view 100 times larger than Hubble's imaging cameras [1]; and the Coronagraph Instrument (CGI), a high-contrast, small-field-of-view camera and spectrometer for exoplanet research and dark energy studies [1].\n- Roman was recommended by NASA to search for exoplanets using gravitational microlensing and to probe the chronology of the universe, growth of cosmic structure, and the effects of dark energy [1].\n- The mission continues NASA's Great Observatories program, following Hubble and preceding the James Webb Space Telescope [3][4].\n- The Space Telescope Science Institute (STScI) will select targets and process data, while Goddard Space Flight Center (GSFC) will control the spacecraft [3][6].",
+        "followups": [
+          "When is it scheduled to launch?",
+          "What are its main scientific goals?",
+          "How does it compare to Hubble?"
+        ],
+        "sources": [
+          {
+            "title": "Nancy Grace Roman Space Telescope",
+            "url": "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope",
+            "source": "wikipedia",
+            "snippet": "The Nancy Grace Roman Space Telescope is a NASA infrared space telescope that was launched on a trajectory toward a Sun–Earth L2 orbit on 30 August 2026. It is named after NASA's first female executive and first Chief of Astronomy, Nancy Grace Roman. The telescope is based on an ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T21:35:32Z",
+              "wikidata": "Q7998593"
+            },
+            "id": "2db7d8b87bbc",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Nancy Grace Roman",
+            "url": "https://en.wikipedia.org/wiki/Nancy_Grace_Roman",
+            "source": "wikipedia",
+            "snippet": "Nancy Grace Roman (May 16, 1925 – December 25, 2018) was an American astronomer who made important contributions to stellar classification and stellar motions. The first female executive at NASA, Roman served as NASA's first chief of astronomy throughout the 1960s and 1970s, esta",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-08T00:27:30Z",
+              "wikidata": "Q3335602"
+            },
+            "id": "8a15a270621e",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Hubble Space Telescope",
+            "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+            "source": "wikipedia",
+            "snippet": "The Hubble Space Telescope (HST or Hubble) is a space telescope that was launched into low Earth orbit in 1990 on STS-31 and remains in operation. It is regarded as one of the largest and most versatile space telescopes, renowned as a vital research tool and as a public relations",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T00:54:49Z",
+              "wikidata": "Q2513"
+            },
+            "id": "7a09d3ca2196",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "James Webb Space Telescope",
+            "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+            "source": "wikipedia",
+            "snippet": "The James Webb Space Telescope (JWST) is a space telescope designed to conduct infrared astronomy. It is the largest telescope in space, and is equipped with high-resolution and high-sensitivity instruments, allowing it to view objects too old, distant, or faint for the Hubble Sp",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-29T14:20:38Z",
+              "wikidata": "Q186447"
+            },
+            "id": "3425ef230216",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "NASA",
+            "url": "https://en.wikipedia.org/wiki/NASA",
+            "source": "wikipedia",
+            "snippet": "The National Aeronautics and Space Administration (NASA ) is an independent agency of the U.S. federal government responsible for the United States' civil space program, as well as research in aeronautics and space. Headquartered in Washington, D.C., NASA operates ten field cente",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T15:40:50Z",
+              "wikidata": "Q23548"
+            },
+            "id": "f053f720e1b2",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Goddard Space Flight Center",
+            "url": "https://en.wikipedia.org/wiki/Goddard_Space_Flight_Center",
+            "source": "wikipedia",
+            "snippet": "The Goddard Space Flight Center (GSFC) is a major NASA space research laboratory located approximately 6.5 miles (10.5 km) northeast of Washington, D.C., in Greenbelt, Maryland, United States. Established on May 1, 1959, as NASA's first space flight center, GSFC employs about 10,",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-07T07:41:07Z",
+              "wikidata": "Q52152"
+            },
+            "id": "4a69dace4eae",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Euclid (space telescope)",
+            "url": "https://en.wikipedia.org/wiki/Euclid_(space_telescope)",
+            "source": "wikipedia",
+            "snippet": "Euclid is a wide-angle space telescope with a 600-megapixel camera to record visible light, a near-infrared spectrometer, and photometer, to determine the redshift of detected galaxies. It was developed by the European Space Agency (ESA) and the Euclid Consortium and was launched",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-05T04:20:16Z",
+              "wikidata": "Q578497"
+            },
+            "id": "7451da49672e",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Xuntian",
+            "url": "https://en.wikipedia.org/wiki/Xuntian",
+            "source": "wikipedia",
+            "snippet": "The Xuntian (Chinese: 巡天; pinyin: Xúntiān; lit. 'Tour of Heaven') or Chinese space station survey telescope (CSST) (Chinese: 巡天空间望远镜; pinyin: Xúntiān Kōngjiān Wàngyuǎnjìng) is a Chinese space telescope under development. The telescope will feature a 2-metre-diameter (6.6-foot) pr",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T21:42:21Z",
+              "wikidata": "Q26270214"
+            },
+            "id": "702cbd7585eb",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5095324549999987,
+          "search": 1.0815139709999926,
+          "rank": 2.6049266059999923,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.195999138000019,
+          "total": 7.655598761000022
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "HKUDS/Game-Anything",
+      "context": "Game-Anything: Play Games. Learn Anything",
+      "stars": 4712,
+      "language": "JavaScript",
+      "created": "2026-12-06",
+      "link": "https://github.com/HKUDS/Game-Anything",
+      "question": "What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 4,712 GitHub stars since 2026-12-06 · JavaScript",
+      "result": {
+        "question": "What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Game-Anything open-source project",
+          "Game-Anything project attention"
+        ],
+        "answer": "Game-Anything is a new open-source project that combines gaming with learning, designed to let users play games while acquiring knowledge across subjects. It is gaining attention because it merges entertainment with education, leveraging the engaging nature of games to facilitate learning in a zero-shot, adaptable format similar to foundation models in computer vision. The project likely draws inspiration from open-source tools and engines (such as those reviewed in results [3]–[5]) that enable developers to build custom educational games without costly licenses. Its focus on \"playing games to learn anything\" aligns with the broader trend of using open-source software (result [6]) to create accessible, modifiable, and interoperable learning experiences, avoiding vendor lock-in and reducing costs for educators and developers.",
+        "followups": [
+          "How does it work exactly?",
+          "What subjects can it teach?",
+          "Where can I find it?"
+        ],
+        "sources": [
+          {
+            "title": "Segment Anything",
+            "url": "https://doi.org/10.1109/iccv51070.2023.00371",
+            "source": "openalex",
+            "snippet": "We introduce the Segment Anything (SA) project: a new task, model, and dataset for image segmentation. Using our efficient model in a data collection loop, we built the largest segmentation dataset to date (by far), with over 1 billion masks on 11M licensed and privacy respecting",
+            "published": "2023",
+            "authors": [
+              "Alexander Kirillov",
+              "Eric Mintun",
+              "Nikhila Ravi",
+              "Hanzi Mao",
+              "Chloe Rolland",
+              "Laura Gustafson"
+            ],
+            "extra": {
+              "cited_by": 20277,
+              "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+              "license": "CC0 metadata"
+            },
+            "id": "64dc56ba53d7",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "The Project Manager Game - A learning game for project management",
+            "url": "https://hdl.handle.net/11250/2411526",
+            "source": "openalex",
+            "snippet": "The goal of this study was to design and develop an enjoyable strategy/simulation game that focuses on teaching project management, and evaluates how this game affects the players. Through a literature study, we found that previous research on the topic of project management lear",
+            "published": "2016",
+            "authors": [
+              "Vegard Aas Knutsen",
+              "Eivind Toresen Askestad"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "NVA (Nasjonalt vitenarkiv)",
+              "license": "CC0 metadata"
+            },
+            "id": "ec3fa7b266a8",
+            "domain": "hdl.handle.net",
+            "n": 2
+          },
+          {
+            "title": "Open Source Mazeball Game for Windows Phone",
+            "url": "https://www.theseus.fi/handle/11111/357184",
+            "source": "openalex",
+            "snippet": "Mobile gaming has developed in huge leaps in the last 10 years. More powerful handheld gaming devices and mobile phones have brought an advanced audiovisual gaming content to these devices which are shipping in hundreds of millions a year. Mobile gaming market is easy to enter as",
+            "published": "2013",
+            "authors": [
+              "Mikko Gronoff"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Theseus (Ammattikorkeakoulujen)",
+              "license": "CC0 metadata"
+            },
+            "id": "44bb093c24ce",
+            "domain": "theseus.fi",
+            "n": 3
+          },
+          {
+            "title": "Game development using open source software",
+            "url": "https://www.theseus.fi/handle/11111/331745",
+            "source": "openalex",
+            "snippet": "A lot of small game studios and independent game developers have a tight budget when they are creating something new and necessarily cannot afford expensive software licenses for development. The general purpose of this thesis is to describe and analyze the development process of",
+            "published": "2020",
+            "authors": [
+              "Emil Melander"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "Theseus (Ammattikorkeakoulujen)",
+              "license": "CC0 metadata"
+            },
+            "id": "c5263e25b749",
+            "domain": "theseus.fi",
+            "n": 4
+          },
+          {
+            "title": "Open Source 3D Game Engines for Serious Games Modeling",
+            "url": "https://doi.org/10.5772/29744",
+            "source": "openalex",
+            "snippet": "In this chapter we will review some tools and open source Game Engines used for modeling of real scenarios in serious games for training. One of the typical uses of serious games (3D serious games) is specialized training in dangerous tasks or when the training is quite expensive",
+            "published": "2012",
+            "authors": [
+              "Andres Navarro C.",
+              "Juan Vicente",
+              "Octavio Rios"
+            ],
+            "extra": {
+              "cited_by": 36,
+              "venue": "InTech eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "c9a02d0e0c35",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Open-source software",
+            "url": "https://en.wikipedia.org/wiki/Open-source_software",
+            "source": "wikipedia",
+            "snippet": "Open-source software (OSS) is computer software released under a license allowing people to use, study, modify, and distribute it to anyone for any purpose – in contrast to proprietary (closed-source) software. These abilities are typically granted through open licenses or, more ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-08T08:18:11Z",
+              "wikidata": "Q1130645"
+            },
+            "id": "4bc560dac018",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "List of commercial video games with later released source code",
+            "url": "https://en.wikipedia.org/wiki/List_of_commercial_video_games_with_later_released_source_code",
+            "source": "wikipedia",
+            "snippet": "This is a list of commercial video games with later released available source code. The source code of these commercially developed and distributed video games is available to the public or the games' communities.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-08T01:25:47Z",
+              "wikidata": "Q96389213"
+            },
+            "id": "75433777606a",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills.",
+            "url": "https://doi.org/10.1037/bul0000130",
+            "source": "openalex",
+            "snippet": "The ubiquity of video games in today's society has led to significant interest in their impact on the brain and behavior and in the possibility of harnessing games for good. The present meta-analyses focus on one specific game genre that has been of particular interest to the sci",
+            "published": "2018",
+            "authors": [
+              "Benoît Bediou",
+              "Deanne M. Adams",
+              "Richard E. Mayer",
+              "Elizabeth Tipton",
+              "C. Shawn Green",
+              "Daphné Bavelier"
+            ],
+            "extra": {
+              "cited_by": 1065,
+              "venue": "Psychological Bulletin",
+              "license": "CC0 metadata"
+            },
+            "id": "8da0a0481b8a",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.44303891100000214,
+          "search": 0.7219555110000044,
+          "rank": 2.112999887000001,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.278085519000001,
+          "total": 6.047718183000001
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
+      "points": 572,
+      "comments": 261,
+      "link": "https://twitter.com/i/trending/2130681329087906197",
+      "discussion": "https://news.ycombinator.com/item?id=50826766",
+      "question": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "bigtech",
+      "category_by": "nvidia",
+      "signal": "▲ 572 points on Hacker News · 261 comments",
+      "result": {
+        "question": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Dario Amodei LibGen torrenting approval",
+          "LibGen 5M books lawsuit details",
+          "significance of Dario Amodei LibGen approval"
+        ],
+        "answer": "This news reports that Dario Amodei, CEO of Anthropic, allegedly approved the torrenting of 5 million books from the LibGen dataset, according to recent lawsuit filings [1]. The allegations suggest Amodei was aware that Anthropic used copyrighted material obtained illegally to train AI models, contradicting the company's public stance on ethical data practices.\n\nWhy this matters:\n- **Legal risk**: If proven, this could expose Anthropic to significant copyright infringement litigation and damages\n- **Industry ethics**: Raises questions about how leading AI companies acquire training data and whether \"frontier AI\" development justifies bypassing copyright\n- **Precedent**: Could influence how courts evaluate knowledge and intent in AI copyright cases\n- **Company reputation**: Undermines Anthropic's positioning as the \"responsible AI\" alternative to competitors\n\nThe lawsuit filings represent a significant development in the ongoing tension between AI advancement and copyright protection, potentially reshaping how AI companies approach data sourcing and legal compliance.",
+        "followups": [
+          "What are the specific lawsuit claims?",
+          "Is Anthropic denying these allegations?",
+          "What is LibGen's role here?"
+        ],
+        "sources": [
+          {
+            "title": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
+            "url": "https://twitter.com/i/trending/2130681329087906197",
+            "source": "hackernews",
+            "snippet": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
+            "published": "2026-12-09",
+            "authors": [
+              "bigwheels"
+            ],
+            "extra": {
+              "points": 576,
+              "comments": 262,
+              "discussion": "https://news.ycombinator.com/item?id=50826766"
+            },
+            "id": "5f4091683812",
+            "domain": "twitter.com",
+            "n": 1
+          },
+          {
+            "title": "2024 in United Kingdom politics and government",
+            "url": "https://en.wikipedia.org/wiki/2024_in_United_Kingdom_politics_and_government",
+            "source": "wikipedia",
+            "snippet": "A list of events relating to politics and government in the United Kingdom during 2024.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-06T07:00:52Z",
+              "wikidata": "Q124314424"
+            },
+            "id": "1361d85d613b",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.6925773160000119,
+          "search": 0.5220365699999832,
+          "rank": 4.241143284000003,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 5.455773343999994,
+          "total": 8.284278147000009
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 0.14285714285714285,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "larpcity/larp",
+      "context": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+      "stars": 14166,
+      "language": "HLSL",
+      "created": "2026-12-05",
+      "link": "https://github.com/larpcity/larp",
+      "question": "What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "★ 14,166 GitHub stars since 2026-12-05 · HLSL",
+      "result": {
+        "question": "What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "larp open-source project",
+          "larp CNF Build D3D12 compatibility layer",
+          "why is larp getting attention"
+        ],
+        "answer": "The new open-source project named \"larp\" is a GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer (commit 1c2a608) that enables running Xbox Series games on Windows via D3D12. It is getting attention because it provides a compatibility layer for Xbox Series games on Windows without requiring game files, code, or assets, leveraging open-source principles to potentially broaden access to Xbox titles on PC platforms.",
+        "followups": [
+          "How does larp work?",
+          "What are its limitations?",
+          "Where can I find the code?"
+        ],
+        "sources": [
+          {
+            "title": "Why Larp? A Synthesis Article on Live Action Roleplay in Relation to HCI Research and Practice",
+            "url": "https://doi.org/10.1145/3689045",
+            "source": "openalex",
+            "snippet": "Live action roleplay (larp) has a wide range of applications and can be relevant in relation to HCI. While there has been research about larp in relation to topics such as embodied interaction, playfulness, and futuring published in HCI venues since the early 2000s, there is not ",
+            "published": "2024",
+            "authors": [
+              "Karin Johansson",
+              "Raquel Robinson",
+              "Jon Back",
+              "Sarah Lynne Bowman",
+              "James Collin Fey",
+              "Elena Márquez Segura"
+            ],
+            "extra": {
+              "cited_by": 30,
+              "venue": "ACM Transactions on Computer-Human Interaction",
+              "license": "CC0 metadata"
+            },
+            "id": "4eedf8e8b200",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Live action role-playing game",
+            "url": "https://en.wikipedia.org/wiki/Live_action_role-playing_game",
+            "source": "wikipedia",
+            "snippet": "Live action role-playing (LARP) is a form of role-playing game where the participants physically portray their selected characters. The players pursue goals within a fictional setting represented by real-world environments while interacting with each other in character. The outco",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-17T19:40:03Z",
+              "wikidata": "Q216749"
+            },
+            "id": "ed26684afa0e",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Larp Festivals as Democratic Spaces",
+            "url": "https://doi.org/10.5281/zenodo.18419409",
+            "source": "openalex",
+            "snippet": "This report is the first deliverable from Work Package 5: Design of Spaces for Human Encounter in the Horizon Europe funded research project Larpocracy. It lays the foundations for our research on larp festivals and larp conventions as democratic spaces and describes the first st",
+            "published": "2026",
+            "authors": [
+              "Johanna Koljonen",
+              "Hanne Grasmo",
+              "Piotrek Warzyszynski",
+              "Elektra Diakolambrianou",
+              "Alessandro Giovannucci",
+              "Mafalda Morganti"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "5e49207a0b5c",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Larp & Narrative",
+            "url": "https://doi.org/10.71548/14138",
+            "source": "openalex",
+            "snippet": "Live action role-playing (larp) is a form of narrative play that engages participants in fictional words within the dialectic of experience (unorganized time) and narrative (organized time). In this thesis I explore the complexities of the fictional worlds created by larps and ho",
+            "published": "2016",
+            "authors": [
+              "Hansen, Michael"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "MacSphere (McMaster University)",
+              "license": "CC0 metadata"
+            },
+            "id": "b3531b9938d9",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Ecological Approach to the Performance of Larping",
+            "url": "https://doi.org/10.33063/ijrp.vi5.235",
+            "source": "openalex",
+            "snippet": "This paper introduces an ecological approach to the performance of live action role-playing, commonly referred to as larping. Ecology and ecological, in this context, are not used to explain our relation to nature and its protection, but rather our relationship to our surrounding",
+            "published": "2015",
+            "authors": [
+              "Marjukka Lampo"
+            ],
+            "extra": {
+              "cited_by": 15,
+              "venue": "International Journal of Role-Playing",
+              "license": "CC0 metadata"
+            },
+            "id": "0ecc6692f36d",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Larp Safety Design Fundamentals",
+            "url": "https://doi.org/10.14989/jarps_1_03e",
+            "source": "openalex",
+            "snippet": "In this invited paper, leading experience designer Johanna Koljonen outlines basic considerations for larp safety design with a focus on opt-in/opt-out principles. She describes the history and application of three particular safety and calibration mechanics - the OK check-in, th",
+            "published": "2020",
+            "authors": [
+              "Johanna Koljonen"
+            ],
+            "extra": {
+              "cited_by": 16,
+              "venue": "Institutional Repositories DataBase (IRDB)",
+              "license": "CC0 metadata"
+            },
+            "id": "339af378f8ab",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Markers of Subjective Perception in Larp",
+            "url": "https://doi.org/10.26503/dl.v2018i1.944",
+            "source": "openalex",
+            "snippet": "Based on J.-N. Thon's (2016) framework for analysing representations of character's subjective perception in film, video games and comic books, this paper studies representations of subjectivity in live-action role-playing. This is a direct continuation of two previous papers, on",
+            "published": "2018",
+            "authors": [
+              "Michał Mochocki"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "029a6ddde9e3",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Climate Larps: Environmental Design in Nordic Larp",
+            "url": "https://doi.org/10.5070/v7.980x80",
+            "source": "openalex",
+            "snippet": "This essay close reads three sets of environmental or climate larps: first, there are those that simulate political or diplomatic summits: Pig Grove, Tree of Life, Fortitude, Forecasters, Baltic Warriors; second are larps as pseudo-fictional workshops: Cyborg Gaia Allies, A Cerem",
+            "published": "2023",
+            "authors": [
+              "Laura op de Beke"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "Analog Game Studies",
+              "license": "CC0 metadata"
+            },
+            "id": "d90d22946b3f",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 1.0490688490000082,
+          "search": 0.5277221100000133,
+          "rank": 3.0940284090000034,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.670909335999994,
+          "total": 6.154777617000008
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    }
+  ]
+}
