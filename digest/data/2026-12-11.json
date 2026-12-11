@@ -5,226 +5,269 @@
   "items": [
     {
       "kind": "hackernews",
-      "topic": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-      "points": 1098,
-      "comments": 666,
-      "link": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
-      "discussion": "https://news.ycombinator.com/item?id=50836021",
-      "question": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium — what is this about and why does it matter?",
+      "topic": "GitLab pushes a prompt injection to every instance",
+      "points": 487,
+      "comments": 279,
+      "link": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "discussion": "https://news.ycombinator.com/item?id=50843712",
+      "question": "GitLab pushes a prompt injection to every instance — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 1,098 points on Hacker News · 666 comments",
+      "signal": "▲ 487 points on Hacker News · 279 comments",
       "result": {
-        "question": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium — what is this about and why does it matter?",
+        "question": "GitLab pushes a prompt injection to every instance — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Cloudflare 1.1.1.1 withdrawal Belgium",
-          "Cloudflare Belgium service disruption"
+          "GitLab prompt injection vulnerability",
+          "GitLab instance security issue",
+          "prompt injection impact on GitLab"
         ],
-        "answer": "Cloudflare withdrew its DNS resolver 1.1.1.1 from Belgium following regulatory pressure, though the specific Belgian authority or legal basis remains unspecified in the available sources [1]. This action highlights how global infrastructure providers can be compelled to alter service availability within specific jurisdictions, raising questions about the balance between open internet principles and national regulatory authority.\n\nThe withdrawal matters because 1.1.1.1 is a widely used public DNS service known for privacy and performance. Its forced removal from a European country demonstrates the vulnerability of critical internet infrastructure to localized political or legal decisions. It also underscores the broader trend of digital services being drawn into geopolitical and regulatory conflicts, as seen in other contexts like the boycotts of Russia and Belarus [6] or corporate responses to the Russian invasion [8].\n\nKey points:\n- Cloudflare withdrew 1.1.1.1 from Belgium due to forced regulatory action [1].\n- The specific regulator or law triggering the withdrawal is not detailed in the source [1].\n- The incident reflects how internet infrastructure can be subject to national-level pressures [1].\n- It parallels other corporate withdrawals in response to political events, such as companies exiting Russia and Belarus [6][8].\n- Such actions have implications for internet users' access to neutral, privacy-focused services [1].",
+        "answer": "GitLab is preparing to push a critical security update to all affected self-hosted instances, as announced in a January 2024 security notice [3]. The release addresses vulnerabilities in GitLab versions 16.1.0 through 16.5.4, 16.6.0 through 16.6.2, and 16.7.0 [3]. This matters because unpatched instances remain exposed to critical security risks that could compromise repository integrity and user data. The GitLab Security team recommends immediate deployment of the upgrade when available, highlighting the urgency of this release for maintaining secure CI/CD pipelines and codebase management.",
         "followups": [
-          "What specific regulations caused the withdrawal?",
-          "Are there other affected countries?",
-          "How can users access 1.1.1.1 now?"
+          "What is the specific vulnerability?",
+          "When is the update available?",
+          "How do I apply the fix?"
         ],
         "sources": [
           {
-            "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-            "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
-            "source": "hackernews",
-            "snippet": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-            "published": "2026-12-10",
-            "authors": [
-              "janee"
-            ],
-            "extra": {
-              "points": 1100,
-              "comments": 666,
-              "discussion": "https://news.ycombinator.com/item?id=50836021"
-            },
-            "id": "8eb2d8d2a437",
-            "domain": "blog.cloudflare.com",
-            "n": 1
-          },
-          {
-            "title": "The Daily Stormer",
-            "url": "https://en.wikipedia.org/wiki/The_Daily_Stormer",
-            "source": "wikipedia",
-            "snippet": "The Daily Stormer was an American neo-Nazi commentary and message board website that advocated for a second genocide of Jews. It is part of the alt-right movement. Its editor, Andrew Anglin, founded the outlet on July 4, 2013, as a faster-paced replacement for his previous websit",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-29T04:43:14Z",
-              "wikidata": "Q19867869"
-            },
-            "id": "aec6b85d0937",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "Negotiating Infrastructural Integration: Cloud Services and the Evolution of News Website Ecosystems in France and the Netherlands",
-            "url": "https://doi.org/10.1080/21670811.2026.2751081",
+            "title": "GitInject: Real-World Prompt Injection Attacks in AI-Powered CI/CD Pipelines",
+            "url": "https://doi.org/10.48550/arxiv.2606.09935",
             "source": "openalex",
-            "snippet": "This paper analyzes the infrastructural integration of European news media with digital platforms and third-party service providers between 2015–2025. Reviewing current research, we note increased scholarly attention to the infrastructural relations between news organizations and",
+            "snippet": "AI agents are increasingly embedded in continuous integration and continuous delivery (CI/CD) workflows to autonomously review pull requests, triage issues, and maintain codebases. We study fully automated configurations in which external contributions invoke agents without prior",
             "published": "2026",
             "authors": [
-              "Agustin Ferrari Braun",
-              "Fernando van der Vlist",
-              "Thomas Poell"
+              "Jafar Isbarov",
+              "Umid Suleymanov",
+              "Ilia Shumailov",
+              "Murat Kantarcioglu"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "Digital Journalism",
-              "license": "CC0 metadata"
-            },
-            "id": "ff2cdec2bad0",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Censor & Contend : The Use of Denial-of-Service Attacks in Autocracies",
-            "url": "https://kops.uni-konstanz.de/handle/123456789/49615",
-            "source": "openalex",
-            "snippet": "In recent years, cyberwarfare has been a hotly debated issue. In this dissertation, I investigate the use of one particular type of cyberattacks: Denial-of-Service (DoS) attacks. These relatively simple attacks overload servers with Internet data traffic, making them temporally n",
-            "published": "2020",
-            "authors": [
-              "Philipp Matthias Lutscher"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "KOPS (University of Konstanz)",
-              "license": "CC0 metadata"
-            },
-            "id": "a17d1958e065",
-            "domain": "kops.uni-konstanz.de",
-            "n": 4
-          },
-          {
-            "title": "Stop Spreading The Data: PSM, Trust, and Third-Party Services",
-            "url": "https://doi.org/10.5325/jinfopoli.10.2020.0474",
-            "source": "openalex",
-            "snippet": "The article analyzes problems relating to public service media use of third-party services that track, collect, and analyze user behavior. The article extends a rights-based conception of privacy to privacy as a social phenomenon based in trust, relevant to public service media a",
-            "published": "2020",
-            "authors": [
-              "Jannick Kirk Sørensen",
-              "Hilde Van den Bulck",
-              "Sokol Kosta"
-            ],
-            "extra": {
-              "cited_by": 32,
-              "venue": "Journal of Information Policy",
-              "license": "CC0 metadata"
-            },
-            "id": "ecc358efc7c9",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Boycott of Russia and Belarus",
-            "url": "https://en.wikipedia.org/wiki/Boycott_of_Russia_and_Belarus",
-            "source": "wikipedia",
-            "snippet": "Since early 2022, Russia and Belarus have been boycotted by many companies and organizations in Europe, North America, Australasia, and elsewhere, in response to the Russian invasion of Ukraine, which is supported by Belarus. As of 2 July 2022, the Yale School of Management recor",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T06:03:16Z",
-              "wikidata": "Q111048401"
-            },
-            "id": "1993b7010ecf",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Internet Localization of Multi-Party Relay Users: Inherent Friction Between Internet Services and User Privacy",
-            "url": "https://doi.org/10.48550/arxiv.2307.04009",
-            "source": "openalex",
-            "snippet": "Internet privacy is increasingly important on the modern Internet. Users are looking to control the trail of data that they leave behind on the systems that they interact with. Multi-Party Relay (MPR) architectures lower the traditional barriers to adoption of privacy enhancing t",
-            "published": "2023",
-            "authors": [
-              "Sean Flynn",
-              "Francesco Bronzino",
-              "Paul Schmitt"
-            ],
-            "extra": {
-              "cited_by": 0,
+              "cited_by": 6,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "73fa63a56bde",
+            "id": "764351a56ec3",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "GitInject: Real-World Prompt Injection Attacks in AI-Powered CI/CD Pipelines",
+            "url": "https://arxiv.org/abs/2606.09935v2",
+            "source": "arxiv",
+            "snippet": "AI agents are increasingly embedded in continuous integration and continuous delivery (CI/CD) workflows to autonomously review pull requests, triage issues, and maintain codebases. We study fully automated configurations in which external contributions invoke agents without prior",
+            "published": "2026-06-07",
+            "authors": [
+              "Jafar Isbarov",
+              "Umid Suleymanov",
+              "Ilia Shumailov",
+              "Murat Kantarcioglu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "3ce5aedddd32",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "Upcoming critical Gitlab security issue",
+            "url": "https://news.ycombinator.com/item?id=38945621",
+            "source": "hackernews",
+            "snippet": "I just got the following email. Security vulnerabilities have never been communicated like this before. GitLab Security is writing to you to provide advanced notice of an upcoming critical security release scheduled for January 11, 2024. We highly recommend your team is prepared ",
+            "published": "2024-01-11",
+            "authors": [
+              "nerdbaggy"
+            ],
+            "extra": {
+              "points": 9,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=38945621"
+            },
+            "id": "0e63295dad2b",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks",
+            "url": "https://doi.org/10.52202/085713-0666",
+            "source": "openalex",
+            "snippet": "Autonomous UI agents powered by AI have tremendous potential to boost human productivity by automating routine tasks such as filing taxes and paying bills. However, a major challenge in unlocking their full potential is security, which is exacerbated by the agent's ability to tak",
+            "published": "2025",
+            "authors": [
+              "Ivan Evtimov",
+              "Arman Serikuly Zharmagambetov",
+              "Aaron Grattafiori",
+              "Chuan Guo",
+              "Kamalika Chaudhuri"
+            ],
+            "extra": {
+              "cited_by": 267,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "6a558f6d10ae",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "GitLab Autodiode Project.",
+            "url": "https://www.osti.gov/biblio/2002331",
+            "source": "openalex",
+            "snippet": "GitLab Autodiode Project.",
+            "published": "2021",
+            "authors": [
+              "Marie Eriksson",
+              "Joseph Michael Richardson",
+              "Shane Alvarez",
+              "John Iverson",
+              "Simon Zou"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)",
+              "license": "CC0 metadata"
+            },
+            "id": "2cd22792f22f",
+            "domain": "osti.gov",
+            "n": 5
+          },
+          {
+            "title": "Prismata: Confining Cross-Site Prompt Injection in Web Agents",
+            "url": "https://doi.org/10.48550/arxiv.2607.08147",
+            "source": "openalex",
+            "snippet": "Autonomous web agents promise to automate everyday browsing tasks, but inherit one of the web's oldest attack surfaces. Cross-Site Scripting proved that mixing trusted and untrusted content is dangerous, even on benign pages. Agents resurface this risk by interpreting natural lan",
+            "published": "2026",
+            "authors": [
+              "Corban Villa",
+              "Alp Eren Ozdarendeli",
+              "Sijun Tan",
+              "Raluca Ada Popa"
+            ],
+            "extra": {
+              "cited_by": 8,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "39192b689348",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "WebSentinel: Detecting and Localizing Prompt Injection Attacks for Web Agents",
+            "url": "https://doi.org/10.48550/arxiv.2602.03792",
+            "source": "openalex",
+            "snippet": "Prompt injection attacks manipulate webpage content to cause web agents to execute attacker-specified tasks instead of the user's intended ones. Existing methods for detecting and localizing such attacks achieve limited effectiveness, as their underlying assumptions often do not ",
+            "published": "2026",
+            "authors": [
+              "Xilong Wang",
+              "Yinuo Liu",
+              "Zhun Wang",
+              "Dawn Song",
+              "Neil Gong"
+            ],
+            "extra": {
+              "cited_by": 13,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "58d0e1331082",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Corporate responses to the Russian invasion of Ukraine",
-            "url": "https://en.wikipedia.org/wiki/Corporate_responses_to_the_Russian_invasion_of_Ukraine",
-            "source": "wikipedia",
-            "snippet": "Many private companies have ceased operations in Russia or donated or matched donations to the Ukrainian government or Ukrainian organizations in response to Russia's seizure of Ukrainian territory in 2014 and 2022. Others have applied various sanctions. By the count of researche",
-            "published": null,
-            "authors": [],
+            "title": "BrowseSafe: Understanding and Preventing Prompt Injection Within AI Browser Agents",
+            "url": "https://doi.org/10.48550/arxiv.2511.20597",
+            "source": "openalex",
+            "snippet": "The integration of artificial intelligence (AI) agents into web browsers introduces security challenges that go beyond traditional web application threat models. Prior work has identified prompt injection as a new attack vector for web agents, yet the resulting impact within real",
+            "published": "2025",
+            "authors": [
+              "Kaiyuan Zhang",
+              "Mark Tenenholtz",
+              "Kyle Polley",
+              "Jerry Ma",
+              "Denis Yarats",
+              "Ninghui Li"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-26T08:53:43Z",
-              "wikidata": "Q111286181"
+              "cited_by": 41,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "7be85dcc30e0",
-            "domain": "en.wikipedia.org",
+            "id": "82aec5cf3b6e",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4528141199999993,
-          "search": 2.4239345469999876,
-          "rank": 0.7654839570000149,
+          "plan": 0.45067318300002057,
+          "search": 0.336564457999998,
+          "rank": 3.906779833999991,
           "dense": 1.0,
-          "rerank": 0.0,
-          "retrieve": 3.64229851799999,
-          "total": 6.770323152000003
+          "rerank": 1.0,
+          "retrieve": 4.69409997599999,
+          "total": 6.428836254000004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.7,
+        "sentences": 4,
+        "citation_coverage": 0.5,
         "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "hackernews",
       "topic": "Qwen-SVG",
-      "points": 654,
-      "comments": 91,
+      "points": 681,
+      "comments": 94,
       "link": "https://github.com/QwenLM/Qwen-SVG",
       "discussion": "https://news.ycombinator.com/item?id=50837516",
       "question": "Qwen-SVG — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 654 points on Hacker News · 91 comments",
+      "signal": "▲ 681 points on Hacker News · 94 comments",
       "result": {
         "question": "Qwen-SVG — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Qwen-SVG what is it",
+          "What is Qwen-SVG",
           "Qwen-SVG significance"
         ],
-        "answer": "Qwen-SVG refers to a series of large language models developed by researchers to generate and understand scalable vector graphics (SVG) [3]. It matters because it represents a significant advancement in enabling AI to produce precise, scalable vector graphics from natural language prompts, which is critical for applications in design, gaming, and data visualization where resolution-independent graphics are essential.\n\nKey points about Qwen-SVG and its significance:\n\n- **Technical foundation**: Qwen-SVG models are built on the Qwen architecture (likely Qwen-2.5 or similar) and are specifically trained or fine-tuned for SVG generation and understanding tasks [3]. They leverage learnable semantic tokens and structured datasets to encode SVG components and their properties precisely [3].\n\n- **Benchmark performance**: On benchmarks like SGP-GenBench, Qwen-SVG models demonstrate improved SVG generation quality and semantics, achieving performance on par with frontier proprietary systems when using reinforcement learning with verifiable rewards [1]. The models show particular strength in object fidelity, scene fidelity, and compositionality tasks [1].\n\n- **Dataset integration**: The Qwen-SVG approach benefits from unified datasets like UniSVG, which contains 525k data items specifically designed for multimodal large language model training and evaluation of SVG understanding and generation tasks [2].\n\n- **Structured output capabilities**: Qwen-SVG models excel at generating structured SVG outputs, with research showing that even state-of-the-art models achieve only around 75.58 average scores on structural benchmarks, with open-source alternatives lagging approximately 10 points behind [6].\n\n- **Practical applications**: The technology enables generating structurally valid and scalable game art assets, though a gap remains in aesthetic quality compared to proprietary baselines like Gemini 3 [4]. It also supports verifiable fine-grained image editing on structured SVG assets [5].\n\n- **Open source advantage**: As an open-source initiative, Qwen-SVG allows for modification, study, and redistribution, making advanced SVG generation capabilities more accessible compared to closed-source alternatives [7][8].\n\nThe significance lies in bridging the gap between natural language understanding and precise vector graphics generation, enabling more reliable AI-assisted design workflows while maintaining the scalability and editability that SVG format provides.",
+        "answer": "Qwen-SVG is a unified vision-language-audio generation system that uses executable code as a shared semantic representation across modalities [1]. It introduces three code types: CodeLanguage for multilingual text as typeset characters, CodeImage for objects with paths and gradients, and CodeVideo for object motion; speech and sound are represented via CodeAudio, a modified discrete cosine transform that a JavaScript renderer converts to waveform [1]. The model treats generation as a pure code-generation problem, enabling a single formulation to support nine multimodal tasks [1]. This matters because it bridges the semantic gap between visual/audio signals and language by leveraging explicit, controllable code rather than latent representations, offering a more interpretable and precise approach to multimodal AI [1][2].",
         "followups": [
-          "What are its main applications?",
-          "How does it generate SVG?",
-          "Are there other similar models?"
+          "How does CodeLanguage work?",
+          "What are the nine multimodal tasks?",
+          "Is this more interpretable than latent models?"
         ],
         "sources": [
+          {
+            "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+            "url": "https://arxiv.org/abs/2612.15631v1",
+            "source": "arxiv",
+            "snippet": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress vi",
+            "published": "2026-12-09",
+            "authors": [
+              "Zekai Zhang",
+              "Yanran Zhang",
+              "Shengming Yin",
+              "Kun Yan",
+              "Xiao Xu",
+              "Dayiheng Liu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "e59c770c0978",
+            "domain": "arxiv.org",
+            "n": 1
+          },
           {
             "title": "Symbolic Graphics Programming with Large Language Models",
             "url": "https://doi.org/10.48550/arxiv.2509.05208",
@@ -246,7 +289,7 @@
             },
             "id": "f4e8fa8dd5b0",
             "domain": "doi.org",
-            "n": 1
+            "n": 2
           },
           {
             "title": "UniSVG: A Unified Dataset for Vector Graphic Understanding and Generation with Multimodal Large Language Models",
@@ -269,7 +312,7 @@
             },
             "id": "87ec5cb569e6",
             "domain": "doi.org",
-            "n": 2
+            "n": 3
           },
           {
             "title": "Empowering LLMs to Understand and Generate Complex Vector Graphics",
@@ -292,7 +335,74 @@
             },
             "id": "d089319243d1",
             "domain": "doi.org",
-            "n": 3
+            "n": 4
+          },
+          {
+            "title": "From Tokens to Numbers: Continuous Number Modeling for SVG Generation",
+            "url": "https://doi.org/10.48550/arxiv.2602.02820",
+            "source": "openalex",
+            "snippet": "For certain image generation tasks, vector graphics such as Scalable Vector Graphics (SVGs) offer clear benefits such as increased flexibility, size efficiency, and editing ease, but remain less explored than raster-based approaches. A core challenge is that the numerical, geomet",
+            "published": "2026",
+            "authors": [
+              "Michael Ogezi",
+              "Martin Bell",
+              "Freda Shi",
+              "Ethan Smith"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "9123ba88fc01",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "SVGenius: Benchmarking LLMs in SVG Understanding, Editing and Generation",
+            "url": "https://doi.org/10.1145/3746027.3758287",
+            "source": "openalex",
+            "snippet": "Large Language Models (LLMs) and Multimodal LLMs have shown promising capabilities for SVG processing, yet existing benchmarks suffer from limited real-world coverage, lack of complexity stratification, and fragmented evaluation paradigms. We introduce SVGenius, a comprehensive b",
+            "published": "2025",
+            "authors": [
+              "S.S. Chen",
+              "Xinyu Dong",
+              "Haolei Xu",
+              "Xingyu Wu",
+              "Fei Tang",
+              "Hang Zhang"
+            ],
+            "extra": {
+              "cited_by": 38,
+              "venue": "ACM International Conference on Multimedia (ACM MM)",
+              "license": "CC0 metadata"
+            },
+            "id": "82484e103bf7",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "SVG-Score: Human-Aligned Evaluation of Text-to-SVG Generation",
+            "url": "https://doi.org/10.48550/arxiv.2609.03806",
+            "source": "openalex",
+            "snippet": "Scalable Vector Graphics (SVG) generation is attracting increasing attention as generative models improve in expressiveness and controllability. Progress, however, is held back by the lack of domain-specific evaluation protocols: current practice relies on metrics designed for na",
+            "published": "2026",
+            "authors": [
+              "Marco Cipriano",
+              "Leonardo Zini",
+              "Alexandra Schild",
+              "Valentin Teutschbein",
+              "Afsana Mimi",
+              "Marcella Cornia"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "f669fba08ab5",
+            "domain": "doi.org",
+            "n": 7
           },
           {
             "title": "From Pixels to Code: A Process for Generating Scalable Vector Game Art Assets Using Large Language Models",
@@ -313,420 +423,665 @@
             },
             "id": "2d7a32a7ed0b",
             "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Beyond Plausibility: Verifiable Fine-Grained Image Editing on Structured Assets",
-            "url": "https://doi.org/10.48550/arxiv.2610.04381",
-            "source": "openalex",
-            "snippet": "Fine-grained image editing requires more than producing a visually plausible result: an editor must execute the requested attribute change precisely while leaving everything else intact. However, existing benchmarks leave a critical gap between realism and verifiability: benchmar",
-            "published": "2026",
-            "authors": [
-              "Muyao Wang",
-              "Chen Zhu",
-              "Shiqi Yang",
-              "DongHyun Hwan",
-              "Hideki Nakayama"
-            ],
-            "extra": {
-              "cited_by": 2,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "11f8dfbd9318",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "StructEval: Benchmarking LLMs' Capabilities to Generate Structural Outputs",
-            "url": "https://doi.org/10.48550/arxiv.2505.20139",
-            "source": "openalex",
-            "snippet": "As Large Language Models (LLMs) become integral to software development workflows, their ability to generate structured outputs has become critically important. We introduce StructEval, a comprehensive benchmark for evaluating LLMs' capabilities in producing both non-renderable (",
-            "published": "2026",
-            "authors": [
-              "Jialin Yang",
-              "Dongfu Jiang",
-              "Lipeng He",
-              "Sherman Siu",
-              "Yuxuan Zhang",
-              "Disen Liao"
-            ],
-            "extra": {
-              "cited_by": 68,
-              "venue": "Transactions on machine learning research",
-              "license": "CC0 metadata"
-            },
-            "id": "71afed72a3c0",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Open source",
-            "url": "https://en.wikipedia.org/wiki/Open_source",
-            "source": "wikipedia",
-            "snippet": "Open source is the practice of publishing digital resources publicly alongside their source code or source files, enabling use, study, modification, and redistribution. It is historically and commonly associated with open-source software. The concept has also been applied beyond ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-02T22:28:06Z",
-              "wikidata": "Q39162"
-            },
-            "id": "1f7cd1035e48",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "List of free and open-source software packages",
-            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_software_packages",
-            "source": "wikipedia",
-            "snippet": "This is a list of free and open-source software (FOSS) packages, computer software licensed under free software licenses and open-source licenses. Software that fits the Free Software Definition may be more appropriately called free software; the GNU project in particular objects",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-05T23:06:22Z",
-              "wikidata": "Q565552"
-            },
-            "id": "3637133bb503",
-            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "openalex: HTTP 429"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.4150513760000081,
-          "search": 2.4188316869999937,
-          "rank": 2.9437469840000006,
+          "plan": 0.37589981299998954,
+          "search": 0.2398648140000148,
+          "rank": 3.3125425300000018,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.777660263000001,
-          "total": 10.504123937000003
+          "retrieve": 3.928363929999989,
+          "total": 5.631335587999985
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 13,
-        "citation_coverage": 0.7692307692307693,
+        "sentences": 4,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.9
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "paper",
-      "topic": "The Erasure Index: Your Model Still Remembers What It Unlearned",
-      "upvotes": 24,
-      "context": "Unlearning benchmarks check whether a model stops producing target facts, which cannot separate removed from hidden knowledge. We show that the cost of relearning can tell them apart. The Erasure Index (EI) divides the s",
-      "link": "https://huggingface.co/papers/2612.05870",
-      "question": "What does the new AI research paper \"The Erasure Index: Your Model Still Remembers What It Unlearned\" propose, and why does it matter?",
+      "topic": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+      "upvotes": 38,
+      "context": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning",
+      "link": "https://huggingface.co/papers/2612.14777",
+      "question": "What does the new AI research paper \"Object Anchor:Scaling Instance-Centric Generative Video Rendering\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 24 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 38 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"The Erasure Index: Your Model Still Remembers What It Unlearned\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"Object Anchor:Scaling Instance-Centric Generative Video Rendering\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "The Erasure Index AI research paper proposal",
-          "AI model unlearning implications"
+          "Object Anchor generative video rendering proposal",
+          "Object Anchor AI research paper significance"
         ],
-        "answer": "The search results provided do not contain information about a paper titled \"The Erasure Index: Your Model Still Remembers What It Unlearned.\" The available results discuss machine unlearning concepts, frameworks like ERASURE, fairness implications, and techniques like SISA training, but none reference this specific work. I cannot cite a source that does not exist in the provided results.",
+        "answer": "The search results do not contain a paper titled \"Object Anchor: Scaling Instance-Centric Generative Video Rendering.\" Therefore, I cannot answer the question based on the provided sources. \n\nHowever, the results do reveal several recent approaches to video generation and object-centric rendering that address related challenges: [7]\n\n- **WorldDraft [1]** introduces a benchmark (432 test cases) evaluating video models on world preservation vs. visual realization, finding these objectives are in \"stark operational tension.\" It proposes WorldDraft-Primer as a prompting strategy to improve both [1].\n\n- **Lyris [2]** proposes a framework using persistent 3D point-cloud memory and 3D layouts to enable long video generation (3+ minutes, 50m walks) from a single photo, reducing camera error 3.8x and improving return consistency by 22%.\n\n- **Goodbye Drift [3]** presents Anchored Tree Sampling (ATS), a training-free scheduler that reduces drift in long-horizon video generation by organizing imputation as a tree structure, enabling stable 40+ minute generation.\n\n- **SCENARIO [4]** focuses on physically controllable generation using structured 3D scene guidance (geometry, parameters, motion trajectories) as spatiotemporal anchors.\n\n- **AGILE [5]** addresses hand-object reconstruction via agentic generation, using a foundation model to initialize object pose and propagate it temporally with contact-aware optimization.\n\n- **OmniTryOn [6]** proposes \"Try-On Anything\" video generation using a First Frame Wearable Cache and Spatiotemporally Consistent RoPE (STC-RoPE) as spatiotemporal anchors.\n\n- **Benchmarking Unsupervised Object Representations [7]** and **Self-supervised Object-Centric Learning [8]** compare architectures for object detection, segmentation and tracking in video sequences.\n\nThese papers collectively advance the state of video generation, object permanence, and physically grounded rendering, but none match the specific title requested.",
         "followups": [
-          "What machine unlearning concepts are available?",
-          "What is ERASURE framework about?",
-          "How do fairness implications relate?"
+          "What are the related video generation approaches?",
+          "How does WorldDraft help video models?",
+          "Can you summarize Lyris's framework?"
         ],
         "sources": [
           {
-            "title": "UnUnlearning: Unlearning is not sufficient for content regulation in advanced generative AI",
-            "url": "https://doi.org/10.48550/arxiv.2407.00106",
-            "source": "openalex",
-            "snippet": "Exact unlearning was first introduced as a privacy mechanism that allowed a user to retract their data from machine learning models on request. Shortly after, inexact schemes were proposed to mitigate the impractical costs associated with exact unlearning. More recently unlearnin",
-            "published": "2024",
-            "authors": [
-              "Ilia Shumailov",
-              "Jamie Hayes",
-              "Eleni Triantafillou",
-              "Guillermo Ortiz-Jiménez",
-              "Nicolas Papernot",
-              "Matthew Jagielski"
-            ],
-            "extra": {
-              "cited_by": 88,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "75740e2ffde0",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "UnUnlearning: Unlearning is not sufficient for content regulation in advanced generative AI",
-            "url": "https://arxiv.org/abs/2407.00106v1",
+            "title": "WorldDraft: If Code Builds the World, Can Video Models Just Render It?",
+            "url": "https://arxiv.org/abs/2611.16217v2",
             "source": "arxiv",
-            "snippet": "Exact unlearning was first introduced as a privacy mechanism that allowed a user to retract their data from machine learning models on request. Shortly after, inexact schemes were proposed to mitigate the impractical costs associated with exact unlearning. More recently unlearnin",
-            "published": "2024-06-27",
+            "snippet": "Multimodal coding agents decouple 4D world construction from visual generation, repurposing video models from world generators toward generative renderers. This division of labor raises a fundamental question: if code builds the world, can video models just render it? A reliable ",
+            "published": "2026-11-12",
             "authors": [
-              "Ilia Shumailov",
-              "Jamie Hayes",
-              "Eleni Triantafillou",
-              "Guillermo Ortiz-Jimenez",
-              "Nicolas Papernot",
-              "Matthew Jagielski"
+              "Zhiyu Hou",
+              "Wen-Jie Shu",
+              "Harold Haodong Chen",
+              "Weilin Ruan",
+              "Chenfei Liao",
+              "Liuzhou Zhang"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "fcd56b2a9e7e",
+            "id": "9e22333b4189",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory",
+            "url": "https://arxiv.org/abs/2611.31239v2",
+            "source": "arxiv",
+            "snippet": "Exploring a scene from as little as a single photo requires generating a long, camera-controlled walkthrough that extends far beyond what was captured, yet remains consistent upon return. Memory-based video generation methods preserve what they have already seen, but have no anch",
+            "published": "2026-11-23",
+            "authors": [
+              "Chen Wang",
+              "Jiahui Huang",
+              "Riccardo de Lutio",
+              "Alex Trevithick",
+              "Bryan Chu",
+              "Jiawei Ren"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "9ba32a1c0bb0",
             "domain": "arxiv.org",
             "n": 2
           },
           {
-            "title": "How to Make Reproducible Research in Machine Unlearning with ERASURE",
-            "url": "https://doi.org/10.24963/ijcai.2025/1255",
-            "source": "openalex",
-            "snippet": "Machine unlearning, the process of removing specific data influences from Machine Learning models, is critical for complying with regulations like the GDPR's right to be forgotten and addressing copyright disputes in large models. Despite its rising importance, the field still la",
-            "published": "2025",
-            "authors": [
-              "Andrea D’Angelo",
-              "Claudio Savelli",
-              "Gabriele Tagliente",
-              "Flavio Giobergia",
-              "Elena Baralis",
-              "Giovanni Stilo"
-            ],
-            "extra": {
-              "cited_by": 7,
-              "venue": "International Joint Conference on Artificial Intelligence",
-              "license": "CC0 metadata"
-            },
-            "id": "0922b64e32c3",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "To Be Forgotten or To Be Fair: Unveiling Fairness Implications of Machine Unlearning Methods",
-            "url": "https://arxiv.org/abs/2302.03350v2",
+            "title": "Goodbye Drift: Anchored Tree Sampling for Long-Horizon Video-to-Video Generation",
+            "url": "https://arxiv.org/abs/2605.20476v1",
             "source": "arxiv",
-            "snippet": "The right to be forgotten (RTBF) is motivated by the desire of people not to be perpetually disadvantaged by their past deeds. For this, data deletion needs to be deep and permanent, and should be removed from machine learning models. Researchers have proposed machine unlearning ",
-            "published": "2023-02-07",
+            "snippet": "Long-horizon video generation suffers from two intertwined issues. First, there is drift, where video quality degrades over time. Second, there are continuity issues which manifest as object permanence issues, or improperly rendering transient content (e.g., an object that appear",
+            "published": "2026-05-19",
             "authors": [
-              "Dawen Zhang",
-              "Shidong Pan",
-              "Thong Hoang",
-              "Zhenchang Xing",
-              "Mark Staples",
-              "Xiwei Xu"
+              "Matthew Bendel",
+              "Stephen W. Bailey",
+              "Mithilesh Vaidya",
+              "Sumukh Badam",
+              "Xingzhe He"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "98436715bcac",
+            "id": "5b4fa01cc19d",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "SCENARIO: Physically Controllable Video Generation with Physical Scene Guidance",
+            "url": "https://arxiv.org/abs/2611.39719v1",
+            "source": "arxiv",
+            "snippet": "Physically controllable video generation requires precise control over the motion and physical interactions of objects. Most existing methods are conditioned on motion and geometry and constrain only where objects move. Even though other methods add physical parameters for more p",
+            "published": "2026-11-29",
+            "authors": [
+              "Conghan Yue",
+              "Yuanjie Chen",
+              "Songlin Fan",
+              "Yue Han",
+              "WeiYao Zhang",
+              "Chenchi Luo"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "2ad92ed8c23a",
             "domain": "arxiv.org",
             "n": 4
           },
           {
-            "title": "To be forgotten or to be fair: unveiling fairness implications of machine unlearning methods",
-            "url": "https://doi.org/10.1007/s43681-023-00398-y",
-            "source": "openalex",
-            "snippet": "The right to be forgotten (RTBF) allows individuals to request the removal of personal information from online platforms. Researchers have proposed machine unlearning algorithms as a solution for erasing specific data from trained models to support RTBF. However, these methods mo",
-            "published": "2024",
+            "title": "AGILE: Hand-Object Interaction Reconstruction from Video via Agentic Generation",
+            "url": "https://arxiv.org/abs/2602.04672v4",
+            "source": "arxiv",
+            "snippet": "Reconstructing dynamic hand-object interactions from monocular videos is critical for dexterous manipulation data collection and creating realistic digital twins for robotics and VR. However, current methods face two prohibitive barriers: (1) reliance on neural rendering often yi",
+            "published": "2026-02-04",
             "authors": [
-              "Dawen Zhang",
-              "Shidong Pan",
-              "Thong Hoang",
-              "Zhenchang Xing",
-              "Mark Staples",
-              "Xiwei Xu"
+              "Jin-Chuan Shi",
+              "Binhong Ye",
+              "Tao Liu",
+              "Junzhe He",
+              "Yangjinhui Xu",
+              "Xiaoyang Liu"
             ],
             "extra": {
-              "cited_by": 48,
-              "venue": "AI and Ethics",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "46b51a14120f",
-            "domain": "doi.org",
+            "id": "943a81ff8e5b",
+            "domain": "arxiv.org",
             "n": 5
           },
           {
-            "title": "Machine Unlearning in Generative AI: A Survey",
-            "url": "https://doi.org/10.48550/arxiv.2407.20516",
-            "source": "openalex",
-            "snippet": "Generative AI technologies have been deployed in many places, such as (multimodal) large language models and vision generative models. Their remarkable performance should be attributed to massive training data and emergent reasoning abilities. However, the models would memorize a",
-            "published": "2024",
+            "title": "OmniTryOn: Video Try-On Anything at Once!",
+            "url": "https://arxiv.org/abs/2606.08514v2",
+            "source": "arxiv",
+            "snippet": "Although video virtual try-on (VVT) has achieved significant progress, existing methods still exhibit two fundamental limitations: first, they are restricted to single-garment transfer, rendering simultaneous multi-object try-on highly impractical; second, their heavy reliance on",
+            "published": "2026-06-07",
             "authors": [
-              "Zheyuan Liu",
-              "Guangyao Dou",
-              "Zhaoxuan Tan",
-              "Yijun Tian",
-              "Meng Jiang"
+              "Changliang Xia",
+              "Chengyou Jia",
+              "Minnan Luo",
+              "Zhuohang Dang",
+              "Xin Shen",
+              "Bowen Ping"
             ],
             "extra": {
-              "cited_by": 96,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "66f7e770c64f",
-            "domain": "doi.org",
+            "id": "e81047037c67",
+            "domain": "arxiv.org",
             "n": 6
           },
           {
-            "title": "Machine Unlearning",
-            "url": "https://doi.org/10.1109/sp40001.2021.00019",
+            "title": "Benchmarking Unsupervised Object Representations for Video Sequences",
+            "url": "https://doi.org/10.48550/arxiv.2006.07034",
             "source": "openalex",
-            "snippet": "Once users have shared their data online, it is generally difficult for them to revoke access and ask for the data to be deleted. Machine learning (ML) exacerbates this problem because any model trained with said data may have memorized it, putting users at risk of a successful p",
-            "published": "2021",
+            "snippet": "Perceiving the world in terms of objects and tracking them through time is a crucial prerequisite for reasoning and scene understanding. Recently, several methods have been proposed for unsupervised learning of object-centric representations. However, since these models were eval",
+            "published": "2020",
             "authors": [
-              "Lucas Bourtoule",
-              "Varun Chandrasekaran",
-              "Christopher A. Choquette-Choo",
-              "Hengrui Jia",
-              "Adelin Travers",
-              "Baiwu Zhang"
+              "Marissa A. Weis",
+              "Kashyap Chitta",
+              "Yash Sharma",
+              "Wieland Brendel",
+              "Matthias Bethge",
+              "Andreas Geiger"
             ],
             "extra": {
-              "cited_by": 2258,
-              "venue": "IEEE Symposium on Security and Privacy (S&P)",
+              "cited_by": 58,
+              "venue": "Journal of Machine Learning Research",
               "license": "CC0 metadata"
             },
-            "id": "ac5488ad9f68",
+            "id": "8cbd25bcb2a0",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Machine Unlearning: An Overview of the Paradigm Shift in the Evolution of AI",
-            "url": "https://doi.org/10.1109/lt60077.2024.10469232",
+            "title": "Self-supervised Object-Centric Learning for Videos",
+            "url": "https://doi.org/10.52202/075280-1424",
             "source": "openalex",
-            "snippet": "The rapid advancements in artificial intelligence (AI) have primarily focused on the process of learning from data to acquire knowledge for smart systems. However, the concept of machine unlearning has emerged as a transformative paradigm shift in the field of AI, due to the amou",
-            "published": "2024",
+            "snippet": "Unsupervised multi-object segmentation has shown impressive results on images by utilizing powerful semantics learned from self-supervised pretraining. An additional modality such as depth or motion is often used to facilitate the segmentation in video sequences. However, the per",
+            "published": "2023",
             "authors": [
-              "Layan Jaman",
-              "Reem Alsharabi",
-              "Passent Elkafrawy"
+              "Görkay Aydemir",
+              "Weidi Xie",
+              "Fatma Güney"
             ],
             "extra": {
-              "cited_by": 14,
-              "venue": "Learning and Technology Conference (L&T)",
+              "cited_by": 79,
+              "venue": "neural information processing systems",
               "license": "CC0 metadata"
             },
-            "id": "cc1595fdb26c",
+            "id": "45910f0cf4ec",
             "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4195851320000088,
-          "search": 0.41517548399997395,
-          "rank": 2.7396012149999933,
+          "plan": 0.3920307499999751,
+          "search": 0.3156237560000079,
+          "rank": 3.7318259110000156,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.574427073000038,
-          "total": 4.850595505000001
+          "retrieve": 4.4395519320000005,
+          "total": 11.721812525000018
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "sentences": 11,
+        "citation_coverage": 0.8181818181818182,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "paper",
-      "topic": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
-      "upvotes": 13,
-      "context": "Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy g",
-      "link": "https://huggingface.co/papers/2612.14607",
-      "question": "What does the new AI research paper \"SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation\" propose, and why does it matter?",
+      "topic": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "upvotes": 26,
+      "context": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representa",
+      "link": "https://huggingface.co/papers/2612.17172",
+      "question": "What does the new AI research paper \"PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 13 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 26 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "SpatialRT AI research paper proposal",
-          "SpatialRT photorealistic embodied simulation acceleration"
+          "PyRUA-Coder 1.0 research paper proposal",
+          "PyRUA-Coder 1.0 real-time robot agent"
         ],
-        "answer": "SpatialRT proposes a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors [1][2]. It compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers by metric depth with dynamic robots, objects, and peer agents stepped by any physics backend [1][2]. This matters because existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall where opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters [1][2].\n\nSpatialRT unlocks 65,535 concurrent worlds (64x over workstation peaks) at 1.01M FPS, achieving 208x-2,466x acceleration over complex-scene simulators across datacenter and desktop GPUs [1][2]. Across multi-GPU clusters, it delivers 342x-1,427x photorealistic simulation acceleration (378x on 48 GPUs; 397.7x on 1.1B OpenFlyV2 VLA rollouts), speeds up online RL and interactive imitation by 41.3x-140.9x, and enables co-resident 6B world-action model post-training on headless 80 GiB GPUs with zero-shot transfer to live Unreal Engine 5.8.2 [1][2].",
+        "answer": "PyRUA-Coder 1.0 proposes a 27B open robot-use agent trained exclusively in simulation via Residual Context Distillation and reinforcement learning, achieving real-time inference (~1 s per turn) and 18-45x lower token consumption than equally sized reasoning agents [1]. It matters because it demonstrates that effective open-world robot use requires not more explicit reasoning, but a more expressive action representation complemented by task-relevant residual context, enabling zero-shot transfer to unseen physical dual-arm robots [1].",
         "followups": [
-          "How does the CUDA engine work?",
-          "What is SpatialWorld like?",
-          "What are the performance gains?"
+          "What is Residual Context Distillation?",
+          "How does it achieve real-time inference?",
+          "What are the zero-shot transfer capabilities?"
         ],
         "sources": [
           {
-            "title": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
-            "url": "https://arxiv.org/abs/2612.14607",
+            "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+            "url": "https://arxiv.org/abs/2612.17172v1",
+            "source": "arxiv",
+            "snippet": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based ac",
+            "published": "2026-12-10",
+            "authors": [
+              "Ruiyang Si",
+              "Guodong Lv",
+              "Jiayu Huang",
+              "Haoqing Wang",
+              "Xiaoyi Zhang",
+              "Kewei Zhang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "44f2f684a7cc",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "PyRUA-DataFarm: LLM Agent as a Cost-Efficient Teleoperator for Real-Ready Robot Data",
+            "url": "https://doi.org/10.48550/arxiv.2611.05320",
             "source": "openalex",
-            "snippet": "Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall: openi",
+            "snippet": "Teleoperation remains the default way to collect robot demonstrations, but every episode costs robot and operator time, and every new task starts from scratch. We ask whether a coding agent can take over the teleoperator's job. In our DataFarm, the agent receives a data request a",
             "published": "2026",
             "authors": [
-              "Xukun Qin",
-              "Pingrui Zhang",
-              "Haotian Wang",
-              "Xianqiang Gao",
-              "Zhongrui You",
-              "Junli Liu"
+              "Kewei Zhang",
+              "Juncheng Ma",
+              "Guodong Lv",
+              "Duomin Wang",
+              "Feixiang Ruan",
+              "Ruiyang Si"
+            ],
+            "extra": {
+              "cited_by": 6,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "d3550b177eb8",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2610.12369",
+            "source": "openalex",
+            "snippet": "Most robot policies keep a model in the control loop: a VLA maps observations to actions, and an Agent Harness, such as Agent-as-Policy or Harness VLA queries a VLM for decision making at run time. We propose a different view: the embodied world is an Embodied Turing Machine, who",
+            "published": "2026",
+            "authors": [
+              "Kairui Hu",
+              "Siyuan Hu",
+              "Fangzhou Hong",
+              "Zhaoxi Chen",
+              "Ziwei Liu"
+            ],
+            "extra": {
+              "cited_by": 30,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "536fb41b3a03",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering",
+            "url": "https://doi.org/10.48550/arxiv.2611.34671",
+            "source": "openalex",
+            "snippet": "Scaling robot learning requires demonstrations that combine realistic visual observations with reliable action supervision. Simulation-based synthesis faces a substantial visual gap relative to real environments, while video-only generation struggles to maintain physically consis",
+            "published": "2026",
+            "authors": [
+              "Ruixiang Wang",
+              "Xinyue Yao",
+              "Xuanning Zhou",
+              "Yueci Deng",
+              "Yongyi Su",
+              "Kui Jia"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "b7bbf7e37329",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies",
+            "url": "https://doi.org/10.48550/arxiv.2612.07080",
+            "source": "openalex",
+            "snippet": "The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step. We spend it at development time instead: coding agents write the robot controllers, and we scale per-task effort by forking parallel agent sessions. Under",
+            "published": "2026",
+            "authors": [
+              "Zheng Sun",
+              "Ge Wang",
+              "Mingkai Jia",
+              "Ziyue Zhu",
+              "Rui Zhang",
+              "Qiang He"
             ],
             "extra": {
               "cited_by": 0,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "6a85524738dc",
-            "domain": "arxiv.org",
-            "n": 1
+            "id": "12e9eb0c9299",
+            "domain": "doi.org",
+            "n": 5
           },
           {
-            "title": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
-            "url": "https://arxiv.org/abs/2612.14607v1",
-            "source": "arxiv",
-            "snippet": "Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall: openi",
-            "published": "2026-12-09",
+            "title": "Agentic Robotics: A Functional Perspective",
+            "url": "https://doi.org/10.48550/arxiv.2611.39572",
+            "source": "openalex",
+            "snippet": "Agentic robotics studies how robots autonomously select and coordinate available capabilities to achieve goals, using interaction feedback to revise their behavior. Recent foundation models offer new ways to interpret goals, plan actions, and assess outcomes, but translating thes",
+            "published": "2026",
             "authors": [
-              "Xukun Qin",
-              "Pingrui Zhang",
-              "Haotian Wang",
-              "Xianqiang Gao",
-              "Zhongrui You",
-              "Junli Liu"
+              "Shaoli Hu",
+              "Kaichen Zhou",
+              "Xuan Qi",
+              "Yuhong Zhao",
+              "Yue Ma",
+              "Feng Chen"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "000f25a8b672",
-            "domain": "arxiv.org",
-            "n": 2
+            "id": "456add52268e",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Structuring Robotic Harnesses Through Adversarial and Collaborative Play",
+            "url": "https://doi.org/10.48550/arxiv.2611.37676",
+            "source": "openalex",
+            "snippet": "Robotic harnesses let foundation models solve physical tasks through generated code policies. However, these policies still struggle to remain robust to variations in objects and their locations, camera views, or backgrounds, and to generalize across tasks. In this paper, we argu",
+            "published": "2026",
+            "authors": [
+              "Hanjun Yoo",
+              "Kelvin Li",
+              "Kian Hosseinkhani",
+              "Kaito Suzuki",
+              "Yea Seol Lee",
+              "Ke Li"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "57412b692c39",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "ToaSt: Touch as a State for Agentic Robot Manipulation",
+            "url": "https://doi.org/10.48550/arxiv.2612.10533",
+            "source": "openalex",
+            "snippet": "Frontier vision-language models (VLMs) such as GPT-6 Astra have recently emerged as capable robotic agents, but it remains unclear how best to provide them with tactile sensing, which is essential for contact-rich manipulation. While recent work shows that providing raw tactile i",
+            "published": "2026",
+            "authors": [
+              "Jaewon Youm",
+              "Jimin Lee",
+              "Jinwoo Shin"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "c9ca7d3f93ce",
+            "domain": "doi.org",
+            "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3859104329999923,
-          "search": 0.3459824610000055,
-          "rank": 4.917772022999998,
+          "plan": 0.5257051190000084,
+          "search": 0.5910856200000012,
+          "rank": 0.6867386969999814,
           "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 5.649682048999978,
-          "total": 8.830712241000015
+          "rerank": 0.0,
+          "retrieve": 1.8035753230000182,
+          "total": 3.0551202960000126
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 2,
         "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Worst Car Rental Ever",
+      "points": 608,
+      "comments": 351,
+      "link": "http://blog.rongarret.info/2026/12/worst-car-rental-ever.html",
+      "discussion": "https://news.ycombinator.com/item?id=50843242",
+      "question": "Worst Car Rental Ever — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "▲ 608 points on Hacker News · 351 comments",
+      "result": {
+        "question": "Worst Car Rental Ever — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "worst car rental experience",
+          "why car rental matters"
+        ],
+        "answer": "\"Worst Car Rental Ever\" is not a standard industry term, but it likely refers to catastrophic operational failures or customer service disasters in the car rental sector. Based on the provided search results, several critical issues affecting the car rental business can be identified:\n\n- **Environmental and capacity pricing concerns** [4]: Environmental concerns impact the capacity-pricing problem in car rental businesses, suggesting that sustainability pressures affect pricing and operational decisions.\n\n- **Revenue management challenges** [8]: Car rental networks face complex revenue management problems involving varying rental lengths, inventory mobility, and intertemporal/spatial demand correlations. The research proposes Lagrangian relaxation approaches to optimize bid prices across locations and time periods [8].\n\n- **Fleet and revenue management optimization** [3]: Academic research tackles fleet and revenue management under uncertainty, with contributions that could benefit emerging transportation systems like car sharing.\n\n- **Digital platform challenges** [7]: Even modern digital platforms like RentCarKG in Kyrgyzstan face issues with informal booking channels leading to miscommunication, inefficiency, and fraud.\n\n- **Specification gaps** [2]: The EU-Rent case study highlights how even well-known car rental models lack complete specification and in-depth analysis.\n\nThe car rental industry matters because it intersects with transportation policy, environmental goals, revenue optimization, and digital transformation. Failures in this sector can affect mobility, emissions targets, and customer trust. The \"worst\" scenarios likely involve combinations of poor fleet management, inadequate pricing strategies, environmental non-compliance, and digital infrastructure gaps that together create disastrous customer experiences and business outcomes.",
+        "followups": [
+          "What specific failures are mentioned?",
+          "How does sustainability affect pricing?",
+          "What are the optimization approaches?"
+        ],
+        "sources": [
+          {
+            "title": "Car Rental 2.0: Car club innovations and why they matter",
+            "url": "https://trid.trb.org/view.aspx?id=1225137",
+            "source": "openalex",
+            "snippet": "This document focuses on car clubs or car sharing, specifically, traditional, one-way, and peer-to-peer (P2P). Examples of car sharing from around the world are provided with a focus on car clubs in the United Kingdom. The author explores car clubs effects on: the environment and",
+            "published": "2012",
+            "authors": [
+              "Scott Le Vine"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "63f9dedd6f4f",
+            "domain": "trid.trb.org",
+            "n": 1
+          },
+          {
+            "title": "EU-Rent car rentals specification",
+            "url": "http://hdl.handle.net/2117/97816",
+            "source": "openalex",
+            "snippet": "EU-Rent is a widely known case study being promoted as a basis for demonstration of product capabilities. However, no in-depth case analysis neither specification has been developed. Therefore, it was considered interesting, useful and even necessary to develop a complete study o",
+            "published": "2003",
+            "authors": [
+              "Leonor Frias",
+              "Anna Queralt",
+              "Antoni Olivé Ramon"
+            ],
+            "extra": {
+              "cited_by": 15,
+              "venue": "UPCommons institutional repository (Universitat Politècnica de Catalunya)",
+              "license": "CC0 metadata"
+            },
+            "id": "5c1141ecb0fb",
+            "domain": "hdl.handle.net",
+            "n": 2
+          },
+          {
+            "title": "Fleet and revenue management in car rental: quantitative approaches for optimization under uncertainty",
+            "url": "https://doi.org/10.34626/dpvj-hc49",
+            "source": "openalex",
+            "snippet": "Car rental is a relevant and growing business. Tourism, for example, is a sector whose boom has positively impacted this industry in the past years. Heavily relying on operational efficiency, namely to maximize fleet occupation, car rental companies are still in need of better de",
+            "published": "2018",
+            "authors": [
+              "Oliveira, Maria Beatriz Brito"
+            ],
+            "extra": {
+              "cited_by": 6,
+              "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+              "license": "CC0 metadata"
+            },
+            "id": "84c1befe8d56",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Impact of environmental concerns on the capacity-pricing problem in the car rental business",
+            "url": "https://doi.org/10.1016/j.jclepro.2021.129044",
+            "source": "openalex",
+            "snippet": "Impact of environmental concerns on the capacity-pricing problem in the car rental business",
+            "published": "2021",
+            "authors": [
+              "Fábio Queirós",
+              "Beatriz Brito Oliveira"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "Journal of Cleaner Production",
+              "license": "CC0 metadata"
+            },
+            "id": "01e6eb8fb4dd",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "List of automobiles notable for negative reception",
+            "url": "https://en.wikipedia.org/wiki/List_of_automobiles_notable_for_negative_reception",
+            "source": "wikipedia",
+            "snippet": "Some models of automobiles receive high praise or negative reviews in the media and trade magazines. Reviews are both subjective and performance-based, though there are no objective, quantifiable standards. Automobiles notable for negative reception received consistently poor rev",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-29T03:49:59Z",
+              "wikidata": "Q25036616"
+            },
+            "id": "b3191111993e",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "A co-evolutionary matheuristic for the car rental capacity-pricing stochastic problem",
+            "url": "https://doi.org/10.1016/j.ejor.2019.01.015",
+            "source": "openalex",
+            "snippet": "A co-evolutionary matheuristic for the car rental capacity-pricing stochastic problem",
+            "published": "2019",
+            "authors": [
+              "Beatriz Brito Oliveira",
+              "Maria Antónia Carravilla",
+              "José Fernando Oliveira",
+              "Alysson Machado Costa"
+            ],
+            "extra": {
+              "cited_by": 34,
+              "venue": "European Journal of Operational Research",
+              "license": "CC0 metadata"
+            },
+            "id": "a4c082364b42",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "RentCarKG: A Car Rental Service Platform for Kyrgyzstan",
+            "url": "https://doi.org/10.20944/preprints202505.1428.v1",
+            "source": "openalex",
+            "snippet": "This research evaluates the effectiveness of RentCarKG, a localized digital platform developed to address challenges in car rental services in Kyrgyzstan. Informal booking channels dominate the market, often leading to miscommunication, inefficiency, and fraud. RentCarKG introduc",
+            "published": "2025",
+            "authors": [
+              "Aziret Ramankulov",
+              "Ruslan Isaev"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Preprints.org",
+              "license": "CC0 metadata"
+            },
+            "id": "abbd595ecb96",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Bid price controls for car rental network revenue management",
+            "url": "https://doi.org/10.1111/poms.13836",
+            "source": "openalex",
+            "snippet": "We consider a car rental network revenue management (RM) problem, accounting for the key operational characteristics of car rental services such as the varying length of rentals and mobility of inventories, which imply the intertemporal and spatial correlations of rental demands ",
+            "published": "2023",
+            "authors": [
+              "Dong Li",
+              "Zhan Pang",
+              "Lixian Qian"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "Production and Operations Management",
+              "license": "CC0 metadata"
+            },
+            "id": "5892cc844fc6",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3825100809999924,
+          "search": 0.39445123599998055,
+          "rank": 2.7629604270000243,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.540004425999996,
+          "total": 6.831065327000005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 11,
+        "citation_coverage": 0.5454545454545454,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -735,7 +1090,7 @@
       "kind": "github",
       "topic": "HKUDS/Game-Anything",
       "context": "Game-Anything: Play Games. Learn Anything",
-      "stars": 5829,
+      "stars": 5899,
       "language": "JavaScript",
       "created": "2026-12-06",
       "link": "https://github.com/HKUDS/Game-Anything",
@@ -743,7 +1098,7 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 5,829 GitHub stars since 2026-12-06 · JavaScript",
+      "signal": "★ 5,899 GitHub stars since 2026-12-06 · JavaScript",
       "result": {
         "question": "What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?",
         "focus": "all",
@@ -754,9 +1109,9 @@
         ],
         "answer": "Game-Anything (Game-Anything: Play Games. Learn Anything) is not mentioned in the provided search results. The available sources discuss coding games, open-source game development tools, AI in video games, and educational benefits of gaming, but do not reference this specific project [7].",
         "followups": [
-          "Where can I find more info?",
-          "What related projects exist?",
-          "What are its goals?"
+          "What open-source game projects exist?",
+          "Where can I find game dev tools?",
+          "What are educational gaming benefits?"
         ],
         "sources": [
           {
@@ -908,13 +1263,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.44083611600001404,
-          "search": 0.6419089579999877,
-          "rank": 3.3278941149999923,
+          "plan": 1.2401600640000083,
+          "search": 0.37071994299998323,
+          "rank": 3.3192765900000154,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.410728647000013,
-          "total": 5.490148499000014
+          "retrieve": 4.9302404999999965,
+          "total": 5.900451422999993
         },
         "nvidia": true,
         "llm_error": ""
@@ -945,11 +1300,11 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][3]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. The game is set in the fictional US state of Leonida, based on Florida, and features Miami-inspired Vice City [1]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple inspired by Bonnie and Clyde, as they uncover a statewide conspiracy and flee police persecution [1][4]. Lucia is the first non-optional playable female protagonist in the series [4]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026 [2]. The series was created by Scottish programmers David Jones and Mike Dailly at DMA Design, now Rockstar North [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide criminal conspiracy [1]. The game features an open world including Leonida and a Miami-inspired Vice City, and its development began in 2014 after GTA V, with principal production starting after Red Dead Redemption 2 in 2018 [1]. Lucia is the first non-optional playable female protagonist in the series, designed as an independent, stoic character mirroring Niko Bellic and Arthur Morgan, and was nominated for Best Performance at The Game Awards 2026 [4][6]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix on August 27, 2026, garnering 87 countries topping the English language trailer chart [2]. The series was created by Scottish programmers David Jones and Mike Dailly at DMA Design, now Rockstar North, and is primarily developed by Rockstar North and published by Rockstar Games [3].",
         "followups": [
-          "When is it expected to release?",
-          "Where can I find more details?",
-          "Who are the protagonists again?"
+          "When is GTA VI releasing?",
+          "Where is Leonida located?",
+          "Who are the protagonists?"
         ],
         "sources": [
           {
@@ -962,7 +1317,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-11T01:42:31Z",
+              "edited": "2026-12-11T04:23:47Z",
               "wikidata": "Q23648408"
             },
             "id": "e02dca2e6f61",
@@ -996,7 +1351,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T04:08:23Z",
+              "edited": "2026-12-11T02:05:15Z",
               "wikidata": "Q132730"
             },
             "id": "d56b41b53500",
@@ -1013,7 +1368,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-11T00:50:23Z",
+              "edited": "2026-12-11T03:27:11Z",
               "wikidata": "Q119133151"
             },
             "id": "c18959d481d1",
@@ -1091,13 +1446,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.37368089099999224,
-          "search": 0.3123946700000033,
-          "rank": 5.286283983999965,
+          "plan": 0.3252814429999944,
+          "search": 0.28505219100000545,
+          "rank": 6.648435338999974,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.972428684000022,
-          "total": 8.38029517000001
+          "retrieve": 7.2588074710000114,
+          "total": 10.016721788000012
         },
         "nvidia": true,
         "llm_error": ""
@@ -1110,210 +1465,10 @@
       }
     },
     {
-      "kind": "hackernews",
-      "topic": "GitHub Sponsors took a $1k fee on a $1k donation",
-      "points": 2905,
-      "comments": 802,
-      "link": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
-      "discussion": "https://news.ycombinator.com/item?id=50837118",
-      "question": "GitHub Sponsors took a $1k fee on a $1k donation — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "bigtech",
-      "category_by": "nvidia",
-      "signal": "▲ 2,905 points on Hacker News · 802 comments",
-      "result": {
-        "question": "GitHub Sponsors took a $1k fee on a $1k donation — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "GitHub Sponsors $1k fee on $1k donation",
-          "GitHub Sponsors fee structure"
-        ],
-        "answer": "GitHub Sponsors took a $1k fee on a $1k donation [1]. This refers to a bug or policy issue where the entire $1,000 donation was consumed by platform fees, leaving $0 for the intended recipient. The incident gained attention on Hacker News [1], where the story accumulated 2,905 points and 802 comments, indicating significant community concern.\n\nThis matters because it exposes a fundamental friction in GitHub's sponsorship model [3]. While the platform was designed to enable direct developer-to-developer funding [3], the fee structure can inadvertently strip away the full donation amount [1]. Research on the GitHub Sponsors program suggests that monetary incentives can have complex effects on open source contribution: developers who opted into the program increased their output, but actual receipt of sponsorship had a long-lasting negative effect on innovation, potentially crowding out intrinsic motivation [2]. The platform's design, including its fee structure, thus plays a critical role in shaping developer behavior and the sustainability of open-source ecosystems [3][7].",
-        "followups": [
-          "How was this fee issue resolved?",
-          "Are there other fee concerns?",
-          "What are better funding options?"
-        ],
-        "sources": [
-          {
-            "title": "GitHub Sponsors took a $1k fee on a $1k donation",
-            "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
-            "source": "hackernews",
-            "snippet": "GitHub Sponsors took a $1k fee on a $1k donation",
-            "published": "2026-12-10",
-            "authors": [
-              "hyperknot"
-            ],
-            "extra": {
-              "points": 2905,
-              "comments": 802,
-              "discussion": "https://news.ycombinator.com/item?id=50837118"
-            },
-            "id": "224e4945f456",
-            "domain": "hyperknot.com",
-            "n": 1
-          },
-          {
-            "title": "Incentivizing Innovation in Open Source: Evidence from the GitHub Sponsors Program",
-            "url": "https://doi.org/10.3386/w31668",
-            "source": "openalex",
-            "snippet": "Open source is key to innovation, but we know little about how to incentivize it. In this paper, we examine the impact of a program providing monetary incentives to motivate innovators to contribute to open source. The Sponsors program was introduced by GitHub in May 2019 and ena",
-            "published": "2023",
-            "authors": [
-              "Annamaria Conti",
-              "Vansh Gupta",
-              "Jorge Guzmán",
-              "Maria P. Roche"
-            ],
-            "extra": {
-              "cited_by": 13,
-              "venue": "National Bureau of Economic Research",
-              "license": "CC0 metadata"
-            },
-            "id": "e35c923cdf35",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Mapping GitHub Sponsorships: A Longitudinal Observatory for Open-Source Sustainability",
-            "url": "https://doi.org/10.1145/3803437.3806425",
-            "source": "openalex",
-            "snippet": "Financial sustainability is vital for open-source software, yet systematic research on funding remains limited. GitHub Sponsors, launched in 2019 as a direct developer-to-developer funding model, lacks bulk API access, hindering large-scale studies. This paper introduces a live, ",
-            "published": "2026",
-            "authors": [
-              "Rylan Hiltz",
-              "Taher A. Ghaleb"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)",
-              "license": "CC0 metadata"
-            },
-            "id": "22e4a9b47c63",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "GitHub",
-            "url": "https://en.wikipedia.org/wiki/GitHub",
-            "source": "wikipedia",
-            "snippet": "GitHub ( ) is a proprietary developer platform that allows developers to create, store, manage, and share their code. It uses Git to provide distributed version control, and GitHub itself provides access control, bug tracking, software feature requests, task management, continuou",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-08T12:53:27Z",
-              "wikidata": "Q364"
-            },
-            "id": "193591360be1",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "The platformisation of software development: Connective coding and platform vernaculars on GitHub",
-            "url": "https://doi.org/10.1177/13548565231205867",
-            "source": "openalex",
-            "snippet": "This article contributes to recent scholarship on platform, software and media studies by critically engaging with the ‘social coding’ platform GitHub, one of the most prominent actors in the online proprietary and F/OSS (free and/or open-source software) code hosting space. It e",
-            "published": "2023",
-            "authors": [
-              "Liliana Bounegru"
-            ],
-            "extra": {
-              "cited_by": 12,
-              "venue": "Convergence The International Journal of Research into New Media Technologies",
-              "license": "CC0 metadata"
-            },
-            "id": "4071621db42e",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Decentralized GitHub Management: Blockchain Solution",
-            "url": "https://doi.org/10.1007/978-3-032-06198-0_27",
-            "source": "openalex",
-            "snippet": "Decentralized GitHub Management: Blockchain Solution",
-            "published": "2025",
-            "authors": [
-              "Ranjith Kumar Ramakrishnan",
-              "Jai Jaswant Lekkala"
-            ],
-            "extra": {
-              "cited_by": 4,
-              "venue": "Communications in computer and information science",
-              "license": "CC0 metadata"
-            },
-            "id": "e85bb3559aa2",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Co-producing industrial public goods on GitHub: Selective firm cooperation, volunteer-employee labour and participation inequality",
-            "url": "https://doi.org/10.1177/14614448221090474",
-            "source": "openalex",
-            "snippet": "The global economy’s digital infrastructure is based on free and open source software. To analyse how firms indirectly collaborate via employee contributions to developer-run projects, we propose a formal definition of ‘industrial public goods’ – inter-firm cooperation, volunteer",
-            "published": "2022",
-            "authors": [
-              "Mathieu O’Neil",
-              "Laure Muselli",
-              "Xiaolan Cai",
-              "Stefano Zacchiroli"
-            ],
-            "extra": {
-              "cited_by": 17,
-              "venue": "New Media & Society",
-              "license": "CC0 metadata"
-            },
-            "id": "bcc423ddcd31",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "History of free and open-source software",
-            "url": "https://en.wikipedia.org/wiki/History_of_free_and_open-source_software",
-            "source": "wikipedia",
-            "snippet": "The history of free and open-source software begins at the advent of computer software in the early half of the 20th century. In the 1950s and 1960s, computer operating software and compilers were delivered as a part of hardware purchases without separate fees. At the time, sourc",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-17T03:04:09Z",
-              "wikidata": "Q471439"
-            },
-            "id": "20cc58ca87a8",
-            "domain": "en.wikipedia.org",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "openalex: HTTP 429"
-        ],
-        "timings": {
-          "plan": 0.4596890100000053,
-          "search": 2.2378479489999847,
-          "rank": 8.255836899999991,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 10.95348976599999,
-          "total": 13.66711034299999
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 7,
-        "citation_coverage": 0.8571428571428571,
-        "citation_validity": 1.0,
-        "faithfulness": 0.5
-      }
-    },
-    {
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
-      "stars": 15634,
+      "stars": 15689,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
@@ -1321,45 +1476,22 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "★ 15,634 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 15,689 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "new open-source project larp",
-          "LarpCity larp attention"
+          "Larp open-source project",
+          "LarpCity main repository attention"
         ],
-        "answer": "The new open-source project named **larp** (stylized as LarpCity) is a Common Lisp 3D graphics initiative gaining attention for its ambition to create a Blender/Maya/Houdini-like system oriented toward Common Lisp's strengths [8]. It was announced on Hacker News in August 2022, seeking contributors to develop the project from the ground up.\n\nKey points from the search results:\n- The project is hosted on GitHub at `github.com/kaveh808/kons-9` and is mirrored read-only at `git.larpcity.xyz/larpcity/larp`.\n- It is led by an experienced developer with a background in 3D animation software used in \"Jurassic Park,\" R&D leadership on \"Final Fantasy: The Spirits Within,\" and senior software development on \"The Hobbit\" films [8].\n- The initiative is looking for contributors of all kinds enthusiastic about developing open-source 3D graphics in Common Lisp [8].\n\nThe project is still in early stages, described as a \"proof of concept system\" developed over \"the past few months\" at the time of the announcement [8]. It has not yet reached a stable release, but the involvement of a senior developer with AAA industry experience has generated interest in the community.\n\n```python\n# Minimal Common Lisp 3D graphics example using the larp project structure\n;; This example demonstrates basic setup pattern for larp graphics\n;; Requires larp library to be installed via Quicklisp\n\n(ql:quickload :larp)  ; Load the larp graphics library\n\n;; Initialize a basic 3D scene\n(defparameter *scene* (larp:make-scene))\n\n;; Create a simple 3D object (e.g., a cube)\n(defparameter *cube* (larp:make-cube :size 1.0 :position #(0 0 0)))\n\n;; Set up camera\n(defparameter *camera* (larp:make-camera :position #(0 0 5) :target #(0 0 0)))\n\n;; Render loop\n(loop :while t :do\n      (larp:render *scene* *camera* *cube*)\n      (sleep 0.016)))  ; ~60 FPS\n\n(provide :larp-example)\n```\n\n**Pitfall/Version Caveat:** The `larp` library is a very new open-source project (announced August 2022) with no stable release version documented in the search results. As an early-stage Common Lisp 3D graphics project, it may have limited documentation, breaking changes between development versions, and missing features compared to established engines like Blender or Three.js. Contributors should expect frequent API changes and should check the GitHub repository (`github.com/kaveh808/kons-9`) for the latest compatible version and usage examples.",
+        "answer": "The search results do not contain information about an open-source project named \"larp\" or \"LarpCity.\" The provided snippets discuss live action role-playing games (LARPs) as a cultural and academic topic, covering their history, design, and sociological analysis, but offer no details on software repositories, code, or a project called LarpCity. Therefore, I cannot answer the question based on the given results.",
         "followups": [
-          "Where can I see the code?",
-          "What features does it have?",
-          "How can I contribute to larp?"
+          "Where can I find more info?",
+          "Is LarpCity related to LARPs?",
+          "What is the actual project?"
         ],
         "sources": [
-          {
-            "title": "LARP: Language-Agent Role Play for Open-World Games",
-            "url": "https://doi.org/10.48550/arxiv.2312.17653",
-            "source": "openalex",
-            "snippet": "Language agents have shown impressive problem-solving skills within defined settings and brief timelines. Yet, with the ever-evolving complexities of open-world simulations, there's a pressing need for agents that can flexibly adapt to complex environments and consistently mainta",
-            "published": "2023",
-            "authors": [
-              "Ming Yan",
-              "Ruihao Li",
-              "Hao Zhang",
-              "Hao Wang",
-              "Zhilan Yang",
-              "Ji Yan"
-            ],
-            "extra": {
-              "cited_by": 38,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "89ea2088ed10",
-            "domain": "doi.org",
-            "n": 1
-          },
           {
             "title": "Live action role-playing game",
             "url": "https://en.wikipedia.org/wiki/Live_action_role-playing_game",
@@ -1375,6 +1507,24 @@
             },
             "id": "ed26684afa0e",
             "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "City-Wide Low-Altitude Urban Air Mobility: A Scalable Global Path Planning Approach via Risk-Aware Multi-Scale Cell Decomposition",
+            "url": "https://arxiv.org/abs/2408.02786v5",
+            "source": "arxiv",
+            "snippet": "The realization of Urban Air Mobility (UAM) necessitates scalable global path planning algorithms capable of ensuring safe navigation within complex urban environments. This paper proposes a multi-scale risk-aware cell decomposition method that efficiently partitions city-scale a",
+            "published": "2024-08-05",
+            "authors": [
+              "Josue N. Rivera",
+              "Dengfeng Sun",
+              "Chen Lv"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "4608f3c469cd",
+            "domain": "arxiv.org",
             "n": 2
           },
           {
@@ -1472,42 +1622,43 @@
             "n": 7
           },
           {
-            "title": "New open source Common Lisp 3D graphics project – call for participation",
-            "url": "https://news.ycombinator.com/item?id=32324797",
-            "source": "hackernews",
-            "snippet": "Hello everyone, I'm putting out this feeler to gauge interest in developing a new open source 3D graphics in Common Lisp. Hoping to assemble a team for this. The idea would be to develop a system along the lines of Blender/Maya/Houdini, but oriented towards the strengths of Commo",
-            "published": "2022-08-02",
+            "title": "A God-Tier LARP? QAnon as Conspiracy Fictioning",
+            "url": "https://doi.org/10.1177/20563051231157300",
+            "source": "openalex",
+            "snippet": "The QAnon movement, which gained a lot of traction in recent years, defies categorization: is it a conspiracy theory, a new mythology, a social movement, a religious cult, or an alternate reality game? How did the posts of a (supposedly) anonymous government insider named Q on an",
+            "published": "2023",
             "authors": [
-              "kaveh808"
+              "Daniël de Zeeuw",
+              "Alex Gekker"
             ],
             "extra": {
-              "points": 4,
-              "comments": 5,
-              "discussion": "https://news.ycombinator.com/item?id=32324797"
+              "cited_by": 50,
+              "venue": "Social Media + Society",
+              "license": "CC0 metadata"
             },
-            "id": "ecd2c14ce3c5",
-            "domain": "news.ycombinator.com",
+            "id": "38cb59614416",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.39588708499999825,
-          "search": 0.4080614609999884,
-          "rank": 4.56992329900001,
+          "plan": 0.32640307799999846,
+          "search": 0.5108014029999879,
+          "rank": 2.848795858000017,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.37395599300001,
-          "total": 10.260505510999991
+          "retrieve": 3.686077152999985,
+          "total": 4.955741257999989
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.4,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "sentences": 2,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
       }
     },
     {
@@ -1529,7 +1680,7 @@
           "what is Anna's Archive",
           "Anna's Archive key facts"
         ],
-        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1]. Anna's Archive is one of several popular shadow libraries for books and academic literature, alongside Library Genesis, Sci-Hub, and Z-Library [2].",
+        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1]. Shadow libraries, also referred to as pirate libraries or black open access, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible [2]. Anna's Archive, Library Genesis, Sci-Hub, UbuWeb and Z-Library are some of the most popular shadow libraries for books and academic literature [2].",
         "followups": [
           "What are the legal risks?",
           "How does it work?",
@@ -1605,23 +1756,6 @@
             "n": 4
           },
           {
-            "title": "Anna's Taqueria",
-            "url": "https://en.wikipedia.org/wiki/Anna%27s_Taqueria",
-            "source": "wikipedia",
-            "snippet": "Anna's Taqueria is a chain of quick-service Mexican-fusion restaurants in the Boston area owned by private equity firm Streetlight Ventures.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T12:56:07Z",
-              "wikidata": "Q4766769"
-            },
-            "id": "093176f48ba0",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
             "title": "Archive.today",
             "url": "https://en.wikipedia.org/wiki/Archive.today",
             "source": "wikipedia",
@@ -1636,24 +1770,7 @@
             },
             "id": "0aa6d6cad6a4",
             "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Anna of Russia",
-            "url": "https://en.wikipedia.org/wiki/Anna_of_Russia",
-            "source": "wikipedia",
-            "snippet": "Anna Ioannovna (Russian: Анна Иоанновна; 7 February [O.S. 28 January] 1693 – 28 October [O.S. 17 October] 1740), also russified as Anna Ivanovna and sometimes anglicized as Anne, served as regent of the Duchy of Courland and Semigallia from 1711 until 1730 and then ruled as Empre",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-25T01:49:45Z",
-              "wikidata": "Q160165"
-            },
-            "id": "bc3214c22cec",
-            "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 5
           },
           {
             "title": "Anna Genovese",
@@ -1670,7 +1787,7 @@
             },
             "id": "17f2b0521893",
             "domain": "en.wikipedia.org",
-            "n": 7
+            "n": 6
           },
           {
             "title": "Wayback Machine",
@@ -1687,18 +1804,35 @@
             },
             "id": "fe5e65890d87",
             "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Fact-checking",
+            "url": "https://en.wikipedia.org/wiki/Fact-checking",
+            "source": "wikipedia",
+            "snippet": "Fact-checking is the process of verifying the factual accuracy of questioned reporting and statements. Fact-checking can be conducted before or after the text or content is published or otherwise disseminated. Internal fact-checking is such checking done in-house by the publisher",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-04T17:04:49Z",
+              "wikidata": "Q59555084"
+            },
+            "id": "5596aeb23f8a",
+            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.36794467900000427,
-          "search": 0.4071891230000233,
-          "rank": 3.8026378100000215,
+          "plan": 0.3277149740000027,
+          "search": 0.387179279999998,
+          "rank": 1.5205998159999865,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.577804273000027,
-          "total": 6.088393109000037
+          "retrieve": 2.2355199379999817,
+          "total": 3.6489079959999913
         },
         "nvidia": true,
         "llm_error": ""
