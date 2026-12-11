@@ -4,6 +4,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { imageModelLabel, type ImageResult } from "../lib/api";
+import ImageTakes, { shownTake } from "./ImageTakes";
 
 export type StudioItem = {
   id: string;
@@ -47,10 +48,11 @@ const IDEAS = [
 const fileName = (s: string) => (s.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 40) || "prajna") + ".png";
 
 function ImageCard({ item, onOpen, onVariation, onReuse, busy }: {
-  item: StudioItem; onOpen: () => void; onVariation: () => void; onReuse: () => void; busy: boolean;
+  item: StudioItem; onOpen: (shown: ImageResult) => void; onVariation: () => void; onReuse: () => void; busy: boolean;
 }) {
   const [copied, setCopied] = useState(false);
-  const img = item.image;
+  const [pick, setPick] = useState(0);
+  const img = item.image ? shownTake(item.image, pick) : undefined;
   const styleLabel = STYLES.find((s) => s.id === item.style)?.label;
   return (
     <figure className="studio-card mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-line bg-panel">
@@ -69,7 +71,7 @@ function ImageCard({ item, onOpen, onVariation, onReuse, busy }: {
         </div>
       ) : img ? (
         <div className="group relative">
-          <button onClick={onOpen} className="block w-full" aria-label="Open full size">
+          <button onClick={() => onOpen(img)} className="block w-full" aria-label="Open full size">
             <img src={img.image} alt={img.prompt} className="w-full" style={{ aspectRatio: RATIO[img.aspect] }} />
           </button>
           <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-end gap-1.5 p-2 opacity-100 transition md:opacity-0 md:group-hover:opacity-100">
@@ -77,7 +79,7 @@ function ImageCard({ item, onOpen, onVariation, onReuse, busy }: {
               className="pointer-events-auto grid h-8 w-8 place-items-center rounded-lg bg-black/60 text-white backdrop-blur hover:bg-nv hover:text-ink">
               <Download size={15} />
             </a>
-            <button onClick={onOpen} title="View full size"
+            <button onClick={() => onOpen(img)} title="View full size"
               className="pointer-events-auto grid h-8 w-8 place-items-center rounded-lg bg-black/60 text-white backdrop-blur hover:bg-nv hover:text-ink">
               <Maximize2 size={15} />
             </button>
@@ -86,6 +88,7 @@ function ImageCard({ item, onOpen, onVariation, onReuse, busy }: {
       ) : null}
       <figcaption className="space-y-2 p-3.5">
         <p dir="auto" className="line-clamp-2 text-sm text-text/90">{item.idea}</p>
+        {item.image && <ImageTakes img={item.image} pick={pick} onPick={setPick} compact />}
         <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
           {styleLabel && item.style !== "none" && <span className="rounded-full border border-line px-2 py-0.5">{styleLabel}</span>}
           <span className="rounded-full border border-line px-2 py-0.5">{ASPECTS.find((a) => a.id === item.aspect)?.hint}</span>
@@ -191,7 +194,7 @@ export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
             Describe it. <span className="text-nv">See it.</span>
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted md:text-base">
-            Describe anything, in any language. Nemotron turns your idea into a detailed prompt and {gem ? "Google Gemini paints it, with readable text, natural faces and hands (NVIDIA FLUX is the backup)" : "NVIDIA FLUX paints it in seconds"}.
+            Describe anything, in any language. Nemotron turns your idea into a detailed prompt and {gem ? "Google Gemini paints it, with readable text, natural faces and hands (NVIDIA FLUX is the backup)" : "NVIDIA FLUX paints three different takes; NVIDIA NV-CLIP shows you the one that matches your idea best"}.
           </p>
         </div>
 
@@ -230,7 +233,7 @@ export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
                     </button>
                   ))}
                 </div>
-                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted select-none" title="Let Nemotron Bolt expand your idea into a detailed prompt">
+                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted select-none" title={gem ? "Let Nemotron expand your idea into a detailed prompt" : "Let Nemotron write three detailed takes on your idea; NV-CLIP picks the best image"}>
                   <input type="checkbox" checked={enhance} onChange={(e) => setEnhance(e.target.checked)} className="accent-[#76b900]" />
                   Enhance prompt
                 </label>
@@ -268,7 +271,7 @@ export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
             <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
               {items.map((it) => (
                 <ImageCard key={it.id} item={it} busy={busy}
-                  onOpen={() => setOpen(it)}
+                  onOpen={(shown) => setOpen({ ...it, image: shown })}
                   onVariation={() => go(it.idea, it.style, it.aspect)}
                   onReuse={() => reuse(it)} />
               ))}
@@ -278,8 +281,8 @@ export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
           <div className="mx-auto mt-14 grid max-w-3xl gap-3 text-sm sm:grid-cols-3">
             {[
               ["1 · Describe", "Write your idea in plain words, in any language."],
-              ["2 · Nemotron writes", "Bolt expands it into a detailed image prompt."],
-              gem ? ["3 · Gemini paints", "Google's image model draws it, NVIDIA FLUX steps in if it is busy."] : ["3 · FLUX paints", "NVIDIA visual GenAI returns the image in seconds."],
+              gem ? ["2 · Nemotron writes", "Nemotron expands it into a detailed image prompt."] : ["2 · Nemotron writes", "Lightning writes three different takes: faithful, another angle, another light."],
+              gem ? ["3 · Gemini paints", "Google's image model draws it, NVIDIA FLUX steps in if it is busy."] : ["3 · FLUX paints, CLIP picks", "NVIDIA FLUX paints all three and NV-CLIP puts the closest match first."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-xl border border-line p-4">
                 <p className="font-medium">{t}</p>

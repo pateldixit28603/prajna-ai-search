@@ -69,6 +69,12 @@ class Settings:
         "black-forest-labs/flux.2-klein-4b,black-forest-labs/flux.1-schnell,black-forest-labs/flux.1-dev,"
         "stabilityai/stable-diffusion-3-medium").split(",") if m.strip()])
 
+    # Best-of-N for NVIDIA images: Nemotron writes N different takes, FLUX paints them in parallel and
+    # NVIDIA NV-CLIP picks the one that matches the idea best (the others are shown as alternatives).
+    image_takes: int = field(default_factory=lambda: max(1, min(4, int(os.getenv("IMAGE_TAKES", "3")))))
+    clip_model: str = field(default_factory=lambda: os.getenv("CLIP_MODEL", "nvidia/nvclip"))
+    clip_base_url: str = field(default_factory=lambda: os.getenv("CLIP_BASE_URL", "https://integrate.api.nvidia.com/v1"))
+
     # Google Gemini image models (tried first when GEMINI_API_KEY is set; NVIDIA FLUX is the backup)
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY", ""))
     gemini_base_url: str = field(default_factory=lambda: os.getenv(

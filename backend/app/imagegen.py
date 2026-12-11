@@ -1,6 +1,9 @@
 """AI image generation: Google Gemini image models first (when GEMINI_API_KEY is set), NVIDIA FLUX as backup.
 
-  prompt ──► (optional) prompt enhancer: Nemotron Bolt turns a short idea into a detailed image prompt
+  prompt ──► (optional) prompt writer: Nemotron 3.5 Lightning (Bolt as backup) turns a short idea into THREE
+             different detailed takes (faithful / another composition / another light and mood)
+         ──► NVIDIA FLUX paints the takes in parallel; NVIDIA NV-CLIP scores every image against the idea
+             and the best match is shown first (the other takes stay available)
          ──► Gemini: POST {GEMINI_BASE_URL}/models/<model>:generateContent (responseModalities IMAGE)
              (much better at following the prompt, text inside images, faces and hands)
          ──► backup / no Gemini key: POST https://ai.api.nvidia.com/v1/genai/<publisher>/<model>
@@ -13,7 +16,9 @@ so the parser accepts every known shape: artifacts[0].base64, image, data[0].b64
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
+import math
 import random
 import re
 
@@ -53,6 +58,45 @@ Turn the user's idea (any language) into ONE vivid English image prompt of at mo
 subject, setting, style, lighting, composition. Keep every concrete detail the user gave.
 Do not add text/letters to the image unless asked; if the user wants words in the image, keep them
 exactly as given, in double quotes. Output ONLY the prompt."""
+
+
+TAKES_SYSTEM = """You write prompts for FLUX, a text-to-image model that follows plain, detailed descriptions.
+Turn the user's idea (any language) into THREE different English image prompts of 40-70 words each.
+Each prompt: start with the main subject and what it is doing, then the setting, composition and camera angle,
+lighting, colours, and finally fine detail and texture. Write full sentences, no keyword lists, no "4k, masterpiece".
+Keep EVERY concrete detail the user gave (who, what, where, how many, colours) and never contradict it.
+Take 1: the clearest, most faithful picture of the idea. Take 2: a different composition or camera angle.
+Take 3: a different light, time of day or mood.
+When people or animals appear, describe natural, well-proportioned faces, hands and bodies.
+Do not add text or letters unless the user asked; if they did, keep their words exactly, in double quotes.
+{style}Return ONLY compact JSON: {{"subject": "the idea in plain English, max 15 words", "prompts": ["take 1", "take 2", "take 3"]}}"""
+
+
+def _plain_prompt(text: str) -> str:
+    out = re.sub(r"^(?:take\s*\d\s*[:.-]\s*|prompt:\s*)", "", str(text or "").strip(), flags=re.I).strip().strip('"').strip()
+    return "" if len(out) <= 10 or out[:1] in "{[<" else out[:900]
+
+
+def parse_takes(raw: str, n: int = 3) -> tuple[str, list[str]]:
+    """(subject, prompts) from the prompt writer's JSON; ([], "") when unusable."""
+    m = re.search(r"\{.*\}", raw or "", re.S)
+    try:
+        data = json.loads(m.group(0)) if m else {}
+    except json.JSONDecodeError:
+        data = {}
+    if not isinstance(data, dict) or not isinstance(data.get("prompts"), list):
+        return "", []
+    prompts = list(dict.fromkeys(p for p in (_plain_prompt(x) for x in data["prompts"] if isinstance(x, str)) if p))[:n]
+    subject = re.sub(r"\s+", " ", str(data.get("subject") or "")).strip()[:160]
+    return subject, prompts
+
+
+def cosine(a: list[float], b: list[float]) -> float:
+    na, nb = math.sqrt(sum(x * x for x in a)), math.sqrt(sum(x * x for x in b))
+    return sum(x * y for x, y in zip(a, b)) / (na * nb) if na and nb else 0.0
+
+
+MAX_CLIP_B64 = 190_000     # NV-CLIP takes inline images up to ~200 KB; bigger ones are not scored
 
 
 class ImageError(RuntimeError):
@@ -180,6 +224,83 @@ class ImageGenerator:
         except Exception as e:
             log.warning("prompt enhance failed: %s", e)
             return idea
+
+    async def takes(self, nv, idea: str, style: str = "none", n: int | None = None) -> tuple[str, list[str], str | None]:
+        """(subject, prompts, model): Nemotron writes n different takes on the idea. Falls back to one prompt."""
+        n = n or self.s.image_takes
+        if nv is None or not nv.enabled:
+            return idea, [idea], None
+        suffix = STYLES.get(style, STYLES["none"])[1]
+        sys = TAKES_SYSTEM.format(style=(f"The image will be rendered as: {suffix}. Write prompts that suit this style "
+                                         f"and don't ask for a different one.\n" if suffix else ""))
+        if n == 1:
+            sys = sys.replace("THREE different", "ONE").replace('["take 1", "take 2", "take 3"]', '["take 1"]')
+        for model, limit in ((self.s.llm_model, 14), (self.s.llm_fast_model, 10)):
+            try:
+                raw = await asyncio.wait_for(nv.chat([{"role": "system", "content": sys}, {"role": "user", "content": idea}],
+                                                     model=model, temperature=0.7, max_tokens=700), timeout=limit)
+            except Exception as e:
+                log.warning("image takes failed on %s: %s", model, e)
+                continue
+            subject, prompts = parse_takes(raw, n)
+            if prompts:
+                return subject or idea, prompts, model
+        one = await self.enhance(nv, idea)
+        return idea, [one], self.s.llm_fast_model if one != idea else None
+
+    async def clip_scores(self, text: str, images: list[str]) -> list[float | None] | None:
+        """NV-CLIP similarity of each image (data URL) to the text; None when the ranker is unavailable."""
+        if not self.s.nvidia_api_key or not images:
+            return None
+        ok = [i for i, im in enumerate(images) if len(im) <= MAX_CLIP_B64]
+        if not ok:
+            return None
+        try:
+            r = await self._client.post(f"{self.s.clip_base_url.rstrip('/')}/embeddings",
+                                        headers={"Authorization": f"Bearer {self.s.nvidia_api_key}", "Accept": "application/json"},
+                                        json={"model": self.s.clip_model, "input": [text[:300]] + [images[i] for i in ok],
+                                              "encoding_format": "float"}, timeout=25)
+            r.raise_for_status()
+            data = sorted(r.json()["data"], key=lambda d: d.get("index", 0))
+            vecs = [d["embedding"] for d in data]
+            if len(vecs) != len(ok) + 1:
+                raise ValueError(f"{len(vecs)} embeddings for {len(ok) + 1} inputs")
+        except Exception as e:
+            log.warning("nv-clip scoring failed: %s", e)
+            return None
+        out: list[float | None] = [None] * len(images)
+        for i, v in zip(ok, vecs[1:]):
+            out[i] = round(cosine(vecs[0], v), 4)
+        return out
+
+    async def best_of(self, prompts: list[str], aspect: str = "square", subject: str = "", seed: int | None = None) -> dict:
+        """Paint every take in parallel, then let NV-CLIP pick the image closest to the idea.
+        Gemini (when configured) paints the first take only: it already follows prompts closely."""
+        if self.gemini or len(prompts) <= 1:
+            out = await self.generate(prompts[0], aspect, seed)
+            return out | {"prompt": prompts[0], "takes": [], "picked_by": None, "score": None}
+        res = await asyncio.gather(*(self.generate(p, aspect, seed if i == 0 else None) for i, p in enumerate(prompts)),
+                                   return_exceptions=True)
+        got, seen = [], set()
+        for p, r in zip(prompts, res):
+            if isinstance(r, Exception) or r["image"] in seen:
+                continue
+            seen.add(r["image"])
+            got.append(r | {"prompt": p})
+        if not got:
+            errs = [r for r in res if isinstance(r, ImageError)]
+            raise (min(errs, key=lambda e: {400: 0, 429: 1}.get(e.status, 2)) if errs
+                   else ImageError("No image model answered right now.", 502))
+        scores = await self.clip_scores(subject or prompts[0], [g["image"] for g in got]) if len(got) > 1 else None
+        if scores:
+            order = sorted(range(len(got)), key=lambda i: -(scores[i] if scores[i] is not None else -9))
+        else:
+            order = list(range(len(got)))
+        takes = [{"image": got[i]["image"], "prompt": got[i]["prompt"], "model": got[i]["model"],
+                  "score": scores[i] if scores else None} for i in order]
+        best = got[order[0]]
+        return best | {"takes": takes if len(takes) > 1 else [], "picked_by": self.s.clip_model if scores else None,
+                       "score": takes[0]["score"]}
 
     async def generate(self, prompt: str, aspect: str = "square", seed: int | None = None) -> dict:
         if not self.enabled:

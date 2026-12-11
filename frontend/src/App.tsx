@@ -238,7 +238,8 @@ export default function App() {
       setStudioItems(t.turns.filter((x: any) => x.meta?.kind === "image").reverse().map((x: any): StudioItem => ({
         id: `t${x.id}`, idea: x.question, style: x.meta.style ?? "none", aspect: x.meta.aspect, status: "done",
         image: { image: x.meta.image, model: x.meta.model, seed: x.meta.seed, aspect: x.meta.aspect,
-                 prompt: x.meta.prompt, enhanced: x.meta.enhanced, total: x.meta.total, style: x.meta.style },
+                 prompt: x.meta.prompt, enhanced: x.meta.enhanced, total: x.meta.total, style: x.meta.style,
+                 provider: x.meta.provider, takes: x.meta.takes ?? [], picked_by: x.meta.picked_by },
       })));
       setView("studio");
       return;
@@ -250,7 +251,8 @@ export default function App() {
     setTurns(t.turns.map((x: any): Turn => x.meta?.kind === "image" ? ({
       ...emptyTurn(x.question), kind: "image", stage: "done", turnId: x.id,
       image: { image: x.meta.image, model: x.meta.model, seed: x.meta.seed, aspect: x.meta.aspect,
-               prompt: x.meta.prompt, enhanced: x.meta.enhanced, total: x.meta.total },
+               prompt: x.meta.prompt, enhanced: x.meta.enhanced, total: x.meta.total,
+               provider: x.meta.provider, takes: x.meta.takes ?? [], picked_by: x.meta.picked_by },
     }) : ({
       question: x.question, answer: x.answer, sources: x.sources, followups: x.followups,
       queries: x.meta?.queries ?? [], status: "", stage: "done", warnings: [], meta: x.meta,

@@ -2,6 +2,12 @@
 
 All notable changes to Prajna. Daily digest/benchmark commits from `prajna-bot` are not listed here.
 
+## 2026-12-11
+- **Create image: better pictures, best of 3.** Prajna Studio no longer bets on a single try. For every idea, **NVIDIA Nemotron 3.5 Lightning** (Bolt as backup) now writes three different, detailed prompts: the most faithful one, one with another composition or camera angle, and one with another light or mood. Each keeps every detail you gave and describes natural faces and hands. **NVIDIA FLUX.2 klein** paints all three at the same time, and **NVIDIA NV-CLIP** compares each picture with your idea and shows the closest match first, marked *Best*. The other two takes sit under the image: tap one to see it, download it or open it full size.
+- **Why:** FLUX.2 klein is the only NVIDIA image model still offered to this key (FLUX.1 and Stable Diffusion 3 now answer 404), and a small, fast model gets the idea right more often when it gets several good prompts and a judge. The written prompts follow the chosen style, and the old keyword-style prompts were replaced by full descriptions, which FLUX follows better.
+- **Works if a part fails:** if one take fails, the others are shown; if NV-CLIP is unavailable, all takes are still shown in order; without the prompt writer, your own words are painted as before. With Google Gemini configured, Gemini still paints one image.
+- The daily NVIDIA check now tests NV-CLIP ranking and looks for stronger NVIDIA image models (Stable Diffusion 3.5 Large, FLUX.2 dev and others) so they can be switched on as soon as one is offered. The Live site check creates one image after every deploy. `/api/health` shows `image_takes` and `image_ranker`.
+
 ## 2026-12-10
 - **Key terms: every answer now explains its own jargon, in Wikipedia's words.** Ask something technical, for example *"What is a large language model?"*, *"How does CUDA work?"* or *"What is inflation?"*, and the hard words in the answer get a dotted green underline. Hover over one (or tap it on a phone) and a card shows what it means: the opening sentences of its Wikipedia article, the article's name and a link. **Ask about it** starts a new search on that term.
 - **A Key terms panel under every answer** lists the same terms with their definitions (4 at first, *Show all* for the rest), so you can read up before you read on.

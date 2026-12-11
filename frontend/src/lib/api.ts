@@ -62,6 +62,9 @@ export type ImageResult = {
   image: string; model: string; seed: number; aspect: string; prompt: string; enhanced: boolean; total: number;
   style?: string; idea?: string; provider?: "gemini" | "nvidia"; fallback_from?: string | null;
   thread_id?: string; turn_id?: number;
+  /** Best-of-N: every take that was painted, best NV-CLIP match first (empty for a single image). */
+  takes?: { image: string; prompt: string; model: string; score: number | null }[];
+  picked_by?: string | null; score?: number | null; writer?: string | null; subject?: string;
 };
 
 export type Paper = {

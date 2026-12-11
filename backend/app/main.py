@@ -242,6 +242,7 @@ async def health(request: Request):
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
         "image_provider": "gemini" if settings.gemini_api_key else "nvidia",
+        "image_takes": 1 if settings.gemini_api_key else settings.image_takes, "image_ranker": settings.clip_model,
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
     }
@@ -785,15 +786,21 @@ async def create_image(req: ImageRequest, request: Request):
     store: ThreadStore = request.app.state.store
     idea = req.prompt.strip()
     t0 = time.perf_counter()
-    prompt = await gen.enhance(engine.nv, idea) if req.enhance else idea
-    prompt = apply_style(prompt, req.style)
+    if req.enhance:
+        subject, prompts, writer = await gen.takes(engine.nv, idea, req.style, 1 if gen.gemini else None)
+    else:
+        subject, prompts, writer = idea, [idea], None
+    prompts = [apply_style(p, req.style) for p in prompts]
     try:
-        out = await gen.generate(prompt, req.aspect, req.seed)
+        out = await gen.best_of(prompts, req.aspect, subject, req.seed)
     except ImageError as e:
         raise HTTPException(e.status, str(e))
+    prompt = out["prompt"]
     meta = {"kind": "image", "image": out["image"], "model": out["model"], "seed": out["seed"],
             "aspect": out["aspect"], "prompt": prompt, "enhanced": req.enhance and prompt != apply_style(idea, req.style),
             "style": req.style, "provider": out.get("provider", "nvidia"), "fallback_from": out.get("fallback_from"),
+            "takes": out.get("takes") or [], "picked_by": out.get("picked_by"), "score": out.get("score"),
+            "writer": writer, "subject": subject,
             "total": time.perf_counter() - t0, "nvidia": out.get("provider", "nvidia") == "nvidia"}
     thread_id = req.thread_id if req.thread_id and store.exists(req.thread_id) else None
     if not thread_id:

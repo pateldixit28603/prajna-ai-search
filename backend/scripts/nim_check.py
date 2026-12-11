@@ -6,6 +6,7 @@ If the configured answer model fails, it also probes a few fallback chat models 
 from __future__ import annotations
 
 import asyncio
+import os
 import datetime as dt
 import json
 import sys
@@ -106,6 +107,35 @@ async def main() -> None:
         results.append({"check": f"image:{model}", "ok": ok, "detail": info})
         if ok:
             break
+    # Stronger NVIDIA image models that may be offered: probed for the record only (not counted as failures),
+    # so a better one can be moved to the front of IMAGE_MODELS once it answers.
+    image_candidates: dict[str, str] = {}
+    for model in [m.strip() for m in os.getenv("IMAGE_PROBE_MODELS", "stabilityai/stable-diffusion-3.5-large,"
+                  "black-forest-labs/flux.2-dev,black-forest-labs/flux.2-klein-9b,black-forest-labs/flux.1-krea-dev").split(",")
+                  if m.strip() and m.strip() not in settings.image_models]:
+        t0 = _t.perf_counter()
+        try:
+            r = await asyncio.wait_for(ig._client.post(
+                f"{settings.image_base_url}/{model}", headers=nv._headers(),
+                json=build_body(model, "a small green circuit board, studio photo", "square", 7)), timeout=75)
+            if r.status_code == 202:
+                r = await asyncio.wait_for(ig._poll(r, nv._headers()), timeout=85)
+            b64 = parse_image(r.json())[0] if r.status_code == 200 else ""
+            image_candidates[model] = (f"OK in {_t.perf_counter() - t0:.1f}s, {len(b64) // 1365} KB" if b64
+                                       else f"HTTP {r.status_code}: {r.text[:100]}")
+        except Exception as e:
+            image_candidates[model] = f"{type(e).__name__} after {_t.perf_counter() - t0:.1f}s"
+    # Best-of-3: NVIDIA NV-CLIP must score images against the idea (it picks which take Studio shows first)
+    async def clip_rank():
+        import base64 as _b64
+        blue = "data:image/png;base64," + _b64.b64encode(bytes.fromhex(
+            "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
+            "1f15c4890000000d49444154789c636060f8ff1f0003030200ef9a8a5b0000000049454e44ae426082")).decode()
+        scores = await ig.clip_scores("a small blue square", [blue, blue])
+        if not scores or scores[0] is None:
+            raise RuntimeError("no NV-CLIP scores")
+        return f"{settings.clip_model} score={scores[0]}"
+    results.append(await probe("image:nvclip-rank", clip_rank()))
     # Google Gemini image models (Studio's first choice when GEMINI_API_KEY is set)
     if settings.gemini_api_key:
         from app.imagegen import ImageGenerator as _IG
@@ -403,7 +433,8 @@ async def main() -> None:
     results.append(await probe("chat:smalltalk", small_talk(), timeout=40))
     await nv.aclose()
     status = {"date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-              "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog}
+              "key_present": bool(settings.nvidia_api_key), "results": results, "catalog": catalog,
+              "image_candidates": image_candidates}
     out = ROOT / "eval" / "results" / "nim_status.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(status, indent=2), encoding="utf-8")

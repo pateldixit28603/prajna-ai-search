@@ -1,6 +1,7 @@
 import { AlertTriangle, Check, Copy, Download, Palette, RefreshCw, Wand2, Zap } from "lucide-react";
 import { useState } from "react";
 import { imageModelLabel, type Turn } from "../lib/api";
+import ImageTakes, { shownTake } from "./ImageTakes";
 
 const RATIO: Record<string, string> = { square: "1 / 1", landscape: "16 / 9", portrait: "9 / 16" };
 
@@ -8,7 +9,8 @@ export default function ImageTurn({ turn, onVariation, busy }: {
   turn: Turn; onVariation: (prompt: string, aspect: string) => void; busy: boolean;
 }) {
   const [copied, setCopied] = useState(false);
-  const img = turn.image;
+  const [pick, setPick] = useState(0);
+  const img = turn.image ? shownTake(turn.image, pick) : undefined;
   const aspect = img?.aspect ?? turn.status ?? "square";
   const name = (turn.question.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 40) || "prajna") + ".png";
 
@@ -28,6 +30,7 @@ export default function ImageTurn({ turn, onVariation, busy }: {
             <span className="flex items-center gap-2"><Wand2 size={14} className="animate-pulse text-nv" /> Painting your image…</span>
           </div>
         )}
+        {turn.image && <ImageTakes img={turn.image} pick={pick} onPick={setPick} />}
       </div>
 
       {turn.error && (
