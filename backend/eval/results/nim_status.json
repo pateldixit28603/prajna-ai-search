@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11 01:28 UTC",
+  "date": "2026-12-11 01:41 UTC",
   "key_present": true,
   "results": [
     {
@@ -19,13 +19,43 @@
     },
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
+      "ok": false,
+      "detail": "TimeoutError: "
+    },
+    {
+      "check": "rerank:nvidia/nemotron-3.5-rerank-8b @ https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3_5-rerank-8b/reranking",
+      "ok": false,
+      "detail": "HTTPStatusError: Client error '404 Not Found' for url 'https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3_5-rerank-8b/reranking'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+    },
+    {
+      "check": "rerank:nvidia/nemotron-3.5-rerank-8b @ https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
       "ok": true,
-      "detail": "[-2.4431047439575195, -3.177563428878784]"
+      "detail": "{'index': 0, 'logit': -2.4418020248413086}"
+    },
+    {
+      "check": "rerank:nvidia/llama-nemotron-rerank-1b-v2 @ https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-nemotron-rerank-1b-v2/reranking",
+      "ok": false,
+      "detail": "HTTPStatusError: Client error '410 Gone' for url 'https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-nemotron-rerank-1b-v2/reranking'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/410"
+    },
+    {
+      "check": "rerank:nvidia/llama-nemotron-rerank-1b-v2 @ https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-nemotron-rerank-1b-v2/reranking",
+      "ok": false,
+      "detail": "HTTPStatusError: Client error '410 Gone' for url 'https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-nemotron-rerank-1b-v2/reranking'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/410"
+    },
+    {
+      "check": "rerank:nvidia/llama-3.2-nemoretriever-500m-rerank-v2 @ https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-3_2-nemoretriever-500m-rerank-v2/reranking",
+      "ok": false,
+      "detail": "HTTPStatusError: Client error '410 Gone' for url 'https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-3_2-nemoretriever-500m-rerank-v2/reranking'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/410"
+    },
+    {
+      "check": "rerank:nvidia/llama-3.2-nemoretriever-500m-rerank-v2 @ https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-3.2-nemoretriever-500m-rerank-v2/reranking",
+      "ok": false,
+      "detail": "HTTPStatusError: Client error '404 Not Found' for url 'https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-3.2-nemoretriever-500m-rerank-v2/reranking'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/4"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 6.3s, keys=['artifacts'], finish=SUCCESS, 59 KB"
+      "detail": "HTTP 200 in 2.4s, keys=['artifacts'], finish=SUCCESS, 81 KB"
     },
     {
       "check": "image:nvclip-rank",
@@ -85,12 +115,12 @@
     {
       "check": "quiz:questions",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
+      "detail": "nemotron-3.5-bolt-e4b questions=4 dropped=1"
     },
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=3 dropped=1 rerank=yes"
+      "detail": "nemotron-3.5-bolt-e4b branches=4 facts=5 dropped=1 rerank=yes"
     },
     {
       "check": "places:map",
@@ -105,12 +135,12 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 9.9s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 14.55s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.15"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.31"
     },
     {
       "check": "code:answer",
@@ -120,17 +150,17 @@
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=4 quotes=11/12"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=9/9"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "For has the stronger evidence for=10.0(5 backed) against=4.0(1 backed) 24.7s"
+      "detail": "For has the stronger evidence for=8.5(4 backed) against=3.5(1 backed) 12.2s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=190KB hi=90KB"
+      "detail": "magpie en=188KB hi=88KB"
     },
     {
       "check": "chat:smalltalk",
