@@ -331,7 +331,7 @@ class ImageGenerator:
         return out if any(x is not None for x in out) else None
 
     async def _judge_one(self, model: str, idea: str, thumb: str) -> tuple[float, str]:
-        body = {"model": model, "temperature": 0.1, "max_tokens": 120,
+        body = {"model": model, "temperature": 0.1, "max_tokens": 700, **self.s.llm_extra_body,
                 "messages": [{"role": "system", "content": JUDGE_SYSTEM},
                              {"role": "user", "content": [{"type": "text", "text": f"IDEA: {idea[:400]}"},
                                                           {"type": "image_url", "image_url": {"url": thumb}}]}]}
@@ -342,10 +342,12 @@ class ImageGenerator:
             self.dead.add(model)
         if r.status_code >= 400:
             raise ImageError(f"HTTP {r.status_code}: {r.text[:140]}")
-        msg = (r.json().get("choices") or [{}])[0].get("message") or {}
-        got = parse_judge(msg.get("content") or "")
+        choice = (r.json().get("choices") or [{}])[0]
+        msg = choice.get("message") or {}
+        text = re.sub(r"<think>.*?(</think>|$)", "", msg.get("content") or "", flags=re.S)
+        got = parse_judge(text) or parse_judge(msg.get("reasoning_content") or msg.get("reasoning") or "")
         if got is None:
-            raise ImageError(f"unreadable verdict: {(msg.get('content') or '')[:80]}")
+            raise ImageError(f"unreadable verdict (finish={choice.get('finish_reason')}, keys={sorted(msg)[:5]}): {text[:80]}")
         return got
 
     async def judge_scores(self, idea: str, images: list[str]) -> tuple[list[float | None], list[str], str] | None:
