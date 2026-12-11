@@ -74,6 +74,9 @@ class Settings:
     image_takes: int = field(default_factory=lambda: max(1, min(4, int(os.getenv("IMAGE_TAKES", "3")))))
     clip_model: str = field(default_factory=lambda: os.getenv("CLIP_MODEL", "nvidia/nvclip"))
     clip_base_url: str = field(default_factory=lambda: os.getenv("CLIP_BASE_URL", "https://integrate.api.nvidia.com/v1"))
+    # Vision judges that look at each take (match to the idea + visible defects) when NV-CLIP isn't offered
+    image_judge_models: list[str] = field(default_factory=lambda: [m.strip() for m in os.getenv(
+        "IMAGE_JUDGE_MODELS", "nvidia/nemotron-3.5-super-vl-120b-a12b,google/gemma-3-12b-it").split(",") if m.strip()])
 
     # Google Gemini image models (tried first when GEMINI_API_KEY is set; NVIDIA FLUX is the backup)
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY", ""))

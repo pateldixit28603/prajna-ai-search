@@ -194,7 +194,7 @@ export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
             Describe it. <span className="text-nv">See it.</span>
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted md:text-base">
-            Describe anything, in any language. Nemotron turns your idea into a detailed prompt and {gem ? "Google Gemini paints it, with readable text, natural faces and hands (NVIDIA FLUX is the backup)" : "NVIDIA FLUX paints three different takes; NVIDIA NV-CLIP shows you the one that matches your idea best"}.
+            Describe anything, in any language. Nemotron turns your idea into a detailed prompt and {gem ? "Google Gemini paints it, with readable text, natural faces and hands (NVIDIA FLUX is the backup)" : "NVIDIA FLUX paints three different takes and an NVIDIA vision model shows you the best one first"}.
           </p>
         </div>
 
@@ -233,7 +233,7 @@ export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
                     </button>
                   ))}
                 </div>
-                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted select-none" title={gem ? "Let Nemotron expand your idea into a detailed prompt" : "Let Nemotron write three detailed takes on your idea; NV-CLIP picks the best image"}>
+                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted select-none" title={gem ? "Let Nemotron expand your idea into a detailed prompt" : "Let Nemotron write three detailed takes on your idea; an NVIDIA vision model picks the best image"}>
                   <input type="checkbox" checked={enhance} onChange={(e) => setEnhance(e.target.checked)} className="accent-[#76b900]" />
                   Enhance prompt
                 </label>
@@ -282,7 +282,7 @@ export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
             {[
               ["1 · Describe", "Write your idea in plain words, in any language."],
               gem ? ["2 · Nemotron writes", "Nemotron expands it into a detailed image prompt."] : ["2 · Nemotron writes", "Lightning writes three different takes: faithful, another angle, another light."],
-              gem ? ["3 · Gemini paints", "Google's image model draws it, NVIDIA FLUX steps in if it is busy."] : ["3 · FLUX paints, CLIP picks", "NVIDIA FLUX paints all three and NV-CLIP puts the closest match first."],
+              gem ? ["3 · Gemini paints", "Google's image model draws it, NVIDIA FLUX steps in if it is busy."] : ["3 · FLUX paints, AI judges", "NVIDIA FLUX paints all three; a vision model checks each and puts the best first."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-xl border border-line p-4">
                 <p className="font-medium">{t}</p>

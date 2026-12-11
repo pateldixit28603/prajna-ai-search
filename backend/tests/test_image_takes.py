@@ -34,6 +34,8 @@ def studio_transport(seen: list, clip: str = "ok", fail_take: int | None = None)
             assert body["model"] == "nvidia/nvclip" and len(body["input"]) == 1     # one small request per input
             if clip == "down":
                 return httpx.Response(500, json={"detail": "busy"})
+            if clip == "missing":
+                return httpx.Response(404, json={"detail": "Function not found for account"})
             vecs = []
             for im in body["input"]:
                 if not im.startswith("data:"):
@@ -44,6 +46,14 @@ def studio_transport(seen: list, clip: str = "ok", fail_take: int | None = None)
                 vecs.append([0.9, 0.1] if b"low-angle" in raw else [0.2, 0.8])
             return httpx.Response(200, json={"data": [{"index": i, "embedding": v} for i, v in enumerate(vecs)]})
         if path.endswith("/chat/completions"):
+            if "art director" in body["messages"][0]["content"]:
+                if clip == "down":
+                    return httpx.Response(500, text="judge busy")
+                url = body["messages"][1]["content"][1]["image_url"]["url"]
+                assert url.startswith("data:image/") and body["model"] == "nvidia/nemotron-3.5-super-vl-120b-a12b"
+                good = b"low-angle" in base64.b64decode(url.split(",", 1)[1])
+                verdict = {"match": 9, "quality": 8, "flaw": ""} if good else {"match": 5, "quality": 6, "flaw": "tiger too small"}
+                return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(verdict)}}]})
             if "THREE different" in body["messages"][0]["content"]:
                 return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(TAKES)}}]})
             return nim_transport().handler(req)
@@ -107,7 +117,7 @@ async def test_best_of_survives_a_failed_take_and_a_down_ranker(tmp_path):
     gen = ImageGenerator(s, client=httpx.AsyncClient(transport=studio_transport([], clip="down", fail_take=1)))
     out = await gen.best_of(TAKES["prompts"], "square", TAKES["subject"])
     assert out["picked_by"] is None and len(out["takes"]) == 2 and out["prompt"] == TAKES["prompts"][0]
-    assert out["takes"][0]["score"] is None and "HTTP 500" in out["rank_error"]
+    assert out["takes"][0]["score"] is None and "HTTP 500" in out["rank_error"] and "judge busy" in out["rank_error"]
 
     def all_fail(req):
         return httpx.Response(429, text="slow down")
@@ -115,6 +125,27 @@ async def test_best_of_survives_a_failed_take_and_a_down_ranker(tmp_path):
     with pytest.raises(ImageError) as e:
         await gen.best_of(TAKES["prompts"], "square", "x")
     assert e.value.status == 429
+
+
+@pytest.mark.asyncio
+async def test_vision_judge_picks_when_nvclip_is_not_offered(tmp_path):
+    s = settings(tmp_path)
+    seen: list = []
+    gen = ImageGenerator(s, client=httpx.AsyncClient(transport=studio_transport(seen, clip="missing")))
+    out = await gen.best_of(TAKES["prompts"], "square", TAKES["subject"])
+    assert out["picked_by"] == "nvidia/nemotron-3.5-super-vl-120b-a12b" and "low-angle" in out["prompt"]
+    assert out["takes"][0]["score"] == 0.86 and out["takes"][1]["flaw"] == "tiger too small" and out["rank_error"] == ""
+    assert "nvidia/nvclip" in gen.dead
+    seen.clear()
+    await gen.best_of(TAKES["prompts"], "square", TAKES["subject"])
+    assert not any(p.endswith("/embeddings") for p in seen)        # NV-CLIP is not asked again
+
+
+def test_parse_judge():
+    from app.imagegen import parse_judge
+    assert parse_judge('Verdict: {"match": 10, "quality": 5, "flaw": "extra finger"}') == (0.8, "extra finger")
+    assert parse_judge('{"match": 99, "quality": -3}') == (0.6, "")
+    assert parse_judge("looks great") is None and parse_judge('{"match": "high"}') is None
 
 
 @pytest.mark.asyncio

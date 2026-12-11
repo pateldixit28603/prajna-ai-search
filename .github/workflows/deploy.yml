@@ -112,7 +112,7 @@ jobs:
                 else echo "::warning title=Key terms::search on the live site returned no answer to explain"; fi
                 # Create image: Nemotron writes 3 takes, FLUX paints them, NV-CLIP picks the best match
                 im=$(curl -s -m 150 -X POST "$SITE/api/image" -H "Content-Type: application/json" -d '{"prompt":"A red fox sitting in fresh snow at sunrise","aspect":"square","style":"photo","enhance":true}' | python3 -c "import json,sys; d=json.load(sys.stdin); t=d.get('takes') or []; print('model=%s takes=%d picked_by=%s scores=%s writer=%s %.1fs rank_error=%s | %s' % (d['model'].split('/')[-1], len(t), (d.get('picked_by') or '-').split('/')[-1], [x['score'] for x in t], (d.get('writer') or '-').split('/')[-1], d['total'], d.get('rank_error') or '-', d['prompt'][:90]))" 2>/dev/null || echo "")
-                case "$im" in *picked_by=nvclip*) echo "::notice title=Create image::$im";; model=*) echo "::warning title=Create image::image made, but not ranked best-of-3 by NV-CLIP: $im";; *) echo "::warning title=Create image::no image from the live site";; esac
+                case "$im" in *"picked_by=-"*) echo "::warning title=Create image::image made, but the 3 takes were not ranked: $im";; model=*) echo "::notice title=Create image::$im";; *) echo "::warning title=Create image::no image from the live site";; esac
                 echo "::notice::Live site is running $live"
                 exit 0
               fi

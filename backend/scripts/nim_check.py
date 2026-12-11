@@ -132,10 +132,13 @@ async def main() -> None:
             "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
             "1f15c4890000000d49444154789c636060f8ff1f0003030200ef9a8a5b0000000049454e44ae426082")).decode()
         scores = await ig.clip_scores("a small blue square", [blue, blue])
-        if not scores or scores[0] is None:
-            raise RuntimeError("no NV-CLIP scores")
-        return f"{settings.clip_model} score={scores[0]}"
-    results.append(await probe("image:nvclip-rank", clip_rank()))
+        if scores and scores[0] is not None:
+            return f"{settings.clip_model} score={scores[0]}"
+        judged = await ig.judge_scores("a small blue square", [blue, blue])
+        if not judged:
+            raise RuntimeError(f"no ranker answered: {ig.clip_error}")
+        return f"{judged[2].split('/')[-1]} scores={judged[0]} (NV-CLIP: {ig.clip_error[:60] or 'unused'})"
+    results.append(await probe("image:rank", clip_rank(), timeout=90))
     # Google Gemini image models (Studio's first choice when GEMINI_API_KEY is set)
     if settings.gemini_api_key:
         from app.imagegen import ImageGenerator as _IG

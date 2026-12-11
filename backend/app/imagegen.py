@@ -2,8 +2,9 @@
 
   prompt ──► (optional) prompt writer: Nemotron 3.5 Lightning (Bolt as backup) turns a short idea into THREE
              different detailed takes (faithful / another composition / another light and mood)
-         ──► NVIDIA FLUX paints the takes in parallel; NVIDIA NV-CLIP scores every image against the idea
-             and the best match is shown first (the other takes stay available)
+         ──► NVIDIA FLUX paints the takes in parallel; NVIDIA NV-CLIP (or, where it isn't offered, the
+             Nemotron 3.5 Super VL vision model, judging match + visible defects) scores every image and the
+             best one is shown first (the other takes stay available)
          ──► Gemini: POST {GEMINI_BASE_URL}/models/<model>:generateContent (responseModalities IMAGE)
              (much better at following the prompt, text inside images, faces and hands)
          ──► backup / no Gemini key: POST https://ai.api.nvidia.com/v1/genai/<publisher>/<model>
@@ -98,9 +99,29 @@ def cosine(a: list[float], b: list[float]) -> float:
 
 MAX_CLIP_B64 = 190_000     # NV-CLIP takes inline images up to ~200 KB; bigger ones are shrunk first
 CLIP_SIDE = 336            # CLIP sees 224-336 px anyway, so a small copy scores the same
+JUDGE_SIDE = 512           # the vision judge gets a bit more detail to spot bad hands, faces and text
+
+JUDGE_SYSTEM = """You are a strict art director judging an AI-generated image against the idea it was made for.
+Score two things from 0 to 10:
+"match": does the image show everything the idea asks for (subject, action, setting, count, colours, style)?
+"quality": is it clean and believable: natural anatomy, faces and hands, no melted or duplicated parts,
+no garbled text, good composition and focus?
+Return ONLY compact JSON: {"match": 0-10, "quality": 0-10, "flaw": "the biggest problem, max 8 words, or empty"}"""
 
 
-def clip_thumb(data_url: str) -> str:
+def parse_judge(raw: str) -> tuple[float, str] | None:
+    """(score 0..1, flaw) from the judge's JSON; match counts 60 %, quality 40 %."""
+    m = re.search(r"\{.*?\}", raw or "", re.S)
+    try:
+        d = json.loads(m.group(0)) if m else None
+        match, quality = float(d["match"]), float(d["quality"])
+    except (TypeError, ValueError, KeyError, json.JSONDecodeError):
+        return None
+    match, quality = max(0.0, min(10.0, match)), max(0.0, min(10.0, quality))
+    return round((0.6 * match + 0.4 * quality) / 10, 3), str(d.get("flaw") or "").strip()[:80]
+
+
+def clip_thumb(data_url: str, side: int = CLIP_SIDE) -> str:
     """A small JPEG copy of the image for NV-CLIP (the full image is what the person gets)."""
     if len(data_url) <= MAX_CLIP_B64 and data_url.startswith(("data:image/jpeg", "data:image/png")):
         return data_url
@@ -111,7 +132,7 @@ def clip_thumb(data_url: str) -> str:
         from PIL import Image
         im = Image.open(io.BytesIO(base64.b64decode(data_url.split(",", 1)[1])))
         im = im.convert("RGB")
-        im.thumbnail((CLIP_SIDE, CLIP_SIDE))
+        im.thumbnail((side, side))
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=85)
         return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
@@ -275,6 +296,8 @@ class ImageGenerator:
                                     headers={"Authorization": f"Bearer {self.s.nvidia_api_key}", "Accept": "application/json"},
                                     json={"model": self.s.clip_model, "input": inputs, "encoding_format": "float"},
                                     timeout=25)
+        if r.status_code in (403, 404):
+            self.dead.add(self.s.clip_model)      # not offered to this key: go straight to the vision judge
         if r.status_code >= 400:
             raise ImageError(f"HTTP {r.status_code}: {r.text[:160]}")
         data = sorted(r.json()["data"], key=lambda d: d.get("index", 0))
@@ -286,7 +309,7 @@ class ImageGenerator:
         """NV-CLIP similarity of each image (data URL) to the text; None when the ranker is unavailable.
         The text and every image go in separate small requests (inline images have a size limit per request)."""
         self.clip_error = ""
-        if not self.s.nvidia_api_key or not images:
+        if not self.s.nvidia_api_key or not images or self.s.clip_model in self.dead:
             return None
         thumbs = await asyncio.to_thread(lambda: [clip_thumb(im) for im in images])
         ok = [i for i, t in enumerate(thumbs) if t and len(t) <= MAX_CLIP_B64]
@@ -307,6 +330,40 @@ class ImageGenerator:
                 out[i] = round(cosine(text_vec, v[0]), 4)
         return out if any(x is not None for x in out) else None
 
+    async def _judge_one(self, model: str, idea: str, thumb: str) -> tuple[float, str]:
+        body = {"model": model, "temperature": 0.1, "max_tokens": 120,
+                "messages": [{"role": "system", "content": JUDGE_SYSTEM},
+                             {"role": "user", "content": [{"type": "text", "text": f"IDEA: {idea[:400]}"},
+                                                          {"type": "image_url", "image_url": {"url": thumb}}]}]}
+        r = await self._client.post(f"{self.s.llm_base_url.rstrip('/')}/chat/completions",
+                                    headers={"Authorization": f"Bearer {self.s.nvidia_api_key}", "Accept": "application/json"},
+                                    json=body, timeout=40)
+        if r.status_code in (403, 404):
+            self.dead.add(model)
+        if r.status_code >= 400:
+            raise ImageError(f"HTTP {r.status_code}: {r.text[:140]}")
+        msg = (r.json().get("choices") or [{}])[0].get("message") or {}
+        got = parse_judge(msg.get("content") or "")
+        if got is None:
+            raise ImageError(f"unreadable verdict: {(msg.get('content') or '')[:80]}")
+        return got
+
+    async def judge_scores(self, idea: str, images: list[str]) -> tuple[list[float | None], list[str], str] | None:
+        """An NVIDIA vision model scores each take for match + visible defects. (scores, flaws, model) or None."""
+        if not self.s.nvidia_api_key or not images:
+            return None
+        thumbs = await asyncio.to_thread(lambda: [clip_thumb(im, JUDGE_SIDE) for im in images])
+        errors = []
+        for model in [m for m in self.s.image_judge_models if m not in self.dead]:
+            res = await asyncio.gather(*(self._judge_one(model, idea, t) if t else asyncio.sleep(0, ImageError("no thumbnail"))
+                                         for t in thumbs), return_exceptions=True)
+            scores = [None if isinstance(x, Exception) else x[0] for x in res]
+            if sum(s is not None for s in scores) >= 2 or (len(images) == 1 and scores[0] is not None):
+                return scores, ["" if isinstance(x, Exception) else x[1] for x in res], model
+            errors.append(f"{model.split('/')[-1]}: {next((str(x)[:120] for x in res if isinstance(x, Exception)), 'too few verdicts')}")
+        self.clip_error = "; ".join(filter(None, [self.clip_error] + errors))[:300]
+        return None
+
     async def best_of(self, prompts: list[str], aspect: str = "square", subject: str = "", seed: int | None = None) -> dict:
         """Paint every take in parallel, then let NV-CLIP pick the image closest to the idea.
         Gemini (when configured) paints the first take only: it already follows prompts closely."""
@@ -325,16 +382,23 @@ class ImageGenerator:
             errs = [r for r in res if isinstance(r, ImageError)]
             raise (min(errs, key=lambda e: {400: 0, 429: 1}.get(e.status, 2)) if errs
                    else ImageError("No image model answered right now.", 502))
-        scores = await self.clip_scores(subject or prompts[0], [g["image"] for g in got]) if len(got) > 1 else None
+        scores, flaws, ranker = None, [""] * len(got), None
+        if len(got) > 1:
+            scores = await self.clip_scores(subject or prompts[0], [g["image"] for g in got])
+            ranker = self.s.clip_model if scores else None
+            if not scores:
+                judged = await self.judge_scores(subject or prompts[0], [g["image"] for g in got])
+                if judged:
+                    scores, flaws, ranker = judged
         if scores:
             order = sorted(range(len(got)), key=lambda i: -(scores[i] if scores[i] is not None else -9))
         else:
             order = list(range(len(got)))
         takes = [{"image": got[i]["image"], "prompt": got[i]["prompt"], "model": got[i]["model"],
-                  "score": scores[i] if scores else None} for i in order]
+                  "score": scores[i] if scores else None, "flaw": flaws[i]} for i in order]
         best = got[order[0]]
-        return best | {"takes": takes if len(takes) > 1 else [], "picked_by": self.s.clip_model if scores else None,
-                       "score": takes[0]["score"], "rank_error": self.clip_error if len(got) > 1 else ""}
+        return best | {"takes": takes if len(takes) > 1 else [], "picked_by": ranker,
+                       "score": takes[0]["score"], "rank_error": (self.clip_error if len(got) > 1 and not ranker else "")}
 
     async def generate(self, prompt: str, aspect: str = "square", seed: int | None = None) -> dict:
         if not self.enabled:
