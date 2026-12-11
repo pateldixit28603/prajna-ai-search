@@ -167,6 +167,7 @@ class ImageGenerator:
         self.s = settings
         self._client = client or httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
         self.dead: set[str] = set()
+        self.clip_error = ""
 
     @property
     def enabled(self) -> bool:
@@ -248,30 +249,41 @@ class ImageGenerator:
         one = await self.enhance(nv, idea)
         return idea, [one], self.s.llm_fast_model if one != idea else None
 
+    async def _clip(self, inputs: list[str]) -> list[list[float]]:
+        r = await self._client.post(f"{self.s.clip_base_url.rstrip('/')}/embeddings",
+                                    headers={"Authorization": f"Bearer {self.s.nvidia_api_key}", "Accept": "application/json"},
+                                    json={"model": self.s.clip_model, "input": inputs, "encoding_format": "float"},
+                                    timeout=25)
+        if r.status_code >= 400:
+            raise ImageError(f"HTTP {r.status_code}: {r.text[:160]}")
+        data = sorted(r.json()["data"], key=lambda d: d.get("index", 0))
+        if len(data) != len(inputs):
+            raise ImageError(f"{len(data)} embeddings for {len(inputs)} inputs")
+        return [d["embedding"] for d in data]
+
     async def clip_scores(self, text: str, images: list[str]) -> list[float | None] | None:
-        """NV-CLIP similarity of each image (data URL) to the text; None when the ranker is unavailable."""
+        """NV-CLIP similarity of each image (data URL) to the text; None when the ranker is unavailable.
+        The text and every image go in separate small requests (inline images have a size limit per request)."""
+        self.clip_error = ""
         if not self.s.nvidia_api_key or not images:
             return None
         ok = [i for i, im in enumerate(images) if len(im) <= MAX_CLIP_B64]
         if not ok:
+            self.clip_error = "images too large to score"
             return None
-        try:
-            r = await self._client.post(f"{self.s.clip_base_url.rstrip('/')}/embeddings",
-                                        headers={"Authorization": f"Bearer {self.s.nvidia_api_key}", "Accept": "application/json"},
-                                        json={"model": self.s.clip_model, "input": [text[:300]] + [images[i] for i in ok],
-                                              "encoding_format": "float"}, timeout=25)
-            r.raise_for_status()
-            data = sorted(r.json()["data"], key=lambda d: d.get("index", 0))
-            vecs = [d["embedding"] for d in data]
-            if len(vecs) != len(ok) + 1:
-                raise ValueError(f"{len(vecs)} embeddings for {len(ok) + 1} inputs")
-        except Exception as e:
-            log.warning("nv-clip scoring failed: %s", e)
+        res = await asyncio.gather(self._clip([text[:300]]), *(self._clip([images[i]]) for i in ok), return_exceptions=True)
+        errs = [e for e in res if isinstance(e, Exception)]
+        if errs:
+            self.clip_error = f"{type(errs[0]).__name__}: {str(errs[0])[:200]}"
+            log.warning("nv-clip scoring failed: %s", self.clip_error)
+        if isinstance(res[0], Exception):
             return None
+        text_vec = res[0][0]
         out: list[float | None] = [None] * len(images)
-        for i, v in zip(ok, vecs[1:]):
-            out[i] = round(cosine(vecs[0], v), 4)
-        return out
+        for i, v in zip(ok, res[1:]):
+            if not isinstance(v, Exception):
+                out[i] = round(cosine(text_vec, v[0]), 4)
+        return out if any(x is not None for x in out) else None
 
     async def best_of(self, prompts: list[str], aspect: str = "square", subject: str = "", seed: int | None = None) -> dict:
         """Paint every take in parallel, then let NV-CLIP pick the image closest to the idea.
@@ -300,7 +312,7 @@ class ImageGenerator:
                   "score": scores[i] if scores else None} for i in order]
         best = got[order[0]]
         return best | {"takes": takes if len(takes) > 1 else [], "picked_by": self.s.clip_model if scores else None,
-                       "score": takes[0]["score"]}
+                       "score": takes[0]["score"], "rank_error": self.clip_error if len(got) > 1 else ""}
 
     async def generate(self, prompt: str, aspect: str = "square", seed: int | None = None) -> dict:
         if not self.enabled:

@@ -799,7 +799,7 @@ async def create_image(req: ImageRequest, request: Request):
     meta = {"kind": "image", "image": out["image"], "model": out["model"], "seed": out["seed"],
             "aspect": out["aspect"], "prompt": prompt, "enhanced": req.enhance and prompt != apply_style(idea, req.style),
             "style": req.style, "provider": out.get("provider", "nvidia"), "fallback_from": out.get("fallback_from"),
-            "takes": out.get("takes") or [], "picked_by": out.get("picked_by"), "score": out.get("score"),
+            "takes": out.get("takes") or [], "picked_by": out.get("picked_by"), "score": out.get("score"), "rank_error": out.get("rank_error", ""),
             "writer": writer, "subject": subject,
             "total": time.perf_counter() - t0, "nvidia": out.get("provider", "nvidia") == "nvidia"}
     thread_id = req.thread_id if req.thread_id and store.exists(req.thread_id) else None

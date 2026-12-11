@@ -31,11 +31,15 @@ def studio_transport(seen: list, clip: str = "ok", fail_take: int | None = None)
         body = json.loads(req.content) if req.content else {}
         seen.append(path)
         if path.endswith("/embeddings"):
-            assert body["model"] == "nvidia/nvclip" and body["input"][0] == TAKES["subject"]
+            assert body["model"] == "nvidia/nvclip" and len(body["input"]) == 1     # one small request per input
             if clip == "down":
                 return httpx.Response(500, json={"detail": "busy"})
-            vecs = [[1.0, 0.0]]
-            for im in body["input"][1:]:
+            vecs = []
+            for im in body["input"]:
+                if not im.startswith("data:"):
+                    assert im == TAKES["subject"]
+                    vecs.append([1.0, 0.0])
+                    continue
                 raw = base64.b64decode(im.split(",", 1)[1])
                 vecs.append([0.9, 0.1] if b"low-angle" in raw else [0.2, 0.8])
             return httpx.Response(200, json={"data": [{"index": i, "embedding": v} for i, v in enumerate(vecs)]})
@@ -94,7 +98,7 @@ async def test_best_of_picks_the_clip_winner_and_keeps_the_other_takes(tmp_path)
     assert "low-angle" in out["prompt"] and out["picked_by"] == "nvidia/nvclip"
     assert len(out["takes"]) == 3 and out["takes"][0]["image"] == out["image"]
     assert out["takes"][0]["score"] > out["takes"][1]["score"] and out["score"] == out["takes"][0]["score"]
-    assert sum(p.endswith("/embeddings") for p in seen) == 1
+    assert sum(p.endswith("/embeddings") for p in seen) == 4 and out["rank_error"] == ""
 
 
 @pytest.mark.asyncio
@@ -103,7 +107,7 @@ async def test_best_of_survives_a_failed_take_and_a_down_ranker(tmp_path):
     gen = ImageGenerator(s, client=httpx.AsyncClient(transport=studio_transport([], clip="down", fail_take=1)))
     out = await gen.best_of(TAKES["prompts"], "square", TAKES["subject"])
     assert out["picked_by"] is None and len(out["takes"]) == 2 and out["prompt"] == TAKES["prompts"][0]
-    assert out["takes"][0]["score"] is None
+    assert out["takes"][0]["score"] is None and "HTTP 500" in out["rank_error"]
 
     def all_fail(req):
         return httpx.Response(429, text="slow down")
