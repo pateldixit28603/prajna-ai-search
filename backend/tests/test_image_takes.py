@@ -149,3 +149,22 @@ def test_api_image_best_of_three(tmp_path):
             assert h["image_takes"] == 3 and h["image_ranker"] == "nvidia/nvclip"
     finally:
         app.state.images = None
+
+
+def test_clip_thumb_shrinks_big_images():
+    import io
+
+    from PIL import Image
+
+    from app.imagegen import MAX_CLIP_B64, clip_thumb
+    noise = Image.effect_noise((1024, 1024), 90).convert("RGB")
+    buf = io.BytesIO()
+    noise.save(buf, "PNG")
+    big = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    assert len(big) > MAX_CLIP_B64
+    small = clip_thumb(big)
+    assert small.startswith("data:image/jpeg;base64,") and len(small) < MAX_CLIP_B64
+    assert max(Image.open(io.BytesIO(base64.b64decode(small.split(",", 1)[1]))).size) == 336
+    tiny = "data:image/png;base64," + png("x")
+    assert clip_thumb(tiny) == tiny                               # already small: sent as it is
+    assert clip_thumb("data:image/webp;base64," + "A" * 300_000) == ""   # not an image: left out

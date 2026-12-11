@@ -96,7 +96,28 @@ def cosine(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b)) / (na * nb) if na and nb else 0.0
 
 
-MAX_CLIP_B64 = 190_000     # NV-CLIP takes inline images up to ~200 KB; bigger ones are not scored
+MAX_CLIP_B64 = 190_000     # NV-CLIP takes inline images up to ~200 KB; bigger ones are shrunk first
+CLIP_SIDE = 336            # CLIP sees 224-336 px anyway, so a small copy scores the same
+
+
+def clip_thumb(data_url: str) -> str:
+    """A small JPEG copy of the image for NV-CLIP (the full image is what the person gets)."""
+    if len(data_url) <= MAX_CLIP_B64 and data_url.startswith(("data:image/jpeg", "data:image/png")):
+        return data_url
+    try:
+        import base64
+        import io
+
+        from PIL import Image
+        im = Image.open(io.BytesIO(base64.b64decode(data_url.split(",", 1)[1])))
+        im = im.convert("RGB")
+        im.thumbnail((CLIP_SIDE, CLIP_SIDE))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=85)
+        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    except Exception as e:                      # not decodable: leave it out of the ranking
+        log.warning("clip thumbnail failed: %s", e)
+        return ""
 
 
 class ImageError(RuntimeError):
@@ -267,11 +288,12 @@ class ImageGenerator:
         self.clip_error = ""
         if not self.s.nvidia_api_key or not images:
             return None
-        ok = [i for i, im in enumerate(images) if len(im) <= MAX_CLIP_B64]
+        thumbs = await asyncio.to_thread(lambda: [clip_thumb(im) for im in images])
+        ok = [i for i, t in enumerate(thumbs) if t and len(t) <= MAX_CLIP_B64]
         if not ok:
-            self.clip_error = "images too large to score"
+            self.clip_error = "images could not be prepared for scoring"
             return None
-        res = await asyncio.gather(self._clip([text[:300]]), *(self._clip([images[i]]) for i in ok), return_exceptions=True)
+        res = await asyncio.gather(self._clip([text[:300]]), *(self._clip([thumbs[i]]) for i in ok), return_exceptions=True)
         errs = [e for e in res if isinstance(e, Exception)]
         if errs:
             self.clip_error = f"{type(errs[0]).__name__}: {str(errs[0])[:200]}"
