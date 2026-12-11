@@ -87,13 +87,55 @@ def year_matrix(editions: list[dict]) -> list[dict]:
 
 
 def _json_from(text: str) -> dict:
-    m = re.search(r"\{.*\}", text or "", re.S)
-    if not m:
+    """The JSON object in a model reply. A reply cut off by the token limit (six editions with quotes can run long)
+    or with a stray trailing comma is salvaged: it is closed after its last complete item."""
+    start = (text or "").find("{")
+    if start < 0:
         return {}
-    try:
-        return json.loads(m.group(0))
-    except json.JSONDecodeError:
-        return {}
+    body = text[start:]
+    end = body.rfind("}")
+    for cand in ([body[:end + 1]] if end >= 0 else []):
+        try:
+            out = json.loads(cand)
+            return out if isinstance(out, dict) else {}
+        except json.JSONDecodeError:
+            pass
+    return repair_json(body)
+
+
+def repair_json(body: str, tries: int = 60) -> dict:
+    """Close a truncated JSON object after its last complete item (strings, brackets and escapes are tracked)."""
+    stack, in_str, esc, cuts = [], False, False, []
+    for i, ch in enumerate(body):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]":
+            if not stack:
+                break
+            stack.pop()
+            cuts.append((i + 1, "".join(reversed(stack))))
+            if not stack:
+                break
+        elif ch == ",":
+            cuts.append((i, "".join(reversed(stack))))
+    for pos, closing in reversed(cuts[-tries:]):
+        try:
+            out = json.loads(re.sub(r",\s*$", "", body[:pos]) + closing)
+            if isinstance(out, dict):
+                return out
+        except json.JSONDecodeError:
+            continue
+    return {}
 
 
 def parse_map(raw: str, editions: list[dict]) -> dict | None:
@@ -217,7 +259,7 @@ class PerspectiveService:
             s = engine.s
             for model in [s.llm_model] + [m for m in [s.llm_backup_model] if m and m != s.llm_model]:
                 try:
-                    raw = await asyncio.wait_for(engine.nv.chat(msgs, model=model, temperature=0.1, max_tokens=1600), 60)
+                    raw = await asyncio.wait_for(engine.nv.chat(msgs, model=model, temperature=0.1, max_tokens=2400), 60)
                 except Exception as e:
                     log.warning("perspectives failed on %s: %r", model, e)
                     continue

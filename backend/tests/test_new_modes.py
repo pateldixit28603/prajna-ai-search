@@ -250,3 +250,21 @@ def test_perspectives_api(tmp_path, nv_new):
 def test_uncite_tidies_spacing():
     from app.infographic import uncite
     assert uncite("A GPU pioneer [1].") == "A GPU pioneer." and uncite("x [1] , y [2]") == "x, y"
+
+
+def test_parse_map_salvages_a_reply_cut_off_by_the_token_limit():
+    from app.perspectives import repair_json
+    eds = [{"lang": "en", "exists": True, "intro": "The Taj Mahal is a mausoleum in Agra."},
+           {"lang": "ru", "exists": True, "intro": "Тадж-Махал — мавзолей в Агре."}]
+    full = json.dumps({"common": ["A mausoleum in Agra [en][ru]"],
+                       "editions": {"en": {"emphasis": "Architecture", "unique": []}},
+                       "differences": [{"aspect": "Tone", "views": [{"lang": "en", "says": "x", "quote": "a mausoleum in Agra"},
+                                                                    {"lang": "ru", "says": "y", "quote": "мавзолей в Агре"}]},
+                                       {"aspect": "Cut", "views": [{"lang": "en", "says": 'a "quoted, word'}]}]},
+                      ensure_ascii=False)
+    cut = full[:full.index("Cut") + 30]                # the reply stops in the middle of the second difference
+    out = parse_map("Here you go:\n" + cut, eds)
+    assert out and out["common"][0]["langs"] == ["en", "ru"]
+    assert [d["aspect"] for d in out["differences"]] == ["Tone"] and out["differences"][0]["views"][1]["quote_found"]
+    assert parse_map('{"common": ["A [en][ru]",], "differences": []}', eds)["common"][0]["text"] == "A"   # trailing comma
+    assert repair_json('{"a": "unterminated') == {}
