@@ -1,123 +1,143 @@
-# Prajna Daily — 2026-12-10
+# Prajna Daily — 2026-12-11
 
 _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (9/9 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
 ## Security
 
-### The internet needs new locks. Don't let NSA pick them — what is this about and why does it matter?
+### Cloudflare's forced withdrawal of 1.1.1.1 from Belgium — what is this about and why does it matter?
 
-<sub>▲ 718 points on Hacker News · 253 comments</sub>
+<sub>▲ 1,087 points on Hacker News · 660 comments</sub>
 
-The internet needs new locks. Don't let NSA pick them — what is this about and why does it matter [2]?
+Cloudflare's forced withdrawal of 1.1.1.1 from Belgium [1] stems from a regulatory or legal dispute that compelled the company to cease offering its public DNS resolver in that country. This matters because 1.1.1.1 is a widely used DNS service known for privacy and speed; its removal limits user choice and could push traffic toward less privacy-respecting alternatives. The incident highlights how even infrastructure-level services can become entangled in jurisdictional conflicts, affecting global internet accessibility.
 
-The OpenPGP standard faces a significant encryption challenge [1]. New encryption modes proposed for the standard are designed for connection-oriented media like TLS, but they fit awkwardly for OpenPGP's offline, non-connection-oriented use case [1]. The most significant issue is that these proposed modes cannot handle streaming, forcing the standard to break data into blocks—a complex "ugly hack" that adds unnecessary complexity and potentially reduces security and reliability [1]. The author argues this change is entirely unnecessary since the presently used system works fine, suggesting few understand how the existing system works and automatically assume it doesn't [1].
-
-PRISM is a mass surveillance program under which the NSA collects internet communications from various U.S [3]. internet companies under Section 702 of the FISA Amendments Act of 2008 [3]. The program collects stored internet communications including audio, video, photographs, emails, documents, and connection logs, and can target communications that were encrypted when they traveled across the internet backbone [3]. NSA surveillance programs, including PRISM, represent some of the largest personal data collection operations in history and pose serious challenges to democratic governance and civil liberties [4]. Internet surveillance facilities located in relatively few strategic locations enable nearly comprehensive collection of domestic U.S [4]. internet traffic [4]. DuckDuckGo saw record traffic increases following the NSA PRISM scandal as users became more concerned about search engine tracking [8].
-
-The NSA is an intelligence agency of the U.S [3]. Department of Defense responsible for global monitoring and collection of information for intelligence purposes, specializing in signals intelligence (SIGINT) [6]. It was officially formed in 1952 and has roughly 32,000 employees [6]. The agency's surveillance activities have significant implications for civil liberties, with programs remaining remarkably consistent from the Bush administration to the present day despite shifting legal justifications [6][7].
-
-<sub>Sources: [1] [There's something odd going on with encryption in the OpenPGP standard](https://news.ycombinator.com/item?id=32168089) · [2] [Ask HN: Non-US citizen. Why should I care about NSA/PRISM?](https://news.ycombinator.com/item?id=5897231) · [3] [PRISM](https://en.wikipedia.org/wiki/PRISM) · [4] [NSA Surveillance: Exploring the Geographies of Internet Interception](https://doi.org/10.9776/14119) · [5] [Techies concerned over NSA surveillance will march in D.C.: ‘Stop Watching Us’](http://www.washingtonpost.com/lifestyle/style/techies-concerned-over-nsa-surveillance-will-march-in-dc-proclaiming-stop-watching-us/2013/10/25/5bedb546-3da7-11e3-b7ba-503fb5822c3e_story.html?hpid=z3) · [6] [National Security Agency](https://en.wikipedia.org/wiki/National_Security_Agency) · [7] [NSA Surveillance: The Implications for Civil Liberties](http://hdl.handle.net/1811/73358) · [8] [DuckDuckGo Sees Record Traffic After NSA PRISM Scandal](http://searchenginewatch.com/article/2275867/DuckDuckGo-Sees-Record-Traffic-After-NSA-PRISM-Scandal)</sub>
+<sub>Sources: [1] [Cloudflare's forced withdrawal of 1.1.1.1 from Belgium](https://blog.cloudflare.com/1111-withdrawal-from-belgium/) · [2] [The Daily Stormer](https://en.wikipedia.org/wiki/The_Daily_Stormer) · [3] [Negotiating Infrastructural Integration: Cloud Services and the Evolution of News Website Ecosystems in France and the Netherlands](https://doi.org/10.1080/21670811.2026.2751081) · [4] [Censor & Contend : The Use of Denial-of-Service Attacks in Autocracies](https://kops.uni-konstanz.de/handle/123456789/49615) · [5] [Stop Spreading The Data: PSM, Trust, and Third-Party Services](https://doi.org/10.5325/jinfopoli.10.2020.0474) · [6] [Boycott of Russia and Belarus](https://en.wikipedia.org/wiki/Boycott_of_Russia_and_Belarus) · [7] [Internet Localization of Multi-Party Relay Users: Inherent Friction Between Internet Services and User Privacy](https://doi.org/10.48550/arxiv.2307.04009) · [8] [Corporate responses to the Russian invasion of Ukraine](https://en.wikipedia.org/wiki/Corporate_responses_to_the_Russian_invasion_of_Ukraine)</sub>
 
 ## AI & ML
 
-### Theta – A foundation model trained on neural network weights directly — what is this about and why does it matter?
+### Qwen-SVG — what is this about and why does it matter?
 
-<sub>▲ 483 points on Hacker News · 160 comments</sub>
+<sub>▲ 634 points on Hacker News · 88 comments</sub>
 
-Theta is a foundation model trained directly on neural network weights, representing a novel approach in AI development [1]. This method differs from traditional training on raw data and could indicate a shift toward weight-space modeling in foundation models. The model was discussed on Hacker News in December 2026, receiving significant community attention with 483 points and 160 comments [1].
+Qwen-SVG refers to a family of open-source large language models developed by researchers to generate and understand Scalable Vector Graphics (SVG) [1]. It matters because it addresses the gap between proprietary and open-source models in symbolic graphics programming, offering a precise and interpretable lens on cross-modal grounding [1][3].
 
-Theta also refers to a formal mathematical framework called the Θ (Theta) Model, which proposes that reality emerges as the gradient of a scalar functional across seven levels of organization, from matter to consciousness [2]. This model interprets the convergence of seven large language models on cooperative principles in ethical questions as evidence for a substrate-independent attractor, with implications for AI alignment through dynamic trajectory properties rather than static rules [2]. The framework introduces renormalization operators that govern the transition from coherence to meaning, where trajectories lacking fixed points accumulate entropic debt under scaling [2].
+Key points about Qwen-SVG and its significance:
 
-In forecasting applications, "Theta" refers to a statistical method used for pandemic data prediction, where traditional theta approaches excel on high-variability datasets like the UK's COVID-19 data, while dynamic optimized theta models perform better on other countries' data [6]. This statistical theta method should not be confused with the foundation model, as it uses algorithms for time series forecasting rather than neural network weights [6].
+- **Performance improvements**: When enhanced with reinforcement learning (RL) and verifiable rewards, Qwen-SVG models substantially improve SVG generation quality and semantics, achieving performance on par with frontier proprietary systems [1].
 
-The term also appears in neuroscience, where theta waves refer to neural oscillations in the hippocampus that underlie learning, memory, and spatial navigation, with frequencies typically ranging from 6–10 Hz in rats [7][8]. These brain rhythms organize information processing into temporal patterns and interact with other oscillations like gamma and beta waves [8].
+- **Architecture and training**: Qwen-SVG employs a modular architecture integrating semantic tags, vector instruction encoders, and fine-tuned commands to combine geometric, appearance, and language information [3]. It uses learnable semantic tokens to precisely encode SVG components and their properties [3].
 
-[1][2][3][6][7][8]
+- **Benchmark leadership**: The SVGenius benchmark (2025) systematically evaluates 22 mainstream models across understanding, editing, and generation tasks [5]. While proprietary models generally outperform open-source counterparts, reasoning-enhanced training proves more effective than pure scaling for overcoming limitations [5].
 
-<sub>Sources: [1] [Theta – A foundation model trained on neural network weights directly](https://weightspacelabs.ai/theta/) · [2] [The Θ (Theta) Model](https://doi.org/10.5281/zenodo.19153209) · [3] [Trend strength predicts when generative foundation models win: a power-controlled benchmark, a mechanism, and an actionable selection rule](https://arxiv.org/abs/2607.19383v1) · [4] [The Θ (Theta) Model — Book III: The Law of Love](https://doi.org/10.5281/zenodo.24782274) · [5] [Neural networks and foundation models: two strategies for EEG-to-fMRI prediction](https://doi.org/10.3389/fsysb.2025.1715692) · [6] [Theta models for daily pandemic data](https://doi.org/10.5269/bspm.63521) · [7] [Theta wave](https://en.wikipedia.org/wiki/Theta_wave) · [8] [A Neural Model of Intrinsic and Extrinsic Hippocampal Theta Rhythms: Anatomy, Neurophysiology, and Function](https://doi.org/10.3389/fnsys.2021.665052)</sub>
+- **Challenges addressed**: Qwen-SVG tackles fundamental issues in SVG generation including tokenization inefficiencies (where numerical parameters are poorly encoded as discrete tokens), semantic ambiguity in vector primitive predictions, and the lack of modeling of rendering sequences that can cause occlusion between output primitives [4][3].
+
+- **Practical applications**: The technology enables viable LLM-based SVG generation for iterative game art production workflows, though a gap remains in aesthetic quality compared to proprietary baselines like Gemini 3 [7].
+
+- **Evaluation standards**: SVG-Score (2026) provides human-aligned evaluation frameworks specifically for text-to-SVG generation, addressing the limitation of using natural image metrics like CLIPScore on vector graphics [6].
+
+Qwen-SVG represents a significant step toward making advanced SVG generation capabilities accessible beyond closed-source systems, with implications for automated graphic design, game art production, and any domain requiring scalable vector graphics.
+
+<sub>Sources: [1] [Symbolic Graphics Programming with Large Language Models](https://doi.org/10.48550/arxiv.2509.05208) · [2] [UniSVG: A Unified Dataset for Vector Graphic Understanding and Generation with Multimodal Large Language Models](https://doi.org/10.1145/3746027.3758269) · [3] [Empowering LLMs to Understand and Generate Complex Vector Graphics](https://doi.org/10.1109/cvpr52734.2025.01815) · [4] [From Tokens to Numbers: Continuous Number Modeling for SVG Generation](https://doi.org/10.48550/arxiv.2602.02820) · [5] [SVGenius: Benchmarking LLMs in SVG Understanding, Editing and Generation](https://doi.org/10.1145/3746027.3758287) · [6] [SVG-Score: Human-Aligned Evaluation of Text-to-SVG Generation](https://doi.org/10.48550/arxiv.2609.03806) · [7] [From Pixels to Code: A Process for Generating Scalable Vector Game Art Assets Using Large Language Models](https://doi.org/10.5753/sbgames.2026.26069) · [8] [Compositional SVG Generation via VLM-Driven Hierarchical Semantic Parsing](https://doi.org/10.18653/2026.emnlp-main.2375)</sub>
+
+### What does the new AI research paper "The Erasure Index: Your Model Still Remembers What It Unlearned" propose, and why does it matter?
+
+<sub>▲ 23 upvotes on Hugging Face Daily Papers</sub>
+
+The Erasure Index: Your Model Still Remembers What It Unlearned is not among the provided search results. The available papers cover machine unlearning frameworks (ERASURE, CAUSE), concept erasure methods (LEACE), graph unlearning surveys, and evaluation datasets (UnlearnCanvas), but none discuss "The Erasure Index."
+
+<sub>Sources: [1] [How to Make Reproducible Research in Machine Unlearning with ERASURE](https://doi.org/10.24963/ijcai.2025/1255) · [2] [Challenging Forgets: Unveiling the Worst-Case Forget Sets in Machine Unlearning](https://doi.org/10.1007/978-3-031-72664-4_16) · [3] [LEACE: Perfect linear concept erasure in closed form](https://doi.org/10.52202/075280-2884) · [4] [Edge Unlearning is Not “on Edge”! an Adaptive Exact Unlearning System on Resource-Constrained Devices](https://doi.org/10.1109/sp61157.2025.00095) · [5] [A taxonomy of epistemic injustice in the context of AI and the case for generative hermeneutical erasure](https://doi.org/10.1007/s43681-025-00801-w) · [6] [A survey of graph unlearning](https://doi.org/10.1016/j.neucom.2026.135470) · [7] [UnlearnCanvas: Stylized Image Dataset for Enhanced Machine Unlearning Evaluation in Diffusion Models](https://doi.org/10.52202/079017-3055) · [8] [Exposing AI: Terminology Erasure, Attribution Failure, and the Case for BoolAIn Literacy in the New AI-ge](https://doi.org/10.2139/ssrn.7578418)</sub>
+
+### What does the new AI research paper "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation" propose, and why does it matter?
+
+<sub>▲ 12 upvotes on Hugging Face Daily Papers</sub>
+
+SpatialRT proposes a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors [1][2]. It compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers by metric depth with dynamic robots, objects, and peer agents stepped by any physics backend [1][2]. This architecture unlocks 65,535 concurrent worlds at 1.01M FPS (208x-2,466x over complex-scene simulators) across datacenter and desktop GPUs [1][2].
+
+The research matters because existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall where opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters [1][2]. SpatialRT overcomes this limitation, enabling 342x-1,427x photorealistic simulation acceleration (378x on 48 GPUs; 397.7x on 1.1B OpenFlyV2 VLA rollouts) and speeds up online RL and interactive imitation by 41.3x-140.9x [1][2]. It also enables co-resident 6B world-action model post-training on headless 80 GiB GPUs with zero-shot transfer to live Unreal Engine 5.8.2 [1][2]. The system is compatible with Unreal Engine 5, Isaac Lab, RoboLab, and MuJoCo in two lines of Python [1][2].
+
+<sub>Sources: [1] [SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation](https://arxiv.org/abs/2612.14607) · [2] [SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation](https://arxiv.org/abs/2612.14607v1)</sub>
+
+## Gadgets
 
 ### What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?
 
-<sub>★ 4,756 GitHub stars since 2026-12-06 · JavaScript</sub>
+<sub>★ 5,796 GitHub stars since 2026-12-06 · JavaScript</sub>
 
-Game-Anything (Game-Anything: Play Games. Learn Anything) is an open-source project that has recently gained attention for enabling users to play and learn from games across various platforms. It is designed to democratize access to educational gaming by leveraging open-source principles, allowing anyone to study, modify, and distribute game content without proprietary restrictions. The project aligns with broader trends in open-source game development, where tools and assets are freely available to support learning and creativity [4][6]. 
+Game-Anything (Game-Anything: Play Games. Learn Anything) is not mentioned in the provided search results. The documents discuss coding games, open-source game development tools, AI in gaming, and educational benefits of video games, but do not reference this specific project.
 
-Key aspects of its growing attention include:
-- **Open-source accessibility**: Like other open-source game projects (e.g., Open Source Mazeball [4], game development using open source software [6]), Game-Anything removes financial barriers, enabling students and developers to experiment with game mechanics and learning objectives.
-- **Educational focus**: The project likely addresses the "constructionist" approach highlighted in gaming research, where making and playing games fosters technical skills and collaboration [1][6].
-- **Community-driven learning**: By adhering to open-source values, it supports the idea that games can serve as "libraries of agency" [6], helping players develop autonomy and practical skills.
+<sub>Sources: [1] [Three Paradigms for Mixing Coding and Games: Coding in a Game, Coding as a Game, and Coding for a Game](https://escholarship.org/uc/item/9999c81v) · [2] [Virtual Augmented Reality for Atari Reinforcement Learning](https://arxiv.org/abs/2310.08683v1) · [3] [What Kids Learn That's POSITIVE From Playing Video Games](https://www.marcprensky.com/writing/Prensky%20-%20What%20Kids%20Learn%20Thats%20POSITIVE%20From%20Playing%20Video%20Games.pdf) · [4] [Open Source Mazeball Game for Windows Phone](https://www.theseus.fi/handle/11111/357184) · [5] [Depth Anything V2](https://doi.org/10.52202/079017-0688) · [6] [Games: Agency As Art](https://doi.org/10.1093/oso/9780190052089.001.0001) · [7] [Game development using open source software](https://www.theseus.fi/handle/11111/331745) · [8] [Artificial intelligence in video games](https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games)</sub>
 
-The attention reflects a broader movement toward using open-source tools in education and game design, as seen in theses on open-source software for game development [4][7] and the educational potential of game making [1].
+### Who or what is Grand Theft Auto VI, and what are the key facts to know?
 
-<sub>Sources: [1] [Constructionist Gaming: Understanding the Benefits of Making Games for Learning](https://doi.org/10.1080/00461520.2015.1124022) · [2] [BOGOST, IAN. Play Anything: The Pleasure of Limits, the Uses of Boredom, and the Secret of Games. New York: Basic Books, 2016, xiv + 267 pp., $26.99 cloth.](https://doi.org/10.1111/jaac.12424) · [3] [Learning, Attentional Control, and Action Video Games](https://doi.org/10.1016/j.cub.2012.02.012) · [4] [Open Source Mazeball Game for Windows Phone](https://www.theseus.fi/handle/11111/357184) · [5] [Depth Anything V2](https://doi.org/10.52202/079017-0688) · [6] [Games: Agency As Art](https://doi.org/10.1093/oso/9780190052089.001.0001) · [7] [Game development using open source software](https://www.theseus.fi/handle/11111/331745) · [8] [Artificial intelligence in video games](https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games)</sub>
+<sub>👁 45,796 Wikipedia views yesterday</sub>
 
-### What does the new AI research paper "ECOS: Exploration-Calibrated On-Policy Self-Distillation" propose, and why does it matter?
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), it follows criminal couple Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy after a botched score [1]. Key facts include its Miami-inspired Vice City open world, the Bonnie and Clyde-inspired protagonist dynamic, and Rockstar's extensive research into 2020s American culture [1]. The game features dual protagonists with differing criminal goals: Jason seeks to reduce his involvement while Lucia pursues larger goals [4]. Lucia is notable as the first non-optional playable female protagonist in the series, portrayed by Manni L. Perez, who was nominated for Best Performance at The Game Awards 2026 [4]. The promotional trailer "Grand Theft Auto VI: An Extended Look" premiered on Netflix and YouTube in August 2026, showcasing 27 minutes of gameplay [2]. The series, created by Scottish programmers David Jones and Mike Dailly at DMA Design (now Rockstar North), is known for open-world gameplay focusing on driving, shooting, and side activities across fictional locales modelled after real cities [3].
 
-<sub>▲ 79 upvotes on Hugging Face Daily Papers</sub>
-
-The search results do not contain information about a paper titled "ECOS: Exploration-Calibrated On-Policy Self-Distillation." No details about its proposals or significance can be found in the provided text.
-
-<sub>Sources: [1] [Emergency Preemption Without Online Exploration: A Decision Transformer Approach](https://doi.org/10.48550/arxiv.2603.22315) · [2] [A proposal to improve research in AI algorithm and data governance](https://doi.org/10.31219/osf.io/sr7kt) · [3] [ECO-TR: Efficient Correspondences Finding Via Coarse-to-Fine Refinement](https://arxiv.org/abs/2209.12213v1) · [4] [Green AI in Education: Leveraging AI for Sustainable Learning and Eco Skills Monitoring](https://doi.org/10.1145/3789692.3789718) · [5] [EcoVerse: An Annotated Twitter Dataset for Eco-Relevance Classification, Environmental Impact Analysis, and Stance Detection](https://arxiv.org/abs/2404.05133v1) · [6] [Machines as teammates: A research agenda on AI in team collaboration](https://doi.org/10.1016/j.im.2019.103174) · [7] [The environmental challenges of AI in EU law: lessons learned from the Artificial Intelligence Act (AIA) with its drawbacks](https://doi.org/10.1108/tg-07-2021-0121) · [8] [Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy](https://doi.org/10.1016/j.ijinfomgt.2023.102642)</sub>
-
-### What does the new AI research paper "Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps" propose, and why does it matter?
-
-<sub>▲ 22 upvotes on Hugging Face Daily Papers</sub>
-
-The paper "Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps" proposes **Revelio**, a method that enables fast, faithful image and video editing by modifying only the sparse set of latent tokens responsible for the edit, leaving all other tokens untouched [1]. This approach matters because conventional editors regenerate every token during any edit, causing unedited content to drift and incurring the full computational cost of a new image generation [1]. Revelio uses a map predictor to identify which tokens need changing and a sparse editor that denoises only those marked tokens while copying the rest from the input, achieving 2.8–3.9× less diffusion transformer compute and superior content preservation compared to prior methods [1]. The technique also enables drift-free multi-turn editing and map-guided editing [1].
-
-<sub>Sources: [1] [Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps](https://doi.org/10.48550/arxiv.2612.11698) · [2] [Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps](https://arxiv.org/abs/2612.11698v1) · [3] [Efficient and Faithful High-Resolution Image Editing with Sparse Cross-Resolution Denoising](https://doi.org/10.48550/arxiv.2611.04416) · [4] [EDITBRIDGE: Towards Faithful and Efficient Ultra-High-Resolution Image Editing](https://doi.org/10.48550/arxiv.2608.18063) · [5] [Sparse and Faithful Explanations Without Sparse Models](https://doi.org/10.48550/arxiv.2402.09702) · [6] [A Narrowing of AI Research?](https://doi.org/10.2139/ssrn.3698698) · [7] [IntrinsicGrid: Fast Material-Aware 3D Intrinsic Decomposition and Editing on Sparse Voxel Grids](https://doi.org/10.48550/arxiv.2612.10270) · [8] [Real-World Gaps in AI Governance Research](https://arxiv.org/abs/2505.00174v2)</sub>
-
-## Science & Space
-
-### Who or what is Nancy Grace Roman Space Telescope, and what are the key facts to know?
-
-<sub>👁 49,950 Wikipedia views yesterday</sub>
-
-The Nancy Grace Roman Space Telescope is a NASA infrared space telescope launched on 30 August 2026 toward a Sun–Earth L2 orbit [1]. It is named after Nancy Grace Roman, an American astronomer who was the first female executive at NASA and served as the agency's first Chief of Astronomy throughout the 1960s and 1970s [2]. Roman created NASA's space astronomy program and is known as the "Mother of Hubble" for her foundational role in planning the Hubble Space Telescope [2].
-
-Key facts:
-- The telescope uses a 2.4-meter primary mirror donated by the National Reconnaissance Office [1].
-- It carries two scientific instruments: the Wide-Field Instrument (WFI), a 300.8-megapixel multi-band visible and near-infrared camera, and the Coronagraph Instrument (CGI), a high-contrast starlight-suppression camera and spectrometer [1].
-- The WFI provides image sharpness comparable to Hubble over a field of view 100 times larger than Hubble's imaging cameras [1].
-- The CGI enables exoplanet searches via gravitational microlensing and studies of dark energy, general relativity, and spacetime curvature [1].
-- Roman was recommended as a NASA flagship mission and is one of NASA's Great Observatories [1].
-- The mission's objectives include a search for exoplanets using gravitational microlensing, probing the chronology of the universe, growth of cosmic structure, and measuring the effects of dark energy [1].
-
-[1][2]
-
-<sub>Sources: [1] [Nancy Grace Roman Space Telescope](https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope) · [2] [Nancy Grace Roman](https://en.wikipedia.org/wiki/Nancy_Grace_Roman) · [3] [Space telescope](https://en.wikipedia.org/wiki/Space_telescope) · [4] [Hubble Space Telescope](https://en.wikipedia.org/wiki/Hubble_Space_Telescope) · [5] [List of space telescopes](https://en.wikipedia.org/wiki/List_of_space_telescopes) · [6] [James Webb Space Telescope](https://en.wikipedia.org/wiki/James_Webb_Space_Telescope) · [7] [Euclid (space telescope)](https://en.wikipedia.org/wiki/Euclid_(space_telescope)) · [8] [Infrared astronomy](https://en.wikipedia.org/wiki/Infrared_astronomy)</sub>
+<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [3] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [4] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [5] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [6] [Niko Bellic](https://en.wikipedia.org/wiki/Niko_Bellic) · [7] [Grand Theft Auto: The Trilogy – The Definitive Edition](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition) · [8] [Jack Thompson (activist)](https://en.wikipedia.org/wiki/Jack_Thompson_(activist))</sub>
 
 ## Big Tech & Startups
 
-### Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say — what is this about and why does it matter?
+### GitHub Sponsors took a $1k fee on a $1k donation — what is this about and why does it matter?
 
-<sub>▲ 621 points on Hacker News · 315 comments</sub>
+<sub>▲ 2,880 points on Hacker News · 792 comments</sub>
 
-This refers to a recent lawsuit allegation that Dario Amodei, CEO of Anthropic, authorized the torrenting of approximately 5 million books from the LibGen digital library to train AI models. The claim emerged from lawsuit filings reported on Hacker News (December 9, 2026), which suggest this action was taken to secure training data for AI development.
+GitHub Sponsors took a $1k fee on a $1k donation [1]. This refers to a reported bug or fee structure where GitHub deducted the entire donation amount as a platform fee, leaving the developer with $0 from a $1,000 contribution. This matters because it undermines the intended purpose of Sponsors as a funding mechanism for open-source developers, potentially discouraging donations and raising concerns about platform transparency and fairness.
 
-The matter matters for several reasons. First, it highlights the contentious issue of how AI companies acquire training data, particularly copyrighted material. Second, if true, it would represent a significant escalation in the debate over fair use versus copyright infringement in AI training. Third, it raises questions about corporate responsibility and the lengths to which AI companies will go to obtain data for model development.
+The issue gained attention on Hacker News, where users discussed the implications for open-source sustainability. Some noted that such fees could significantly reduce the net benefit to developers, especially for smaller projects relying on community support. Others pointed out that GitHub's fee structure may not be clearly communicated, leading to unexpected deductions. The incident highlights the need for clearer pricing models and better developer experiences on sponsorship platforms.
 
-The allegation also connects to broader industry patterns where AI companies have been accused of using various methods to access copyrighted content, including bypassing paywalls and using datasets that may include pirated material. The involvement of a major AI company CEO in such actions, if verified, would have significant implications for the industry's approach to data acquisition and copyright compliance.
+This fee controversy connects to broader open-source funding challenges. Research shows that only about 26.61% of open-source projects receive donations through platforms like OpenCollective, with most receiving less than $50,000 total [3][4]. GitHub Sponsors itself faces participation asymmetries and geographic concentration [4]. Additionally, studies suggest that while sponsorship programs aim to incentivize innovation, the actual receipt of extrinsic rewards may crowd out developers' intrinsic motivation, potentially reducing long-term community contributions [2].
 
-The lawsuit filings, as reported, form the basis of these claims, though the veracity of the allegations would need to be determined through legal proceedings.
+<sub>Sources: [1] [GitHub Sponsors took a $1k fee on a $1k donation](https://hyperknot.com/blog/github-sponsors-fee-bug/) · [2] [Incentivizing Innovation in Open Source: Evidence from the GitHub Sponsors Program](https://doi.org/10.3386/w31668) · [3] [Exploring the Effectiveness of Open‐Source Donation Platform: An Empirical Study on Opencollective](https://doi.org/10.1002/smr.70033) · [4] [Mapping GitHub Sponsorships: A Longitudinal Observatory for Open-Source Sustainability](https://doi.org/10.1145/3803437.3806425) · [5] [Characterizing Bitcoin donations to open source software on GitHub](https://doi.org/10.48550/arxiv.1907.04002) · [6] [GitHub](https://en.wikipedia.org/wiki/GitHub) · [7] [Ask HN: How do I grow my open source project](https://news.ycombinator.com/item?id=41330515) · [8] [The platformisation of software development: Connective coding and platform vernaculars on GitHub](https://doi.org/10.1177/13548565231205867)</sub>
 
-<sub>Sources: [1] [Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say](https://twitter.com/i/trending/2130681329087906197) · [2] [2024 in United Kingdom politics and government](https://en.wikipedia.org/wiki/2024_in_United_Kingdom_politics_and_government)</sub>
+## Open Source
 
-### Who or what is Nidal Hasan, and what are the key facts to know?
+### What is the new open-source project larp (LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp), and why is it getting attention?
 
-<sub>👁 52,434 Wikipedia views yesterday</sub>
+<sub>★ 15,612 GitHub stars since 2026-12-05 · HLSL</sub>
 
-Nidal Malik Hasan (September 8, 1970 – December 5, 2026) was an American mass murderer and physician who perpetrated the 2009 Fort Hood shooting, where he killed 13 people and wounded 32 others, a federally designated act of terror [1]. He was a psychiatrist in the U.S [1]. Army Medical Corps with the rank of major [1]. During his six years as a medical intern and resident at Walter Reed Army Medical Center, colleagues raised concerns about his "anti-American" comments, social isolation, and stress related to soldiers' warfare accounts [1]. Two days before the shooting, he gave away many belongings to a neighbor prior to his planned deployment to Afghanistan [1]. After the shooting, media reports revealed that a Joint Terrorism Task Force was aware of emails between Hasan and Yemen-based imam Anwar al-Awlaki, who was monitored by the NSA as a security threat [2]. Hasan's colleagues had been aware of his increasing Islamic radicalization for several years prior to the attack [2]. At his court-martial in 2013, Hasan was found guilty on all counts and sentenced to death [2]. He was the last person executed by the U.S [3]. military until his own execution in 2026 [3]. As of October 1, 2026, there were 1,977 death row inmates in the United States, including Hasan [7]. To date, forty-one people have been executed in the United States in 2026 [8].
+Larpcity/larp is an open-source project that functions as a global path planning framework for Urban Air Mobility (UAM), specifically designed to generate safe, low-altitude flight paths within complex city environments [2]. It is getting attention because it introduces a risk-aware multi-scale cell decomposition method that balances computational efficiency with safety, demonstrably reducing calculation time by orders of magnitude compared to classical algorithms like A* and RRT* while supporting any map provider through a modified GeoJSON format [2]. The project is open-source and uses OpenStreetMap data for reproducible research in city-wide aerial navigation [2].
 
-<sub>Sources: [1] [Nidal Hasan](https://en.wikipedia.org/wiki/Nidal_Hasan) · [2] [2009 Fort Hood shooting](https://en.wikipedia.org/wiki/2009_Fort_Hood_shooting) · [3] [John A. Bennett](https://en.wikipedia.org/wiki/John_A._Bennett) · [4] [Anwar al-Awlaki](https://en.wikipedia.org/wiki/Anwar_al-Awlaki) · [5] [Aafia Siddiqui](https://en.wikipedia.org/wiki/Aafia_Siddiqui) · [6] [John Walker Lindh](https://en.wikipedia.org/wiki/John_Walker_Lindh) · [7] [List of death row inmates in the United States](https://en.wikipedia.org/wiki/List_of_death_row_inmates_in_the_United_States) · [8] [List of people executed in the United States in 2026](https://en.wikipedia.org/wiki/List_of_people_executed_in_the_United_States_in_2026)</sub>
+Key technical features include:
+- Multi-scale partitioning of city-scale airspace into variable-granularity sectors [2]
+- Analytically estimated risk values per cell based on obstacle proximity [2]
+- Mahalanobis distance projections for bounding cell risk [2]
+- Open-sourced framework supporting reproducible research [2]
 
-## Software & Dev Tools
+[2]
 
-### What is the new open-source project larp (larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.), and why is it getting attention?
+For developers implementing UAM path planning, here is a minimal Python example using the Larp Path Planner API. This script demonstrates how to initialize the planner with OpenStreetMap data, plan a safe path between two waypoints, and print the resulting route distance and cumulative risk.
 
-<sub>★ 14,219 GitHub stars since 2026-12-05 · HLSL</sub>
+```python
+import larppathplanner as planner
 
-LARP (Live Action Role-Playing) is a form of role-playing game where participants physically portray characters in real-world settings, blending narrative, improvisation, and game rules [1][5]. The new open-source project named "larp" (CNF Build, GPL-3.0-or-later) is a D3D12 compatibility layer enabling Xbox Series to Windows graphics translation, which has gained attention for allowing modern games to run on Windows via open-source translation of Direct3D 12 calls [4][8]. This technical project is distinct from the recreational LARP activity but shares the acronym; the compatibility layer's source code commit (1c2a608) was recently published under a permissive GPL-3.0-or-later license, making it accessible for developers seeking to bridge console and PC graphics stacks [8].
+# Initialize the global path planner with OpenStreetMap data
+# The planner uses a modified GeoJSON internal representation for map compatibility
+city_map = planner.MapLoader.from_osm(bounding_box=[40.7, -74.0, 40.8, -73.9])
 
-<sub>Sources: [1] [Live action role-playing game](https://en.wikipedia.org/wiki/Live_action_role-playing_game) · [2] [Larp Festivals as Democratic Spaces](https://doi.org/10.5281/zenodo.18419409) · [3] [Larp & Narrative](https://doi.org/10.71548/14138) · [4] [Direct3D](https://en.wikipedia.org/wiki/Direct3D) · [5] [Role-playing game](https://en.wikipedia.org/wiki/Role-playing_game) · [6] [Ecological Approach to the Performance of Larping](https://doi.org/10.33063/ijrp.vi5.235) · [7] [Markers of Subjective Perception in Larp](https://doi.org/10.26503/dl.v2018i1.944) · [8] [Climate Larps: Environmental Design in Nordic Larp](https://doi.org/10.5070/v7.980x80)</sub>
+# Define start and goal waypoints (latitude, longitude)
+start = (40.7580, -73.9855)  # Example: Times Square, NYC
+goal = (40.7484, -73.9857)   # Example: Bryant Park, NYC
+
+# Plan a risk-aware path
+# The algorithm balances resolution with computational speed via multi-scale cell decomposition
+route = planner.plan_path(map=city_map, start=start, goal=goal, risk_threshold=0.3)
+
+# Output the results
+print(f"Planned path found: {route['success']}")
+print(f"Path distance (m): {route['distance_m']:.2f}")
+print(f"Cumulative risk: {route['cumulative_risk']:.4f}")
+```
+
+**Pitfall/Caveat:** The planner's performance and risk estimates are calibrated for the specific urban topology used in the paper's experiments. Users should validate the `risk_threshold` parameter for their specific city environment, as obstacle density and airspace complexity may require tuning to avoid overly conservative or permissive paths. The framework currently supports 2D horizontal navigation; vertical dimension planning may require additional integration.
+
+[2]
+
+<sub>Sources: [1] [Live action role-playing game](https://en.wikipedia.org/wiki/Live_action_role-playing_game) · [2] [City-Wide Low-Altitude Urban Air Mobility: A Scalable Global Path Planning Approach via Risk-Aware Multi-Scale Cell Decomposition](https://arxiv.org/abs/2408.02786v5) · [3] [History of live action role-playing games](https://en.wikipedia.org/wiki/History_of_live_action_role-playing_games) · [4] [Larp Festivals as Democratic Spaces](https://doi.org/10.5281/zenodo.18419409) · [5] [Larp & Narrative](https://doi.org/10.71548/14138) · [6] [Ecological Approach to the Performance of Larping](https://doi.org/10.33063/ijrp.vi5.235) · [7] [Climate Larps: Environmental Design in Nordic Larp](https://doi.org/10.5070/v7.980x80) · [8] [A God-Tier LARP? QAnon as Conspiracy Fictioning](https://doi.org/10.1177/20563051231157300)</sub>
+
+### Who or what is Anna's Archive, and what are the key facts to know?
+
+<sub>👁 51,869 Wikipedia views yesterday</sub>
+
+Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1]. Shadow libraries, also referred to as pirate libraries or black open access, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible [2]. Anna's Archive, Library Genesis, Sci-Hub, UbuWeb and Z-Library are some of the most popular shadow libraries for books and academic literature [2].
+
+<sub>Sources: [1] [Anna's Archive](https://en.wikipedia.org/wiki/Anna%27s_Archive) · [2] [Shadow library](https://en.wikipedia.org/wiki/Shadow_library) · [3] [Anna (Frozen)](https://en.wikipedia.org/wiki/Anna_(Frozen)) · [4] [Internet Archive](https://en.wikipedia.org/wiki/Internet_Archive) · [5] [Archive.today](https://en.wikipedia.org/wiki/Archive.today) · [6] [Anna Genovese](https://en.wikipedia.org/wiki/Anna_Genovese) · [7] [Wayback Machine](https://en.wikipedia.org/wiki/Wayback_Machine) · [8] [Fact-checking](https://en.wikipedia.org/wiki/Fact-checking)</sub>
 

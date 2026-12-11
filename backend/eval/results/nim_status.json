@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10 01:34 UTC",
+  "date": "2026-12-11 00:52 UTC",
   "key_present": true,
   "results": [
     {
@@ -15,17 +15,17 @@
     {
       "check": "embed:nvidia/nemotron-3.5-embed-1b",
       "ok": true,
-      "detail": "[[0.08929443, -0.04107666, -0.030212402, -0.018478394, -0.014839172, 0.04156494,"
+      "detail": "[[0.08929443, -0.040802002, -0.030197144, -0.01852417, -0.014907837, 0.04156494,"
     },
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4431040287017822, -3.1775636672973633]"
+      "detail": "[-2.4431047439575195, -3.177563428878784]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 7.7s, keys=['artifacts'], finish=SUCCESS, 56 KB"
+      "detail": "HTTP 200 in 6.4s, keys=['artifacts'], finish=SUCCESS, 56 KB"
     },
     {
       "check": "image:google",
@@ -70,7 +70,7 @@
     {
       "check": "timeline:events",
       "ok": true,
-      "detail": "nemotron-3.5-bolt-e4b events=3 dated-in-source=3"
+      "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
     },
     {
       "check": "agreement:matrix",
@@ -85,7 +85,7 @@
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=4 dropped=0 rerank=yes"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=3 facts=3 dropped=1 rerank=yes"
     },
     {
       "check": "places:map",
@@ -93,19 +93,24 @@
       "detail": "nemotron-3.5-bolt-e4b places=4 (Taj Mahal, Agra, Humayun's tomb, Delhi) span=178"
     },
     {
+      "check": "glossary:terms",
+      "ok": true,
+      "detail": "nemotron-3.5-bolt-e4b terms=4 (Transformer (deep learning), Attention (machine l"
+    },
+    {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 12.99s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 7.7s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 5.29"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.06"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "2 code block(s), 3 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 5 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
@@ -115,12 +120,12 @@
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=4.5(2 backed) against=4.5(2 backed) 8.4s"
+      "detail": "Too close to call for=6.0(3 backed) against=5.0(2 backed) 28.3s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=192KB hi=80KB"
+      "detail": "magpie en=188KB hi=82KB"
     },
     {
       "check": "chat:smalltalk",
