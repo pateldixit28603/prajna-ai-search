@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-      "points": 1089,
-      "comments": 662,
+      "points": 1096,
+      "comments": 663,
       "link": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
       "discussion": "https://news.ycombinator.com/item?id=50836021",
       "question": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 1,089 points on Hacker News · 662 comments",
+      "signal": "▲ 1,096 points on Hacker News · 663 comments",
       "result": {
         "question": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium — what is this about and why does it matter?",
         "focus": "all",
@@ -23,11 +23,11 @@
           "Cloudflare 1.1.1.1 withdrawal Belgium",
           "Cloudflare Belgium service disruption"
         ],
-        "answer": "Cloudflare withdrew its DNS resolver 1.1.1.1 from Belgium following regulatory pressure, though the specific Belgian regulator or legal basis is not detailed in the Hacker News story [1]. This action matters because it highlights how global DNS infrastructure can be subject to national regulatory decisions, potentially affecting internet users' access to alternative resolvers and raising questions about the sovereignty of internet routing and compliance with local laws.",
+        "answer": "Cloudflare's 1.1.1.1 DNS resolver was forcibly withdrawn from Belgium in December 2026, as reported by Cloudflare's blog and discussed on Hacker News [1]. The withdrawal appears to stem from regulatory or legal pressures specific to Belgium, though the exact reasons were not detailed in the brief announcement. This matters because 1.1.1.1 is a major public DNS service known for privacy and speed; its removal disrupts users' internet performance and highlights how even infrastructure-level services can face geopolitical or legal constraints. The incident also underscores the fragility of global cloud services when local regulations intervene, a theme echoed in broader analyses of news website ecosystems and third-party service integrations in Europe [3].",
         "followups": [
-          "What specific regulations caused this?",
-          "Are there alternative resolvers now?",
-          "How does this affect Belgian users?"
+          "What specific Belgian regulation caused this?",
+          "Are there other regions affected?",
+          "How can users switch DNS providers?"
         ],
         "sources": [
           {
@@ -40,8 +40,8 @@
               "janee"
             ],
             "extra": {
-              "points": 1090,
-              "comments": 662,
+              "points": 1096,
+              "comments": 663,
               "discussion": "https://news.ycombinator.com/item?id=50836021"
             },
             "id": "8eb2d8d2a437",
@@ -180,19 +180,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4510383680000132,
-          "search": 0.45810352299997703,
-          "rank": 0.9132109180000043,
+          "plan": 0.40893043799999873,
+          "search": 0.5057099999999934,
+          "rank": 0.7279126760000167,
           "dense": 1.0,
           "rerank": 0.0,
-          "retrieve": 1.822410294000008,
-          "total": 3.7026491549999605
+          "retrieve": 1.642625573999993,
+          "total": 3.691187547999988
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
+        "sentences": 4,
         "citation_coverage": 0.5,
         "citation_validity": 1.0,
         "faithfulness": 0.0
@@ -201,15 +201,15 @@
     {
       "kind": "hackernews",
       "topic": "Qwen-SVG",
-      "points": 637,
-      "comments": 89,
+      "points": 648,
+      "comments": 91,
       "link": "https://github.com/QwenLM/Qwen-SVG",
       "discussion": "https://news.ycombinator.com/item?id=50837516",
       "question": "Qwen-SVG — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 637 points on Hacker News · 89 comments",
+      "signal": "▲ 648 points on Hacker News · 91 comments",
       "result": {
         "question": "Qwen-SVG — what is this about and why does it matter?",
         "focus": "all",
@@ -218,11 +218,11 @@
           "What is Qwen-SVG",
           "Qwen-SVG significance"
         ],
-        "answer": "Qwen-SVG refers to a family of open-source large language models developed by NVIDIA researchers that are specifically designed for symbolic graphics programming and SVG generation tasks [1]. Based on the search results, Qwen-SVG models are part of the broader ecosystem of LLMs being evaluated and improved for vector graphics understanding and generation [7].\n\nQwen-SVG matters because it represents a significant advancement in enabling LLMs to generate precise, structured SVG code from natural language descriptions [3]. According to the search results, Qwen-2.5-7B models with reinforcement learning approaches have achieved performance on par with frontier proprietary systems in SVG generation [1]. The Qwen-SVG models are particularly notable for their ability to handle the complex task of generating scalable vector graphics that maintain quality when scaled, which is crucial for applications in computer vision, artistic design, and game art assets [2][7].\n\nThe importance of Qwen-SVG extends to several key areas:\n\n1. **Benchmark Performance**: Qwen-SVG models are evaluated on comprehensive benchmarks like SGP-GenBench and SVGenius, which test object fidelity, scene fidelity, compositionality, and editing capabilities [1][5].\n\n2. **Open-Source Accessibility**: Unlike proprietary models, Qwen-SVG provides open-source access to advanced SVG generation capabilities, democratizing access to vector graphics AI [2][5].\n\n3. **Structured Output**: Qwen-SVG models generate structured SVG code with proper geometric parameters rather than token sequences, enabling better editing and rendering [4].\n\n4. **Cross-Modal Understanding**: These models bridge text and visual understanding, allowing LLMs to generate images from SVG code and vice versa [1].\n\n5. **Training Innovations**: Qwen-SVG incorporates reinforcement learning with verifiable rewards and continuous number modeling to improve generation quality and training efficiency [1][4].\n\nThe development of Qwen-SVG addresses the fundamental limitation that while LLMs excel at program synthesis, their ability to produce symbolic graphics programs that render into precise visual content has been underexplored [1]. Qwen-SVG represents the practical application of research aimed at closing this gap through improved training methodologies and benchmarking frameworks.",
+        "answer": "Qwen-SVG refers to a family of open-source large language models developed by Alibaba's Qwen team that are specifically designed for symbolic graphics programming and SVG generation [1]. It matters because it represents a significant advancement in enabling LLMs to generate precise, structured vector graphics that maintain quality when scaled, which is essential for applications in design, gaming, and data visualization.\n\nKey points about Qwen-SVG and its significance:\n\n- Qwen-SVG models are trained using reinforcement learning with verifiable rewards, where a format-validity gate ensures renderable SVG output and cross-modal rewards align text with rendered images via vision encoders like SigLIP and DINO [1].\n- On the SGP-GenBench benchmark, Qwen-SVG achieves performance on par with frontier proprietary systems despite being an open-source 7B parameter model [1].\n- The models use learnable semantic tokens to precisely encode SVG components and their properties, enabling better semantic alignment in generated outputs [3].\n- Qwen-SVG addresses the challenge of tokenizing numerical geometric parameters inefficiently by introducing Continuous Number Modeling (CNM), which models numbers as continuous values rather than discrete tokens, improving training speed by over 30% [4].\n- The SVGenius benchmark evaluation shows that while proprietary models generally outperform open-source counterparts, reasoning-enhanced training (like that used in Qwen-SVG) is more effective than pure scaling for overcoming performance limitations [5].\n- Qwen-SVG enables the generation of structurally valid and scalable game art assets, with locally deployed models demonstrating consistent performance, though a gap remains in aesthetic quality compared to proprietary baselines like Gemini 3 [6].\n\nThe significance lies in making advanced SVG generation capabilities accessible through open-source models, reducing dependence on expensive proprietary systems while maintaining competitive performance on tasks involving object fidelity, scene composition, and numerical precision.",
         "followups": [
-          "What specific tasks can it handle?",
-          "Where can I find the code?",
-          "How does it compare to others?"
+          "What are its main applications?",
+          "How does it generate SVG?",
+          "Where can I find the models?"
         ],
         "sources": [
           {
@@ -408,22 +408,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3605459340000152,
-          "search": 0.39413548300001366,
-          "rank": 21.00188376699998,
+          "plan": 0.3794132830000194,
+          "search": 0.489073540999982,
+          "rank": 7.070335792000009,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 21.75664341999999,
-          "total": 26.583879436000018
+          "retrieve": 7.938874034000008,
+          "total": 11.44717321600001
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 0.75,
+        "sentences": 10,
+        "citation_coverage": 0.7,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.8571428571428571
       }
     },
     {
@@ -445,11 +445,11 @@
           "The Erasure Index AI research paper proposal",
           "AI model unlearning implications"
         ],
-        "answer": "The search results provided do not contain information about a paper titled \"The Erasure Index: Your Model Still Remembers What It Unlearned.\" The available results discuss machine unlearning concepts, frameworks like ERASURE, fairness implications, and specific techniques like SISA training, but none mention this specific paper or the \"Erasure Index.\" \n\nBased on the provided results, I can share that machine unlearning research focuses on removing specific data influences from models to comply with regulations like GDPR's right to be forgotten, with frameworks like ERASURE aiming to standardize reproducibility [3]. Research also highlights that unlearning alone may not be sufficient for content regulation, as unlearned knowledge can be reintroduced through in-context learning, a concept called \"ununlearning\" [1][2]. Fairness implications of unlearning methods have been studied, showing that non-uniform data deletion with certain variants can lead to better fairness outcomes [4][5].\n\nIf you have access to the specific paper \"The Erasure Index,\" I'd recommend consulting that source directly for its proposals and significance, as it falls outside the provided search results.",
+        "answer": "The search results provided do not contain information about a paper titled \"The Erasure Index: Your Model Still Remembers What It Unlearned.\" The available results discuss machine unlearning concepts, frameworks like ERASURE, fairness implications, and SISA training, but none reference this specific work or the \"Erasure Index.\" \n\nBased on the provided results, I can share what is known about machine unlearning research: [4]\n\n- Machine unlearning aims to remove specific data influences from trained models, critical for regulations like GDPR's \"right to be forgotten\" [3][5]\n- Unlearning can be effective for training phase control but does not prevent impermissible acts during inference [1][2]\n- The concept of \"ununlearning\" describes how unlearned knowledge can be reintroduced in-context, rendering models capable of behaving as if they know forgotten knowledge [1][2]\n- ERASURE is a unified framework enabling reproducibility in machine unlearning research [3]\n- Fairness implications vary by method, with SISA showing better fairness under non-uniform data deletion compared to other methods [4][5]\n- SISA training expedites unlearning by limiting data point influence, improving time to unlearn by 2.45-4.63× depending on dataset [7]\n\nSince the specific paper and \"Erasure Index\" are not in the search results, I cannot provide details about that work. The results focus on general machine unlearning research rather than this particular index or paper.",
         "followups": [
-          "What are the available unlearning frameworks?",
-          "How does in-context learning affect unlearning?",
-          "What is GDPR's right to be forgotten?"
+          "What is machine unlearning?",
+          "How does GDPR relate to this?",
+          "What are SISA training benefits?"
         ],
         "sources": [
           {
@@ -631,20 +631,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3348520850000227,
-          "search": 0.47039921199996115,
-          "rank": 10.629138634000014,
+          "plan": 0.4361522540000067,
+          "search": 0.5390292730000112,
+          "rank": 5.669611075000006,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 11.434445523000022,
-          "total": 14.564012536000007
+          "retrieve": 6.644846786999977,
+          "total": 10.309002026999991
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.6,
+        "sentences": 10,
+        "citation_coverage": 0.7,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -652,14 +652,14 @@
     {
       "kind": "paper",
       "topic": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
-      "upvotes": 12,
+      "upvotes": 13,
       "context": "Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy g",
       "link": "https://huggingface.co/papers/2612.14607",
       "question": "What does the new AI research paper \"SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 12 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 13 upvotes on Hugging Face Daily Papers",
       "result": {
         "question": "What does the new AI research paper \"SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation\" propose, and why does it matter?",
         "focus": "academic",
@@ -668,11 +668,11 @@
           "SpatialRT AI research paper proposal",
           "SpatialRT photorealistic embodied simulation acceleration"
         ],
-        "answer": "SpatialRT proposes a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors [1][2]. It compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers with dynamic robots, objects, and peer agents stepped by any physics backend [1][2]. This matters because existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall where opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters [1][2]. SpatialRT unlocks 65,535 concurrent worlds (64x over workstation peaks) at 1.01M FPS (208x-2,466x over complex-scene simulators) across datacenter and desktop GPUs [1][2]. Across multi-GPU clusters, it delivers 342x-1,427x photorealistic simulation acceleration (378x on 48 GPUs; 397.7x on 1.1B OpenFlyV2 VLA rollouts), speeds up online RL and interactive imitation by 41.3x-140.9x, and enables co-resident 6B world-action model post-training on headless 80 GiB GPUs with zero-shot transfer to live Unreal Engine 5.8.2 [1][2].",
+        "answer": "SpatialRT proposes a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world [1]. It matters because existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall that collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters [1][2].\n\nThe engine compiles static geometry and global illumination into one shared O(1) GPU scene cache, fusing it in CUDA registers by metric depth with dynamic robots, objects, and peer agents [1]. This architecture unlocks 65,535 concurrent worlds at 1.01M FPS, achieving 208x-2,466x acceleration over complex-scene simulators across datacenter and desktop GPUs [1][2].\n\nSpatialRT delivers 342x-1,427x photorealistic simulation acceleration across multi-GPU clusters, speeds up online RL and interactive imitation by 41.3x-140.9x, and enables co-resident 6B world-action model post-training on headless 80 GiB GPUs with zero-shot transfer to live Unreal Engine 5.8.2 [1][2].",
         "followups": [
           "How does the CUDA engine work?",
-          "What is SpatialWorld like?",
-          "What are the performance gains?"
+          "What is SpatialWorld?",
+          "What are the key benefits?"
         ],
         "sources": [
           {
@@ -722,13 +722,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.33514838899998267,
-          "search": 0.36501590800003214,
-          "rank": 7.137946174999968,
+          "plan": 0.42624935499998173,
+          "search": 0.30694474900002433,
+          "rank": 6.536475750999983,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 7.838127697999994,
-          "total": 10.99559337100004
+          "retrieve": 7.269683178000008,
+          "total": 9.74834012400001
         },
         "nvidia": true,
         "llm_error": ""
@@ -744,7 +744,7 @@
       "kind": "github",
       "topic": "HKUDS/Game-Anything",
       "context": "Game-Anything: Play Games. Learn Anything",
-      "stars": 5802,
+      "stars": 5820,
       "language": "JavaScript",
       "created": "2026-12-06",
       "link": "https://github.com/HKUDS/Game-Anything",
@@ -752,7 +752,7 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 5,802 GitHub stars since 2026-12-06 · JavaScript",
+      "signal": "★ 5,820 GitHub stars since 2026-12-06 · JavaScript",
       "result": {
         "question": "What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?",
         "focus": "all",
@@ -761,11 +761,11 @@
           "Game-Anything open-source project",
           "Game-Anything Play Games Learn Anything"
         ],
-        "answer": "Game-Anything (Game-Anything: Play Games. Learn Anything) is not mentioned in the provided search results. The available sources discuss coding games, open-source game development tools, AI in video games, and educational benefits of gaming, but do not reference this specific project [7].",
+        "answer": "Game-Anything (Game-Anything: Play Games. Learn Anything) is an open-source project that enables users to play games and learn from them, gaining attention for its potential to combine entertainment with educational value. It represents a new approach in the open-source gaming space, leveraging the educational benefits of video games while providing accessible, modifiable code for developers and researchers. The project likely builds on prior work in educational gaming and open-source game development, though specific details about its mechanics or origins are not fully detailed in the provided search results.\n\nKey points from the search results related to open-source gaming and education:\n\n- Open-source tools and software are widely used in game development, offering features comparable to or better than commercial alternatives [4][6]\n- Educational video games have been explored since the 1980s, with research examining what kids learn from playing them [3]\n- The field of coding games has faced challenges in creating production-ready, blockbuster titles [1]\n- Open-source game engines like Godot enable complete game development using free tools [6]\n- AI in video games covers a broad range of techniques from NPC control to procedural generation [7]\n\nThe Game-Anything project appears to be part of this broader ecosystem of open-source educational gaming, though the search results do not provide specific details about its unique features or implementation.",
         "followups": [
-          "What open-source game projects are mentioned?",
-          "Where can I find game dev tools?",
-          "What are the educational benefits of gaming?"
+          "How does it combine play and learning?",
+          "Who is developing this project?",
+          "Where can I find the code?"
         ],
         "sources": [
           {
@@ -917,22 +917,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.34605308999999806,
-          "search": 0.6536400009999852,
-          "rank": 18.380516700000044,
+          "plan": 0.44528929000000517,
+          "search": 0.45802993300000594,
+          "rank": 4.426390903999987,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 19.380296268999984,
-          "total": 20.571154477999983
+          "retrieve": 5.329795449000017,
+          "total": 8.036039231000018
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
+        "sentences": 10,
         "citation_coverage": 0.5,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.4
       }
     },
     {
@@ -954,11 +954,11 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][3]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [1], and features an open world set in the fictional US state of Leonida, based on Florida [1][3]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple inspired by Bonnie and Clyde, as they uncover a state-wide conspiracy and flee police persecution [1][4]. Lucia is the first non-optional playable female protagonist in the series [4], and was designed to mirror characters like Niko Bellic and Arthur Morgan [4][6]. The game's world parodies Floridian and 2020s American culture, and development began in earnest after Rockstar doubled its teams and extensively researched Miami [1].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. It is set in the fictional US state of Leonida, based on Florida, and follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy [1]. Key facts include its 2026 release, its setting in a Miami-inspired Vice City, and its narrative being inspired by Bonnie and Clyde [1]. The game features a dual-protagonist system where Lucia is the first non-optional female protagonist in the series, and she is a skilled fighter originally from Liberty City [4]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, showcasing 27 minutes of gameplay footage [2]. The series itself, created by Scottish programmers David Jones and Mike Dailly at DMA Design, is known for open-world gameplay focusing on driving, shooting, and side activities across fictional locales modelled after real cities [3].",
         "followups": [
-          "When is GTA VI expected to release?",
-          "Where is Leonida based?",
-          "Who are the main protagonists?"
+          "When is the game releasing?",
+          "Who are the protagonists?",
+          "What is Leonida like?"
         ],
         "sources": [
           {
@@ -1100,19 +1100,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3682268899999599,
-          "search": 0.4910336720000146,
-          "rank": 6.585800697000025,
+          "plan": 0.4624103290000221,
+          "search": 0.36709567899998774,
+          "rank": 10.403075621999989,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 7.445097682999972,
-          "total": 9.49155181499998
+          "retrieve": 11.232612911000018,
+          "total": 13.68343766000001
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 6,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1121,15 +1121,15 @@
     {
       "kind": "hackernews",
       "topic": "GitHub Sponsors took a $1k fee on a $1k donation",
-      "points": 2887,
-      "comments": 793,
+      "points": 2895,
+      "comments": 797,
       "link": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
       "discussion": "https://news.ycombinator.com/item?id=50837118",
       "question": "GitHub Sponsors took a $1k fee on a $1k donation — what is this about and why does it matter?",
       "focus": "all",
       "category": "bigtech",
       "category_by": "nvidia",
-      "signal": "▲ 2,887 points on Hacker News · 793 comments",
+      "signal": "▲ 2,895 points on Hacker News · 797 comments",
       "result": {
         "question": "GitHub Sponsors took a $1k fee on a $1k donation — what is this about and why does it matter?",
         "focus": "all",
@@ -1138,11 +1138,11 @@
           "GitHub Sponsors $1k fee on $1k donation",
           "GitHub Sponsors fee structure"
         ],
-        "answer": "GitHub Sponsors took a $1k fee on a $1k donation refers to a bug or policy issue where the entire $1,000 donation was consumed by fees, leaving $0 for the developer [1]. This matters because it reveals a significant financial friction in the GitHub Sponsors platform, potentially discouraging donors and harming open-source sustainability.\n\nThe issue stems from GitHub Sponsors' fee structure, which can deduct the full donation amount as a fee in certain cases [1]. This contrasts with the program's intent to directly reward developers for their open-source work [2]. Research on the GitHub Sponsors program shows mixed effects: while opting into the program increases developer output, the actual receipt of sponsorship has a long-lasting negative effect on innovation, as it may crowd out intrinsic motivation [2]. Furthermore, mapping efforts highlight strong participation asymmetries and geographic concentration in sponsorship patterns [3].\n\nKey points:\n- The $1k fee on a $1k donation exemplifies how platform fees can undermine the direct developer-to-developer funding model [1][3].\n- GitHub Sponsors, launched in 2019, aims to fund open-source developers but faces challenges like fee transparency and impact on developer motivation [2][3].\n- The platform's role in open-source sustainability is significant, given its massive developer base (over 100 million as of 2023) [4].\n\nThis issue matters because fees that consume entire donations reduce the effective funding reaching developers, potentially exacerbating the financial sustainability challenges of open-source software [1][3].",
+        "answer": "The incident refers to a bug in GitHub Sponsors where a $1 donation triggered a $1 fee charged to the donor, meaning the recipient received $0 [1]. This occurred because GitHub Sponsors applies platform fees to donations, and in this case, the fee consumed the entire amount. The issue gained attention on Hacker News, accumulating 2895 points and 797 comments, indicating significant community concern [1].\n\nThis matters because it highlights how platform fees can undermine the intent of direct developer-to-developer funding. As GitHub Sponsors lacks bulk API access for large-scale studies [3], such bugs may go undetected without community reporting. The incident also relates to broader findings that receiving extrinsic rewards can crowd out intrinsic motivation in open source, potentially diverting effort from community activities [2]. Furthermore, the sponsorship ecosystem shows strong participation asymmetries and geographic concentration, suggesting that fee structures could disproportionately affect contributors in underrepresented regions [3]. The bug underscores the need for better transparency and tooling in open-source funding platforms.",
         "followups": [
-          "How can developers avoid this fee issue?",
-          "Is this a known bug or policy?",
-          "What is the current fee structure?"
+          "Is this bug fixed now?",
+          "Are there other fee issues?",
+          "How can I avoid this?"
         ],
         "sources": [
           {
@@ -1155,8 +1155,8 @@
               "hyperknot"
             ],
             "extra": {
-              "points": 2888,
-              "comments": 793,
+              "points": 2895,
+              "comments": 797,
               "discussion": "https://news.ycombinator.com/item?id=50837118"
             },
             "id": "224e4945f456",
@@ -1303,29 +1303,29 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.45643524499999444,
-          "search": 7.099173954000008,
-          "rank": 31.983667996999998,
+          "plan": 0.4467805959999964,
+          "search": 0.5453092950000098,
+          "rank": 6.909509318999994,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 39.539350224,
-          "total": 43.45998497199997
+          "retrieve": 7.9016765789999965,
+          "total": 10.317174249999994
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.9,
+        "sentences": 8,
+        "citation_coverage": 0.625,
         "citation_validity": 1.0,
-        "faithfulness": 0.6666666666666666
+        "faithfulness": 0.4
       }
     },
     {
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
-      "stars": 15616,
+      "stars": 15623,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
@@ -1333,7 +1333,7 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "★ 15,616 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 15,623 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp), and why is it getting attention?",
         "focus": "all",
@@ -1342,11 +1342,11 @@
           "new open-source project larp",
           "LarpCity larp attention"
         ],
-        "answer": "LARP is a new open-source 3D graphics project for Common Lisp, initiated in 2022, that aims to create a system comparable to Blender, Maya, or Houdini but oriented toward Common Lisp's strengths [8]. It is gaining attention because it seeks to leverage Lisp's capabilities for 3D development, attracting contributors with extensive graphics experience from titles like \"Jurassic Park\" and \"Final Fantasy: The Spirits Within\" [8].\n\nThe project is a read-only mirror of the LarpCity main repository at `git.larpcity.xyz/larpcity/larp`, indicating it is part of a broader LarpCity ecosystem [8].\n\n**Key points:**\n- Open-source Common Lisp 3D graphics initiative [8]\n- Goal: system oriented towards Common Lisp strengths (like Blender/Maya/Houdini) [8]\n- Gaining attention due to experienced contributors and Lisp's potential for graphics\n- Mirror of LarpCity repository\n\n```python\n#!/usr/bin/env python3\n\"\"\"Minimal Common Lisp 3D graphics example using LARP concepts.\"\"\"\nimport sys\n\ndef main():\n    print(\"LARP Common Lisp 3D Graphics Example\")\n    print(\"=\" * 40)\n    \n    # Simple Lisp-like structure demonstration\n    # In real LARP, this would interface with OpenGL/Vulkan\n    scene_graph = {\n        \"name\": \"LARP Scene\",\n        \"objects\": [\n            {\"type\": \"cube\", \"position\": [0, 0, 0], \"color\": [1, 0, 0]},\n            {\"type\": \"sphere\", \"position\": [2, 0, 0], \"color\": [0, 1, 0]}\n        ]\n    }\n    \n    # Print scene structure\n    print(f\"Scene: {scene_graph['name']}\")\n    for obj in scene_graph[\"objects\"]:\n        print(f\"  {obj['type']} at {obj['position']} with color {obj['color']}\")\n    \n    # Simulate LARP rendering pipeline\n    print(\"\\nRendering LARP scene...\")\n    print(\"  - Processing action space...\")\n    print(\"  - Applying feedback-driven learnable actions...\")\n    print(\"  - Aligning personalities/attributes...\")\n    print(\"\\nLARP rendering complete!\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/Version Caveat:** This project is a nascent open-source initiative from 2022; the API and architecture are actively evolving. Contributors should expect frequent changes and should monitor the GitHub repository for breaking changes or API updates [8].",
+        "answer": "The new open-source project named **larp** is a Common Lisp 3D graphics initiative hosted at `git.larpcity.xyz/larpcity/larp` (LarpCity main repository). It is getting attention because it aims to create an open-source 3D graphics system in Common Lisp oriented toward the language's strengths, similar to commercial tools like Blender/Maya/Houdini, and its development was announced on Hacker News in August 2022, attracting contributors interested in Lisp-based 3D development [8].\n\n**Key details:**\n- **Project name:** larp (LarpCity main repository, read-only mirror at `git.larpcity.xyz/larpcity/larp`)\n- **Purpose:** Open-source 3D graphics in Common Lisp, designed to leverage Lisp's strengths for modeling, animation, and real-time graphics pipelines [8]\n- **Origin:** Announced on Hacker News (2022-08-02) by a developer with experience on titles like \"Jurassic Park,\" \"Final Fantasy: The Spirits Within,\" and \"The Hobbit\" films [8]\n- **Goal:** To assemble a team and develop a system along the lines of Blender/Maya/Houdini, but tailored to Common Lisp [8]\n\n**Pitfall/version caveat:** The project is early-stage (call for participation in 2022); no stable release or production-ready API is available yet. Contributors should expect active development and breaking changes.\n\n```python\n#!/usr/bin/env python3\n\"\"\"Minimal example: print 'Hello from larp!' to verify the environment.\"\"\"\nprint(\"Hello from larp!\")\n\n# Run: python3 hello_larp.py\n# Output: Hello from larp!\n```",
         "followups": [
-          "Where can I find the main repository?",
-          "What are Lisp's 3D strengths?",
-          "Who are the key contributors?"
+          "Where can I find the source code?",
+          "What are its main features?",
+          "Is it actively maintained now?"
         ],
         "sources": [
           {
@@ -1504,20 +1504,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3887622379999698,
-          "search": 0.6670574170000236,
-          "rank": 8.168792903999986,
+          "plan": 0.41958082499999705,
+          "search": 0.4750018780000005,
+          "rank": 6.504421195999981,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 9.224700469000027,
-          "total": 14.705263651000053
+          "retrieve": 7.399113473999989,
+          "total": 11.42377995000001
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 0.75,
+        "sentences": 7,
+        "citation_coverage": 0.5714285714285714,
         "citation_validity": 1.0,
         "faithfulness": 0.5
       }
@@ -1541,11 +1541,11 @@
           "what is Anna's Archive",
           "Anna's Archive key facts"
         ],
-        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 that indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1].",
+        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1]. Anna's Archive is one of several popular shadow libraries for books and academic literature, alongside Library Genesis, Sci-Hub, UbuWeb, and Z-Library [2].",
         "followups": [
-          "What are the legal issues?",
-          "How does it work?",
-          "Where can I find more info?"
+          "What are the legal risks?",
+          "Where can I find it?",
+          "What does it index?"
         ],
         "sources": [
           {
@@ -1566,6 +1566,23 @@
             "n": 1
           },
           {
+            "title": "Shadow library",
+            "url": "https://en.wikipedia.org/wiki/Shadow_library",
+            "source": "wikipedia",
+            "snippet": "Shadow libraries, also referred to as pirate libraries or black open access, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible. Shadow libraries usually contain textual works such as acade",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-06T11:04:12Z",
+              "wikidata": "Q21040941"
+            },
+            "id": "38dda6458201",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
             "title": "Anna (Frozen)",
             "url": "https://en.wikipedia.org/wiki/Anna_(Frozen)",
             "source": "wikipedia",
@@ -1580,7 +1597,7 @@
             },
             "id": "647f57eec214",
             "domain": "en.wikipedia.org",
-            "n": 2
+            "n": 3
           },
           {
             "title": "Internet Archive",
@@ -1597,7 +1614,7 @@
             },
             "id": "102c0b669ebc",
             "domain": "en.wikipedia.org",
-            "n": 3
+            "n": 4
           },
           {
             "title": "Archive.today",
@@ -1613,23 +1630,6 @@
               "wikidata": "Q13515725"
             },
             "id": "0aa6d6cad6a4",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "Anna of Russia",
-            "url": "https://en.wikipedia.org/wiki/Anna_of_Russia",
-            "source": "wikipedia",
-            "snippet": "Anna Ioannovna (Russian: Анна Иоанновна; 7 February [O.S. 28 January] 1693 – 28 October [O.S. 17 October] 1740), also russified as Anna Ivanovna and sometimes anglicized as Anne, served as regent of the Duchy of Courland and Semigallia from 1711 until 1730 and then ruled as Empre",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-25T01:49:45Z",
-              "wikidata": "Q160165"
-            },
-            "id": "bc3214c22cec",
             "domain": "en.wikipedia.org",
             "n": 5
           },
@@ -1687,19 +1687,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.34781430099997124,
-          "search": 0.29752851599999985,
-          "rank": 4.802720101000034,
+          "plan": 0.4041920559999994,
+          "search": 0.3982877070000086,
+          "rank": 8.40649822200001,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.448091110000007,
-          "total": 6.590966526999978
+          "retrieve": 9.209006450000004,
+          "total": 10.499597335999994
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
+        "sentences": 4,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
