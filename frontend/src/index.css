@@ -129,6 +129,10 @@ body {
 /* Evidence view: citation chips open the passage that supports the sentence */
 button.cite { border: 0; cursor: pointer; }
 .cite-active { background: var(--color-nv); color: var(--color-ink); }
+/* Key terms: words explained by Wikipedia open a definition card */
+button.term-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help;
+  text-decoration: underline dotted color-mix(in srgb, var(--color-nv) 75%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+button.term-link:hover, button.term-link[aria-expanded="true"] { color: var(--color-nv); text-decoration-style: solid; }
 .evidence-mark { background: color-mix(in srgb, var(--color-nv) 28%, transparent); color: var(--color-text); border-radius: 3px; padding: 0 2px; }
 
 /* Save as PDF (shared answers): light, ink-friendly, no app chrome */
@@ -136,7 +140,7 @@ button.cite { border: 0; cursor: pointer; }
   @page { margin: 16mm 14mm; }
   html, body, #root { height: auto !important; overflow: visible !important; background: #fff !important; }
   body { color: #111 !important; }
-  aside, header, nav, .evidence-card { display: none !important; }
+  aside, header, nav, .evidence-card, .term-card { display: none !important; }
   #root > div, main { display: block !important; height: auto !important; overflow: visible !important; }
   main * { color: #111 !important; border-color: #d4d8d0 !important; background: transparent !important; box-shadow: none !important; }
   .prose-answer { color: #111; }

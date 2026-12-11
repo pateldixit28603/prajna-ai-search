@@ -287,6 +287,26 @@ async def main() -> None:
                                f"(not placed: {r.get('unmatched_names')}) warnings={r['warnings']}")
         return f"{r['model'].split('/')[-1]} places={len(titles)} ({', '.join(titles)}) span={r['span_km']}km"
     results.append(await probe("places:map", places_map()))
+    # Key terms: Nemotron must pick the jargon, Wikipedia must define it, and Rerank must choose the right page
+    from app.glossary import GlossaryService
+    async def key_terms():
+        import httpx as _httpx
+        turn = {"question": "What is a large language model?",
+                "answer": "A large language model is a neural network built on the Transformer architecture, which uses "
+                          "self-attention [1]. Models are trained on GPU clusters with CUDA [2].",
+                "sources": []}
+        async with _httpx.AsyncClient(follow_redirects=True) as http:
+            r = await GlossaryService(http, settings.user_agent, settings.http_timeout).glossary(SimpleNamespace(nv=nv, s=settings), turn)
+        if r["mode"] != "nvidia":
+            raise RuntimeError("no usable term list from the answer models")
+        titles = [t["title"] for t in r["terms"]]
+        wrong = [t for t in titles if t == "Transformer"]          # the electrical device would be the wrong page
+        if len(titles) < 2 or wrong or r["warnings"]:
+            raise RuntimeError(f"terms={titles} from {r.get('candidates')} (undefined: {r.get('unmatched_terms')}) "
+                               f"warnings={r['warnings']}")
+        return (f"{r['model'].split('/')[-1]} terms={len(titles)} ({', '.join(titles[:5])}) "
+                f"rerank={'yes' if r['rerank'] else 'no'}")
+    results.append(await probe("glossary:terms", key_terms()))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
     from app.builder import build_stream
     async def build_html():

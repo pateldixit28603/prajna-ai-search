@@ -2,6 +2,14 @@
 
 All notable changes to Prajna. Daily digest/benchmark commits from `prajna-bot` are not listed here.
 
+## 2026-12-10
+- **Key terms: every answer now explains its own jargon, in Wikipedia's words.** Ask something technical, for example *"What is a large language model?"*, *"How does CUDA work?"* or *"What is inflation?"*, and the hard words in the answer get a dotted green underline. Hover over one (or tap it on a phone) and a card shows what it means: the opening sentences of its Wikipedia article, the article's name and a link. **Ask about it** starts a new search on that term.
+- **A Key terms panel under every answer** lists the same terms with their definitions (4 at first, *Show all* for the rest), so you can read up before you read on.
+- **The definitions are not written by the AI.** NVIDIA Nemotron 3.5 Bolt (Lightning as backup) only picks which words need explaining; Prajna keeps a word only if it is really in the answer and says how many it removed. The definition is quoted from Wikipedia. **NVIDIA Nemotron Rerank 8B** reads the sentence that uses the word and picks the right article, so *Transformer* in an AI answer is the deep-learning architecture, not the electrical device, and *GPU* finds *Graphics processing unit*.
+- **Works without NVIDIA too.** Terms are then the answer's acronyms, **bold** words and Wikipedia sources, and the panel says so.
+- **Which gap this fills:** ChatGPT and Claude explain a word if you ask, from the model's memory. Prajna marks the hard words for you without asking and explains each one with a quote from a real encyclopedia article you can open.
+- New API: `POST /api/glossary` (`{turn_id, thread_id, refresh?}`), cached with the answer. `/api/health` lists `glossary` under features, the daily NVIDIA health check includes a `glossary:terms` probe, and the Live site check explains a real answer after every deploy.
+
 ## 2026-12-09 (evening)
 - **Mind map: see the whole answer at a glance, with proof behind every fact.** Every answer has a new **Mind map** tab (next to Quiz). Ask something like *"Where is the Taj Mahal and why was it built?"* or *"How does photosynthesis work?"*, open **Mind map**, and the answer's key facts appear as a tree: the topic on the left, 3-5 coloured branches (for example *Purpose, Location, Construction, Recognition*) and 2-4 short facts on each, every fact with its `[n]` source. On phones it becomes a clean outline.
 - **Click a fact to see its proof.** The exact words from the source that back it appear under the map, with a link to the source; the other branches fade so you can follow the line. **Copy outline** copies the map as Markdown with clickable source links, ready for notes.

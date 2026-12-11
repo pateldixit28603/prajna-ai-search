@@ -29,6 +29,7 @@ from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
 from .facts import FactsService
 from .places import PlacesService
+from .glossary import GlossaryService
 from .perspectives import PerspectiveService
 from .debate import debate_stream
 from .infographic import infographic as run_infographic
@@ -92,6 +93,8 @@ async def lifespan(app: FastAPI):
         app.state.facts = FactsService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "places", None):
         app.state.places = PlacesService(http, settings.user_agent, settings.http_timeout)
+    if not getattr(app.state, "glossary", None):
+        app.state.glossary = GlossaryService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "perspectives", None):
         app.state.perspectives = PerspectiveService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "benchmark", None):
@@ -234,7 +237,7 @@ async def health(request: Request):
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -652,6 +655,29 @@ async def places_route(req: FactsRequest, request: Request):
         raise HTTPException(502, f"The map failed: {type(e).__name__}. Try again in a moment.")
     if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a partial or fallback map
         store.save_meta(turn["id"], "places", out)
+    return out | {"cached": False}
+
+
+@app.post("/api/glossary")
+async def glossary_route(req: FactsRequest, request: Request):
+    """Key terms: the specialist words a stored answer uses, each defined by Wikipedia's own opening sentences (cached)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat"):
+        raise HTTPException(404, "Answer not found. Ask the question again to see its key terms.")
+    cached = turn["meta"].get("glossary")
+    if cached and not req.refresh:
+        return cached | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await request.app.state.glossary.glossary(request.app.state.engine, turn)
+    except Exception as e:
+        log.exception("glossary failed")
+        raise HTTPException(502, f"Key terms failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a partial or fallback list
+        store.save_meta(turn["id"], "glossary", out)
     return out | {"cached": False}
 
 

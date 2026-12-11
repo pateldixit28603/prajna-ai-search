@@ -1,10 +1,11 @@
 import { AlertTriangle, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network } from "lucide-react";
 import { useRef, useState } from "react";
-import { splitPair, timelineTopic, translateAnswer, type Turn } from "../lib/api";
+import { splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
 import Agreement from "./Agreement";
 import Answer from "./Answer";
 import FactCard from "./FactCard";
+import Glossary from "./Glossary";
 import Freshness from "./Freshness";
 import InfographicButton from "./Infographic";
 import ListenButton from "./Listen";
@@ -123,6 +124,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
   const [tab, setTab] = useState<Tab>("answer");
   const top = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
+  const [terms, setTerms] = useState<GlossaryTerm[]>([]);
   const streaming = live && turn.stage === "writing";
   const done = turn.stage === "done";
   const chat = turn.meta?.kind === "chat";          // small talk: a friendly reply, nothing to check
@@ -212,7 +214,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
 
           <div className="mt-6">
             {turn.answer ? (
-              <Answer text={text} sources={turn.sources} streaming={streaming} dir={dir} evidence={done ? turn.evidence : undefined} />
+              <Answer text={text} sources={turn.sources} streaming={streaming} dir={dir} evidence={done ? turn.evidence : undefined}
+                terms={done && text === turn.answer ? terms : undefined} onAsk={onFollowup} />
             ) : turn.stage !== "error" ? (
               <SearchProgress turn={turn} />
             ) : null}
@@ -251,6 +254,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               {turn.warnings.length > 0 && <span title={turn.warnings.join(", ")}>· {turn.warnings.length} source(s) unavailable</span>}
             </div>
           )}
+
+          {done && turn.answer && !chat && <Glossary turnId={turn.turnId} threadId={threadId} onTerms={setTerms} onAsk={onFollowup} />}
 
           {done && turn.answer && !chat && <Freshness turnId={turn.turnId} threadId={threadId} />}
 

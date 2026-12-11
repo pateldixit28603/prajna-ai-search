@@ -363,6 +363,25 @@ export async function getPlaces(body: { turn_id: number; thread_id: string; refr
   return r.json();
 }
 
+export type GlossaryTerm = {
+  n: number; term: string; title: string; description: string; definition: string; field: string; use: string;
+  url: string; wikidata: string | null; thumb: string | null; usage: { text: string; cites: number[] } | null;
+};
+export type GlossaryResult = {
+  terms: GlossaryTerm[]; dropped: number; unmatched: number; unmatched_terms: string[];
+  mode: "nvidia" | "lexical"; model: string | null; rerank: string | null;
+  question: string; note: string; warnings: string[]; ms: number; attribution: string; cached?: boolean;
+};
+
+/** Key terms: the specialist words a saved answer uses, each defined by Wikipedia's own opening sentences (cached on the answer). */
+export async function getGlossary(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<GlossaryResult> {
+  const r = await fetch(`${BASE}/api/glossary`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type BuildFact = { n: number; title: string; url: string; source: string; domain: string; text: string };
 export type BuildCheck = { id: string; label: string; ok: boolean; detail: string; level: "ok" | "warn" | "error" | "info" };
 export type BuildResult = {
