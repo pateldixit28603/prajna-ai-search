@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11 00:52 UTC",
+  "date": "2026-12-11 01:04 UTC",
   "key_present": true,
   "results": [
     {
@@ -25,7 +25,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 6.4s, keys=['artifacts'], finish=SUCCESS, 56 KB"
+      "detail": "HTTP 200 in 5.1s, keys=['artifacts'], finish=SUCCESS, 51 KB"
     },
     {
       "check": "image:google",
@@ -85,7 +85,7 @@
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=3 facts=3 dropped=1 rerank=yes"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=4 dropped=0 rerank=yes"
     },
     {
       "check": "places:map",
@@ -100,37 +100,37 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 7.7s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 11.7s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.06"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.32"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 5 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 2 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
-      "ok": false,
-      "detail": "RuntimeError: editions=6 nvidia=False note=The NVIDIA model is unavailable right now, so only the editions themselves are shown. warnings=[]"
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=0 diffs=3 quotes=9/9"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=6.0(3 backed) against=5.0(2 backed) 28.3s"
+      "detail": "Too close to call for=4.0(2 backed) against=3.5(1 backed) 39.0s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=188KB hi=82KB"
+      "detail": "magpie en=186KB hi=78KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? Wha"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? How"
     }
   ],
   "catalog": [

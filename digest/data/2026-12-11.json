@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-      "points": 1087,
-      "comments": 660,
+      "points": 1089,
+      "comments": 662,
       "link": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
       "discussion": "https://news.ycombinator.com/item?id=50836021",
       "question": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 1,087 points on Hacker News · 660 comments",
+      "signal": "▲ 1,089 points on Hacker News · 662 comments",
       "result": {
         "question": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium — what is this about and why does it matter?",
         "focus": "all",
@@ -23,11 +23,11 @@
           "Cloudflare 1.1.1.1 withdrawal Belgium",
           "Cloudflare Belgium service disruption"
         ],
-        "answer": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium [1] stems from a regulatory or legal dispute that compelled the company to cease offering its public DNS resolver in that country. This matters because 1.1.1.1 is a widely used DNS service known for privacy and speed; its removal limits user choice and could push traffic toward less privacy-respecting alternatives. The incident highlights how even infrastructure-level services can become entangled in jurisdictional conflicts, affecting global internet accessibility.",
+        "answer": "Cloudflare withdrew its DNS resolver 1.1.1.1 from Belgium following regulatory pressure, though the specific Belgian regulator or legal basis is not detailed in the Hacker News story [1]. This action matters because it highlights how global DNS infrastructure can be subject to national regulatory decisions, potentially affecting internet users' access to alternative resolvers and raising questions about the sovereignty of internet routing and compliance with local laws.",
         "followups": [
-          "What specific regulation caused this?",
-          "Are there alternatives for Belgian users?",
-          "Is this happening elsewhere?"
+          "What specific regulations caused this?",
+          "Are there alternative resolvers now?",
+          "How does this affect Belgian users?"
         ],
         "sources": [
           {
@@ -40,8 +40,8 @@
               "janee"
             ],
             "extra": {
-              "points": 1088,
-              "comments": 660,
+              "points": 1090,
+              "comments": 662,
               "discussion": "https://news.ycombinator.com/item?id=50836021"
             },
             "id": "8eb2d8d2a437",
@@ -180,20 +180,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4812634799999955,
-          "search": 0.39864644899998325,
-          "rank": 1.0622346890000074,
+          "plan": 0.4510383680000132,
+          "search": 0.45810352299997703,
+          "rank": 0.9132109180000043,
           "dense": 1.0,
           "rerank": 0.0,
-          "retrieve": 1.942205752999996,
-          "total": 3.5363206910000144
+          "retrieve": 1.822410294000008,
+          "total": 3.7026491549999605
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.3333333333333333,
+        "sentences": 2,
+        "citation_coverage": 0.5,
         "citation_validity": 1.0,
         "faithfulness": 0.0
       }
@@ -201,15 +201,15 @@
     {
       "kind": "hackernews",
       "topic": "Qwen-SVG",
-      "points": 634,
-      "comments": 88,
+      "points": 637,
+      "comments": 89,
       "link": "https://github.com/QwenLM/Qwen-SVG",
       "discussion": "https://news.ycombinator.com/item?id=50837516",
       "question": "Qwen-SVG — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 634 points on Hacker News · 88 comments",
+      "signal": "▲ 637 points on Hacker News · 89 comments",
       "result": {
         "question": "Qwen-SVG — what is this about and why does it matter?",
         "focus": "all",
@@ -218,11 +218,11 @@
           "What is Qwen-SVG",
           "Qwen-SVG significance"
         ],
-        "answer": "Qwen-SVG refers to a family of open-source large language models developed by researchers to generate and understand Scalable Vector Graphics (SVG) [1]. It matters because it addresses the gap between proprietary and open-source models in symbolic graphics programming, offering a precise and interpretable lens on cross-modal grounding [1][3].\n\nKey points about Qwen-SVG and its significance:\n\n- **Performance improvements**: When enhanced with reinforcement learning (RL) and verifiable rewards, Qwen-SVG models substantially improve SVG generation quality and semantics, achieving performance on par with frontier proprietary systems [1].\n\n- **Architecture and training**: Qwen-SVG employs a modular architecture integrating semantic tags, vector instruction encoders, and fine-tuned commands to combine geometric, appearance, and language information [3]. It uses learnable semantic tokens to precisely encode SVG components and their properties [3].\n\n- **Benchmark leadership**: The SVGenius benchmark (2025) systematically evaluates 22 mainstream models across understanding, editing, and generation tasks [5]. While proprietary models generally outperform open-source counterparts, reasoning-enhanced training proves more effective than pure scaling for overcoming limitations [5].\n\n- **Challenges addressed**: Qwen-SVG tackles fundamental issues in SVG generation including tokenization inefficiencies (where numerical parameters are poorly encoded as discrete tokens), semantic ambiguity in vector primitive predictions, and the lack of modeling of rendering sequences that can cause occlusion between output primitives [4][3].\n\n- **Practical applications**: The technology enables viable LLM-based SVG generation for iterative game art production workflows, though a gap remains in aesthetic quality compared to proprietary baselines like Gemini 3 [7].\n\n- **Evaluation standards**: SVG-Score (2026) provides human-aligned evaluation frameworks specifically for text-to-SVG generation, addressing the limitation of using natural image metrics like CLIPScore on vector graphics [6].\n\nQwen-SVG represents a significant step toward making advanced SVG generation capabilities accessible beyond closed-source systems, with implications for automated graphic design, game art production, and any domain requiring scalable vector graphics.",
+        "answer": "Qwen-SVG refers to a family of open-source large language models developed by NVIDIA researchers that are specifically designed for symbolic graphics programming and SVG generation tasks [1]. Based on the search results, Qwen-SVG models are part of the broader ecosystem of LLMs being evaluated and improved for vector graphics understanding and generation [7].\n\nQwen-SVG matters because it represents a significant advancement in enabling LLMs to generate precise, structured SVG code from natural language descriptions [3]. According to the search results, Qwen-2.5-7B models with reinforcement learning approaches have achieved performance on par with frontier proprietary systems in SVG generation [1]. The Qwen-SVG models are particularly notable for their ability to handle the complex task of generating scalable vector graphics that maintain quality when scaled, which is crucial for applications in computer vision, artistic design, and game art assets [2][7].\n\nThe importance of Qwen-SVG extends to several key areas:\n\n1. **Benchmark Performance**: Qwen-SVG models are evaluated on comprehensive benchmarks like SGP-GenBench and SVGenius, which test object fidelity, scene fidelity, compositionality, and editing capabilities [1][5].\n\n2. **Open-Source Accessibility**: Unlike proprietary models, Qwen-SVG provides open-source access to advanced SVG generation capabilities, democratizing access to vector graphics AI [2][5].\n\n3. **Structured Output**: Qwen-SVG models generate structured SVG code with proper geometric parameters rather than token sequences, enabling better editing and rendering [4].\n\n4. **Cross-Modal Understanding**: These models bridge text and visual understanding, allowing LLMs to generate images from SVG code and vice versa [1].\n\n5. **Training Innovations**: Qwen-SVG incorporates reinforcement learning with verifiable rewards and continuous number modeling to improve generation quality and training efficiency [1][4].\n\nThe development of Qwen-SVG addresses the fundamental limitation that while LLMs excel at program synthesis, their ability to produce symbolic graphics programs that render into precise visual content has been underexplored [1]. Qwen-SVG represents the practical application of research aimed at closing this gap through improved training methodologies and benchmarking frameworks.",
         "followups": [
-          "How does it compare to proprietary models?",
-          "What is cross-modal grounding?",
-          "Where can I find the open-source code?"
+          "What specific tasks can it handle?",
+          "Where can I find the code?",
+          "How does it compare to others?"
         ],
         "sources": [
           {
@@ -408,20 +408,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.41667229899999825,
-          "search": 0.5062463449999939,
-          "rank": 15.46372748600001,
+          "plan": 0.3605459340000152,
+          "search": 0.39413548300001366,
+          "rank": 21.00188376699998,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 16.386694229,
-          "total": 21.88894369099998
+          "retrieve": 21.75664341999999,
+          "total": 26.583879436000018
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.8333333333333334,
+        "sentences": 8,
+        "citation_coverage": 0.75,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -443,15 +443,59 @@
         "lang": "en",
         "queries": [
           "The Erasure Index AI research paper proposal",
-          "The Erasure Index model unlearning significance"
+          "AI model unlearning implications"
         ],
-        "answer": "The Erasure Index: Your Model Still Remembers What It Unlearned is not among the provided search results. The available papers cover machine unlearning frameworks (ERASURE, CAUSE), concept erasure methods (LEACE), graph unlearning surveys, and evaluation datasets (UnlearnCanvas), but none discuss \"The Erasure Index.\"",
+        "answer": "The search results provided do not contain information about a paper titled \"The Erasure Index: Your Model Still Remembers What It Unlearned.\" The available results discuss machine unlearning concepts, frameworks like ERASURE, fairness implications, and specific techniques like SISA training, but none mention this specific paper or the \"Erasure Index.\" \n\nBased on the provided results, I can share that machine unlearning research focuses on removing specific data influences from models to comply with regulations like GDPR's right to be forgotten, with frameworks like ERASURE aiming to standardize reproducibility [3]. Research also highlights that unlearning alone may not be sufficient for content regulation, as unlearned knowledge can be reintroduced through in-context learning, a concept called \"ununlearning\" [1][2]. Fairness implications of unlearning methods have been studied, showing that non-uniform data deletion with certain variants can lead to better fairness outcomes [4][5].\n\nIf you have access to the specific paper \"The Erasure Index,\" I'd recommend consulting that source directly for its proposals and significance, as it falls outside the provided search results.",
         "followups": [
-          "What are the available unlearning papers?",
-          "How do ERASURE and CAUSE work?",
-          "What is UnlearnCanvas for?"
+          "What are the available unlearning frameworks?",
+          "How does in-context learning affect unlearning?",
+          "What is GDPR's right to be forgotten?"
         ],
         "sources": [
+          {
+            "title": "UnUnlearning: Unlearning is not sufficient for content regulation in advanced generative AI",
+            "url": "https://doi.org/10.48550/arxiv.2407.00106",
+            "source": "openalex",
+            "snippet": "Exact unlearning was first introduced as a privacy mechanism that allowed a user to retract their data from machine learning models on request. Shortly after, inexact schemes were proposed to mitigate the impractical costs associated with exact unlearning. More recently unlearnin",
+            "published": "2024",
+            "authors": [
+              "Ilia Shumailov",
+              "Jamie Hayes",
+              "Eleni Triantafillou",
+              "Guillermo Ortiz-Jiménez",
+              "Nicolas Papernot",
+              "Matthew Jagielski"
+            ],
+            "extra": {
+              "cited_by": 88,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "75740e2ffde0",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "UnUnlearning: Unlearning is not sufficient for content regulation in advanced generative AI",
+            "url": "https://arxiv.org/abs/2407.00106v1",
+            "source": "arxiv",
+            "snippet": "Exact unlearning was first introduced as a privacy mechanism that allowed a user to retract their data from machine learning models on request. Shortly after, inexact schemes were proposed to mitigate the impractical costs associated with exact unlearning. More recently unlearnin",
+            "published": "2024-06-27",
+            "authors": [
+              "Ilia Shumailov",
+              "Jamie Hayes",
+              "Eleni Triantafillou",
+              "Guillermo Ortiz-Jimenez",
+              "Nicolas Papernot",
+              "Matthew Jagielski"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "fcd56b2a9e7e",
+            "domain": "arxiv.org",
+            "n": 2
+          },
           {
             "title": "How to Make Reproducible Research in Machine Unlearning with ERASURE",
             "url": "https://doi.org/10.24963/ijcai.2025/1255",
@@ -473,176 +517,136 @@
             },
             "id": "0922b64e32c3",
             "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "Challenging Forgets: Unveiling the Worst-Case Forget Sets in Machine Unlearning",
-            "url": "https://doi.org/10.1007/978-3-031-72664-4_16",
-            "source": "openalex",
-            "snippet": "Challenging Forgets: Unveiling the Worst-Case Forget Sets in Machine Unlearning",
-            "published": "2024",
-            "authors": [
-              "Chongyu Fan",
-              "Jiancheng Liu",
-              "Alfred O. Hero",
-              "Sijia Liu"
-            ],
-            "extra": {
-              "cited_by": 75,
-              "venue": "Lecture notes in computer science",
-              "license": "CC0 metadata"
-            },
-            "id": "405277d16360",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "LEACE: Perfect linear concept erasure in closed form",
-            "url": "https://doi.org/10.52202/075280-2884",
-            "source": "openalex",
-            "snippet": "Concept erasure aims to remove specified features from an embedding. It can improve fairness (e.g. preventing a classifier from using gender or race) and interpretability (e.g. removing a concept to observe changes in model behavior). We introduce LEAst-squares Concept Erasure (L",
-            "published": "2023",
-            "authors": [
-              "Nora Belrose",
-              "David Schneider-Joseph",
-              "Shauli Ravfogel",
-              "Ryan Cotterell",
-              "Edward Raff",
-              "Stella Biderman"
-            ],
-            "extra": {
-              "cited_by": 478,
-              "venue": "neural information processing systems",
-              "license": "CC0 metadata"
-            },
-            "id": "2506d1e06084",
-            "domain": "doi.org",
             "n": 3
           },
           {
-            "title": "Edge Unlearning is Not “on Edge”! an Adaptive Exact Unlearning System on Resource-Constrained Devices",
-            "url": "https://doi.org/10.1109/sp61157.2025.00095",
-            "source": "openalex",
-            "snippet": "The right to be forgotten mandates that machine learning models enable the erasure of a data owner's data and information from a trained model. Removing data from the dataset alone is inadequate, as machine learning models can memorize information from the training data, increasi",
-            "published": "2025",
+            "title": "To Be Forgotten or To Be Fair: Unveiling Fairness Implications of Machine Unlearning Methods",
+            "url": "https://arxiv.org/abs/2302.03350v2",
+            "source": "arxiv",
+            "snippet": "The right to be forgotten (RTBF) is motivated by the desire of people not to be perpetually disadvantaged by their past deeds. For this, data deletion needs to be deep and permanent, and should be removed from machine learning models. Researchers have proposed machine unlearning ",
+            "published": "2023-02-07",
             "authors": [
-              "Xiaoyu Xia",
-              "Ziqi Wang",
-              "Ruoxi Sun",
-              "Bowen Liu",
-              "Ibrahim Khalil",
-              "Minhui Xue"
+              "Dawen Zhang",
+              "Shidong Pan",
+              "Thong Hoang",
+              "Zhenchang Xing",
+              "Mark Staples",
+              "Xiwei Xu"
             ],
             "extra": {
-              "cited_by": 26,
-              "venue": "IEEE Symposium on Security and Privacy (S&P)",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "5281ca7a5cc0",
-            "domain": "doi.org",
+            "id": "98436715bcac",
+            "domain": "arxiv.org",
             "n": 4
           },
           {
-            "title": "A taxonomy of epistemic injustice in the context of AI and the case for generative hermeneutical erasure",
-            "url": "https://doi.org/10.1007/s43681-025-00801-w",
+            "title": "To be forgotten or to be fair: unveiling fairness implications of machine unlearning methods",
+            "url": "https://doi.org/10.1007/s43681-023-00398-y",
             "source": "openalex",
-            "snippet": "A taxonomy of epistemic injustice in the context of AI and the case for generative hermeneutical erasure",
-            "published": "2025",
+            "snippet": "The right to be forgotten (RTBF) allows individuals to request the removal of personal information from online platforms. Researchers have proposed machine unlearning algorithms as a solution for erasing specific data from trained models to support RTBF. However, these methods mo",
+            "published": "2024",
             "authors": [
-              "Warmhold Jan Thomas Mollema"
+              "Dawen Zhang",
+              "Shidong Pan",
+              "Thong Hoang",
+              "Zhenchang Xing",
+              "Mark Staples",
+              "Xiwei Xu"
             ],
             "extra": {
-              "cited_by": 71,
+              "cited_by": 48,
               "venue": "AI and Ethics",
               "license": "CC0 metadata"
             },
-            "id": "6d1b9472fbce",
+            "id": "46b51a14120f",
             "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "A survey of graph unlearning",
-            "url": "https://doi.org/10.1016/j.neucom.2026.135470",
+            "title": "Machine Unlearning in Generative AI: A Survey",
+            "url": "https://doi.org/10.48550/arxiv.2407.20516",
             "source": "openalex",
-            "snippet": "Graph unlearning emerges as a crucial advancement in the pursuit of responsible AI, providing the means to remove sensitive data traces from trained models, thereby upholding the right to be forgotten . It is evident that graph machine learning exhibits sensitivity to data privac",
-            "published": "2026",
+            "snippet": "Generative AI technologies have been deployed in many places, such as (multimodal) large language models and vision generative models. Their remarkable performance should be attributed to massive training data and emergent reasoning abilities. However, the models would memorize a",
+            "published": "2024",
             "authors": [
-              "Anwar Said",
-              "Ngoc N. Tran",
-              "Yuying Zhao",
-              "Tyler Derr",
-              "Mudassir Shabbir",
-              "Waseem Abbas"
+              "Zheyuan Liu",
+              "Guangyao Dou",
+              "Zhaoxuan Tan",
+              "Yijun Tian",
+              "Meng Jiang"
             ],
             "extra": {
-              "cited_by": 32,
-              "venue": "Neurocomputing",
+              "cited_by": 96,
+              "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "5a3caa423e89",
+            "id": "66f7e770c64f",
             "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "UnlearnCanvas: Stylized Image Dataset for Enhanced Machine Unlearning Evaluation in Diffusion Models",
-            "url": "https://doi.org/10.52202/079017-3055",
+            "title": "Machine Unlearning",
+            "url": "https://doi.org/10.1109/sp40001.2021.00019",
             "source": "openalex",
-            "snippet": "The technological advancements in diffusion models (DMs) have demonstrated unprecedented capabilities in text-to-image generation and are widely used in diverse applications. However, they have also raised significant societal concerns, such as the generation of harmful content a",
-            "published": "2024",
+            "snippet": "Once users have shared their data online, it is generally difficult for them to revoke access and ask for the data to be deleted. Machine learning (ML) exacerbates this problem because any model trained with said data may have memorized it, putting users at risk of a successful p",
+            "published": "2021",
             "authors": [
-              "Yihua Zhang",
-              "Chongyu Fan",
-              "Yimeng Zhang",
-              "Yuguang Yao",
-              "Jinghan Jia",
-              "Jiancheng Liu"
+              "Lucas Bourtoule",
+              "Varun Chandrasekaran",
+              "Christopher A. Choquette-Choo",
+              "Hengrui Jia",
+              "Adelin Travers",
+              "Baiwu Zhang"
             ],
             "extra": {
-              "cited_by": 115,
-              "venue": "neural information processing systems",
+              "cited_by": 2258,
+              "venue": "IEEE Symposium on Security and Privacy (S&P)",
               "license": "CC0 metadata"
             },
-            "id": "cc6020418026",
+            "id": "ac5488ad9f68",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Exposing AI: Terminology Erasure, Attribution Failure, and the Case for BoolAIn Literacy in the New AI-ge",
-            "url": "https://doi.org/10.2139/ssrn.7578418",
+            "title": "Machine Unlearning: An Overview of the Paradigm Shift in the Evolution of AI",
+            "url": "https://doi.org/10.1109/lt60077.2024.10469232",
             "source": "openalex",
-            "snippet": "Exposing AI: Terminology Erasure, Attribution Failure, and the Case for BoolAIn Literacy in the New AI-ge",
-            "published": "2026",
+            "snippet": "The rapid advancements in artificial intelligence (AI) have primarily focused on the process of learning from data to acquire knowledge for smart systems. However, the concept of machine unlearning has emerged as a transformative paradigm shift in the field of AI, due to the amou",
+            "published": "2024",
             "authors": [
-              "Joseph Vincent Treglia"
+              "Layan Jaman",
+              "Reem Alsharabi",
+              "Passent Elkafrawy"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "SSRN Electronic Journal",
+              "cited_by": 14,
+              "venue": "Learning and Technology Conference (L&T)",
               "license": "CC0 metadata"
             },
-            "id": "fcae333b24df",
+            "id": "cc1595fdb26c",
             "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4740712070000086,
-          "search": 0.5607773779999832,
-          "rank": 6.260311336000001,
+          "plan": 0.3348520850000227,
+          "search": 0.47039921199996115,
+          "rank": 10.629138634000014,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 7.295200087000012,
-          "total": 8.840508427000003
+          "retrieve": 11.434445523000022,
+          "total": 14.564012536000007
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "sentences": 5,
+        "citation_coverage": 0.6,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
@@ -664,11 +668,11 @@
           "SpatialRT AI research paper proposal",
           "SpatialRT photorealistic embodied simulation acceleration"
         ],
-        "answer": "SpatialRT proposes a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors [1][2]. It compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers by metric depth with dynamic robots, objects, and peer agents stepped by any physics backend [1][2]. This architecture unlocks 65,535 concurrent worlds at 1.01M FPS (208x-2,466x over complex-scene simulators) across datacenter and desktop GPUs [1][2].\n\nThe research matters because existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall where opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters [1][2]. SpatialRT overcomes this limitation, enabling 342x-1,427x photorealistic simulation acceleration (378x on 48 GPUs; 397.7x on 1.1B OpenFlyV2 VLA rollouts) and speeds up online RL and interactive imitation by 41.3x-140.9x [1][2]. It also enables co-resident 6B world-action model post-training on headless 80 GiB GPUs with zero-shot transfer to live Unreal Engine 5.8.2 [1][2]. The system is compatible with Unreal Engine 5, Isaac Lab, RoboLab, and MuJoCo in two lines of Python [1][2].",
+        "answer": "SpatialRT proposes a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors [1][2]. It compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers with dynamic robots, objects, and peer agents stepped by any physics backend [1][2]. This matters because existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall where opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters [1][2]. SpatialRT unlocks 65,535 concurrent worlds (64x over workstation peaks) at 1.01M FPS (208x-2,466x over complex-scene simulators) across datacenter and desktop GPUs [1][2]. Across multi-GPU clusters, it delivers 342x-1,427x photorealistic simulation acceleration (378x on 48 GPUs; 397.7x on 1.1B OpenFlyV2 VLA rollouts), speeds up online RL and interactive imitation by 41.3x-140.9x, and enables co-resident 6B world-action model post-training on headless 80 GiB GPUs with zero-shot transfer to live Unreal Engine 5.8.2 [1][2].",
         "followups": [
-          "What is the pure-CUDA engine?",
-          "How does it decouple physics?",
-          "What is SpatialWorld like?"
+          "How does the CUDA engine work?",
+          "What is SpatialWorld like?",
+          "What are the performance gains?"
         ],
         "sources": [
           {
@@ -718,19 +722,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.44600221900000747,
-          "search": 0.3843849670000168,
-          "rank": 3.0351642269999957,
+          "plan": 0.33514838899998267,
+          "search": 0.36501590800003214,
+          "rank": 7.137946174999968,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.8655698270000016,
-          "total": 7.040288451999999
+          "retrieve": 7.838127697999994,
+          "total": 10.99559337100004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
+        "sentences": 5,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -740,7 +744,7 @@
       "kind": "github",
       "topic": "HKUDS/Game-Anything",
       "context": "Game-Anything: Play Games. Learn Anything",
-      "stars": 5796,
+      "stars": 5802,
       "language": "JavaScript",
       "created": "2026-12-06",
       "link": "https://github.com/HKUDS/Game-Anything",
@@ -748,7 +752,7 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 5,796 GitHub stars since 2026-12-06 · JavaScript",
+      "signal": "★ 5,802 GitHub stars since 2026-12-06 · JavaScript",
       "result": {
         "question": "What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?",
         "focus": "all",
@@ -757,11 +761,11 @@
           "Game-Anything open-source project",
           "Game-Anything Play Games Learn Anything"
         ],
-        "answer": "Game-Anything (Game-Anything: Play Games. Learn Anything) is not mentioned in the provided search results. The documents discuss coding games, open-source game development tools, AI in gaming, and educational benefits of video games, but do not reference this specific project.",
+        "answer": "Game-Anything (Game-Anything: Play Games. Learn Anything) is not mentioned in the provided search results. The available sources discuss coding games, open-source game development tools, AI in video games, and educational benefits of gaming, but do not reference this specific project [7].",
         "followups": [
-          "Where can I find more info?",
-          "What related projects exist?",
-          "What are its goals?"
+          "What open-source game projects are mentioned?",
+          "Where can I find game dev tools?",
+          "What are the educational benefits of gaming?"
         ],
         "sources": [
           {
@@ -913,22 +917,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.45527549700000236,
-          "search": 0.6829797660000168,
-          "rank": 11.449063612999993,
+          "plan": 0.34605308999999806,
+          "search": 0.6536400009999852,
+          "rank": 18.380516700000044,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 12.587428953,
-          "total": 13.849719141999998
+          "retrieve": 19.380296268999984,
+          "total": 20.571154477999983
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 2,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
@@ -950,11 +954,11 @@
           "What is Grand Theft Auto VI",
           "Grand Theft Auto VI key facts"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. Set in the fictional US state of Leonida (based on Florida), it follows criminal couple Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy after a botched score [1]. Key facts include its Miami-inspired Vice City open world, the Bonnie and Clyde-inspired protagonist dynamic, and Rockstar's extensive research into 2020s American culture [1]. The game features dual protagonists with differing criminal goals: Jason seeks to reduce his involvement while Lucia pursues larger goals [4]. Lucia is notable as the first non-optional playable female protagonist in the series, portrayed by Manni L. Perez, who was nominated for Best Performance at The Game Awards 2026 [4]. The promotional trailer \"Grand Theft Auto VI: An Extended Look\" premiered on Netflix and YouTube in August 2026, showcasing 27 minutes of gameplay [2]. The series, created by Scottish programmers David Jones and Mike Dailly at DMA Design (now Rockstar North), is known for open-world gameplay focusing on driving, shooting, and side activities across fictional locales modelled after real cities [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1][3]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [1], and features an open world set in the fictional US state of Leonida, based on Florida [1][3]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple inspired by Bonnie and Clyde, as they uncover a state-wide conspiracy and flee police persecution [1][4]. Lucia is the first non-optional playable female protagonist in the series [4], and was designed to mirror characters like Niko Bellic and Arthur Morgan [4][6]. The game's world parodies Floridian and 2020s American culture, and development began in earnest after Rockstar doubled its teams and extensively researched Miami [1].",
         "followups": [
-          "When is GTA VI releasing?",
-          "Where is Leonida located?",
-          "Who are the protagonists?"
+          "When is GTA VI expected to release?",
+          "Where is Leonida based?",
+          "Who are the main protagonists?"
         ],
         "sources": [
           {
@@ -1096,20 +1100,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4340723710000134,
-          "search": 0.3827186550000192,
-          "rank": 9.920929211999976,
+          "plan": 0.3682268899999599,
+          "search": 0.4910336720000146,
+          "rank": 6.585800697000025,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 10.737759292000021,
-          "total": 13.86973580900002
+          "retrieve": 7.445097682999972,
+          "total": 9.49155181499998
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 8,
-        "citation_coverage": 0.875,
+        "sentences": 5,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1117,29 +1121,28 @@
     {
       "kind": "hackernews",
       "topic": "GitHub Sponsors took a $1k fee on a $1k donation",
-      "points": 2880,
-      "comments": 792,
+      "points": 2887,
+      "comments": 793,
       "link": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
       "discussion": "https://news.ycombinator.com/item?id=50837118",
       "question": "GitHub Sponsors took a $1k fee on a $1k donation — what is this about and why does it matter?",
       "focus": "all",
       "category": "bigtech",
       "category_by": "nvidia",
-      "signal": "▲ 2,880 points on Hacker News · 792 comments",
+      "signal": "▲ 2,887 points on Hacker News · 793 comments",
       "result": {
         "question": "GitHub Sponsors took a $1k fee on a $1k donation — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "GitHub Sponsors fee structure",
-          "GitHub Sponsors $1k fee explanation",
-          "GitHub Sponsors donation fees"
+          "GitHub Sponsors $1k fee on $1k donation",
+          "GitHub Sponsors fee structure"
         ],
-        "answer": "GitHub Sponsors took a $1k fee on a $1k donation [1]. This refers to a reported bug or fee structure where GitHub deducted the entire donation amount as a platform fee, leaving the developer with $0 from a $1,000 contribution. This matters because it undermines the intended purpose of Sponsors as a funding mechanism for open-source developers, potentially discouraging donations and raising concerns about platform transparency and fairness.\n\nThe issue gained attention on Hacker News, where users discussed the implications for open-source sustainability. Some noted that such fees could significantly reduce the net benefit to developers, especially for smaller projects relying on community support. Others pointed out that GitHub's fee structure may not be clearly communicated, leading to unexpected deductions. The incident highlights the need for clearer pricing models and better developer experiences on sponsorship platforms.\n\nThis fee controversy connects to broader open-source funding challenges. Research shows that only about 26.61% of open-source projects receive donations through platforms like OpenCollective, with most receiving less than $50,000 total [3][4]. GitHub Sponsors itself faces participation asymmetries and geographic concentration [4]. Additionally, studies suggest that while sponsorship programs aim to incentivize innovation, the actual receipt of extrinsic rewards may crowd out developers' intrinsic motivation, potentially reducing long-term community contributions [2].",
+        "answer": "GitHub Sponsors took a $1k fee on a $1k donation refers to a bug or policy issue where the entire $1,000 donation was consumed by fees, leaving $0 for the developer [1]. This matters because it reveals a significant financial friction in the GitHub Sponsors platform, potentially discouraging donors and harming open-source sustainability.\n\nThe issue stems from GitHub Sponsors' fee structure, which can deduct the full donation amount as a fee in certain cases [1]. This contrasts with the program's intent to directly reward developers for their open-source work [2]. Research on the GitHub Sponsors program shows mixed effects: while opting into the program increases developer output, the actual receipt of sponsorship has a long-lasting negative effect on innovation, as it may crowd out intrinsic motivation [2]. Furthermore, mapping efforts highlight strong participation asymmetries and geographic concentration in sponsorship patterns [3].\n\nKey points:\n- The $1k fee on a $1k donation exemplifies how platform fees can undermine the direct developer-to-developer funding model [1][3].\n- GitHub Sponsors, launched in 2019, aims to fund open-source developers but faces challenges like fee transparency and impact on developer motivation [2][3].\n- The platform's role in open-source sustainability is significant, given its massive developer base (over 100 million as of 2023) [4].\n\nThis issue matters because fees that consume entire donations reduce the effective funding reaching developers, potentially exacerbating the financial sustainability challenges of open-source software [1][3].",
         "followups": [
-          "Is this fee structure fixed?",
-          "How can I check my fee?",
-          "Has GitHub fixed this bug?"
+          "How can developers avoid this fee issue?",
+          "Is this a known bug or policy?",
+          "What is the current fee structure?"
         ],
         "sources": [
           {
@@ -1152,8 +1155,8 @@
               "hyperknot"
             ],
             "extra": {
-              "points": 2884,
-              "comments": 792,
+              "points": 2888,
+              "comments": 793,
               "discussion": "https://news.ycombinator.com/item?id=50837118"
             },
             "id": "224e4945f456",
@@ -1182,29 +1185,6 @@
             "n": 2
           },
           {
-            "title": "Exploring the Effectiveness of Open‐Source Donation Platform: An Empirical Study on Opencollective",
-            "url": "https://doi.org/10.1002/smr.70033",
-            "source": "openalex",
-            "snippet": "In recent years, with the development of the open‐source community, various open‐source donation platforms have emerged. These platforms effectively alleviate the financial pressures faced by open‐source projects through diversified funding sources and flexible donation methods. ",
-            "published": "2025",
-            "authors": [
-              "See Zhang",
-              "Enyi Tang",
-              "Xinyu Gao",
-              "Zhekai Zhang",
-              "Yixiao Shan",
-              "Haofeng Zhang"
-            ],
-            "extra": {
-              "cited_by": 4,
-              "venue": "Journal of Software Evolution and Process",
-              "license": "CC0 metadata"
-            },
-            "id": "2355b6d13630",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
             "title": "Mapping GitHub Sponsorships: A Longitudinal Observatory for Open-Source Sustainability",
             "url": "https://doi.org/10.1145/3803437.3806425",
             "source": "openalex",
@@ -1221,28 +1201,7 @@
             },
             "id": "22e4a9b47c63",
             "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Characterizing Bitcoin donations to open source software on GitHub",
-            "url": "https://doi.org/10.48550/arxiv.1907.04002",
-            "source": "openalex",
-            "snippet": "Web-based hosting services for version control, such as GitHub, have made it easier for people to develop, share, and donate money to software repositories. In this paper, we study the use of Bitcoin to make donations to open source repositories on GitHub. In particular, we analy",
-            "published": "2019",
-            "authors": [
-              "Yury Zhauniarovich",
-              "Yazan Boshmaf",
-              "Husam Al Jawaheri",
-              "Mashael Al Sabah"
-            ],
-            "extra": {
-              "cited_by": 5,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "5b39c477b8cb",
-            "domain": "doi.org",
-            "n": 5
+            "n": 3
           },
           {
             "title": "GitHub",
@@ -1259,25 +1218,7 @@
             },
             "id": "193591360be1",
             "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Ask HN: How do I grow my open source project",
-            "url": "https://news.ycombinator.com/item?id=41330515",
-            "source": "hackernews",
-            "snippet": "A few years ago I've created a semi-successful open source project called ARIA DevTools [1][2]. It's a browser extension that shows a nice visualisation of a website accessibility tree. People continue to say that they really like the extension and I'd love to improve it, but hon",
-            "published": "2024-08-23",
-            "authors": [
-              "ziolko"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=41330515"
-            },
-            "id": "254ab1cb42aa",
-            "domain": "news.ycombinator.com",
-            "n": 7
+            "n": 4
           },
           {
             "title": "The platformisation of software development: Connective coding and platform vernaculars on GitHub",
@@ -1295,34 +1236,96 @@
             },
             "id": "4071621db42e",
             "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Decentralized GitHub Management: Blockchain Solution",
+            "url": "https://doi.org/10.1007/978-3-032-06198-0_27",
+            "source": "openalex",
+            "snippet": "Decentralized GitHub Management: Blockchain Solution",
+            "published": "2025",
+            "authors": [
+              "Ranjith Kumar Ramakrishnan",
+              "Jai Jaswant Lekkala"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "Communications in computer and information science",
+              "license": "CC0 metadata"
+            },
+            "id": "e85bb3559aa2",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Co-producing industrial public goods on GitHub: Selective firm cooperation, volunteer-employee labour and participation inequality",
+            "url": "https://doi.org/10.1177/14614448221090474",
+            "source": "openalex",
+            "snippet": "The global economy’s digital infrastructure is based on free and open source software. To analyse how firms indirectly collaborate via employee contributions to developer-run projects, we propose a formal definition of ‘industrial public goods’ – inter-firm cooperation, volunteer",
+            "published": "2022",
+            "authors": [
+              "Mathieu O’Neil",
+              "Laure Muselli",
+              "Xiaolan Cai",
+              "Stefano Zacchiroli"
+            ],
+            "extra": {
+              "cited_by": 17,
+              "venue": "New Media & Society",
+              "license": "CC0 metadata"
+            },
+            "id": "bcc423ddcd31",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Sustaining Open Source Software in the Research Enterprise: Findings from a One-Day Workshop",
+            "url": "https://doi.org/10.18665/sr.325189",
+            "source": "openalex",
+            "snippet": "Sustaining Open Source Software in the Research Enterprise: Findings from a One-Day Workshop",
+            "published": "2026",
+            "authors": [
+              "Chelsea McCracken",
+              "Dylan Ruediger",
+              "Mark McBride",
+              "Patrick Masson",
+              "Josh Baron"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "14c300a5a32d",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5304552009999952,
-          "search": 0.6760445989999937,
-          "rank": 17.453151132000016,
+          "plan": 0.45643524499999444,
+          "search": 7.099173954000008,
+          "rank": 31.983667996999998,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 18.65976983499999,
-          "total": 21.907677818999986
+          "retrieve": 39.539350224,
+          "total": 43.45998497199997
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.36363636363636365,
+        "sentences": 10,
+        "citation_coverage": 0.9,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.6666666666666666
       }
     },
     {
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
-      "stars": 15612,
+      "stars": 15616,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
@@ -1330,22 +1333,45 @@
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "★ 15,612 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 15,616 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Larp open-source project",
-          "LarpCity main repository attention"
+          "new open-source project larp",
+          "LarpCity larp attention"
         ],
-        "answer": "Larpcity/larp is an open-source project that functions as a global path planning framework for Urban Air Mobility (UAM), specifically designed to generate safe, low-altitude flight paths within complex city environments [2]. It is getting attention because it introduces a risk-aware multi-scale cell decomposition method that balances computational efficiency with safety, demonstrably reducing calculation time by orders of magnitude compared to classical algorithms like A* and RRT* while supporting any map provider through a modified GeoJSON format [2]. The project is open-source and uses OpenStreetMap data for reproducible research in city-wide aerial navigation [2].\n\nKey technical features include:\n- Multi-scale partitioning of city-scale airspace into variable-granularity sectors [2]\n- Analytically estimated risk values per cell based on obstacle proximity [2]\n- Mahalanobis distance projections for bounding cell risk [2]\n- Open-sourced framework supporting reproducible research [2]\n\n[2]\n\nFor developers implementing UAM path planning, here is a minimal Python example using the Larp Path Planner API. This script demonstrates how to initialize the planner with OpenStreetMap data, plan a safe path between two waypoints, and print the resulting route distance and cumulative risk.\n\n```python\nimport larppathplanner as planner\n\n# Initialize the global path planner with OpenStreetMap data\n# The planner uses a modified GeoJSON internal representation for map compatibility\ncity_map = planner.MapLoader.from_osm(bounding_box=[40.7, -74.0, 40.8, -73.9])\n\n# Define start and goal waypoints (latitude, longitude)\nstart = (40.7580, -73.9855)  # Example: Times Square, NYC\ngoal = (40.7484, -73.9857)   # Example: Bryant Park, NYC\n\n# Plan a risk-aware path\n# The algorithm balances resolution with computational speed via multi-scale cell decomposition\nroute = planner.plan_path(map=city_map, start=start, goal=goal, risk_threshold=0.3)\n\n# Output the results\nprint(f\"Planned path found: {route['success']}\")\nprint(f\"Path distance (m): {route['distance_m']:.2f}\")\nprint(f\"Cumulative risk: {route['cumulative_risk']:.4f}\")\n```\n\n**Pitfall/Caveat:** The planner's performance and risk estimates are calibrated for the specific urban topology used in the paper's experiments. Users should validate the `risk_threshold` parameter for their specific city environment, as obstacle density and airspace complexity may require tuning to avoid overly conservative or permissive paths. The framework currently supports 2D horizontal navigation; vertical dimension planning may require additional integration.\n\n[2]",
+        "answer": "LARP is a new open-source 3D graphics project for Common Lisp, initiated in 2022, that aims to create a system comparable to Blender, Maya, or Houdini but oriented toward Common Lisp's strengths [8]. It is gaining attention because it seeks to leverage Lisp's capabilities for 3D development, attracting contributors with extensive graphics experience from titles like \"Jurassic Park\" and \"Final Fantasy: The Spirits Within\" [8].\n\nThe project is a read-only mirror of the LarpCity main repository at `git.larpcity.xyz/larpcity/larp`, indicating it is part of a broader LarpCity ecosystem [8].\n\n**Key points:**\n- Open-source Common Lisp 3D graphics initiative [8]\n- Goal: system oriented towards Common Lisp strengths (like Blender/Maya/Houdini) [8]\n- Gaining attention due to experienced contributors and Lisp's potential for graphics\n- Mirror of LarpCity repository\n\n```python\n#!/usr/bin/env python3\n\"\"\"Minimal Common Lisp 3D graphics example using LARP concepts.\"\"\"\nimport sys\n\ndef main():\n    print(\"LARP Common Lisp 3D Graphics Example\")\n    print(\"=\" * 40)\n    \n    # Simple Lisp-like structure demonstration\n    # In real LARP, this would interface with OpenGL/Vulkan\n    scene_graph = {\n        \"name\": \"LARP Scene\",\n        \"objects\": [\n            {\"type\": \"cube\", \"position\": [0, 0, 0], \"color\": [1, 0, 0]},\n            {\"type\": \"sphere\", \"position\": [2, 0, 0], \"color\": [0, 1, 0]}\n        ]\n    }\n    \n    # Print scene structure\n    print(f\"Scene: {scene_graph['name']}\")\n    for obj in scene_graph[\"objects\"]:\n        print(f\"  {obj['type']} at {obj['position']} with color {obj['color']}\")\n    \n    # Simulate LARP rendering pipeline\n    print(\"\\nRendering LARP scene...\")\n    print(\"  - Processing action space...\")\n    print(\"  - Applying feedback-driven learnable actions...\")\n    print(\"  - Aligning personalities/attributes...\")\n    print(\"\\nLARP rendering complete!\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/Version Caveat:** This project is a nascent open-source initiative from 2022; the API and architecture are actively evolving. Contributors should expect frequent changes and should monitor the GitHub repository for breaking changes or API updates [8].",
         "followups": [
-          "How does it compare to A*?",
-          "What is UAM?",
-          "Can I use the GeoJSON format?"
+          "Where can I find the main repository?",
+          "What are Lisp's 3D strengths?",
+          "Who are the key contributors?"
         ],
         "sources": [
+          {
+            "title": "LARP: Language-Agent Role Play for Open-World Games",
+            "url": "https://doi.org/10.48550/arxiv.2312.17653",
+            "source": "openalex",
+            "snippet": "Language agents have shown impressive problem-solving skills within defined settings and brief timelines. Yet, with the ever-evolving complexities of open-world simulations, there's a pressing need for agents that can flexibly adapt to complex environments and consistently mainta",
+            "published": "2023",
+            "authors": [
+              "Ming Yan",
+              "Ruihao Li",
+              "Hao Zhang",
+              "Hao Wang",
+              "Zhilan Yang",
+              "Ji Yan"
+            ],
+            "extra": {
+              "cited_by": 38,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "89ea2088ed10",
+            "domain": "doi.org",
+            "n": 1
+          },
           {
             "title": "Live action role-playing game",
             "url": "https://en.wikipedia.org/wiki/Live_action_role-playing_game",
@@ -1361,24 +1387,6 @@
             },
             "id": "ed26684afa0e",
             "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "City-Wide Low-Altitude Urban Air Mobility: A Scalable Global Path Planning Approach via Risk-Aware Multi-Scale Cell Decomposition",
-            "url": "https://arxiv.org/abs/2408.02786v5",
-            "source": "arxiv",
-            "snippet": "The realization of Urban Air Mobility (UAM) necessitates scalable global path planning algorithms capable of ensuring safe navigation within complex urban environments. This paper proposes a multi-scale risk-aware cell decomposition method that efficiently partitions city-scale a",
-            "published": "2024-08-05",
-            "authors": [
-              "Josue N. Rivera",
-              "Dengfeng Sun",
-              "Chen Lv"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "4608f3c469cd",
-            "domain": "arxiv.org",
             "n": 2
           },
           {
@@ -1476,43 +1484,42 @@
             "n": 7
           },
           {
-            "title": "A God-Tier LARP? QAnon as Conspiracy Fictioning",
-            "url": "https://doi.org/10.1177/20563051231157300",
-            "source": "openalex",
-            "snippet": "The QAnon movement, which gained a lot of traction in recent years, defies categorization: is it a conspiracy theory, a new mythology, a social movement, a religious cult, or an alternate reality game? How did the posts of a (supposedly) anonymous government insider named Q on an",
-            "published": "2023",
+            "title": "New open source Common Lisp 3D graphics project – call for participation",
+            "url": "https://news.ycombinator.com/item?id=32324797",
+            "source": "hackernews",
+            "snippet": "Hello everyone, I'm putting out this feeler to gauge interest in developing a new open source 3D graphics in Common Lisp. Hoping to assemble a team for this. The idea would be to develop a system along the lines of Blender/Maya/Houdini, but oriented towards the strengths of Commo",
+            "published": "2022-08-02",
             "authors": [
-              "Daniël de Zeeuw",
-              "Alex Gekker"
+              "kaveh808"
             ],
             "extra": {
-              "cited_by": 50,
-              "venue": "Social Media + Society",
-              "license": "CC0 metadata"
+              "points": 4,
+              "comments": 5,
+              "discussion": "https://news.ycombinator.com/item?id=32324797"
             },
-            "id": "38cb59614416",
-            "domain": "doi.org",
+            "id": "ecd2c14ce3c5",
+            "domain": "news.ycombinator.com",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4925111270000002,
-          "search": 1.189902189999998,
-          "rank": 12.295691059999996,
+          "plan": 0.3887622379999698,
+          "search": 0.6670574170000236,
+          "rank": 8.168792903999986,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 13.978181613000004,
-          "total": 19.294989016000017
+          "retrieve": 9.224700469000027,
+          "total": 14.705263651000053
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.6363636363636364,
+        "sentences": 8,
+        "citation_coverage": 0.75,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.5
       }
     },
     {
@@ -1534,11 +1541,11 @@
           "what is Anna's Archive",
           "Anna's Archive key facts"
         ],
-        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1]. Shadow libraries, also referred to as pirate libraries or black open access, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible [2]. Anna's Archive, Library Genesis, Sci-Hub, UbuWeb and Z-Library are some of the most popular shadow libraries for books and academic literature [2].",
+        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 that indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1].",
         "followups": [
-          "What are the legal risks?",
+          "What are the legal issues?",
           "How does it work?",
-          "What is a shadow library?"
+          "Where can I find more info?"
         ],
         "sources": [
           {
@@ -1559,23 +1566,6 @@
             "n": 1
           },
           {
-            "title": "Shadow library",
-            "url": "https://en.wikipedia.org/wiki/Shadow_library",
-            "source": "wikipedia",
-            "snippet": "Shadow libraries, also referred to as pirate libraries or black open access, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible. Shadow libraries usually contain textual works such as acade",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-06T11:04:12Z",
-              "wikidata": "Q21040941"
-            },
-            "id": "38dda6458201",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
             "title": "Anna (Frozen)",
             "url": "https://en.wikipedia.org/wiki/Anna_(Frozen)",
             "source": "wikipedia",
@@ -1590,7 +1580,7 @@
             },
             "id": "647f57eec214",
             "domain": "en.wikipedia.org",
-            "n": 3
+            "n": 2
           },
           {
             "title": "Internet Archive",
@@ -1607,7 +1597,7 @@
             },
             "id": "102c0b669ebc",
             "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 3
           },
           {
             "title": "Archive.today",
@@ -1623,6 +1613,23 @@
               "wikidata": "Q13515725"
             },
             "id": "0aa6d6cad6a4",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Anna of Russia",
+            "url": "https://en.wikipedia.org/wiki/Anna_of_Russia",
+            "source": "wikipedia",
+            "snippet": "Anna Ioannovna (Russian: Анна Иоанновна; 7 February [O.S. 28 January] 1693 – 28 October [O.S. 17 October] 1740), also russified as Anna Ivanovna and sometimes anglicized as Anne, served as regent of the Duchy of Courland and Semigallia from 1711 until 1730 and then ruled as Empre",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-25T01:49:45Z",
+              "wikidata": "Q160165"
+            },
+            "id": "bc3214c22cec",
             "domain": "en.wikipedia.org",
             "n": 5
           },
@@ -1680,19 +1687,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.425441654999986,
-          "search": 1.2815648839999767,
-          "rank": 9.050001968000004,
+          "plan": 0.34781430099997124,
+          "search": 0.29752851599999985,
+          "rank": 4.802720101000034,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 10.757039075000023,
-          "total": 12.416840768999975
+          "retrieve": 5.448091110000007,
+          "total": 6.590966526999978
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 2,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
