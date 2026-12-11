@@ -60,7 +60,8 @@ function ImageCard({ item, onOpen, onVariation, onReuse, busy }: {
         <div className="shimmer grid place-items-center" style={{ aspectRatio: RATIO[item.aspect] ?? "1 / 1" }}>
           <span className="flex flex-col items-center gap-2 text-xs text-muted">
             <Wand2 size={18} className="animate-pulse text-nv" />
-            Painting your image…
+            Painting 3 takes and picking the best…
+            <span className="text-[11px] text-muted/80">about 20-40 seconds</span>
           </span>
         </div>
       ) : item.status === "error" ? (

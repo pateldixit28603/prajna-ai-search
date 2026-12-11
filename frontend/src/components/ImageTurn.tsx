@@ -27,7 +27,7 @@ export default function ImageTurn({ turn, onVariation, busy }: {
           </a>
         ) : turn.stage === "error" ? null : (
           <div className="shimmer grid w-full place-items-center rounded-2xl text-xs text-muted" style={{ aspectRatio: RATIO[aspect] ?? "1 / 1" }}>
-            <span className="flex items-center gap-2"><Wand2 size={14} className="animate-pulse text-nv" /> Painting your image…</span>
+            <span className="flex items-center gap-2"><Wand2 size={14} className="animate-pulse text-nv" /> Painting 3 takes and picking the best… (about 20-40 s)</span>
           </div>
         )}
         {turn.image && <ImageTakes img={turn.image} pick={pick} onPick={setPick} />}
