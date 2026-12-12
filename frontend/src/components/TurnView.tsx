@@ -1,4 +1,4 @@
-import { AlertTriangle, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network } from "lucide-react";
+import { AlertTriangle, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints } from "lucide-react";
 import { useRef, useState } from "react";
 import { splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
@@ -12,6 +12,7 @@ import ListenButton from "./Listen";
 import GlassBox from "./GlassBox";
 import Quiz from "./Quiz";
 import Places from "./Places";
+import Connections from "./Connections";
 import MindMap from "./MindMap";
 import ResearchPanel from "./ResearchPanel";
 import { ShareButton } from "./Share";
@@ -101,7 +102,7 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "sources" | "agreement" | "quiz" | "mindmap" | "map" | "research" | "glassbox";
+type Tab = "answer" | "sources" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "sources", label: "Sources", icon: Layers },
@@ -109,6 +110,7 @@ const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "quiz", label: "Quiz", icon: BookOpenCheck },
   { id: "mindmap", label: "Mind map", icon: Network },
   { id: "map", label: "Map", icon: MapPinned },
+  { id: "connections", label: "Connections", icon: Waypoints },
   { id: "research", label: "Research", icon: GraduationCap },
   { id: "glassbox", label: "Glass box", icon: ScanEye },
 ];
@@ -165,7 +167,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               : t === "agreement" ? "Where the sources agree and disagree, claim by claim"
               : t === "quiz" ? "Test yourself on this answer: every question is proven by a quote from its source"
               : t === "mindmap" ? "The answer's key facts as a mind map: every fact is backed by a quote from its source"
-              : t === "map" ? "Every place this answer names, on a map, linked to the sentence and source that name it" : undefined}
+              : t === "map" ? "Every place this answer names, on a map, linked to the sentence and source that name it"
+              : t === "connections" ? "How the people, places and organisations in this answer are linked, from Wikidata's record" : undefined}
             className={`-mb-px flex shrink-0 items-center gap-1.5 border-b-2 pb-2.5 transition ${
               tab === t ? "border-nv text-text" : "border-transparent text-muted hover:text-text"
             }`}
@@ -190,6 +193,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         <MindMap turn={turn} threadId={threadId} />
       ) : tab === "map" ? (
         <Places turn={turn} threadId={threadId} />
+      ) : tab === "connections" ? (
+        <Connections turn={turn} threadId={threadId} onAsk={onFollowup} />
       ) : tab === "glassbox" ? (
         <GlassBox turn={turn} />
       ) : tab === "research" ? (

@@ -340,6 +340,25 @@ async def main() -> None:
         return (f"{r['model'].split('/')[-1]} terms={len(titles)} ({', '.join(titles[:5])}) "
                 f"rerank={'yes' if r['rerank'] else 'no'}")
     results.append(await probe("glossary:terms", key_terms()))
+    # Connections: Nemotron must name the entities, Wikidata must link them (founded by / CEO)
+    from app.connections import ConnectionsService
+    async def connections_graph():
+        import httpx as _httpx
+        turn = {"question": "Who founded Nvidia?",
+                "answer": "Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem [1]. "
+                          "The company is headquartered in Santa Clara, California [2].",
+                "sources": []}
+        async with _httpx.AsyncClient(follow_redirects=True) as http:
+            r = await ConnectionsService(http, settings.user_agent, settings.http_timeout).connections(SimpleNamespace(nv=nv, s=settings), turn)
+        if r["mode"] != "nvidia":
+            raise RuntimeError("no usable entity list from the answer models")
+        title = {n["qid"]: n["title"] for n in r["nodes"]}
+        links = [f"{title[x['from']]} {x['label']} {title[x['to']]}" for x in r["links"]]
+        if not any("Jensen" in x for x in links) or r["warnings"]:
+            raise RuntimeError(f"expected Nvidia-Jensen Huang link, got nodes={list(title.values())} links={links[:5]} "
+                               f"(not found: {r.get('unmatched_names')}) via={r['via']} warnings={r['warnings']}")
+        return f"{r['model'].split('/')[-1]} nodes={len(title)} links={len(links)} stated={r['stated']} via={r['via']} first={links[0]}"
+    results.append(await probe("connections:graph", connections_graph()))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
     from app.builder import build_stream
     async def build_html():
