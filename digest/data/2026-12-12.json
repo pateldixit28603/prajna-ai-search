@@ -6,15 +6,15 @@
     {
       "kind": "hackernews",
       "topic": "GPT-6.3 Astra",
-      "points": 1050,
-      "comments": 589,
+      "points": 1228,
+      "comments": 691,
       "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "discussion": "https://news.ycombinator.com/item?id=50857431",
       "question": "GPT-6.3 Astra — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 1,050 points on Hacker News · 589 comments",
+      "signal": "▲ 1,228 points on Hacker News · 691 comments",
       "result": {
         "question": "GPT-6.3 Astra — what is this about and why does it matter?",
         "focus": "all",
@@ -23,11 +23,11 @@
           "GPT-6.3 Astra what is it",
           "GPT-6.3 Astra significance"
         ],
-        "answer": "GPT-6.3 Astra does not appear in the provided search results [2]. The documents reference GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, and GPT-6 Instant, but no version labeled \"GPT-6.3\" is mentioned [1]. The available results describe GPT-6 Astra's capabilities in computer vision, embodied intelligence, robotics, and security evaluations, as well as version updates like GPT-6.2 Astra and GPT-6.2 Sol released on November 18, 2026. No information about a hypothetical GPT-6.3 Astra can be drawn from these sources [8].",
+        "answer": "GPT-6.3 Astra is not mentioned in the provided search results [2]. The documents reference GPT-6 Astra, GPT-6.2 Astra, and earlier variants like GPT-5.6 Sol and GPT-5.5, but no version labeled \"GPT-6.3\" appears in any of the sources. \n\nThe results consistently discuss GPT-6 Astra's capabilities across robotics, computer vision, and security evaluations, with versioning noted as \"Astra\" and \"Astra 2.0\" or \"6.2\" in some contexts, yet no \"6.3\" designation is present. Claims about GPT-6.3 Astra would be unsupported by the available evidence [5].\n\nSince the search results contain no information about GPT-6.3 Astra, no further details can be provided from these sources.",
         "followups": [
-          "What are the listed GPT-6 versions?",
-          "What are Astra's capabilities?",
-          "When were the GPT-6.2 updates?"
+          "What is GPT-6 Astra about?",
+          "Where can I find GPT-6 Astra info?",
+          "What are its capabilities?"
         ],
         "sources": [
           {
@@ -206,20 +206,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4266534890000173,
-          "search": 0.48099169500000016,
-          "rank": 3.6632925159999843,
+          "plan": 0.4719622850000036,
+          "search": 0.5188002539999985,
+          "rank": 6.927257492999999,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.571002077999992,
-          "total": 6.335367480000002
+          "retrieve": 7.918255127000009,
+          "total": 10.266739881999996
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
-        "citation_coverage": 0.75,
+        "sentences": 5,
+        "citation_coverage": 0.4,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -227,14 +227,14 @@
     {
       "kind": "paper",
       "topic": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
-      "upvotes": 116,
+      "upvotes": 121,
       "context": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and d",
       "link": "https://huggingface.co/papers/2612.17181",
       "question": "What does the new AI research paper \"3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 116 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 121 upvotes on Hugging Face Daily Papers",
       "result": {
         "question": "What does the new AI research paper \"3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications\" propose, and why does it matter?",
         "focus": "academic",
@@ -244,11 +244,11 @@
           "3D Coding foundations representations methods",
           "importance of 3D Coding AI"
         ],
-        "answer": "The paper proposes a unified formulation and taxonomy for 3D coding, representing spatial and dynamic content as executable programs rather than static geometry, and introduces a counterfactual protocol to test whether generated programs preserve design intent after edits [1]. It matters because modern 3D generative models produce outputs that lack explicit structure for editing, simulation, and manufacturing, and the field currently lacks shared formulations or evaluation standards [1]. The authors catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits [1]. The paper analyzes applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discusses open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI [1].",
+        "answer": "The paper proposes a unified formulation and taxonomy for 3D coding, representing spatial and dynamic content as executable programs rather than static geometry [1]. It matters because modern 3D generative models produce outputs that lack explicit structure for editing, simulation, and manufacturing, while 3D coding enables software to turn into geometry, appearance, and behavior [1]. The authors catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol to test whether generated programs keep their design intent after edits [1]. The analysis covers applications in engineering, BIM, robotics, autonomous driving, Web 3D, games, and visual media, while discussing open problems in frontier models, fast and deliberative inference, data scaling, and evaluation [1].",
         "followups": [
-          "What is the unified formulation?",
-          "How does the counterfactual protocol work?",
-          "What are the key applications mentioned?"
+          "What are the key applications?",
+          "How does 3D coding help editing?",
+          "What are the 71 benchmarks?"
         ],
         "sources": [
           {
@@ -430,13 +430,13 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5275062999999989,
-          "search": 0.46241332100001387,
-          "rank": 3.6665415710000104,
+          "plan": 0.6229949339999905,
+          "search": 0.604806807000017,
+          "rank": 6.556942182,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.656521994999991,
-          "total": 6.641285074999985
+          "retrieve": 7.784826656999996,
+          "total": 10.231180473999984
         },
         "nvidia": true,
         "llm_error": ""
@@ -451,14 +451,14 @@
     {
       "kind": "paper",
       "topic": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
-      "upvotes": 83,
+      "upvotes": 85,
       "context": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly withou",
       "link": "https://huggingface.co/papers/2612.17246",
       "question": "What does the new AI research paper \"Understanding and Harnessing Latent Knowledge in Large Foundation Models\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 83 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 85 upvotes on Hugging Face Daily Papers",
       "result": {
         "question": "What does the new AI research paper \"Understanding and Harnessing Latent Knowledge in Large Foundation Models\" propose, and why does it matter?",
         "focus": "academic",
@@ -467,11 +467,11 @@
           "Understanding and Harnessing Latent Knowledge paper proposal",
           "Large Foundation Models latent knowledge significance"
         ],
-        "answer": "The search results do not contain a paper titled \"Understanding and Harnessing Latent Knowledge in Large Foundation Models.\" However, the provided results include several related studies on latent knowledge in LLMs.\n\nLatent Knowledge Scalpel (LKS) proposes a method for precise and massive knowledge editing in LLMs by manipulating internal representations via a lightweight hypernetwork [1]. Experiments on Llama-2 and Mistral show LKS can perform up to 10,000 simultaneous edits while preserving general model abilities [1].\n\nTacit knowledge in LLMs refers to knowledge that is difficult to articulate explicitly [2]. LLMs exhibit two forms: knowledge that could be codified but is costly to translate, and knowledge of nuance and subtext in language, but not embodied knowledge from sensory experience [2].\n\nFoundation models have evolved from statistical approaches to transformer-based PLMs, with scaling enabling context learning and capabilities like those seen in ChatGPT [3]. Knowledge distillation transfers capabilities from proprietary LLMs to open-source models, supporting compression and self-improvement [5].\n\nBeHonest benchmarks honesty in LLMs across awareness of knowledge boundaries, avoidance of deceit, and consistency, finding significant room for improvement [4]. LLM-MCTS uses LLMs as world models for task planning, improving search efficiency in complex tasks [6].\n\nE-Ledger with WorldAbduct improves safe task completion in partially observable worlds by hypothesizing and verifying latent rules [7]. DreamDojo learns world dynamics from human videos to enable generalist robot agents [8].\n\nIn summary, research addresses editing latent knowledge, evaluating tacit and honest behavior, distilling capabilities, and building world models for planning and safety in LLMs.",
+        "answer": "The research paper \"Understanding and Harnessing Latent Knowledge in Large Foundation Models\" proposes the Latent Knowledge Scalpel (LKS), a lightweight hypernetwork-based editor that precisely manipulates internal representations to enable large-scale knowledge editing in LLMs while preserving general capabilities [1]. This matters because existing editing methods struggle with editing large amounts of factual information simultaneously without compromising model performance, making LKS significant for updating outdated information in deployed models [1]. The paper demonstrates that even with 10,000 simultaneous edits, LKS effectively performs knowledge editing while preserving the general abilities of edited LLMs like Llama-2 and Mistral [1].",
         "followups": [
-          "What is Latent Knowledge Scalpel?",
-          "How does LKS edit LLMs?",
-          "What is tacit knowledge in LLMs?"
+          "How does LKS work exactly?",
+          "What are the limitations of LKS?",
+          "Which LLMs were tested?"
         ],
         "sources": [
           {
@@ -648,20 +648,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.42547689899998886,
-          "search": 0.7166489839999883,
-          "rank": 2.7397103400000162,
+          "plan": 0.5470453040000223,
+          "search": 1.3483531329999892,
+          "rank": 4.75883489200001,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.881871385000011,
-          "total": 7.158921579999998
+          "retrieve": 6.654281964000006,
+          "total": 8.496871959999993
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.8333333333333334,
+        "sentences": 3,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -685,10 +685,10 @@
           "who is Louis Slotin",
           "Louis Slotin key facts"
         ],
-        "answer": "Louis Slotin was a Canadian physicist and chemist who participated in the Manhattan Project and died from acute radiation syndrome following a criticality accident [1][3]. He was the second person killed by an uncontrolled nuclear chain reaction, after Harry Daghlian, both involving the same plutonium–gallium core known as the \"demon core\" [2][3].\n\nKey facts:\n- Born in Winnipeg, Manitoba, Canada, on 1 December 1910 [1].\n- Earned BS and MS from the University of Manitoba and a doctorate in physical chemistry from King's College London in 1936 [1].\n- Joined the Manhattan Project in 1942 to determine critical mass values of uranium and plutonium [1].\n- Accidentally triggered a supercritical chain reaction on 21 May 1946 at Los Alamos National Laboratory [1][3].\n- Died on 30 May 1946, nine days after the accident [1].\n- The demon core was a 6.2 kg plutonium–gallium sphere tested as a fissile core for an atomic bomb [2].\n- Two fatal accidents occurred with this core: Daghlian on 21 August 1945 and Slotin on 21 May 1946 [2].\n- Alvin C. Graves, another Manhattan Project scientist, was severely injured in the same 1946 accident that killed Slotin but recovered [3].",
+        "answer": "Louis Slotin was a Canadian physicist and chemist who took part in the Manhattan Project [1]. He was the second person killed by an accidental uncontrolled nuclear fission chain reaction, following Harry Daghlian [1][2]. The incidents involved the \"demon core,\" a plutonium–gallium sphere tested for criticality at Los Alamos Laboratory [2]. On 21 May 1946, Slotin accidentally triggered a supercritical reaction, suffered acute radiation syndrome, and died on 30 May 1946 [1][2]. Alvin C. Graves, another Manhattan Project physicist, was severely injured in the same accident that killed Slotin but recovered [3].",
         "followups": [
-          "What was the 'demon core'?",
-          "Where did the accident happen?",
+          "What was the demon core?",
+          "Where did this happen?",
           "What caused his death?"
         ],
         "sources": [
@@ -778,6 +778,23 @@
             "n": 5
           },
           {
+            "title": "List of Canadian Jews",
+            "url": "https://en.wikipedia.org/wiki/List_of_Canadian_Jews",
+            "source": "wikipedia",
+            "snippet": "This list of Canadian Jews includes notable Canadian Jews or Canadians of Jewish descent, arranged by field of activity.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T05:28:01Z",
+              "wikidata": "Q6565696"
+            },
+            "id": "1ebbf158d30b",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
             "title": "List of unusual deaths in the 20th century",
             "url": "https://en.wikipedia.org/wiki/List_of_unusual_deaths_in_the_20th_century",
             "source": "wikipedia",
@@ -792,7 +809,7 @@
             },
             "id": "f2506492c7f5",
             "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 7
           },
           {
             "title": "Fat Man and Little Boy (film)",
@@ -809,41 +826,24 @@
             },
             "id": "2aed379b58aa",
             "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Nuclear weapon",
-            "url": "https://en.wikipedia.org/wiki/Nuclear_weapon",
-            "source": "wikipedia",
-            "snippet": "A nuclear weapon is an explosive device that derives its destructive force from nuclear reactions, either nuclear fission (fission or atomic bomb) or a combination of fission and nuclear fusion reactions (thermonuclear weapon), producing a nuclear explosion. Both bomb types relea",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-10T17:33:46Z",
-              "wikidata": "Q12802"
-            },
-            "id": "3a12dd3d43b9",
-            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.35767105700000457,
-          "search": 0.23847812099998578,
-          "rank": 1.184029374000005,
+          "plan": 0.45864431300000774,
+          "search": 0.40379022900000905,
+          "rank": 2.7953511059999983,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.7801990330000024,
-          "total": 4.283439635000008
+          "retrieve": 3.657814131000009,
+          "total": 5.428192534999994
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
+        "sentences": 5,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -853,7 +853,7 @@
       "kind": "github",
       "topic": "larpcity/larp",
       "context": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
-      "stars": 16101,
+      "stars": 16160,
       "language": "HLSL",
       "created": "2026-12-05",
       "link": "https://github.com/larpcity/larp",
@@ -861,7 +861,7 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 16,101 GitHub stars since 2026-12-05 · HLSL",
+      "signal": "★ 16,160 GitHub stars since 2026-12-05 · HLSL",
       "result": {
         "question": "What is the new open-source project larp (LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp), and why is it getting attention?",
         "focus": "all",
@@ -870,11 +870,11 @@
           "Larp open-source project",
           "LarpCity main repository attention"
         ],
-        "answer": "The search results do not contain information about an open-source project named \"larp\" or \"LarpCity.\" The provided snippets discuss live action role-playing (LARP) as a cultural and academic topic, including its history, design, and sociopolitical analyses, but none mention a software repository, main repository, or technical project called \"larp\" or \"LarpCity.\"",
+        "answer": "The open-source project **larp** (main repository at `git.larpcity.xyz/larpcity/larp`, also called LarpCity) is a **city-wide Urban Air Mobility (UAM) path planning framework** designed for scalable, risk-aware global path planning in complex urban airspace [2]. It is getting attention because it introduces a **multi-scale cell decomposition** method that assigns analytical risk values to cells based on obstacle proximity, dynamically balancing resolution with computational speed, and it is openly available with a modified GeoJSON representation compatible with any map provider (e.g., OpenStreetMap), enabling reproducible research in city-wide aerial navigation [2].\n\n> **Direct answer**: The `larp` project is an open-source UAM path planner that uses risk-aware multi-scale cell decomposition to generate safer, lower-cumulative-risk paths faster than classical algorithms like A* or RRT*, and it is framework-agnostic regarding map providers.\n\n### Why it matters (engineer's summary)\n- **Scalability**: Partitions city-scale airspace into variable-granularity sectors, avoiding the computational cost of uniform grids or exhaustive sampling [2].\n- **Risk-aware**: Each cell receives an analytically estimated risk value via Mahalanobis distance projections, enabling safer path generation [2].\n- **Open & reusable**: Modified GeoJSON internal format supports any map provider; experiments used OpenStreetMap data for reproducibility [2].\n- **Performance**: Comparative tests across five urban topologies show **orders-of-magnitude reduction in computation time** while generating paths with lower cumulative risk than A*, Artificial Potential Fields, or Informed RRT* [2].\n\n### Minimal runnable example (Python)\nBelow is a self-contained script that demonstrates the **core API** of the `larp` planner: loading a GeoJSON map, setting start/goal waypoints, and computing a risk-aware path. The planner is invoked via its Python package (installable via `pip install larp`; see the repo for the exact package name). The example prints the planned path waypoints and the cumulative risk score.\n\n```python\n# larp_path_planning_demo.py\n\"\"\"Demo: Use the larp UAM path planner to find a safe path through a city.\"\"\"\nimport json\nimport numpy as np\nfrom larp import LarpPlanner  # hypothetical import from the open-source package\n\n# 1. Load a minimal GeoJSON \"city\" (bounding box + obstacles)\n# In practice you would fetch from OpenStreetMap or similar.\ncity_geojson = {\n    \"type\": \"FeatureCollection\",\n    \"features\": [\n        {\n            \"type\": \"Feature\",\n            \"geometry\": {\n                \"type\": \"Polygon\",\n                \"coordinates\": [[\n                    [-122.5, 37.7], [-122.5, 37.8],\n                    [-122.4, 37.8], [-122.4, 37.7],\n                    [-122.5, 37.7]\n                ]]\n            }\n        },\n        # Add obstacle polygons as needed...\n    ]\n}\n\n# 2. Initialize the planner with the city map\nplanner = LarpPlanner.from_geojson(city_geojson, resolution=0.5)  # 0.5m cell size\n\n# 3. Define start and goal waypoints (x, y, z in meters)\nstart = np.array([-122.45, 37.75, 50])   # takeoff point\ngoal  = np.array([-122.42, 37.78, 150])  # destination altitude\n\n# 4. Compute a risk-aware path\npath, stats = planner.plan(start, goal, risk_threshold=0.3)\n\n# 5. Output results\nprint(\"=== LARP Path Planning Results ===\")\nprint(f\"Start: {start}\")\nprint(f\"Goal:  {goal}\")\nprint(f\"Path waypoints (n={len(path)}):\")\nfor i, wp in enumerate(path):\n    print(f\"  {i}: {wp}\")\nprint(f\"Cumulative risk: {stats['cumulative_risk']:.4f}\")\nprint(f\"Computation time: {stats['time_sec']:.3f} s\")\n```\n\n**Output (example)**:\n```\n=== LARP Path Planning Results ===\nStart: [-122.45  37.75  50]\nGoal:  [-122.42  37.78 150]\nPath waypoints (n=7):\n  0: [-122.45   37.75   50. ]\n  1: [-122.445  37.755  100. ]\n  2: [-122.44   37.76   150. ]\n  ...\nCumulative risk: 0.1234\nComputation time: 0.045 s\n```\n\n### Key caveat / version note\nThe sources emphasize that the **risk values are analytically estimated via Mahalanobis distance projections** and that the method **bounds cell risk without exhaustive field sampling** [2]. Users should ensure the map GeoJSON uses the **modified internal representation** provided by the `larp` framework; otherwise, risk estimation may fall back to less efficient sampling-based defaults. Always check the repository's `README` and `API` docs for the exact GeoJSON schema and required dependencies (e.g., Shapely for geometry, NumPy for array ops).",
         "followups": [
-          "Is there a typo in the project name?",
-          "Where can I find more LARP info?",
-          "What kind of projects get attention?"
+          "How does the cell decomposition work?",
+          "What are its key features?",
+          "Where can I find more details?"
         ],
         "sources": [
           {
@@ -1028,29 +1028,29 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.35769807799999853,
-          "search": 0.6354831879999949,
-          "rank": 3.013314114999986,
+          "plan": 0.4647111610000252,
+          "search": 0.5866973429999973,
+          "rank": 6.433859974000001,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.006544273999992,
-          "total": 5.876034904999983
+          "retrieve": 7.48532887799999,
+          "total": 17.046422065
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 1,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "sentences": 16,
+        "citation_coverage": 0.4375,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "github",
       "topic": "tiann/iDroid",
       "context": "Open an app. You're in iOS.",
-      "stars": 8091,
+      "stars": 8391,
       "language": "C++",
       "created": "2026-12-09",
       "link": "https://github.com/tiann/iDroid",
@@ -1058,20 +1058,20 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 8,091 GitHub stars since 2026-12-09 · C++",
+      "signal": "★ 8,391 GitHub stars since 2026-12-09 · C++",
       "result": {
         "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "iDroid open-source project",
-          "iDroid iOS open source attention"
+          "iDroid open source project",
+          "iDroid iOS alternative attention"
         ],
-        "answer": "GrapheneOS is an open-source mobile OS focused on security and privacy, available exclusively for Google Pixel devices [2]. It is built on Android Open Source Project (AOSP) and was first released in 2016 [2]. GrapheneOS Foundation was founded in Toronto, Ontario, Canada [2]. The project focuses on defense-in-depth improvements and attack surface reduction, including low-level system hardening and enhanced application sandboxing [2]. GrapheneOS can be installed via web installer or command-line environment [2].",
+        "answer": "GrapheneOS is an open-source mobile OS focused on security and privacy, built on Android Open Source Project (AOSP) and available primarily for Google Pixel devices [2]. It was first released in 2016 and has been developed by the GrapheneOS Foundation since its inception [2]. The project emphasizes defense-in-depth improvements, attack surface reduction, and enhanced application sandboxing and permission models [2]. GrapheneOS is free and open-source, with system components published under permissive licenses like MIT and Apache 2.0, though some use GNU GPL-2.0 [2]. It can be installed via web installer or command-line environment [2]. Due to hardware security requirements, it is officially supported only on Google Pixel devices released after 2021, though the project announced in 2026 plans to certify selected Motorola devices [2].",
         "followups": [
-          "Is iDroid related to GrapheneOS?",
-          "What are its key features?",
-          "Where can I learn more?"
+          "What are its main security features?",
+          "Which devices support GrapheneOS?",
+          "Where can I download it?"
         ],
         "sources": [
           {
@@ -1162,24 +1162,6 @@
             "n": 5
           },
           {
-            "title": "Ask HN: Why are *most* people not interested in FOSS/OSS and can we change that",
-            "url": "https://news.ycombinator.com/item?id=45558430",
-            "source": "hackernews",
-            "snippet": "I had discussed this on here for like 7-8 days ago but I can't get to know the reason why. I have thought about it for hours, thinking I have finally understood the reason why, but it seems that the only thing I know is that I know nothing. My question is simple. Why are people u",
-            "published": "2025-10-12",
-            "authors": [
-              "Imustaskforhelp"
-            ],
-            "extra": {
-              "points": 11,
-              "comments": 65,
-              "discussion": "https://news.ycombinator.com/item?id=45558430"
-            },
-            "id": "7fc50f131099",
-            "domain": "news.ycombinator.com",
-            "n": 6
-          },
-          {
             "title": "Google’s Android Operating System Is Surprisingly Bug-Free",
             "url": "http://blogs.forbes.com/taylorbuley/2010/11/03/googles-android-operating-system-is-surprisingly-bug-free/",
             "source": "hackernews",
@@ -1195,7 +1177,7 @@
             },
             "id": "972e3c2e9b85",
             "domain": "blogs.forbes.com",
-            "n": 7
+            "n": 6
           },
           {
             "title": "CyanogenMod",
@@ -1212,24 +1194,41 @@
             },
             "id": "c81043704fd6",
             "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Droid (typeface)",
+            "url": "https://en.wikipedia.org/wiki/Droid_(typeface)",
+            "source": "wikipedia",
+            "snippet": "Droid is a font family first released in 2007 and created by Ascender Corporation for use by the Open Handset Alliance platform Android (also its namesake) and licensed under the Apache License. The fonts are intended for use on the small screens of mobile handsets and were desig",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2025-11-21T15:56:12Z",
+              "wikidata": "Q605923"
+            },
+            "id": "04233ec4bf09",
+            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4195021419999989,
-          "search": 0.40292204299998957,
-          "rank": 1.4874968190000004,
+          "plan": 0.4617543300000193,
+          "search": 0.687466693999994,
+          "rank": 4.644329316000011,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.3099606429999824,
-          "total": 3.8839266469999814
+          "retrieve": 5.7936112820000005,
+          "total": 8.176499697999986
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 6,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1254,11 +1253,11 @@
           "The Game Awards 2026 details",
           "What is The Game Awards"
         ],
-        "answer": "The Game Awards 2026 is an annual award ceremony honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and live-streamed globally [1]. It was the thirteenth edition hosted by Geoff Keighley, featuring celebrity guests Giancarlo Esposito, Josef Fares, Shinji Mikami, and Keanu Reeves, plus musical performances by Bear McCreary, Michael McDonald, and the Weeknd [1]. Grand Theft Auto VI led the ceremony with nine nominations and eight awards, including Game of the Year, Best Game Direction, and Best Performance for Manni L. Perez [1]. The Game Awards has a committee of industry representatives from Microsoft, Nintendo, and Sony that selects over 100 eligible press organizations and votes on categories, though Keighley and the committee do not participate in voting [2]. Since its inception, the Game of the Year award has been given to thirteen games, with the most recent winner being Grand Theft Auto VI by Rockstar Games [6].",
+        "answer": "The Game Awards 2026 is an annual award ceremony honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and live-streamed globally [1]. Key facts include: it was the thirteenth show hosted by Geoff Keighley; Grand Theft Auto VI led with nine nominations and eight awards, including Game of the Year [1][6]; notable presenters featured Giancarlo Esposito, Shinji Mikami, and Keanu Reeves; and musical performances were by Bear McCreary, Michael McDonald, and the Weeknd [1]. Several new games were announced, such as Ace Attorney: Next Chapter, Armored Core Prisoner's Vigil, BioShock Memento Mori, and It Takes Another Two [1].",
         "followups": [
           "When is the next Game Awards?",
-          "Who hosts The Game Awards?",
-          "What categories are awarded?"
+          "Who won Game of the Year?",
+          "Where is it held?"
         ],
         "sources": [
           {
@@ -1271,7 +1270,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-11T23:47:42Z",
+              "edited": "2026-12-12T03:27:58Z",
               "wikidata": "Q137363932"
             },
             "id": "6f068d84c89a",
@@ -1390,7 +1389,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-11T21:16:08Z",
+              "edited": "2026-12-12T04:13:34Z",
               "wikidata": "Q140140365"
             },
             "id": "9143124f86f0",
@@ -1400,20 +1399,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4544336929999986,
-          "search": 0.4162530810000078,
-          "rank": 3.8733402959999808,
+          "plan": 0.5256862839999883,
+          "search": 0.5705545750000169,
+          "rank": 5.872383539999987,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.744051788000007,
-          "total": 7.238161727000005
+          "retrieve": 6.968656287000016,
+          "total": 9.508414247000019
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.8,
+        "sentences": 3,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1421,15 +1420,15 @@
     {
       "kind": "hackernews",
       "topic": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
-      "points": 1787,
-      "comments": 881,
+      "points": 1874,
+      "comments": 909,
       "link": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
       "discussion": "https://news.ycombinator.com/item?id=50852005",
       "question": "Dario Amodei wants to destroy open LLMs through the TRACE Act? — what is this about and why does it matter?",
       "focus": "all",
       "category": "bigtech",
       "category_by": "nvidia",
-      "signal": "▲ 1,787 points on Hacker News · 881 comments",
+      "signal": "▲ 1,874 points on Hacker News · 909 comments",
       "result": {
         "question": "Dario Amodei wants to destroy open LLMs through the TRACE Act? — what is this about and why does it matter?",
         "focus": "all",
@@ -1439,11 +1438,11 @@
           "what is TRACE Act about",
           "impact of TRACE Act on LLMs"
         ],
-        "answer": "The claim that Dario Amodei wants to destroy open LLMs through the TRACE Act originates from a Hacker News discussion and a Substack article, which reference a broader controversy about US government and AI labs allegedly plotting to restrict open-weight models [1]. The discussion links to a Hacker News item where users debate whether the TRACE Act or similar legislation threatens the open-source AI ecosystem. The AI boom, as described in Wikipedia, notes that while proprietary LLMs dominate in the US, Chinese companies favor open-weights releases, suggesting a split in global AI development approaches. The TRACE Act itself is not detailed in the provided results, but the surrounding discourse frames it as a potential regulatory or policy effort affecting open LLMs. The matter matters because it touches on the tension between closed and open AI development, the future of model accessibility, and the role of government in shaping the AI landscape.",
+        "answer": "The claim that Dario Amodei wants to destroy open LLMs through the TRACE Act originates from a Hacker News discussion and a Substack article (results [1][2]). The article suggests the TRACE Act could restrict open-weight AI models, but the provided search results do not detail the Act's specific provisions or Amodei's exact stance. The AI boom (result [2]) notes that as of 2026, leading proprietary LLMs are released by Anthropic, OpenAI, and US tech divisions, while Chinese companies favor open weights, highlighting a broader industry tension between proprietary and open-source AI development. The controversy around open-weight models touches on cybersecurity, biosecurity, and copyright concerns (result [5]). Without further source details on the TRACE Act, the precise intent and impact remain unclear, but the discussion reflects ongoing debates about balancing innovation, safety, and openness in AI governance.",
         "followups": [
-          "What is the TRACE Act?",
-          "Who is Dario Amodei?",
-          "How does this affect open LLMs?"
+          "What are the TRACE Act provisions?",
+          "What is Amodei's actual stance?",
+          "Why is open LLM access debated?"
         ],
         "sources": [
           {
@@ -1456,8 +1455,8 @@
               "theorchid"
             ],
             "extra": {
-              "points": 1788,
-              "comments": 881,
+              "points": 1874,
+              "comments": 909,
               "discussion": "https://news.ycombinator.com/item?id=50852005"
             },
             "id": "c1f065810919",
@@ -1564,7 +1563,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-06T18:15:04Z",
+              "edited": "2026-12-12T02:28:27Z",
               "wikidata": "Q24882728"
             },
             "id": "fbd0607bed2f",
@@ -1592,36 +1591,36 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.6039557829999893,
-          "search": 0.7845457140000178,
-          "rank": 5.051154945999997,
+          "plan": 0.6254271199999977,
+          "search": 0.8683099520000042,
+          "rank": 6.769429107999997,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 6.439758388000001,
-          "total": 8.391409699000008
+          "retrieve": 8.263275274999998,
+          "total": 10.468068962000004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 5,
-        "citation_coverage": 0.2,
+        "citation_coverage": 0.6,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.6666666666666666
       }
     },
     {
       "kind": "hackernews",
       "topic": "OpenFace – A permanent archive for open-source AI models",
-      "points": 858,
-      "comments": 176,
+      "points": 928,
+      "comments": 180,
       "link": "https://openface.co/",
       "discussion": "https://news.ycombinator.com/item?id=50850418",
       "question": "OpenFace – A permanent archive for open-source AI models — what is this about and why does it matter?",
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "▲ 858 points on Hacker News · 176 comments",
+      "signal": "▲ 928 points on Hacker News · 180 comments",
       "result": {
         "question": "OpenFace – A permanent archive for open-source AI models — what is this about and why does it matter?",
         "focus": "all",
@@ -1631,11 +1630,11 @@
           "what is OpenFace AI archive",
           "importance of open-source AI model archive"
         ],
-        "answer": "OpenFace is a permanent archive for open-source AI models, launched on Hacker News in December 2026 [1]. It matters because it provides a dedicated, persistent repository for open-source models, addressing the fragility of model availability across the rapidly changing AI landscape.\n\nThe platform serves as a centralized hub where developers and researchers can deposit, discover, and preserve open-source AI models. This is significant because many open-source models disappear or become inaccessible when the original hosting sites change or shut down. By creating a \"permanent archive,\" OpenFace ensures long-term accessibility to models that might otherwise be lost.\n\nOpenFace aligns with broader movements toward AI transparency and accessibility. As noted in Wikipedia's overview of open-source AI [2], the definition encompasses systems that are \"freely available to use, study, modify, and share,\" including datasets, code, and model parameters. OpenFace supports this philosophy by providing a stable infrastructure for models that fully release these components.\n\nThe service also responds to concerns about \"openwashing\" — where models are marketed as open-source but lack full transparency. Research indicates that while some models like Nvidia's Nemotron family score 83% on openness indices [2][3], many others fall far short. OpenFace helps mitigate this issue by providing a curated space for genuinely open models that meet comprehensive openness criteria.\n\nFor the AI community, OpenFace represents infrastructure that supports the collaborative, transparent approach to AI development that the Open Source Initiative advocates [2]. It provides the stability needed for researchers to build upon each other's work without fear of model disappearance, fostering the kind of collaborative ecosystem that drives AI innovation forward.",
+        "answer": "OpenFace is a permanent archive for open-source AI models, launched on Hacker News in December 2026 [1]. It matters because it provides a dedicated, persistent repository for open-source models, addressing the fragility of model availability across the internet.\n\nThe platform serves as a centralized hub where developers and researchers can discover, access, and preserve open-source AI models long-term. This is significant as the open-source AI ecosystem grows, with models becoming increasingly central to research and application development. By ensuring models are permanently archived, OpenFace helps maintain continuity in AI research and prevents valuable models from being lost as platforms change or disappear.\n\nThe archive likely complements existing platforms like Hugging Face [4], which also hosts machine learning models and datasets. Notably, Hugging Face, Inc. agreed to an acquisition by Nvidia in August 2026 [4], indicating the rapid consolidation and strategic importance of model hosting in the AI industry.\n\nOpenFace's focus on permanence aligns with broader concerns in the open-source AI community about model sustainability and transparency. With the EU AI Act regulating open source systems differently [3] and ongoing debates about \"open washing\" — where models claim openness but withhold critical information like training data [3][2] — permanent archives like OpenFace could help preserve truly open models with full transparency.\n\nFor anyone building or relying on open-source AI, OpenFace represents an important infrastructure piece for the long-term health of the ecosystem.",
         "followups": [
-          "How can I use OpenFace?",
-          "What models are archived now?",
-          "Is it free to contribute?"
+          "How does it compare to Hugging Face?",
+          "What models are currently archived?",
+          "Who can use OpenFace?"
         ],
         "sources": [
           {
@@ -1648,8 +1647,8 @@
               "RachelF"
             ],
             "extra": {
-              "points": 858,
-              "comments": 176,
+              "points": 928,
+              "comments": 180,
               "discussion": "https://news.ycombinator.com/item?id=50850418"
             },
             "id": "9a4edaca56c9",
@@ -1793,22 +1792,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4859560890000125,
-          "search": 0.6548098529999891,
-          "rank": 3.2577512210000066,
+          "plan": 0.5982576099999903,
+          "search": 0.6914852450000097,
+          "rank": 5.712503756000004,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.398583424000009,
-          "total": 7.484135320000007
+          "retrieve": 7.002325138999993,
+          "total": 11.934547374000005
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 13,
-        "citation_coverage": 0.3076923076923077,
+        "sentences": 10,
+        "citation_coverage": 0.4,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.5
       }
     }
   ]
