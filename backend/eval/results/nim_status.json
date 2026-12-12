@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11 04:28 UTC",
+  "date": "2026-12-12 00:55 UTC",
   "key_present": true,
   "results": [
     {
@@ -25,7 +25,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 13.1s, keys=['artifacts'], finish=SUCCESS, 65 KB"
+      "detail": "HTTP 200 in 9.5s, keys=['artifacts'], finish=SUCCESS, 117 KB"
     },
     {
       "check": "image:rank",
@@ -90,7 +90,7 @@
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=3 facts=6 dropped=0 rerank=yes"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=4 dropped=0 rerank=yes"
     },
     {
       "check": "places:map",
@@ -103,14 +103,19 @@
       "detail": "nemotron-3.5-bolt-e4b terms=4 (Transformer (deep learning), Attention (machine l"
     },
     {
+      "check": "connections:graph",
+      "ok": true,
+      "detail": "nemotron-3.5-bolt-e4b nodes=5 links=7 stated=6 via=sparql first=Nvidia founder J"
+    },
+    {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 8.34s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 8.28s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.7s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.38"
     },
     {
       "check": "code:answer",
@@ -120,17 +125,17 @@
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=9/9"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=5/6"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Against has the stronger evidence for=4.0(2 backed) against=5.5(2 backed) 7.9s"
+      "detail": "Against has the stronger evidence for=5.0(2 backed) against=8.5(4 backed) 10.1s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=188KB hi=84KB"
+      "detail": "magpie en=176KB hi=80KB"
     },
     {
       "check": "chat:smalltalk",

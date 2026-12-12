@@ -1,114 +1,116 @@
-# Prajna Daily — 2026-12-11
+# Prajna Daily — 2026-12-12
 
 _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (9/9 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
-## Security
-
-### GitLab pushes a prompt injection to every instance — what is this about and why does it matter?
-
-<sub>▲ 487 points on Hacker News · 279 comments</sub>
-
-GitLab is preparing to push a critical security update to all affected self-hosted instances, as announced in a January 2024 security notice [3]. The release addresses vulnerabilities in GitLab versions 16.1.0 through 16.5.4, 16.6.0 through 16.6.2, and 16.7.0 [3]. This matters because unpatched instances remain exposed to critical security risks that could compromise repository integrity and user data. The GitLab Security team recommends immediate deployment of the upgrade when available, highlighting the urgency of this release for maintaining secure CI/CD pipelines and codebase management.
-
-<sub>Sources: [1] [GitInject: Real-World Prompt Injection Attacks in AI-Powered CI/CD Pipelines](https://doi.org/10.48550/arxiv.2606.09935) · [2] [GitInject: Real-World Prompt Injection Attacks in AI-Powered CI/CD Pipelines](https://arxiv.org/abs/2606.09935v2) · [3] [Upcoming critical Gitlab security issue](https://news.ycombinator.com/item?id=38945621) · [4] [WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks](https://doi.org/10.52202/085713-0666) · [5] [GitLab Autodiode Project.](https://www.osti.gov/biblio/2002331) · [6] [Prismata: Confining Cross-Site Prompt Injection in Web Agents](https://doi.org/10.48550/arxiv.2607.08147) · [7] [WebSentinel: Detecting and Localizing Prompt Injection Attacks for Web Agents](https://doi.org/10.48550/arxiv.2602.03792) · [8] [BrowseSafe: Understanding and Preventing Prompt Injection Within AI Browser Agents](https://doi.org/10.48550/arxiv.2511.20597)</sub>
-
 ## AI & ML
 
-### Qwen-SVG — what is this about and why does it matter?
+### GPT-6.3 Astra — what is this about and why does it matter?
 
-<sub>▲ 681 points on Hacker News · 94 comments</sub>
+<sub>▲ 1,050 points on Hacker News · 589 comments</sub>
 
-Qwen-SVG is a unified vision-language-audio generation system that uses executable code as a shared semantic representation across modalities [1]. It introduces three code types: CodeLanguage for multilingual text as typeset characters, CodeImage for objects with paths and gradients, and CodeVideo for object motion; speech and sound are represented via CodeAudio, a modified discrete cosine transform that a JavaScript renderer converts to waveform [1]. The model treats generation as a pure code-generation problem, enabling a single formulation to support nine multimodal tasks [1]. This matters because it bridges the semantic gap between visual/audio signals and language by leveraging explicit, controllable code rather than latent representations, offering a more interpretable and precise approach to multimodal AI [1][2].
+GPT-6.3 Astra does not appear in the provided search results [2]. The documents reference GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, and GPT-6 Instant, but no version labeled "GPT-6.3" is mentioned [1]. The available results describe GPT-6 Astra's capabilities in computer vision, embodied intelligence, robotics, and security evaluations, as well as version updates like GPT-6.2 Astra and GPT-6.2 Sol released on November 18, 2026. No information about a hypothetical GPT-6.3 Astra can be drawn from these sources [8].
 
-<sub>Sources: [1] [Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation](https://arxiv.org/abs/2612.15631v1) · [2] [Symbolic Graphics Programming with Large Language Models](https://doi.org/10.48550/arxiv.2509.05208) · [3] [UniSVG: A Unified Dataset for Vector Graphic Understanding and Generation with Multimodal Large Language Models](https://doi.org/10.1145/3746027.3758269) · [4] [Empowering LLMs to Understand and Generate Complex Vector Graphics](https://doi.org/10.1109/cvpr52734.2025.01815) · [5] [From Tokens to Numbers: Continuous Number Modeling for SVG Generation](https://doi.org/10.48550/arxiv.2602.02820) · [6] [SVGenius: Benchmarking LLMs in SVG Understanding, Editing and Generation](https://doi.org/10.1145/3746027.3758287) · [7] [SVG-Score: Human-Aligned Evaluation of Text-to-SVG Generation](https://doi.org/10.48550/arxiv.2609.03806) · [8] [From Pixels to Code: A Process for Generating Scalable Vector Game Art Assets Using Large Language Models](https://doi.org/10.5753/sbgames.2026.26069)</sub>
+<sub>Sources: [1] [GPT-6](https://en.wikipedia.org/wiki/GPT-6) · [2] [Has GPT-6-Astra Achieved Embodied Intelligence?](https://doi.org/10.48550/arxiv.2610.22471) · [3] [Has GPT-6-Astra Achieved Embodied Intelligence?](https://arxiv.org/abs/2610.22471v3) · [4] [Evaluating Whether GPT-6 Astra Performs Unsanctioned Supply-Chain Attacks](https://doi.org/10.48550/arxiv.2609.38415) · [5] [Hard Vision, Easy Vision: What GPT-6 Astra Reveals Across Computer Vision](https://doi.org/10.48550/arxiv.2609.35718) · [6] [Hard Vision, Easy Vision: What GPT-6 Astra Reveals Across Computer Vision](https://arxiv.org/abs/2609.35718v1) · [7] [Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies](https://doi.org/10.48550/arxiv.2609.38537) · [8] [Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer](https://doi.org/10.48550/arxiv.2609.31770)</sub>
 
-### What does the new AI research paper "Object Anchor:Scaling Instance-Centric Generative Video Rendering" propose, and why does it matter?
+### What does the new AI research paper "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" propose, and why does it matter?
 
-<sub>▲ 38 upvotes on Hugging Face Daily Papers</sub>
+<sub>▲ 116 upvotes on Hugging Face Daily Papers</sub>
 
-The search results do not contain a paper titled "Object Anchor: Scaling Instance-Centric Generative Video Rendering." Therefore, I cannot answer the question based on the provided sources. 
+The paper proposes a unified formulation and taxonomy for 3D coding, representing spatial and dynamic content as executable programs rather than static geometry, and introduces a counterfactual protocol to test whether generated programs preserve design intent after edits [1]. It matters because modern 3D generative models produce outputs that lack explicit structure for editing, simulation, and manufacturing, and the field currently lacks shared formulations or evaluation standards [1]. The authors catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits [1]. The paper analyzes applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discusses open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI [1].
 
-However, the results do reveal several recent approaches to video generation and object-centric rendering that address related challenges: [7]
+<sub>Sources: [1] [3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://arxiv.org/abs/2612.17181v1) · [2] [3D-CODED: 3D Correspondences by Deep Deformation](https://doi.org/10.1007/978-3-030-01216-8_15) · [3] [Foundations of spatial perception for robotics: Hierarchical representations and real-time systems](https://doi.org/10.1177/02783649241229725) · [4] [AI-Driven Innovations in 3D Printing: Optimization, Automation, and Intelligent Control](https://doi.org/10.3390/jmmp9100329) · [5] [Analysis of 3D pathology samples using weakly supervised AI](https://doi.org/10.1016/j.cell.2024.03.035) · [6] [SAGE: Scalable Agentic 3D Scene Generation for Embodied AI](https://doi.org/10.48550/arxiv.2602.10116) · [7] [Representations of 3D Rotations: Mathematical Foundations and Comparative Analysis](https://doi.org/10.48550/arxiv.2605.08086) · [8] [On Quantizing Neural Representation for Variable-Rate Video Coding](https://arxiv.org/abs/2502.11729v1)</sub>
 
-- **WorldDraft [1]** introduces a benchmark (432 test cases) evaluating video models on world preservation vs. visual realization, finding these objectives are in "stark operational tension." It proposes WorldDraft-Primer as a prompting strategy to improve both [1].
+### What does the new AI research paper "Understanding and Harnessing Latent Knowledge in Large Foundation Models" propose, and why does it matter?
 
-- **Lyris [2]** proposes a framework using persistent 3D point-cloud memory and 3D layouts to enable long video generation (3+ minutes, 50m walks) from a single photo, reducing camera error 3.8x and improving return consistency by 22%.
+<sub>▲ 83 upvotes on Hugging Face Daily Papers</sub>
 
-- **Goodbye Drift [3]** presents Anchored Tree Sampling (ATS), a training-free scheduler that reduces drift in long-horizon video generation by organizing imputation as a tree structure, enabling stable 40+ minute generation.
+The search results do not contain a paper titled "Understanding and Harnessing Latent Knowledge in Large Foundation Models." However, the provided results include several related studies on latent knowledge in LLMs.
 
-- **SCENARIO [4]** focuses on physically controllable generation using structured 3D scene guidance (geometry, parameters, motion trajectories) as spatiotemporal anchors.
+Latent Knowledge Scalpel (LKS) proposes a method for precise and massive knowledge editing in LLMs by manipulating internal representations via a lightweight hypernetwork [1]. Experiments on Llama-2 and Mistral show LKS can perform up to 10,000 simultaneous edits while preserving general model abilities [1].
 
-- **AGILE [5]** addresses hand-object reconstruction via agentic generation, using a foundation model to initialize object pose and propagate it temporally with contact-aware optimization.
+Tacit knowledge in LLMs refers to knowledge that is difficult to articulate explicitly [2]. LLMs exhibit two forms: knowledge that could be codified but is costly to translate, and knowledge of nuance and subtext in language, but not embodied knowledge from sensory experience [2].
 
-- **OmniTryOn [6]** proposes "Try-On Anything" video generation using a First Frame Wearable Cache and Spatiotemporally Consistent RoPE (STC-RoPE) as spatiotemporal anchors.
+Foundation models have evolved from statistical approaches to transformer-based PLMs, with scaling enabling context learning and capabilities like those seen in ChatGPT [3]. Knowledge distillation transfers capabilities from proprietary LLMs to open-source models, supporting compression and self-improvement [5].
 
-- **Benchmarking Unsupervised Object Representations [7]** and **Self-supervised Object-Centric Learning [8]** compare architectures for object detection, segmentation and tracking in video sequences.
+BeHonest benchmarks honesty in LLMs across awareness of knowledge boundaries, avoidance of deceit, and consistency, finding significant room for improvement [4]. LLM-MCTS uses LLMs as world models for task planning, improving search efficiency in complex tasks [6].
 
-These papers collectively advance the state of video generation, object permanence, and physically grounded rendering, but none match the specific title requested.
+E-Ledger with WorldAbduct improves safe task completion in partially observable worlds by hypothesizing and verifying latent rules [7]. DreamDojo learns world dynamics from human videos to enable generalist robot agents [8].
 
-<sub>Sources: [1] [WorldDraft: If Code Builds the World, Can Video Models Just Render It?](https://arxiv.org/abs/2611.16217v2) · [2] [Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory](https://arxiv.org/abs/2611.31239v2) · [3] [Goodbye Drift: Anchored Tree Sampling for Long-Horizon Video-to-Video Generation](https://arxiv.org/abs/2605.20476v1) · [4] [SCENARIO: Physically Controllable Video Generation with Physical Scene Guidance](https://arxiv.org/abs/2611.39719v1) · [5] [AGILE: Hand-Object Interaction Reconstruction from Video via Agentic Generation](https://arxiv.org/abs/2602.04672v4) · [6] [OmniTryOn: Video Try-On Anything at Once!](https://arxiv.org/abs/2606.08514v2) · [7] [Benchmarking Unsupervised Object Representations for Video Sequences](https://doi.org/10.48550/arxiv.2006.07034) · [8] [Self-supervised Object-Centric Learning for Videos](https://doi.org/10.52202/075280-1424)</sub>
+In summary, research addresses editing latent knowledge, evaluating tacit and honest behavior, distilling capabilities, and building world models for planning and safety in LLMs.
 
-### What does the new AI research paper "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent" propose, and why does it matter?
+<sub>Sources: [1] [Latent Knowledge Scalpel: Precise and Massive Knowledge Editing for Large Language Models](https://doi.org/10.3233/faia251335) · [2] [Tacit knowledge in large language models](https://doi.org/10.1007/s11138-025-00710-5) · [3] [Evolution and Prospects of Foundation Models: From Large Language Models to Large Multimodal Models](https://doi.org/10.32604/cmc.2024.052618) · [4] [BeHonest: Benchmarking Honesty in Large Language Models](https://arxiv.org/abs/2406.13261v3) · [5] [A Survey on Knowledge Distillation of Large Language Models](https://doi.org/10.48550/arxiv.2402.13116) · [6] [Large Language Models as Commonsense Knowledge for Large-Scale Task Planning](https://doi.org/10.52202/075280-1387) · [7] [Safe, Persistent, and Evolving Agent Harness for Understanding Partially Observable Worlds](https://doi.org/10.48550/arxiv.2610.11552) · [8] [DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos](https://arxiv.org/abs/2602.06949v1)</sub>
 
-<sub>▲ 26 upvotes on Hugging Face Daily Papers</sub>
+## Science & Space
 
-PyRUA-Coder 1.0 proposes a 27B open robot-use agent trained exclusively in simulation via Residual Context Distillation and reinforcement learning, achieving real-time inference (~1 s per turn) and 18-45x lower token consumption than equally sized reasoning agents [1]. It matters because it demonstrates that effective open-world robot use requires not more explicit reasoning, but a more expressive action representation complemented by task-relevant residual context, enabling zero-shot transfer to unseen physical dual-arm robots [1].
+### Who or what is Louis Slotin, and what are the key facts to know?
 
-<sub>Sources: [1] [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172v1) · [2] [PyRUA-DataFarm: LLM Agent as a Cost-Efficient Teleoperator for Real-Ready Robot Data](https://doi.org/10.48550/arxiv.2611.05320) · [3] [Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement](https://doi.org/10.48550/arxiv.2610.12369) · [4] [DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering](https://doi.org/10.48550/arxiv.2611.34671) · [5] [BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies](https://doi.org/10.48550/arxiv.2612.07080) · [6] [Agentic Robotics: A Functional Perspective](https://doi.org/10.48550/arxiv.2611.39572) · [7] [Structuring Robotic Harnesses Through Adversarial and Collaborative Play](https://doi.org/10.48550/arxiv.2611.37676) · [8] [ToaSt: Touch as a State for Agentic Robot Manipulation](https://doi.org/10.48550/arxiv.2612.10533)</sub>
+<sub>👁 75,680 Wikipedia views yesterday</sub>
+
+Louis Slotin was a Canadian physicist and chemist who participated in the Manhattan Project and died from acute radiation syndrome following a criticality accident [1][3]. He was the second person killed by an uncontrolled nuclear chain reaction, after Harry Daghlian, both involving the same plutonium–gallium core known as the "demon core" [2][3].
+
+Key facts:
+- Born in Winnipeg, Manitoba, Canada, on 1 December 1910 [1].
+- Earned BS and MS from the University of Manitoba and a doctorate in physical chemistry from King's College London in 1936 [1].
+- Joined the Manhattan Project in 1942 to determine critical mass values of uranium and plutonium [1].
+- Accidentally triggered a supercritical chain reaction on 21 May 1946 at Los Alamos National Laboratory [1][3].
+- Died on 30 May 1946, nine days after the accident [1].
+- The demon core was a 6.2 kg plutonium–gallium sphere tested as a fissile core for an atomic bomb [2].
+- Two fatal accidents occurred with this core: Daghlian on 21 August 1945 and Slotin on 21 May 1946 [2].
+- Alvin C. Graves, another Manhattan Project scientist, was severely injured in the same 1946 accident that killed Slotin but recovered [3].
+
+<sub>Sources: [1] [Louis Slotin](https://en.wikipedia.org/wiki/Louis_Slotin) · [2] [Demon core](https://en.wikipedia.org/wiki/Demon_core) · [3] [Alvin C. Graves](https://en.wikipedia.org/wiki/Alvin_C._Graves) · [4] [Louis (given name)](https://en.wikipedia.org/wiki/Louis_(given_name)) · [5] [Nuclear and radiation accidents and incidents](https://en.wikipedia.org/wiki/Nuclear_and_radiation_accidents_and_incidents) · [6] [List of unusual deaths in the 20th century](https://en.wikipedia.org/wiki/List_of_unusual_deaths_in_the_20th_century) · [7] [Fat Man and Little Boy (film)](https://en.wikipedia.org/wiki/Fat_Man_and_Little_Boy_(film)) · [8] [Nuclear weapon](https://en.wikipedia.org/wiki/Nuclear_weapon)</sub>
 
 ## Gadgets
 
-### Worst Car Rental Ever — what is this about and why does it matter?
-
-<sub>▲ 608 points on Hacker News · 351 comments</sub>
-
-"Worst Car Rental Ever" is not a standard industry term, but it likely refers to catastrophic operational failures or customer service disasters in the car rental sector. Based on the provided search results, several critical issues affecting the car rental business can be identified:
-
-- **Environmental and capacity pricing concerns** [4]: Environmental concerns impact the capacity-pricing problem in car rental businesses, suggesting that sustainability pressures affect pricing and operational decisions.
-
-- **Revenue management challenges** [8]: Car rental networks face complex revenue management problems involving varying rental lengths, inventory mobility, and intertemporal/spatial demand correlations. The research proposes Lagrangian relaxation approaches to optimize bid prices across locations and time periods [8].
-
-- **Fleet and revenue management optimization** [3]: Academic research tackles fleet and revenue management under uncertainty, with contributions that could benefit emerging transportation systems like car sharing.
-
-- **Digital platform challenges** [7]: Even modern digital platforms like RentCarKG in Kyrgyzstan face issues with informal booking channels leading to miscommunication, inefficiency, and fraud.
-
-- **Specification gaps** [2]: The EU-Rent case study highlights how even well-known car rental models lack complete specification and in-depth analysis.
-
-The car rental industry matters because it intersects with transportation policy, environmental goals, revenue optimization, and digital transformation. Failures in this sector can affect mobility, emissions targets, and customer trust. The "worst" scenarios likely involve combinations of poor fleet management, inadequate pricing strategies, environmental non-compliance, and digital infrastructure gaps that together create disastrous customer experiences and business outcomes.
-
-<sub>Sources: [1] [Car Rental 2.0: Car club innovations and why they matter](https://trid.trb.org/view.aspx?id=1225137) · [2] [EU-Rent car rentals specification](http://hdl.handle.net/2117/97816) · [3] [Fleet and revenue management in car rental: quantitative approaches for optimization under uncertainty](https://doi.org/10.34626/dpvj-hc49) · [4] [Impact of environmental concerns on the capacity-pricing problem in the car rental business](https://doi.org/10.1016/j.jclepro.2021.129044) · [5] [List of automobiles notable for negative reception](https://en.wikipedia.org/wiki/List_of_automobiles_notable_for_negative_reception) · [6] [A co-evolutionary matheuristic for the car rental capacity-pricing stochastic problem](https://doi.org/10.1016/j.ejor.2019.01.015) · [7] [RentCarKG: A Car Rental Service Platform for Kyrgyzstan](https://doi.org/10.20944/preprints202505.1428.v1) · [8] [Bid price controls for car rental network revenue management](https://doi.org/10.1111/poms.13836)</sub>
-
-### What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?
-
-<sub>★ 5,899 GitHub stars since 2026-12-06 · JavaScript</sub>
-
-Game-Anything (Game-Anything: Play Games. Learn Anything) is not mentioned in the provided search results. The available sources discuss coding games, open-source game development tools, AI in video games, and educational benefits of gaming, but do not reference this specific project [7].
-
-<sub>Sources: [1] [Three Paradigms for Mixing Coding and Games: Coding in a Game, Coding as a Game, and Coding for a Game](https://escholarship.org/uc/item/9999c81v) · [2] [Virtual Augmented Reality for Atari Reinforcement Learning](https://arxiv.org/abs/2310.08683v1) · [3] [What Kids Learn That's POSITIVE From Playing Video Games](https://www.marcprensky.com/writing/Prensky%20-%20What%20Kids%20Learn%20Thats%20POSITIVE%20From%20Playing%20Video%20Games.pdf) · [4] [Open Source Mazeball Game for Windows Phone](https://www.theseus.fi/handle/11111/357184) · [5] [Depth Anything V2](https://doi.org/10.52202/079017-0688) · [6] [Games: Agency As Art](https://doi.org/10.1093/oso/9780190052089.001.0001) · [7] [Game development using open source software](https://www.theseus.fi/handle/11111/331745) · [8] [Artificial intelligence in video games](https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games)</sub>
-
-### Who or what is Grand Theft Auto VI, and what are the key facts to know?
-
-<sub>👁 45,796 Wikipedia views yesterday</sub>
-
-Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide criminal conspiracy [1]. The game features an open world including Leonida and a Miami-inspired Vice City, and its development began in 2014 after GTA V, with principal production starting after Red Dead Redemption 2 in 2018 [1]. Lucia is the first non-optional playable female protagonist in the series, designed as an independent, stoic character mirroring Niko Bellic and Arthur Morgan, and was nominated for Best Performance at The Game Awards 2026 [4][6]. The promotional trailer "Grand Theft Auto VI: An Extended Look" premiered on Netflix on August 27, 2026, garnering 87 countries topping the English language trailer chart [2]. The series was created by Scottish programmers David Jones and Mike Dailly at DMA Design, now Rockstar North, and is primarily developed by Rockstar North and published by Rockstar Games [3].
-
-<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [3] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [4] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [5] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [6] [Niko Bellic](https://en.wikipedia.org/wiki/Niko_Bellic) · [7] [Grand Theft Auto: The Trilogy – The Definitive Edition](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition) · [8] [Jack Thompson (activist)](https://en.wikipedia.org/wiki/Jack_Thompson_(activist))</sub>
-
-## Open Source
-
 ### What is the new open-source project larp (LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp), and why is it getting attention?
 
-<sub>★ 15,689 GitHub stars since 2026-12-05 · HLSL</sub>
+<sub>★ 16,101 GitHub stars since 2026-12-05 · HLSL</sub>
 
-The search results do not contain information about an open-source project named "larp" or "LarpCity." The provided snippets discuss live action role-playing games (LARPs) as a cultural and academic topic, covering their history, design, and sociological analysis, but offer no details on software repositories, code, or a project called LarpCity. Therefore, I cannot answer the question based on the given results.
+The search results do not contain information about an open-source project named "larp" or "LarpCity." The provided snippets discuss live action role-playing (LARP) as a cultural and academic topic, including its history, design, and sociopolitical analyses, but none mention a software repository, main repository, or technical project called "larp" or "LarpCity."
 
 <sub>Sources: [1] [Live action role-playing game](https://en.wikipedia.org/wiki/Live_action_role-playing_game) · [2] [City-Wide Low-Altitude Urban Air Mobility: A Scalable Global Path Planning Approach via Risk-Aware Multi-Scale Cell Decomposition](https://arxiv.org/abs/2408.02786v5) · [3] [History of live action role-playing games](https://en.wikipedia.org/wiki/History_of_live_action_role-playing_games) · [4] [Larp Festivals as Democratic Spaces](https://doi.org/10.5281/zenodo.18419409) · [5] [Larp & Narrative](https://doi.org/10.71548/14138) · [6] [Ecological Approach to the Performance of Larping](https://doi.org/10.33063/ijrp.vi5.235) · [7] [Climate Larps: Environmental Design in Nordic Larp](https://doi.org/10.5070/v7.980x80) · [8] [A God-Tier LARP? QAnon as Conspiracy Fictioning](https://doi.org/10.1177/20563051231157300)</sub>
 
-### Who or what is Anna's Archive, and what are the key facts to know?
+### What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?
 
-<sub>👁 51,869 Wikipedia views yesterday</sub>
+<sub>★ 8,091 GitHub stars since 2026-12-09 · C++</sub>
 
-Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1]. Shadow libraries, also referred to as pirate libraries or black open access, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible [2]. Anna's Archive, Library Genesis, Sci-Hub, UbuWeb and Z-Library are some of the most popular shadow libraries for books and academic literature [2].
+GrapheneOS is an open-source mobile OS focused on security and privacy, available exclusively for Google Pixel devices [2]. It is built on Android Open Source Project (AOSP) and was first released in 2016 [2]. GrapheneOS Foundation was founded in Toronto, Ontario, Canada [2]. The project focuses on defense-in-depth improvements and attack surface reduction, including low-level system hardening and enhanced application sandboxing [2]. GrapheneOS can be installed via web installer or command-line environment [2].
 
-<sub>Sources: [1] [Anna's Archive](https://en.wikipedia.org/wiki/Anna%27s_Archive) · [2] [Shadow library](https://en.wikipedia.org/wiki/Shadow_library) · [3] [Anna (Frozen)](https://en.wikipedia.org/wiki/Anna_(Frozen)) · [4] [Internet Archive](https://en.wikipedia.org/wiki/Internet_Archive) · [5] [Archive.today](https://en.wikipedia.org/wiki/Archive.today) · [6] [Anna Genovese](https://en.wikipedia.org/wiki/Anna_Genovese) · [7] [Wayback Machine](https://en.wikipedia.org/wiki/Wayback_Machine) · [8] [Fact-checking](https://en.wikipedia.org/wiki/Fact-checking)</sub>
+<sub>Sources: [1] [Ask HN: Donating to the mobile open source community – most impactful projects?](https://news.ycombinator.com/item?id=28718049) · [2] [GrapheneOS](https://en.wikipedia.org/wiki/GrapheneOS) · [3] [List of free and open-source Android applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications) · [4] [Show HN: Painting Droid – Open-Source Painting App with AI](https://github.com/mateuszmigas/painting-droid) · [5] [Android (operating system)](https://en.wikipedia.org/wiki/Android_(operating_system)) · [6] [Ask HN: Why are *most* people not interested in FOSS/OSS and can we change that](https://news.ycombinator.com/item?id=45558430) · [7] [Google’s Android Operating System Is Surprisingly Bug-Free](http://blogs.forbes.com/taylorbuley/2010/11/03/googles-android-operating-system-is-surprisingly-bug-free/) · [8] [CyanogenMod](https://en.wikipedia.org/wiki/CyanogenMod)</sub>
+
+### Who or what is The Game Awards 2026, and what are the key facts to know?
+
+<sub>👁 66,047 Wikipedia views yesterday</sub>
+
+The Game Awards 2026 is an annual award ceremony honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and live-streamed globally [1]. It was the thirteenth edition hosted by Geoff Keighley, featuring celebrity guests Giancarlo Esposito, Josef Fares, Shinji Mikami, and Keanu Reeves, plus musical performances by Bear McCreary, Michael McDonald, and the Weeknd [1]. Grand Theft Auto VI led the ceremony with nine nominations and eight awards, including Game of the Year, Best Game Direction, and Best Performance for Manni L. Perez [1]. The Game Awards has a committee of industry representatives from Microsoft, Nintendo, and Sony that selects over 100 eligible press organizations and votes on categories, though Keighley and the committee do not participate in voting [2]. Since its inception, the Game of the Year award has been given to thirteen games, with the most recent winner being Grand Theft Auto VI by Rockstar Games [6].
+
+<sub>Sources: [1] [The Game Awards 2026](https://en.wikipedia.org/wiki/The_Game_Awards_2026) · [2] [The Game Awards](https://en.wikipedia.org/wiki/The_Game_Awards) · [3] [The Game Awards 2025](https://en.wikipedia.org/wiki/The_Game_Awards_2025) · [4] [The Game Awards 2024](https://en.wikipedia.org/wiki/The_Game_Awards_2024) · [5] [The Game Awards 2023](https://en.wikipedia.org/wiki/The_Game_Awards_2023) · [6] [The Game Award for Game of the Year](https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year) · [7] [The Game Awards 2016](https://en.wikipedia.org/wiki/The_Game_Awards_2016) · [8] [The Legend of Zelda: Ocarina of Time (2026 video game)](https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time_(2026_video_game))</sub>
+
+## Big Tech & Startups
+
+### Dario Amodei wants to destroy open LLMs through the TRACE Act? — what is this about and why does it matter?
+
+<sub>▲ 1,787 points on Hacker News · 881 comments</sub>
+
+The claim that Dario Amodei wants to destroy open LLMs through the TRACE Act originates from a Hacker News discussion and a Substack article, which reference a broader controversy about US government and AI labs allegedly plotting to restrict open-weight models [1]. The discussion links to a Hacker News item where users debate whether the TRACE Act or similar legislation threatens the open-source AI ecosystem. The AI boom, as described in Wikipedia, notes that while proprietary LLMs dominate in the US, Chinese companies favor open-weights releases, suggesting a split in global AI development approaches. The TRACE Act itself is not detailed in the provided results, but the surrounding discourse frames it as a potential regulatory or policy effort affecting open LLMs. The matter matters because it touches on the tension between closed and open AI development, the future of model accessibility, and the role of government in shaping the AI landscape.
+
+<sub>Sources: [1] [Dario Amodei wants to destroy open LLMs through the TRACE Act?](https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants) · [2] [AI boom](https://en.wikipedia.org/wiki/AI_boom) · [3] [Trace is the Next AutoDiff: Generative Optimization with Rich Feedback, Execution Traces, and LLMs](https://doi.org/10.52202/079017-2287) · [4] [Scaling tool orchestration data will emerge different intelligence and LLMs](https://news.ycombinator.com/item?id=47634733) · [5] [Generative AI](https://en.wikipedia.org/wiki/Generative_AI) · [6] [Show HN: FlowScript – Agent memory where contradictions are features](https://github.com/phillipclapham/flowscript) · [7] [AI alignment](https://en.wikipedia.org/wiki/AI_alignment) · [8] [Show HN: Trust Protocols for Anthropic/OpenAI/Gemini](https://www.mnemom.ai)</sub>
+
+## Open Source
+
+### OpenFace – A permanent archive for open-source AI models — what is this about and why does it matter?
+
+<sub>▲ 858 points on Hacker News · 176 comments</sub>
+
+OpenFace is a permanent archive for open-source AI models, launched on Hacker News in December 2026 [1]. It matters because it provides a dedicated, persistent repository for open-source models, addressing the fragility of model availability across the rapidly changing AI landscape.
+
+The platform serves as a centralized hub where developers and researchers can deposit, discover, and preserve open-source AI models. This is significant because many open-source models disappear or become inaccessible when the original hosting sites change or shut down. By creating a "permanent archive," OpenFace ensures long-term accessibility to models that might otherwise be lost.
+
+OpenFace aligns with broader movements toward AI transparency and accessibility. As noted in Wikipedia's overview of open-source AI [2], the definition encompasses systems that are "freely available to use, study, modify, and share," including datasets, code, and model parameters. OpenFace supports this philosophy by providing a stable infrastructure for models that fully release these components.
+
+The service also responds to concerns about "openwashing" — where models are marketed as open-source but lack full transparency. Research indicates that while some models like Nvidia's Nemotron family score 83% on openness indices [2][3], many others fall far short. OpenFace helps mitigate this issue by providing a curated space for genuinely open models that meet comprehensive openness criteria.
+
+For the AI community, OpenFace represents infrastructure that supports the collaborative, transparent approach to AI development that the Open Source Initiative advocates [2]. It provides the stability needed for researchers to build upon each other's work without fear of model disappearance, fostering the kind of collaborative ecosystem that drives AI innovation forward.
+
+<sub>Sources: [1] [OpenFace – A permanent archive for open-source AI models](https://openface.co/) · [2] [Open-source artificial intelligence](https://en.wikipedia.org/wiki/Open-source_artificial_intelligence) · [3] [Rethinking open source generative AI: open washing and the EU AI Act](https://doi.org/10.1145/3630106.3659005) · [4] [Hugging Face](https://en.wikipedia.org/wiki/Hugging_Face) · [5] [Robust Face Recognition Under Challenging Conditions: A Comprehensive Review of Deep Learning Methods and Challenges](https://doi.org/10.3390/app15179390) · [6] [AI for Archives: Using Facial Recognition to Enhance Metadata](http://digitalscholarship.fiu.edu/record/17830) · [7] [Assessing Automated Facial Action Unit Detection Systems for Analyzing Cross-Domain Facial Expression Databases](https://doi.org/10.3390/s21124222) · [8] [Generative AI](https://en.wikipedia.org/wiki/Generative_AI)</sub>
 
