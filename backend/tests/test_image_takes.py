@@ -199,3 +199,34 @@ def test_clip_thumb_shrinks_big_images():
     tiny = "data:image/png;base64," + png("x")
     assert clip_thumb(tiny) == tiny                               # already small: sent as it is
     assert clip_thumb("data:image/webp;base64," + "A" * 300_000) == ""   # not an image: left out
+
+
+@pytest.mark.asyncio
+async def test_judge_falls_through_retired_model_and_retries_without_thinking_flag(tmp_path):
+    """Super VL is gone (404) and the next vision model rejects chat_template_kwargs (400): it is retried plain."""
+    s = settings(tmp_path)
+    base = studio_transport([], clip="missing").handler
+    calls: list = []
+
+    def handler(req: httpx.Request):
+        body = json.loads(req.content) if req.content else {}
+        if req.url.path.endswith("/chat/completions") and "art director" in body["messages"][0]["content"]:
+            calls.append((body["model"], "chat_template_kwargs" in body))
+            if body["model"].endswith("super-vl-120b-a12b"):
+                return httpx.Response(404, json={"detail": "Function not found for account"})
+            if "chat_template_kwargs" in body:
+                return httpx.Response(400, json={"detail": "unexpected chat_template_kwargs"})
+            good = b"low-angle" in base64.b64decode(body["messages"][1]["content"][1]["image_url"]["url"].split(",", 1)[1])
+            v = {"match": 9 if good else 4, "quality": 8, "flaw": ""}
+            return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(v)}}]})
+        return base(req)
+
+    gen = ImageGenerator(s, client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    out = await gen.best_of(TAKES["prompts"], "square", TAKES["subject"])
+    second = s.image_judge_models[1]
+    assert out["picked_by"] == second and "low-angle" in out["prompt"] and out["rank_error"] == ""
+    assert "nvidia/nemotron-3.5-super-vl-120b-a12b" in gen.dead and second in gen.plain_judges
+    assert "Function not found" in gen.judge_errors["nvidia/nemotron-3.5-super-vl-120b-a12b"]
+    calls.clear()
+    await gen.best_of(TAKES["prompts"], "square", TAKES["subject"])
+    assert calls and all(m == second and not flag for m, flag in calls)       # remembered: straight to the plain request

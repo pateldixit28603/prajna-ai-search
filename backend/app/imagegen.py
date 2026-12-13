@@ -210,6 +210,8 @@ class ImageGenerator:
         self._client = client or httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
         self.dead: set[str] = set()
         self.clip_error = ""
+        self.plain_judges: set[str] = set()     # vision judges that take no chat_template_kwargs
+        self.judge_errors: dict[str, str] = {}  # model -> last error (the daily check lists every one)
 
     @property
     def enabled(self) -> bool:
@@ -331,13 +333,20 @@ class ImageGenerator:
         return out if any(x is not None for x in out) else None
 
     async def _judge_one(self, model: str, idea: str, thumb: str) -> tuple[float, str]:
-        body = {"model": model, "temperature": 0.1, "max_tokens": 700, **self.s.llm_extra_body,
+        body = {"model": model, "temperature": 0.1, "max_tokens": 700,
+                **({} if model in self.plain_judges else self.s.llm_extra_body),
                 "messages": [{"role": "system", "content": JUDGE_SYSTEM},
                              {"role": "user", "content": [{"type": "text", "text": f"IDEA: {idea[:400]}"},
                                                           {"type": "image_url", "image_url": {"url": thumb}}]}]}
-        r = await self._client.post(f"{self.s.llm_base_url.rstrip('/')}/chat/completions",
-                                    headers={"Authorization": f"Bearer {self.s.nvidia_api_key}", "Accept": "application/json"},
-                                    json=body, timeout=40)
+        url = f"{self.s.llm_base_url.rstrip('/')}/chat/completions"
+        headers = {"Authorization": f"Bearer {self.s.nvidia_api_key}", "Accept": "application/json"}
+        r = await self._client.post(url, headers=headers, json=body, timeout=40)
+        if r.status_code in (400, 422) and self.s.llm_extra_body and model not in self.plain_judges:
+            # some vision models reject the "no thinking" template flag the Nemotron text models need: retry without it
+            body = {k: v for k, v in body.items() if k not in self.s.llm_extra_body}
+            r = await self._client.post(url, headers=headers, json=body, timeout=40)
+            if r.status_code < 400:
+                self.plain_judges.add(model)
         if r.status_code in (403, 404):
             self.dead.add(model)
         if r.status_code >= 400:
@@ -362,7 +371,9 @@ class ImageGenerator:
             scores = [None if isinstance(x, Exception) else x[0] for x in res]
             if sum(s is not None for s in scores) >= 2 or (len(images) == 1 and scores[0] is not None):
                 return scores, ["" if isinstance(x, Exception) else x[1] for x in res], model
-            errors.append(f"{model.split('/')[-1]}: {next((str(x)[:120] for x in res if isinstance(x, Exception)), 'too few verdicts')}")
+            why = next((str(x)[:160] for x in res if isinstance(x, Exception)), "too few verdicts")
+            self.judge_errors[model] = why
+            errors.append(f"{model.split('/')[-1]}: {why[:120]}")
         self.clip_error = "; ".join(filter(None, [self.clip_error] + errors))[:300]
         return None
 

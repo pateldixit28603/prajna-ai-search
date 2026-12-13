@@ -28,12 +28,12 @@ FALLBACK_CHAT = [
 ]
 
 
-async def probe(name: str, coro, timeout: float = 45) -> dict:
+async def probe(name: str, coro, timeout: float = 45, limit: int = 220) -> dict:
     try:
         out = await asyncio.wait_for(coro, timeout=timeout)
-        return {"check": name, "ok": True, "detail": str(out)[:80]}
+        return {"check": name, "ok": True, "detail": str(out)[:max(80, limit // 2)]}
     except Exception as e:
-        return {"check": name, "ok": False, "detail": f"{type(e).__name__}: {str(e)[:220]}"}
+        return {"check": name, "ok": False, "detail": f"{type(e).__name__}: {str(e)[:limit]}"}
 
 
 async def main() -> None:
@@ -136,9 +136,10 @@ async def main() -> None:
             return f"{settings.clip_model} score={scores[0]}"
         judged = await ig.judge_scores("a small blue square", [blue, blue])
         if not judged:
-            raise RuntimeError(f"no ranker answered: {ig.clip_error}")
+            per = "; ".join(f"{m.split('/')[-1]}: {e[:90]}" for m, e in ig.judge_errors.items())
+            raise RuntimeError(f"no ranker answered. NV-CLIP: {ig.clip_error.split(';')[0][:80]} | judges: {per}")
         return f"{judged[2].split('/')[-1]} scores={judged[0]} (NV-CLIP: {ig.clip_error[:60] or 'unused'})"
-    results.append(await probe("image:rank", clip_rank(), timeout=90))
+    results.append(await probe("image:rank", clip_rank(), timeout=200, limit=700))
     # Google Gemini image models (Studio's first choice when GEMINI_API_KEY is set)
     if settings.gemini_api_key:
         from app.imagegen import ImageGenerator as _IG
@@ -359,6 +360,27 @@ async def main() -> None:
                                f"(not found: {r.get('unmatched_names')}) via={r['via']} warnings={r['warnings']}")
         return f"{r['model'].split('/')[-1]} nodes={len(title)} links={len(links)} stated={r['stated']} via={r['via']} first={links[0]}"
     results.append(await probe("connections:graph", connections_graph()))
+    # Citation check: Rerank 8B must score a backed sentence above a wrongly cited one (logits logged for calibration)
+    from app.citecheck import citecheck as _citecheck
+    async def cite_check():
+        turn = {"question": "When was Nvidia founded?",
+                "answer": "Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem [1]. "
+                          "Nvidia is headquartered in Santa Clara, California [1].",
+                "sources": [{"n": 1, "title": "Nvidia", "url": "https://en.wikipedia.org/wiki/Nvidia"},
+                            {"n": 2, "title": "Santa Clara", "url": "https://en.wikipedia.org/wiki/Santa_Clara,_California"}],
+                "meta": {"passages": {"1": ["Nvidia Corporation is an American technology company. It was founded on April 5, 1993, "
+                                            "by Jensen Huang, Chris Malachowsky, and Curtis Priem, who wanted to build graphics chips."],
+                                      "2": ["Santa Clara is a city in Santa Clara County, California. It is home to the "
+                                            "headquarters of Nvidia, Intel and other technology companies."]}}}
+        r = await _citecheck(SimpleNamespace(nv=nv, s=settings), turn)
+        if r["mode"] != "nvidia":
+            raise RuntimeError(f"reranker not used: {r['warnings']}")
+        a, b = r["items"][0], r["items"][1]
+        rr = [round(c["rerank"], 2) for x in r["items"] for c in x["cites"]]
+        if a["verdict"] != "backed" or b["verdict"] == "backed":
+            raise RuntimeError(f"verdicts {a['verdict']}/{b['verdict']} scores {a['score']}/{b['score']} rerank={rr} better={b['better']}")
+        return f"{a['verdict']}/{b['verdict']} scores={a['score']}/{b['score']} rerank={rr} better=[{(b['better'] or {}).get('n')}]"
+    results.append(await probe("citecheck:verdicts", cite_check()))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
     from app.builder import build_stream
     async def build_html():

@@ -665,3 +665,31 @@ export async function getSpoken(body: { turn_id: number; thread_id: string; lang
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
 }
+
+export type CiteVerdict = "backed" | "partial" | "weak";
+export type CiteScore = {
+  n: number; score: number; rerank: number | null; overlap: number; quote: string; missing: string[];
+  verdict: CiteVerdict; no_text?: boolean;
+};
+export type CiteItem = {
+  i: number; text: string; cites: CiteScore[]; verdict: CiteVerdict | "uncited"; score: number | null;
+  better: { n: number; score: number; quote: string } | null;
+};
+export type CiteCheckResult = {
+  mode: "nvidia" | "extractive"; model: string | null; question: string; items: CiteItem[];
+  summary: {
+    backed: number; partial: number; weak: number; uncited: number; sentences: number; cited: number;
+    citations: number; citations_backed: number; better: number; score: number | null;
+  };
+  sources: { n: number; title: string; url: string; domain: string }[];
+  warnings: string[]; thresholds: { backed: number; partial: number }; cached?: boolean;
+};
+
+/** Citation check: does each [n] in a saved answer really back its sentence? (NVIDIA Rerank 8B + code, cached on the answer) */
+export async function getCiteCheck(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<CiteCheckResult> {
+  const r = await fetch(`${BASE}/api/citecheck`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}

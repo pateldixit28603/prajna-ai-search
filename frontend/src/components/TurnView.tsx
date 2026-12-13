@@ -1,8 +1,9 @@
-import { AlertTriangle, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints } from "lucide-react";
+import { AlertTriangle, BadgeCheck, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints } from "lucide-react";
 import { useRef, useState } from "react";
 import { splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
 import Agreement from "./Agreement";
+import CiteCheck from "./CiteCheck";
 import Answer from "./Answer";
 import FactCard from "./FactCard";
 import Glossary from "./Glossary";
@@ -102,10 +103,11 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "sources" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "research" | "glassbox";
+type Tab = "answer" | "sources" | "citations" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "sources", label: "Sources", icon: Layers },
+  { id: "citations", label: "Citations", icon: BadgeCheck },
   { id: "agreement", label: "Agreement", icon: Scale },
   { id: "quiz", label: "Quiz", icon: BookOpenCheck },
   { id: "mindmap", label: "Mind map", icon: Network },
@@ -164,6 +166,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
             title={t === "glassbox" ? "See every step behind this answer: NVIDIA models, timings, rerank scores"
+              : t === "citations" ? "Check every citation: does the cited source really back its sentence? Scored by NVIDIA Rerank 8B"
               : t === "agreement" ? "Where the sources agree and disagree, claim by claim"
               : t === "quiz" ? "Test yourself on this answer: every question is proven by a quote from its source"
               : t === "mindmap" ? "The answer's key facts as a mind map: every fact is backed by a quote from its source"
@@ -185,7 +188,9 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         )}
       </div>
 
-      {tab === "agreement" ? (
+      {tab === "citations" ? (
+        <CiteCheck turn={turn} threadId={threadId} />
+      ) : tab === "agreement" ? (
         <Agreement turn={turn} threadId={threadId} />
       ) : tab === "quiz" ? (
         <Quiz turn={turn} threadId={threadId} />
@@ -245,6 +250,13 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                   className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
                   title="Test yourself: multiple-choice questions, each proven by a source">
                   <BookOpenCheck size={13} /> Quiz me
+                </button>
+              )}
+              {turn.answer && !chat && turn.turnId != null && /\[\d{1,2}\]/.test(turn.answer) && (
+                <button onClick={() => { setTab("citations"); top.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                  className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
+                  title="Does each cited source really back its sentence? Scored by NVIDIA Rerank 8B">
+                  <BadgeCheck size={13} /> Check citations
                 </button>
               )}
               {turn.answer && !chat && <InfographicButton turnId={turn.turnId} threadId={threadId} />}
