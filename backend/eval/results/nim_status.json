@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13 01:05 UTC",
+  "date": "2026-12-13 03:00 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,7 +20,7 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4414563179016113, -3.1762280464172363]"
+      "detail": "[-2.4431047439575195, -3.177563428878784]"
     },
     {
       "check": "chat:nvidia/nemotron-3-ultra-550b-a55b",
@@ -40,7 +40,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 5.5s, keys=['artifacts'], finish=SUCCESS, 57 KB"
+      "detail": "HTTP 200 in 13.3s, keys=['artifacts'], finish=SUCCESS, 93 KB"
     },
     {
       "check": "image:rank",
@@ -89,8 +89,8 @@
     },
     {
       "check": "timeline:events",
-      "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
+      "ok": false,
+      "detail": "RuntimeError: no usable timeline from the answer models"
     },
     {
       "check": "agreement:matrix",
@@ -99,8 +99,8 @@
     },
     {
       "check": "quiz:questions",
-      "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
+      "ok": false,
+      "detail": "RuntimeError: no usable quiz from the answer models (2 fallback questions)"
     },
     {
       "check": "mindmap:branches",
@@ -110,7 +110,7 @@
     {
       "check": "places:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b places=5 (Taj Mahal, Agra, India, Humayun's tomb, Delhi) span=850km"
+      "detail": "nemotron-3.5-lightning-30b-a3b places=4 (Taj Mahal, Agra, Humayun's tomb, Delhi) span=178km"
     },
     {
       "check": "glossary:terms",
@@ -130,37 +130,37 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 10.31s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 11.36s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.59s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.39s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "2 code block(s), 4 citations, sources=['mdn', 'stackoverflow', 'wikipedia']"
+      "detail": "1 code block(s), 9 citations, sources=['mdn', 'stackoverflow', 'wikipedia']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=0 diffs=3 quotes=6/7"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=8/9"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Against has the stronger evidence for=5.0(2 backed) against=8.5(4 backed) 9.7s"
+      "detail": "For has the stronger evidence for=10.0(5 backed) against=2.0(0 backed) 9.0s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=182KB hi=92KB"
+      "detail": "magpie en=166KB hi=74KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! How about you? Is there anything I can hel"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? What's on your mind today?"
     }
   ],
   "catalog": [
