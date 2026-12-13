@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13 00:56 UTC",
+  "date": "2026-12-13 01:05 UTC",
   "key_present": true,
   "results": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "check": "chat:nvidia/nemotron-3.5-bolt-e4b",
-      "ok": true,
-      "detail": "ready"
+      "ok": false,
+      "detail": "NvidiaError: LLM HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '9fd8dea3-511e-4771-bafb-e6f207d11cc8': DEGRADED function cannot be invoked\"}"
     },
     {
       "check": "embed:nvidia/nemotron-3.5-embed-1b",
@@ -23,14 +23,29 @@
       "detail": "[-2.4414563179016113, -3.1762280464172363]"
     },
     {
+      "check": "chat:nvidia/nemotron-3-ultra-550b-a55b",
+      "ok": true,
+      "detail": "ready"
+    },
+    {
+      "check": "chat:nvidia/nemotron-3.5-bolt-e4b",
+      "ok": false,
+      "detail": "NvidiaError: LLM HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '9fd8dea3-511e-4771-bafb-e6f207d11cc8': DEGRADED function cannot be invoked\"}"
+    },
+    {
+      "check": "chat:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "ok": true,
+      "detail": "ready"
+    },
+    {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 25.5s, keys=['artifacts'], finish=SUCCESS, 84 KB"
+      "detail": "HTTP 200 in 5.5s, keys=['artifacts'], finish=SUCCESS, 57 KB"
     },
     {
       "check": "image:rank",
-      "ok": false,
-      "detail": "RuntimeError: no ranker answered. NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '3072 | judges: nemotron-3.5-super-vl-120b-a12b: HTTP 422: {\"error\":{\"message\":\"media could not be screened\"}}; nemotron-3-nano-omni-30b-a3b-reasoning: HTTP 422: {\"error\":{\"message\":\"media could not be screened\"}}; gemma-3-12b-it: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3; cosmos-reason2-8b: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'e199b43b-6c62-4a63-9379-f6; gemma-3-4b-it: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'c322f327-55a3-4af3-a91f-c7"
+      "ok": true,
+      "detail": "nemotron-3.5-super-vl-120b-a12b scores=[0.9, 0.9] (NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"det)"
     },
     {
       "check": "image:google",
@@ -70,7 +85,7 @@
     {
       "check": "compare:table",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b rows=4 cited=8/8"
+      "detail": "nemotron-3.5-lightning-30b-a3b rows=1 cited=2/2"
     },
     {
       "check": "timeline:events",
@@ -84,8 +99,8 @@
     },
     {
       "check": "quiz:questions",
-      "ok": false,
-      "detail": "TimeoutError: "
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
     },
     {
       "check": "mindmap:branches",
@@ -95,57 +110,57 @@
     {
       "check": "places:map",
       "ok": true,
-      "detail": "nemotron-3.5-bolt-e4b places=4 (Taj Mahal, Agra, Humayun's tomb, Delhi) span=178km"
+      "detail": "nemotron-3.5-lightning-30b-a3b places=5 (Taj Mahal, Agra, India, Humayun's tomb, Delhi) span=850km"
     },
     {
       "check": "glossary:terms",
       "ok": true,
-      "detail": "nemotron-3.5-bolt-e4b terms=5 (Neural network (machine learning), Transformer (deep learning), Attention Is Al"
+      "detail": "nemotron-3.5-lightning-30b-a3b terms=5 (Neural network (machine learning), Transformer (deep learning), Attent"
     },
     {
       "check": "connections:graph",
       "ok": true,
-      "detail": "nemotron-3.5-bolt-e4b nodes=6 links=7 stated=6 via=sparql first=Nvidia founder Jensen Huang"
+      "detail": "nemotron-3.5-lightning-30b-a3b nodes=5 links=7 stated=6 via=sparql first=Nvidia founder Jensen Huang"
     },
     {
       "check": "citecheck:verdicts",
-      "ok": false,
-      "detail": "RuntimeError: verdicts partial/weak scores 0.501/0.133 rerank=[0.24, 0.09] better=None"
+      "ok": true,
+      "detail": "backed/partial scores=0.854/0.415 rerank=[0.8, 0.54] better=[2]"
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 6.51s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 10.31s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.02s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.59s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 3 citations, sources=['stackoverflow']"
+      "detail": "2 code block(s), 4 citations, sources=['mdn', 'stackoverflow', 'wikipedia']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=9/9"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=0 diffs=3 quotes=6/7"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Against has the stronger evidence for=4.0(2 backed) against=7.0(3 backed) 8.0s"
+      "detail": "Against has the stronger evidence for=5.0(2 backed) against=8.5(4 backed) 9.7s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=178KB hi=80KB"
+      "detail": "magpie en=182KB hi=92KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? What's on your mind?"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! How about you? Is there anything I can hel"
     }
   ],
   "catalog": [

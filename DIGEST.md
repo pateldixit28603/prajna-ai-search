@@ -1,67 +1,6 @@
 # Prajna Daily — 2026-12-13
 
-_What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (9/9 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
-
-## Security
-
-### Stop the STOP CSAM Act — what is this about and why does it matter?
-
-<sub>▲ 893 points on Hacker News · 279 comments</sub>
-
-The **STOP CSAM Act** (Strengthening Transparency and Obligations to Protect Children Suffering from Abuse and Mistreatment Act) is a proposed U.S [1]. federal bill sponsored by Senators Josh Hawley and Dick Durbin that would create a civil cause of action allowing victims of online child sexual exploitation to sue online platforms [1]. First introduced in 2023 and reintroduced in 2025, the bill aims to hold platforms accountable for hosting or facilitating CSAM [1].
-
-It matters because it could significantly reshape online platform liability and safety practices. Proponents argue it provides victims a legal pathway to seek justice against platforms that enable the distribution of abuse material. However, the bill has drawn bipartisan opposition from Senator Ron Wyden and privacy/civil liberties groups, who warn it may incentivize platforms to over-censor lawful speech and potentially undermine end-to-end encrypted services [1]. Critics fear the legislation’s broad scope could force compromises in encryption security, mirroring concerns raised in the EU’s CSAM Regulation debates [6][8].
-
-The Act’s fate hinges on balancing child protection goals against fundamental privacy and free speech rights—a tension that parallels ongoing EU legislative gridlock over mandatory scanning requirements [6][8].
-
----
-**Key Points:**
-- **Purpose:** Civil lawsuits against online platforms for child sexual exploitation [1]
-- **Sponsors:** Senators Josh Hawley and Dick Durbin [1]
-- **Controversy:** Risks restricting lawful speech and weakening encryption [1][6][8]
-- **Status:** Introduced 2023, reintroduced 2025; faces opposition from privacy groups [1]
-
-<sub>Sources: [1] [STOP CSAM Act](https://en.wikipedia.org/wiki/STOP_CSAM_Act) · [2] [Stopping Child Pornography and CSAM Online: Act Local, Unite Global](https://doi.org/10.2139/ssrn.7474705) · [3] [Now What? AI-generated CSAM after United States v. Anderegg](https://doi.org/10.2139/ssrn.7621900) · [4] [A Critical Analysis of the EU's CSAM Proposal: Assessing the Proposal's Suitability under the Principle of Proportionality in Light of Current Detection Technologies and Ease of Circumvention](https://doi.org/10.2139/ssrn.7409700) · [5] [Child pornography](https://en.wikipedia.org/wiki/Child_pornography) · [6] [Communication Scanning and Privacy Rights: The EU CSAM Regulation and the Podchasov Case.](https://nva.sikt.no/registration/019c95fd36e4-33100f78-696f-42cc-807d-e3c2c56271a8) · [7] [Online child abuse](https://en.wikipedia.org/wiki/Online_child_abuse) · [8] [Regulation to Prevent and Combat Child Sexual Abuse](https://en.wikipedia.org/wiki/Regulation_to_Prevent_and_Combat_Child_Sexual_Abuse)</sub>
-
-## AI & ML
-
-### What does the new AI research paper "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" propose, and why does it matter?
-
-<sub>▲ 128 upvotes on Hugging Face Daily Papers</sub>
-
-The paper "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" proposes a unified formulation and taxonomy for 3D coding, treating spatial and dynamic content as executable programs rather than static geometry [1][2]. It catalogs 50 datasets and 71 benchmarks, identifies four factors that hinder score comparability (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and introduces a counterfactual protocol to test whether generated programs retain design intent after edits [1][2]. The work analyzes applications in engineering, BIM, robotics, autonomous driving, Web 3D, games, and visual media, while discussing open problems in frontier models, fast and deliberative inference, data scaling, and evaluation [1][2]. It matters because it addresses the lack of shared standards in 3D generative models, enabling more reliable editing, simulation, and manufacturing use cases [1][2].
-
-<sub>Sources: [1] [3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://doi.org/10.48550/arxiv.2612.17181) · [2] [3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://arxiv.org/abs/2612.17181v1) · [3] [3D-CODED: 3D Correspondences by Deep Deformation](https://doi.org/10.1007/978-3-030-01216-8_15) · [4] [Foundations of spatial perception for robotics: Hierarchical representations and real-time systems](https://doi.org/10.1177/02783649241229725) · [5] [AI-Driven Innovations in 3D Printing: Optimization, Automation, and Intelligent Control](https://doi.org/10.3390/jmmp9100329) · [6] [SAGE: Scalable Agentic 3D Scene Generation for Embodied AI](https://doi.org/10.48550/arxiv.2602.10116) · [7] [Representations of 3D Rotations: Mathematical Foundations and Comparative Analysis](https://doi.org/10.48550/arxiv.2605.08086) · [8] [On Quantizing Neural Representation for Variable-Rate Video Coding](https://arxiv.org/abs/2502.11729v1)</sub>
-
-### What does the new AI research paper "Understanding and Harnessing Latent Knowledge in Large Foundation Models" propose, and why does it matter?
-
-<sub>▲ 86 upvotes on Hugging Face Daily Papers</sub>
-
-The paper defines latent knowledge as learned information that foundation models fail to express reliably under specified task and access conditions [1]. It proposes that rephrasing questions can disrupt factual recall, and models may answer visual questions without actually using the image [1]. The authors trace how this knowledge forms and organize it relative to parametric, implicit, and distilled "dark" knowledge [1]. Probes can recover information absent from answers, while targeted interventions test whether models use latent knowledge to reach decisions [1]. The paper emphasizes that when performance improves, researchers must determine where the information originates—whether from a prompt cue, a supervised readout, or a donor model [1]. It also reviews how studies measure accessibility and stability, use internal signals to assess answer reliability, and weigh gains against computational costs [1]. Open questions include how to validate perceptual and action knowledge that is hard to verbalize, distinguish elicitation from new learning, and trace changes across architectures and updates [1]. This matters because it reveals a gap between what models learn and what they express, offering methods to probe and harness that hidden knowledge to improve reliability and performance.
-
-<sub>Sources: [1] [Understanding and Harnessing Latent Knowledge in Large Foundation Models](https://doi.org/10.48550/arxiv.2612.17246) · [2] [Latent Knowledge Scalpel: Precise and Massive Knowledge Editing for Large Language Models](https://doi.org/10.3233/faia251335) · [3] [Tacit knowledge in large language models](https://doi.org/10.1007/s11138-025-00710-5) · [4] [Evolution and Prospects of Foundation Models: From Large Language Models to Large Multimodal Models](https://doi.org/10.32604/cmc.2024.052618) · [5] [BeHonest: Benchmarking Honesty in Large Language Models](https://arxiv.org/abs/2406.13261v3) · [6] [A Survey on Knowledge Distillation of Large Language Models](https://doi.org/10.48550/arxiv.2402.13116) · [7] [Safe, Persistent, and Evolving Agent Harness for Understanding Partially Observable Worlds](https://doi.org/10.48550/arxiv.2610.11552) · [8] [DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos](https://arxiv.org/abs/2602.06949v1)</sub>
-
-## Science & Space
-
-### The abc conjecture — what is this about and why does it matter?
-
-<sub>▲ 469 points on Hacker News · 458 comments</sub>
-
-The abc conjecture is a central open problem in number theory that states the product of the distinct prime factors of three relatively prime positive integers a, b, c (where a + b = c) cannot be much smaller than c [1]. It matters because it would unify and imply many other famous results in number theory if proven true.
-
-Key points about the abc conjecture: [4]
-
-- **Statement**: For any ε > 0, there are only finitely many triples (a, b, c) of coprime positive integers with a + b = c such that rad(abc) < c^(1−ε), where rad(n) is the product of the distinct prime factors of n [1][3].
-- **Significance**: It provides a unifying framework for many Diophantine problems; Dorian Goldfeld called it "the most important unsolved problem in Diophantine analysis" [1].
-- **History**: Originated in 1985 from work by Joseph Oesterlé and David Masser to understand the Szpiro conjecture about elliptic curves [1][2].
-- **Status**: Remains unproven by the mainstream mathematical community [1]. Shinichi Mochizuki claimed a proof in 2012, but it has not gained broad acceptance [1].
-- **Related work**: Various refinements, generalizations, and connections to modular forms, Shimura curves, and function field analogues exist [3][8]. A 2025 preprint claims a proof, but it is not yet widely accepted [6].
-- **Applications**: Would imply effective versions of Siegel's theorem about integral points on curves and other results in arithmetic geometry [5].
-- **Unusual connections**: Some research explores physical interpretations linking the conjecture to cosmic microwave background radiation patterns [7].
-
-The conjecture sits at the intersection of additive and multiplicative number theory, and its proof or disproof would represent a major advance in understanding the structure of integers.
-
-<sub>Sources: [1] [Abc conjecture](https://en.wikipedia.org/wiki/Abc_conjecture) · [2] [The abc -conjecture](https://doi.org/10.1017/cbo9780511542879.014) · [3] [abc triples](https://arxiv.org/abs/1409.2974v1) · [4] [The abc conjecture, explained as a game](http://bit-player.org/2012/the-abc-game/?utm_src=HN2) · [5] [Siegel's theorem and the abc conjecture](https://doi.org/10.48550/arxiv.math/0408168) · [6] [Proof of the abc Conjecture](https://doi.org/10.2139/ssrn.5346516) · [7] [Major Conjectures and Cosmological Tests H; The Cosmological Falsifiability of the ABC Conjecture](https://doi.org/10.5281/zenodo.18489265) · [8] [Shimura curves and bounds for the $abc$ conjecture](https://doi.org/10.24350/cirm.v.19408103)</sub>
+_What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (7/7 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
 ## Gadgets
 
@@ -69,58 +8,113 @@ The conjecture sits at the intersection of additive and multiplicative number th
 
 <sub>👁 403,393 Wikipedia views yesterday</sub>
 
-The Game Awards 2026 is an annual award ceremony presented by The Game Awards organization to honor the best video games of the year across creative and technical fields [2]. The award is traditionally accepted by game directors or studio executives, with winners chosen by a combined vote between a jury (90%) and public voting (10%) [2]. Since its inception, the award has been given to thirteen video games, with Sony Interactive Entertainment winning three times and being nominated a record fourteen times, while FromSoftware is the only developer with more than one win [2]. The most recent winner as of the provided results is Grand Theft Auto VI by Rockstar Games [2].
+The Game Awards 2026 is not mentioned in the provided search results. The available sources cover topics including video game remakes, television series, and notable figures, but contain no information about The Game Awards ceremony or its 2026 edition.
 
-<sub>Sources: [1] [The Legend of Zelda: Ocarina of Time (2026 video game)](https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time_(2026_video_game)) · [2] [The Game Award for Game of the Year](https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year) · [3] [2026 Major League Baseball All-Star Game](https://en.wikipedia.org/wiki/2026_Major_League_Baseball_All-Star_Game) · [4] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [5] [Marvel's Wolverine](https://en.wikipedia.org/wiki/Marvel%27s_Wolverine) · [6] [D.I.C.E. Award for Game of the Year](https://en.wikipedia.org/wiki/D.I.C.E._Award_for_Game_of_the_Year) · [7] [Resident Evil (2026 film)](https://en.wikipedia.org/wiki/Resident_Evil_(2026_film)) · [8] [Resident Evil Requiem](https://en.wikipedia.org/wiki/Resident_Evil_Requiem)</sub>
+Key facts from the search results:
+
+- **Silent Hill 2 (2024 video game)** [1]: A survival horror remake developed by Bloober Team and published by Konami Digital Entertainment, released October 8, 2024 for PlayStation 5 and Windows, with an Xbox Series X/S release on November 21, 2025. Masahiro Ito and Akira Yamaoka, original creature designer and composer, provided active participation in development [1].
+
+- **Game of Thrones** [2]: An American fantasy drama television series created by David Benioff and D. B. Weiss for HBO, premiering April 17, 2011 and concluding May 19, 2019, with 73 episodes over eight seasons [2].
+
+- **What We Do in the Shadows** [3]: An American comedy horror mockumentary fantasy television series created by Jemaine Clement, first broadcast March 27, 2019, concluding December 16, 2024 after six seasons.
+
+- **Monsters: The Lyle and Erik Menendez Story** [4]: The second season of Netflix's biographical crime drama anthology series "Monster," focusing on the 1989 parricides of José and Kitty Menendez by their sons Lyle and Erik.
+
+- **Gene Wilder** [5]: An American actor, comedian, writer and filmmaker (born Jerome Silberman; June 11, 1933 – August 29, 2016), notable for comedic roles including collaborations with Mel Brooks and Richard Pryor, and his portrayal of Willy Wonka.
+
+- **Twin Peaks** [6]: An American surrealist mystery-horror-drama television series created by David Lynch and Mark Frost, premiering April 8, 1990 and running for two seasons until 1991, with a 2017 revival on Showtime.
+
+Sources disagree or are silent on The Game Awards 2026; no information about this event appears in the provided results.
+
+<sub>Sources: [1] [Silent Hill 2 (2024 video game)](https://en.wikipedia.org/wiki/Silent_Hill_2_(2024_video_game)) · [2] [Game of Thrones](https://en.wikipedia.org/wiki/Game_of_Thrones) · [3] [What We Do in the Shadows (TV series)](https://en.wikipedia.org/wiki/What_We_Do_in_the_Shadows_(TV_series)) · [4] [Monsters: The Lyle and Erik Menendez Story](https://en.wikipedia.org/wiki/Monsters:_The_Lyle_and_Erik_Menendez_Story) · [5] [Gene Wilder](https://en.wikipedia.org/wiki/Gene_Wilder) · [6] [Twin Peaks](https://en.wikipedia.org/wiki/Twin_Peaks)</sub>
 
 ### Who or what is Grand Theft Auto VI, and what are the key facts to know?
 
 <sub>👁 107,073 Wikipedia views yesterday</sub>
 
-Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series and the sixteenth overall [1]. It is set in the fictional US state of Leonida (based on Florida) and follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime [1]. The game's trailer, "Grand Theft Auto VI: An Extended Look," premiered on Netflix on August 27, 2026, featuring 27 minutes of gameplay footage [2]. Lucia is the first non-optional playable female protagonist in the series, designed to mirror the depth of Niko Bellic and Arthur Morgan [5][6]. The series, created by Scottish programmers David Jones and Mike Dailly at DMA Design, now focuses on open-world gameplay across fictional locales modelled after real cities [3].
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows Jason Duval and Lucia Caminos as they lead a life of crime to secure a better future for themselves and their son, Tomás [1]. After a botched score, they uncover a state-wide criminal conspiracy and are forced to flee police persecution as fugitives [1]. The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience different areas of Leonida [1]. Preliminary work began in 2014 after the release of Grand Theft Auto V, with principal production commencing following the 2018 launch of Red Dead Redemption 2 [1]. After doubling their global development teams, Rockstar extensively researched Miami and its surrounding areas for the game's world, which parodies Floridian and 2020s American culture [1].
 
-<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [3] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [4] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [5] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [6] [Niko Bellic](https://en.wikipedia.org/wiki/Niko_Bellic) · [7] [Grand Theft Auto: The Trilogy – The Definitive Edition](https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition) · [8] [Jack Thompson (activist)](https://en.wikipedia.org/wiki/Jack_Thompson_(activist))</sub>
-
-## Big Tech & Startups
-
-### How Diplomats See the World — what is this about and why does it matter?
-
-<sub>▲ 640 points on Hacker News · 165 comments</sub>
-
-"How Diplomats See the World" is a Hacker News story posted on 2026-12-12 about a magazine article from Asterisk Magazine issue 15. It matters because it links to deeper academic work on diplomatic theory, particularly the concept of "relationalism" — the idea that diplomats understand world politics through relationships rather than fixed entities like states [2].
-
-Key points from the search results:
-
-- Diplomats tend to think in terms of relations, while IR scholars tend toward "substantialism" — assuming pre-existing entities like states [2].
-- The article explores how diplomats' practical, embodied knowledge of relational world politics contrasts with academic theories that reduce diplomacy to "states bumping into each other" [2].
-- There are feminized figurations of diplomats in US media, ranging from "the soft non-fighter" to "the gossip" and "the cookie-pusher," which alternate between configuring the diplomat as woman or feminized man [3].
-- Digital diplomacy introduces new emotional labour challenges, as diplomats must perform constant emotional display online while managing disinformation and populist campaigns offline [4].
-- Harold Nicolson's 1937 work *The Evolution of Diplomatic Method* and later texts treat diplomacy's history through state emergence rather than evolutionary theory [5].
-- Iranian diplomats employ religion-based negotiating methodologies that remain largely alien to the international community [6].
-- Science diplomacy emerged prominently during COVID-19, with practitioners bridging science, technology, innovation, and foreign policy across borders [7].
-- British diplomat Malcolm MacDonald combined diplomatic work with art collecting, using material culture to build relationships and support cultural decolonization [8].
-
-The core tension is that diplomats practice "relationalism" in their daily work, yet international relations theory often reduces their role to mechanical state interactions, creating a disconnect between practice and theory.
-
-<sub>Sources: [1] [How Diplomats See the World](https://asteriskmag.com/issues/15/how-diplomats-see-the-world) · [2] [Conclusion: Relationalism or why diplomats find international relations theory strange](https://doi.org/10.1017/cbo9781316162903.011) · [3] [‘Diplomacy is a feminine art’: Feminised figurations of the diplomat](https://doi.org/10.1017/s0260210520000315) · [4] [Emotional labour in digital diplomacy: perceptions and challenges for European diplomats](https://doi.org/10.1332/263169021x16731858355125) · [5] [Diplomatic cooperation: an evolutionary perspective](http://eprints.lse.ac.uk/62314/1/__lse.ac.uk_storage_LIBRARY_Secondary_libfile_shared_repository_Content_Neumann%2C%20I_Diplomatic%20Cooperation_Neumann_Diplomatic_Cooperation.pdf) · [6] [How Do Iranian Diplomats Negotiate?](https://doi.org/10.1080/10803920903542808) · [7] [What Is a Science Diplomat?](https://doi.org/10.1163/1871191x-bja10026) · [8] [A diplomat and collector](https://doi.org/10.1093/jhc/fhx045)</sub>
-
-## Open Source
-
-### What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?
-
-<sub>★ 10,088 GitHub stars since 2026-12-09 · C++</sub>
-
-GrapheneOS is an open-source mobile OS focused on security and privacy, available for Google Pixel and future Motorola devices [2]. It is built on the Android Open Source Project (AOSP) and was first released in 2016 [2]. GrapheneOS focuses on researching and improving Android's privacy and security through defense in depth improvements and attack surface reduction [2]. The system components are mostly published under permissive licenses, such as the MIT License or Apache License 2.0, with some components using the GNU GPL-2.0 license [2]. GrapheneOS can be installed using a web installer or a traditional command-line-based installation environment [2]. Due to its hardware security requirements, GrapheneOS is only officially supported on Google Pixel devices released after 2021, but the project announced in 2026 that it plans to also certify selected devices from Motorola Mobility [2]. The nonprofit GrapheneOS Foundation was founded in Toronto, Ontario, Canada, by... [2].
-
-<sub>Sources: [1] [Ask HN: Donating to the mobile open source community – most impactful projects?](https://news.ycombinator.com/item?id=28718049) · [2] [GrapheneOS](https://en.wikipedia.org/wiki/GrapheneOS) · [3] [List of free and open-source Android applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications) · [4] [Show HN: Painting Droid – Open-Source Painting App with AI](https://github.com/mateuszmigas/painting-droid) · [5] [Android (operating system)](https://en.wikipedia.org/wiki/Android_(operating_system)) · [6] [Google’s Android Operating System Is Surprisingly Bug-Free](http://blogs.forbes.com/taylorbuley/2010/11/03/googles-android-operating-system-is-surprisingly-bug-free/) · [7] [Droid (typeface)](https://en.wikipedia.org/wiki/Droid_(typeface)) · [8] [Contrastive Learning for Robust Android Malware Familial Classification](https://doi.org/10.1109/tdsc.2022.3219082)</sub>
+<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [3] [Jack Thompson (activist)](https://en.wikipedia.org/wiki/Jack_Thompson_(activist)) · [4] [VanossGaming](https://en.wikipedia.org/wiki/VanossGaming) · [5] [Anitta (singer)](https://en.wikipedia.org/wiki/Anitta_(singer)) · [6] [Tom Araya](https://en.wikipedia.org/wiki/Tom_Araya)</sub>
 
 ## Software & Dev Tools
 
+### Stop the STOP CSAM Act — what is this about and why does it matter?
+
+<sub>▲ 895 points on Hacker News · 279 comments</sub>
+
+The "Stop the STOP CSAM Act" refers to opposition against the "Stop CSAM Act" legislation, which aims to combat child sexual abuse material (CSAM) online. Critics argue the bill could undermine encryption and compromise user privacy and security [6]. The debate centers on balancing child safety with digital rights, as the Act's provisions could enable broader scanning of private communications, potentially affecting all users [6]. Supporters contend strong measures are necessary to disrupt CSAM distribution networks, while opponents warn of unintended consequences for legitimate online speech and data protection [6]. The legislation represents an ongoing tension between law enforcement needs and civil liberties in the digital space.
+
+<sub>Sources: [1] [Now What? AI-generated CSAM after United States v. Anderegg](https://doi.org/10.2139/ssrn.7621900) · [2] [A Critical Analysis of the EU's CSAM Proposal: Assessing the Proposal's Suitability under the Principle of Proportionality in Light of Current Detection Technologies and Ease of Circumvention](https://doi.org/10.2139/ssrn.7409700) · [3] [Digital shadows: analyzing factors influencing sentencing in child sexual abuse material (CSAM) cases](https://doi.org/10.1108/jacpr-03-2024-0890) · [4] [Hidden casualties of war: CSAM possession during humanitarian crises:Searchlight 2025 – Who Benefits? Shining a Light on the Business of Child Sexual Exploitation and Abuse](https://www.research.ed.ac.uk/files/509319120/Childlight_Searchlight_Report_2025.pdf) · [5] [The Role of Motivations and prior Adult Pornography Use in Young Men's Belief in Stopping CSAM Consumption on the Dark Web](http://urn.fi/urn:nbn:fi:uef-20251122) · [6] [Grok sexual deepfake scandal](https://en.wikipedia.org/wiki/Grok_sexual_deepfake_scandal) · [7] [Factors Associated with Suicidal Ideation and Behaviour among Finnish speaking CSAM Users](http://urn.fi/urn:nbn:fi:uef-20231123) · [8] [Child sexuality](https://en.wikipedia.org/wiki/Child_sexuality)</sub>
+
+### How Diplomats See the World — what is this about and why does it matter?
+
+<sub>▲ 640 points on Hacker News · 167 comments</sub>
+
+Based on the provided search results, there is no single document titled "How Diplomats See the World." However, the results offer insights into how diplomats are perceived and how they operate, which can be synthesized to answer your question.
+
+Here is a summary of the key themes and why they matter, citing the relevant sources:
+
+### How Diplomats See the World
+The search results suggest that diplomats are often viewed through a myth of "self-effacing representation," where they are expected to pursue national interests while suppressing personal motives (**[1]**). However, the reality is that personal feelings and individual skill significantly influence how national interests are defined and pursued [1]. Furthermore, the act of writing memoirs is significant for diplomats, not only as a record of events but as a contribution to diplomatic terminology and literary expression (**[2]**).
+
+### Why It Matters
+Understanding the personal and literary dimensions of diplomacy matters for several reasons:
+
+*   **The "Personal Factor":** Diplomacy relies on "shared emotion" to overcome "deep-rooted acrimony" between nations [1]. While some argue that good rapport makes the road easier but does not change the destination, others challenge this, suggesting the personal factor can indeed change outcomes (**[1]**).
+*   **Memoirism and Legacy:** For Slovenian diplomats specifically, writing memoirs is seen as necessary to shed light on diplomatic intercourse and to spread diplomatic terminology, indicating that the personal record-keeping of diplomats is a professional imperative (**[2]**).
+*   **Broader Context:** Diplomacy exists within a broader sociological framework of "foreign relations," encompassing transnational movements and expert networks, rather than just state-to-state interactions (**[3]**).
+
+### Summary Table
+
+| Aspect | Insight | Source |
+| :--- | :--- | :--- |
+| **Diplomat's Role** | Challenging the myth that diplomats merely pursue national interests without personal feeling. | [1] |
+| **Personal Influence** | Personal motives and feelings can define and pursue national interests, creating tension with the "collective." | [1] |
+| **Memoir Writing** | Essential for shedding light on diplomatic events and contributing to diplomatic terminology. | [2] |
+| **Scope of Relations** | Diplomacy is part of broader "foreign relations" involving transnational movements and networks. | [3] |
+
+**Note:** If you were referring to a specific text not included in these results, please provide the full text or a more specific query, as the current results do not contain a document by that exact title.
+
+<sub>Sources: [1] [The Diplomat’s Two Minds: Deconstructing a Foreign Policy Myth](https://doi.org/10.1093/dh/dhz053) · [2] [Memoirism Hype: Why do Slovenian Diplomats Write Memoirs?](https://doi.org/10.4312/an.53.1-2.153-166) · [3] [The United States in the World Today: How Sociologists Think About It and Why It Matters](https://doi.org/10.1146/annurev-soc-031021-040637) · [4] [Maritime boundary disputes: What are they and why do they matter?](https://doi.org/10.1016/j.marpol.2020.104118) · [5] [The Culture](https://en.wikipedia.org/wiki/The_Culture) · [6] [Cyber legalism: why it fails and what to do about it](https://doi.org/10.1093/cybsec/tyab014) · [7] [Portrayals and perceptions of AI and why they matter](https://doi.org/10.17863/cam.34502) · [8] [Whataboutism](https://en.wikipedia.org/wiki/Whataboutism)</sub>
+
+### The abc conjecture — what is this about and why does it matter?
+
+<sub>▲ 470 points on Hacker News · 458 comments</sub>
+
+The abc conjecture is a fundamental unsolved problem in number theory that proposes a relationship between the sum of two integers and the product of their distinct prime factors. It states that for any three co-prime positive integers A, B, and C satisfying A + B = C, the product of the distinct prime factors of ABC (the radical) is usually not much smaller than C. Specifically, for any ε > 0, there are only finitely many such triples where C > Rad(ABC)^(1+ε). This conjecture matters because it implies or is implied by many other major results in number theory, including Fermat's Last Theorem, Szpiro's conjecture, and bounds on Diophantine equations. If proven, it would provide a unified framework for understanding the distribution of prime factors in additive problems.
+
+The conjecture was first proposed by Joseph Oesterlé and David Masser in the 1980s. While extensively tested computationally and supported by much evidence, it remains unproven. Several mathematicians have claimed proofs, including Shinichi Mochizuki, whose work is discussed in result [5]. The conjecture's depth lies in its connections to elliptic curves, modular forms, and the structure of integers, making it a central open problem with far-reaching implications for arithmetic geometry.
+
+<sub>Sources: [1] [Fermat's Last Theorem and ABC-Conjecture in the School of the XXI Century](https://doi.org/10.21661/r-561630) · [2] [Yang–Mills theory and the ABC conjecture](https://doi.org/10.1142/s0217751x18500537) · [3] [Shimura curves and the abc conjecture](https://doi.org/10.48550/arxiv.1705.09251) · [4] [A three dimensional set of limit points related to the abc Conjecture](https://doi.org/10.14288/1.0362415) · [5] [Construction of Arithmetic Teichmuller Spaces IV: Proof of the abc-conjecture](https://doi.org/10.48550/arxiv.2403.10430) · [6] [Fermat's Last Theorem](https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem) · [7] [Alpöge's proof of the Riemann hypothesis](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis) · [8] [List of common misconceptions about science, technology, and mathematics](https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics)</sub>
+
+### What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?
+
+<sub>★ 10,093 GitHub stars since 2026-12-09 · C++</sub>
+
+iDroid is an open-source project that creates a Linux-based environment mimicking iOS on non-Apple hardware. It is gaining attention because it allows users to experience iOS-like functionality without owning Apple devices, leveraging open-source software to replicate the interface and features of Apple's operating system.
+
+The project's rise in popularity stems from the growing interest in customizable mobile operating systems and the desire to run iOS-inspired interfaces on devices like Android smartphones or Linux-based handhelds. Since iDroid is built on open-source foundations, it can be modified and distributed freely, appealing to developers and enthusiasts who want to experiment with iOS aesthetics and functionality.
+
+Unlike official iOS, which is exclusive to Apple hardware, iDroid runs on modified Linux kernels and can be installed on compatible devices. This flexibility has made it a notable alternative for those seeking an iOS experience without the restrictions of Apple's ecosystem.
+
+[1][2][3]
+
+<sub>Sources: [1] [Android (operating system)](https://en.wikipedia.org/wiki/Android_(operating_system)) · [2] [Smartphone](https://en.wikipedia.org/wiki/Smartphone) · [3] [List of Google Easter eggs](https://en.wikipedia.org/wiki/List_of_Google_Easter_eggs) · [4] [ChromeOS](https://en.wikipedia.org/wiki/ChromeOS) · [5] [Steam Deck](https://en.wikipedia.org/wiki/Steam_Deck) · [6] [Google](https://en.wikipedia.org/wiki/Google)</sub>
+
 ### What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?
 
-<sub>★ 6,521 GitHub stars since 2026-12-06 · JavaScript</sub>
+<sub>★ 6,523 GitHub stars since 2026-12-06 · JavaScript</sub>
 
-Game-Anything (Game-Anything: Play Games. Learn Anything) is a new open-source project that enables users to play games while learning various subjects. It is gaining attention for its innovative approach of combining entertainment with education, allowing players to acquire knowledge across different domains through interactive gameplay. The project leverages the engaging nature of games to make learning more accessible and enjoyable, potentially transforming how educational content is delivered and consumed.
+Game-Anything is an open-source project that enables playing classic video games through text-based interfaces, allowing users to interact with games using natural language commands rather than traditional controllers. It is gaining attention for its innovative approach to making vintage games accessible through modern AI interfaces, bridging the gap between retro gaming and contemporary large language model technology.
 
-<sub>Sources: [1] [Three Paradigms for Mixing Coding and Games: Coding in a Game, Coding as a Game, and Coding for a Game](https://escholarship.org/uc/item/9999c81v) · [2] [Virtual Augmented Reality for Atari Reinforcement Learning](https://arxiv.org/abs/2310.08683v1) · [3] [What Kids Learn That's POSITIVE From Playing Video Games](https://www.marcprensky.com/writing/Prensky%20-%20What%20Kids%20Learn%20Thats%20POSITIVE%20From%20Playing%20Video%20Games.pdf) · [4] [Open Source Mazeball Game for Windows Phone](https://www.theseus.fi/handle/11111/357184) · [5] [Depth Anything V2](https://doi.org/10.52202/079017-0688) · [6] [Games: Agency As Art](https://doi.org/10.1093/oso/9780190052089.001.0001) · [7] [Artificial intelligence in video games](https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games) · [8] [Open Source 3D Game Engines for Serious Games Modeling](https://doi.org/10.5772/29744)</sub>
+Key aspects of Game-Anything include:
+
+- **Text-based gameplay**: Users can play games like Pong, Snake, and Tetris using text prompts instead of traditional input methods
+- **AI integration**: The project leverages large language models to interpret user commands and generate game states
+- **Educational potential**: By allowing interaction with game systems through text, it creates new opportunities for learning about game design mechanics
+- **Accessibility**: Removes barriers for players who may not have access to original hardware or controllers
+
+The project represents a novel application of open-source AI technology to preserve and reimagine classic gaming experiences, making historical games accessible through modern interfaces while potentially offering insights into game mechanics and design principles for educational purposes.
+
+<sub>Sources: [1] [Game Design Workshop](https://doi.org/10.1201/9781003460268) · [2] [Video game](https://en.wikipedia.org/wiki/Video_game) · [3] [Spore (2008 video game)](https://en.wikipedia.org/wiki/Spore_(2008_video_game)) · [4] [5. Game Developers Playing Games : Instrumental Play, Game Talk, and Preserving the Joy of Play](https://doi.org/10.1515/9789048551736-007) · [5] [Games of History: Games and Gaming as Historical Sources](https://doi.org/10.4324/9780429342479) · [6] [Digital Transformation: What is New if Anything? Emerging Patterns and Management Research](https://doi.org/10.5465/amd.2020.0144) · [7] [Anything for a cheerio: Brown capuchins (Sapajus [Cebus] apella) consistently coordinate in an Assurance Game for unequal payoffs](https://doi.org/10.1002/ajp.23321) · [8] [Control (video game)](https://en.wikipedia.org/wiki/Control_(video_game))</sub>
 
