@@ -31,7 +31,12 @@ MAX_PASSAGES = 2           # per source, as stored with the answer
 PASSAGE_CHARS = 900
 BACKED, PARTIAL = 0.55, 0.33
 BETTER_MARGIN = 0.2
-W_RERANK = 0.6             # combined = 0.6 * rerank probability + 0.4 * word overlap
+# Rerank 8B logits for "sentence vs the passage it came from" sit around -3..-1 on the live site (2026-12-12), and a
+# wrongly cited passage only ~1 logit lower, so the logit is used twice: shifted to a 0-1 strength, and relative to the
+# best passage Prajna has for that sentence (is the cited source the best match, or is another one far better?).
+W_ABS, W_REL = 0.35, 0.25  # combined = 0.35 * strength + 0.25 * relative rank + 0.4 * word overlap
+ABS_SHIFT = 2.5            # logit -2.5 -> strength 0.5
+REL_SLOPE, REL_BIAS = 2.0, 2.0   # best passage -> 0.88, 1 logit below the best -> 0.5, 2 below -> 0.12
 
 _SENT = re.compile(r"(?<=[.!?।。！？])\s+(?!\[\d)|\n+")
 _PSG_SENT = re.compile(r"(?<=[.!?।。！？])\s+")
@@ -120,23 +125,27 @@ def verdict(score: float, missing: list[str]) -> str:
     return "weak"
 
 
-def score_source(claim: str, passages: list[str], logits: list[float] | None) -> dict:
-    """How well one source's passages back one claim. logits: rerank logits for those passages (or None)."""
+def score_source(claim: str, passages: list[str], logits: list[float] | None, best_all: float | None = None) -> dict:
+    """How well one source's passages back one claim. logits: rerank logits for those passages (or None);
+    best_all: the highest logit any stored passage got for this claim (defaults to the best of these)."""
     lex, quote, best_i = 0.0, "", 0
     for i, p in enumerate(passages):
         o, q = overlap(claim, p)
         if o > lex or not quote:
             lex, quote, best_i = o, q, i
     p_rr = None
-    if logits:
-        probs = [sigmoid(x) for x in logits]
-        p_rr = max(probs)
-        j = probs.index(p_rr)
+    good = [x for x in (logits or []) if x is not None and x == x and x != float("-inf")]
+    if good:
+        top = max(good)
+        j = logits.index(top)
+        p_rr = sigmoid(top + ABS_SHIFT)
+        ref = top if best_all is None else max(best_all, top)
+        rel = sigmoid(REL_SLOPE * (top - ref) + REL_BIAS)
         if j != best_i:                     # the reranker preferred another passage: quote from that one
             o, q = overlap(claim, passages[j])
-            if p_rr > 0.5 and o >= 0.5 * lex:
+            if o >= 0.5 * lex:
                 quote = q
-        score = W_RERANK * p_rr + (1 - W_RERANK) * lex
+        score = W_ABS * p_rr + W_REL * rel + (1 - W_ABS - W_REL) * lex
     else:
         score = lex
     miss = missing_numbers(claim, passages)
@@ -152,7 +161,9 @@ def assess(sentences: list[dict], passages: dict[int, list[str]], logits: list[d
     items = []
     for i, s in enumerate(sentences):
         lg = logits[i] if logits else None
-        scored = {n: score_source(s["text"], ps, (lg or {}).get(n) if lg is not None else None)
+        flat = [x for v in (lg or {}).values() for x in v if x is not None and x == x and x != float("-inf")]
+        best_all = max(flat) if flat else None
+        scored = {n: score_source(s["text"], ps, (lg or {}).get(n) if lg is not None else None, best_all)
                   for n, ps in passages.items()}
         cites = []
         for n in s["cites"]:

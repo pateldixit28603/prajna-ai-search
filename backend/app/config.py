@@ -77,7 +77,7 @@ class Settings:
     # Vision judges that look at each take (match to the idea + visible defects) when NV-CLIP isn't offered
     image_judge_models: list[str] = field(default_factory=lambda: [m.strip() for m in os.getenv(
         "IMAGE_JUDGE_MODELS", "nvidia/nemotron-3.5-super-vl-120b-a12b,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,"
-        "google/gemma-3-12b-it,nvidia/cosmos-reason2-8b,google/gemma-3-4b-it").split(",") if m.strip()])
+        "google/gemma-3-12b-it").split(",") if m.strip()])
 
     # Google Gemini image models (tried first when GEMINI_API_KEY is set; NVIDIA FLUX is the backup)
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY", ""))

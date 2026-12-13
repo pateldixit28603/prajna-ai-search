@@ -127,3 +127,19 @@ def test_citecheck_api(tmp_path):
         assert c.post("/api/citecheck", json={"turn_id": turn_id, "thread_id": tid}).json()["cached"]
         assert c.post("/api/citecheck", json={"turn_id": turn_id, "thread_id": "other"}).status_code == 404
         assert c.post("/api/citecheck", json={"turn_id": 999, "thread_id": tid}).status_code == 404
+
+
+def test_calibrated_on_live_rerank_logits():
+    """Logits as Rerank 8B gave them in the 2026-12-12 daily check: the right passage -1.15, a wrong one -2.3."""
+    passages = {1: ["Nvidia Corporation is an American technology company. It was founded on April 5, 1993, by Jensen Huang, "
+                    "Chris Malachowsky, and Curtis Priem, who wanted to build graphics chips."],
+                2: ["Santa Clara is a city in Santa Clara County, California. It is home to the headquarters of Nvidia, "
+                    "Intel and other technology companies."]}
+    sents = answer_sentences("Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem [1]. "
+                             "Nvidia is headquartered in Santa Clara, California [1].")
+    items = assess(sents, passages, [{1: [-1.15], 2: [-4.0]}, {1: [-2.3], 2: [-0.6]}])
+    assert items[0]["verdict"] == "backed"
+    assert items[1]["verdict"] == "weak" and items[1]["better"]["n"] == 2
+    # a typical live sentence: cited passage is the best match but the logit is low (-2.6), half the words shared
+    mid = score_source("The company was started to build chips for gaming", ["Nvidia was founded to make graphics chips for PC games."], [-2.6])
+    assert mid["verdict"] in ("backed", "partial")

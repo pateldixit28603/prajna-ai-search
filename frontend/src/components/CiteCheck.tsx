@@ -224,8 +224,8 @@ export default function CiteCheck({ turn, threadId }: { turn: Turn; threadId: st
         {only && !flagged.length && <p className="text-sm text-muted">Nothing to look at: every sentence is backed by the source it cites.</p>}
       </div>
       <p className="mt-4 text-[11px] text-muted">
-        Support score = 60% NVIDIA Rerank 8B relevance of the cited passage to the sentence + 40% shared words; a number in the
-        sentence that is missing from the source caps it at "partly backed". Prajna checks only the passages it retrieved; a source may say more elsewhere.
+        Support score = 60% NVIDIA Rerank 8B (how strongly the cited passage matches the sentence, and whether it is the best
+        match among the passages Prajna has) + 40% shared words; a number in the sentence that is missing from the source caps it at "partly backed". Prajna checks only the passages it retrieved; a source may say more elsewhere.
       </p>
     </div>
   );

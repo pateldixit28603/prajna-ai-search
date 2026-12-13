@@ -83,6 +83,7 @@ async def main() -> None:
     import time as _t
     from app.imagegen import ImageGenerator, build_body, parse_image
     ig = ImageGenerator(settings)
+    probe_image = ""                 # the FLUX picture below doubles as the test image for the take ranker
     for model in settings.image_models:
         t0 = _t.perf_counter()
         try:
@@ -99,6 +100,9 @@ async def main() -> None:
                 data = r.json()
                 b64, finish = parse_image(data)
                 ok = bool(b64)
+                if ok:
+                    from app.imagegen import mime_of
+                    probe_image = f"data:{mime_of(b64)};base64,{b64}"
                 info += f", keys={sorted(data)[:5]}, finish={finish}, {len(b64) // 1365} KB"
             else:
                 info += f": {r.text[:160]}"
@@ -131,10 +135,12 @@ async def main() -> None:
         blue = "data:image/png;base64," + _b64.b64encode(bytes.fromhex(
             "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
             "1f15c4890000000d49444154789c636060f8ff1f0003030200ef9a8a5b0000000049454e44ae426082")).decode()
-        scores = await ig.clip_scores("a small blue square", [blue, blue])
+        # NVIDIA's media screening rejects a 1-pixel picture ("media could not be screened"), so a real FLUX image is used
+        pic, idea = (probe_image, "a small green circuit board, studio photo") if probe_image else (blue, "a small blue square")
+        scores = await ig.clip_scores(idea, [pic, pic])
         if scores and scores[0] is not None:
             return f"{settings.clip_model} score={scores[0]}"
-        judged = await ig.judge_scores("a small blue square", [blue, blue])
+        judged = await ig.judge_scores(idea, [pic, pic])
         if not judged:
             per = "; ".join(f"{m.split('/')[-1]}: {e[:90]}" for m, e in ig.judge_errors.items())
             raise RuntimeError(f"no ranker answered. NV-CLIP: {ig.clip_error.split(';')[0][:80]} | judges: {per}")
