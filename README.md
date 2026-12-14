@@ -160,7 +160,7 @@ The GPU stack runs three NIM containers (`llama-3.1-8b-instruct`, `llama-3.2-nv-
 
 Hosted models get retired over time. The daily job runs `python -m scripts.nim_check`, which probes every configured endpoint, discovers the live catalog and records what works in [`nim_status.json`](backend/eval/results/nim_status.json). Retired endpoints are skipped automatically by a circuit breaker, so a retired model never breaks search.
 
-You can swap in a bigger answer model by setting `LLM_MODEL`, for example `nvidia/nemotron-3-ultra-550b-a55b`. Any chat model listed at build.nvidia.com works. If the answer model fails before writing anything (a timeout or an outage), Prajna retries once with `LLM_BACKUP_MODEL` (default: Nemotron 3.5 Bolt), and only then falls back to an extractive answer.
+You can swap in a bigger answer model by setting `LLM_MODEL`, for example `nvidia/nemotron-3-ultra-550b-a55b`. Any chat model listed at build.nvidia.com works. If the answer model fails before writing anything (a timeout or an outage), Prajna retries once with `LLM_BACKUP_MODEL` (default: Nemotron 3.5 Bolt), and only then falls back to an extractive answer. When NVIDIA reports a hosted model as unavailable (for example *DEGRADED function cannot be invoked*, or retired), Prajna skips it for 10 minutes (`LLM_DOWN_SECONDS`) and the other Nemotron model stands in for every task it did; `LLM_SPARE_MODELS` (default: Nemotron 3 Ultra) is the last resort if both are down. `/api/health` shows which models are down under `model_status`.
 
 ## API
 

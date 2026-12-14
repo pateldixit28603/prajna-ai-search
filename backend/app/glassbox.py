@@ -21,6 +21,7 @@ MODEL_NAMES = {
     "nvidia/nemotron-3.5-embed-1b": "Nemotron 3.5 Embed 1B",
     "nvidia/nemotron-3.5-embed-8b": "Nemotron 3.5 Embed 8B",
     "nvidia/nemotron-3.5-rerank-8b": "Nemotron 3.5 Rerank 8B",
+    "nvidia/nemotron-3-ultra-550b-a55b": "Nemotron 3 Ultra",
 }
 
 _CITE = re.compile(r"\[(\d{1,2})\]")
@@ -70,6 +71,10 @@ def build_trace(res, answer: str = "", *, ttft: float | None = None, total: floa
     answer_ms = sum(x.get("ms") or 0 for x in ans.get("tried", [])) or None
     first_try = (ans.get("tried") or [{}])[0]
     answer_note = ans.get("note", "")
+    stood = next((x for x in ans.get("tried", []) if x.get("ok") and x.get("stood_in_for")), None)
+    if stood and not answer_note:
+        answer_note = (f"{model_name(stood['stood_in_for'])} is unavailable at NVIDIA right now, "
+                       f"so {model_name(stood['model'])} stood in")
     if ans.get("status") == "backup":
         answer_note = (f"{model_name(first_try.get('model'))} failed ({first_try.get('error') or 'error'}), "
                        f"so the backup model wrote the answer")

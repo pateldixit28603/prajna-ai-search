@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import logging
+import re
+import time
 from typing import AsyncIterator, Sequence
 
 import httpx
@@ -21,12 +23,80 @@ class NvidiaError(RuntimeError):
     pass
 
 
+class ModelUnavailable(NvidiaError):
+    """NVIDIA says this hosted model can't be used right now (DEGRADED, retired, function not found)."""
+
+
+# NVIDIA answers 400 "Function id '...': DEGRADED function cannot be invoked" while a hosted model is being
+# repaired, and 404/410 once it is retired. Those are about the model, not the request, so another model can
+# take over. A plain 400 (bad parameter) or 429 (rate limit) is NOT treated as "model down".
+_DOWN_TEXT = re.compile(r"DEGRADED|cannot be invoked|function[^\n]{0,80}not found|not found for account|"
+                        r"model[^\n]{0,40}(?:not found|does not exist|deprecated|retired|unavailable)|end of life", re.I)
+
+
+def unavailable(status: int, body: str) -> bool:
+    if status in (404, 410):
+        return True
+    return status in (400, 422, 500, 502, 503) and bool(_DOWN_TEXT.search(body or ""))
+
+
 class NvidiaClient:
     def __init__(self, settings: Settings, client: httpx.AsyncClient | None = None):
         self.s = settings
         self._client = client or httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
         # circuit breaker: a retired/missing endpoint (404/410) is skipped for the rest of the process
         self.dead: set[str] = set()
+        # chat models NVIDIA reported unavailable -> (monotonic time they may be tried again, reason)
+        self.down: dict[str, tuple[float, str]] = {}
+        # how often each model stood in for another: "bolt -> lightning" -> count (for /api/health)
+        self.stand_ins: dict[str, int] = {}
+
+    # ------------------------------------------------------------ stand-ins
+    def chain(self) -> list[str]:
+        """Every chat model Prajna may use for text, in order of preference."""
+        s = self.s
+        spares = getattr(s, "llm_spare_models", []) or []
+        return [m for m in dict.fromkeys([s.llm_model, s.llm_fast_model, s.llm_backup_model, *spares]) if m]
+
+    def is_down(self, model: str) -> bool:
+        until = self.down.get(model)
+        if until and until[0] <= time.monotonic():
+            self.down.pop(model, None)          # cool-down over: give it another try
+            return False
+        return bool(until)
+
+    def mark_down(self, model: str, reason: str) -> None:
+        secs = float(getattr(self.s, "llm_down_seconds", 600) or 600)
+        self.down[model] = (time.monotonic() + secs, reason[:160])
+        log.warning("model %s unavailable for %.0fs: %s", model, secs, reason[:160])
+
+    def stand_in(self, model: str) -> str | None:
+        """The model that answers in place of `model` while it is down (None if it isn't in the chain).
+        The main and fast models stand in for each other first; spares come last."""
+        chain = self.chain()
+        if model not in chain:
+            return None
+        pref = [m for m in chain if m != model]
+        if model == self.s.llm_fast_model or model == self.s.llm_backup_model:
+            pref.sort(key=lambda m: 0 if m == self.s.llm_model else 1)
+        return next((m for m in pref if not self.is_down(m)), None)
+
+    def serving(self, model: str | None = None) -> str:
+        """Which model actually answers a request for `model` right now."""
+        model = model or self.s.llm_model
+        if self.is_down(model):
+            return self.stand_in(model) or model
+        return model
+
+    def status(self) -> dict:
+        now = time.monotonic()
+        down = {m: {"retry_in_s": max(0, round(t - now)), "reason": why, "stand_in": self.stand_in(m)}
+                for m, (t, why) in list(self.down.items()) if t > now}
+        return {"down": down, "stand_ins": dict(self.stand_ins)}
+
+    def _note_stand_in(self, asked: str, used: str) -> None:
+        key = f"{asked} -> {used}"
+        self.stand_ins[key] = self.stand_ins.get(key, 0) + 1
 
     # ------------------------------------------------------------------ utils
     def _headers(self) -> dict[str, str]:
@@ -44,10 +114,37 @@ class NvidiaClient:
 
     # ------------------------------------------------------------------- chat
     async def chat(self, messages: list[dict], *, model: str | None = None,
-                   temperature: float = 0.2, max_tokens: int = 512) -> str:
-        """Non-streaming completion (used for query rewriting / follow-ups)."""
+                   temperature: float = 0.2, max_tokens: int = 512, fallback: bool = True) -> str:
+        """Non-streaming completion. If NVIDIA reports the model unavailable (DEGRADED/retired), another
+        model from the chain answers instead (fallback=False: raise, e.g. for the daily health check)."""
+        asked = model or self.s.llm_model
+        tried: set[str] = set()
+        current = self._pick(asked, fallback)
+        while True:
+            tried.add(current)
+            try:
+                out = await self._chat_once(messages, current, temperature, max_tokens)
+            except ModelUnavailable as e:
+                if not fallback or current not in self.chain():
+                    raise
+                self.mark_down(current, str(e))
+                nxt = self.stand_in(asked)
+                if not nxt or nxt in tried:
+                    raise
+                current = nxt
+                continue
+            if current != asked:
+                self._note_stand_in(asked, current)
+            return out
+
+    def _pick(self, asked: str, fallback: bool) -> str:
+        if fallback and self.is_down(asked):
+            return self.stand_in(asked) or asked
+        return asked
+
+    async def _chat_once(self, messages: list[dict], model: str, temperature: float, max_tokens: int) -> str:
         payload = {
-            "model": model or self.s.llm_model,
+            "model": model,
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
@@ -56,15 +153,39 @@ class NvidiaClient:
         }
         r = await self._client.post(f"{self.s.llm_base_url}/chat/completions", headers=self._headers(), json=payload)
         if r.status_code >= 400:
-            raise NvidiaError(f"LLM HTTP {r.status_code}: {r.text[:300]}")
+            err = ModelUnavailable if unavailable(r.status_code, r.text) else NvidiaError
+            raise err(f"LLM HTTP {r.status_code}: {r.text[:300]}")
         data = r.json()
         return strip_reasoning(data["choices"][0]["message"].get("content") or "")
 
     async def chat_stream(self, messages: list[dict], *, model: str | None = None,
                           temperature: float = 0.2, max_tokens: int = 1400) -> AsyncIterator[str]:
-        """Streams answer tokens via Server-Sent Events from the NIM endpoint."""
+        """Streams answer tokens via Server-Sent Events from the NIM endpoint. A model NVIDIA reports as
+        unavailable is replaced before the first token (never mid-answer)."""
+        asked = model or self.s.llm_model
+        tried: set[str] = set()
+        current = self._pick(asked, True)
+        while True:
+            tried.add(current)
+            try:
+                async for piece in self._stream_once(messages, current, temperature, max_tokens):
+                    yield piece
+                if current != asked:
+                    self._note_stand_in(asked, current)
+                return
+            except ModelUnavailable as e:
+                if current not in self.chain():
+                    raise
+                self.mark_down(current, str(e))
+                nxt = self.stand_in(asked)
+                if not nxt or nxt in tried:
+                    raise
+                current = nxt
+
+    async def _stream_once(self, messages: list[dict], model: str, temperature: float,
+                           max_tokens: int) -> AsyncIterator[str]:
         payload = {
-            "model": model or self.s.llm_model,
+            "model": model,
             "messages": messages,
             "temperature": temperature,
             "top_p": 0.9,
@@ -78,7 +199,8 @@ class NvidiaClient:
                                        headers=headers, json=payload) as r:
             if r.status_code >= 400:
                 body = (await r.aread()).decode(errors="ignore")
-                raise NvidiaError(f"LLM HTTP {r.status_code}: {body[:300]}")
+                err = ModelUnavailable if unavailable(r.status_code, body) else NvidiaError
+                raise err(f"LLM HTTP {r.status_code}: {body[:300]}")
             async for line in r.aiter_lines():
                 if not line.startswith("data:"):
                     continue

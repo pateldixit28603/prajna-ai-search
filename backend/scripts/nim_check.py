@@ -40,8 +40,8 @@ async def main() -> None:
     nv = NvidiaClient(settings)
     msg = [{"role": "user", "content": "Reply with the single word: ready"}]
     results = [
-        await probe(f"chat:{settings.llm_model}", nv.chat(msg, max_tokens=400)),
-        await probe(f"chat:{settings.llm_fast_model}", nv.chat(msg, model=settings.llm_fast_model, max_tokens=400)),
+        await probe(f"chat:{settings.llm_model}", nv.chat(msg, fallback=False, max_tokens=400)),
+        await probe(f"chat:{settings.llm_fast_model}", nv.chat(msg, fallback=False, model=settings.llm_fast_model, max_tokens=400)),
         await probe(f"embed:{settings.embed_model}", nv.embed(["hello world"], input_type="query")),
         await probe(f"rerank:{settings.rerank_model}", nv.rerank("gpu", ["CUDA runs on GPUs", "bananas"])),
     ]
@@ -56,7 +56,7 @@ async def main() -> None:
         cands = [m for m in catalog if "nemotron" in m and not any(x in m for x in
                  ("embed", "rerank", "guard", "safety", "parse", "reward", "vl", "omni", "retriever", "ocr"))]
         for m in (cands[-6:] + [m for m in FALLBACK_CHAT if m in catalog])[:10]:
-            results.append(await probe(f"chat:{m}", nv.chat(msg, model=m, max_tokens=400)))
+            results.append(await probe(f"chat:{m}", nv.chat(msg, fallback=False, model=m, max_tokens=400)))
     if not results[2]["ok"]:
         for m in [m for m in catalog if "embed" in m][:6]:
             async def emb(model=m):

@@ -82,6 +82,21 @@ class SearchResult:
     trace: dict = field(default_factory=dict)
 
 
+def served_by(nv, model: str) -> str:
+    """The model that really answers a request for `model` (a stand-in while NVIDIA reports it down)."""
+    fn = getattr(nv, "serving", None)
+    try:
+        return fn(model) if callable(fn) else model
+    except Exception:
+        return model
+
+
+def stand_in_note(asked: str, used: str) -> str:
+    from .glassbox import model_name
+    return (f"{model_name(asked)} is unavailable at NVIDIA right now, so {model_name(used)} stood in"
+            if used != asked else "")
+
+
 def _json_from(text: str) -> dict:
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
@@ -114,8 +129,10 @@ class AnswerEngine:
                 [{"role": "system", "content": REWRITE_SYSTEM}, {"role": "user", "content": msg}],
                 model=self.s.llm_fast_model, temperature=0.0, max_tokens=120), timeout=8)
             qs = [q.strip() for q in _json_from(raw).get("queries", []) if isinstance(q, str) and q.strip()]
-            tr["plan"] = {"status": "ok" if qs else "fallback", "model": self.s.llm_fast_model,
-                          "note": "" if qs else "model reply had no queries; searched the question as typed"}
+            used = served_by(self.nv, self.s.llm_fast_model)
+            tr["plan"] = {"status": "ok" if qs else "fallback", "model": used,
+                          "note": stand_in_note(self.s.llm_fast_model, used) if qs
+                          else "model reply had no queries; searched the question as typed"}
             return qs[:3] or [question]
         except Exception as e:
             log.warning("query rewrite failed: %s", e)
@@ -341,7 +358,10 @@ class AnswerEngine:
         # primary answer model, then (only if it failed before writing anything) the backup model
         models = [self.s.llm_model] + [m for m in [self.s.llm_backup_model] if m and m != self.s.llm_model]
         ok = False
+        tried: set[str] = set()
         for i, model in enumerate(models):
+            if i and served_by(self.nv, model) in tried:
+                continue        # the backup is down and its stand-in already failed above
             t0 = time.perf_counter()
             step = {"model": model, "ok": False, "ms": None, "ttft_ms": None, "error": ""}
             at["tried"].append(step)
@@ -360,6 +380,11 @@ class AnswerEngine:
                 self.last_llm_error = f"{model}: {type(e).__name__}: {e}"[:300]
                 step["error"] = type(e).__name__
             step["ms"] = (time.perf_counter() - t0) * 1000
+            used = served_by(self.nv, model)
+            tried.add(used)
+            if used != model:
+                step.update(model=used, stood_in_for=model)
+                model = used
             if ok or got_any:
                 at.update(model=model, status=("ok" if i == 0 else "backup") if ok else "partial")
                 break
@@ -430,7 +455,9 @@ class AnswerEngine:
                  {"role": "user", "content": f"Question: {question}\nAnswer summary: {answer[:800]}"}],
                 model=self.s.llm_fast_model, temperature=0.5, max_tokens=150), timeout=8)
             qs = [q.strip() for q in _json_from(raw).get("questions", []) if isinstance(q, str)]
-            ft.update(status="ok" if qs else "fallback", note="" if qs else "model reply was unusable; built from source titles")
+            used = served_by(self.nv, self.s.llm_fast_model)
+            ft.update(status="ok" if qs else "fallback", model=used,
+                      note=stand_in_note(self.s.llm_fast_model, used) if qs else "model reply was unusable; built from source titles")
             return qs[:3] or heuristic_followups(question, titles)
         except Exception as e:
             ft.update(status="fallback", note=f"{type(e).__name__}; built from source titles")

@@ -50,6 +50,12 @@ class Settings:
     embed_base_url: str = field(default_factory=lambda: os.getenv("EMBED_BASE_URL", "https://integrate.api.nvidia.com/v1"))
     # Used only when the answer model fails before writing anything (timeout, outage, retired endpoint).
     llm_backup_model: str = field(default_factory=lambda: os.getenv("LLM_BACKUP_MODEL", "nvidia/nemotron-3.5-bolt-e4b"))
+    # Last-resort chat models, used only when every model above is unavailable (NVIDIA marks a hosted model
+    # DEGRADED, retires it, ...). Comma-separated; empty to disable.
+    llm_spare_models: list[str] = field(default_factory=lambda: [m.strip() for m in os.getenv(
+        "LLM_SPARE_MODELS", "nvidia/nemotron-3-ultra-550b-a55b").split(",") if m.strip()])
+    # How long a model NVIDIA reported as unavailable is skipped before it is tried again (seconds).
+    llm_down_seconds: float = field(default_factory=lambda: float(os.getenv("LLM_DOWN_SECONDS", "600")))
     # Prajna Build (website builder): model that writes the HTML/CSS/JS. Falls back to llm_model, then the backup.
     code_model: str = field(default_factory=lambda: os.getenv("CODE_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"))
     embed_model: str = field(default_factory=lambda: os.getenv("EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b"))

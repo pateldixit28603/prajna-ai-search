@@ -229,6 +229,15 @@ def sse(event: dict) -> str:
 
 
 # ------------------------------------------------------------------- routes
+def _model_status(request: Request) -> dict:
+    engine = getattr(request.app.state, "engine", None)
+    nv = getattr(engine, "nv", None)
+    try:
+        return nv.status() if nv is not None and hasattr(nv, "status") else {"down": {}, "stand_ins": {}}
+    except Exception:
+        return {"down": {}, "stand_ins": {}}
+
+
 @app.get("/api/health")
 async def health(request: Request):
     local: LocalIndex | None = getattr(request.app.state, "local", None)
@@ -239,6 +248,8 @@ async def health(request: Request):
         "nvidia": settings.nvidia_enabled,
         "models": {"llm": settings.llm_model, "fast": settings.llm_fast_model,
                    "embed": settings.embed_model, "rerank": settings.rerank_model},
+        # chat models NVIDIA currently reports unavailable, and which model is standing in for each
+        "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
         "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
