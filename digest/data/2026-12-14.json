@@ -1,223 +1,33 @@
 {
   "date": "2026-12-14",
-  "mode": "NVIDIA NIM (8/8 answers by the LLM)",
+  "mode": "NVIDIA NIM (9/9 answers by the LLM)",
   "categories_by": "nvidia",
   "items": [
     {
       "kind": "hackernews",
-      "topic": "I found re-used images in Alzheimer's papers",
-      "points": 719,
-      "comments": 318,
-      "link": "https://science.caseyhandmer.com/alzheimers/",
-      "discussion": "https://news.ycombinator.com/item?id=50870018",
-      "question": "I found re-used images in Alzheimer's papers — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "security",
-      "category_by": "nvidia",
-      "signal": "▲ 719 points on Hacker News · 318 comments",
-      "result": {
-        "question": "I found re-used images in Alzheimer's papers — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Alzheimer's research image reuse scandal",
-          "impact of image manipulation on scientific integrity"
-        ],
-        "answer": "Eliezer Masliah, a neuropathologist who directed the National Institute on Aging's neuroscience division from 2016 to 2024, faces scrutiny after an investigation in September 2024 revealed image manipulation across 132 of his research papers [1]. These papers influenced Alzheimer's and Parkinson's disease treatments, pharmaceutical patents, and clinical trials [1]. As of November 2026, 32 retractions have been issued [1].\n\nThis matters because image manipulation undermines the scientific foundation for therapies targeting neurodegenerative diseases. When research data is compromised, it can lead to ineffective or harmful treatments reaching patients, waste research funding, and erode public trust in science. The scale—132 papers affected—represents a significant breach of scientific integrity, particularly in fields where research directly impacts patient care and drug development.\n\nThe controversy highlights broader issues in scientific publishing. Image splicing—altering or relocating parts of images to present data differently—is difficult to detect without specialized forensic methods [3]. While tools exist to identify manipulated images, the field lacks comprehensive datasets and standardized detection protocols for scientific publications [3]. This case has prompted calls for stricter image verification processes and greater transparency in research publishing to protect the integrity of medical research.",
-        "followups": [
-          "How many papers were retracted?",
-          "What specific image manipulations were found?",
-          "How does this affect current clinical trials?"
-        ],
-        "sources": [
-          {
-            "title": "Eliezer Masliah",
-            "url": "https://en.wikipedia.org/wiki/Eliezer_Masliah",
-            "source": "wikipedia",
-            "snippet": "Eliezer Masliah (born 1958 or 1959) is a neuropathologist who was the director of the division of neuroscience at the National Institute on Aging from 2016 to 2024. In September 2024, an investigation exposed image manipulation across 132 of Masliah's research papers, raising con",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-18T12:28:31Z",
-              "wikidata": "Q28324209"
-            },
-            "id": "223a2c11ae65",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "Scientific misconduct",
-            "url": "https://en.wikipedia.org/wiki/Scientific_misconduct",
-            "source": "wikipedia",
-            "snippet": "Scientific misconduct is the violation of ethical and professional standards in research, including fabrication, falsification, plagiarism, and other practices that compromise the integrity of the design, conduct, analysis, reporting, or publication of scientific or research find",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-30T02:30:27Z",
-              "wikidata": "Q428632"
-            },
-            "id": "608a8f603822",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "Exposing Image Splicing Traces in Scientific Publications via Uncertainty-guided Refinement",
-            "url": "https://arxiv.org/abs/2309.16388v2",
-            "source": "arxiv",
-            "snippet": "Recently, a surge in scientific publications suspected of image manipulation has led to numerous retractions, bringing the issue of image integrity into sharp focus. Although research on forensic detectors for image plagiarism and image synthesis exists, the detection of image sp",
-            "published": "2023-09-28",
-            "authors": [
-              "Xun Lin",
-              "Wenzhong Tang",
-              "Haoran Wang",
-              "Yizhong Liu",
-              "Yakun Ju",
-              "Shuai Wang"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "42d15b020779",
-            "domain": "arxiv.org",
-            "n": 3
-          },
-          {
-            "title": "List of scientific misconduct incidents",
-            "url": "https://en.wikipedia.org/wiki/List_of_scientific_misconduct_incidents",
-            "source": "wikipedia",
-            "snippet": "Scientific misconduct is a serious form of violation of the standard codes of scholarly conduct and ethical behavior in the publication of professional scientific research. A Lancet review on Handling of Scientific Misconduct in Scandinavian countries gave examples of policy defi",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-26T10:45:52Z",
-              "wikidata": "Q45742268"
-            },
-            "id": "a4131bedf304",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "Scientific integrity",
-            "url": "https://en.wikipedia.org/wiki/Scientific_integrity",
-            "source": "wikipedia",
-            "snippet": "Research integrity or scientific integrity is an aspect of research ethics that deals with best practice or rules of professional practice of scientists. First introduced in the 19th century by Charles Babbage, the concept of research integrity came to the fore in the late 1970s.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-30T19:03:29Z",
-              "wikidata": "Q55979379"
-            },
-            "id": "bb4075175e3d",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Photograph manipulation",
-            "url": "https://en.wikipedia.org/wiki/Photograph_manipulation",
-            "source": "wikipedia",
-            "snippet": "Photograph manipulation or photograph alteration is the modification of an otherwise genuine photograph. Some photograph manipulations are considered to be skillful artwork, while others are considered to be unethical practices, especially when used to deceive. Motives for manipu",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-13T09:29:25Z",
-              "wikidata": "Q141130"
-            },
-            "id": "bc310990b9bd",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "List of crowdsourcing projects",
-            "url": "https://en.wikipedia.org/wiki/List_of_crowdsourcing_projects",
-            "source": "wikipedia",
-            "snippet": "Below is a list of projects that rely on crowdsourcing. See also open innovation.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-26T12:34:14Z",
-              "wikidata": "Q6614830"
-            },
-            "id": "c3a00d5959be",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Face masks during the COVID-19 pandemic",
-            "url": "https://en.wikipedia.org/wiki/Face_masks_during_the_COVID-19_pandemic",
-            "source": "wikipedia",
-            "snippet": "In response to the COVID-19 pandemic, face masks or coverings, including respirators (such as N95 or FFP2), surgical, and cloth masks, began to be used as public and personal health control measures against the spread of SARS-CoV-2, the virus that causes COVID-19. In community an",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-12T13:59:25Z",
-              "wikidata": "Q90416196"
-            },
-            "id": "ba31950514ee",
-            "domain": "en.wikipedia.org",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "openalex: HTTP 503"
-        ],
-        "timings": {
-          "plan": 0.3326734590000058,
-          "search": 2.189558095999999,
-          "rank": 10.437042433999991,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 12.959314199000005,
-          "total": 15.967306194000003
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.5,
-        "citation_validity": 1.0,
-        "faithfulness": 0.6
-      }
-    },
-    {
-      "kind": "hackernews",
       "topic": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
-      "points": 389,
-      "comments": 126,
+      "points": 438,
+      "comments": 152,
       "link": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
       "discussion": "https://news.ycombinator.com/item?id=50869724",
       "question": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 389 points on Hacker News · 126 comments",
+      "signal": "▲ 438 points on Hacker News · 152 comments",
       "result": {
         "question": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "HDMI HDCP 2.x encryption keys leak",
-          "HDCP 2.x vulnerability 303 monitors",
-          "HDCP encryption bypass significance"
+          "HDCP vulnerability 303 monitors",
+          "HDMI security breach implications"
         ],
-        "answer": "This news refers to a security research breakthrough where an AI agent successfully cracked HDMI's HDCP 2.x encryption by extracting keys from 303 monitors. The significance lies in demonstrating that HDCP, the digital copy protection standard designed to prevent unauthorized copying of audio-visual content, can be compromised through automated means [1]. This matters because HDCP is widely deployed across devices using DisplayPort, DVI, and HDMI connections, and its vulnerability undermines the content protection business model that requires manufacturers to obtain licenses from Intel's Digital Content Protection LLC [1].\n\nThe implications are substantial for the digital rights management ecosystem [2]. HDCP's requirement that manufacturers pay annual fees and submit to licensing conditions [1] becomes problematic if the encryption can be routinely bypassed. This vulnerability potentially affects the broader DRM landscape, where technologies like those described in digital rights management frameworks [2] rely on similar encryption principles to control access to copyrighted content. The case highlights the ongoing tension between content protection systems and security researchers seeking to understand their limitations, particularly when decryption technology limitations are examined for copyright policing purposes [3].\n\nFor consumers and device manufacturers, this development suggests potential risks to the security models surrounding high-definition content transmission. The requirement that devices \"frustrate attempts to defeat the content protection requirements\" [1] may become increasingly difficult to enforce. This research contributes to ongoing discussions about the effectiveness of technological protection measures and whether limitations on decryption technology serve as effective solutions for policing copyright [3].",
+        "answer": "This news reports that an AI agent successfully cracked HDMI's HDCP 2.x encryption by extracting keys from 303 monitors. The significance lies in the vulnerability of HDCP, a digital copy protection system developed by Intel to prevent unauthorized copying of audio and video content across connections like HDMI, DisplayPort, and DVI [1]. The ability to break this encryption impacts content protection for high-definition media.\n\nThe HDCP system requires manufacturers to obtain a license from Intel's Digital Content Protection LLC, pay annual fees, and adhere to strict conditions, including preventing devices from being designed to copy content [1]. The crack demonstrates that these protections can be circumvented, potentially enabling unauthorized recording or streaming of protected content. This development matters for the media industry, device manufacturers, and consumers, as it undermines the intended security of HDCP-encrypted content flow from transmitter to receiver [1].\n\nFor context on the technology involved: ChromeOS is a proprietary operating system developed by Google, primarily designed to run web applications and now merging with Android [3]. Nintendo is a Japanese video game company known for consoles like the Game Boy and Switch [2]. The HDCP crack represents a security challenge for the digital content ecosystem that these and other devices rely upon.",
         "followups": [
           "How does this affect my current devices?",
-          "Can HDCP 2.3 be fixed with a firmware update?",
+          "Can this be patched with a firmware update?",
           "What are the legal implications for users?"
         ],
         "sources": [
@@ -239,118 +49,624 @@
             "n": 1
           },
           {
-            "title": "Digital rights management",
-            "url": "https://en.wikipedia.org/wiki/Digital_rights_management",
+            "title": "Nintendo",
+            "url": "https://en.wikipedia.org/wiki/Nintendo",
             "source": "wikipedia",
-            "snippet": "Digital rights management (DRM) is the management of legal access to digital content. Various tools or technological protection measures, such as access control technologies, can restrict the use of proprietary hardware and copyrighted works. DRM technologies govern the use, modi",
+            "snippet": "Nintendo Co., Ltd. is a Japanese multinational video game developer headquartered in Kyoto. It develops, publishes, and manufactures both video games and video game consoles. The history of Nintendo began when craftsman Fusajiro Yamauchi founded the company in 1889 to produce han",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-12T01:16:08Z",
-              "wikidata": "Q192532"
+              "edited": "2026-12-11T20:48:48Z",
+              "wikidata": "Q8093"
             },
-            "id": "6ccfbbc7ca37",
+            "id": "0d6cc5bfaf1b",
             "domain": "en.wikipedia.org",
             "n": 2
           },
           {
-            "title": "Focusing on Infringement: Why Limitations on Decryption Technology Are Not the Solution to Policing Copyright",
-            "url": "https://scholarlycommons.law.case.edu/cgi/viewcontent.cgi?article=1470&context=caselrev",
-            "source": "openalex",
-            "snippet": "Focusing on Infringement: Why Limitations on Decryption Technology Are Not the Solution to Policing Copyright",
-            "published": "2002",
-            "authors": [
-              "Brian Bolinger"
-            ],
+            "title": "ChromeOS",
+            "url": "https://en.wikipedia.org/wiki/ChromeOS",
+            "source": "wikipedia",
+            "snippet": "ChromeOS (sometimes styled as chromeOS and formerly styled as Chrome OS) is a proprietary operating system designed and developed by Google. It is derived from the open-source ChromiumOS operating system (which itself is derived from Gentoo Linux), and uses the Google Chrome web ",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 4,
-              "venue": "Case Western Reserve law review",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-02T18:54:51Z",
+              "wikidata": "Q79531"
             },
-            "id": "21c783ea0679",
-            "domain": "scholarlycommons.law.case.edu",
+            "id": "b3a64d3388b0",
+            "domain": "en.wikipedia.org",
             "n": 3
-          },
-          {
-            "title": "Augmenting Security and Privacy in the Virtual Realm: An Analysis of Extended Reality Devices",
-            "url": "https://doi.org/10.1109/msec.2023.3332004",
-            "source": "openalex",
-            "snippet": "We present a device-centric analysis of security and privacy attacks and defenses on extended reality (XR) devices. We present future research directions and propose design considerations to help ensure the security and privacy of XR devices.",
-            "published": "2023",
-            "authors": [
-              "Derin Cayir",
-              "Abbas Acar",
-              "Riccardo Lazzeretti",
-              "Marco Angelini",
-              "Mauro Conti",
-              "Arif Selcuk Uluagac"
-            ],
-            "extra": {
-              "cited_by": 33,
-              "venue": "IEEE Security & Privacy",
-              "license": "CC0 metadata"
-            },
-            "id": "b203cb70b0a4",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Ensuring Users' Privacy and Security on Mobile Devices",
-            "url": "https://escholarship.org/uc/item/622899qh",
-            "source": "openalex",
-            "snippet": "Mobile devices have become increasingly powerful and popular. The number of mobile users is growing fast and people use their phone nowadays for a plethora of things (e.g., e-commerce, mobilebanking, e-mail, social, etc). While powerful mobile devices are more convenient for user",
-            "published": "2017",
-            "authors": [
-              "Ioannis Gasparis"
-            ],
-            "extra": {
-              "cited_by": 3,
-              "venue": "eScholarship (California Digital Library)",
-              "license": "CC0 metadata"
-            },
-            "id": "b5d8e411f67b",
-            "domain": "escholarship.org",
-            "n": 5
-          },
-          {
-            "title": "Evaluation of LLM-based Tools for the Automated Repair of Security Vulnerabilities in Android Apps",
-            "url": "https://hdl.handle.net/20.500.12608/64049",
-            "source": "openalex",
-            "snippet": "open",
-            "published": "2023",
-            "authors": [
-              "SAAD AHMED"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Padova Digital University Archive (Ateneo di Padova)",
-              "license": "CC0 metadata"
-            },
-            "id": "ad96b71900f4",
-            "domain": "hdl.handle.net",
-            "n": 6
           }
         ],
         "warnings": [
-          "openalex: HTTP 503"
+          "arxiv: timeout",
+          "openalex: HTTP 429"
         ],
         "timings": {
-          "plan": 0.7321722530000017,
-          "search": 2.146599535000007,
-          "rank": 6.255755136999994,
+          "plan": 0.3406494849999717,
+          "search": 12.005157544000042,
+          "rank": 0.47267253299997947,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 9.134549978999999,
-          "total": 12.529896896000011
+          "retrieve": 12.81851345199999,
+          "total": 15.248255466999979
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.8,
+        "sentences": 9,
+        "citation_coverage": 0.5555555555555556,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
+      "points": 382,
+      "comments": 175,
+      "link": "https://gravitylinux.org/blog/m4-release/",
+      "discussion": "https://news.ycombinator.com/item?id=50880229",
+      "question": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "chips",
+      "category_by": "nvidia",
+      "signal": "▲ 382 points on Hacker News · 175 comments",
+      "result": {
+        "question": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Linux M4 Macs Vulkan 1.4 performance",
+          "M5 Mac launch news",
+          "Gravity Linux release details"
+        ],
+        "answer": "This news appears to be a headline summary about Linux support for Apple's latest Mac chips and a new Linux distribution release. Based on the provided search results, here is what is known and why it matters:\n\n**What is this about?**\nThe headline refers to Linux support for Apple's M4 chip (the latest generation of Apple silicon) with Vulkan 1.4 graphics support, the imminent launch of the M5 chip, and the release of a Linux distribution called \"Gravity Linux.\" These developments are significant for users who want to run Linux on Apple hardware.\n\n**Why it matters:**\n- **Linux on Apple Silicon:** While the search results do not detail the specific technical implementation, support for Linux on Apple's ARM-based chips (like the M4) allows the open-source operating system to run on modern Mac hardware. This expands the usability of Macs for developers, engineers, and enthusiasts who prefer Linux.\n- **Vulkan 1.4:** Vulkan is a cross-platform graphics API. Support for version 1.4 on Apple silicon improves gaming and graphics performance potential when running Linux via compatibility layers like Asahi Linux or others.\n- **M5 Launch:** The M5 is Apple's next-generation chip [1]. Its release will likely bring new performance capabilities and features that the Linux community will aim to support.\n- **Gravity Linux:** This appears to be a new Linux distribution release, though the search results do not provide specifics about its features or relationship to other distributions.\n\n**Summary of relevant context from sources:**\n- Apple designs its own chips (Apple silicon) based on the ARM architecture, used across Mac, iPhone, and other devices [1][2].\n- The Mac lineup transitioned to Apple silicon by 2023, with models like the MacBook Pro using M-series chips [3][5].\n- Linux distributions like CentOS support various architectures including ARM64 [6].\n\n[1][2][3][5][6]",
+        "followups": [
+          "Will M4 Linux support include GPU acceleration features?",
+          "What new features does Gravity Linux offer compared to existing distros?",
+          "When is the official M5 chip Linux support expected?"
+        ],
+        "sources": [
+          {
+            "title": "Apple silicon",
+            "url": "https://en.wikipedia.org/wiki/Apple_silicon",
+            "source": "wikipedia",
+            "snippet": "Apple silicon is a series of system on a chip (SoC) and system in a package (SiP) designs by Apple Inc., primarily using the ARM architecture, along with a range of more specialized chips for other devices and wireless connectivity functions. They are used across nearly all Apple",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-06T05:48:07Z",
+              "wikidata": "Q406283"
+            },
+            "id": "c75b94485dce",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Mac (computer)",
+            "url": "https://en.wikipedia.org/wiki/Mac_(computer)",
+            "source": "wikipedia",
+            "snippet": "Mac is a brand of personal computers designed and marketed by Apple since 1984. The name is short for Macintosh (its original name, used less commonly after 1999 and mostly deprecated after 2013), a reference to the McIntosh apple. As of 2026, the product lineup includes the MacB",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-04T20:07:03Z",
+              "wikidata": "Q75687"
+            },
+            "id": "bd4340dfed8e",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "MacBook Pro (Apple silicon)",
+            "url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+            "source": "wikipedia",
+            "snippet": "The MacBook Pro with Apple silicon is a line of notebook computers in the Mac series introduced in November 2020 by Apple. It is Apple's professional notebook, sitting above the entry-level MacBook Neo and mid-range MacBook Air. As of 2026, it is sold with 14-and-16-inch (360 and",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T00:28:52Z",
+              "wikidata": "Q111955126"
+            },
+            "id": "ea9eac1cc66c",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "BMW M5",
+            "url": "https://en.wikipedia.org/wiki/BMW_M5",
+            "source": "wikipedia",
+            "snippet": "The BMW M5 is a high-performance version of the BMW 5 Series automobile developed by BMW's motorsport division, BMW M GmbH, built since 1984 with periodic interruptions. The M5 has continuously been produced in the saloon body style, in some countries also as an estate. The first",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T02:20:01Z",
+              "wikidata": "Q796598"
+            },
+            "id": "d6a17c612147",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "MacBook",
+            "url": "https://en.wikipedia.org/wiki/MacBook",
+            "source": "wikipedia",
+            "snippet": "The MacBook is a line of Mac-branded laptops developed and marketed by Apple since 2006, running on macOS. The MacBook brand replaced the PowerBook and iBook brands during the Mac transition to Intel processors, announced by Steve Jobs in 2005. The current lineup consists of the ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T10:23:42Z",
+              "wikidata": "Q3065317"
+            },
+            "id": "5f2bcf39684a",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "I.MX",
+            "url": "https://en.wikipedia.org/wiki/I.MX",
+            "source": "wikipedia",
+            "snippet": "The i.MX series is a family of ARM architecture-based system-on-chip (SoC) processors designed by NXP Semiconductors for multimedia and embedded applications focused on low-power consumption. Originally developed by Freescale Semiconductor (acquired by NXP in 2015), the i.MX appl",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-10-08T05:34:19Z",
+              "wikidata": "Q82516"
+            },
+            "id": "9b693159f2a5",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Siri AI",
+            "url": "https://en.wikipedia.org/wiki/Siri_AI",
+            "source": "wikipedia",
+            "snippet": "Siri AI ( SEER-ee) is a virtual assistant and chatbot developed by Apple included in devices that support Apple Intelligence and running iOS 27, iPadOS 27, watchOS 27, macOS 27, and visionOS 27.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-29T00:40:00Z",
+              "wikidata": "Q140628664"
+            },
+            "id": "9b8a63f5db5c",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "CentOS",
+            "url": "https://en.wikipedia.org/wiki/CentOS",
+            "source": "wikipedia",
+            "snippet": "CentOS (, from Community Enterprise Operating System; also known as CentOS Linux) is a discontinued Linux distribution that provided a free and open-source community-supported computing platform, functionally compatible with its upstream source, Red Hat Enterprise Linux (RHEL). I",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-12T12:17:37Z",
+              "wikidata": "Q207542"
+            },
+            "id": "2efb91000214",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 429"
+        ],
+        "timings": {
+          "plan": 0.3577505780000365,
+          "search": 7.980452579999962,
+          "rank": 1.2295911620000197,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 9.567887170999995,
+          "total": 22.42873141199999
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 13,
+        "citation_coverage": 0.3076923076923077,
+        "citation_validity": 1.0,
+        "faithfulness": 0.75
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "51bodila/all-uncensored-ai",
+      "context": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "stars": 6300,
+      "language": "Python",
+      "created": "2026-12-10",
+      "link": "https://github.com/51bodila/all-uncensored-ai",
+      "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "★ 6,300 GitHub stars since 2026-12-10 · Python",
+      "result": {
+        "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "all-uncensored-ai installation guide",
+          "all-uncensored-ai features and models",
+          "uncensored AI local deployment Ollama"
+        ],
+        "answer": "The open-source project all-uncensored-ai is a tool that lets users run uncensored AI models locally on their computer or phone with a single command. It automatically checks the user's device, selects the best-ranked model from the ecosystem, installs it into Ollama, and tunes it for optimal performance. The project is gaining attention because it simplifies access to the rapidly expanding uncensored AI ecosystem, enabling users to download, install, and run modified, safety-removed models offline without technical expertise.\n\nKey details about the project and its context:\n\n- The project leverages the \"persistence layer\" of uncensored models identified across HuggingFace, GitHub, and Ollama registries [1]. Between January 2024 and March 2026, 3,471 original uncensored models were identified on HuggingFace, each repackaged an average of 2.4 times, with three actors accounting for 52% of all 8,164 compressed redistributions [1].\n- The ecosystem is highly decentralized yet concentrated: the top 5% of providers account for over 60% of downloads, and the top 20 for nearly 86% [3]. More than half of identified models use GGUF packaging optimized for consumer hardware, and 4-bit quantization methods proliferate widely [3].\n- The project addresses a significant child safety gap, as the median time between a model's release and the appearance of an abliterated (uncensored) variant on HuggingFace was only 13 days, with 60% of cases seeing a variant within 14 days [2]. Regulation assumes a safety window that \"has never reliably existed.\" [2]\n- The uncensored models discovered include over 11,000 ULLMs, with some achieving over 19 million installs [4]. These models are capable of generating harmful content including hate speech, violence, erotic material, and malicious code, and have been integrated into hundreds of malicious applications [4].\n- The project enables local deployment of models that, according to empirical research, exhibit substantially higher compliance with unsafe prompts: modified variants complied at an average rate of 80.0% compared to only 19.2% for unmodified models, with modification effectiveness independent of model size [3].\n\nThe all-uncensored-ai project represents the practical implementation of the infrastructure described across these studies, providing users one-command access to the decentralized ecosystem of uncensored open-weight LLMs that has grown 2.6x in eight months [2][3].",
+        "followups": [
+          "How does all-uncensored-ai ensure model safety and compliance?",
+          "What hardware requirements are needed to run the selected models?",
+          "Can the tool support multiple languages and model sizes simultaneously?"
+        ],
+        "sources": [
+          {
+            "title": "Uncensored Open-weight Models: Redistribution as the Persistence Layer",
+            "url": "https://doi.org/10.48550/arxiv.2609.05241",
+            "source": "openalex",
+            "snippet": "A rapidly expanding ecosystem of actors is removing built-in safety guardrails from open-weight AI models. We profile this ecosystem by identifying key producers, downstream reproductions, and emerging applications. Between January 2024 and March 2026, we identified 3,471 origina",
+            "published": "2026",
+            "authors": [
+              "10a Labs",
+              ":",
+              "Juliette Garcia",
+              "Hailey May",
+              "Bobby McKenzie",
+              "David Pham"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "2289fc67ae2b",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "The Uncensored AI Pipeline: Open-Source Models, Character Cards, and the Child Safety Gap",
+            "url": "https://doi.org/10.5281/zenodo.21240873",
+            "source": "openalex",
+            "snippet": "This report presents the findings of DigiShield Kids Phase Two research into the open-source AI model ecosystem and its implications for child safety. It is the founding document of the DigiShield Quarterly Intelligence Brief, a series that will track ongoing developments in this",
+            "published": "2026",
+            "authors": [
+              "Andrew Langley"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "01bd85dd3067",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Uncensored AI in the Wild: Tracking Publicly Available and Locally Deployable LLMs",
+            "url": "https://doi.org/10.3390/fi17100477",
+            "source": "openalex",
+            "snippet": "Open-weight generative large language models (LLMs) can be freely downloaded and modified. Yet, little empirical evidence exists on how these models are systematically altered and redistributed. This study provides a large-scale empirical analysis of safety-modified open-weight L",
+            "published": "2025",
+            "authors": [
+              "Bahrad Ali Sokhansanj"
+            ],
+            "extra": {
+              "cited_by": 14,
+              "venue": "Future Internet",
+              "license": "CC0 metadata"
+            },
+            "id": "7c1d17b5c7aa",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Consiglieres in the Shadow: Understanding the Use of Uncensored Large Language Models in Cybercrimes",
+            "url": "https://doi.org/10.48550/arxiv.2508.12622",
+            "source": "openalex",
+            "snippet": "The advancement of AI technologies, particularly Large Language Models (LLMs), has transformed computing while introducing new security and privacy risks. Prior research shows that cybercriminals are increasingly leveraging uncensored LLMs (ULLMs) as backends for malicious servic",
+            "published": "2025",
+            "authors": [
+              "Zilong Lin",
+              "Zichuan Li",
+              "Xiaojing Liao",
+              "Xiaofeng Wang"
+            ],
+            "extra": {
+              "cited_by": 8,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "8901829405a8",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "DeepSeek (AI)",
+            "url": "https://en.wikipedia.org/wiki/DeepSeek_(AI)",
+            "source": "wikipedia",
+            "snippet": "DeepSeek is a series of large language models developed by the Chinese company DeepSeek. The series began in November 2023. A model released on 20 January 2025, DeepSeek-R1, became a breakthrough success, surpassing ChatGPT as the most downloaded freeware app on the iOS App Store",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-07T21:40:16Z",
+              "wikidata": "Q132324293"
+            },
+            "id": "ca53adb20409",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Large language model",
+            "url": "https://en.wikipedia.org/wiki/Large_language_model",
+            "source": "wikipedia",
+            "snippet": "A large language model (LLM) is a machine learning model (typically a neural network) trained on a vast amount of text for natural language processing tasks, especially language generation. LLMs can typically generate, summarize, translate, and analyze text in many contexts. They",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T12:48:12Z",
+              "wikidata": "Q115305900"
+            },
+            "id": "affed6bf9fdb",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Automated Malware Source Code Generation via Uncensored LLMs and Adversarial Evasion of Censored Model",
+            "url": "https://doi.org/10.3390/app15179252",
+            "source": "openalex",
+            "snippet": "Malicious programs, commonly called malware, have had a pervasive presence in the world for nearly forty years and have continued to evolve and multiply exponentially. On the other hand, there are multiple research works focused on malware detection with different strategies that",
+            "published": "2025",
+            "authors": [
+              "Raúl Acosta-Bermejo",
+              "José Alexis Terrazas-Chavez",
+              "Eleazar Aguirre Anaya"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "Applied Sciences",
+              "license": "CC0 metadata"
+            },
+            "id": "cd9aee85f778",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "“I Thought You Were the Uncensored Place”: Norms, Rules, and Moderation in AI-Generated Sexual Content Communities",
+            "url": "https://doi.org/10.1609/aies.v9i3.43295",
+            "source": "openalex",
+            "snippet": "As AI-generated sexual content (AIG-SC) is increasingly produced, online communities have emerged to support creators' needs. To understand whether and how community governance attempts work to prevent abuse while supporting free expression, we interviewed 24 members and moderato",
+            "published": "2026",
+            "authors": [
+              "Lucy Qin",
+              "Jaron Mink",
+              "Elissa M. Redmiles"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "Proceedings of the AAAI/ACM Conference on AI Ethics and Society",
+              "license": "CC0 metadata"
+            },
+            "id": "765cb246c81e",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 429"
+        ],
+        "timings": {
+          "plan": 0.33031824599999027,
+          "search": 2.368724670000006,
+          "rank": 5.7124464770000145,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 8.411592517000031,
+          "total": 12.914339237000036
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 14,
+        "citation_coverage": 0.7142857142857143,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "upvotes": 90,
+      "context": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly withou",
+      "link": "https://huggingface.co/papers/2612.17246",
+      "question": "What does the new AI research paper \"Understanding and Harnessing Latent Knowledge in Large Foundation Models\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 90 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Understanding and Harnessing Latent Knowledge in Large Foundation Models\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Understanding and Harnessing Latent Knowledge Large Foundation Models",
+          "latent knowledge in large foundation models significance"
+        ],
+        "answer": "The search results provided do not contain information about a paper titled \"Understanding and Harnessing Latent Knowledge in Large Foundation Models.\" None of the six results (numbered [1] through [6]) mention this work or its proposals. \n\nThe available results cover topics such as honesty benchmarks for LLMs ([1]), robot world models ([2]), EEG neural interpretation ([3][4]), seismic interpretation models ([5]), and explainable traffic prediction ([6]). If you have questions about any of these specific papers, I can provide details based on the search results.",
+        "followups": [
+          "What are the main findings of the paper?",
+          "How does it relate to model honesty?",
+          "What practical applications does it suggest?"
+        ],
+        "sources": [
+          {
+            "title": "BeHonest: Benchmarking Honesty in Large Language Models",
+            "url": "https://arxiv.org/abs/2406.13261v3",
+            "source": "arxiv",
+            "snippet": "Previous works on Large Language Models (LLMs) have mainly focused on evaluating their helpfulness or harmlessness. However, honesty, another crucial alignment criterion, has received relatively less attention. Dishonest behaviors in LLMs, such as spreading misinformation and def",
+            "published": "2024-06-19",
+            "authors": [
+              "Steffi Chern",
+              "Zhulin Hu",
+              "Yuqing Yang",
+              "Ethan Chern",
+              "Yuan Guo",
+              "Jiahe Jin"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "969ac3ecf9b9",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos",
+            "url": "https://arxiv.org/abs/2602.06949v1",
+            "source": "arxiv",
+            "snippet": "Being able to simulate the outcomes of actions in varied environments will revolutionize the development of generalist agents at scale. However, modeling these world dynamics, especially for dexterous robotics tasks, poses significant challenges due to limited data coverage and s",
+            "published": "2026-02-06",
+            "authors": [
+              "Shenyuan Gao",
+              "William Liang",
+              "Kaiyuan Zheng",
+              "Ayaan Malik",
+              "Seonghyeon Ye",
+              "Sihyun Yu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "8e6fbcee4200",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "KAST-BAR: Knowledge-Anchored Semantically-Dynamic Topology Brain Autoregressive Modeling for Universal Neural Interpretation",
+            "url": "https://arxiv.org/abs/2605.13133v1",
+            "source": "arxiv",
+            "snippet": "While EEG foundation models have shown significant potential in universal neural decoding across tasks, their advancement remains constrained by the inadequacy modeling of complex spatiotemporal topology, as well as the inherent modality gap between low-level physiological signal",
+            "published": "2026-05-13",
+            "authors": [
+              "Haoning Wang",
+              "Wenchao Yang",
+              "Shuai Shen",
+              "Yang Li"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "3b7063caaddf",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "NeuroTTT: Bridging Pretraining-Downstream Task Misalignment in EEG Foundation Models via Test-Time Training",
+            "url": "https://arxiv.org/abs/2509.26301v2",
+            "source": "arxiv",
+            "snippet": "Large-scale foundation models for EEG signals offer a promising path to generalizable brain-computer interface (BCI) applications, but they often suffer from misalignment between pretraining objectives and downstream tasks, as well as significant cross-subject distribution shifts",
+            "published": "2025-09-30",
+            "authors": [
+              "Suli Wang",
+              "Yangshen Deng",
+              "Zhenghua Bao",
+              "Xinyu Zhan",
+              "Yiqun Duan"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "bab008c8f19e",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "SeisCoDE: 3D Seismic Interpretation Foundation Model with Contrastive Self-Distillation Learning",
+            "url": "https://arxiv.org/abs/2505.20518v2",
+            "source": "arxiv",
+            "snippet": "Seismic interpretation is vital for understanding subsurface structures but remains labor-intensive, subjective, and computationally demanding. While deep learning (DL) offers promise, its success hinges on large, high-quality datasets, often scarce in geophysics. Foundation Mode",
+            "published": "2025-05-26",
+            "authors": [
+              "Goodluck Archibong",
+              "Ardiansyah Koeshidayatullah",
+              "Umair Waheed",
+              "Weichang Li",
+              "Dicky Harishidayat",
+              "Motaz Alfarraj"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "ed9864e8932d",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Towards Explainable Traffic Flow Prediction with Large Language Models",
+            "url": "https://arxiv.org/abs/2404.02937v5",
+            "source": "arxiv",
+            "snippet": "Traffic forecasting is crucial for intelligent transportation systems. It has experienced significant advancements thanks to the power of deep learning in capturing latent patterns of traffic data. However, recent deep-learning architectures require intricate model designs and la",
+            "published": "2024-04-03",
+            "authors": [
+              "Xusen Guo",
+              "Qiming Zhang",
+              "Junyue Jiang",
+              "Mingxing Peng",
+              "Meixin Zhu",
+              "Hao"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "38f8786578bd",
+            "domain": "arxiv.org",
+            "n": 6
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 429"
+        ],
+        "timings": {
+          "plan": 0.29462309600000935,
+          "search": 2.0878700100000174,
+          "rank": 0.43767172499997287,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.820191069000032,
+          "total": 4.4678042720000235
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.6666666666666666,
         "citation_validity": 1.0,
         "faithfulness": 0.5
       }
@@ -363,7 +679,7 @@
       "link": "https://huggingface.co/papers/2612.17181",
       "question": "What does the new AI research paper \"3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications\" propose, and why does it matter?",
       "focus": "academic",
-      "category": "ai",
+      "category": "science",
       "category_by": "nvidia",
       "signal": "▲ 136 upvotes on Hugging Face Daily Papers",
       "result": {
@@ -374,11 +690,11 @@
           "3D Coding AI research paper foundations representations methods benchmarks applications",
           "3D Coding AI paper significance impact"
         ],
-        "answer": "The search results do not contain a paper titled \"3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications.\" No information about this specific work can be found in the provided text. I can only discuss the topics and findings present in the available results.",
+        "answer": "The search results provided do not contain a paper titled \"3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications.\" Therefore, I cannot answer the question based on the given sources. I can only discuss the topics and findings present in the listed results, which include robotics manipulation surveys, generative face video coding, LLM code generation configurations, environmental impact of SLMs, diffusion policy frameworks, tokenization for binary code analysis, 6G channel coding, and code smell refactoring impacts. If you have questions about any of these specific areas, I'm happy to help.",
         "followups": [
-          "What are the key challenges in 3D data compression?",
-          "How do recent neural networks improve 3D mesh representation?",
-          "What benchmarks are commonly used for evaluating 3D coding methods?"
+          "What are the main contributions of the 3D coding survey paper?",
+          "How does 3D coding differ from traditional video compression methods?",
+          "What are the key benchmarks and applications discussed in the research?"
         ],
         "sources": [
           {
@@ -539,573 +855,217 @@
           }
         ],
         "warnings": [
-          "openalex: HTTP 503"
+          "openalex: HTTP 429"
         ],
         "timings": {
-          "plan": 0.37807751499997266,
-          "search": 2.101704920000003,
-          "rank": 2.238673511000002,
+          "plan": 0.37197585000001254,
+          "search": 8.974638848999973,
+          "rank": 1.5621870890000196,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.7184857500000135,
-          "total": 5.902991739000015
+          "retrieve": 10.908840868000027,
+          "total": 12.469387708
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
+        "sentences": 3,
         "citation_coverage": 0.0,
         "citation_validity": null,
         "faithfulness": null
       }
     },
     {
-      "kind": "paper",
-      "topic": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
-      "upvotes": 90,
-      "context": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly withou",
-      "link": "https://huggingface.co/papers/2612.17246",
-      "question": "What does the new AI research paper \"Understanding and Harnessing Latent Knowledge in Large Foundation Models\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 90 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"Understanding and Harnessing Latent Knowledge in Large Foundation Models\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "Understanding and Harnessing Latent Knowledge Large Foundation Models",
-          "importance latent knowledge foundation models AI"
-        ],
-        "answer": "The search results do not contain a paper titled \"Understanding and Harnessing Latent Knowledge in Large Foundation Models.\" Therefore, I cannot answer the question based on the provided sources. \n\nHowever, the results cover several related AI research topics:\n\n- **Cognitive interpretability** [1]: Mechanistic interpretability (MI) studies features and implicit algorithms in foundation models, drawing parallels to cognitive science to interpret \"black box\" systems.\n- **Robot world models** [2]: DreamDojo learns from 44k hours of human videos to simulate physics and enable precise action controllability in robotics.\n- **EEG foundation models** [3]: NeuroTTT bridges pretraining-downstream misalignment via test-time training, improving robustness in brain-computer interface tasks.\n- **LLM user profiling** [4]: Leverages large language models to generate interpretable natural language user profiles from social media data.\n- **Causal representation learning** [5]: Aims to learn latent variables with causal model semantics without direct supervision, addressing identifiability challenges in high-dimensional data.\n- **Physical-grounded 3D generation** [6]: PhysX-3D proposes a framework for generating 3D assets with plausible physical properties, bridging the gap between virtual and physical domains.\n\nIf you have questions about any of these specific topics, I can provide answers based on the search results.",
-        "followups": [
-          "What is mechanistic interpretability in foundation models?",
-          "How does DreamDojo learn from human videos?",
-          "What is NeuroTTT and its role in brain-computer interfaces?"
-        ],
-        "sources": [
-          {
-            "title": "The Cognitive Revolution in Interpretability: From Explaining Behavior to Interpreting Representations and Algorithms",
-            "url": "https://arxiv.org/abs/2408.05859v1",
-            "source": "arxiv",
-            "snippet": "Artificial neural networks have long been understood as \"black boxes\": though we know their computation graphs and learned parameters, the knowledge encoded by these weights and functions they perform are not inherently interpretable. As such, from the early days of deep learning",
-            "published": "2024-08-11",
-            "authors": [
-              "Adam Davies",
-              "Ashkan Khakzar"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "e6519120ddda",
-            "domain": "arxiv.org",
-            "n": 1
-          },
-          {
-            "title": "DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos",
-            "url": "https://arxiv.org/abs/2602.06949v1",
-            "source": "arxiv",
-            "snippet": "Being able to simulate the outcomes of actions in varied environments will revolutionize the development of generalist agents at scale. However, modeling these world dynamics, especially for dexterous robotics tasks, poses significant challenges due to limited data coverage and s",
-            "published": "2026-02-06",
-            "authors": [
-              "Shenyuan Gao",
-              "William Liang",
-              "Kaiyuan Zheng",
-              "Ayaan Malik",
-              "Seonghyeon Ye",
-              "Sihyun Yu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "8e6fbcee4200",
-            "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "NeuroTTT: Bridging Pretraining-Downstream Task Misalignment in EEG Foundation Models via Test-Time Training",
-            "url": "https://arxiv.org/abs/2509.26301v2",
-            "source": "arxiv",
-            "snippet": "Large-scale foundation models for EEG signals offer a promising path to generalizable brain-computer interface (BCI) applications, but they often suffer from misalignment between pretraining objectives and downstream tasks, as well as significant cross-subject distribution shifts",
-            "published": "2025-09-30",
-            "authors": [
-              "Suli Wang",
-              "Yangshen Deng",
-              "Zhenghua Bao",
-              "Xinyu Zhan",
-              "Yiqun Duan"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "bab008c8f19e",
-            "domain": "arxiv.org",
-            "n": 3
-          },
-          {
-            "title": "From Millions of Tweets to Actionable Insights: Leveraging LLMs for User Profiling",
-            "url": "https://arxiv.org/abs/2505.06184v1",
-            "source": "arxiv",
-            "snippet": "Social media user profiling through content analysis is crucial for tasks like misinformation detection, engagement prediction, hate speech monitoring, and user behavior modeling. However, existing profiling techniques, including tweet summarization, attribute-based profiling, an",
-            "published": "2025-05-09",
-            "authors": [
-              "Vahid Rahimzadeh",
-              "Ali Hamzehpour",
-              "Azadeh Shakery",
-              "Masoud Asadpour"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "37f69e22151b",
-            "domain": "arxiv.org",
-            "n": 4
-          },
-          {
-            "title": "Identifiable Causal Representation Learning: Unsupervised, Multi-View, and Multi-Environment",
-            "url": "https://arxiv.org/abs/2406.13371v1",
-            "source": "arxiv",
-            "snippet": "Causal models provide rich descriptions of complex systems as sets of mechanisms by which each variable is influenced by its direct causes. They support reasoning about manipulating parts of the system and thus hold promise for addressing some of the open challenges of artificial",
-            "published": "2024-06-19",
-            "authors": [
-              "Julius von Kügelgen"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "bed9adc68126",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "PhysX-3D: Physical-Grounded 3D Asset Generation",
-            "url": "https://arxiv.org/abs/2507.12465v4",
-            "source": "arxiv",
-            "snippet": "3D modeling is moving from virtual to physical. Existing 3D generation primarily emphasizes geometries and textures while neglecting physical-grounded modeling. Consequently, despite the rapid development of 3D generative models, the synthesized 3D assets often overlook rich and ",
-            "published": "2025-07-16",
-            "authors": [
-              "Ziang Cao",
-              "Zhaoxi Chen",
-              "Liang Pan",
-              "Ziwei Liu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "802068fe9909",
-            "domain": "arxiv.org",
-            "n": 6
-          }
-        ],
-        "warnings": [
-          "openalex: HTTP 503"
-        ],
-        "timings": {
-          "plan": 0.8473867159999884,
-          "search": 2.106161815000007,
-          "rank": 2.6689776629999926,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 5.622550560999997,
-          "total": 9.204298778000009
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 9,
-        "citation_coverage": 0.6666666666666666,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
       "kind": "hackernews",
-      "topic": "Disappearing White Christmas",
-      "points": 385,
-      "comments": 213,
-      "link": "https://www.adriankrebs.ch/blog/white-christmas/",
-      "discussion": "https://news.ycombinator.com/item?id=50874752",
-      "question": "Disappearing White Christmas — what is this about and why does it matter?",
+      "topic": "First steps on a new server",
+      "points": 416,
+      "comments": 198,
+      "link": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
+      "discussion": "https://news.ycombinator.com/item?id=50876802",
+      "question": "First steps on a new server — what is this about and why does it matter?",
       "focus": "all",
-      "category": "science",
+      "category": "bigtech",
       "category_by": "nvidia",
-      "signal": "▲ 385 points on Hacker News · 213 comments",
+      "signal": "▲ 416 points on Hacker News · 198 comments",
       "result": {
-        "question": "Disappearing White Christmas — what is this about and why does it matter?",
+        "question": "First steps on a new server — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "disappearing white Christmas climate change",
-          "white Christmas trends historical data",
-          "impact of warming winters on snowfall"
+          "new server introduction",
+          "server significance impact",
+          "getting started new server"
         ],
-        "answer": "Disappearing White Christmas refers to the observed decline in the probability of snow on Christmas Day, driven by warming temperatures and shifting climate patterns. It matters because it reflects broader climate change impacts on seasonal traditions and ecosystems.\n\nKey findings from the search results:\n\n- **UK data (Result [1])**: Two exceptional Christmases (2009, 2010) determine whether a decline in lying snow is statistically clear. The main trend model finds no significant decline (odds ratio per decade 0.89, 95% CI 0.68 to 1.16), but a rank test on the national series finds fewer snowy Christmases (Kendall's tau -0.23, p = 0.004) [1]. Christmas Day has warmed by 0.49 °C per decade since 1950 [1]. Odds rise with height (3.39 per 100 m) and latitude (1.65 per degree north), ranging from never in Bournemouth to most years in Highland towns [1].\n\n- **Germany CMIP6 models (Result [2])**: Over 1950–2025, the Germany-wide probability of a White Christmas is 21.8% in observations (SNOWRAS) and 21.4% in the eight-model mean. Probability falls from 27.3% at pre-industrial reference to 11.2% at +2K warming and 6.1% at +3K, with highest residual probabilities in southern Germany [2]. Observations decrease more rapidly with warming than the model mean [2].\n\n- **General context**: White Christmas probability is influenced by elevation, latitude, and global mean temperature rise. Model projections suggest significant reductions under future warming scenarios.\n\n[1][2]",
+        "answer": "Setting up a new server involves initial configuration tasks like securing SSH access, installing the OS, and configuring networking. This matters because proper first steps ensure security, stability, and functionality before deploying applications.\n\nKey first steps include:\n\n- **Secure SSH access**: Disable password authentication, use key-based login, and change the default port [1].\n- **Network configuration**: Set a static IP, configure DNS, and ensure firewall rules allow necessary traffic [6].\n- **System updates**: Apply security patches and update packages to the latest versions [1].\n- **User setup**: Create a non-root user with sudo privileges and disable direct root login [1].\n\nThese foundational tasks prevent common vulnerabilities and ensure the server is ready for specific use cases, whether hosting a website, running applications, or serving as a game server [3][6].",
         "followups": [
-          "How does the UK data compare with global snowfall trends?",
-          "What specific regions are losing their white Christmases fastest?",
-          "Could climate adaptation preserve winter traditions despite warming?"
+          "How do I generate SSH keys for secure access?",
+          "What firewall rules are needed for my services?",
+          "How do I configure a static IP address?"
         ],
         "sources": [
           {
-            "title": "What Are the Odds of a White Christmas? Snow on Christmas Day in 116 UK Towns from Reanalysis, 1940 to 2025",
-            "url": "https://doi.org/10.5281/zenodo.24132734",
-            "source": "openalex",
-            "snippet": "Whether Christmas will be white is a perennial British weather question, yet the published record is a national count of stations, not the odds in a given town. I use the ERA5 and ERA5-Land reanalyses, through the Open-Meteo archive, to classify every Christmas Day from 1940 to 2",
-            "published": "2026",
-            "authors": [
-              "Tristan Hotham"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "7b578368c6dd",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "White Christmas in Germany in CMIP6 global climate models",
-            "url": "https://doi.org/10.5281/zenodo.24758607",
-            "source": "openalex",
-            "snippet": "This short analysis note updates a 2021 single-model assessment of White Christmas probability in Germany with an observation-screened mean of eight CMIP6 models and the new station-based reference DWD SNOWRAS v1.0. A White Christmas requires snow on all three days from 24 to 26 ",
-            "published": "2026",
-            "authors": [
-              "Helge Goessling"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "8e1febc58a78",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "White-tailed deer damage to experimental apple and Christmas trees in Ohio",
-            "url": "http://rave.ohiolink.edu/etdc/view?acc_num=osu1487841975358863",
-            "source": "openalex",
-            "snippet": "White-tailed deer damage to experimental apple and Christmas trees in Ohio",
-            "published": "1993",
-            "authors": [
-              "Kerry J. Mower"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "OhioLink ETD Center (Ohio Library and Information Network)",
-              "license": "CC0 metadata"
-            },
-            "id": "5fc4a6ae8fa1",
-            "domain": "rave.ohiolink.edu",
-            "n": 3
-          },
-          {
-            "title": "Christmas creep",
-            "url": "https://en.wikipedia.org/wiki/Christmas_creep",
-            "source": "wikipedia",
-            "snippet": "Christmas creep (also referred to as holiday creep) is a commercial phenomenon in which merchants and retailers introduce holiday-themed merchandise, decorations or music well before the traditional start of a holiday shopping season. The term \"Christmas creep\" was first used in ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-01T21:39:35Z",
-              "wikidata": "Q5111483"
-            },
-            "id": "61c697fd2026",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "ENHANCING THE SCIENTIFIC VALUE OF THE CHRISTMAS BIRD COUNT",
-            "url": "https://doi.org/10.1093/auk/122.1.338",
-            "source": "openalex",
-            "snippet": "TheChristmasBirdCount (CBC), conducted by the National Audubon Society (NAS) since 1900, constitutes the longest-running and geographically most widespread survey of bird life in the Western Hemisphere. Starting with 25 count locations in its first year, the program has grown con",
-            "published": "2005",
-            "authors": [
-              "Erica H. Dunn",
-              "Charles M. Francis",
-              "Peter J. Blancher",
-              "Susan Roney Drennan",
-              "Marshall A. Howe",
-              "Denis Lepage"
-            ],
-            "extra": {
-              "cited_by": 142,
-              "venue": "The Auk",
-              "license": "CC0 metadata"
-            },
-            "id": "21790e9433a7",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "El Niño–Southern Oscillation",
-            "url": "https://en.wikipedia.org/wiki/El_Ni%C3%B1o%E2%80%93Southern_Oscillation",
-            "source": "wikipedia",
-            "snippet": "El Niño–Southern Oscillation (ENSO) is a global climate phenomenon that manifests as fluctuations in sea surface temperatures over the tropical Pacific Ocean. The warming phase of the sea surface temperature is known as \"El Niño\" and the cooling phase as \"La Niña\". It affects the",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-12T23:40:39Z",
-              "wikidata": "Q14524818"
-            },
-            "id": "e93a2f55b1d1",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "2025–26 North American winter",
-            "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_North_American_winter",
-            "source": "wikipedia",
-            "snippet": "The 2025–26 North American winter featured extreme contrasts across North America, being consistently frigid and wintry across the eastern half, particularly in the Northeastern United States – the most impactful since the 2020–21 winter season — while the western half of the con",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-13T19:54:46Z",
-              "wikidata": "Q136525259"
-            },
-            "id": "f4c7f012ae0c",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Christmas",
-            "url": "https://en.wikipedia.org/wiki/Christmas",
-            "source": "wikipedia",
-            "snippet": "Christmas is a religious and cultural celebration commemorating the birth of Jesus Christ, observed primarily on December 25 among billions of people around the world. A liturgical feast central to Christianity, Christmas preparation begins on the First Sunday of Advent. Advent i",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-10T03:03:21Z",
-              "wikidata": "Q19809"
-            },
-            "id": "475caad8565e",
-            "domain": "en.wikipedia.org",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "openalex: HTTP 503"
-        ],
-        "timings": {
-          "plan": 0.4648548430000119,
-          "search": 3.062041004000008,
-          "rank": 1.7120354569999847,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 5.239013795999995,
-          "total": 8.797397235999995
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.5833333333333334,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "github",
-      "topic": "tiann/iDroid",
-      "context": "Open an app. You're in iOS.",
-      "stars": 11533,
-      "language": "C++",
-      "created": "2026-12-09",
-      "link": "https://github.com/tiann/iDroid",
-      "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
-      "focus": "all",
-      "category": "gadgets",
-      "category_by": "nvidia",
-      "signal": "★ 11,533 GitHub stars since 2026-12-09 · C++",
-      "result": {
-        "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "iDroid open source iOS app",
-          "iDroid iOS open source project",
-          "iDroid app attention reasons"
-        ],
-        "answer": "iDroid is not a widely recognized open-source project in the provided search results. The term appears to be a conceptual reference rather than a specific software initiative. The results focus on existing open-source mobile ecosystems, operating systems, and application lists for iOS and Android.\n\nKey points from the search results:\n\n- **iOS open-source apps**: Result [3] lists notable free and open-source applications that run on iOS, though much is dual-licensed for non-free distribution via the App Store. GPL version 3 is incompatible with the App Store [3].\n\n- **Android open-source status**: Android (Result [8]) is built on the Android Open Source Project (AOSP), which is free and open-source software primarily licensed under the Apache License. However, most devices run a proprietary \"Android open-core\" version with Google Mobile Services pre-installed [8].\n\n- **GrapheneOS**: Result [5] describes GrapheneOS as an open-source mobile OS focused on security and privacy, available for Google Pixel devices. It is built on AOSP and uses permissive licenses (MIT, Apache 2.0) with some GNU GPL-2.0 components [5].\n\n- **F-Droid alternative for iOS**: Result [1] discusses the lack of an F-Droid-like list for iOS that warns about trackers and anti-features, noting a Wikipedia page exists but lacks depth on these concerns [1].\n\n- **Keep Android Open campaign**: Result [4] mentions a 2025 campaign opposing Google's policy requiring app developer identity registration, which could impact independent app ecosystems [4].\n\n- **Mobile open-source donations**: Result [3] highlights F-Droid, GrapheneOS, and Briar as key projects for mobile open-source donation portfolios, emphasizing that without secure open-source OS, app stores, and communication apps, viable alternatives remain limited [3].\n\nThe search results do not contain information about a specific project called \"iDroid.\" Attention in open-source mobile circles likely stems from ongoing efforts to create transparent, tracker-free application repositories and secure operating systems for mobile devices.",
-        "followups": [
-          "What is iDroid's core functionality?",
-          "How does it compare to existing iOS apps?",
-          "What licensing model does it use?"
-        ],
-        "sources": [
-          {
-            "title": "Ask HN: Is There an F-Droid for iOS?",
-            "url": "https://news.ycombinator.com/item?id=27560347",
+            "title": "Ask HN: Best Ressource (Book) for a New Linux Server Administrator",
+            "url": "https://news.ycombinator.com/item?id=22993943",
             "source": "hackernews",
-            "snippet": "I don't mean that as an alternative app store but as a list of apps that would meet the same requirement as F-Droid -- open source, free of trackers, contains warnings about anti-features -- except the apps are in the iOS App Store. The closest I can find to this concept is a Wik",
-            "published": "2021-06-19",
+            "snippet": "Dear HN, in the near future I'm going to help a new person find their way into Linux server administration. Their idea, which I think is very good, is to start by setting up their own small VPS to get a first feeling for all of this. Now they asked whether I knew a good resource ",
+            "published": "2020-04-27",
             "authors": [
-              "mikece"
-            ],
-            "extra": {
-              "points": 6,
-              "comments": 6,
-              "discussion": "https://news.ycombinator.com/item?id=27560347"
-            },
-            "id": "9ea9c450a9a1",
-            "domain": "news.ycombinator.com",
-            "n": 1
-          },
-          {
-            "title": "Ask HN: Donating to the mobile open source community – most impactful projects?",
-            "url": "https://news.ycombinator.com/item?id=28718049",
-            "source": "hackernews",
-            "snippet": "We owe much to the open source community and now it's more important than ever to keep developing it further. Let's say we're creating a portfolio of projects we'd like to donate to that will have the biggest impact on the mobile open source community. You can choose the impact v",
-            "published": "2021-10-01",
-            "authors": [
-              "broheme1337"
-            ],
-            "extra": {
-              "points": 3,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=28718049"
-            },
-            "id": "52ab7d3bef39",
-            "domain": "news.ycombinator.com",
-            "n": 2
-          },
-          {
-            "title": "List of free and open-source iOS applications",
-            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications",
-            "source": "wikipedia",
-            "snippet": "This is an incomplete list of notable applications (apps) that run on iOS where source code is available under a free software/open-source software license. Note however that much of this software is dual-licensed for non-free distribution via the iOS app store; for example, the ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-10-30T18:06:46Z",
-              "wikidata": "Q6621353"
-            },
-            "id": "630c642f41ba",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "Keep Android Open",
-            "url": "https://en.wikipedia.org/wiki/Keep_Android_Open",
-            "source": "wikipedia",
-            "snippet": "Keep Android Open is a campaign launched in October 2025 to oppose a Google policy requiring all Android app developers to register their identities with Google before their applications can be installed on certified Android devices, including via sideloading. The campaign by sof",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-07T15:00:12Z",
-              "wikidata": "Q139855769"
-            },
-            "id": "9d5e26d5a38b",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "GrapheneOS",
-            "url": "https://en.wikipedia.org/wiki/GrapheneOS",
-            "source": "wikipedia",
-            "snippet": "GrapheneOS () is an open-source mobile operating system focused on security and privacy, available for Google Pixel and future Motorola devices, including smartphones, tablets, and foldables. It is built on the Android Open Source Project (AOSP) and was first released in 2016. Th",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-13T16:03:19Z",
-              "wikidata": "Q85764357"
-            },
-            "id": "77d42f404ee6",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "List of free and open-source Android applications",
-            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications",
-            "source": "wikipedia",
-            "snippet": "This is a list of notable applications (apps) that run on the Android platform which meet guidelines for free software and open-source software.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-02T20:09:05Z",
-              "wikidata": "Q6621352"
-            },
-            "id": "e100e6e39cd1",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Show HN: Painting Droid – Open-Source Painting App with AI",
-            "url": "https://github.com/mateuszmigas/painting-droid",
-            "source": "hackernews",
-            "snippet": "Hey HN, I'm happy to share my new project, Painting Droid. As the name suggests, it's similar to MS Paint but is open source and runs in the browser, as well as a lightweight desktop app (using Tauri) on Windows/Mac and Linux. The project is only 3 months old, but it's getting mo",
-            "published": "2024-06-08",
-            "authors": [
-              "mateuszmigas"
+              "codechoir"
             ],
             "extra": {
               "points": 2,
               "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=40619235"
+              "discussion": "https://news.ycombinator.com/item?id=22993943"
             },
-            "id": "bbaf20e76133",
-            "domain": "github.com",
-            "n": 7
+            "id": "4a122e93f44e",
+            "domain": "news.ycombinator.com",
+            "n": 1
           },
           {
-            "title": "Android (operating system)",
-            "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
+            "title": "Server Name Indication",
+            "url": "https://en.wikipedia.org/wiki/Server_Name_Indication",
             "source": "wikipedia",
-            "snippet": "Android is an operating system developed by Google, designed primarily for smartphones and tablets (touchscreen-based mobile devices originally; later for other devices, such as TVs), based on a modified version of the Linux kernel and other open-source software. First released i",
+            "snippet": "Server Name Indication (SNI) is an extension to Transport Layer Security (TLS) where a client indicates which hostname it is attempting to connect to at the start of the handshaking process. The extension allows a server to present one of multiple possible certificates on the sam",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-13T17:58:34Z",
-              "wikidata": "Q94"
+              "edited": "2026-11-25T11:24:02Z",
+              "wikidata": "Q906028"
             },
-            "id": "137e27e720f2",
+            "id": "d8e30c025d1f",
             "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Minecraft server",
+            "url": "https://en.wikipedia.org/wiki/Minecraft_server",
+            "source": "wikipedia",
+            "snippet": "A Minecraft server is a player or business-owned multiplayer game server for the 2011 Mojang Studios video game Minecraft. In this context, the term \"server\" often refers to a network of connected servers, rather than a single machine. Players can start their own server either by",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-05T00:12:28Z",
+              "wikidata": "Q85851440"
+            },
+            "id": "5b389173a568",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Azure Arc Servers: Getting Started",
+            "url": "https://doi.org/10.1007/978-1-4842-7768-3_4",
+            "source": "openalex",
+            "snippet": "Azure Arc represents a wholly new concept that emerged organically from the cloud. That secret ingredient signals Azure Arc’s natural disposition toward cloud essential characteristics like broad network access and rapid elasticity . “Cloudy” systems will naturally prevail over l",
+            "published": "2021",
+            "authors": [
+              "Steve Buchanan",
+              "John Joyner"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Apress eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "2cdbd26f41b9",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Tell HN: IPv6-only still pretty much unusable",
+            "url": "https://news.ycombinator.com/item?id=33894933",
+            "source": "hackernews",
+            "snippet": "Our Hosting provider, Hetzner, has recently started charging for public IPv4 addresses - as they should! Those numbers started getting expensive. This prompted me to try and set up a new server cluster using IPv6 exclusively, and see how far I could get before having to give in a",
+            "published": "2022-12-07",
+            "authors": [
+              "9dev"
+            ],
+            "extra": {
+              "points": 686,
+              "comments": 631,
+              "discussion": "https://news.ycombinator.com/item?id=33894933"
+            },
+            "id": "eb6a55581c1f",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": "Client–server model",
+            "url": "https://en.wikipedia.org/wiki/Client%E2%80%93server_model",
+            "source": "wikipedia",
+            "snippet": "The client–server model is a form of messaging pattern in a distributed application structure that partitions tasks or workloads between the providers of a resource or service, called servers, and service requesters, called clients. Often clients and servers communicate over a co",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-26T03:34:27Z",
+              "wikidata": "Q146813"
+            },
+            "id": "0f7cd309e075",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "NEOS Server 4.0 Administrative Guide",
+            "url": "https://arxiv.org/abs/cs/0107034v1",
+            "source": "arxiv",
+            "snippet": "The NEOS Server 4.0 provides a general Internet-based client/server as a link between users and software applications. The administrative guide covers the fundamental principals behind the operation of the NEOS Server, installation and trouble-shooting of the Server software, and",
+            "published": "2001-07-26",
+            "authors": [
+              "Elizabeth D. Dolan"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "333dd6181d3b",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "Getting Started with SQL Server 2014 Administration",
+            "url": "http://cds.cern.ch/record/1706546",
+            "source": "openalex",
+            "snippet": "This is an easytofollow handson tutorial that includes real world examples of SQL Server 2014's new features. Each chapter is explained in a stepbystep manner which guides you to implement the new technology. If you want to create an highly efficient database server then this boo",
+            "published": "2014",
+            "authors": [
+              "Gethyn Ellis"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "CERN Document Server (European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "7b48aaf0eb3c",
+            "domain": "cds.cern.ch",
             "n": 8
           }
         ],
         "warnings": [
-          "openalex: HTTP 503"
+          "arxiv: timeout",
+          "openalex: HTTP 429"
         ],
         "timings": {
-          "plan": 0.4184572419999881,
-          "search": 2.1302558270000134,
-          "rank": 4.0765394569999955,
+          "plan": 0.39939807400003247,
+          "search": 12.008581778999996,
+          "rank": 8.591068657999983,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 6.6253103310000085,
-          "total": 10.45351936099999
+          "retrieve": 20.999176861000024,
+          "total": 22.94703406299999
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 14,
-        "citation_coverage": 0.6428571428571429,
+        "sentences": 7,
+        "citation_coverage": 0.7142857142857143,
         "citation_validity": 1.0,
-        "faithfulness": 0.7777777777777778
+        "faithfulness": 0.0
       }
     },
     {
@@ -1128,11 +1088,11 @@
           "The Game Awards 2026 nominees and categories",
           "The Game Awards history and significance"
         ],
-        "answer": "The Game Awards 2026 was the thirteenth annual awards ceremony honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and hosted by Geoff Keighley [1][2]. Grand Theft Auto VI led the ceremony with nine nominations and eight awards, including Game of the Year, Best Game Direction, and Best Performance for Manni L. Perez [1]. The event featured celebrity guests such as Giancarlo Esposito, Josef Fares, Shinji Mikami, and Keanu Reeves, plus musical performances by Bear McCreary, Michael McDonald, and the Weeknd [1]. Acceptance speeches at the show garnered attention for proclaiming \"Free Palestine\" and calling for a boycott of Xbox [1].",
+        "answer": "The Game Awards 2026 was the thirteenth annual awards ceremony honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and live-streamed globally [1]. Grand Theft Auto VI led the ceremony with nine nominations and eight awards, including Game of the Year, Best Game Direction, and Best Performance for Manni L. Perez [1][6]. The event featured celebrity guests Giancarlo Esposito, Josef Fares, Shinji Mikami, and Keanu Reeves, plus musical performances by Bear McCreary, Michael McDonald, and the Weeknd [1]. Acceptance speeches drew attention for proclaiming \"Free Palestine\" and calling for an Xbox boycott [1]. The awards are produced and hosted by Geoff Keighley, with a committee of representatives from Microsoft, Nintendo, and Sony selecting nominees and voting on categories [2]. Since its inception, the Game Award for Game of the Year has been given to thirteen games, with Sony Interactive Entertainment winning three times and FromSoftware being the only developer with multiple wins [6]. The most recent winner is Grand Theft Auto VI by Rockstar Games [6].",
         "followups": [
-          "What games won Game of the Year besides GTA VI?",
-          "Who hosted the ceremony and who presented awards?",
-          "What controversies arose from the acceptance speeches?"
+          "What was the significance of GTA VI's eight wins?",
+          "How did the political statements affect the ceremony's tone?",
+          "What new categories or announcements were revealed for 2027?"
         ],
         "sources": [
           {
@@ -1145,7 +1105,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-13T23:56:47Z",
+              "edited": "2026-12-14T01:49:18Z",
               "wikidata": "Q137363932"
             },
             "id": "6f068d84c89a",
@@ -1247,7 +1207,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-14T00:41:05Z",
+              "edited": "2026-12-14T01:06:45Z",
               "wikidata": "Q23648408"
             },
             "id": "e02dca2e6f61",
@@ -1274,20 +1234,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.39905357900002514,
-          "search": 0.5552356439999926,
-          "rank": 7.5591745119999985,
+          "plan": 0.35199130800003786,
+          "search": 0.40875635399999055,
+          "rank": 1.1856178300000124,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 8.513511625000007,
-          "total": 10.232224002999999
+          "retrieve": 1.9464312780000341,
+          "total": 4.580484160000026
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
-        "citation_coverage": 0.75,
+        "sentences": 7,
+        "citation_coverage": 0.8571428571428571,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1312,11 +1272,11 @@
           "GTA VI gameplay features",
           "GTA VI trailer information"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and features protagonists Jason Duval and Lucia Caminos [1][7]. Set in the fictional US state of Leonida (based on Florida), the game follows the couple as they lead a life of crime and uncover a state-wide conspiracy [1]. Lucia is the first non-optional playable female protagonist in the series and was portrayed by Manni L. Perez, who won Best Performance at The Game Awards 2026 [7]. The game's soundtrack, Grand Theft Auto VI: The Album, was released on November 20, 2026, through Atlantic Records and features artists including Justice, Dua Lipa, and Travis Scott [4]. The Original Score was composed by the French electronic duo Justice and released on December 11, 2026 [2].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. It is set in the fictional US state of Leonida, based on Florida, and features a criminal couple, Jason Duval and Lucia Caminos, as protagonists [1][7].\n\nKey facts:\n- The game's open world includes Leonida and a Miami-inspired Vice City [1].\n- The story follows Jason and Lucia as they lead a life of crime, uncover a state-wide conspiracy, and become fugitives after a botched score [1].\n- Lucia is the first non-optional playable female protagonist in the series, originally from Liberty City and a skilled fighter [7].\n- The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience different areas of Leonida [1].\n- The game's soundtrack album, released November 20, 2026, through Atlantic Records, features artists like Justice, Dua Lipa, Lana Del Rey, Morgan Wallen, and Travis Scott, and was the first video game soundtrack to top the Billboard 200 [4].\n- The original score was composed by the French electronic duo Justice, released December 11, 2026 [2].\n- The 27-minute trailer \"An Extended Look\" premiered on Netflix August 27, 2026, and crashed Netflix and Twitch due to demand [3].\n- Niko Bellic, the protagonist of Grand Theft Auto IV (2008), makes non-playable appearances in GTA VI [8].\n- The series, created by Scottish programmers David Jones and Mike Dailly at DMA Design (now Rockstar North), focuses on open-world gameplay involving driving, shooting, and completing missions [5].",
         "followups": [
-          "When is the official release date?",
-          "What new gameplay features does it introduce?",
-          "Will there be a multiplayer mode like GTA Online?"
+          "When is the release date?",
+          "What platforms will it be on?",
+          "Is there a multiplayer mode?"
         ],
         "sources": [
           {
@@ -1329,7 +1289,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-14T00:41:05Z",
+              "edited": "2026-12-14T01:06:45Z",
               "wikidata": "Q23648408"
             },
             "id": "e02dca2e6f61",
@@ -1431,7 +1391,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-13T21:24:48Z",
+              "edited": "2026-12-14T01:15:36Z",
               "wikidata": "Q119133151"
             },
             "id": "c18959d481d1",
@@ -1458,20 +1418,211 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.32771778800000106,
-          "search": 0.4371400510000001,
-          "rank": 1.5827937500000075,
+          "plan": 0.26852548100004014,
+          "search": 0.2748041790000002,
+          "rank": 3.5876364939999803,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.3476896849999775,
-          "total": 4.513274166000002
+          "retrieve": 4.131016076000037,
+          "total": 8.28678502400004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
-        "citation_coverage": 0.8571428571428571,
+        "sentences": 11,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "tiann/iDroid",
+      "context": "Open an app. You're in iOS.",
+      "stars": 11653,
+      "language": "C++",
+      "created": "2026-12-09",
+      "link": "https://github.com/tiann/iDroid",
+      "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "★ 11,653 GitHub stars since 2026-12-09 · C++",
+      "result": {
+        "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "iDroid open-source iOS app",
+          "iDroid iOS open source project features"
+        ],
+        "answer": "There is no open-source equivalent to F-Droid for iOS because Apple's App Store policies prevent third-party app stores from distributing apps directly [7]. The Wikipedia list of free and open-source iOS applications [2] exists but notes that much software is dual-licensed for non-free distribution via the App Store, and GPL v3 is incompatible with App Store distribution. GrapheneOS [3] is an open-source mobile OS focused on security and privacy, available for Google Pixel devices, but it is not compatible with iOS. Ente Auth [7] is an open-source 2FA app available on both Android and iOS, distributed through their respective official stores.",
+        "followups": [
+          "How does iDroid bypass Apple restrictions?",
+          "What features does iDroid offer?",
+          "Is iDroid compatible with iPhone models?"
+        ],
+        "sources": [
+          {
+            "title": "Ask HN: Is There an F-Droid for iOS?",
+            "url": "https://news.ycombinator.com/item?id=27560347",
+            "source": "hackernews",
+            "snippet": "I don't mean that as an alternative app store but as a list of apps that would meet the same requirement as F-Droid -- open source, free of trackers, contains warnings about anti-features -- except the apps are in the iOS App Store. The closest I can find to this concept is a Wik",
+            "published": "2021-06-19",
+            "authors": [
+              "mikece"
+            ],
+            "extra": {
+              "points": 6,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=27560347"
+            },
+            "id": "9ea9c450a9a1",
+            "domain": "news.ycombinator.com",
+            "n": 1
+          },
+          {
+            "title": "List of free and open-source iOS applications",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications",
+            "source": "wikipedia",
+            "snippet": "This is an incomplete list of notable applications (apps) that run on iOS where source code is available under a free software/open-source software license. Note however that much of this software is dual-licensed for non-free distribution via the iOS app store; for example, the ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-10-30T18:06:46Z",
+              "wikidata": "Q6621353"
+            },
+            "id": "630c642f41ba",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "GrapheneOS",
+            "url": "https://en.wikipedia.org/wiki/GrapheneOS",
+            "source": "wikipedia",
+            "snippet": "GrapheneOS () is an open-source mobile operating system focused on security and privacy, available for Google Pixel and future Motorola devices, including smartphones, tablets, and foldables. It is built on the Android Open Source Project (AOSP) and was first released in 2016. Th",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T16:03:19Z",
+              "wikidata": "Q85764357"
+            },
+            "id": "77d42f404ee6",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "List of free and open-source Android applications",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications",
+            "source": "wikipedia",
+            "snippet": "This is a list of notable applications (apps) that run on the Android platform which meet guidelines for free software and open-source software.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-02T20:09:05Z",
+              "wikidata": "Q6621352"
+            },
+            "id": "e100e6e39cd1",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Show HN: Painting Droid – Open-Source Painting App with AI",
+            "url": "https://github.com/mateuszmigas/painting-droid",
+            "source": "hackernews",
+            "snippet": "Hey HN, I'm happy to share my new project, Painting Droid. As the name suggests, it's similar to MS Paint but is open source and runs in the browser, as well as a lightweight desktop app (using Tauri) on Windows/Mac and Linux. The project is only 3 months old, but it's getting mo",
+            "published": "2024-06-08",
+            "authors": [
+              "mateuszmigas"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=40619235"
+            },
+            "id": "bbaf20e76133",
+            "domain": "github.com",
+            "n": 5
+          },
+          {
+            "title": "Android (operating system)",
+            "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
+            "source": "wikipedia",
+            "snippet": "Android is an operating system developed by Google, designed primarily for smartphones and tablets (touchscreen-based mobile devices originally; later for other devices, such as TVs), based on a modified version of the Linux kernel and other open-source software. First released i",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T17:58:34Z",
+              "wikidata": "Q94"
+            },
+            "id": "137e27e720f2",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Show HN: Ente Auth – open-source 2FA app with end-to-end encrypted backups",
+            "url": "https://news.ycombinator.com/item?id=38140828",
+            "source": "hackernews",
+            "snippet": "Hello HN, Auth[1] is an authenticator app available for Android[2][3][4], iOS[5] and web[6], that provides E2EE backups for your 2FA secrets. The app also offers an offline mode, that works just as well, minus the E2EE sync. It's built on the same cryptography primitives as our P",
+            "published": "2023-11-04",
+            "authors": [
+              "vishnumohandas"
+            ],
+            "extra": {
+              "points": 16,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=38140828"
+            },
+            "id": "8b11d6a8df77",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "Ask HN: What apps would you install if there was an extended internet outage?",
+            "url": "https://news.ycombinator.com/item?id=30507155",
+            "source": "hackernews",
+            "snippet": "Here are a few of mine, for android since that's what I have. * F-Droid This is an obvious one, F-droid is an open source app store, it can also work peer-to-peer, so you can use this to install all the other apps on other peoples phones with no internet. * Kiwix Offline wikipedi",
+            "published": "2022-03-01",
+            "authors": [
+              "traverseda"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 4,
+              "discussion": "https://news.ycombinator.com/item?id=30507155"
+            },
+            "id": "1ce7674256f7",
+            "domain": "news.ycombinator.com",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 429"
+        ],
+        "timings": {
+          "plan": 0.27455026299998053,
+          "search": 7.611772739999992,
+          "rank": 9.015605315000016,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 16.90200185399999,
+          "total": 18.537287779999986
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
