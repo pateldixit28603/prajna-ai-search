@@ -1,116 +1,107 @@
 # Prajna Daily — 2026-12-14
 
-_What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (9/9 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
+_What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (8/8 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
 ## Security
-
-### AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors — what is this about and why does it matter?
-
-<sub>▲ 387 points on Hacker News · 125 comments</sub>
-
-This news refers to a recent security research breakthrough where AI techniques were used to crack HDCP 2.x encryption—the copy protection standard used on HDMI connections—by extracting keys from approximately 303 monitors. The significance lies in undermining a widely deployed DRM system that protects 4K and HDR content on TVs, monitors, and streaming devices.
-
-Key points from the search results:
-
-- **HDCP (High-bandwidth Digital Content Protection)** is a digital copy protection system developed by Intel to prevent unauthorized copying of audio/video content across connections like HDMI, DisplayPort, and DVI ([1]).
-- **HDCP has known vulnerabilities**: Researchers have demonstrated cryptanalytic attacks on the HDCP protocol, showing it is "seriously flawed and compromised" for protecting digital content ([2]). The system's encryption has been broken using both DES and AES algorithms, with AES being deemed secure and robust, suggesting that improving HDMI authentication could involve integrating AES-based HDCP designs ([2]).
-- **DRM context**: HDCP functions as a DRM technology (alongside systems like Widevine) that governs the use and distribution of copyrighted multimedia content. DRM technologies include licensing agreements and encryption, and laws like the DMCA criminalize circumvention of these protections ([3][4]).
-- **Why it matters**: Cracking HDCP 2.x means that protected 4K/HDR content can be decrypted and potentially redistributed without authorization. This affects not only physical connections (HDMI/DisplayPort) but also streaming services that rely on similar DRM ecosystems. The attack leveraging monitor keys highlights how even hardware-based protection can be compromised through side-channel or implementation weaknesses.
-
-The vulnerability underscores the ongoing cat-and-mouse game between content protection schemes and security researchers, with implications for both legitimate users who may face stricter restrictions and pirates who gain new avenues to bypass protections.
-
-<sub>Sources: [1] [High-bandwidth Digital Content Protection](https://en.wikipedia.org/wiki/High-bandwidth_Digital_Content_Protection) · [2] [Improved High Definition Multimedia Interface Authentication Mechanism](https://doi.org/10.4236/jcc.2014.212003) · [3] [Digital rights management](https://en.wikipedia.org/wiki/Digital_rights_management) · [4] [Media Data Protection during Execution on Mobile Platforms – A Review](http://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-24328) · [5] [Recent Advances in Multimedia Information System Security](https://www.informatica.si/index.php/informatica/article/view/220) · [6] [Partial Key Overwrite Attacks in Microcontrollers: A Survey](https://doi.org/10.1007/978-3-032-01405-4_18) · [7] [Trusted Computing and Digital Rights Management Clearinghouse](http://hdl.handle.net/1811/25098) · [8] [Widevine](https://en.wikipedia.org/wiki/Widevine)</sub>
-
-## AI & ML
-
-### What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?
-
-<sub>★ 6,251 GitHub stars since 2026-12-10 · Python</sub>
-
-The search results do not contain information about the open-source project "all-uncensored-ai." The provided results cover topics such as AI council deliberation, open model adoption, malware generation, cyber deception, AI companions, algorithmic violence, ethical considerations in open source AI, and detecting AI-generated multimedia. No source mentions the project or explains why it is gaining attention.
-
-<sub>Sources: [1] [Show HN: AI Council – multi-model deliberation that runs in the browser](https://github.com/prijak/Ai-council) · [2] [Open AI in the Wild: Adoption and Adaptation of Open Models on r/LocalLLaMA](https://doi.org/10.1145/3805689.3812421) · [3] [Automated Malware Source Code Generation via Uncensored LLMs and Adversarial Evasion of Censored Model](https://doi.org/10.3390/app15179252) · [4] [Honeyquest for LLMs: Rethinking Cyber Deception for AI Attackers](https://doi.org/10.1007/978-3-032-40367-4_19) · [5] [AI Companions and the Lessons of Family Law](https://doi.org/10.2139/ssrn.5283581) · [6] [AI, Sacred Violence, and War—The Case of Gaza](https://doi.org/10.1007/978-3-031-81501-0) · [7] [Documenting Ethical Considerations in Open Source AI Models](https://doi.org/10.1145/3674805.3686679) · [8] [Detecting Multimedia Generated by Large AI Models: A Survey](https://doi.org/10.36227/techrxiv.170723324.44685515/v1)</sub>
-
-### What does the new AI research paper "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" propose, and why does it matter?
-
-<sub>▲ 136 upvotes on Hugging Face Daily Papers</sub>
-
-The paper proposes a unified formulation and taxonomy for 3D coding, treating spatial and dynamic content as executable programs rather than static assets, and introduces a counterfactual protocol to evaluate whether generated programs preserve design intent after edits [1]. It matters because current 3D generative models produce outputs that lack explicit structure for editing, simulation, and manufacturing, while 3D coding enables software-driven geometry, appearance, and behavior, with the authors cataloging 50 datasets and 71 benchmarks to address fragmentation in the field [1].
-
-<sub>Sources: [1] [3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://doi.org/10.48550/arxiv.2612.17181) · [2] [Foundations of spatial perception for robotics: Hierarchical representations and real-time systems](https://doi.org/10.1177/02783649241229725) · [3] [Towards a Unified Understanding of Robot Manipulation: A Comprehensive Survey](https://arxiv.org/abs/2510.10903v2) · [4] [Analysis of 3D pathology samples using weakly supervised AI](https://doi.org/10.1016/j.cell.2024.03.035) · [5] [Generative Models at the Frontier of Compression: A Survey on Generative Face Video Coding](https://arxiv.org/abs/2506.07369v1) · [6] [Discrete scale axis representations for 3D geometry](https://doi.org/10.1145/1778765.1778838) · [7] [Generative AI in Turbulence: Foundations, Applications, Validations and Benchmarks](https://doi.org/10.48550/arxiv.2610.35123) · [8] [Who is using AI to code? Global diffusion and impact of generative AI](https://doi.org/10.1126/science.adz9311)</sub>
-
-### What does the new AI research paper "Understanding and Harnessing Latent Knowledge in Large Foundation Models" propose, and why does it matter?
-
-<sub>▲ 90 upvotes on Hugging Face Daily Papers</sub>
-
-The paper defines latent knowledge as learned information that foundation models acquire but do not always express or use reliably, such as when rephrasing disrupts factual recall or when models answer visual questions without using the image [1]. It traces how this knowledge forms and organizes, relates it to parametric and implicit knowledge, and compares studies by content, internal carrier, method, and evidence [1]. The authors show that probes can recover information absent from answers, and targeted interventions test whether models use latent knowledge to reach decisions [1]. They also assess knowledge reuse by examining how recipients perform on new inputs and whether they still need donor models at inference [1]. The paper highlights open questions about validating perceptual and action knowledge that is hard to verbalize, distinguishing elicitation from new learning, and tracing changes across architectures [1]. This matters because it provides a framework for understanding and accessing knowledge that models already possess but may not surface, improving reliability and interpretability of large foundation models.
-
-<sub>Sources: [1] [Understanding and Harnessing Latent Knowledge in Large Foundation Models](https://doi.org/10.48550/arxiv.2612.17246) · [2] [Demystifying Network Foundation Models](https://arxiv.org/abs/2509.23089v3) · [3] [Foundation Cures Personalization: Improving Personalized Models' Prompt Consistency via Hidden Foundation Knowledge](https://arxiv.org/abs/2411.15277v3) · [4] [Harnessing Foundation Models for Image Anonymization](https://doi.org/10.1109/gem61861.2024.10585484) · [5] [PoKE: Prior Knowledge Enhanced Emotional Support Conversation with Latent Variable](https://arxiv.org/abs/2210.12640v2) · [6] [Knowledge Is Power: Harnessing Large Language Models for Enhanced Cognitive Diagnosis](https://doi.org/10.1609/aaai.v39i1.31992) · [7] [Time Travelling Pixels: Bitemporal Features Integration with Foundation Model for Remote Sensing Image Change Detection](https://arxiv.org/abs/2312.16202v1) · [8] [scDD: Latent Codes Based scRNA-seq Dataset Distillation with Foundation Model Knowledge](https://arxiv.org/abs/2503.04357v1)</sub>
-
-## Science & Space
 
 ### I found re-used images in Alzheimer's papers — what is this about and why does it matter?
 
 <sub>▲ 719 points on Hacker News · 318 comments</sub>
 
-Reusing images across scientific papers is a form of scientific misconduct that undermines research integrity. Here is what you need to know:
+Eliezer Masliah, a neuropathologist who directed the National Institute on Aging's neuroscience division from 2016 to 2024, faces scrutiny after an investigation in September 2024 revealed image manipulation across 132 of his research papers [1]. These papers influenced Alzheimer's and Parkinson's disease treatments, pharmaceutical patents, and clinical trials [1]. As of November 2026, 32 retractions have been issued [1].
 
-**What it is**
-- **Image duplication**: Researchers intentionally reusing the same images in different figures or papers to fabricate data, often manipulating them to appear as different experimental results [1][2].
-- **Image manipulation**: Cropping, rotating, or adjusting labels to hide unfavorable data or create the appearance of new findings [1][2].
-- **Self-plagiarism**: Reusing text, images, or data from previous publications without proper citation [1][3].
+This matters because image manipulation undermines the scientific foundation for therapies targeting neurodegenerative diseases. When research data is compromised, it can lead to ineffective or harmful treatments reaching patients, waste research funding, and erode public trust in science. The scale—132 papers affected—represents a significant breach of scientific integrity, particularly in fields where research directly impacts patient care and drug development.
 
-**Why it matters**
-- **Fabrication of false results**: Duplicated or manipulated images can fabricate evidence supporting incorrect conclusions, wasting resources and misleading the scientific community [1][2].
-- **Wasted funding**: Journals and funding agencies spend significant resources retracting papers and investigating misconduct cases [2].
-- **Erosion of trust**: Repeated incidents damage public confidence in scientific findings, particularly in high-stakes fields like medicine and materials science [1][5].
+The controversy highlights broader issues in scientific publishing. Image splicing—altering or relocating parts of images to present data differently—is difficult to detect without specialized forensic methods [3]. While tools exist to identify manipulated images, the field lacks comprehensive datasets and standardized detection protocols for scientific publications [3]. This case has prompted calls for stricter image verification processes and greater transparency in research publishing to protect the integrity of medical research.
 
-**Notable cases**
-- The "Image Manipulation" database documents hundreds of papers with duplicated images across fields from materials science to medicine [5].
-- A 2009 meta-analysis found ~2% of scientists admitted to falsifying, fabricating, or modifying data at least once [2].
+<sub>Sources: [1] [Eliezer Masliah](https://en.wikipedia.org/wiki/Eliezer_Masliah) · [2] [Scientific misconduct](https://en.wikipedia.org/wiki/Scientific_misconduct) · [3] [Exposing Image Splicing Traces in Scientific Publications via Uncertainty-guided Refinement](https://arxiv.org/abs/2309.16388v2) · [4] [List of scientific misconduct incidents](https://en.wikipedia.org/wiki/List_of_scientific_misconduct_incidents) · [5] [Scientific integrity](https://en.wikipedia.org/wiki/Scientific_integrity) · [6] [Photograph manipulation](https://en.wikipedia.org/wiki/Photograph_manipulation) · [7] [List of crowdsourcing projects](https://en.wikipedia.org/wiki/List_of_crowdsourcing_projects) · [8] [Face masks during the COVID-19 pandemic](https://en.wikipedia.org/wiki/Face_masks_during_the_COVID-19_pandemic)</sub>
 
-**Prevention**
-- Journals now use automated image-detection software to screen submissions [3].
-- Researchers must follow ethical guidelines and disclose any image adjustments made during processing [1][4].
+### AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors — what is this about and why does it matter?
 
-This practice matters because it compromises the validity of the scientific record and can have real-world consequences when flawed research informs policy or clinical practice.
+<sub>▲ 389 points on Hacker News · 126 comments</sub>
 
-<sub>Sources: [1] [Scientific misconduct](https://en.wikipedia.org/wiki/Scientific_misconduct) · [2] [List of scientific misconduct incidents](https://en.wikipedia.org/wiki/List_of_scientific_misconduct_incidents) · [3] [Academic journal](https://en.wikipedia.org/wiki/Academic_journal) · [4] [Elastomeric respirator](https://en.wikipedia.org/wiki/Elastomeric_respirator) · [5] [Materials science](https://en.wikipedia.org/wiki/Materials_science) · [6] [Face masks during the COVID-19 pandemic](https://en.wikipedia.org/wiki/Face_masks_during_the_COVID-19_pandemic) · [7] [Large language model](https://en.wikipedia.org/wiki/Large_language_model) · [8] [AI safety](https://en.wikipedia.org/wiki/AI_safety)</sub>
+This news refers to a security research breakthrough where an AI agent successfully cracked HDMI's HDCP 2.x encryption by extracting keys from 303 monitors. The significance lies in demonstrating that HDCP, the digital copy protection standard designed to prevent unauthorized copying of audio-visual content, can be compromised through automated means [1]. This matters because HDCP is widely deployed across devices using DisplayPort, DVI, and HDMI connections, and its vulnerability undermines the content protection business model that requires manufacturers to obtain licenses from Intel's Digital Content Protection LLC [1].
+
+The implications are substantial for the digital rights management ecosystem [2]. HDCP's requirement that manufacturers pay annual fees and submit to licensing conditions [1] becomes problematic if the encryption can be routinely bypassed. This vulnerability potentially affects the broader DRM landscape, where technologies like those described in digital rights management frameworks [2] rely on similar encryption principles to control access to copyrighted content. The case highlights the ongoing tension between content protection systems and security researchers seeking to understand their limitations, particularly when decryption technology limitations are examined for copyright policing purposes [3].
+
+For consumers and device manufacturers, this development suggests potential risks to the security models surrounding high-definition content transmission. The requirement that devices "frustrate attempts to defeat the content protection requirements" [1] may become increasingly difficult to enforce. This research contributes to ongoing discussions about the effectiveness of technological protection measures and whether limitations on decryption technology serve as effective solutions for policing copyright [3].
+
+<sub>Sources: [1] [High-bandwidth Digital Content Protection](https://en.wikipedia.org/wiki/High-bandwidth_Digital_Content_Protection) · [2] [Digital rights management](https://en.wikipedia.org/wiki/Digital_rights_management) · [3] [Focusing on Infringement: Why Limitations on Decryption Technology Are Not the Solution to Policing Copyright](https://scholarlycommons.law.case.edu/cgi/viewcontent.cgi?article=1470&context=caselrev) · [4] [Augmenting Security and Privacy in the Virtual Realm: An Analysis of Extended Reality Devices](https://doi.org/10.1109/msec.2023.3332004) · [5] [Ensuring Users' Privacy and Security on Mobile Devices](https://escholarship.org/uc/item/622899qh) · [6] [Evaluation of LLM-based Tools for the Automated Repair of Security Vulnerabilities in Android Apps](https://hdl.handle.net/20.500.12608/64049)</sub>
+
+## AI & ML
+
+### What does the new AI research paper "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" propose, and why does it matter?
+
+<sub>▲ 136 upvotes on Hugging Face Daily Papers</sub>
+
+The search results do not contain a paper titled "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications." No information about this specific work can be found in the provided text. I can only discuss the topics and findings present in the available results.
+
+<sub>Sources: [1] [Towards a Unified Understanding of Robot Manipulation: A Comprehensive Survey](https://arxiv.org/abs/2510.10903v2) · [2] [Generative Models at the Frontier of Compression: A Survey on Generative Face Video Coding](https://arxiv.org/abs/2506.07369v1) · [3] [Studying How Configurations Impact Code Generation in LLMs: the Case of ChatGPT](https://arxiv.org/abs/2502.17450v1) · [4] [Evaluating the Environmental Impact of using SLMs and Prompt Engineering for Code Generation](https://arxiv.org/abs/2604.02776v1) · [5] [FlowRL: A Taxonomy and Modular Framework for Reinforcement Learning with Diffusion Policies](https://arxiv.org/abs/2603.27450v2) · [6] [How Different Tokenization Algorithms Impact LLMs and Transformer Models for Binary Code Analysis](https://arxiv.org/abs/2511.03825v1) · [7] [Channel Coding Toward 6G: Technical Overview and Outlook](https://arxiv.org/abs/2405.07547v1) · [8] [Predicting the Impact of Batch Refactoring Code Smells on Application Resource Consumption](https://arxiv.org/abs/2306.15763v1)</sub>
+
+### What does the new AI research paper "Understanding and Harnessing Latent Knowledge in Large Foundation Models" propose, and why does it matter?
+
+<sub>▲ 90 upvotes on Hugging Face Daily Papers</sub>
+
+The search results do not contain a paper titled "Understanding and Harnessing Latent Knowledge in Large Foundation Models." Therefore, I cannot answer the question based on the provided sources. 
+
+However, the results cover several related AI research topics:
+
+- **Cognitive interpretability** [1]: Mechanistic interpretability (MI) studies features and implicit algorithms in foundation models, drawing parallels to cognitive science to interpret "black box" systems.
+- **Robot world models** [2]: DreamDojo learns from 44k hours of human videos to simulate physics and enable precise action controllability in robotics.
+- **EEG foundation models** [3]: NeuroTTT bridges pretraining-downstream misalignment via test-time training, improving robustness in brain-computer interface tasks.
+- **LLM user profiling** [4]: Leverages large language models to generate interpretable natural language user profiles from social media data.
+- **Causal representation learning** [5]: Aims to learn latent variables with causal model semantics without direct supervision, addressing identifiability challenges in high-dimensional data.
+- **Physical-grounded 3D generation** [6]: PhysX-3D proposes a framework for generating 3D assets with plausible physical properties, bridging the gap between virtual and physical domains.
+
+If you have questions about any of these specific topics, I can provide answers based on the search results.
+
+<sub>Sources: [1] [The Cognitive Revolution in Interpretability: From Explaining Behavior to Interpreting Representations and Algorithms](https://arxiv.org/abs/2408.05859v1) · [2] [DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos](https://arxiv.org/abs/2602.06949v1) · [3] [NeuroTTT: Bridging Pretraining-Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](https://arxiv.org/abs/2509.26301v2) · [4] [From Millions of Tweets to Actionable Insights: Leveraging LLMs for User Profiling](https://arxiv.org/abs/2505.06184v1) · [5] [Identifiable Causal Representation Learning: Unsupervised, Multi-View, and Multi-Environment](https://arxiv.org/abs/2406.13371v1) · [6] [PhysX-3D: Physical-Grounded 3D Asset Generation](https://arxiv.org/abs/2507.12465v4)</sub>
+
+## Science & Space
 
 ### Disappearing White Christmas — what is this about and why does it matter?
 
-<sub>▲ 384 points on Hacker News · 209 comments</sub>
+<sub>▲ 385 points on Hacker News · 213 comments</sub>
 
-Disappearing White Christmas refers to the declining likelihood of snow cover on the ground during Christmas Day, driven by warming temperatures linked to climate change. This matters because it impacts cultural traditions, agriculture, and winter tourism economies that depend on reliable snowfall.
+Disappearing White Christmas refers to the observed decline in the probability of snow on Christmas Day, driven by warming temperatures and shifting climate patterns. It matters because it reflects broader climate change impacts on seasonal traditions and ecosystems.
 
-Key points from the search results:
+Key findings from the search results:
 
-- **Fraser firs** are cultivated as Christmas trees and are native to the Appalachian Mountains, where they face threats from the balsam woolly adelgid and climate change [1].
-- **Christmas trees** are traditionally evergreen conifers (spruce, fir, pine) and are central to holiday customs [6].
-- **Climate change** has increased prominence in popular culture since the late 20th century, with scientific consensus often lagging behind public awareness [2].
-- **Lake-effect snow** and broader climate phenomena like ENSO disrupt normal weather patterns, potentially reducing snow reliability in traditional Christmas regions [4][5].
+- **UK data (Result [1])**: Two exceptional Christmases (2009, 2010) determine whether a decline in lying snow is statistically clear. The main trend model finds no significant decline (odds ratio per decade 0.89, 95% CI 0.68 to 1.16), but a rank test on the national series finds fewer snowy Christmases (Kendall's tau -0.23, p = 0.004) [1]. Christmas Day has warmed by 0.49 °C per decade since 1950 [1]. Odds rise with height (3.39 per 100 m) and latitude (1.65 per degree north), ranging from never in Bournemouth to most years in Highland towns [1].
 
-The trend toward fewer white Christmases is a direct consequence of rising global temperatures, which reduce snow accumulation even in historically snowy regions. This shift threatens the traditional image of a snowy holiday and affects industries reliant on winter conditions.
+- **Germany CMIP6 models (Result [2])**: Over 1950–2025, the Germany-wide probability of a White Christmas is 21.8% in observations (SNOWRAS) and 21.4% in the eight-model mean. Probability falls from 27.3% at pre-industrial reference to 11.2% at +2K warming and 6.1% at +3K, with highest residual probabilities in southern Germany [2]. Observations decrease more rapidly with warming than the model mean [2].
 
-<sub>Sources: [1] [Fraser fir](https://en.wikipedia.org/wiki/Fraser_fir) · [2] [Climate change in popular culture](https://en.wikipedia.org/wiki/Climate_change_in_popular_culture) · [3] [Christmas music](https://en.wikipedia.org/wiki/Christmas_music) · [4] [El Niño–Southern Oscillation](https://en.wikipedia.org/wiki/El_Ni%C3%B1o%E2%80%93Southern_Oscillation) · [5] [Lake-effect snow](https://en.wikipedia.org/wiki/Lake-effect_snow) · [6] [Christmas tree](https://en.wikipedia.org/wiki/Christmas_tree) · [7] [Utqiagvik, Alaska](https://en.wikipedia.org/wiki/Utqiagvik,_Alaska) · [8] [Climate of Finland](https://en.wikipedia.org/wiki/Climate_of_Finland)</sub>
+- **General context**: White Christmas probability is influenced by elevation, latitude, and global mean temperature rise. Model projections suggest significant reductions under future warming scenarios.
+
+[1][2]
+
+<sub>Sources: [1] [What Are the Odds of a White Christmas? Snow on Christmas Day in 116 UK Towns from Reanalysis, 1940 to 2025](https://doi.org/10.5281/zenodo.24132734) · [2] [White Christmas in Germany in CMIP6 global climate models](https://doi.org/10.5281/zenodo.24758607) · [3] [White-tailed deer damage to experimental apple and Christmas trees in Ohio](http://rave.ohiolink.edu/etdc/view?acc_num=osu1487841975358863) · [4] [Christmas creep](https://en.wikipedia.org/wiki/Christmas_creep) · [5] [ENHANCING THE SCIENTIFIC VALUE OF THE CHRISTMAS BIRD COUNT](https://doi.org/10.1093/auk/122.1.338) · [6] [El Niño–Southern Oscillation](https://en.wikipedia.org/wiki/El_Ni%C3%B1o%E2%80%93Southern_Oscillation) · [7] [2025–26 North American winter](https://en.wikipedia.org/wiki/2025%E2%80%9326_North_American_winter) · [8] [Christmas](https://en.wikipedia.org/wiki/Christmas)</sub>
 
 ## Gadgets
 
 ### What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?
 
-<sub>★ 11,524 GitHub stars since 2026-12-09 · C++</sub>
+<sub>★ 11,533 GitHub stars since 2026-12-09 · C++</sub>
 
-Open-source mobile operating systems and app stores exist for both Android and iOS platforms, though with significant differences in licensing and availability.
+iDroid is not a widely recognized open-source project in the provided search results. The term appears to be a conceptual reference rather than a specific software initiative. The results focus on existing open-source mobile ecosystems, operating systems, and application lists for iOS and Android.
 
-Android-based open-source operating systems include GrapheneOS, which is focused on security and privacy and is available for Google Pixel devices [3]. The Android Open Source Project (AOSP) forms the foundation of the Android operating system, which is free and open-source software primarily licensed under Apache License [5]. Various free and open-source applications are available for Android through platforms like F-Droid [6], and notable open-source Android apps are documented in Wikipedia lists [4][8].
+Key points from the search results:
 
-For iOS, notable open-source applications exist but face distribution limitations [1]. The iOS platform itself is proprietary, and many open-source applications are dual-licensed for non-free distribution via the App Store due to licensing incompatibilities, such as GPL v3 not being compatible with the App Store [1]. F-Droid is specifically for Android devices and does not support iOS [2][6].
+- **iOS open-source apps**: Result [3] lists notable free and open-source applications that run on iOS, though much is dual-licensed for non-free distribution via the App Store. GPL version 3 is incompatible with the App Store [3].
 
-The open-source landscape for mobile platforms continues to evolve, with projects like DoNotNotify recently open-sourcing their Android notification control application [6], and community discussions ongoing about increasing FOSS awareness and adoption [7].
+- **Android open-source status**: Android (Result [8]) is built on the Android Open Source Project (AOSP), which is free and open-source software primarily licensed under the Apache License. However, most devices run a proprietary "Android open-core" version with Google Mobile Services pre-installed [8].
 
-GrapheneOS Foundation was established in Toronto by project contributors, with the operating system built on AOSP and using permissive licenses like MIT and Apache 2.0 for system components [3].
+- **GrapheneOS**: Result [5] describes GrapheneOS as an open-source mobile OS focused on security and privacy, available for Google Pixel devices. It is built on AOSP and uses permissive licenses (MIT, Apache 2.0) with some GNU GPL-2.0 components [5].
 
-<sub>Sources: [1] [List of free and open-source iOS applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications) · [2] [[Q] Open source (MIT/BSD/Apache/Eclipse licensed) app store?](https://news.ycombinator.com/item?id=8983032) · [3] [GrapheneOS](https://en.wikipedia.org/wiki/GrapheneOS) · [4] [List of free and open-source Android applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications) · [5] [Android (operating system)](https://en.wikipedia.org/wiki/Android_(operating_system)) · [6] [DoNotNotify is now Open Source](https://donotnotify.com/opensource.html) · [7] [Ask HN: Why are *most* people not interested in FOSS/OSS and can we change that](https://news.ycombinator.com/item?id=45558430) · [8] [Sky Map](https://en.wikipedia.org/wiki/Sky_Map)</sub>
+- **F-Droid alternative for iOS**: Result [1] discusses the lack of an F-Droid-like list for iOS that warns about trackers and anti-features, noting a Wikipedia page exists but lacks depth on these concerns [1].
+
+- **Keep Android Open campaign**: Result [4] mentions a 2025 campaign opposing Google's policy requiring app developer identity registration, which could impact independent app ecosystems [4].
+
+- **Mobile open-source donations**: Result [3] highlights F-Droid, GrapheneOS, and Briar as key projects for mobile open-source donation portfolios, emphasizing that without secure open-source OS, app stores, and communication apps, viable alternatives remain limited [3].
+
+The search results do not contain information about a specific project called "iDroid." Attention in open-source mobile circles likely stems from ongoing efforts to create transparent, tracker-free application repositories and secure operating systems for mobile devices.
+
+<sub>Sources: [1] [Ask HN: Is There an F-Droid for iOS?](https://news.ycombinator.com/item?id=27560347) · [2] [Ask HN: Donating to the mobile open source community – most impactful projects?](https://news.ycombinator.com/item?id=28718049) · [3] [List of free and open-source iOS applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications) · [4] [Keep Android Open](https://en.wikipedia.org/wiki/Keep_Android_Open) · [5] [GrapheneOS](https://en.wikipedia.org/wiki/GrapheneOS) · [6] [List of free and open-source Android applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications) · [7] [Show HN: Painting Droid – Open-Source Painting App with AI](https://github.com/mateuszmigas/painting-droid) · [8] [Android (operating system)](https://en.wikipedia.org/wiki/Android_(operating_system))</sub>
 
 ## Big Tech & Startups
 
@@ -118,15 +109,15 @@ GrapheneOS Foundation was established in Toronto by project contributors, with t
 
 <sub>👁 62,376 Wikipedia views yesterday</sub>
 
-The Game Awards 2026 was an award show honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and live-streamed globally [1]. Grand Theft Auto VI led the ceremony with nine nominations and eight awards, including Game of the Year, Best Game Direction, and Best Performance for Manni L. Perez [1]. The event featured celebrity guests Giancarlo Esposito, Josef Fares, Shinji Mikami, and Keanu Reeves, plus musical performances by Bear McCreary, Michael McDonald, and the Weeknd [1]. Several new games were announced, including Ace Attorney: Next Chapter, Armored Core Prisoner's Vigil, BioShock Memento Mori, and It Takes Another Two [1]. Acceptance speeches proclaiming "Free Palestine" and calling for an Xbox boycott also drew attention [1].
+The Game Awards 2026 was the thirteenth annual awards ceremony honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and hosted by Geoff Keighley [1][2]. Grand Theft Auto VI led the ceremony with nine nominations and eight awards, including Game of the Year, Best Game Direction, and Best Performance for Manni L. Perez [1]. The event featured celebrity guests such as Giancarlo Esposito, Josef Fares, Shinji Mikami, and Keanu Reeves, plus musical performances by Bear McCreary, Michael McDonald, and the Weeknd [1]. Acceptance speeches at the show garnered attention for proclaiming "Free Palestine" and calling for a boycott of Xbox [1].
 
-<sub>Sources: [1] [The Game Awards 2026](https://en.wikipedia.org/wiki/The_Game_Awards_2026) · [2] [The Game Awards](https://en.wikipedia.org/wiki/The_Game_Awards) · [3] [The Game Awards 2025](https://en.wikipedia.org/wiki/The_Game_Awards_2025) · [4] [2026 Streamer Awards](https://en.wikipedia.org/wiki/2026_Streamer_Awards) · [5] [The Legend of Zelda: Ocarina of Time (2026 video game)](https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time_(2026_video_game)) · [6] [The Game Award for Game of the Year](https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year) · [7] [2026 in video games](https://en.wikipedia.org/wiki/2026_in_video_games) · [8] [Resident Evil (2026 film)](https://en.wikipedia.org/wiki/Resident_Evil_(2026_film))</sub>
+<sub>Sources: [1] [The Game Awards 2026](https://en.wikipedia.org/wiki/The_Game_Awards_2026) · [2] [The Game Awards](https://en.wikipedia.org/wiki/The_Game_Awards) · [3] [The Game Awards 2025](https://en.wikipedia.org/wiki/The_Game_Awards_2025) · [4] [2026 Streamer Awards](https://en.wikipedia.org/wiki/2026_Streamer_Awards) · [5] [The Game Awards 2021](https://en.wikipedia.org/wiki/The_Game_Awards_2021) · [6] [The Game Award for Game of the Year](https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year) · [7] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [8] [D.I.C.E. Award for Game of the Year](https://en.wikipedia.org/wiki/D.I.C.E._Award_for_Game_of_the_Year)</sub>
 
 ### Who or what is Grand Theft Auto VI, and what are the key facts to know?
 
 <sub>👁 59,809 Wikipedia views yesterday</sub>
 
-Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth entry overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy [1][3]. The game features an open world including Leonida and a Miami-inspired Vice City, and its soundtrack album, released November 20, 2026, features artists like Justice, Dua Lipa, and Travis Scott [4][2].
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and features protagonists Jason Duval and Lucia Caminos [1][7]. Set in the fictional US state of Leonida (based on Florida), the game follows the couple as they lead a life of crime and uncover a state-wide conspiracy [1]. Lucia is the first non-optional playable female protagonist in the series and was portrayed by Manni L. Perez, who won Best Performance at The Game Awards 2026 [7]. The game's soundtrack, Grand Theft Auto VI: The Album, was released on November 20, 2026, through Atlantic Records and features artists including Justice, Dua Lipa, and Travis Scott [4]. The Original Score was composed by the French electronic duo Justice and released on December 11, 2026 [2].
 
-<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: Original Score](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score) · [3] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [4] [Grand Theft Auto VI: The Album](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album) · [5] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [6] [Grand Theft Auto V](https://en.wikipedia.org/wiki/Grand_Theft_Auto_V) · [7] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [8] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos)</sub>
+<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: Original Score](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score) · [3] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [4] [Grand Theft Auto VI: The Album](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album) · [5] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [6] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [7] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [8] [Niko Bellic](https://en.wikipedia.org/wiki/Niko_Bellic)</sub>
 
