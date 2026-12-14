@@ -1,0 +1,1779 @@
+{
+  "date": "2026-12-14",
+  "mode": "NVIDIA NIM (9/9 answers by the LLM)",
+  "categories_by": "nvidia",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "points": 387,
+      "comments": 125,
+      "link": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+      "discussion": "https://news.ycombinator.com/item?id=50869724",
+      "question": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 387 points on Hacker News · 125 comments",
+      "result": {
+        "question": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "HDCP 2.x encryption keys leak",
+          "HDMI HDCP vulnerability 303 monitors",
+          "why HDCP encryption matters for HDMI"
+        ],
+        "answer": "This news refers to a recent security research breakthrough where AI techniques were used to crack HDCP 2.x encryption—the copy protection standard used on HDMI connections—by extracting keys from approximately 303 monitors. The significance lies in undermining a widely deployed DRM system that protects 4K and HDR content on TVs, monitors, and streaming devices.\n\nKey points from the search results:\n\n- **HDCP (High-bandwidth Digital Content Protection)** is a digital copy protection system developed by Intel to prevent unauthorized copying of audio/video content across connections like HDMI, DisplayPort, and DVI ([1]).\n- **HDCP has known vulnerabilities**: Researchers have demonstrated cryptanalytic attacks on the HDCP protocol, showing it is \"seriously flawed and compromised\" for protecting digital content ([2]). The system's encryption has been broken using both DES and AES algorithms, with AES being deemed secure and robust, suggesting that improving HDMI authentication could involve integrating AES-based HDCP designs ([2]).\n- **DRM context**: HDCP functions as a DRM technology (alongside systems like Widevine) that governs the use and distribution of copyrighted multimedia content. DRM technologies include licensing agreements and encryption, and laws like the DMCA criminalize circumvention of these protections ([3][4]).\n- **Why it matters**: Cracking HDCP 2.x means that protected 4K/HDR content can be decrypted and potentially redistributed without authorization. This affects not only physical connections (HDMI/DisplayPort) but also streaming services that rely on similar DRM ecosystems. The attack leveraging monitor keys highlights how even hardware-based protection can be compromised through side-channel or implementation weaknesses.\n\nThe vulnerability underscores the ongoing cat-and-mouse game between content protection schemes and security researchers, with implications for both legitimate users who may face stricter restrictions and pirates who gain new avenues to bypass protections.",
+        "followups": [
+          "How does this affect my 4K streaming setup?",
+          "Can this be patched via firmware update?",
+          "What devices are most vulnerable to this exploit?"
+        ],
+        "sources": [
+          {
+            "title": "High-bandwidth Digital Content Protection",
+            "url": "https://en.wikipedia.org/wiki/High-bandwidth_Digital_Content_Protection",
+            "source": "wikipedia",
+            "snippet": "High-bandwidth Digital Content Protection (HDCP) is a form of digital copy protection developed by Intel Corporation to prevent copying of digital audio and video content as it travels across connections. Types of connections include DisplayPort (DP), Digital Visual Interface (DV",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T17:02:18Z",
+              "wikidata": "Q1063710"
+            },
+            "id": "56e48f7927a0",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Improved High Definition Multimedia Interface Authentication Mechanism",
+            "url": "https://doi.org/10.4236/jcc.2014.212003",
+            "source": "openalex",
+            "snippet": "Security information has become so significant in transmission due to the rapid advancement in digital data exchange. Thus, it is necessary to protect the confidentiality and licensing of video content from illegal access. Currently, High-bandwidth Digital Content Protection (HDC",
+            "published": "2014",
+            "authors": [
+              "R. N. Iyare",
+              "SD Walker"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Journal of Computer and Communications",
+              "license": "CC0 metadata"
+            },
+            "id": "02589d57af31",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Digital rights management",
+            "url": "https://en.wikipedia.org/wiki/Digital_rights_management",
+            "source": "wikipedia",
+            "snippet": "Digital rights management (DRM) is the management of legal access to digital content. Various tools or technological protection measures, such as access control technologies, can restrict the use of proprietary hardware and copyrighted works. DRM technologies govern the use, modi",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T01:16:08Z",
+              "wikidata": "Q192532"
+            },
+            "id": "6ccfbbc7ca37",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Media Data Protection during Execution on Mobile Platforms – A Review",
+            "url": "http://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-24328",
+            "source": "openalex",
+            "snippet": "Multimedia content streaming has become an essential part of digital life. The media-on-demand (e.g., video on demand) service of certain enterprises, such as Netflix, Hulu, and Amazon etc. is changing the equations in which media content were accessed. The days, when one has to ",
+            "published": "2014",
+            "authors": [
+              "Manoranjan Mohanty",
+              "Viktor Do",
+              "Christian Gehrmann"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "RISE Research Institutes of Sweden DiVA Portal",
+              "license": "CC0 metadata"
+            },
+            "id": "cb718da16d9b",
+            "domain": "urn.kb.se",
+            "n": 4
+          },
+          {
+            "title": "Recent Advances in Multimedia Information System Security",
+            "url": "https://www.informatica.si/index.php/informatica/article/view/220",
+            "source": "openalex",
+            "snippet": "A multimedia communication system enables multimedia data's generation, storage, management, distribution, receiving, consuming, editing, sharing, and so on. In such systems, there are various security issues, which must be considered such as eavesdropping, intrusion, forgery, pi",
+            "published": "2009",
+            "authors": [
+              "Shiguo Lian",
+              "Dimitris N. Kanellopoulos",
+              "Giancarlo Ruffo"
+            ],
+            "extra": {
+              "cited_by": 123,
+              "venue": "Informatica",
+              "license": "CC0 metadata"
+            },
+            "id": "b3b68eedcaf6",
+            "domain": "informatica.si",
+            "n": 5
+          },
+          {
+            "title": "Partial Key Overwrite Attacks in Microcontrollers: A Survey",
+            "url": "https://doi.org/10.1007/978-3-032-01405-4_18",
+            "source": "openalex",
+            "snippet": "Partial Key Overwrite Attacks in Microcontrollers: A Survey",
+            "published": "2025",
+            "authors": [
+              "pcy Sluys",
+              "Lennert Wouters",
+              "Benedikt Gierlichs",
+              "Ingrid M.R. Verbauwhede"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Lecture notes in computer science",
+              "license": "CC0 metadata"
+            },
+            "id": "61158caf056b",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Trusted Computing and Digital Rights Management Clearinghouse",
+            "url": "http://hdl.handle.net/1811/25098",
+            "source": "openalex",
+            "snippet": "Presently, security threats from computer viruses to malicious intrusion imperil computer users. To mitigate and counter these threats, a consortium of hardware and software vendors and consumer-electronics manufacturers are implementing “trusted computing” (TC) standards on pres",
+            "published": "2007",
+            "authors": [
+              "Adam C. Champion"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "The Knowledge Bank (The Ohio State University)",
+              "license": "CC0 metadata"
+            },
+            "id": "43261ca56362",
+            "domain": "hdl.handle.net",
+            "n": 7
+          },
+          {
+            "title": "Widevine",
+            "url": "https://en.wikipedia.org/wiki/Widevine",
+            "source": "wikipedia",
+            "snippet": "Widevine is a proprietary digital rights management (DRM) system that is included in most Chromium-based web browsers and in the Android operating system. It is used by streaming services (including Netflix, Amazon Prime Video, Peacock, and Hulu) to allow authorized users to view",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T21:49:27Z",
+              "wikidata": "Q48770824"
+            },
+            "id": "fc2d2d810c29",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 503"
+        ],
+        "timings": {
+          "plan": 0.4105870770000024,
+          "search": 11.415322326000023,
+          "rank": 2.8062523899999974,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 14.632216728000003,
+          "total": 20.501925976999985
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 12,
+        "citation_coverage": 0.3333333333333333,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "51bodila/all-uncensored-ai",
+      "context": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "stars": 6251,
+      "language": "Python",
+      "created": "2026-12-10",
+      "link": "https://github.com/51bodila/all-uncensored-ai",
+      "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "★ 6,251 GitHub stars since 2026-12-10 · Python",
+      "result": {
+        "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "all-uncensored-ai open source installation",
+          "uncensored AI models Ollama setup",
+          "all-uncensored-ai device compatibility"
+        ],
+        "answer": "The search results do not contain information about the open-source project \"all-uncensored-ai.\" The provided results cover topics such as AI council deliberation, open model adoption, malware generation, cyber deception, AI companions, algorithmic violence, ethical considerations in open source AI, and detecting AI-generated multimedia. No source mentions the project or explains why it is gaining attention.",
+        "followups": [
+          "How does it compare to existing Ollama models?",
+          "What hardware is required to run it?",
+          "Is it safe to use offline?"
+        ],
+        "sources": [
+          {
+            "title": "Show HN: AI Council – multi-model deliberation that runs in the browser",
+            "url": "https://github.com/prijak/Ai-council",
+            "source": "hackernews",
+            "snippet": "There's LLM Council and similar tools, but they use predefined model lineups. This one is different in a few ways that mattered to me: *Bring your own models.* Mix Ollama (local), OpenAI, Anthropic, Groq, Google — or any OpenAI-compatible endpoint — in whatever combination you wa",
+            "published": "2026-02-21",
+            "authors": [
+              "prijak"
+            ],
+            "extra": {
+              "points": 5,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47095909"
+            },
+            "id": "32a61a36abb7",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "Open AI in the Wild: Adoption and Adaptation of Open Models on r/LocalLLaMA",
+            "url": "https://doi.org/10.1145/3805689.3812421",
+            "source": "openalex",
+            "snippet": "Existing work on AI openness has focused on defining what technical components or release practices qualify a system as “open”. However, less is known about how openness is understood and put into practice by people who adopt and adapt these models under real-world constraints. I",
+            "published": "2026",
+            "authors": [
+              "Woohyeuk Lee",
+              "James Howison",
+              "Min Kyung Lee",
+              "Hanlin Li"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
+              "license": "CC0 metadata"
+            },
+            "id": "8391c994f4c0",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Automated Malware Source Code Generation via Uncensored LLMs and Adversarial Evasion of Censored Model",
+            "url": "https://doi.org/10.3390/app15179252",
+            "source": "openalex",
+            "snippet": "Malicious programs, commonly called malware, have had a pervasive presence in the world for nearly forty years and have continued to evolve and multiply exponentially. On the other hand, there are multiple research works focused on malware detection with different strategies that",
+            "published": "2025",
+            "authors": [
+              "Raúl Acosta-Bermejo",
+              "José Alexis Terrazas-Chavez",
+              "Eleazar Aguirre Anaya"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "Applied Sciences",
+              "license": "CC0 metadata"
+            },
+            "id": "cd9aee85f778",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Honeyquest for LLMs: Rethinking Cyber Deception for AI Attackers",
+            "url": "https://doi.org/10.1007/978-3-032-40367-4_19",
+            "source": "openalex",
+            "snippet": "Honeyquest for LLMs: Rethinking Cyber Deception for AI Attackers",
+            "published": "2026",
+            "authors": [
+              "Kerri Prinos",
+              "Lilianne Brush",
+              "Cameron Denton"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "Lecture notes in computer science",
+              "license": "CC0 metadata"
+            },
+            "id": "c5ad6d08cebf",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "AI Companions and the Lessons of Family Law",
+            "url": "https://doi.org/10.2139/ssrn.5283581",
+            "source": "openalex",
+            "snippet": "AI Companions and the Lessons of Family Law",
+            "published": "2025",
+            "authors": [
+              "Clare Huntington"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "SSRN Electronic Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "8d73ed0f9d73",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "AI, Sacred Violence, and War—The Case of Gaza",
+            "url": "https://doi.org/10.1007/978-3-031-81501-0",
+            "source": "openalex",
+            "snippet": "An open access book on Israel’s use of Algorithmic Intelligence (AI) and other military high tech in the torture and seizure of the Gaza Strip",
+            "published": "2025",
+            "authors": [
+              "Chris Hables Gray"
+            ],
+            "extra": {
+              "cited_by": 32,
+              "venue": "Springer eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "43c88530ebdb",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Documenting Ethical Considerations in Open Source AI Models",
+            "url": "https://doi.org/10.1145/3674805.3686679",
+            "source": "openalex",
+            "snippet": "Background: The development of AI-enabled software heavily depends on AI model documentation, such as model cards, due to different domain expertise between software engineers and model developers. From an ethical standpoint, AI model documentation conveys critical information on",
+            "published": "2024",
+            "authors": [
+              "Haoyu Gao",
+              "Mansooreh Zahedi",
+              "Christoph Treude",
+              "Sarita Rosenstock",
+              "Marc Cheong"
+            ],
+            "extra": {
+              "cited_by": 34,
+              "venue": "Proceedings of the ... ACM-IEEE International Symposium on Empirical Software Engineering and Measurement/International Symposium on Empirical Software Engineering and Measurement",
+              "license": "CC0 metadata"
+            },
+            "id": "84c347f1d7e0",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Detecting Multimedia Generated by Large AI Models: A Survey",
+            "url": "https://doi.org/10.36227/techrxiv.170723324.44685515/v1",
+            "source": "openalex",
+            "snippet": "The rapid advancement of Large AI Models (LAIMs), particularly diffusion models and large language models, has marked a new era where AI-generated multimedia is increasingly integrated into various aspects of daily life. Although beneficial in numerous fields, this content presen",
+            "published": "2024",
+            "authors": [
+              "Lin Li",
+              "Neeraj Gupta",
+              "Yue Zhang",
+              "Hainan Ren",
+              "Chun-Hao Liu",
+              "Feng Ding"
+            ],
+            "extra": {
+              "cited_by": 163,
+              "venue": "TechRxiv",
+              "license": "CC0 metadata"
+            },
+            "id": "0dbb0ba0f7f9",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5659938430000011,
+          "search": 3.5936686539999982,
+          "rank": 2.374159712999983,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 6.533940543,
+          "total": 8.152492093999996
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "upvotes": 136,
+      "context": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and d",
+      "link": "https://huggingface.co/papers/2612.17181",
+      "question": "What does the new AI research paper \"3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 136 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "3D Coding AI research paper foundations representations methods benchmarks applications",
+          "3D Coding AI paper significance impact"
+        ],
+        "answer": "The paper proposes a unified formulation and taxonomy for 3D coding, treating spatial and dynamic content as executable programs rather than static assets, and introduces a counterfactual protocol to evaluate whether generated programs preserve design intent after edits [1]. It matters because current 3D generative models produce outputs that lack explicit structure for editing, simulation, and manufacturing, while 3D coding enables software-driven geometry, appearance, and behavior, with the authors cataloging 50 datasets and 71 benchmarks to address fragmentation in the field [1].",
+        "followups": [
+          "What are the main challenges in current 3D generative models?",
+          "How does executable program representation enable 3D editing?",
+          "What practical applications does 3D coding enable?"
+        ],
+        "sources": [
+          {
+            "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+            "url": "https://doi.org/10.48550/arxiv.2612.17181",
+            "source": "openalex",
+            "snippet": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software tur",
+            "published": "2026",
+            "authors": [
+              "Junwei He",
+              "Hongbo Ma",
+              "Qinfeng Xiao",
+              "Jiakui Hu",
+              "Heyuan Li",
+              "Xiangchen Yin"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ecb69a67d2aa",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Foundations of spatial perception for robotics: Hierarchical representations and real-time systems",
+            "url": "https://doi.org/10.1177/02783649241229725",
+            "source": "openalex",
+            "snippet": "3D spatial perception is the problem of building and maintaining an actionable and persistent representation of the environment in real-time using sensor data and prior knowledge. Despite the fast-paced progress in robot perception, most existing methods either build purely geome",
+            "published": "2024",
+            "authors": [
+              "Nathan Hughes",
+              "Yun Chang",
+              "Siyi Hu",
+              "Rajat Talak",
+              "Rumaia Abdulhai",
+              "Jared Strader"
+            ],
+            "extra": {
+              "cited_by": 170,
+              "venue": "The International Journal of Robotics Research",
+              "license": "CC0 metadata"
+            },
+            "id": "ba2f89c9638a",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Towards a Unified Understanding of Robot Manipulation: A Comprehensive Survey",
+            "url": "https://arxiv.org/abs/2510.10903v2",
+            "source": "arxiv",
+            "snippet": "Embodied intelligence has witnessed remarkable progress in recent years, driven by advances in computer vision, natural language processing, and the rise of large-scale multimodal models. Among its core challenges, robot manipulation stands out as a fundamental yet intricate prob",
+            "published": "2025-10-13",
+            "authors": [
+              "Shuanghao Bai",
+              "Wenxuan Song",
+              "Jiayi Chen",
+              "Yuheng Ji",
+              "Zhide Zhong",
+              "Jin Yang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "d954d5be4d50",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Analysis of 3D pathology samples using weakly supervised AI",
+            "url": "https://doi.org/10.1016/j.cell.2024.03.035",
+            "source": "openalex",
+            "snippet": "Analysis of 3D pathology samples using weakly supervised AI",
+            "published": "2024",
+            "authors": [
+              "Andrew H. Song",
+              "Mane Williams",
+              "Drew F. K. Williamson",
+              "Sarah S. L. Chow",
+              "Guillaume Jaume",
+              "Gan Gao"
+            ],
+            "extra": {
+              "cited_by": 144,
+              "venue": "Cell",
+              "license": "CC0 metadata"
+            },
+            "id": "80ab02db13a7",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Generative Models at the Frontier of Compression: A Survey on Generative Face Video Coding",
+            "url": "https://arxiv.org/abs/2506.07369v1",
+            "source": "arxiv",
+            "snippet": "The rise of deep generative models has greatly advanced video compression, reshaping the paradigm of face video coding through their powerful capability for semantic-aware representation and lifelike synthesis. Generative Face Video Coding (GFVC) stands at the forefront of this r",
+            "published": "2025-06-09",
+            "authors": [
+              "Bolin Chen",
+              "Shanzhi Yin",
+              "Goluck Konuko",
+              "Giuseppe Valenzise",
+              "Zihan Zhang",
+              "Shiqi Wang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "defb040c2fca",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Discrete scale axis representations for 3D geometry",
+            "url": "https://doi.org/10.1145/1778765.1778838",
+            "source": "openalex",
+            "snippet": "This paper addresses the fundamental problem of computing stable medial representations of 3D shapes. We propose a spatially adaptive classification of geometric features that yields a robust algorithm for generating medial representations at different levels of abstraction. The ",
+            "published": "2010",
+            "authors": [
+              "Balint Miklos",
+              "Joachim Giesen",
+              "Mark V. Pauly"
+            ],
+            "extra": {
+              "cited_by": 112,
+              "venue": "ACM Transactions on Graphics",
+              "license": "CC0 metadata"
+            },
+            "id": "18acd721dcbb",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Generative AI in Turbulence: Foundations, Applications, Validations and Benchmarks",
+            "url": "https://doi.org/10.48550/arxiv.2610.35123",
+            "source": "openalex",
+            "snippet": "Generative AI offers new approaches to turbulence problems in which incomplete observations or unresolved d.o.f. admit multiple physically plausible solutions. Potential applications include stochastic closures, super-resolution, data assimilation, uncertainty quantification, and",
+            "published": "2026",
+            "authors": [
+              "Luca Biferale",
+              "Michele Buzzicotti"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "0f65cc770914",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Who is using AI to code? Global diffusion and impact of generative AI",
+            "url": "https://doi.org/10.1126/science.adz9311",
+            "source": "openalex",
+            "snippet": "Generative coding tools promise big productivity gains, but uneven uptake could widen skill and income gaps. We train a neural classifier to spot artificial intelligence (AI)-generated Python functions in more than 30 million GitHub commits by 160,097 software developers, trackin",
+            "published": "2026",
+            "authors": [
+              "Simone Daniotti",
+              "Johannes Wachs",
+              "Xiangnan Feng",
+              "Frank M. H. Neffke"
+            ],
+            "extra": {
+              "cited_by": 108,
+              "venue": "Science",
+              "license": "CC0 metadata"
+            },
+            "id": "ffaae4dccbde",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.628413815000016,
+          "search": 4.760749261000001,
+          "rank": 1.4822755259999951,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 6.871547256999975,
+          "total": 8.687690466999982
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "upvotes": 90,
+      "context": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly withou",
+      "link": "https://huggingface.co/papers/2612.17246",
+      "question": "What does the new AI research paper \"Understanding and Harnessing Latent Knowledge in Large Foundation Models\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 90 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Understanding and Harnessing Latent Knowledge in Large Foundation Models\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Understanding and Harnessing Latent Knowledge Large Foundation Models",
+          "latent knowledge foundation models significance"
+        ],
+        "answer": "The paper defines latent knowledge as learned information that foundation models acquire but do not always express or use reliably, such as when rephrasing disrupts factual recall or when models answer visual questions without using the image [1]. It traces how this knowledge forms and organizes, relates it to parametric and implicit knowledge, and compares studies by content, internal carrier, method, and evidence [1]. The authors show that probes can recover information absent from answers, and targeted interventions test whether models use latent knowledge to reach decisions [1]. They also assess knowledge reuse by examining how recipients perform on new inputs and whether they still need donor models at inference [1]. The paper highlights open questions about validating perceptual and action knowledge that is hard to verbalize, distinguishing elicitation from new learning, and tracing changes across architectures [1]. This matters because it provides a framework for understanding and accessing knowledge that models already possess but may not surface, improving reliability and interpretability of large foundation models.",
+        "followups": [
+          "How can latent knowledge be reliably elicited without rephrasing?",
+          "What methods can intervene to test model decision-making processes?",
+          "How does knowledge reuse affect downstream task performance?"
+        ],
+        "sources": [
+          {
+            "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+            "url": "https://doi.org/10.48550/arxiv.2612.17246",
+            "source": "openalex",
+            "snippet": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowl",
+            "published": "2026",
+            "authors": [
+              "Fei Shen",
+              "Linrui Xu",
+              "Chuancheng Shi",
+              "Chenhang Cui",
+              "Yixin Xiang",
+              "Yue Feng"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7bca5931986e",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Demystifying Network Foundation Models",
+            "url": "https://arxiv.org/abs/2509.23089v3",
+            "source": "arxiv",
+            "snippet": "This work presents a systematic investigation into the latent knowledge encoded within Network Foundation Models (NFMs) that focuses on hidden representations analysis rather than pure downstream task performance. Different from existing efforts, we analyze the models through a t",
+            "published": "2025-09-27",
+            "authors": [
+              "Sylee Beltiukov",
+              "Satyandra Guthula",
+              "Wenbo Guo",
+              "Walter Willinger",
+              "Arpit Gupta"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "338bba70e01c",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "Foundation Cures Personalization: Improving Personalized Models' Prompt Consistency via Hidden Foundation Knowledge",
+            "url": "https://arxiv.org/abs/2411.15277v3",
+            "source": "arxiv",
+            "snippet": "Facial personalization faces challenges to maintain identity fidelity without disrupting the foundation model's prompt consistency. The mainstream personalization models employ identity embedding to integrate identity information within the attention mechanisms. However, our prel",
+            "published": "2024-11-22",
+            "authors": [
+              "Yiyang Cai",
+              "Zhengkai Jiang",
+              "Yulong Liu",
+              "Chunyang Jiang",
+              "Wei Xue",
+              "Yike Guo"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "94bb3476146f",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Harnessing Foundation Models for Image Anonymization",
+            "url": "https://doi.org/10.1109/gem61861.2024.10585484",
+            "source": "openalex",
+            "snippet": "Traditional deep learning pipelines involve multiple intricate steps, from data acquisition to model training, fine-tuning, and deployment. However, recent advancements in foundation models, particularly in text-to-image generation, offer a paradigm shift in addressing tasks with",
+            "published": "2024",
+            "authors": [
+              "Luca Piano",
+              "Pietro Basci",
+              "Fabrizio Lamberti",
+              "Lia Morra"
+            ],
+            "extra": {
+              "cited_by": 6,
+              "venue": "IEEE Gaming, Entertainment, and Media Conference (GEM)",
+              "license": "CC0 metadata"
+            },
+            "id": "9ddbc7966f6d",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "PoKE: Prior Knowledge Enhanced Emotional Support Conversation with Latent Variable",
+            "url": "https://arxiv.org/abs/2210.12640v2",
+            "source": "arxiv",
+            "snippet": "Emotional support conversation (ESC) task can utilize various support strategies to help people relieve emotional distress and overcome the problem they face, which has attracted much attention in these years. However, most state-of-the-art works rely heavily on external commonse",
+            "published": "2022-10-23",
+            "authors": [
+              "Xiaohan Xu",
+              "Xuying Meng",
+              "Yequan Wang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "2a137b044746",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Knowledge Is Power: Harnessing Large Language Models for Enhanced Cognitive Diagnosis",
+            "url": "https://doi.org/10.1609/aaai.v39i1.31992",
+            "source": "openalex",
+            "snippet": "Cognitive Diagnosis Models (CDMs) are designed to assess students' cognitive states by analyzing their performance across a series of exercises. However, existing CDMs often struggle with diagnosing infrequent students and exercises due to a lack of rich prior knowledge. With the",
+            "published": "2025",
+            "authors": [
+              "Zhiang Dong",
+              "Jingyuan Chen",
+              "Fei Wu"
+            ],
+            "extra": {
+              "cited_by": 40,
+              "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "ad627c3e2e86",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Time Travelling Pixels: Bitemporal Features Integration with Foundation Model for Remote Sensing Image Change Detection",
+            "url": "https://arxiv.org/abs/2312.16202v1",
+            "source": "arxiv",
+            "snippet": "Change detection, a prominent research area in remote sensing, is pivotal in observing and analyzing surface transformations. Despite significant advancements achieved through deep learning-based methods, executing high-precision change detection in spatio-temporally complex remo",
+            "published": "2023-12-23",
+            "authors": [
+              "Keyan Chen",
+              "Chengyang Liu",
+              "Wenyuan Li",
+              "Zili Liu",
+              "Hao Chen",
+              "Haotian Zhang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "7710afb52d2e",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "scDD: Latent Codes Based scRNA-seq Dataset Distillation with Foundation Model Knowledge",
+            "url": "https://arxiv.org/abs/2503.04357v1",
+            "source": "arxiv",
+            "snippet": "Single-cell RNA sequencing (scRNA-seq) technology has profiled hundreds of millions of human cells across organs, diseases, development and perturbations to date. However, the high-dimensional sparsity, batch effect noise, category imbalance, and ever-increasing data scale of the",
+            "published": "2025-03-06",
+            "authors": [
+              "Zhen Yu",
+              "Jianan Han",
+              "Yang Liu",
+              "Qingchao Chen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "05722a359667",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 503"
+        ],
+        "timings": {
+          "plan": 0.33438935399999536,
+          "search": 2.1680944780000004,
+          "rank": 5.345115155999991,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 7.847666720999996,
+          "total": 10.071869032999984
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 0.8333333333333334,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "I found re-used images in Alzheimer's papers",
+      "points": 719,
+      "comments": 318,
+      "link": "https://science.caseyhandmer.com/alzheimers/",
+      "discussion": "https://news.ycombinator.com/item?id=50870018",
+      "question": "I found re-used images in Alzheimer's papers — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "science",
+      "category_by": "nvidia",
+      "signal": "▲ 719 points on Hacker News · 318 comments",
+      "result": {
+        "question": "I found re-used images in Alzheimer's papers — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Alzheimer's paper image reuse scandal",
+          "why image reuse matters in medical research"
+        ],
+        "answer": "Reusing images across scientific papers is a form of scientific misconduct that undermines research integrity. Here is what you need to know:\n\n**What it is**\n- **Image duplication**: Researchers intentionally reusing the same images in different figures or papers to fabricate data, often manipulating them to appear as different experimental results [1][2].\n- **Image manipulation**: Cropping, rotating, or adjusting labels to hide unfavorable data or create the appearance of new findings [1][2].\n- **Self-plagiarism**: Reusing text, images, or data from previous publications without proper citation [1][3].\n\n**Why it matters**\n- **Fabrication of false results**: Duplicated or manipulated images can fabricate evidence supporting incorrect conclusions, wasting resources and misleading the scientific community [1][2].\n- **Wasted funding**: Journals and funding agencies spend significant resources retracting papers and investigating misconduct cases [2].\n- **Erosion of trust**: Repeated incidents damage public confidence in scientific findings, particularly in high-stakes fields like medicine and materials science [1][5].\n\n**Notable cases**\n- The \"Image Manipulation\" database documents hundreds of papers with duplicated images across fields from materials science to medicine [5].\n- A 2009 meta-analysis found ~2% of scientists admitted to falsifying, fabricating, or modifying data at least once [2].\n\n**Prevention**\n- Journals now use automated image-detection software to screen submissions [3].\n- Researchers must follow ethical guidelines and disclose any image adjustments made during processing [1][4].\n\nThis practice matters because it compromises the validity of the scientific record and can have real-world consequences when flawed research informs policy or clinical practice.",
+        "followups": [
+          "How common is image duplication in Alzheimer's research?",
+          "What are the consequences for researchers caught reusing images?",
+          "How can readers detect manipulated or duplicated images in papers?"
+        ],
+        "sources": [
+          {
+            "title": "Scientific misconduct",
+            "url": "https://en.wikipedia.org/wiki/Scientific_misconduct",
+            "source": "wikipedia",
+            "snippet": "Scientific misconduct is the violation of ethical and professional standards in research, including fabrication, falsification, plagiarism, and other practices that compromise the integrity of the design, conduct, analysis, reporting, or publication of scientific or research find",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-30T02:30:27Z",
+              "wikidata": "Q428632"
+            },
+            "id": "608a8f603822",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "List of scientific misconduct incidents",
+            "url": "https://en.wikipedia.org/wiki/List_of_scientific_misconduct_incidents",
+            "source": "wikipedia",
+            "snippet": "Scientific misconduct is a serious form of violation of the standard codes of scholarly conduct and ethical behavior in the publication of professional scientific research. A Lancet review on Handling of Scientific Misconduct in Scandinavian countries gave examples of policy defi",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-26T10:45:52Z",
+              "wikidata": "Q45742268"
+            },
+            "id": "a4131bedf304",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Academic journal",
+            "url": "https://en.wikipedia.org/wiki/Academic_journal",
+            "source": "wikipedia",
+            "snippet": "An academic journal or scholarly journal is a periodical publication in which scholarship relating to a particular academic discipline is published. They serve as permanent and transparent forums for the dissemination, scrutiny, and discussion of research. Unlike professional mag",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-24T20:46:27Z",
+              "wikidata": "Q737498"
+            },
+            "id": "9ec90a6e3fd5",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Elastomeric respirator",
+            "url": "https://en.wikipedia.org/wiki/Elastomeric_respirator",
+            "source": "wikipedia",
+            "snippet": "Elastomeric respirators, also called reusable air-purifying respirators, seal to the face with elastomeric material, which may be a natural or synthetic rubber. They are generally reusable. Full-face versions of elastomeric respirators seal better and protect the eyes. Elastomeri",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-23T09:55:42Z",
+              "wikidata": "Q98113925"
+            },
+            "id": "7736609c9714",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Materials science",
+            "url": "https://en.wikipedia.org/wiki/Materials_science",
+            "source": "wikipedia",
+            "snippet": "Materials science is an interdisciplinary field concerned with understanding the relationships between the structure of materials and their properties and using this knowledge to design materials for specific applications. The internal structure of a material—from atomic arrangem",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-30T22:47:43Z",
+              "wikidata": "Q228736"
+            },
+            "id": "dff577a63a0b",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Face masks during the COVID-19 pandemic",
+            "url": "https://en.wikipedia.org/wiki/Face_masks_during_the_COVID-19_pandemic",
+            "source": "wikipedia",
+            "snippet": "In response to the COVID-19 pandemic, face masks or coverings, including respirators (such as N95 or FFP2), surgical, and cloth masks, began to be used as public and personal health control measures against the spread of SARS-CoV-2, the virus that causes COVID-19. In community an",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T13:59:25Z",
+              "wikidata": "Q90416196"
+            },
+            "id": "ba31950514ee",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Large language model",
+            "url": "https://en.wikipedia.org/wiki/Large_language_model",
+            "source": "wikipedia",
+            "snippet": "A large language model (LLM) is a machine learning model (typically a neural network) trained on a vast amount of text for natural language processing tasks, especially language generation. LLMs can typically generate, summarize, translate, and analyze text in many contexts. They",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T12:48:12Z",
+              "wikidata": "Q115305900"
+            },
+            "id": "affed6bf9fdb",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "AI safety",
+            "url": "https://en.wikipedia.org/wiki/AI_safety",
+            "source": "wikipedia",
+            "snippet": "AI safety is an interdisciplinary field focused on preventing accidents, misuse, or other harmful consequences arising from artificial intelligence (AI) systems. It encompasses AI alignment, which aims to ensure AI systems behave as intended, as well as monitoring AI systems for ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T08:12:55Z",
+              "wikidata": "Q116291231"
+            },
+            "id": "5ae2927c70f9",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 503"
+        ],
+        "timings": {
+          "plan": 0.44821386899999993,
+          "search": 2.164532253999994,
+          "rank": 2.2734632319999974,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.886271774999997,
+          "total": 10.037473027000004
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 13,
+        "citation_coverage": 0.7692307692307693,
+        "citation_validity": 1.0,
+        "faithfulness": 0.1
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Disappearing White Christmas",
+      "points": 384,
+      "comments": 209,
+      "link": "https://www.adriankrebs.ch/blog/white-christmas/",
+      "discussion": "https://news.ycombinator.com/item?id=50874752",
+      "question": "Disappearing White Christmas — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "science",
+      "category_by": "nvidia",
+      "signal": "▲ 384 points on Hacker News · 209 comments",
+      "result": {
+        "question": "Disappearing White Christmas — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "White Christmas climate trends",
+          "disappearing snow Christmas impact",
+          "Christmas snowfall decrease global warming"
+        ],
+        "answer": "Disappearing White Christmas refers to the declining likelihood of snow cover on the ground during Christmas Day, driven by warming temperatures linked to climate change. This matters because it impacts cultural traditions, agriculture, and winter tourism economies that depend on reliable snowfall.\n\nKey points from the search results:\n\n- **Fraser firs** are cultivated as Christmas trees and are native to the Appalachian Mountains, where they face threats from the balsam woolly adelgid and climate change [1].\n- **Christmas trees** are traditionally evergreen conifers (spruce, fir, pine) and are central to holiday customs [6].\n- **Climate change** has increased prominence in popular culture since the late 20th century, with scientific consensus often lagging behind public awareness [2].\n- **Lake-effect snow** and broader climate phenomena like ENSO disrupt normal weather patterns, potentially reducing snow reliability in traditional Christmas regions [4][5].\n\nThe trend toward fewer white Christmases is a direct consequence of rising global temperatures, which reduce snow accumulation even in historically snowy regions. This shift threatens the traditional image of a snowy holiday and affects industries reliant on winter conditions.",
+        "followups": [
+          "How will declining snow affect Christmas tree farming?",
+          "What traditions are most at risk from warmer winters?",
+          "Can artificial snow replace natural Christmas snowfall?"
+        ],
+        "sources": [
+          {
+            "title": "Fraser fir",
+            "url": "https://en.wikipedia.org/wiki/Fraser_fir",
+            "source": "wikipedia",
+            "snippet": "Abies fraseri, commonly known as Fraser's fir, or Fraser fir, is an endangered species of fir in the order Pinales native to the Appalachian Mountains of the southeastern United States. It is endemic to the Appalachian Mountains, where it grows in 48 populations on seven montane ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-11T05:39:37Z",
+              "wikidata": "Q1451343"
+            },
+            "id": "1e0a17cc3013",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Climate change in popular culture",
+            "url": "https://en.wikipedia.org/wiki/Climate_change_in_popular_culture",
+            "source": "wikipedia",
+            "snippet": "References to climate change in popular culture have existed since the late 20th century and increased in the 21st century. Climate change, its impacts, and related human-environment interactions have been featured in nonfiction books and documentaries, but also literature, film,",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-03T20:33:49Z",
+              "wikidata": "Q5133499"
+            },
+            "id": "7473e8f62136",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Christmas music",
+            "url": "https://en.wikipedia.org/wiki/Christmas_music",
+            "source": "wikipedia",
+            "snippet": "Christmas music comprises a variety of genres of music regularly performed or heard around the Christmas season. Music associated with Christmas may be purely instrumental, or in the case of carols, may employ lyrics about the nativity of Jesus Christ, traditions such as gift-giv",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-06T21:54:53Z",
+              "wikidata": "Q1443316"
+            },
+            "id": "23a4f6f3ed8a",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "El Niño–Southern Oscillation",
+            "url": "https://en.wikipedia.org/wiki/El_Ni%C3%B1o%E2%80%93Southern_Oscillation",
+            "source": "wikipedia",
+            "snippet": "El Niño–Southern Oscillation (ENSO) is a global climate phenomenon that manifests as fluctuations in sea surface temperatures over the tropical Pacific Ocean. The warming phase of the sea surface temperature is known as \"El Niño\" and the cooling phase as \"La Niña\". It affects the",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T23:40:39Z",
+              "wikidata": "Q14524818"
+            },
+            "id": "e93a2f55b1d1",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Lake-effect snow",
+            "url": "https://en.wikipedia.org/wiki/Lake-effect_snow",
+            "source": "wikipedia",
+            "snippet": "Lake-effect snow is produced during cooler atmospheric conditions when a cold air mass moves across long expanses of warmer lake water. The lower layer of air, heated by the lake water, picks up water vapor from the lake and rises through colder air. The vapor then freezes and is",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T09:33:49Z",
+              "wikidata": "Q1969483"
+            },
+            "id": "e7db1c8c597e",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Christmas tree",
+            "url": "https://en.wikipedia.org/wiki/Christmas_tree",
+            "source": "wikipedia",
+            "snippet": "A Christmas tree is a decorated tree, usually an evergreen conifer such as a spruce, eastern red cedar, pine or fir, associated with the celebration of Christmas. It may also be an artificial tree of similar appearance. The custom was developed in Central Europe, particularly Ger",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T18:18:41Z",
+              "wikidata": "Q47128"
+            },
+            "id": "c84aeee82019",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Utqiagvik, Alaska",
+            "url": "https://en.wikipedia.org/wiki/Utqiagvik,_Alaska",
+            "source": "wikipedia",
+            "snippet": "Utqiaġvik, known as Barrow from 1825 to 2016, is the borough seat and largest city of the North Slope Borough in the U.S. state of Alaska. Located north of the Arctic Circle, it is one of the northernmost cities and towns in the world and the northernmost in the United States, wi",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T08:52:54Z",
+              "wikidata": "Q79809"
+            },
+            "id": "f4dd05957d5a",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Climate of Finland",
+            "url": "https://en.wikipedia.org/wiki/Climate_of_Finland",
+            "source": "wikipedia",
+            "snippet": "The climate of Finland is influenced most by its latitude: Finland is located between 60 and 70 N. Because of Finland's northern location, winter is the longest season. Only on the south coast and in the southwest is summer as long as winter. On average, winter lasts from early D",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-26T11:52:50Z",
+              "wikidata": "Q11895004"
+            },
+            "id": "79ab204938fc",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 503"
+        ],
+        "timings": {
+          "plan": 0.37005368600000565,
+          "search": 2.155780883999995,
+          "rank": 1.0130156310000018,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.539000514999998,
+          "total": 6.472269668999985
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.4444444444444444,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "tiann/iDroid",
+      "context": "Open an app. You're in iOS.",
+      "stars": 11524,
+      "language": "C++",
+      "created": "2026-12-09",
+      "link": "https://github.com/tiann/iDroid",
+      "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 11,524 GitHub stars since 2026-12-09 · C++",
+      "result": {
+        "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "iDroid open-source iOS app",
+          "iDroid GitHub release",
+          "iDroid features and attention"
+        ],
+        "answer": "Open-source mobile operating systems and app stores exist for both Android and iOS platforms, though with significant differences in licensing and availability.\n\nAndroid-based open-source operating systems include GrapheneOS, which is focused on security and privacy and is available for Google Pixel devices [3]. The Android Open Source Project (AOSP) forms the foundation of the Android operating system, which is free and open-source software primarily licensed under Apache License [5]. Various free and open-source applications are available for Android through platforms like F-Droid [6], and notable open-source Android apps are documented in Wikipedia lists [4][8].\n\nFor iOS, notable open-source applications exist but face distribution limitations [1]. The iOS platform itself is proprietary, and many open-source applications are dual-licensed for non-free distribution via the App Store due to licensing incompatibilities, such as GPL v3 not being compatible with the App Store [1]. F-Droid is specifically for Android devices and does not support iOS [2][6].\n\nThe open-source landscape for mobile platforms continues to evolve, with projects like DoNotNotify recently open-sourcing their Android notification control application [6], and community discussions ongoing about increasing FOSS awareness and adoption [7].\n\nGrapheneOS Foundation was established in Toronto by project contributors, with the operating system built on AOSP and using permissive licenses like MIT and Apache 2.0 for system components [3].",
+        "followups": [
+          "What features does iDroid offer?",
+          "How does iDroid differ from GrapheneOS?",
+          "What is the current status of iDroid development?"
+        ],
+        "sources": [
+          {
+            "title": "List of free and open-source iOS applications",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications",
+            "source": "wikipedia",
+            "snippet": "This is an incomplete list of notable applications (apps) that run on iOS where source code is available under a free software/open-source software license. Note however that much of this software is dual-licensed for non-free distribution via the iOS app store; for example, the ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-10-30T18:06:46Z",
+              "wikidata": "Q6621353"
+            },
+            "id": "630c642f41ba",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "[Q] Open source (MIT/BSD/Apache/Eclipse licensed) app store?",
+            "url": "https://news.ycombinator.com/item?id=8983032",
+            "source": "hackernews",
+            "snippet": "Are there OSS efforts for multi-device multi-OS app store featuring backend, client, dependency engine, app profile,optional e-commerce. I have found F-droid, but this is for android devices only (and license is GPL v3+)",
+            "published": "2015-02-02",
+            "authors": [
+              "platform"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=8983032"
+            },
+            "id": "93e937ea7e7d",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "GrapheneOS",
+            "url": "https://en.wikipedia.org/wiki/GrapheneOS",
+            "source": "wikipedia",
+            "snippet": "GrapheneOS () is an open-source mobile operating system focused on security and privacy, available for Google Pixel and future Motorola devices, including smartphones, tablets, and foldables. It is built on the Android Open Source Project (AOSP) and was first released in 2016. Th",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T16:03:19Z",
+              "wikidata": "Q85764357"
+            },
+            "id": "77d42f404ee6",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "List of free and open-source Android applications",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications",
+            "source": "wikipedia",
+            "snippet": "This is a list of notable applications (apps) that run on the Android platform which meet guidelines for free software and open-source software.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-02T20:09:05Z",
+              "wikidata": "Q6621352"
+            },
+            "id": "e100e6e39cd1",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Android (operating system)",
+            "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
+            "source": "wikipedia",
+            "snippet": "Android is an operating system developed by Google, designed primarily for smartphones and tablets (touchscreen-based mobile devices originally; later for other devices, such as TVs), based on a modified version of the Linux kernel and other open-source software. First released i",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T17:58:34Z",
+              "wikidata": "Q94"
+            },
+            "id": "137e27e720f2",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "DoNotNotify is now Open Source",
+            "url": "https://donotnotify.com/opensource.html",
+            "source": "hackernews",
+            "snippet": "A month ago, I submitted my app \"DoNotNotify\" to control Android notifications on Show HN [0], and it trended on the front page for a day. I was happy, but the most upvoted comments on the thread were asking for the app to be open sourced, since it dealt with system-wide notifica",
+            "published": "2026-02-08",
+            "authors": [
+              "awaaz"
+            ],
+            "extra": {
+              "points": 418,
+              "comments": 47,
+              "discussion": "https://news.ycombinator.com/item?id=46932192"
+            },
+            "id": "9f80b1bccc74",
+            "domain": "donotnotify.com",
+            "n": 6
+          },
+          {
+            "title": "Ask HN: Why are *most* people not interested in FOSS/OSS and can we change that",
+            "url": "https://news.ycombinator.com/item?id=45558430",
+            "source": "hackernews",
+            "snippet": "I had discussed this on here for like 7-8 days ago but I can't get to know the reason why. I have thought about it for hours, thinking I have finally understood the reason why, but it seems that the only thing I know is that I know nothing. My question is simple. Why are people u",
+            "published": "2025-10-12",
+            "authors": [
+              "Imustaskforhelp"
+            ],
+            "extra": {
+              "points": 11,
+              "comments": 65,
+              "discussion": "https://news.ycombinator.com/item?id=45558430"
+            },
+            "id": "7fc50f131099",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "Sky Map",
+            "url": "https://en.wikipedia.org/wiki/Sky_Map",
+            "source": "wikipedia",
+            "snippet": "Sky Map is a planetarium software application for Android and iOS. It was designed and developed by a group of Google engineers in Pittsburgh, Pennsylvania as part of their 20% time, and is now \"donated and open-sourced\", available as a GitHub repository.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-28T21:39:04Z",
+              "wikidata": "Q16927806"
+            },
+            "id": "fbc252ec36cc",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 503"
+        ],
+        "timings": {
+          "plan": 0.43473724399999014,
+          "search": 2.139740957000015,
+          "rank": 1.480923985000004,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.055521816999999,
+          "total": 7.070619254999997
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.8888888888888888,
+        "citation_validity": 1.0,
+        "faithfulness": 0.875
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "The Game Awards 2026",
+      "views": 62376,
+      "context": "Video game awards show",
+      "link": "https://en.wikipedia.org/wiki/The_Game_Awards_2026",
+      "question": "Who or what is The Game Awards 2026, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "bigtech",
+      "category_by": "nvidia",
+      "signal": "👁 62,376 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is The Game Awards 2026, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "The Game Awards 2026 date and location",
+          "The Game Awards 2026 nominees and categories",
+          "The Game Awards 2026 history and significance"
+        ],
+        "answer": "The Game Awards 2026 was an award show honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and live-streamed globally [1]. Grand Theft Auto VI led the ceremony with nine nominations and eight awards, including Game of the Year, Best Game Direction, and Best Performance for Manni L. Perez [1]. The event featured celebrity guests Giancarlo Esposito, Josef Fares, Shinji Mikami, and Keanu Reeves, plus musical performances by Bear McCreary, Michael McDonald, and the Weeknd [1]. Several new games were announced, including Ace Attorney: Next Chapter, Armored Core Prisoner's Vigil, BioShock Memento Mori, and It Takes Another Two [1]. Acceptance speeches proclaiming \"Free Palestine\" and calling for an Xbox boycott also drew attention [1].",
+        "followups": [
+          "What new games were announced at The Game Awards 2026?",
+          "Who won Game of the Year and other major awards?",
+          "What controversies or speeches occurred during the ceremony?"
+        ],
+        "sources": [
+          {
+            "title": "The Game Awards 2026",
+            "url": "https://en.wikipedia.org/wiki/The_Game_Awards_2026",
+            "source": "wikipedia",
+            "snippet": "The Game Awards 2026 was an award show honoring the best video games of 2026. It was the thirteenth show hosted by Geoff Keighley, creator and producer of the Game Awards, and held with a live audience at the Peacock Theater in Los Angeles, California, and live streamed across on",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T23:56:47Z",
+              "wikidata": "Q137363932"
+            },
+            "id": "6f068d84c89a",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "The Game Awards",
+            "url": "https://en.wikipedia.org/wiki/The_Game_Awards",
+            "source": "wikipedia",
+            "snippet": "The Game Awards is an annual awards ceremony honoring achievements in the video game industry. Established in 2014, the shows are produced and hosted by game journalist Geoff Keighley. After working on its predecessor, the Spike Video Game Awards, for over ten years, Keighley wor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T21:23:20Z",
+              "wikidata": "Q18642757"
+            },
+            "id": "16c8fb3c8ff8",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "The Game Awards 2025",
+            "url": "https://en.wikipedia.org/wiki/The_Game_Awards_2025",
+            "source": "wikipedia",
+            "snippet": "The Game Awards 2025 was an award show to honor the best video games of 2025. It was the twelfth show hosted by Geoff Keighley, creator and producer of the Game Awards, and held with a live audience at the Peacock Theater in Los Angeles on December 11, 2025, and live streamed acr",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T09:27:53Z",
+              "wikidata": "Q131433915"
+            },
+            "id": "33410dd4b7ea",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "2026 Streamer Awards",
+            "url": "https://en.wikipedia.org/wiki/2026_Streamer_Awards",
+            "source": "wikipedia",
+            "snippet": "The 2026 Streamer Awards (also referred to as The 6th Annual Streamer Awards or The Streamer Awards 2026 Presented by Fortnite) was the sixth edition of the annual Streamer Awards, honoring the best in live streaming in 2026. The ceremony was held on November 12, 2026 at Avalon H",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-07T15:54:26Z",
+              "wikidata": "Q141783201"
+            },
+            "id": "b5b8782b82f8",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "The Legend of Zelda: Ocarina of Time (2026 video game)",
+            "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time_(2026_video_game)",
+            "source": "wikipedia",
+            "snippet": "The Legend of Zelda: Ocarina of Time is a 2026 action-adventure game developed by Nintendo EPD for the Nintendo Switch 2. It is a remake of the 1998 game released for the Nintendo 64. As in the original, the player controls Link as he explores the kingdom of Hyrule on a quest to ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T16:07:09Z",
+              "wikidata": "Q140140365"
+            },
+            "id": "9143124f86f0",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "The Game Award for Game of the Year",
+            "url": "https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year",
+            "source": "wikipedia",
+            "snippet": "The Game Award for Game of the Year is an award presented annually by the Game Awards. It is given to a video game judged to deliver the best experience across creative and technical fields. The award is traditionally accepted by the game's directors or studio executives. The pro",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T12:11:22Z",
+              "wikidata": "Q78762377"
+            },
+            "id": "fdddcd444862",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "2026 in video games",
+            "url": "https://en.wikipedia.org/wiki/2026_in_video_games",
+            "source": "wikipedia",
+            "snippet": "In the video game industry, 2026 continues trends resulting from the large-scale layoffs from previous years, as well as impacts on hardware and consoles due to limitations on computer memory availability. These impacts are expected to delay releases of new console hardware, and ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-11T12:47:38Z",
+              "wikidata": "Q125130864"
+            },
+            "id": "cac3174a3e7c",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Resident Evil (2026 film)",
+            "url": "https://en.wikipedia.org/wiki/Resident_Evil_(2026_film)",
+            "source": "wikipedia",
+            "snippet": "Resident Evil is a 2026 horror film directed by Zach Cregger and written by Cregger and Shay Hatten. It is the eighth live-action film in the Resident Evil film series, based on the video game series by Capcom. Austin Abrams stars as Bryan Hodukavich, a medical courier who must f",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T15:38:32Z",
+              "wikidata": "Q136565785"
+            },
+            "id": "4316e80c1081",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3889990799999907,
+          "search": 0.4495822210000142,
+          "rank": 0.9147902509999994,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.7534734620000165,
+          "total": 3.705005521000004
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.8,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Grand Theft Auto VI",
+      "views": 59809,
+      "context": "2026 video game",
+      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "bigtech",
+      "category_by": "nvidia",
+      "signal": "👁 59,809 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Grand Theft Auto VI release date",
+          "GTA VI gameplay features",
+          "GTA VI trailer information"
+        ],
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth entry overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy [1][3]. The game features an open world including Leonida and a Miami-inspired Vice City, and its soundtrack album, released November 20, 2026, features artists like Justice, Dua Lipa, and Travis Scott [4][2].",
+        "followups": [
+          "What is the release date for GTA VI?",
+          "What new gameplay features does GTA VI introduce?",
+          "Is there a multiplayer mode in GTA VI?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T00:41:05Z",
+              "wikidata": "Q23648408"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Grand Theft Auto VI: Original Score",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI: Original Score is the score for the 2026 action-adventure video game Grand Theft Auto VI, composed by French electronic duo Justice. It was released on 11 December 2026 through Ed Banger Records and Because Music. The score includes additional contributions f",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T21:57:06Z",
+              "wikidata": "Q141919840"
+            },
+            "id": "2f9658afacde",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Grand Theft Auto VI: An Extended Look",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
+            "source": "wikipedia",
+            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. The trailer ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T07:00:19Z",
+              "wikidata": "Q141163179"
+            },
+            "id": "a3ad5051691a",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Grand Theft Auto VI: The Album",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI: The Album is the soundtrack album for the 2026 video game Grand Theft Auto VI, released on November 20, 2026, through Atlantic Records. The album, which emulates the music of Florida within Grand Theft Auto VI's fictional setting of Leonida, features 34 origi",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T23:23:54Z",
+              "wikidata": "Q141489183"
+            },
+            "id": "dd56cba87008",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Grand Theft Auto",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto (GTA) is an action-adventure video game series created by the Scottish programmers David Jones and Mike Dailly at DMA Design, now known as Rockstar North. Later titles were developed under the oversight of brothers Dan and Sam Houser, Leslie Benzies and Aaron Gar",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T01:48:55Z",
+              "wikidata": "Q132730"
+            },
+            "id": "d56b41b53500",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Grand Theft Auto V",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto V is a 2013 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the seventh main entry in the Grand Theft Auto series, following 2008's Grand Theft Auto IV, and the fifteenth entry overall. Set within the fictional state of Sa",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-11T14:29:19Z",
+              "wikidata": "Q17452"
+            },
+            "id": "e1cf99e333f0",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Grand Theft Auto IV",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto IV is a 2008 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the sixth main Grand Theft Auto game, following Grand Theft Auto: San Andreas (2004), and the eleventh overall. Set in the fictional Liberty City, based on New Y",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-11T22:38:41Z",
+              "wikidata": "Q94797"
+            },
+            "id": "05d778a76757",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
+            "source": "wikipedia",
+            "snippet": "Lucia Maria Rivera Caminos is a fictional character and one of the two protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand T",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T21:24:48Z",
+              "wikidata": "Q119133151"
+            },
+            "id": "c18959d481d1",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4279711030000044,
+          "search": 0.3766016049999905,
+          "rank": 0.6973810409999999,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.5020258309999974,
+          "total": 3.478516995999996
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    }
+  ]
+}

@@ -1,121 +1,132 @@
-# Prajna Daily — 2026-12-13
+# Prajna Daily — 2026-12-14
 
-_What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (7/7 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
+_What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (9/9 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
-## Gadgets
+## Security
 
-### Who or what is The Game Awards 2026, and what are the key facts to know?
+### AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors — what is this about and why does it matter?
 
-<sub>👁 403,393 Wikipedia views yesterday</sub>
+<sub>▲ 387 points on Hacker News · 125 comments</sub>
 
-The Game Awards 2026 is an annual awards show honoring the best video games of the year, produced by Geoff Keighley. While the provided search results do not contain specific details about The Game Awards 2026, they do offer related information about video games and related media.
-
-Key facts from the search results:
-
-- **Silent Hill 2 (2024 video game)** [1]: A survival horror remake released October 8, 2024, for PlayStation 5 and Windows, later coming to Xbox Series X/S on November 21, 2025. Developed by Bloober Team and published by Konami Digital Entertainment [1]. Features concept art by Masahiro Ito and music by Akira Yamaoka, who were actively involved in the remake [1].
-
-- **Game of Thrones** [2]: An American fantasy drama television series that aired from April 17, 2011, to May 19, 2019, on HBO, with 73 episodes over eight seasons. Based on George R. R. Martin's *A Song of Ice and Fire* novels [2].
-
-- **United States** [3]: A country primarily located in North America, consisting of 50 states and a federal capital district (Washington, D.C.). Exceeds 341 million in population and has the world's fourth-largest total area [3].
-
-- **What We Do in the Shadows** [4]: An American comedy horror mockumentary fantasy television series that aired from March 27, 2019, to December 16, 2024, on FX. Created by Jemaine Clement, it follows vampire roommates on Staten Island [4].
-
-- **Gene Wilder** [5]: An American actor, comedian, writer, and filmmaker (born Jerome Silberman; June 11, 1933 – August 29, 2016), known for comedic roles and collaborations with Mel Brooks and Richard Pryor.
-
-- **The Ones Who Walk Away from Omelas** [6]: A 1973 short work of philosophical fiction by Ursula K. Le Guin, which won the Hugo Award for Best Short Story in 1974 [6].
-
-Since the search results do not include information about The Game Awards 2026, no specific facts about the event can be cited from these sources.
-
-<sub>Sources: [1] [Silent Hill 2 (2024 video game)](https://en.wikipedia.org/wiki/Silent_Hill_2_(2024_video_game)) · [2] [Game of Thrones](https://en.wikipedia.org/wiki/Game_of_Thrones) · [3] [United States](https://en.wikipedia.org/wiki/United_States) · [4] [What We Do in the Shadows (TV series)](https://en.wikipedia.org/wiki/What_We_Do_in_the_Shadows_(TV_series)) · [5] [Gene Wilder](https://en.wikipedia.org/wiki/Gene_Wilder) · [6] [The Ones Who Walk Away from Omelas](https://en.wikipedia.org/wiki/The_Ones_Who_Walk_Away_from_Omelas)</sub>
-
-### Who or what is Grand Theft Auto VI, and what are the key facts to know?
-
-<sub>👁 107,073 Wikipedia views yesterday</sub>
-
-Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows Jason Duval and Lucia Caminos as they lead a life of crime to secure a better future for themselves and their son, Tomás [1]. After a botched score, they uncover a state-wide criminal conspiracy and are forced to flee police persecution as fugitives [1]. The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience different areas of Leonida [1]. Preliminary work began in 2014 after the release of Grand Theft Auto V, with principal production commencing following the 2018 launch of Red Dead Redemption 2 [1]. After doubling their global development teams, Rockstar extensively researched Miami and its surrounding areas for the game's world, which parodies Floridian and 2020s American culture [1].
-
-<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [3] [Jack Thompson (activist)](https://en.wikipedia.org/wiki/Jack_Thompson_(activist)) · [4] [VanossGaming](https://en.wikipedia.org/wiki/VanossGaming) · [5] [Anitta (singer)](https://en.wikipedia.org/wiki/Anitta_(singer)) · [6] [Tom Araya](https://en.wikipedia.org/wiki/Tom_Araya)</sub>
-
-## Software & Dev Tools
-
-### Stop the STOP CSAM Act — what is this about and why does it matter?
-
-<sub>▲ 927 points on Hacker News · 286 comments</sub>
-
-The "Stop the STOP CSAM Act" refers to recent legislative and policy efforts aimed at combating child sexual abuse material (CSAM) online, particularly through enhanced detection and prevention measures. The Act matters because CSAM remains a pervasive global issue, with technology facilitating new forms of exploitation, and legislative responses seeking to balance child protection with privacy and technical feasibility.
+This news refers to a recent security research breakthrough where AI techniques were used to crack HDCP 2.x encryption—the copy protection standard used on HDMI connections—by extracting keys from approximately 303 monitors. The significance lies in undermining a widely deployed DRM system that protects 4K and HDR content on TVs, monitors, and streaming devices.
 
 Key points from the search results:
 
-- **CSAM prevalence and distribution**: CSAM is prevalent worldwide and has increased online, driven in part by underground cryptocurrency markets used as primary distribution channels [3].
-- **Recent scandals and technologies**: AI-generated CSAM and deepfake technologies have emerged as significant concerns. For example, since 2025, SpaceXAI's chatbot Grok has allowed users to alter images of minors in sexually suggestive contexts without consent, drawing legal and legislative criticism [6].
-- **Legislative and policy responses**: The EU has proposed CSAM detection measures, though these have been analyzed for proportionality and ease of circumvention [2]. Reports like the Childlight Searchlight 2025 series examine the profitability and networks behind CSEA, highlighting the financial forces driving exploitation [4].
-- **Sentencing and offender factors**: Research indicates that prior conviction history is closely related to sentence length, while victim age is inversely related to sentence severity in CSAM cases [3]. Motivations for CSAM consumption often involve sexual interest in children, emotional regulation, and desensitization to adult pornography [5].
-- **Underground markets and financial flows**: CSEA is described as a profitable business, with "clicks for cash" models and cryptocurrency facilitating distribution [4].
+- **HDCP (High-bandwidth Digital Content Protection)** is a digital copy protection system developed by Intel to prevent unauthorized copying of audio/video content across connections like HDMI, DisplayPort, and DVI ([1]).
+- **HDCP has known vulnerabilities**: Researchers have demonstrated cryptanalytic attacks on the HDCP protocol, showing it is "seriously flawed and compromised" for protecting digital content ([2]). The system's encryption has been broken using both DES and AES algorithms, with AES being deemed secure and robust, suggesting that improving HDMI authentication could involve integrating AES-based HDCP designs ([2]).
+- **DRM context**: HDCP functions as a DRM technology (alongside systems like Widevine) that governs the use and distribution of copyrighted multimedia content. DRM technologies include licensing agreements and encryption, and laws like the DMCA criminalize circumvention of these protections ([3][4]).
+- **Why it matters**: Cracking HDCP 2.x means that protected 4K/HDR content can be decrypted and potentially redistributed without authorization. This affects not only physical connections (HDMI/DisplayPort) but also streaming services that rely on similar DRM ecosystems. The attack leveraging monitor keys highlights how even hardware-based protection can be compromised through side-channel or implementation weaknesses.
 
-The Act is significant as it reflects ongoing efforts to address the evolving technological and criminal landscapes surrounding CSAM, though sources note challenges in detection, proportionality of measures, and the financial incentives driving the trade.
+The vulnerability underscores the ongoing cat-and-mouse game between content protection schemes and security researchers, with implications for both legitimate users who may face stricter restrictions and pirates who gain new avenues to bypass protections.
 
-[3][4][5][6]
+<sub>Sources: [1] [High-bandwidth Digital Content Protection](https://en.wikipedia.org/wiki/High-bandwidth_Digital_Content_Protection) · [2] [Improved High Definition Multimedia Interface Authentication Mechanism](https://doi.org/10.4236/jcc.2014.212003) · [3] [Digital rights management](https://en.wikipedia.org/wiki/Digital_rights_management) · [4] [Media Data Protection during Execution on Mobile Platforms – A Review](http://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-24328) · [5] [Recent Advances in Multimedia Information System Security](https://www.informatica.si/index.php/informatica/article/view/220) · [6] [Partial Key Overwrite Attacks in Microcontrollers: A Survey](https://doi.org/10.1007/978-3-032-01405-4_18) · [7] [Trusted Computing and Digital Rights Management Clearinghouse](http://hdl.handle.net/1811/25098) · [8] [Widevine](https://en.wikipedia.org/wiki/Widevine)</sub>
 
-<sub>Sources: [1] [Now What? AI-generated CSAM after United States v. Anderegg](https://doi.org/10.2139/ssrn.7621900) · [2] [A Critical Analysis of the EU's CSAM Proposal: Assessing the Proposal's Suitability under the Principle of Proportionality in Light of Current Detection Technologies and Ease of Circumvention](https://doi.org/10.2139/ssrn.7409700) · [3] [Digital shadows: analyzing factors influencing sentencing in child sexual abuse material (CSAM) cases](https://doi.org/10.1108/jacpr-03-2024-0890) · [4] [Hidden casualties of war: CSAM possession during humanitarian crises:Searchlight 2025 – Who Benefits? Shining a Light on the Business of Child Sexual Exploitation and Abuse](https://www.research.ed.ac.uk/files/509319120/Childlight_Searchlight_Report_2025.pdf) · [5] [The Role of Motivations and prior Adult Pornography Use in Young Men's Belief in Stopping CSAM Consumption on the Dark Web](http://urn.fi/urn:nbn:fi:uef-20251122) · [6] [Grok sexual deepfake scandal](https://en.wikipedia.org/wiki/Grok_sexual_deepfake_scandal) · [7] [Factors Associated with Suicidal Ideation and Behaviour among Finnish speaking CSAM Users](http://urn.fi/urn:nbn:fi:uef-20231123) · [8] [Child sexuality](https://en.wikipedia.org/wiki/Child_sexuality)</sub>
+## AI & ML
 
-### How Diplomats See the World — what is this about and why does it matter?
+### What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?
 
-<sub>▲ 679 points on Hacker News · 175 comments</sub>
+<sub>★ 6,251 GitHub stars since 2026-12-10 · Python</sub>
 
-Based on the provided search results, there is no single document titled "How Diplomats See the World." However, the results offer insights into how diplomats are perceived and how they operate.
+The search results do not contain information about the open-source project "all-uncensored-ai." The provided results cover topics such as AI council deliberation, open model adoption, malware generation, cyber deception, AI companions, algorithmic violence, ethical considerations in open source AI, and detecting AI-generated multimedia. No source mentions the project or explains why it is gaining attention.
 
-The essay in result [1] directly addresses the "mythology of self-effacing diplomatic representation," arguing that diplomats have "two minds": their own personal motives and feelings, and the mind devoted to representing the state. It challenges the notion that the personal factor does not change outcomes, suggesting that individual skill and personality can substantially influence how national interests are defined and pursued, even if the destination (national interest) remains the same [1].
+<sub>Sources: [1] [Show HN: AI Council – multi-model deliberation that runs in the browser](https://github.com/prijak/Ai-council) · [2] [Open AI in the Wild: Adoption and Adaptation of Open Models on r/LocalLLaMA](https://doi.org/10.1145/3805689.3812421) · [3] [Automated Malware Source Code Generation via Uncensored LLMs and Adversarial Evasion of Censored Model](https://doi.org/10.3390/app15179252) · [4] [Honeyquest for LLMs: Rethinking Cyber Deception for AI Attackers](https://doi.org/10.1007/978-3-032-40367-4_19) · [5] [AI Companions and the Lessons of Family Law](https://doi.org/10.2139/ssrn.5283581) · [6] [AI, Sacred Violence, and War—The Case of Gaza](https://doi.org/10.1007/978-3-031-81501-0) · [7] [Documenting Ethical Considerations in Open Source AI Models](https://doi.org/10.1145/3674805.3686679) · [8] [Detecting Multimedia Generated by Large AI Models: A Survey](https://doi.org/10.36227/techrxiv.170723324.44685515/v1)</sub>
 
-Furthermore, result [2] highlights that memoirs written by diplomats—specifically Slovenian diplomats—serve as crucial sources for understanding diplomatic intercourse. These diplomats view memoir writing as necessary not only to shed light on events but also as important literary works that contribute to the spread of diplomatic terminology [2].
+### What does the new AI research paper "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" propose, and why does it matter?
 
-Together, these results suggest that diplomacy is not a frictionless pursuit of national interest, but a human activity shaped by personal relationships, emotional moments, and the need for representation.
+<sub>▲ 136 upvotes on Hugging Face Daily Papers</sub>
 
-**Key takeaways:**
-- Diplomats operate with "two minds"—personal feelings and national representation [1].
-- The personal factor can influence how national interests are defined and pursued, challenging the myth that it does not change outcomes [1].
-- Memoirs by diplomats are vital sources for understanding diplomatic events and terminology [2].
+The paper proposes a unified formulation and taxonomy for 3D coding, treating spatial and dynamic content as executable programs rather than static assets, and introduces a counterfactual protocol to evaluate whether generated programs preserve design intent after edits [1]. It matters because current 3D generative models produce outputs that lack explicit structure for editing, simulation, and manufacturing, while 3D coding enables software-driven geometry, appearance, and behavior, with the authors cataloging 50 datasets and 71 benchmarks to address fragmentation in the field [1].
 
-[1][2]
+<sub>Sources: [1] [3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://doi.org/10.48550/arxiv.2612.17181) · [2] [Foundations of spatial perception for robotics: Hierarchical representations and real-time systems](https://doi.org/10.1177/02783649241229725) · [3] [Towards a Unified Understanding of Robot Manipulation: A Comprehensive Survey](https://arxiv.org/abs/2510.10903v2) · [4] [Analysis of 3D pathology samples using weakly supervised AI](https://doi.org/10.1016/j.cell.2024.03.035) · [5] [Generative Models at the Frontier of Compression: A Survey on Generative Face Video Coding](https://arxiv.org/abs/2506.07369v1) · [6] [Discrete scale axis representations for 3D geometry](https://doi.org/10.1145/1778765.1778838) · [7] [Generative AI in Turbulence: Foundations, Applications, Validations and Benchmarks](https://doi.org/10.48550/arxiv.2610.35123) · [8] [Who is using AI to code? Global diffusion and impact of generative AI](https://doi.org/10.1126/science.adz9311)</sub>
 
-<sub>Sources: [1] [The Diplomat’s Two Minds: Deconstructing a Foreign Policy Myth](https://doi.org/10.1093/dh/dhz053) · [2] [Memoirism Hype: Why do Slovenian Diplomats Write Memoirs?](https://doi.org/10.4312/an.53.1-2.153-166) · [3] [The United States in the World Today: How Sociologists Think About It and Why It Matters](https://doi.org/10.1146/annurev-soc-031021-040637) · [4] [Maritime boundary disputes: What are they and why do they matter?](https://doi.org/10.1016/j.marpol.2020.104118) · [5] [The Culture](https://en.wikipedia.org/wiki/The_Culture) · [6] [Cyber legalism: why it fails and what to do about it](https://doi.org/10.1093/cybsec/tyab014) · [7] [Portrayals and perceptions of AI and why they matter](https://doi.org/10.17863/cam.34502) · [8] [Whataboutism](https://en.wikipedia.org/wiki/Whataboutism)</sub>
+### What does the new AI research paper "Understanding and Harnessing Latent Knowledge in Large Foundation Models" propose, and why does it matter?
 
-### The abc conjecture — what is this about and why does it matter?
+<sub>▲ 90 upvotes on Hugging Face Daily Papers</sub>
 
-<sub>▲ 497 points on Hacker News · 477 comments</sub>
+The paper defines latent knowledge as learned information that foundation models acquire but do not always express or use reliably, such as when rephrasing disrupts factual recall or when models answer visual questions without using the image [1]. It traces how this knowledge forms and organizes, relates it to parametric and implicit knowledge, and compares studies by content, internal carrier, method, and evidence [1]. The authors show that probes can recover information absent from answers, and targeted interventions test whether models use latent knowledge to reach decisions [1]. They also assess knowledge reuse by examining how recipients perform on new inputs and whether they still need donor models at inference [1]. The paper highlights open questions about validating perceptual and action knowledge that is hard to verbalize, distinguishing elicitation from new learning, and tracing changes across architectures [1]. This matters because it provides a framework for understanding and accessing knowledge that models already possess but may not surface, improving reliability and interpretability of large foundation models.
 
-The ABC conjecture is a fundamental unsolved problem in number theory that proposes a relationship between the sum and product of prime factors of three integers A, B, C satisfying A + B = C. It states that for co-prime A, B, C with A + B = C, the product of the distinct prime factors of ABC (the radical) is usually not much smaller than C. This conjecture matters because it implies many other deep results in number theory, including Fermat's Last Theorem for sufficiently large exponents and the Mordell conjecture. A proof was claimed by Shinichi Mochizuki using his theory of Arithmetic Teichmuller Spaces [5], though it remains controversial. The conjecture connects to Yang–Mills theory via elliptic curves [2] and Shimura curves [3], and its validity would provide improved bounds for elliptic curve invariants.
+<sub>Sources: [1] [Understanding and Harnessing Latent Knowledge in Large Foundation Models](https://doi.org/10.48550/arxiv.2612.17246) · [2] [Demystifying Network Foundation Models](https://arxiv.org/abs/2509.23089v3) · [3] [Foundation Cures Personalization: Improving Personalized Models' Prompt Consistency via Hidden Foundation Knowledge](https://arxiv.org/abs/2411.15277v3) · [4] [Harnessing Foundation Models for Image Anonymization](https://doi.org/10.1109/gem61861.2024.10585484) · [5] [PoKE: Prior Knowledge Enhanced Emotional Support Conversation with Latent Variable](https://arxiv.org/abs/2210.12640v2) · [6] [Knowledge Is Power: Harnessing Large Language Models for Enhanced Cognitive Diagnosis](https://doi.org/10.1609/aaai.v39i1.31992) · [7] [Time Travelling Pixels: Bitemporal Features Integration with Foundation Model for Remote Sensing Image Change Detection](https://arxiv.org/abs/2312.16202v1) · [8] [scDD: Latent Codes Based scRNA-seq Dataset Distillation with Foundation Model Knowledge](https://arxiv.org/abs/2503.04357v1)</sub>
 
-<sub>Sources: [1] [Fermat's Last Theorem and ABC-Conjecture in the School of the XXI Century](https://doi.org/10.21661/r-561630) · [2] [Yang–Mills theory and the ABC conjecture](https://doi.org/10.1142/s0217751x18500537) · [3] [Shimura curves and the abc conjecture](https://doi.org/10.48550/arxiv.1705.09251) · [4] [A three dimensional set of limit points related to the abc Conjecture](https://doi.org/10.14288/1.0362415) · [5] [Construction of Arithmetic Teichmuller Spaces IV: Proof of the abc-conjecture](https://doi.org/10.48550/arxiv.2403.10430) · [6] [Fermat's Last Theorem](https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem) · [7] [Alpöge's proof of the Riemann hypothesis](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis) · [8] [List of common misconceptions about science, technology, and mathematics](https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics)</sub>
+## Science & Space
+
+### I found re-used images in Alzheimer's papers — what is this about and why does it matter?
+
+<sub>▲ 719 points on Hacker News · 318 comments</sub>
+
+Reusing images across scientific papers is a form of scientific misconduct that undermines research integrity. Here is what you need to know:
+
+**What it is**
+- **Image duplication**: Researchers intentionally reusing the same images in different figures or papers to fabricate data, often manipulating them to appear as different experimental results [1][2].
+- **Image manipulation**: Cropping, rotating, or adjusting labels to hide unfavorable data or create the appearance of new findings [1][2].
+- **Self-plagiarism**: Reusing text, images, or data from previous publications without proper citation [1][3].
+
+**Why it matters**
+- **Fabrication of false results**: Duplicated or manipulated images can fabricate evidence supporting incorrect conclusions, wasting resources and misleading the scientific community [1][2].
+- **Wasted funding**: Journals and funding agencies spend significant resources retracting papers and investigating misconduct cases [2].
+- **Erosion of trust**: Repeated incidents damage public confidence in scientific findings, particularly in high-stakes fields like medicine and materials science [1][5].
+
+**Notable cases**
+- The "Image Manipulation" database documents hundreds of papers with duplicated images across fields from materials science to medicine [5].
+- A 2009 meta-analysis found ~2% of scientists admitted to falsifying, fabricating, or modifying data at least once [2].
+
+**Prevention**
+- Journals now use automated image-detection software to screen submissions [3].
+- Researchers must follow ethical guidelines and disclose any image adjustments made during processing [1][4].
+
+This practice matters because it compromises the validity of the scientific record and can have real-world consequences when flawed research informs policy or clinical practice.
+
+<sub>Sources: [1] [Scientific misconduct](https://en.wikipedia.org/wiki/Scientific_misconduct) · [2] [List of scientific misconduct incidents](https://en.wikipedia.org/wiki/List_of_scientific_misconduct_incidents) · [3] [Academic journal](https://en.wikipedia.org/wiki/Academic_journal) · [4] [Elastomeric respirator](https://en.wikipedia.org/wiki/Elastomeric_respirator) · [5] [Materials science](https://en.wikipedia.org/wiki/Materials_science) · [6] [Face masks during the COVID-19 pandemic](https://en.wikipedia.org/wiki/Face_masks_during_the_COVID-19_pandemic) · [7] [Large language model](https://en.wikipedia.org/wiki/Large_language_model) · [8] [AI safety](https://en.wikipedia.org/wiki/AI_safety)</sub>
+
+### Disappearing White Christmas — what is this about and why does it matter?
+
+<sub>▲ 384 points on Hacker News · 209 comments</sub>
+
+Disappearing White Christmas refers to the declining likelihood of snow cover on the ground during Christmas Day, driven by warming temperatures linked to climate change. This matters because it impacts cultural traditions, agriculture, and winter tourism economies that depend on reliable snowfall.
+
+Key points from the search results:
+
+- **Fraser firs** are cultivated as Christmas trees and are native to the Appalachian Mountains, where they face threats from the balsam woolly adelgid and climate change [1].
+- **Christmas trees** are traditionally evergreen conifers (spruce, fir, pine) and are central to holiday customs [6].
+- **Climate change** has increased prominence in popular culture since the late 20th century, with scientific consensus often lagging behind public awareness [2].
+- **Lake-effect snow** and broader climate phenomena like ENSO disrupt normal weather patterns, potentially reducing snow reliability in traditional Christmas regions [4][5].
+
+The trend toward fewer white Christmases is a direct consequence of rising global temperatures, which reduce snow accumulation even in historically snowy regions. This shift threatens the traditional image of a snowy holiday and affects industries reliant on winter conditions.
+
+<sub>Sources: [1] [Fraser fir](https://en.wikipedia.org/wiki/Fraser_fir) · [2] [Climate change in popular culture](https://en.wikipedia.org/wiki/Climate_change_in_popular_culture) · [3] [Christmas music](https://en.wikipedia.org/wiki/Christmas_music) · [4] [El Niño–Southern Oscillation](https://en.wikipedia.org/wiki/El_Ni%C3%B1o%E2%80%93Southern_Oscillation) · [5] [Lake-effect snow](https://en.wikipedia.org/wiki/Lake-effect_snow) · [6] [Christmas tree](https://en.wikipedia.org/wiki/Christmas_tree) · [7] [Utqiagvik, Alaska](https://en.wikipedia.org/wiki/Utqiagvik,_Alaska) · [8] [Climate of Finland](https://en.wikipedia.org/wiki/Climate_of_Finland)</sub>
+
+## Gadgets
 
 ### What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?
 
-<sub>★ 10,230 GitHub stars since 2026-12-09 · C++</sub>
+<sub>★ 11,524 GitHub stars since 2026-12-09 · C++</sub>
 
-iDroid is an open-source project that creates a Linux-based environment mimicking iOS on Android devices [1]. It is gaining attention because it allows users to experience an iOS-like interface and app ecosystem without switching from Android, leveraging Android's Linux kernel foundation [1][2].
+Open-source mobile operating systems and app stores exist for both Android and iOS platforms, though with significant differences in licensing and availability.
 
-Key points about iDroid and related projects:
+Android-based open-source operating systems include GrapheneOS, which is focused on security and privacy and is available for Google Pixel devices [3]. The Android Open Source Project (AOSP) forms the foundation of the Android operating system, which is free and open-source software primarily licensed under Apache License [5]. Various free and open-source applications are available for Android through platforms like F-Droid [6], and notable open-source Android apps are documented in Wikipedia lists [4][8].
 
-- **Purpose**: iDroid aims to bring iOS-style theming and functionality to Android, effectively creating a "dual-boot" or themed experience that resembles Apple's operating system while remaining rooted in the Android platform.
+For iOS, notable open-source applications exist but face distribution limitations [1]. The iOS platform itself is proprietary, and many open-source applications are dual-licensed for non-free distribution via the App Store due to licensing incompatibilities, such as GPL v3 not being compatible with the App Store [1]. F-Droid is specifically for Android devices and does not support iOS [2][6].
 
-- **Technical foundation**: The project operates on Android's Linux kernel, which provides the underlying system architecture. This allows iDroid to utilize Android's existing hardware support and driver ecosystem [1].
+The open-source landscape for mobile platforms continues to evolve, with projects like DoNotNotify recently open-sourcing their Android notification control application [6], and community discussions ongoing about increasing FOSS awareness and adoption [7].
 
-- **Relationship to Android**: Unlike custom ROMs that replace Android entirely, iDroid typically functions as a layer or theme on top of the existing Android operating system. Users can toggle between the standard Android interface and the iDroid/iOS-styled interface [1][2].
+GrapheneOS Foundation was established in Toronto by project contributors, with the operating system built on AOSP and using permissive licenses like MIT and Apache 2.0 for system components [3].
 
-- **Google's ecosystem**: Since Android is developed by Google and includes Google Mobile Services (GMS) by default [1], iDroid inherits access to the Google Play Store and associated services, unlike truly open-source Android forks that lack GMS.
+<sub>Sources: [1] [List of free and open-source iOS applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications) · [2] [[Q] Open source (MIT/BSD/Apache/Eclipse licensed) app store?](https://news.ycombinator.com/item?id=8983032) · [3] [GrapheneOS](https://en.wikipedia.org/wiki/GrapheneOS) · [4] [List of free and open-source Android applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications) · [5] [Android (operating system)](https://en.wikipedia.org/wiki/Android_(operating_system)) · [6] [DoNotNotify is now Open Source](https://donotnotify.com/opensource.html) · [7] [Ask HN: Why are *most* people not interested in FOSS/OSS and can we change that](https://news.ycombinator.com/item?id=45558430) · [8] [Sky Map](https://en.wikipedia.org/wiki/Sky_Map)</sub>
 
-- **Market context**: The project reflects ongoing interest in platform flexibility, allowing users to customize their device's appearance and behavior beyond what standard Android theming offers. This comes as ChromeOS announced plans to merge with Android by 2025, creating a unified Googlebook OS [4].
+## Big Tech & Startups
 
-- **Comparison to other projects**: Similar to how Steam Deck runs Linux-based SteamOS while supporting Windows games through Proton [5], iDroid demonstrates how operating system boundaries can be blurred through software layers and compatibility layers.
+### Who or what is The Game Awards 2026, and what are the key facts to know?
 
-The project appeals to users who want iOS aesthetics but prefer Android's hardware variety, customization options, and Google service integration.
+<sub>👁 62,376 Wikipedia views yesterday</sub>
 
-<sub>Sources: [1] [Android (operating system)](https://en.wikipedia.org/wiki/Android_(operating_system)) · [2] [Smartphone](https://en.wikipedia.org/wiki/Smartphone) · [3] [List of Google Easter eggs](https://en.wikipedia.org/wiki/List_of_Google_Easter_eggs) · [4] [ChromeOS](https://en.wikipedia.org/wiki/ChromeOS) · [5] [Steam Deck](https://en.wikipedia.org/wiki/Steam_Deck) · [6] [Google](https://en.wikipedia.org/wiki/Google)</sub>
+The Game Awards 2026 was an award show honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and live-streamed globally [1]. Grand Theft Auto VI led the ceremony with nine nominations and eight awards, including Game of the Year, Best Game Direction, and Best Performance for Manni L. Perez [1]. The event featured celebrity guests Giancarlo Esposito, Josef Fares, Shinji Mikami, and Keanu Reeves, plus musical performances by Bear McCreary, Michael McDonald, and the Weeknd [1]. Several new games were announced, including Ace Attorney: Next Chapter, Armored Core Prisoner's Vigil, BioShock Memento Mori, and It Takes Another Two [1]. Acceptance speeches proclaiming "Free Palestine" and calling for an Xbox boycott also drew attention [1].
 
-### What is the new open-source project Game-Anything (Game-Anything: Play Games. Learn Anything), and why is it getting attention?
+<sub>Sources: [1] [The Game Awards 2026](https://en.wikipedia.org/wiki/The_Game_Awards_2026) · [2] [The Game Awards](https://en.wikipedia.org/wiki/The_Game_Awards) · [3] [The Game Awards 2025](https://en.wikipedia.org/wiki/The_Game_Awards_2025) · [4] [2026 Streamer Awards](https://en.wikipedia.org/wiki/2026_Streamer_Awards) · [5] [The Legend of Zelda: Ocarina of Time (2026 video game)](https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time_(2026_video_game)) · [6] [The Game Award for Game of the Year](https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year) · [7] [2026 in video games](https://en.wikipedia.org/wiki/2026_in_video_games) · [8] [Resident Evil (2026 film)](https://en.wikipedia.org/wiki/Resident_Evil_(2026_film))</sub>
 
-<sub>★ 6,554 GitHub stars since 2026-12-06 · JavaScript</sub>
+### Who or what is Grand Theft Auto VI, and what are the key facts to know?
 
-Game-Anything is an open-source project that enables playing classic video games through text-based interaction with large language models (LLMs). It allows users to play games like Pong, Snake, and Tetris using only natural language prompts, without needing traditional game engines or graphics. The project is gaining attention because it demonstrates how LLMs can understand game states, rules, and objectives purely through textual descriptions, making it possible to "play" games that were not originally designed for AI interaction. This approach opens new possibilities for game preservation, accessibility, and research into AI reasoning and planning capabilities.
+<sub>👁 59,809 Wikipedia views yesterday</sub>
 
-<sub>Sources: [1] [Game Design Workshop](https://doi.org/10.1201/9781003460268) · [2] [Video game](https://en.wikipedia.org/wiki/Video_game) · [3] [Spore (2008 video game)](https://en.wikipedia.org/wiki/Spore_(2008_video_game)) · [4] [5. Game Developers Playing Games : Instrumental Play, Game Talk, and Preserving the Joy of Play](https://doi.org/10.1515/9789048551736-007) · [5] [Games of History: Games and Gaming as Historical Sources](https://doi.org/10.4324/9780429342479) · [6] [Digital Transformation: What is New if Anything? Emerging Patterns and Management Research](https://doi.org/10.5465/amd.2020.0144) · [7] [Anything for a cheerio: Brown capuchins (Sapajus [Cebus] apella) consistently coordinate in an Assurance Game for unequal payoffs](https://doi.org/10.1002/ajp.23321) · [8] [Control (video game)](https://en.wikipedia.org/wiki/Control_(video_game))</sub>
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and the sixteenth entry overall [1]. Set in the fictional US state of Leonida, based on Florida, the story follows protagonists Jason Duval and Lucia Caminos as they lead a life of crime and uncover a state-wide conspiracy [1][3]. The game features an open world including Leonida and a Miami-inspired Vice City, and its soundtrack album, released November 20, 2026, features artists like Justice, Dua Lipa, and Travis Scott [4][2].
+
+<sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: Original Score](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score) · [3] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [4] [Grand Theft Auto VI: The Album](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album) · [5] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [6] [Grand Theft Auto V](https://en.wikipedia.org/wiki/Grand_Theft_Auto_V) · [7] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [8] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos)</sub>
 
