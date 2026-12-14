@@ -272,6 +272,15 @@ class NvidiaClient:
         return scores
 
 
+def served_by(nv, model: str) -> str:
+    """The model that really answers a request for `model` (a stand-in while NVIDIA reports it down)."""
+    fn = getattr(nv, "serving", None)
+    try:
+        return fn(model) if callable(fn) else model
+    except Exception:
+        return model
+
+
 def strip_reasoning(text: str) -> str:
     """Remove <think>...</think> blocks some reasoning models emit."""
     while "<think>" in text and "</think>" in text:

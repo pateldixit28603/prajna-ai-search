@@ -25,6 +25,7 @@ from urllib.parse import unquote, urlparse
 
 import httpx
 
+from .nvidia import served_by
 from .agreement import extract_claims
 from .sources.base import polite_get
 
@@ -267,7 +268,7 @@ async def rate(engine, question: str, claims: list[dict]) -> tuple[dict | None, 
             continue
         parsed = parse_rating(raw, len(claims))
         if parsed:
-            return parsed, model
+            return parsed, served_by(engine.nv, model)
         log.warning("freshness reply unusable on %s: %.200s", model, raw)
     return None, ""
 

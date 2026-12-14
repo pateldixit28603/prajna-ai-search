@@ -23,7 +23,7 @@ from typing import AsyncIterator
 from .config import Settings
 from . import lang as L
 from .fallback import extractive_answer, heuristic_followups
-from .nvidia import NvidiaClient
+from .nvidia import NvidiaClient, served_by  # noqa: F401  (served_by re-exported)
 from .prompts import ANSWER_SYSTEM, ANSWER_USER, CODE_RULE, FOLLOWUP_SYSTEM, REWRITE_SYSTEM
 from .retrieval.bm25 import BM25
 from .retrieval.fusion import argsort_desc, cosine, rrf
@@ -80,15 +80,6 @@ class SearchResult:
     # raw, per-stage record of what the pipeline did (models, timings, scores) for Glass-box mode;
     # filled by retrieve/answer_stream/followups and shaped for the UI by glassbox.build_trace
     trace: dict = field(default_factory=dict)
-
-
-def served_by(nv, model: str) -> str:
-    """The model that really answers a request for `model` (a stand-in while NVIDIA reports it down)."""
-    fn = getattr(nv, "serving", None)
-    try:
-        return fn(model) if callable(fn) else model
-    except Exception:
-        return model
 
 
 def stand_in_note(asked: str, used: str) -> str:

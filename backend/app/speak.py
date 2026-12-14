@@ -12,6 +12,7 @@ import logging
 import re
 
 from . import lang as L
+from .nvidia import served_by
 
 log = logging.getLogger("prajna.speak")
 
@@ -90,6 +91,6 @@ async def spoken(engine, answer: str, lang: str | None, question: str = "") -> d
                 words = text.split()
                 if len(words) > MAX_WORDS:
                     text = " ".join(words[:MAX_WORDS]).rstrip(",;:") + "…"
-                return {"text": text, "mode": "nvidia", "model": model}
+                return {"text": text, "mode": "nvidia", "model": served_by(engine.nv, model)}
             log.warning("spoken reply unusable on %s: %.200s", model, raw)
     return {"text": extractive(answer), "mode": "extractive", "model": None}

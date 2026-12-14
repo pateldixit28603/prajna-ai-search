@@ -15,6 +15,7 @@ import json
 import logging
 import re
 
+from .nvidia import served_by
 from .agreement import source_texts
 from .codeblocks import prose
 
@@ -144,7 +145,7 @@ async def infographic(engine, turn: dict) -> dict:
                 continue
             card = check_card(_json_from(raw), texts)
             if card:
-                model = m
+                model = served_by(engine.nv, m)
                 break
     mode = "nvidia" if card else "extractive"
     if not card:

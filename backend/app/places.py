@@ -24,6 +24,7 @@ import time
 
 import httpx
 
+from .nvidia import served_by
 from .codeblocks import prose
 from .infographic import CITE, uncite
 from .sources.base import err_label, polite_get
@@ -266,7 +267,7 @@ class PlacesService:
                 data = _json_from(raw)
                 if isinstance(data.get("places"), list):
                     cands, dropped = check_candidates(data, answer)
-                    return merge_missed(cands, answer, turn.get("sources") or []), dropped, "nvidia", m
+                    return merge_missed(cands, answer, turn.get("sources") or []), dropped, "nvidia", served_by(nv, m)
         return fallback_candidates(answer, turn.get("sources") or []), 0, "lexical", None
 
     async def _resolve(self, nv, cand: dict, answer: str, warnings: list[str],

@@ -25,6 +25,7 @@ import time
 
 import httpx
 
+from .nvidia import served_by
 from .codeblocks import prose
 from .glossary import GlossaryService, _json_from
 from .infographic import CITE, uncite
@@ -252,7 +253,7 @@ class ConnectionsService:
                 data = _json_from(raw)
                 if isinstance(data.get("entities"), list):
                     cands, dropped = check_entities(data, answer)
-                    return cands, dropped, "nvidia", m
+                    return cands, dropped, "nvidia", served_by(nv, m)
         return fallback_entities(answer, turn.get("sources") or []), 0, "lexical", None
 
     async def _sparql(self, qids: list[str]) -> list[dict]:

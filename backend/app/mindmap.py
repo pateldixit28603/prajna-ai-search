@@ -19,6 +19,7 @@ import logging
 import math
 import re
 
+from .nvidia import served_by
 from .agreement import source_texts
 from .codeblocks import prose
 from .infographic import CITE, uncite
@@ -165,7 +166,7 @@ async def mindmap(engine, turn: dict) -> dict:
                 continue
             result = check_map(_json_from(raw), texts)
             if result:
-                model = m
+                model = served_by(nv, m)
                 break
         if result and len(result["branches"]) > 1:
             docs = [f"{b['label']}: " + "; ".join(f["text"] for f in b["facts"]) for b in result["branches"]]

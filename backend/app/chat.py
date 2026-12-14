@@ -16,6 +16,7 @@ import random
 import re
 
 from . import lang as L
+from .nvidia import served_by
 
 log = logging.getLogger("prajna.chat")
 
@@ -163,5 +164,5 @@ async def chat_reply(engine, text: str, history: list[dict] | None = None, lang:
                 continue
             reply = _clean(raw)
             if 2 <= len(reply) <= 600:
-                return reply, model
+                return reply, served_by(engine.nv, model)
     return fallback_reply(text), None

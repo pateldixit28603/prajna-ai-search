@@ -23,6 +23,7 @@ import time
 
 import httpx
 
+from .nvidia import served_by
 from .codeblocks import prose
 from .infographic import CITE, uncite
 from .places import _norm, find_name, sentences
@@ -229,7 +230,7 @@ class GlossaryService:
                 data = _json_from(raw)
                 if isinstance(data.get("terms"), list):
                     cands, dropped = check_terms(data, answer, turn.get("question", ""))
-                    return cands, dropped, "nvidia", m
+                    return cands, dropped, "nvidia", served_by(nv, m)
         return fallback_terms(answer, turn.get("sources") or []), 0, "lexical", None
 
     async def _resolve(self, nv, cand: dict, answer: str, warnings: list[str]) -> tuple[dict | None, bool]:

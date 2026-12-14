@@ -21,6 +21,7 @@ import random
 import re
 import zlib
 
+from .nvidia import served_by
 from .agreement import source_texts
 from .codeblocks import prose
 from .infographic import CITE, digits, number_in, uncite
@@ -244,7 +245,7 @@ async def quiz(engine, turn: dict) -> dict:
                 continue
             result = check_quiz(_json_from(raw), texts)
             if result:
-                model = m
+                model = served_by(engine.nv, m)
                 break
     mode = "nvidia" if result else "extractive"
     if not result:
