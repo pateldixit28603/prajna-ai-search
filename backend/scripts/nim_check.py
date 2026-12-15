@@ -366,6 +366,22 @@ async def main() -> None:
                                f"(not found: {r.get('unmatched_names')}) via={r['via']} warnings={r['warnings']}")
         return f"{r['model'].split('/')[-1]} nodes={len(title)} links={len(links)} stated={r['stated']} via={r['via']} first={links[0]}"
     results.append(await probe("connections:graph", connections_graph()))
+    # Trends: Rerank 8B must pick India and China, Wikidata must give population over time for both
+    from app.trends import TrendsService
+    async def trends_chart():
+        import httpx as _httpx
+        turn = {"question": "India vs China population",
+                "answer": "India has about 1.43 billion people and China about 1.41 billion [1].", "sources": []}
+        async with _httpx.AsyncClient(follow_redirects=True) as http:
+            r = await TrendsService(http, settings.user_agent, settings.http_timeout).trends(SimpleNamespace(nv=nv, s=settings), turn)
+        pop = next((m for m in r["measures"] if m["pid"] == "P1082"), None)
+        if r["mode"] != "nvidia" or not pop or len(pop["lines"]) < 2 or r["warnings"]:
+            raise RuntimeError(f"mode={r['mode']} entities={[e['label'] for e in r['entities']]} "
+                               f"measures={[m['label'] for m in r['measures']]} note={r['note']} warnings={r['warnings']}")
+        return (f"entities={'+'.join(e['label'] for e in r['entities'])} measures={len(r['measures'])} "
+                + "; ".join(f"{ln['label']} {len(ln['points'])} pts {ln['summary']['first_date']}-{ln['summary']['last_date']}" for ln in pop["lines"])
+                + f" check={r['check']}")
+    results.append(await probe("trends:chart", trends_chart()))
     # Citation check: Rerank 8B must score a backed sentence above a wrongly cited one (logits logged for calibration)
     from app.citecheck import citecheck as _citecheck
     async def cite_check():

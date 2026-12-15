@@ -23,6 +23,8 @@ import unicodedata
 
 import httpx
 
+from .nvidia import served_by
+
 from . import lang as L
 from .sources.base import clean_text, err_label, polite_get
 
@@ -257,7 +259,15 @@ class PerspectiveService:
             texts = "\n\n".join(f"[{e['lang']}] {e['title']}\n{e['intro'][:MODEL_CHARS]}" for e in have)
             msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"TOPIC: {topic}\n\n{texts}"}]
             s = engine.s
-            for model in [s.llm_model] + [m for m in [s.llm_backup_model] if m and m != s.llm_model]:
+            # main, backup, then a spare: a model that only stands in for one already tried is skipped, so with
+            # Bolt down at NVIDIA a failed Lightning reply is retried on Nemotron 3 Ultra, not on Lightning again
+            models, serving = [], set()
+            for m in [s.llm_model, s.llm_backup_model, *(getattr(s, "llm_spare_models", []) or [])[:1]]:
+                real = served_by(engine.nv, m) if m else None
+                if m and real not in serving:
+                    serving.add(real)
+                    models.append(m)
+            for model in models:
                 try:
                     raw = await asyncio.wait_for(engine.nv.chat(msgs, model=model, temperature=0.1, max_tokens=2400), 60)
                 except Exception as e:
@@ -265,7 +275,7 @@ class PerspectiveService:
                     continue
                 parsed = parse_map(raw, editions)
                 if parsed:
-                    result |= parsed | {"model": model, "nvidia": True}
+                    result |= parsed | {"model": served_by(engine.nv, model), "nvidia": True}
                     break
                 log.warning("perspectives reply unusable on %s: %.200s", model, raw)
             if not result["nvidia"]:

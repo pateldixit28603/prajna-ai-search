@@ -6,6 +6,9 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --color-ink: #0b0f0a;
+  --color-series-1: #338ced;    /* chart series (validated categorical slots, dark surface) */
+  --color-series-2: #e76624;
+  --color-series-3: #00a888;
   --color-panel: #121812;
   --color-panel-2: #182018;
   --color-line: #263026;
@@ -20,6 +23,9 @@
    (amber-300, red-300 …) were picked for the dark UI, so the light theme remaps them to readable shades. */
 :root[data-theme="light"] {
   color-scheme: light;
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
   --color-ink: #f7f8f5;
   --color-panel: #ffffff;
   --color-panel-2: #f0f2ec;

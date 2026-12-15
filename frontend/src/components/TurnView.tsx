@@ -1,4 +1,4 @@
-import { AlertTriangle, BadgeCheck, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints } from "lucide-react";
+import { AlertTriangle, BadgeCheck, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp } from "lucide-react";
 import { useRef, useState } from "react";
 import { splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
@@ -14,6 +14,7 @@ import GlassBox from "./GlassBox";
 import Quiz from "./Quiz";
 import Places from "./Places";
 import Connections from "./Connections";
+import Trends from "./Trends";
 import MindMap from "./MindMap";
 import ResearchPanel from "./ResearchPanel";
 import { ShareButton } from "./Share";
@@ -103,7 +104,7 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "sources" | "citations" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "research" | "glassbox";
+type Tab = "answer" | "sources" | "citations" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "trends" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "sources", label: "Sources", icon: Layers },
@@ -113,6 +114,7 @@ const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "mindmap", label: "Mind map", icon: Network },
   { id: "map", label: "Map", icon: MapPinned },
   { id: "connections", label: "Connections", icon: Waypoints },
+  { id: "trends", label: "Trends", icon: TrendingUp },
   { id: "research", label: "Research", icon: GraduationCap },
   { id: "glassbox", label: "Glass box", icon: ScanEye },
 ];
@@ -171,7 +173,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               : t === "quiz" ? "Test yourself on this answer: every question is proven by a quote from its source"
               : t === "mindmap" ? "The answer's key facts as a mind map: every fact is backed by a quote from its source"
               : t === "map" ? "Every place this answer names, on a map, linked to the sentence and source that name it"
-              : t === "connections" ? "How the people, places and organisations in this answer are linked, from Wikidata's record" : undefined}
+              : t === "connections" ? "How the people, places and organisations in this answer are linked, from Wikidata's record"
+              : t === "trends" ? "Population, revenue, GDP and more over time, from Wikidata, with a source for every point and the answer's figures checked" : undefined}
             className={`-mb-px flex shrink-0 items-center gap-1.5 border-b-2 pb-2.5 transition ${
               tab === t ? "border-nv text-text" : "border-transparent text-muted hover:text-text"
             }`}
@@ -200,6 +203,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         <Places turn={turn} threadId={threadId} />
       ) : tab === "connections" ? (
         <Connections turn={turn} threadId={threadId} onAsk={onFollowup} />
+      ) : tab === "trends" ? (
+        <Trends turn={turn} threadId={threadId} />
       ) : tab === "glassbox" ? (
         <GlassBox turn={turn} />
       ) : tab === "research" ? (

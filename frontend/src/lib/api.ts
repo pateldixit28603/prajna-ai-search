@@ -693,3 +693,35 @@ export async function getCiteCheck(body: { turn_id: number; thread_id: string; r
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
 }
+
+export type TrendPoint = { t: number; year: number; date: string; value: number; text: string; ref: { label: string; url: string } | null };
+export type TrendCheck = {
+  text: string; cites: number[]; says: string; says_value: number; t: number; status: "match" | "differs";
+  wikidata: string; wikidata_date: string;
+};
+export type TrendLine = {
+  entity: string; label: string; points: TrendPoint[]; checks: TrendCheck[];
+  summary: { first: string; first_date: string; last: string; last_date: string; change_pct: number | null; cagr: number | null;
+    direction: "up" | "down" | "flat"; peak: { text: string; date: string } | null; points: number; referenced: number; text: string };
+};
+export type TrendMeasure = {
+  pid: string; label: string; unit: string; unit_kind: "money" | "percent" | "years" | "count";
+  lines: TrendLine[]; skipped: string[]; asked: boolean; score: number | null; url: string;
+};
+export type TrendsResult = {
+  entities: { id: string; label: string; official: string; description: string; url: string; wikipedia: string | null; has_data: boolean }[];
+  measures: TrendMeasure[]; mode: "nvidia" | "lexical"; rerank: string | null;
+  picked_by: { mode: string; model: string | null; origin: string; chosen: string;
+    candidates: { id: string; label: string; description: string; score?: number | null }[] } | null;
+  check?: { match: number; differs: number }; question: string; note: string; warnings: string[]; ms: number;
+  source: string; attribution: string; cached?: boolean;
+};
+
+/** Trends: the measures behind a saved answer over time, from Wikidata, each point with its reference (cached on the answer). */
+export async function getTrends(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<TrendsResult> {
+  const r = await fetch(`${BASE}/api/trends`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
