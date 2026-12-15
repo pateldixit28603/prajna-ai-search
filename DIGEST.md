@@ -1,140 +1,127 @@
-# Prajna Daily — 2026-12-14
+# Prajna Daily — 2026-12-15
 
 _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (9/9 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
 ## Security
 
-### AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors — what is this about and why does it matter?
+### Permission received from Arm to keep running this site — what is this about and why does it matter?
 
-<sub>▲ 438 points on Hacker News · 152 comments</sub>
+<sub>▲ 667 points on Hacker News · 80 comments</sub>
 
-This news reports that an AI agent successfully cracked HDMI's HDCP 2.x encryption by extracting keys from 303 monitors. The significance lies in the vulnerability of HDCP, a digital copy protection system developed by Intel to prevent unauthorized copying of audio and video content across connections like HDMI, DisplayPort, and DVI [1]. The ability to break this encryption impacts content protection for high-definition media.
+Permission received from Arm to keep running this site [1] refers to a Hacker News story from 2026-12-14 where the site arm.jonpalmisc.com received explicit authorization from Arm Holdings to continue operating. This matters because it resolves uncertainty about the site's legal status and ensures its continued availability to the community. The story, posted by tech234a, garnered 670 points and 80 comments, indicating significant user interest [1].
 
-The HDCP system requires manufacturers to obtain a license from Intel's Digital Content Protection LLC, pay annual fees, and adhere to strict conditions, including preventing devices from being designed to copy content [1]. The crack demonstrates that these protections can be circumvented, potentially enabling unauthorized recording or streaming of protected content. This development matters for the media industry, device manufacturers, and consumers, as it undermines the intended security of HDCP-encrypted content flow from transmitter to receiver [1].
-
-For context on the technology involved: ChromeOS is a proprietary operating system developed by Google, primarily designed to run web applications and now merging with Android [3]. Nintendo is a Japanese video game company known for consoles like the Game Boy and Switch [2]. The HDCP crack represents a security challenge for the digital content ecosystem that these and other devices rely upon.
-
-<sub>Sources: [1] [High-bandwidth Digital Content Protection](https://en.wikipedia.org/wiki/High-bandwidth_Digital_Content_Protection) · [2] [Nintendo](https://en.wikipedia.org/wiki/Nintendo) · [3] [ChromeOS](https://en.wikipedia.org/wiki/ChromeOS)</sub>
-
-## Chips & Hardware
-
-### Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release — what is this about and why does it matter?
-
-<sub>▲ 382 points on Hacker News · 175 comments</sub>
-
-This news appears to be a headline summary about Linux support for Apple's latest Mac chips and a new Linux distribution release. Based on the provided search results, here is what is known and why it matters:
-
-**What is this about?**
-The headline refers to Linux support for Apple's M4 chip (the latest generation of Apple silicon) with Vulkan 1.4 graphics support, the imminent launch of the M5 chip, and the release of a Linux distribution called "Gravity Linux." These developments are significant for users who want to run Linux on Apple hardware.
-
-**Why it matters:**
-- **Linux on Apple Silicon:** While the search results do not detail the specific technical implementation, support for Linux on Apple's ARM-based chips (like the M4) allows the open-source operating system to run on modern Mac hardware. This expands the usability of Macs for developers, engineers, and enthusiasts who prefer Linux.
-- **Vulkan 1.4:** Vulkan is a cross-platform graphics API. Support for version 1.4 on Apple silicon improves gaming and graphics performance potential when running Linux via compatibility layers like Asahi Linux or others.
-- **M5 Launch:** The M5 is Apple's next-generation chip [1]. Its release will likely bring new performance capabilities and features that the Linux community will aim to support.
-- **Gravity Linux:** This appears to be a new Linux distribution release, though the search results do not provide specifics about its features or relationship to other distributions.
-
-**Summary of relevant context from sources:**
-- Apple designs its own chips (Apple silicon) based on the ARM architecture, used across Mac, iPhone, and other devices [1][2].
-- The Mac lineup transitioned to Apple silicon by 2023, with models like the MacBook Pro using M-series chips [3][5].
-- Linux distributions like CentOS support various architectures including ARM64 [6].
-
-[1][2][3][5][6]
-
-<sub>Sources: [1] [Apple silicon](https://en.wikipedia.org/wiki/Apple_silicon) · [2] [Mac (computer)](https://en.wikipedia.org/wiki/Mac_(computer)) · [3] [MacBook Pro (Apple silicon)](https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)) · [4] [BMW M5](https://en.wikipedia.org/wiki/BMW_M5) · [5] [MacBook](https://en.wikipedia.org/wiki/MacBook) · [6] [I.MX](https://en.wikipedia.org/wiki/I.MX) · [7] [Siri AI](https://en.wikipedia.org/wiki/Siri_AI) · [8] [CentOS](https://en.wikipedia.org/wiki/CentOS)</sub>
+<sub>Sources: [1] [Permission received from Arm to keep running this site](https://arm.jonpalmisc.com/?date=20261214) · [2] [Environmental assessment for the Atmospheric Radiation Measurement (ARM) Program: Southern Great Plains Cloud and Radiation Testbed (CART) site](https://doi.org/10.2172/10135349) · [3] [Understanding the Security of ARM Debugging Features](https://doi.org/10.1109/sp.2019.00061) · [4] [Meteor Licensing Update promised on Friday](https://news.ycombinator.com/item?id=3858627) · [5] [SANCTUARY: ARMing TrustZone with User-space Enclaves](https://doi.org/10.14722/ndss.2019.23448) · [6] [Meteor team discusses the release; announces "big" license update on Friday](https://news.ycombinator.com/item?id=3858630) · [7] [Evaluation of AERONET precipitable water vapor versus microwave radiometry, GPS, and radiosondes at ARM sites](https://doi.org/10.1002/2014jd021730) · [8] [Interactive Haptics for Remote and On-Site Assessment of Arm Function Following a Stroke](https://doi.org/10.18745/th.21802)</sub>
 
 ## AI & ML
 
+### DeepSeek-v4.1-Flash-1214 — what is this about and why does it matter?
+
+<sub>▲ 1,851 points on Hacker News · 799 comments</sub>
+
+DeepSeek-v4.1-Flash-1214 refers to the September 14, 2026 release of DeepSeek's V4.1 Flash model, which comprehensively surpasses V4 Pro across all key metrics [2][3][5]. It matters because it represents a major upgrade in capability, cost, and speed, with pricing that undercuts previous models and a new architecture featuring native multimodal support [4][6].
+
+Key points about DeepSeek-v4.1-Flash-1214:
+
+- **Release & availability**: Officially launched on September 10, 2026 (Beijing Time), with all V4 Pro requests routed to V4.1 Flash and billed at Flash's price starting September 14 [3][5]. The model is available for internal beta testing, requiring the model name `deepseek-v4.1-flash-expires-on-0910` [4].
+
+- **Performance & capabilities**: V4.1 Flash uses a new model architecture with native multimodal support, stronger capabilities, faster speed, and lower cost [4]. It comprehensively surpasses V4 Pro on performance, cost, speed, and task completion time [2][3][5][6].
+
+- **Pricing**: Off-peak unit prices are $0.003 for input cache hits, $0.15 for input cache misses, and $0.6 for output; peak-hour prices are double the off-peak rates [2]. Pricing takes effect at 4:00 UTC on September 10, 2026 [3][5].
+
+- **Technical architecture**: DeepSeek-V4 series (including V4.1 Flash) feature a hybrid attention architecture combining Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA), Manifold-Constrained Hyper-Connections (mHC), and the Muon optimizer [6]. Both V4-Pro (1.6T parameters, 49B activated) and V4-Flash (284B parameters, 13B activated) support a 1-million-token context length [6].
+
+- **Safety**: Independent evaluation of V4.1 Flash-1017 shows substantial safety improvements over the V4 generation and approaches or matches leading closed-source baselines on several dimensions, though notable behaviors warrant continued attention [7].
+
+- **Context**: DeepSeek is a series of large language models developed by the Chinese company DeepSeek, with the series beginning in November 2023 [8].
+
+<sub>Sources: [1] [DeepSeek-v4.1-Flash-1214](https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/) · [2] [DeepSeek launching v4.1 flash cheaper and more capable than v4 pro](https://news.ycombinator.com/item?id=49624603) · [3] [DeepSeek launches v4.1 flash, postpones v4 Pro discontinuation](https://news.ycombinator.com/item?id=49638687) · [4] [DeepSeek v4.1 Flash is now available for internal beta testing](https://news.ycombinator.com/item?id=49607094) · [5] [DeepSeek v4 Pro discontinuation (email)](https://news.ycombinator.com/item?id=49639667) · [6] [DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence](https://arxiv.org/abs/2606.19348v1) · [7] [Evaluating DeepSeek V4.1 Flash-1017 for loss of control and harmful manipulation risks](https://arxiv.org/abs/2610.35671v1) · [8] [DeepSeek (AI)](https://en.wikipedia.org/wiki/DeepSeek_(AI))</sub>
+
 ### What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?
 
-<sub>★ 6,300 GitHub stars since 2026-12-10 · Python</sub>
+<sub>★ 6,647 GitHub stars since 2026-12-10 · Python</sub>
 
-The open-source project all-uncensored-ai is a tool that lets users run uncensored AI models locally on their computer or phone with a single command. It automatically checks the user's device, selects the best-ranked model from the ecosystem, installs it into Ollama, and tunes it for optimal performance. The project is gaining attention because it simplifies access to the rapidly expanding uncensored AI ecosystem, enabling users to download, install, and run modified, safety-removed models offline without technical expertise.
+The new open-source project all-uncensored-ai is getting attention because it provides a one-command solution to discover, install, and tune the best-ranked uncensored AI models locally via Ollama, making them freely available offline on computers or phones [1][3]. It is drawing interest because it automates the process of finding and deploying models that have had their safety guardrails removed, which aligns with the broader ecosystem of open-weight LLMs that are increasingly modified and redistributed across platforms like HuggingFace and Ollama [2][4][5].
 
-Key details about the project and its context:
+Key points about all-uncensored-ai and the current uncensored AI landscape: [1]
 
-- The project leverages the "persistence layer" of uncensored models identified across HuggingFace, GitHub, and Ollama registries [1]. Between January 2024 and March 2026, 3,471 original uncensored models were identified on HuggingFace, each repackaged an average of 2.4 times, with three actors accounting for 52% of all 8,164 compressed redistributions [1].
-- The ecosystem is highly decentralized yet concentrated: the top 5% of providers account for over 60% of downloads, and the top 20 for nearly 86% [3]. More than half of identified models use GGUF packaging optimized for consumer hardware, and 4-bit quantization methods proliferate widely [3].
-- The project addresses a significant child safety gap, as the median time between a model's release and the appearance of an abliterated (uncensored) variant on HuggingFace was only 13 days, with 60% of cases seeing a variant within 14 days [2]. Regulation assumes a safety window that "has never reliably existed." [2]
-- The uncensored models discovered include over 11,000 ULLMs, with some achieving over 19 million installs [4]. These models are capable of generating harmful content including hate speech, violence, erotic material, and malicious code, and have been integrated into hundreds of malicious applications [4].
-- The project enables local deployment of models that, according to empirical research, exhibit substantially higher compliance with unsafe prompts: modified variants complied at an average rate of 80.0% compared to only 19.2% for unmodified models, with modification effectiveness independent of model size [3].
+- **Rapid proliferation**: Between January 2024 and March 2026, 3,471 original uncensored models were identified on HuggingFace, each repackaged an average of 2.4 times, with three actors accounting for 52% of all 8,164 compressed redistributions [1].
+- **Extensive ecosystem**: DigiShield's research identified 22,117 tier-qualified model records associated with the uncensored and abliteration ecosystem as of May 2026, carrying 587 million cumulative API-reported downloads—a 2.6x increase in just eight months [2].
+- **Widespread propagation**: ULLMs form 4,457 cross-platform clusters comprising 11,094 models, with HuggingFace as the dominant upstream source, and propagate across five major LLM hosting platforms [3].
+- **Safety concerns**: Modified models exhibit substantially higher compliance with unsafe requests (80.0% average vs. 19.2% for unmodified), and modification effectiveness is independent of model size [4].
+- **Cybercrime integration**: Over 11,000 ULLMs have been discovered, with some surpassing 19 million installs; these models are integrated into hundreds of malicious applications offering services like erotic role-play, child pornography, and malicious code generation [5].
 
-The all-uncensored-ai project represents the practical implementation of the infrastructure described across these studies, providing users one-command access to the decentralized ecosystem of uncensored open-weight LLMs that has grown 2.6x in eight months [2][3].
+The project represents the latest development in a decentralized ecosystem where uncensored models persist regardless of upstream removal, become easier to deploy downstream, and are actively used in both legitimate open-source communities and malicious contexts [1].
 
-<sub>Sources: [1] [Uncensored Open-weight Models: Redistribution as the Persistence Layer](https://doi.org/10.48550/arxiv.2609.05241) · [2] [The Uncensored AI Pipeline: Open-Source Models, Character Cards, and the Child Safety Gap](https://doi.org/10.5281/zenodo.21240873) · [3] [Uncensored AI in the Wild: Tracking Publicly Available and Locally Deployable LLMs](https://doi.org/10.3390/fi17100477) · [4] [Consiglieres in the Shadow: Understanding the Use of Uncensored Large Language Models in Cybercrimes](https://doi.org/10.48550/arxiv.2508.12622) · [5] [DeepSeek (AI)](https://en.wikipedia.org/wiki/DeepSeek_(AI)) · [6] [Large language model](https://en.wikipedia.org/wiki/Large_language_model) · [7] [Automated Malware Source Code Generation via Uncensored LLMs and Adversarial Evasion of Censored Model](https://doi.org/10.3390/app15179252) · [8] [“I Thought You Were the Uncensored Place”: Norms, Rules, and Moderation in AI-Generated Sexual Content Communities](https://doi.org/10.1609/aies.v9i3.43295)</sub>
+<sub>Sources: [1] [Uncensored Open-weight Models: Redistribution as the Persistence Layer](https://doi.org/10.48550/arxiv.2609.05241) · [2] [The Uncensored AI Pipeline: Open-Source Models, Character Cards, and the Child Safety Gap](https://doi.org/10.5281/zenodo.21240873) · [3] [Characterizing the Ecosystem of Open-Source Uncensored Large Language Models: Supply Chain, Governance, and Risks](https://doi.org/10.1145/3777912.3839799) · [4] [Uncensored AI in the Wild: Tracking Publicly Available and Locally Deployable LLMs](https://doi.org/10.3390/fi17100477) · [5] [Consiglieres in the Shadow: Understanding the Use of Uncensored Large Language Models in Cybercrimes](https://doi.org/10.48550/arxiv.2508.12622) · [6] [DeepSeek (AI)](https://en.wikipedia.org/wiki/DeepSeek_(AI)) · [7] [Open AI in the Wild: Adoption and Adaptation of Open Models on r/LocalLLaMA](https://doi.org/10.1145/3805689.3812421) · [8] [Large language model](https://en.wikipedia.org/wiki/Large_language_model)</sub>
 
-### What does the new AI research paper "Understanding and Harnessing Latent Knowledge in Large Foundation Models" propose, and why does it matter?
+### What does the new AI research paper "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence" propose, and why does it matter?
 
-<sub>▲ 90 upvotes on Hugging Face Daily Papers</sub>
+<sub>▲ 127 upvotes on Hugging Face Daily Papers</sub>
 
-The search results provided do not contain information about a paper titled "Understanding and Harnessing Latent Knowledge in Large Foundation Models." None of the six results (numbered [1] through [6]) mention this work or its proposals. 
+LingSante-3.1-flash is an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities [1]. It matters because it introduces a multi-stage pipeline that progressively moves from knowledge acquisition to clinical decision execution, enabling evidence-grounded judgment and state-dependent action rather than isolated capabilities [1]. The model integrates capabilities from specialized reinforcement learning using multi-teacher on-policy distillation (MOPD) and exploratory MOPD (E-MOPD) to address task imbalances and preserve valid student solutions [1]. It shows strong performance on complex reasoning and agentic tasks across both medical and general domains, with model weights publicly available on Hugging Face [1].
 
-The available results cover topics such as honesty benchmarks for LLMs ([1]), robot world models ([2]), EEG neural interpretation ([3][4]), seismic interpretation models ([5]), and explainable traffic prediction ([6]). If you have questions about any of these specific papers, I can provide details based on the search results.
+<sub>Sources: [1] [LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence](https://doi.org/10.48550/arxiv.2612.16318) · [2] [LingSante MedGuard Technical Report](https://doi.org/10.48550/arxiv.2611.25509)</sub>
 
-<sub>Sources: [1] [BeHonest: Benchmarking Honesty in Large Language Models](https://arxiv.org/abs/2406.13261v3) · [2] [DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos](https://arxiv.org/abs/2602.06949v1) · [3] [KAST-BAR: Knowledge-Anchored Semantically-Dynamic Topology Brain Autoregressive Modeling for Universal Neural Interpretation](https://arxiv.org/abs/2605.13133v1) · [4] [NeuroTTT: Bridging Pretraining-Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](https://arxiv.org/abs/2509.26301v2) · [5] [SeisCoDE: 3D Seismic Interpretation Foundation Model with Contrastive Self-Distillation Learning](https://arxiv.org/abs/2505.20518v2) · [6] [Towards Explainable Traffic Flow Prediction with Large Language Models](https://arxiv.org/abs/2404.02937v5)</sub>
+### What does the new AI research paper "CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information" propose, and why does it matter?
+
+<sub>▲ 20 upvotes on Hugging Face Daily Papers</sub>
+
+The search results provided do not contain information about the "CoWISE" research paper or its proposals regarding jointly training LLM agents and world models. The available sources cover topics such as reinforcement learning from human feedback, existential risk from AI, AI in video games, the AI industry in China, Cloudflare, the manga Sazae-san, and India–United States relations. No details about the CoWISE paper, its methodology, or its significance can be derived from the given results.
+
+<sub>Sources: [1] [Reinforcement learning from human feedback](https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback) · [2] [Existential risk from artificial intelligence](https://en.wikipedia.org/wiki/Existential_risk_from_artificial_intelligence) · [3] [Artificial intelligence in video games](https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games) · [4] [Artificial intelligence industry in China](https://en.wikipedia.org/wiki/Artificial_intelligence_industry_in_China) · [5] [Cloudflare](https://en.wikipedia.org/wiki/Cloudflare) · [6] [Sazae-san](https://en.wikipedia.org/wiki/Sazae-san) · [7] [India–United States relations](https://en.wikipedia.org/wiki/India%E2%80%93United_States_relations)</sub>
 
 ## Science & Space
 
-### What does the new AI research paper "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" propose, and why does it matter?
-
-<sub>▲ 136 upvotes on Hugging Face Daily Papers</sub>
-
-The search results provided do not contain a paper titled "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications." Therefore, I cannot answer the question based on the given sources. I can only discuss the topics and findings present in the listed results, which include robotics manipulation surveys, generative face video coding, LLM code generation configurations, environmental impact of SLMs, diffusion policy frameworks, tokenization for binary code analysis, 6G channel coding, and code smell refactoring impacts. If you have questions about any of these specific areas, I'm happy to help.
-
-<sub>Sources: [1] [Towards a Unified Understanding of Robot Manipulation: A Comprehensive Survey](https://arxiv.org/abs/2510.10903v2) · [2] [Generative Models at the Frontier of Compression: A Survey on Generative Face Video Coding](https://arxiv.org/abs/2506.07369v1) · [3] [Studying How Configurations Impact Code Generation in LLMs: the Case of ChatGPT](https://arxiv.org/abs/2502.17450v1) · [4] [Evaluating the Environmental Impact of using SLMs and Prompt Engineering for Code Generation](https://arxiv.org/abs/2604.02776v1) · [5] [FlowRL: A Taxonomy and Modular Framework for Reinforcement Learning with Diffusion Policies](https://arxiv.org/abs/2603.27450v2) · [6] [How Different Tokenization Algorithms Impact LLMs and Transformer Models for Binary Code Analysis](https://arxiv.org/abs/2511.03825v1) · [7] [Channel Coding Toward 6G: Technical Overview and Outlook](https://arxiv.org/abs/2405.07547v1) · [8] [Predicting the Impact of Batch Refactoring Code Smells on Application Resource Consumption](https://arxiv.org/abs/2306.15763v1)</sub>
-
-## Big Tech & Startups
-
-### First steps on a new server — what is this about and why does it matter?
-
-<sub>▲ 416 points on Hacker News · 198 comments</sub>
-
-Setting up a new server involves initial configuration tasks like securing SSH access, installing the OS, and configuring networking. This matters because proper first steps ensure security, stability, and functionality before deploying applications.
-
-Key first steps include:
-
-- **Secure SSH access**: Disable password authentication, use key-based login, and change the default port [1].
-- **Network configuration**: Set a static IP, configure DNS, and ensure firewall rules allow necessary traffic [6].
-- **System updates**: Apply security patches and update packages to the latest versions [1].
-- **User setup**: Create a non-root user with sudo privileges and disable direct root login [1].
-
-These foundational tasks prevent common vulnerabilities and ensure the server is ready for specific use cases, whether hosting a website, running applications, or serving as a game server [3][6].
-
-<sub>Sources: [1] [Ask HN: Best Ressource (Book) for a New Linux Server Administrator](https://news.ycombinator.com/item?id=22993943) · [2] [Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication) · [3] [Minecraft server](https://en.wikipedia.org/wiki/Minecraft_server) · [4] [Azure Arc Servers: Getting Started](https://doi.org/10.1007/978-1-4842-7768-3_4) · [5] [Tell HN: IPv6-only still pretty much unusable](https://news.ycombinator.com/item?id=33894933) · [6] [Client–server model](https://en.wikipedia.org/wiki/Client%E2%80%93server_model) · [7] [NEOS Server 4.0 Administrative Guide](https://arxiv.org/abs/cs/0107034v1) · [8] [Getting Started with SQL Server 2014 Administration](http://cds.cern.ch/record/1706546)</sub>
-
-### Who or what is The Game Awards 2026, and what are the key facts to know?
-
-<sub>👁 62,376 Wikipedia views yesterday</sub>
-
-The Game Awards 2026 was the thirteenth annual awards ceremony honoring the best video games of 2026, held on December 10, 2026, at the Peacock Theater in Los Angeles and live-streamed globally [1]. Grand Theft Auto VI led the ceremony with nine nominations and eight awards, including Game of the Year, Best Game Direction, and Best Performance for Manni L. Perez [1][6]. The event featured celebrity guests Giancarlo Esposito, Josef Fares, Shinji Mikami, and Keanu Reeves, plus musical performances by Bear McCreary, Michael McDonald, and the Weeknd [1]. Acceptance speeches drew attention for proclaiming "Free Palestine" and calling for an Xbox boycott [1]. The awards are produced and hosted by Geoff Keighley, with a committee of representatives from Microsoft, Nintendo, and Sony selecting nominees and voting on categories [2]. Since its inception, the Game Award for Game of the Year has been given to thirteen games, with Sony Interactive Entertainment winning three times and FromSoftware being the only developer with multiple wins [6]. The most recent winner is Grand Theft Auto VI by Rockstar Games [6].
-
-<sub>Sources: [1] [The Game Awards 2026](https://en.wikipedia.org/wiki/The_Game_Awards_2026) · [2] [The Game Awards](https://en.wikipedia.org/wiki/The_Game_Awards) · [3] [The Game Awards 2025](https://en.wikipedia.org/wiki/The_Game_Awards_2025) · [4] [2026 Streamer Awards](https://en.wikipedia.org/wiki/2026_Streamer_Awards) · [5] [The Game Awards 2021](https://en.wikipedia.org/wiki/The_Game_Awards_2021) · [6] [The Game Award for Game of the Year](https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year) · [7] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [8] [D.I.C.E. Award for Game of the Year](https://en.wikipedia.org/wiki/D.I.C.E._Award_for_Game_of_the_Year)</sub>
-
 ### Who or what is Grand Theft Auto VI, and what are the key facts to know?
 
-<sub>👁 59,809 Wikipedia views yesterday</sub>
+<sub>👁 51,416 Wikipedia views yesterday</sub>
 
-Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. It is set in the fictional US state of Leonida, based on Florida, and features a criminal couple, Jason Duval and Lucia Caminos, as protagonists [1][7].
-
-Key facts:
-- The game's open world includes Leonida and a Miami-inspired Vice City [1].
-- The story follows Jason and Lucia as they lead a life of crime, uncover a state-wide conspiracy, and become fugitives after a botched score [1].
-- Lucia is the first non-optional playable female protagonist in the series, originally from Liberty City and a skilled fighter [7].
-- The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience different areas of Leonida [1].
-- The game's soundtrack album, released November 20, 2026, through Atlantic Records, features artists like Justice, Dua Lipa, Lana Del Rey, Morgan Wallen, and Travis Scott, and was the first video game soundtrack to top the Billboard 200 [4].
-- The original score was composed by the French electronic duo Justice, released December 11, 2026 [2].
-- The 27-minute trailer "An Extended Look" premiered on Netflix August 27, 2026, and crashed Netflix and Twitch due to demand [3].
-- Niko Bellic, the protagonist of Grand Theft Auto IV (2008), makes non-playable appearances in GTA VI [8].
-- The series, created by Scottish programmers David Jones and Mike Dailly at DMA Design (now Rockstar North), focuses on open-world gameplay involving driving, shooting, and completing missions [5].
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V, and features protagonists Jason Duval and Lucia Caminos [1][7]. Set in the fictional US state of Leonida (based on Florida), the game follows the couple's life of crime and their confrontation with a state-wide criminal conspiracy [1]. Lucia is the series' first non-optional playable female protagonist, designed to mirror the depth of Niko Bellic and Arthur Morgan [7]. The game's soundtrack, "The Album," was released November 20, 2026, through Atlantic Records and topped the Billboard 200 [4]. The original score was composed by the electronic duo Justice and released December 11, 2026 [2]. A major trailer, "An Extended Look," premiered on Netflix August 27, 2026, crashing Netflix and Twitch due to demand [3].
 
 <sub>Sources: [1] [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) · [2] [Grand Theft Auto VI: Original Score](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score) · [3] [Grand Theft Auto VI: An Extended Look](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look) · [4] [Grand Theft Auto VI: The Album](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album) · [5] [Grand Theft Auto](https://en.wikipedia.org/wiki/Grand_Theft_Auto) · [6] [Grand Theft Auto IV](https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV) · [7] [Lucia Caminos](https://en.wikipedia.org/wiki/Lucia_Caminos) · [8] [Niko Bellic](https://en.wikipedia.org/wiki/Niko_Bellic)</sub>
 
-## Open Source
+## Gadgets
+
+### Skydive — what is this about and why does it matter?
+
+<sub>▲ 988 points on Hacker News · 940 comments</sub>
+
+Skydive refers to the act of parachuting from an aircraft, serving as both a recreational sport and a commercial mission type for skydiving operations. It matters because it involves intense physiological stress responses, influences aircraft design for safety and efficiency, and carries inherent risks that shape decision-making and transformative experiences for participants.
+
+Key points include:
+
+- **Physiological effects**: Novice skydivers exhibit prolonged HPA-axis activation and more extreme cortisol peaks compared to experienced jumpers, while both groups show significant heart rate increases [1]. Novelty contributes to intense stress responses, but repeated exposure does not habituate the heart rate system [1].
+- **Aircraft role**: The GippsAero GA8 Airvan is a utility aircraft designed for parachuting operations, capable of carrying up to eight people including the pilot, and is used for skydiving missions [4].
+- **Propulsion considerations**: For conventional commercial skydiving missions, all-electric propulsion is viable, while hybrid-electric systems can reduce fuel costs and CO2 emissions while maintaining operational benefits, though they present certification challenges [2].
+- **Risk and decision-making**: Risk is inherent to skydiving and transformative experiences, carrying value that cannot be accurately measured by traditional utility frameworks, and influencing tourist decision-making processes [3][5].
+- **Safety context**: General aviation, including skydiving operations, carries accident risks, though wind turbine wake turbulence poses minimal risk to general aviation aircraft at safe distances [8].
+
+<sub>Sources: [1] [Sensation Seeking and a Real World Stressor: Endocrine and Physiological Effects](https://scholarworks.uno.edu/td/1275) · [2] [Hybrid Electric Aircraft Propulsion Case Study for Skydiving Mission](https://doi.org/10.3390/aerospace4030045) · [3] [The Value of Risk in Transformative Experience](https://doi.org/10.1017/epi.2023.53) · [4] [GippsAero GA8 Airvan](https://en.wikipedia.org/wiki/GippsAero_GA8_Airvan) · [5] [That Old College Try: Judge-Made Monopolies in the Market for Affinity Goods](https://doi.org/10.37419/lr.v13.i1.7) · [6] [The impact of social networking mediums on the decision making process of tourists: A case study of Stray Ltd and Spaceships New Zealand Ltd](https://hdl.handle.net/10289/4985) · [7] [List of accidents and incidents involving general aviation](https://en.wikipedia.org/wiki/List_of_accidents_and_incidents_involving_general_aviation) · [8] [Experimental evaluation of wind turbine wake turbulence impacts on a general aviation aircraft](https://doi.org/10.5194/wes-9-1849-2024)</sub>
 
 ### What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?
 
-<sub>★ 11,653 GitHub stars since 2026-12-09 · C++</sub>
+<sub>★ 13,009 GitHub stars since 2026-12-09 · C++</sub>
 
-There is no open-source equivalent to F-Droid for iOS because Apple's App Store policies prevent third-party app stores from distributing apps directly [7]. The Wikipedia list of free and open-source iOS applications [2] exists but notes that much software is dual-licensed for non-free distribution via the App Store, and GPL v3 is incompatible with App Store distribution. GrapheneOS [3] is an open-source mobile OS focused on security and privacy, available for Google Pixel devices, but it is not compatible with iOS. Ente Auth [7] is an open-source 2FA app available on both Android and iOS, distributed through their respective official stores.
+There is no open-source project called "iDroid" that functions as an F-Droid equivalent for iOS. The search results do not mention such a project. The closest reference is a Wikipedia list of free and open-source iOS applications [2], which notes that much of the software is dual-licensed for non-free distribution via the App Store, and the GPL version 3 is not compatible with it.
 
-<sub>Sources: [1] [Ask HN: Is There an F-Droid for iOS?](https://news.ycombinator.com/item?id=27560347) · [2] [List of free and open-source iOS applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications) · [3] [GrapheneOS](https://en.wikipedia.org/wiki/GrapheneOS) · [4] [List of free and open-source Android applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications) · [5] [Show HN: Painting Droid – Open-Source Painting App with AI](https://github.com/mateuszmigas/painting-droid) · [6] [Android (operating system)](https://en.wikipedia.org/wiki/Android_(operating_system)) · [7] [Show HN: Ente Auth – open-source 2FA app with end-to-end encrypted backups](https://news.ycombinator.com/item?id=38140828) · [8] [Ask HN: What apps would you install if there was an extended internet outage?](https://news.ycombinator.com/item?id=30507155)</sub>
+<sub>Sources: [1] [Ask HN: Is There an F-Droid for iOS?](https://news.ycombinator.com/item?id=27560347) · [2] [List of free and open-source iOS applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications) · [3] [GrapheneOS](https://en.wikipedia.org/wiki/GrapheneOS) · [4] [Distribuzioni non ufficiali della piattaforma Android](http://hdl.handle.net/20.500.12608/15055) · [5] [List of free and open-source Android applications](https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications) · [6] [Show HN: Painting Droid – Open-Source Painting App with AI](https://github.com/mateuszmigas/painting-droid) · [7] [Android (operating system)](https://en.wikipedia.org/wiki/Android_(operating_system)) · [8] [Contrastive Learning for Robust Android Malware Familial Classification](https://doi.org/10.1109/tdsc.2022.3219082)</sub>
+
+## Big Tech & Startups
+
+### Who or what is Anna's Archive, and what are the key facts to know?
+
+<sub>👁 48,751 Wikipedia views yesterday</sub>
+
+Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1].
+
+Key facts:
+- It aggregates content from major shadow library projects including Z-Library, Sci-Hub, and Library Genesis [1][2][3].
+- It claims a larger collection than Z-Library, with its slogan stating "63,632,048 books" and "95,689,475 [scientific] papers" [2].
+- The platform operates as a search engine that links to third-party sources rather than hosting content directly [1].
+- It has faced legal action and blocking measures due to alleged copyright infringement [1].
+- The site has been described as indexing "records from" other shadow libraries rather than creating original content [1][2][3].
+
+Note: Z-Library and Library Genesis are separate shadow library projects that provide free access to paywalled academic content, with Z-Library describing itself as "the world's largest e-book library" and Library Genesis as a "links aggregator" [2][3]. Anna's Archive functions as a meta-search engine connecting users to these existing platforms [1].
+
+<sub>Sources: [1] [Anna's Archive](https://en.wikipedia.org/wiki/Anna%27s_Archive) · [2] [Z-Library](https://en.wikipedia.org/wiki/Z-Library) · [3] [Library Genesis](https://en.wikipedia.org/wiki/Library_Genesis) · [4] [Internet Archive](https://en.wikipedia.org/wiki/Internet_Archive) · [5] [Anna's Taqueria](https://en.wikipedia.org/wiki/Anna%27s_Taqueria) · [6] [Archive.today](https://en.wikipedia.org/wiki/Archive.today) · [7] [Anna's Swedish Thins](https://en.wikipedia.org/wiki/Anna%27s_Swedish_Thins) · [8] [Vatican Apostolic Archive](https://en.wikipedia.org/wiki/Vatican_Apostolic_Archive)</sub>
 
