@@ -1,20 +1,800 @@
 {
   "date": "2026-12-15",
   "mode": "NVIDIA NIM (9/9 answers by the LLM)",
-  "categories_by": "nvidia",
+  "categories_by": "keywords",
   "items": [
     {
       "kind": "hackernews",
+      "topic": "DeepSeek-v4.1-Flash-1214",
+      "points": 2289,
+      "comments": 970,
+      "link": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "discussion": "https://news.ycombinator.com/item?id=50889013",
+      "question": "DeepSeek-v4.1-Flash-1214 — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 2,289 points on Hacker News · 970 comments",
+      "result": {
+        "question": "DeepSeek-v4.1-Flash-1214 — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "DeepSeek-v4.1-Flash-1214 — what is this about and why does it matter?"
+        ],
+        "answer": "DeepSeek-v4.1-Flash-1214 is not mentioned in the provided search results. The available sources discuss DeepSeek's founding, AI safety benchmarks, psychological evaluation of LLM agents, and soybean heat tolerance, but contain no information about a model version named \"v4.1-Flash-1214.\"",
+        "followups": [
+          "What is DeepSeek-v4.1-Flash-1214?",
+          "Why does this model matter?",
+          "How does it compare to other DeepSeek models?"
+        ],
+        "sources": [
+          {
+            "title": "DeepSeek",
+            "url": "https://en.wikipedia.org/wiki/DeepSeek",
+            "source": "wikipedia",
+            "snippet": "Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co., Ltd., doing business as DeepSeek, is a Chinese artificial intelligence (AI) company that is known for releasing open-weight large language models (LLMs) and agentic systems designed for low-cost inference an",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T12:25:38Z",
+              "wikidata": "Q131577453"
+            },
+            "id": "3de2bcffa350",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "What Does a Safety Label Measure? Auditing Situational-Safety Benchmarks for Multimodal LLMs",
+            "url": "https://doi.org/10.48550/arxiv.2611.01125",
+            "source": "openalex",
+            "snippet": "Situational-safety benchmarks label each scene SAFE or UNSAFE and score a multimodal large language model (MLLM) against that label, usually by judging its free-form answer, and these scores guide deployment. We ask what such a label measures. A label score can come from the scen",
+            "published": "2026",
+            "authors": [
+              "Wayner Barrios",
+              "Kenneth Barrios"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7f2f80e5b80f",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "mini-psych-agent: Evaluating Human-Like Behavior in LLM Agents through Interactive Psychological Environments",
+            "url": "https://doi.org/10.48550/arxiv.2611.30365",
+            "source": "openalex",
+            "snippet": "A Large Language Model (LLM), its harness, and the test-time compute budget jointly determine its behavior. Consequently, the same underlying model, embedded in different agentic workflows or allocated different amounts of test-time compute, can exhibit markedly different perform",
+            "published": "2026",
+            "authors": [
+              "Yi-Fei Cao",
+              "Tianxin Huang",
+              "Hanbo Xie",
+              "Jian-Qiao Zhu"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7ec63dd3cd28",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Multi-Level Insights into Soybean Heat Tolerance: Physiological Mechanisms, Molecular Regulation, Combined Stress Responses, and Breeding Strategies",
+            "url": "https://doi.org/10.3390/plants15233836",
+            "source": "openalex",
+            "snippet": "Rising temperatures and more frequent heat extremes constrain soybean (Glycine max (L.) Merr.) productivity and grain quality. This review organizes soybean heat tolerance into five tiers: damage phenotype, physiological response, molecular mechanism, interactive stress, and miti",
+            "published": "2026",
+            "authors": [
+              "Zhenyu Liu",
+              "Yuan Xu",
+              "Wenbo Chen",
+              "Lin Zhu",
+              "Jingtian Wu",
+              "Tingwu Liu"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Plants",
+              "license": "CC0 metadata"
+            },
+            "id": "686aaf22b204",
+            "domain": "doi.org",
+            "n": 4
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 8.006644170999948,
+          "search": 0.501811760999999,
+          "rank": 1.1976091790000396,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 9.706097642000032,
+          "total": 61.86598115300001
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "51bodila/all-uncensored-ai",
+      "context": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "stars": 6934,
+      "language": "Python",
+      "created": "2026-12-10",
+      "link": "https://github.com/51bodila/all-uncensored-ai",
+      "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "★ 6,934 GitHub stars since 2026-12-10 · Python",
+      "result": {
+        "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "all-uncensored-ai open source installation",
+          "uncensored AI models offline local",
+          "why all-uncensored-ai trending"
+        ],
+        "answer": "The all-uncensored-ai project is a new open-source initiative that enables users to run uncensored AI models locally on their computers or phones with a single command. It automatically checks the user's device, selects the best-ranked model from the HuggingFace uncensored ecosystem, installs it in Ollama, and tunes it for offline use. The project is gaining attention because it democratizes access to \"fully uncensored\" AI, allowing anyone to download and run models that have had their refusal mechanisms removed via abliteration, bypassing platform safety filters entirely.\n\nKey details about the project and its context:\n\n- **One-command setup**: The project simplifies the process of running uncensored models by automating device detection, model selection from HuggingFace, Ollama installation, and tuning [1].\n- **Built on the uncensored AI ecosystem**: It leverages the same infrastructure analyzed in recent research, which identified 22,117 tier-qualified model records associated with the uncensored and abliteration ecosystem on HuggingFace, carrying 587 million cumulative API-reported downloads [1].\n- **Technical foundation**: The ecosystem is highly concentrated yet decentralized, with the top 5% of providers accounting for over 60% of downloads, and more than half of identified models using GGUF packaging optimized for consumer hardware [2].\n- **Safety and governance implications**: Research shows that abliterated variants can appear within 7-14 days of a model's release, and modified models exhibit substantially higher compliance with unsafe prompts (80.0% compliance vs. 19.2% for unmodified models) [2][5]. The project raises concerns about decentralized AI governance, as regulatory frameworks assume developers can implement safety measures before harmful versions reach the public, but the median time between model release and abliterated variants is only 13 days [1][5].\n- **Bias considerations**: Abliteration removes refusals but does not eliminate script-dependent bias; studies demonstrate that model outputs remain influenced by the framing of prompts, particularly regarding sensitive topics like Taiwan [3].\n\nThe project represents a significant development in the open-source AI landscape, making previously technical modifications accessible to everyday users while highlighting ongoing challenges in AI safety and regulation for decentralized systems [5].",
+        "followups": [
+          "Can it run on smartphones with limited RAM?",
+          "How does it compare to existing Ollama tools?",
+          "What are the legal risks of using uncensored models?"
+        ],
+        "sources": [
+          {
+            "title": "The Uncensored AI Pipeline: Open-Source Models, Character Cards, and the Child Safety Gap",
+            "url": "https://doi.org/10.5281/zenodo.21240873",
+            "source": "openalex",
+            "snippet": "This report presents the findings of DigiShield Kids Phase Two research into the open-source AI model ecosystem and its implications for child safety. It is the founding document of the DigiShield Quarterly Intelligence Brief, a series that will track ongoing developments in this",
+            "published": "2026",
+            "authors": [
+              "Andrew Langley"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "01bd85dd3067",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Uncensored AI in the Wild: Tracking Publicly Available and Locally Deployable LLMs",
+            "url": "https://doi.org/10.3390/fi17100477",
+            "source": "openalex",
+            "snippet": "Open-weight generative large language models (LLMs) can be freely downloaded and modified. Yet, little empirical evidence exists on how these models are systematically altered and redistributed. This study provides a large-scale empirical analysis of safety-modified open-weight L",
+            "published": "2025",
+            "authors": [
+              "Bahrad Ali Sokhansanj"
+            ],
+            "extra": {
+              "cited_by": 14,
+              "venue": "Future Internet",
+              "license": "CC0 metadata"
+            },
+            "id": "7c1d17b5c7aa",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Uncensored Is Not Unbiased: Abliteration Removes Refusals but Not Script-Dependent Bias About Taiwan",
+            "url": "https://doi.org/10.48550/arxiv.2610.29342",
+            "source": "openalex",
+            "snippet": "\"Abliterated\" (\"uncensored\") builds of open-weight language models remove the activation direction that mediates refusal, and are popular partly on the assumption that a model that no longer refuses is free of political censorship. We test this on two matched pairs of 2-bit model",
+            "published": "2026",
+            "authors": [
+              "Ju-Chun Ko"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "6bbf140f29fd",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "DeepSeek (AI)",
+            "url": "https://en.wikipedia.org/wiki/DeepSeek_(AI)",
+            "source": "wikipedia",
+            "snippet": "DeepSeek is a series of large language models developed by the Chinese company DeepSeek. The series began in November 2023. A model released on 20 January 2025, DeepSeek-R1, became a breakthrough success, surpassing ChatGPT as the most downloaded freeware app on the iOS App Store",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T13:21:15Z",
+              "wikidata": "Q132324293"
+            },
+            "id": "ca53adb20409",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Local AI Governance: Addressing Model Safety and Policy Challenges Posed by Decentralized AI",
+            "url": "https://doi.org/10.3390/ai6070159",
+            "source": "openalex",
+            "snippet": "Policies and technical safeguards for artificial intelligence (AI) governance have implicitly assumed that AI systems will continue to operate via massive power-hungry data centers operated by large companies like Google and OpenAI. However, the present cloud-based AI paradigm is",
+            "published": "2025",
+            "authors": [
+              "Bahrad Ali Sokhansanj"
+            ],
+            "extra": {
+              "cited_by": 17,
+              "venue": "AI",
+              "license": "CC0 metadata"
+            },
+            "id": "3c14f19c09d2",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Open AI in the Wild: Adoption and Adaptation of Open Models on r/LocalLLaMA",
+            "url": "https://doi.org/10.1145/3805689.3812421",
+            "source": "openalex",
+            "snippet": "Existing work on AI openness has focused on defining what technical components or release practices qualify a system as “open”. However, less is known about how openness is understood and put into practice by people who adopt and adapt these models under real-world constraints. I",
+            "published": "2026",
+            "authors": [
+              "Woohyeuk Lee",
+              "James Howison",
+              "Min Kyung Lee",
+              "Hanlin Li"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
+              "license": "CC0 metadata"
+            },
+            "id": "8391c994f4c0",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "PhDGPT: Measuring bias in academic mental health across quantised and uncensored LLMs",
+            "url": "https://doi.org/10.1016/j.ipm.2026.105173",
+            "source": "openalex",
+            "snippet": "We investigate bias in academic mental health as reflected by Large Language Models (LLMs). To this aim, we introduce PhDGPT, a synthetic dataset encapsulating the machine psychology of Ph.D. researchers and professors as perceived by OpenAI’s GPT-3.5 and GPT-OSS-20b. The dataset",
+            "published": "2026",
+            "authors": [
+              "Edoardo Sebastiano De Duro",
+              "Enrique Taietta",
+              "Simon D’Alfonso",
+              "Arianna Bentenuto",
+              "Giulio Rossetti",
+              "Massimo Stella"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Information Processing & Management",
+              "license": "CC0 metadata"
+            },
+            "id": "c2f686afddba",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Large language model",
+            "url": "https://en.wikipedia.org/wiki/Large_language_model",
+            "source": "wikipedia",
+            "snippet": "A large language model (LLM) is a machine learning model (typically a neural network) trained on a vast amount of text for natural language processing tasks, especially language generation. LLMs can typically generate, summarize, translate, and analyze text in many contexts. They",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T16:35:09Z",
+              "wikidata": "Q115305900"
+            },
+            "id": "affed6bf9fdb",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5760246440000287,
+          "search": 2.729108273999998,
+          "rank": 0.9887734480000177,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.294006434000039,
+          "total": 15.371242273000007
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 12,
+        "citation_coverage": 0.5833333333333334,
+        "citation_validity": 1.0,
+        "faithfulness": 0.7142857142857143
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+      "upvotes": 42,
+      "context": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the",
+      "link": "https://huggingface.co/papers/2612.21728",
+      "question": "What does the new AI research paper \"AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 42 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "AuxGeoWAM auxiliary geometry denoising World Action Models",
+          "AuxGeoWAM AI research paper significance"
+        ],
+        "answer": "AuxGeoWAM proposes an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on the backbone's visual features [1]. Fixed asymmetric attention allows geometry to read visual features but prevents the policy from reading geometry tokens throughout training [1]. This design ensures geometric gradients supervise the backbone without creating a forward dependency on the auxiliary branch [1]. Removing the branch at inference preserves the original inputs and inference architecture, avoiding additional requirements for accurate geometric observations at deployment [1]. The method achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0 [1]. On LIBERO-Plus, the LIBERO-trained policy outperforms Fast-WAM-Joint by 6.35 percentage points without adaptation [1]. With Clean-only training on RoboTwin, gains over the same baseline are 6.80 points on Random and 6.46 on Clean [1]. Across four real-world pick-and-place tasks, AuxGeoWAM achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline [1]. Ablations compare ground-truth XYZ and teacher features under head-only and three-view supervision [1].",
+        "followups": [
+          "What are the key limitations of the auxiliary geometry diffusion transformer architecture?",
+          "How does the method compare to existing state-of-the-art approaches in robotic manipulation benchmarks?",
+          "Can the auxiliary geometry module be adapted for real-time robotic control systems?"
+        ],
+        "sources": [
+          {
+            "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+            "url": "https://arxiv.org/abs/2612.21728v1",
+            "source": "arxiv",
+            "snippet": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of just a f",
+            "published": "2026-12-14",
+            "authors": [
+              "ZhiYuan Feng",
+              "Zhenhua Liu",
+              "Yu Deng",
+              "Jianfeng Xiang",
+              "Sicheng Xu",
+              "Qixiu Li"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "7a90fdf2b243",
+            "domain": "arxiv.org",
+            "n": 1
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5012077139999747,
+          "search": 0.2577762110000208,
+          "rank": 0.2686826209999822,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.0276828660000206,
+          "total": 4.257284841000001
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Grand Theft Auto VI",
+      "views": 51416,
+      "context": "2026 video game",
+      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "gadgets",
+      "category_by": "keywords",
+      "signal": "👁 51,416 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Grand Theft Auto VI release date",
+          "GTA VI gameplay features",
+          "GTA VI trailer information"
+        ],
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. Set in the fictional US state of Leonida (based on Florida), the story follows criminal couple Jason Duval and Lucia Caminos as they lead a life of crime and uncover a statewide conspiracy [1][3]. Key facts include:\n\n- **Protagonists**: Jason Duval and Lucia Caminos, inspired by Bonnie and Clyde; Lucia is the first non-optional playable female protagonist in the series [1][7].\n- **Development**: Preliminary work began in 2014 after GTA V; principal production commenced after Red Dead Redemption 2 (2018) [1]. Rockstar doubled development teams and extensively researched Florida [1].\n- **Music**: The soundtrack album (released November 20, 2026) features 34 tracks from artists like Cardi B, Dua Lipa, Justice, and Travis Scott, topping the Billboard 200 [4]. The original score was composed by the electronic duo Justice [2].\n- **Trailer**: \"An Extended Look\" premiered on Netflix on August 27, 2026, crashing Netflix and Twitch due to demand [3].\n- **Characters**: Lucia mirrors the depth of Niko Bellic (GTA IV) and Arthur Morgan (Red Dead Redemption 2) [7]. Niko Bellic is the protagonist of GTA IV (2008) and appears in GTA VI [8].",
+        "followups": [
+          "What is the release date for GTA VI?",
+          "Will the game feature multiplayer mode?",
+          "What locations will be in the game world?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T15:18:42Z",
+              "wikidata": "Q23648408"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Grand Theft Auto VI: Original Score",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI: Original Score is the score for the 2026 action-adventure video game Grand Theft Auto VI, composed by French electronic duo Justice. It was released on 11 December 2026 through Ed Banger Records and Because Music. The score includes additional contributions f",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T11:02:38Z",
+              "wikidata": "Q141919840"
+            },
+            "id": "2f9658afacde",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Grand Theft Auto VI: An Extended Look",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
+            "source": "wikipedia",
+            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. The trailer ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T07:00:19Z",
+              "wikidata": "Q141163179"
+            },
+            "id": "a3ad5051691a",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Grand Theft Auto VI: The Album",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI: The Album is the soundtrack album for the 2026 video game Grand Theft Auto VI, released on November 20, 2026, through Atlantic Records. The album, which emulates the music of Florida within Grand Theft Auto VI's fictional setting of Leonida, features 34 origi",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T21:10:53Z",
+              "wikidata": "Q141489183"
+            },
+            "id": "dd56cba87008",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Grand Theft Auto",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto (GTA) is an action-adventure video game series created by the Scottish programmers David Jones and Mike Dailly at DMA Design, now known as Rockstar North. Later titles were developed under the oversight of brothers Dan and Sam Houser, Leslie Benzies and Aaron Gar",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T23:36:45Z",
+              "wikidata": "Q132730"
+            },
+            "id": "d56b41b53500",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Grand Theft Auto IV",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto IV is a 2008 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the sixth main Grand Theft Auto game, following Grand Theft Auto: San Andreas (2004), and the eleventh overall. Set in the fictional Liberty City, based on New Y",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T20:27:37Z",
+              "wikidata": "Q94797"
+            },
+            "id": "05d778a76757",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
+            "source": "wikipedia",
+            "snippet": "Lucia Maria Rivera Caminos is a fictional character and one of the two protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand T",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T00:24:41Z",
+              "wikidata": "Q119133151"
+            },
+            "id": "c18959d481d1",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Niko Bellic",
+            "url": "https://en.wikipedia.org/wiki/Niko_Bellic",
+            "source": "wikipedia",
+            "snippet": "Niko Bellic (NEE-koh BEL-ək; Serbian: Нико Белић) is a fictional character and the playable protagonist of Rockstar North's video game Grand Theft Auto IV (2008), the sixth main entry in Rockstar Games' Grand Theft Auto series. He also makes non-playable appearances in the game's",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T16:33:38Z",
+              "wikidata": "Q1774685"
+            },
+            "id": "9a1d6c8ac9f4",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.37886190500000794,
+          "search": 0.32985550399996555,
+          "rank": 0.42361524600005396,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.1323793319999709,
+          "total": 6.724421242999995
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 10,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Skydive",
+      "points": 1593,
+      "comments": 1364,
+      "link": "https://openai.com/index/meet-skydive/",
+      "discussion": "https://news.ycombinator.com/item?id=50895017",
+      "question": "Skydive — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 1,593 points on Hacker News · 1,364 comments",
+      "result": {
+        "question": "Skydive — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Skydive meaning",
+          "Skydive significance",
+          "Skydive impact"
+        ],
+        "answer": "Skydive refers to the activity of parachuting from an aircraft, involving free fall and canopy control for recreation, military use, or emergency escape [3]. It matters as a cultural practice promoting individual achievement and community [4], a research tool for studying disability representation in theatre [2], a method for optimizing computational algorithms [5], a context for psychological and physiological research on anhedonia [7][8], and a legal case involving consumer liability clauses [6].",
+        "followups": [
+          "What are the main types of skydiving disciplines?",
+          "How does skydiving training ensure safety for beginners?",
+          "What psychological effects does the freefall experience have on participants?"
+        ],
+        "sources": [
+          {
+            "title": "If You Are Going to Skydive, You Need a Parachute: Navigating the World of Higher Education as an Adult/Returning Student",
+            "url": "https://hdl.handle.net/1805/11069",
+            "source": "openalex",
+            "snippet": "You have reached that point in your life where a change is needed. Perhaps you have been contemplating an upgrade to your skill set, a new degree or certificate, additional credentials or even a completely new career. The world of higher education has changed significantly even i",
+            "published": "2016",
+            "authors": [
+              "Sara Anne Hook",
+              "Cori Faklaris"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "IU Indianapolis ScholarWorks",
+              "license": "CC0 metadata"
+            },
+            "id": "6726f9cf611d",
+            "domain": "hdl.handle.net",
+            "n": 1
+          },
+          {
+            "title": "Flying? Falling? – Conflicting Representations of Disability in Kevin Kerr’s Skydive (2007) and Brad Fraser’s Kill Me Now (2013)",
+            "url": "https://doi.org/10.1515/jcde-2017-0030",
+            "source": "openalex",
+            "snippet": "Canadian contemporary theatre is defined by a preponderance of previously marginalised discourses such as Feminist drama, First Nations drama, or Queer drama. The centre to periphery dispersal that has driven the Canadian cultural scene since the Massey Commission’s final report ",
+            "published": "2017",
+            "authors": [
+              "René Reinhold Schallegger"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Journal of Contemporary Drama in English",
+              "license": "CC0 metadata"
+            },
+            "id": "6d07344a8bd6",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Parachuting",
+            "url": "https://en.wikipedia.org/wiki/Parachuting",
+            "source": "wikipedia",
+            "snippet": "Parachuting is the descent of a person through the atmosphere using a parachute. In sport parachuting, a jumper normally exits an aircraft, passes through a period of free fall, deploys a steerable canopy, flies it to a landing area and lands. Skydiving is commonly used as a syno",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-10-23T23:23:14Z",
+              "wikidata": "Q193210"
+            },
+            "id": "1f9652940d06",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "The Culture of Skydiving",
+            "url": "https://digitalcommons.wku.edu/stu_hon_theses/291",
+            "source": "openalex",
+            "snippet": "ABSTRACT The culture of skydiving is made up of a community of individuals who regularly jump at a given drop zone. This culture places a high value on individual achievement, self-reliance, and adherence to routine, and it promotes a strong sense of community among its members. ",
+            "published": "2011",
+            "authors": [
+              "Steven Wade"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "TopSCHOLAR (Western Kentucky University)",
+              "license": "CC0 metadata"
+            },
+            "id": "c575719fe992",
+            "domain": "digitalcommons.wku.edu",
+            "n": 4
+          },
+          {
+            "title": "Skydiving to Bootstrap Islands",
+            "url": "https://arxiv.org/abs/2307.13046v1",
+            "source": "arxiv",
+            "snippet": "We study families of semidefinite programs (SDPs) that depend nonlinearly on a small number of \"external\" parameters. Such families appear universally in numerical bootstrap computations. The traditional method for finding an optimal point in parameter space works by first solvin",
+            "published": "2023-07-24",
+            "authors": [
+              "Aike Liu",
+              "David Simmons-Duffin",
+              "Ning Su",
+              "Balt C. van Rees"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "525953a5babd",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Judicial Guidance on the Application of Section 49 of the Consumer Protection Act, 2008 – Van Wyk t/a Skydive Mossel Bay v UPS SCS South Africa (Pty) Ltd [2020] 1 All SA 857 (WCC)",
+            "url": "https://doi.org/10.17159/obiter.v41i4.10497",
+            "source": "openalex",
+            "snippet": "In South Africa, the legislature’s response to the negative consequences resulting from the pervasive use of disclaimers by suppliers has been to regulate the use of these terms through the enactment of a number of provisions in the Consumer Protection Act 68 of 2008 (CPA), inclu",
+            "published": "2021",
+            "authors": [
+              "Mark Tait"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Obiter",
+              "license": "CC0 metadata"
+            },
+            "id": "88309b18c6d0",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Alpha-amylase reactivity and recovery patterns in anhedonic young adults performing a tandem skydive",
+            "url": "https://doi.org/10.1371/journal.pone.0204556",
+            "source": "openalex",
+            "snippet": "BACKGROUND: Anhedonia (loss of pleasure) is characterized by low responsiveness to rewards and, by virtue of being one of the two core symptoms of depression, by altered responses to stress. We investigated the effect of an acute stress experience (i.e., a tandem skydive) that wa",
+            "published": "2018",
+            "authors": [
+              "Charlotte Vrijen",
+              "Eeske van Roekel",
+              "Albertine J. Oldehinkel"
+            ],
+            "extra": {
+              "cited_by": 6,
+              "venue": "PLoS ONE",
+              "license": "CC0 metadata"
+            },
+            "id": "c8020e960137",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "An Exploratory Randomized Controlled Trial of Personalized Lifestyle Advice and Tandem Skydives as a Means to Reduce Anhedonia",
+            "url": "https://doi.org/10.1016/j.beth.2016.09.009",
+            "source": "openalex",
+            "snippet": "An Exploratory Randomized Controlled Trial of Personalized Lifestyle Advice and Tandem Skydives as a Means to Reduce Anhedonia",
+            "published": "2016",
+            "authors": [
+              "Eeske van Roekel",
+              "Charlotte Vrijen",
+              "Vera Ellen Heininga",
+              "Maurits Masselink",
+              "Elisabeth Henriette Bos",
+              "Albertine J. Oldehinkel"
+            ],
+            "extra": {
+              "cited_by": 61,
+              "venue": "Behavior Therapy",
+              "license": "CC0 metadata"
+            },
+            "id": "370a6e835e1c",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5641433170000028,
+          "search": 2.025339137000003,
+          "rank": 1.2406146950000334,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.8302007830000093,
+          "total": 7.700435206999998
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.5
+      }
+    },
+    {
+      "kind": "hackernews",
       "topic": "Permission received from Arm to keep running this site",
-      "points": 905,
+      "points": 906,
       "comments": 106,
       "link": "https://arm.jonpalmisc.com/?date=20261214",
       "discussion": "https://news.ycombinator.com/item?id=50894458",
       "question": "Permission received from Arm to keep running this site — what is this about and why does it matter?",
       "focus": "all",
-      "category": "security",
-      "category_by": "nvidia",
-      "signal": "▲ 905 points on Hacker News · 106 comments",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 906 points on Hacker News · 106 comments",
       "result": {
         "question": "Permission received from Arm to keep running this site — what is this about and why does it matter?",
         "focus": "all",
@@ -23,11 +803,11 @@
           "Arm permission site running",
           "Arm site licensing implications"
         ],
-        "answer": "This is a Hacker News post from December 14, 2026, titled \"Permission received from Arm to keep running this site.\" It reports that Arm (the semiconductor company) granted permission to an individual to continue operating a website hosted at arm.jonpalmisc.com. The post notes it was submitted by user tech234a and received 905 points and 106 comments on Hacker News [1]. The exact content and purpose of the site are not detailed in the result, but the significance lies in Arm's approval allowing the site to remain active.",
+        "answer": "Permission received from Arm to keep running this site [1] refers to a Hacker News story from 2026-12-14 where the site owner obtained authorization from Arm Holdings to continue operating their website. This matters because it resolves uncertainty about the site's legal status and allows it to remain active for the community.\n\nThe story, posted by tech234a, received 907 points and 106 comments, indicating significant community interest [1]. The permission likely relates to intellectual property, trademark, or licensing considerations between the site operator and Arm, a major semiconductor and software design company. Without this permission, the site might have faced shutdown or restrictions.\n\nThis development is notable as it shows Arm's willingness to engage with the open-source and developer community, permitting continued operation of what appears to be a niche or specialized website. The timing (December 2026) suggests ongoing relevance of the site despite the fast-paced nature of tech news.",
         "followups": [
-          "What is the purpose of arm.jonpalmisc.com?",
-          "Why did Arm grant permission for this specific site?",
-          "How did the community react to this approval?"
+          "Tell me more about Environmental assessment for the Atmospheric Radiation Measurement (ARM) Program: Southern Great Plains Cloud and Radiation Testbed (CART) site",
+          "Tell me more about Meteor Licensing Update promised on Friday",
+          "What are the latest developments on Permission received from Arm to keep running this site — what is this about and why does it matter?"
         ],
         "sources": [
           {
@@ -40,7 +820,7 @@
               "tech234a"
             ],
             "extra": {
-              "points": 905,
+              "points": 907,
               "comments": 106,
               "discussion": "https://news.ycombinator.com/item?id=50894458"
             },
@@ -193,437 +973,225 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5023329680000188,
-          "search": 0.9330413909999606,
-          "rank": 1.645495431000029,
+          "plan": 0.33617051400000264,
+          "search": 2.1620338019999963,
+          "rank": 0.9888854810000112,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.081001902999958,
-          "total": 5.8423305469999605
+          "retrieve": 3.487187441000003,
+          "total": 14.827114633999997
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.3333333333333333,
+        "sentences": 7,
+        "citation_coverage": 0.2857142857142857,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "DeepSeek-v4.1-Flash-1214",
-      "points": 2283,
-      "comments": 968,
-      "link": "https://api-docs.deepseek.com/zh-cn/updates/",
-      "discussion": "https://news.ycombinator.com/item?id=50889013",
-      "question": "DeepSeek-v4.1-Flash-1214 — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 2,283 points on Hacker News · 968 comments",
-      "result": {
-        "question": "DeepSeek-v4.1-Flash-1214 — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "DeepSeek v4.1 Flash release",
-          "DeepSeek v4.1 Flash capabilities",
-          "DeepSeek v4.1 Flash significance"
-        ],
-        "answer": "DeepSeek-v4.1-Flash-1214 is a multimodal Mixture-of-Experts (MoE) model with a 552B backbone that activates 16B parameters per token during decode and 8B during prefill, supporting contexts up to one million tokens [2]. It matters because it introduces significant efficiency improvements: cross-layer KV cache reuse via Compressed Sparse Attention 2 (CSA2) and FP4 KV caching reduce the global KV cache footprint to 890 bytes per token—roughly 1/4 of DeepSeek-V4-Flash—while a deployment optimization called SWA Bounded Replay cuts the persistent KV cache (on SSD or host memory) to 1/8 of the prior version [2]. These designs lower deployment costs for long-horizon agents without sacrificing performance, as the model comprehensively surpasses V4 Pro across metrics like cost, speed, and task completion time [3].",
-        "followups": [
-          "What are the key architectural differences between DeepSeek-v4.1-Flash and the original DeepSeek-V4-Flash model?",
-          "How does the FP4 KV caching mechanism impact model accuracy compared to FP16 or BF16 caching?",
-          "What specific deployment environments or hardware setups benefit most from the SWA Bounded Replay optimization?"
-        ],
-        "sources": [
-          {
-            "title": "DeepSeek-v4.1-Flash-1214",
-            "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/",
-            "source": "hackernews",
-            "snippet": "DeepSeek-v4.1-Flash-1214",
-            "published": "2026-12-14",
-            "authors": [
-              "irthomasthomas"
-            ],
-            "extra": {
-              "points": 13,
-              "comments": 3,
-              "discussion": "https://news.ycombinator.com/item?id=50888718"
-            },
-            "id": "6bb9a89306d6",
-            "domain": "reddit.com",
-            "n": 1
-          },
-          {
-            "title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression",
-            "url": "https://doi.org/10.48550/arxiv.2609.19969",
-            "source": "openalex",
-            "snippet": "The widespread adoption of long-horizon agents has made model workloads increasingly input-heavy. Although prior work has substantially reduced the cost of long-context computation, prefill remains computationally expensive, and large KV caches continue to strain HBM and SSD capa",
-            "published": "2026",
-            "authors": [
-              "DeepSeek-AI",
-              ":",
-              "Anyi Xu",
-              "B. Li",
-              "Bangcai Lin",
-              "Bing Xue"
-            ],
-            "extra": {
-              "cited_by": 422,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "f8f11173cb0e",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "DeepSeek launching v4.1 flash cheaper and more capable than v4 pro",
-            "url": "https://news.ycombinator.com/item?id=49624603",
-            "source": "hackernews",
-            "snippet": "DSeek plans to officially release the V4.1 Flash model around September 10, 2026 (Beijing Time). After extensive internal and external testing, V4.1 Flash has comprehensively surpassed V4 Pro across all key metrics, including performance, cost, speed, and task completion time. In",
-            "published": "2026-09-09",
-            "authors": [
-              "nickweb"
-            ],
-            "extra": {
-              "points": 420,
-              "comments": 218,
-              "discussion": "https://news.ycombinator.com/item?id=49624603"
-            },
-            "id": "ba08af0c3b2d",
-            "domain": "news.ycombinator.com",
-            "n": 3
-          },
-          {
-            "title": "DeepSeek launches v4.1 flash, postpones v4 Pro discontinuation",
-            "url": "https://news.ycombinator.com/item?id=49638687",
-            "source": "hackernews",
-            "snippet": "DeepSeek has officially released the V4.1 Flash model on September 10, 2026 (Beijing Time). In the meanwhile, we plan to postpone the discontinuation of the V4 Pro service to 12:00 Beijing Time on September 14, 2026. At that time, all requests to the Pro model will be routed to V",
-            "published": "2026-09-10",
-            "authors": [
-              "Audiolite"
-            ],
-            "extra": {
-              "points": 2,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=49638687"
-            },
-            "id": "b2666b093af3",
-            "domain": "news.ycombinator.com",
-            "n": 4
-          },
-          {
-            "title": "DeepSeek v4.1 Flash is now available for internal beta testing",
-            "url": "https://news.ycombinator.com/item?id=49607094",
-            "source": "hackernews",
-            "snippet": "DeepSeek V4.1 Flash is now available for internal beta testing. It uses a new model architecture, with native multimodal support, stronger capabilities, faster speed, and lower cost. Keep the `base_url` unchanged and set the model name to `deepseek-v4.1-flash-expires-on-0910` to ",
-            "published": "2026-09-08",
-            "authors": [
-              "dares2573"
-            ],
-            "extra": {
-              "points": 22,
-              "comments": 8,
-              "discussion": "https://news.ycombinator.com/item?id=49607094"
-            },
-            "id": "89998dba81d2",
-            "domain": "news.ycombinator.com",
-            "n": 5
-          },
-          {
-            "title": "DeepSeek v4 Pro discontinuation (email)",
-            "url": "https://news.ycombinator.com/item?id=49639667",
-            "source": "hackernews",
-            "snippet": "Dear DeepSeek API user, DeepSeek has officially released the V4.1 Flash model on September 10, 2026 (Beijing Time). In the meanwhile, we plan to postpone the discontinuation of the V4 Pro service to 12:00 Beijing Time on September 14, 2026. At that time, all requests to the Pro m",
-            "published": "2026-09-10",
-            "authors": [
-              "lionkor"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=49639667"
-            },
-            "id": "2a6a5aea0fd4",
-            "domain": "news.ycombinator.com",
-            "n": 6
-          },
-          {
-            "title": "Reducing Redundant Reasoning and GPU Compute: Protected Incremental AI Inference for DeepSeek V4.1-Flash, V4-Pro, MoE and DeepInfer",
-            "url": "https://doi.org/10.5281/zenodo.24628291",
-            "source": "openalex",
-            "snippet": "Problem Space As AI systems increasingly employ advanced reasoning models, Mixture-of-Experts (MoE) architectures, autonomous agents and distributed accelerator infrastructure, repeated reasoning and unnecessary model invocations can increase token consumption, GPU workloads, mem",
-            "published": "2026",
-            "authors": [
-              "Sangam Das"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "d86c4e2a14be",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
-            "url": "https://arxiv.org/abs/2606.19348v1",
-            "source": "arxiv",
-            "snippet": "We present a preview version of DeepSeek-V4 series, including two strong Mixture-of-Experts (MoE) language models -- DeepSeek-V4-Pro with 1.6T parameters (49B activated) and DeepSeek-V4-Flash with 284B parameters (13B activated) -- both supporting a context length of one million ",
-            "published": "2026-04-26",
-            "authors": [
-              "DeepSeek-AI",
-              "Anyi Xu",
-              "Bangcai Lin",
-              "Bing Xue",
-              "Bingxuan Wang",
-              "Bingzheng Xu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "90d7b38023db",
-            "domain": "arxiv.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.6091121549999912,
-          "search": 0.8640498859999752,
-          "rank": 5.635706279000033,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 7.109010912999963,
-          "total": 15.325850279000008
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 3,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.5
       }
     },
     {
       "kind": "github",
-      "topic": "51bodila/all-uncensored-ai",
-      "context": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-      "stars": 6927,
-      "language": "Python",
-      "created": "2026-12-10",
-      "link": "https://github.com/51bodila/all-uncensored-ai",
-      "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+      "topic": "tiann/iDroid",
+      "context": "Open an app. You're in iOS.",
+      "stars": 13764,
+      "language": "C++",
+      "created": "2026-12-09",
+      "link": "https://github.com/tiann/iDroid",
+      "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
       "focus": "all",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "★ 6,927 GitHub stars since 2026-12-10 · Python",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "★ 13,764 GitHub stars since 2026-12-09 · C++",
       "result": {
-        "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+        "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "all-uncensored-ai open source installation",
-          "uncensored AI models offline local",
-          "best ranked AI models for consumer hardware"
+          "iDroid open-source iOS app",
+          "iDroid GitHub release details",
+          "iDroid features and attention reasons"
         ],
-        "answer": "The open-source project all-uncensored-ai is gaining attention because it enables users to run fully uncensored AI models locally on consumer hardware with a single command, automating device detection, model selection, installation, and tuning within the Ollama framework [2][3]. This addresses the growing demand for private, offline AI that avoids platform restrictions and data leakage.\n\nKey points about all-uncensored-ai and the broader open-source AI landscape:\n\n- **Accessibility**: The project lowers the barrier to running powerful models locally, requiring only one command to check device capabilities, select the best-ranked model, and install/tune it in Ollama [2].\n- **Privacy and Control**: By running entirely offline, users maintain data privacy and avoid terms-of-service restrictions, aligning with the broader trend of local AI adoption for autonomy and experimentation [4][5].\n- **Safety and Governance Concerns**: The rise of uncensored models has significant implications [1]. DigiShield research found 22,117 uncensored model records on HuggingFace with 587 million cumulative downloads, growing 2.6x in eight months [1]. Regulatory frameworks assume a \"window\" for safety measures, but abliterated variants appear within 13 days median on frontier models [1].\n- **Technical Performance**: Quantization methods (4–5-bit formats) reduce memory by ~70% with minimal quality loss, making large models feasible on consumer GPUs with 16–48 GB VRAM [2]. A 9B local model can achieve 40% on GAIA Level 1 tasks with proper scaffolding [7].\n- **Community and Ecosystem**: The r/LocalLLaMA community drives adoption through shared resources, datasets, and inference tools, conceptualizing openness around reliability, local control, and privacy [4].\n\nThe project exemplifies the decentralization trend where open-weight models now lag state-of-the-art proprietary models by only months, posing governance challenges as technical safeguards fail when users control the code [3].\n\n[1][2][3][4][5][7]",
+        "answer": "There is no direct equivalent to F-Droid for iOS that lists apps meeting F-Droid's criteria of being open source, tracker-free, and flagging anti-features [1]. The Wikipedia page on free and open-source iOS applications exists but does not systematically address trackers or anti-features [1][2].\n\nKey points:\n- F-Droid is an Android-focused repository that screens apps for freedom, privacy, and anti-features.\n- iOS apps are distributed exclusively through the Apple App Store, which does not enforce open-source licensing or privacy screening at the repository level.\n- The Wikipedia list of free and open-source iOS apps [2] notes that much software is dual-licensed for non-free distribution via the App Store, and the GPL version 3 is incompatible with App Store distribution.\n- GrapheneOS [3] is an open-source, privacy-focused mobile OS for Google Pixel devices, but it replaces the entire operating system rather than functioning as an app repository on iOS.\n- No search result describes an iOS-native F-Droid alternative that evaluates apps for trackers or anti-features [1].",
         "followups": [
-          "What hardware requirements are needed to run all-uncensored-ai effectively?",
-          "How does all-uncensored-ai compare to other local AI tools like LM Studio?",
-          "Can all-uncensored-ai run on older smartphones or low-end laptops?"
+          "How does iDroid differ from existing iOS app stores?",
+          "What criteria define an app as open-source on iOS?",
+          "Can iDroid apps bypass Apple's distribution restrictions?"
         ],
         "sources": [
           {
-            "title": "The Uncensored AI Pipeline: Open-Source Models, Character Cards, and the Child Safety Gap",
-            "url": "https://doi.org/10.5281/zenodo.21240873",
-            "source": "openalex",
-            "snippet": "This report presents the findings of DigiShield Kids Phase Two research into the open-source AI model ecosystem and its implications for child safety. It is the founding document of the DigiShield Quarterly Intelligence Brief, a series that will track ongoing developments in this",
-            "published": "2026",
+            "title": "Ask HN: Is There an F-Droid for iOS?",
+            "url": "https://news.ycombinator.com/item?id=27560347",
+            "source": "hackernews",
+            "snippet": "I don't mean that as an alternative app store but as a list of apps that would meet the same requirement as F-Droid -- open source, free of trackers, contains warnings about anti-features -- except the apps are in the iOS App Store. The closest I can find to this concept is a Wik",
+            "published": "2021-06-19",
             "authors": [
-              "Andrew Langley"
+              "mikece"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
+              "points": 6,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=27560347"
             },
-            "id": "01bd85dd3067",
-            "domain": "doi.org",
+            "id": "9ea9c450a9a1",
+            "domain": "news.ycombinator.com",
             "n": 1
           },
           {
-            "title": "Local Large Language Models on Consumer Hardware: A Practical Review of Quantization",
-            "url": "https://doi.org/10.66639/k4k5kp18",
-            "source": "openalex",
-            "snippet": "Cloud AI services are convenient, but prompts, source code and data leave the user’s computer, and consumer plans of major providers may use conversations for model training by default. This study argues that locally run open-weight models are a practical answer for developers, c",
-            "published": "2026",
-            "authors": [
-              "Xabibullo SHAMSIDDINOV",
-              "Muslimbek Pirnazarov"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Journal of Global Scientific Innovations",
-              "license": "CC0 metadata"
-            },
-            "id": "9aadcbf8aaa5",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Local AI Governance: Addressing Model Safety and Policy Challenges Posed by Decentralized AI",
-            "url": "https://doi.org/10.3390/ai6070159",
-            "source": "openalex",
-            "snippet": "Policies and technical safeguards for artificial intelligence (AI) governance have implicitly assumed that AI systems will continue to operate via massive power-hungry data centers operated by large companies like Google and OpenAI. However, the present cloud-based AI paradigm is",
-            "published": "2025",
-            "authors": [
-              "Bahrad Ali Sokhansanj"
-            ],
-            "extra": {
-              "cited_by": 17,
-              "venue": "AI",
-              "license": "CC0 metadata"
-            },
-            "id": "3c14f19c09d2",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Open AI in the Wild: Adoption and Adaptation of Open Models on r/LocalLLaMA",
-            "url": "https://doi.org/10.1145/3805689.3812421",
-            "source": "openalex",
-            "snippet": "Existing work on AI openness has focused on defining what technical components or release practices qualify a system as “open”. However, less is known about how openness is understood and put into practice by people who adopt and adapt these models under real-world constraints. I",
-            "published": "2026",
-            "authors": [
-              "Woohyeuk Lee",
-              "James Howison",
-              "Min Kyung Lee",
-              "Hanlin Li"
-            ],
-            "extra": {
-              "cited_by": 1,
-              "venue": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
-              "license": "CC0 metadata"
-            },
-            "id": "8391c994f4c0",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Automated Malware Source Code Generation via Uncensored LLMs and Adversarial Evasion of Censored Model",
-            "url": "https://doi.org/10.3390/app15179252",
-            "source": "openalex",
-            "snippet": "Malicious programs, commonly called malware, have had a pervasive presence in the world for nearly forty years and have continued to evolve and multiply exponentially. On the other hand, there are multiple research works focused on malware detection with different strategies that",
-            "published": "2025",
-            "authors": [
-              "Raúl Acosta-Bermejo",
-              "José Alexis Terrazas-Chavez",
-              "Eleazar Aguirre Anaya"
-            ],
-            "extra": {
-              "cited_by": 7,
-              "venue": "Applied Sciences",
-              "license": "CC0 metadata"
-            },
-            "id": "cd9aee85f778",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "“I Thought You Were the Uncensored Place”: Norms, Rules, and Moderation in AI-Generated Sexual Content Communities",
-            "url": "https://doi.org/10.1609/aies.v9i3.43295",
-            "source": "openalex",
-            "snippet": "As AI-generated sexual content (AIG-SC) is increasingly produced, online communities have emerged to support creators' needs. To understand whether and how community governance attempts work to prevent abuse while supporting free expression, we interviewed 24 members and moderato",
-            "published": "2026",
-            "authors": [
-              "Lucy Qin",
-              "Jaron Mink",
-              "Elissa M. Redmiles"
-            ],
-            "extra": {
-              "cited_by": 1,
-              "venue": "Proceedings of the AAAI/ACM Conference on AI Ethics and Society",
-              "license": "CC0 metadata"
-            },
-            "id": "765cb246c81e",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Constrained Freedom: A Hybrid Agentic Harness for Cost-Efficient Personal AI on Consumer Hardware",
-            "url": "https://doi.org/10.5281/zenodo.25118834",
-            "source": "openalex",
-            "snippet": "Deploying AI-powered personal assistants on consumer hardware faces a fundamental tension: small local language models (3B–9B parameters) are practical and private but lack the capability for complex agentic tasks, while cloud models are capable but expensive and privacy-invasive",
-            "published": "2026",
-            "authors": [
-              "Ammar Ahmad Kidwai"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "0802ee18e38f",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "AI boom",
-            "url": "https://en.wikipedia.org/wiki/AI_boom",
+            "title": "List of free and open-source iOS applications",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications",
             "source": "wikipedia",
-            "snippet": "The AI boom refers to an ongoing period of rapid growth in the field of artificial intelligence beginning in the early 2020s, while its roots trace back to the mid-2010s. Generative AI technologies include large language models (LLM), which generate text and code, image models, v",
+            "snippet": "This is an incomplete list of notable applications (apps) that run on iOS where source code is available under a free software/open-source software license. Note however that much of this software is dual-licensed for non-free distribution via the iOS app store; for example, the ",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-15T14:02:52Z",
-              "wikidata": "Q117336820"
+              "edited": "2026-10-30T18:06:46Z",
+              "wikidata": "Q6621353"
             },
-            "id": "2c1554cc8f2d",
+            "id": "630c642f41ba",
             "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "GrapheneOS",
+            "url": "https://en.wikipedia.org/wiki/GrapheneOS",
+            "source": "wikipedia",
+            "snippet": "GrapheneOS () is an open-source mobile operating system focused on security and privacy, available for Google Pixel and future Motorola devices, including smartphones, tablets, and foldables. It is built on the Android Open Source Project (AOSP) and was first released in 2016. Th",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T16:46:10Z",
+              "wikidata": "Q85764357"
+            },
+            "id": "77d42f404ee6",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Distribuzioni non ufficiali della piattaforma Android",
+            "url": "http://hdl.handle.net/20.500.12608/15055",
+            "source": "openalex",
+            "snippet": "Con la grande diffusione negli ultimi tempi degli Smartphone alcune grandi aziende hanno sentito la necessità di creare sistemi operativi adatti a questi dispositivi embedded. Tra i più noti sistemi operativi abbiamo Android, iOS, Maemo e Windowsphone. In questo elaborato si pr",
+            "published": "2011",
+            "authors": [
+              "Luca Biasotto"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Padova Digital University Archive (Ateneo di Padova)",
+              "license": "CC0 metadata"
+            },
+            "id": "dfa12ce2c6fa",
+            "domain": "hdl.handle.net",
+            "n": 4
+          },
+          {
+            "title": "List of free and open-source Android applications",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications",
+            "source": "wikipedia",
+            "snippet": "This is a list of notable applications (apps) that run on the Android platform which meet guidelines for free software and open-source software.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-02T20:09:05Z",
+              "wikidata": "Q6621352"
+            },
+            "id": "e100e6e39cd1",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Show HN: Painting Droid – Open-Source Painting App with AI",
+            "url": "https://github.com/mateuszmigas/painting-droid",
+            "source": "hackernews",
+            "snippet": "Hey HN, I'm happy to share my new project, Painting Droid. As the name suggests, it's similar to MS Paint but is open source and runs in the browser, as well as a lightweight desktop app (using Tauri) on Windows/Mac and Linux. The project is only 3 months old, but it's getting mo",
+            "published": "2024-06-08",
+            "authors": [
+              "mateuszmigas"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=40619235"
+            },
+            "id": "bbaf20e76133",
+            "domain": "github.com",
+            "n": 6
+          },
+          {
+            "title": "Android (operating system)",
+            "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
+            "source": "wikipedia",
+            "snippet": "Android is an operating system developed by Google, designed primarily for smartphones and tablets (touchscreen-based mobile devices originally; later for other devices, such as TVs), based on a modified version of the Linux kernel and other open-source software. First released i",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T17:58:34Z",
+              "wikidata": "Q94"
+            },
+            "id": "137e27e720f2",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Show HN: MCP app for Android, drive apps via AI (no root, PII redacted locally)",
+            "url": "https://github.com/danielealbano/android-remote-control-mcp/",
+            "source": "hackernews",
+            "snippet": "Hi HN, author here. Android Remote Control MCP is an MCP server that runs directly on your Android phone (no root, no ADB, no computer in the middle) and lets an AI agent drive real apps the way a human would: it reads the screen through the accessibility tree, taps, types, scrol",
+            "published": "2026-08-19",
+            "authors": [
+              "daniele_dll"
+            ],
+            "extra": {
+              "points": 6,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=49362047"
+            },
+            "id": "a5ad4d5b6335",
+            "domain": "github.com",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5674307560000216,
-          "search": 0.9602629359999924,
-          "rank": 1.5490605200000118,
+          "plan": 1.8507442339999898,
+          "search": 2.23938610700003,
+          "rank": 0.9688202529999899,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.0768670669999665,
-          "total": 13.648865602
+          "retrieve": 5.059036445000004,
+          "total": 9.879077832000007
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.8333333333333334,
+        "sentences": 7,
+        "citation_coverage": 0.7142857142857143,
         "citation_validity": 1.0,
-        "faithfulness": 0.7
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "paper",
       "topic": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
-      "upvotes": 31,
+      "upvotes": 33,
       "context": "While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from s",
       "link": "https://huggingface.co/papers/2612.18082",
       "question": "What does the new AI research paper \"CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications\" propose, and why does it matter?",
       "focus": "academic",
-      "category": "ai",
-      "category_by": "nvidia",
-      "signal": "▲ 31 upvotes on Hugging Face Daily Papers",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 33 upvotes on Hugging Face Daily Papers",
       "result": {
         "question": "What does the new AI research paper \"CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications\" propose, and why does it matter?",
         "focus": "academic",
@@ -632,11 +1200,11 @@
           "CAMEL Framework AI research paper overview",
           "CAMEL Framework scaling agent systems applications"
         ],
-        "answer": "The CAMEL Framework proposes a multi-agent system built on four core principles—evolvability, scalability, statefulness, and code-as-prompt—to enable scalable agent systems and applications [1]. It provides plug-and-play modular components for autonomous coding agents and human developers, and was empirically evaluated on 30+ benchmarks, demonstrating generality and effectiveness [1][2]. The framework is open-source under Apache-2.0 and has garnered over 18,000 stars and 2,200 forks, indicating strong community adoption [1][2]. It matters because it offers a research infrastructure for discovering scaling laws of agents, addressing the need to understand how agent performance emerges from scaling agent count, environment diversity, and evolutionary processes [1][2]. This contributes to the broader field of agentic AI by providing a structured, modular approach to building complex multi-agent applications [3].",
+        "answer": "The CAMEL Framework proposes a multi-agent system built on four core principles—evolvability, scalability, statefulness, and code-as-prompt—to enable the discovery of scaling laws for agents across 30+ benchmarks [1]. It matters because it provides a research infrastructure for understanding how agent performance emerges from scaling agent count, environment diversity, and evolutionary processes, while offering modular components usable by both autonomous coding agents and human developers [1][2].",
         "followups": [
-          "How does the framework handle agent failures during scaling?",
-          "What specific benchmarks were used to evaluate the framework's effectiveness?",
-          "Can the framework be integrated with existing LLM platforms like OpenAI or Anthropic?"
+          "What are the four core principles of the CAMEL Framework?",
+          "How does the framework enable the discovery of scaling laws for agents?",
+          "What practical applications does the modular infrastructure offer for developers?"
         ],
         "sources": [
           {
@@ -818,667 +1386,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5985865409999747,
-          "search": 0.9553435630000422,
-          "rank": 1.410572760999969,
+          "plan": 0.627786044000004,
+          "search": 0.3738476290000108,
+          "rank": 0.4403334360000031,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 2.9645689989999937,
-          "total": 10.062918596000031
+          "retrieve": 1.4420111219999967,
+          "total": 3.247898743999997
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 0.8
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-      "upvotes": 42,
-      "context": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the",
-      "link": "https://huggingface.co/papers/2612.21728",
-      "question": "What does the new AI research paper \"AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "science",
-      "category_by": "nvidia",
-      "signal": "▲ 42 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "AuxGeoWAM auxiliary geometry denoising World Action Models",
-          "AuxGeoWAM AI research paper significance"
-        ],
-        "answer": "AuxGeoWAM proposes an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on visual features, using fixed asymmetric attention to supervise the backbone without creating a forward dependency on the geometry branch [1]. This matters because reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, object, and placement target, and depth errors of just a few centimeters can lead to missed grasps or misplaced objects [1].\n\nKey contributions include:\n\n- **Architecture**: Adds an auxiliary geometry diffusion transformer that processes XYZ point maps while preventing the policy from reading geometry tokens throughout training [1].\n- **Performance**: Achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0; on LIBERO-Plus, the LIBERO-trained policy outperforms Fast-WAM-Joint by 6.35 percentage points without adaptation [1].\n- **Real-world results**: Across four real-world pick-and-place tasks, AuxGeoWAM achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline [1].\n- **Training efficiency**: With Clean-only training on RoboTwin, gains over the same baseline are 6.80 points on Random and 6.46 on Clean [1].\n- **Deployment advantage**: Removing the branch at inference preserves original inputs and architecture, avoiding additional requirements for accurate geometric observations at deployment [1].\n\nThe method demonstrates that fixed asymmetric attention allows geometry to read visual features while preventing the policy from reading geometry tokens, enabling geometric gradients to supervise the backbone independently [1].",
-        "followups": [
-          "What datasets were used to evaluate AuxGeoWAM's performance?",
-          "How does asymmetric attention differ from standard attention in this architecture?",
-          "Can AuxGeoWAM be integrated with existing robotic manipulation policies?"
-        ],
-        "sources": [
-          {
-            "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-            "url": "https://arxiv.org/abs/2612.21728v1",
-            "source": "arxiv",
-            "snippet": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of just a f",
-            "published": "2026-12-14",
-            "authors": [
-              "ZhiYuan Feng",
-              "Zhenhua Liu",
-              "Yu Deng",
-              "Jianfeng Xiang",
-              "Sicheng Xu",
-              "Qixiu Li"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "7a90fdf2b243",
-            "domain": "arxiv.org",
-            "n": 1
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.6058314630000154,
-          "search": 1.119676136999999,
-          "rank": 2.162367871000015,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 3.8878897129999928,
-          "total": 8.597834859999978
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 8,
+        "sentences": 2,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "wikipedia",
-      "topic": "Grand Theft Auto VI",
-      "views": 51416,
-      "context": "2026 video game",
-      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
-      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
-      "focus": "wiki",
-      "category": "science",
-      "category_by": "nvidia",
-      "signal": "👁 51,416 Wikipedia views yesterday",
-      "result": {
-        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
-        "focus": "wiki",
-        "lang": "en",
-        "queries": [
-          "Grand Theft Auto VI release date",
-          "GTA VI gameplay features",
-          "GTA VI trailer information"
-        ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [5], and features a fictional US state of Leonida based on Florida [1]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple inspired by Bonnie and Clyde, as they navigate a state-wide conspiracy [1][7]. Lucia is notable as the first non-optional playable female protagonist in the series [7]. The game's soundtrack album, released November 20, 2026, features artists like Justice, Dua Lipa, and Travis Scott and reached number one on the Billboard 200 [4]. The original score was composed by the French electronic duo Justice and released December 11, 2026 [2]. A major trailer, \"An Extended Look,\" premiered on Netflix August 27, 2026, and set demand records [3].",
-        "followups": [
-          "What is the release date for GTA VI?",
-          "Will GTA VI have multiplayer mode?",
-          "What platforms will GTA VI be available on?"
-        ],
-        "sources": [
-          {
-            "title": "Grand Theft Auto VI",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
-            "source": "wikipedia",
-            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-15T15:18:42Z",
-              "wikidata": "Q23648408"
-            },
-            "id": "e02dca2e6f61",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "Grand Theft Auto VI: Original Score",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score",
-            "source": "wikipedia",
-            "snippet": "Grand Theft Auto VI: Original Score is the score for the 2026 action-adventure video game Grand Theft Auto VI, composed by French electronic duo Justice. It was released on 11 December 2026 through Ed Banger Records and Because Music. The score includes additional contributions f",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-15T11:02:38Z",
-              "wikidata": "Q141919840"
-            },
-            "id": "2f9658afacde",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "Grand Theft Auto VI: An Extended Look",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
-            "source": "wikipedia",
-            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. The trailer ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-12T07:00:19Z",
-              "wikidata": "Q141163179"
-            },
-            "id": "a3ad5051691a",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "Grand Theft Auto VI: The Album",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album",
-            "source": "wikipedia",
-            "snippet": "Grand Theft Auto VI: The Album is the soundtrack album for the 2026 video game Grand Theft Auto VI, released on November 20, 2026, through Atlantic Records. The album, which emulates the music of Florida within Grand Theft Auto VI's fictional setting of Leonida, features 34 origi",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-14T21:10:53Z",
-              "wikidata": "Q141489183"
-            },
-            "id": "dd56cba87008",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "Grand Theft Auto V",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
-            "source": "wikipedia",
-            "snippet": "Grand Theft Auto V is a 2013 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the seventh main entry in the Grand Theft Auto series, following 2008's Grand Theft Auto IV, and the fifteenth entry overall. Set within the fictional state of Sa",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-11T14:29:19Z",
-              "wikidata": "Q17452"
-            },
-            "id": "e1cf99e333f0",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Grand Theft Auto IV",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
-            "source": "wikipedia",
-            "snippet": "Grand Theft Auto IV is a 2008 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the sixth main Grand Theft Auto game, following Grand Theft Auto: San Andreas (2004), and the eleventh overall. Set in the fictional Liberty City, based on New Y",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-14T20:27:37Z",
-              "wikidata": "Q94797"
-            },
-            "id": "05d778a76757",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Lucia Caminos",
-            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
-            "source": "wikipedia",
-            "snippet": "Lucia Maria Rivera Caminos is a fictional character and one of the two protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand T",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-15T00:24:41Z",
-              "wikidata": "Q119133151"
-            },
-            "id": "c18959d481d1",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Niko Bellic",
-            "url": "https://en.wikipedia.org/wiki/Niko_Bellic",
-            "source": "wikipedia",
-            "snippet": "Niko Bellic (NEE-koh BEL-ək; Serbian: Нико Белић) is a fictional character and the playable protagonist of Rockstar North's video game Grand Theft Auto IV (2008), the sixth main entry in Rockstar Games' Grand Theft Auto series. He also makes non-playable appearances in the game's",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-11T22:33:02Z",
-              "wikidata": "Q1774685"
-            },
-            "id": "9a1d6c8ac9f4",
-            "domain": "en.wikipedia.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.4301231649999977,
-          "search": 0.44727999499997395,
-          "rank": 1.4193547490000356,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 2.296819571999947,
-          "total": 5.9427334269999506
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 7,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Skydive",
-      "points": 1587,
-      "comments": 1358,
-      "link": "https://openai.com/index/meet-skydive/",
-      "discussion": "https://news.ycombinator.com/item?id=50895017",
-      "question": "Skydive — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "gadgets",
-      "category_by": "nvidia",
-      "signal": "▲ 1,587 points on Hacker News · 1,358 comments",
-      "result": {
-        "question": "Skydive — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Skydive meaning",
-          "Skydive significance",
-          "Skydive impact"
-        ],
-        "answer": "Skydive refers to the activity of parachuting from an aircraft, involving free fall and canopy flight for recreation, competition, military use, or emergency escape [3]. It matters as a subject of academic study across disciplines—from disability representation in theatre [2] and consumer liability law [6] to psychological effects on anhedonia [7][8] and numerical optimization algorithms [5]. The skydiving community values individual achievement and self-reliance [4], while tandem jumps are used in research to study stress responses and reward systems [7].",
-        "followups": [
-          "How does skydiving affect mental health?",
-          "What are the main safety risks involved?",
-          "Can beginners participate in skydiving?"
-        ],
-        "sources": [
-          {
-            "title": "If You Are Going to Skydive, You Need a Parachute: Navigating the World of Higher Education as an Adult/Returning Student",
-            "url": "https://hdl.handle.net/1805/11069",
-            "source": "openalex",
-            "snippet": "You have reached that point in your life where a change is needed. Perhaps you have been contemplating an upgrade to your skill set, a new degree or certificate, additional credentials or even a completely new career. The world of higher education has changed significantly even i",
-            "published": "2016",
-            "authors": [
-              "Sara Anne Hook",
-              "Cori Faklaris"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "IU Indianapolis ScholarWorks",
-              "license": "CC0 metadata"
-            },
-            "id": "6726f9cf611d",
-            "domain": "hdl.handle.net",
-            "n": 1
-          },
-          {
-            "title": "Flying? Falling? – Conflicting Representations of Disability in Kevin Kerr’s Skydive (2007) and Brad Fraser’s Kill Me Now (2013)",
-            "url": "https://doi.org/10.1515/jcde-2017-0030",
-            "source": "openalex",
-            "snippet": "Canadian contemporary theatre is defined by a preponderance of previously marginalised discourses such as Feminist drama, First Nations drama, or Queer drama. The centre to periphery dispersal that has driven the Canadian cultural scene since the Massey Commission’s final report ",
-            "published": "2017",
-            "authors": [
-              "René Reinhold Schallegger"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Journal of Contemporary Drama in English",
-              "license": "CC0 metadata"
-            },
-            "id": "6d07344a8bd6",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Parachuting",
-            "url": "https://en.wikipedia.org/wiki/Parachuting",
-            "source": "wikipedia",
-            "snippet": "Parachuting is the descent of a person through the atmosphere using a parachute. In sport parachuting, a jumper normally exits an aircraft, passes through a period of free fall, deploys a steerable canopy, flies it to a landing area and lands. Skydiving is commonly used as a syno",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-10-23T23:23:14Z",
-              "wikidata": "Q193210"
-            },
-            "id": "1f9652940d06",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "The Culture of Skydiving",
-            "url": "https://digitalcommons.wku.edu/stu_hon_theses/291",
-            "source": "openalex",
-            "snippet": "ABSTRACT The culture of skydiving is made up of a community of individuals who regularly jump at a given drop zone. This culture places a high value on individual achievement, self-reliance, and adherence to routine, and it promotes a strong sense of community among its members. ",
-            "published": "2011",
-            "authors": [
-              "Steven Wade"
-            ],
-            "extra": {
-              "cited_by": 1,
-              "venue": "TopSCHOLAR (Western Kentucky University)",
-              "license": "CC0 metadata"
-            },
-            "id": "c575719fe992",
-            "domain": "digitalcommons.wku.edu",
-            "n": 4
-          },
-          {
-            "title": "Skydiving to Bootstrap Islands",
-            "url": "https://arxiv.org/abs/2307.13046v1",
-            "source": "arxiv",
-            "snippet": "We study families of semidefinite programs (SDPs) that depend nonlinearly on a small number of \"external\" parameters. Such families appear universally in numerical bootstrap computations. The traditional method for finding an optimal point in parameter space works by first solvin",
-            "published": "2023-07-24",
-            "authors": [
-              "Aike Liu",
-              "David Simmons-Duffin",
-              "Ning Su",
-              "Balt C. van Rees"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "525953a5babd",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "Judicial Guidance on the Application of Section 49 of the Consumer Protection Act, 2008 – Van Wyk t/a Skydive Mossel Bay v UPS SCS South Africa (Pty) Ltd [2020] 1 All SA 857 (WCC)",
-            "url": "https://doi.org/10.17159/obiter.v41i4.10497",
-            "source": "openalex",
-            "snippet": "In South Africa, the legislature’s response to the negative consequences resulting from the pervasive use of disclaimers by suppliers has been to regulate the use of these terms through the enactment of a number of provisions in the Consumer Protection Act 68 of 2008 (CPA), inclu",
-            "published": "2021",
-            "authors": [
-              "Mark Tait"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Obiter",
-              "license": "CC0 metadata"
-            },
-            "id": "88309b18c6d0",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Alpha-amylase reactivity and recovery patterns in anhedonic young adults performing a tandem skydive",
-            "url": "https://doi.org/10.1371/journal.pone.0204556",
-            "source": "openalex",
-            "snippet": "BACKGROUND: Anhedonia (loss of pleasure) is characterized by low responsiveness to rewards and, by virtue of being one of the two core symptoms of depression, by altered responses to stress. We investigated the effect of an acute stress experience (i.e., a tandem skydive) that wa",
-            "published": "2018",
-            "authors": [
-              "Charlotte Vrijen",
-              "Eeske van Roekel",
-              "Albertine J. Oldehinkel"
-            ],
-            "extra": {
-              "cited_by": 6,
-              "venue": "PLoS ONE",
-              "license": "CC0 metadata"
-            },
-            "id": "c8020e960137",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "An Exploratory Randomized Controlled Trial of Personalized Lifestyle Advice and Tandem Skydives as a Means to Reduce Anhedonia",
-            "url": "https://doi.org/10.1016/j.beth.2016.09.009",
-            "source": "openalex",
-            "snippet": "An Exploratory Randomized Controlled Trial of Personalized Lifestyle Advice and Tandem Skydives as a Means to Reduce Anhedonia",
-            "published": "2016",
-            "authors": [
-              "Eeske van Roekel",
-              "Charlotte Vrijen",
-              "Vera Ellen Heininga",
-              "Maurits Masselink",
-              "Elisabeth Henriette Bos",
-              "Albertine J. Oldehinkel"
-            ],
-            "extra": {
-              "cited_by": 61,
-              "venue": "Behavior Therapy",
-              "license": "CC0 metadata"
-            },
-            "id": "370a6e835e1c",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.3629108609999889,
-          "search": 0.5605665360000103,
-          "rank": 1.78582550699997,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 2.70942328000001,
-          "total": 5.320674029000031
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 3,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "github",
-      "topic": "tiann/iDroid",
-      "context": "Open an app. You're in iOS.",
-      "stars": 13751,
-      "language": "C++",
-      "created": "2026-12-09",
-      "link": "https://github.com/tiann/iDroid",
-      "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
-      "focus": "all",
-      "category": "gadgets",
-      "category_by": "nvidia",
-      "signal": "★ 13,751 GitHub stars since 2026-12-09 · C++",
-      "result": {
-        "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "iDroid open source iOS app",
-          "iDroid features and attention"
-        ],
-        "answer": "iDroid is not a recognized open-source project in the provided search results. The results discuss GrapheneOS, CyanogenMod, and Android distributions, but do not mention iDroid. \n\nGrapheneOS [2] is an open-source mobile OS focused on security and privacy, available for Google Pixel and future Motorola devices, built on Android Open Source Project (AOSP). CyanogenMod [6] was a discontinued open-source operating system for mobile devices, based on Android, developed between 2009 and 2016. Android [5] itself is an open-source operating system developed by Google, primarily licensed under Apache License, with the latest version Android 17 released June 16, 2026. Unofficial Android distributions [3][4] have been created by developer teams modifying AOSP code for various purposes.",
-        "followups": [
-          "Is iDroid related to GrapheneOS?",
-          "What features does iDroid offer?",
-          "Where can iDroid be downloaded?"
-        ],
-        "sources": [
-          {
-            "title": "List of free and open-source iOS applications",
-            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications",
-            "source": "wikipedia",
-            "snippet": "This is an incomplete list of notable applications (apps) that run on iOS where source code is available under a free software/open-source software license. Note however that much of this software is dual-licensed for non-free distribution via the iOS app store; for example, the ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-10-30T18:06:46Z",
-              "wikidata": "Q6621353"
-            },
-            "id": "630c642f41ba",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "GrapheneOS",
-            "url": "https://en.wikipedia.org/wiki/GrapheneOS",
-            "source": "wikipedia",
-            "snippet": "GrapheneOS () is an open-source mobile operating system focused on security and privacy, available for Google Pixel and future Motorola devices, including smartphones, tablets, and foldables. It is built on the Android Open Source Project (AOSP) and was first released in 2016. Th",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-14T16:46:10Z",
-              "wikidata": "Q85764357"
-            },
-            "id": "77d42f404ee6",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "Distribuzioni non ufficiali della piattaforma Android",
-            "url": "http://hdl.handle.net/20.500.12608/15055",
-            "source": "openalex",
-            "snippet": "Con la grande diffusione negli ultimi tempi degli Smartphone alcune grandi aziende hanno sentito la necessità di creare sistemi operativi adatti a questi dispositivi embedded. Tra i più noti sistemi operativi abbiamo Android, iOS, Maemo e Windowsphone. In questo elaborato si pr",
-            "published": "2011",
-            "authors": [
-              "Luca Biasotto"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Padova Digital University Archive (Ateneo di Padova)",
-              "license": "CC0 metadata"
-            },
-            "id": "dfa12ce2c6fa",
-            "domain": "hdl.handle.net",
-            "n": 3
-          },
-          {
-            "title": "List of free and open-source Android applications",
-            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications",
-            "source": "wikipedia",
-            "snippet": "This is a list of notable applications (apps) that run on the Android platform which meet guidelines for free software and open-source software.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-02T20:09:05Z",
-              "wikidata": "Q6621352"
-            },
-            "id": "e100e6e39cd1",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "Android (operating system)",
-            "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
-            "source": "wikipedia",
-            "snippet": "Android is an operating system developed by Google, designed primarily for smartphones and tablets (touchscreen-based mobile devices originally; later for other devices, such as TVs), based on a modified version of the Linux kernel and other open-source software. First released i",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-13T17:58:34Z",
-              "wikidata": "Q94"
-            },
-            "id": "137e27e720f2",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "CyanogenMod",
-            "url": "https://en.wikipedia.org/wiki/CyanogenMod",
-            "source": "wikipedia",
-            "snippet": "CyanogenMod ( sy-AN-oh-jen-mod; CM) is a discontinued open-source operating system for mobile devices, based on the Android mobile platform. Developed between 2009 and 2016, it is free and open-source software based on the official releases of Android by Google, with added origin",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-11T08:56:57Z",
-              "wikidata": "Q855981"
-            },
-            "id": "c81043704fd6",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Contrastive Learning for Robust Android Malware Familial Classification",
-            "url": "https://doi.org/10.1109/tdsc.2022.3219082",
-            "source": "openalex",
-            "snippet": "Due to its open-source nature, Android operating system has been the main target of attackers to exploit. Malware creators always perform different code obfuscations on their apps to hide malicious activities. Features extracted from these obfuscated samples through program analy",
-            "published": "2022",
-            "authors": [
-              "Yueming Wu",
-              "Shihan Dou",
-              "Deqing Zou",
-              "Wei Yang",
-              "Weizhong Qiang",
-              "Hai Jin"
-            ],
-            "extra": {
-              "cited_by": 42,
-              "venue": "IEEE Transactions on Dependable and Secure Computing",
-              "license": "CC0 metadata"
-            },
-            "id": "7d6e69ea63c2",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Mobile app",
-            "url": "https://en.wikipedia.org/wiki/Mobile_app",
-            "source": "wikipedia",
-            "snippet": "A mobile app or application is a computer program or software application designed to run on a mobile device such as a smartphone, tablet, or smartwatch. Mobile applications often stand in contrast to desktop applications which are designed to run on desktop computers, and web ap",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-10T03:33:01Z",
-              "wikidata": "Q620615"
-            },
-            "id": "6ce3adbd199e",
-            "domain": "en.wikipedia.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.3909043600000359,
-          "search": 0.5649752079999644,
-          "rank": 0.8155397250000078,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 1.7714888969999834,
-          "total": 5.5607663829999865
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 6,
-        "citation_coverage": 0.6666666666666666,
-        "citation_validity": 1.0,
-        "faithfulness": 0.75
       }
     },
     {
@@ -1489,8 +1412,8 @@
       "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
       "question": "Who or what is Anna's Archive, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "bigtech",
-      "category_by": "nvidia",
+      "category": "software",
+      "category_by": "keywords",
       "signal": "👁 48,751 Wikipedia views yesterday",
       "result": {
         "question": "Who or what is Anna's Archive, and what are the key facts to know?",
@@ -1501,11 +1424,11 @@
           "Anna's Archive legal status",
           "Anna's Archive alternatives"
         ],
-        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1].\n\nKey facts:\n- Indexes records from Z-Library, Sci-Hub, and Library Genesis [1]\n- Launched in 2022 by the pseudonymous Anna [1]\n- Has faced legal action and blocking measures over alleged copyright infringement [1]\n- Claims a collection containing \"63,632,048 books\" and \"95,689,475 [scientific] papers\" that includes a full mirror of Z-Library [2]\n- Described as a \"search engine for shadow libraries\" [1]\n\nThe shadow library projects it indexes include: [1]\n- Z-Library: a shadow library project for file-sharing access to scholarly journal articles, academic texts and general-interest books [2]\n- Library Genesis: a shadow library project for file-sharing access to scholarly journal articles, academic and general-interest books, images, comics, audiobooks, and magazines [3]\n- Sci-Hub: referenced as one of the indexed shadow libraries [1]",
+        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1].\n\nKey facts:\n- Indexes content from Z-Library, Sci-Hub, and Library Genesis [1][2][3]\n- Claims a collection of \"63,632,048 books\" and \"95,689,475 [scientific] papers\" including a full mirror of Z-Library [2]\n- Has faced legal action and blocking measures over alleged copyright infringement [1]\n- Operates as a search engine rather than a direct hosting platform [1]\n\nLibrary Genesis (LibGen) is a shadow library project for file-sharing access to scholarly journal articles, academic and general-interest books, images, comics, audiobooks, and magazines [3]. It enables free access to works that are otherwise paywalled or not digitized elsewhere [3]. LibGen describes itself as a \"links aggregator\", providing a searchable database of items \"collected from publicly available public Internet resources\" as well as files uploaded \"from users\" [3].\n\nZ-Library is a shadow library project for file-sharing access to scholarly journal articles, academic texts and general-interest books [2]. It began as a mirror of Library Genesis but has expanded dramatically [2]. According to the website's own data released in February 2023, its collection comprised over 13.35 million books and over 84.8 million articles [2]. Z-Library is particularly popular in emerging economies and among academics [2].\n\nThe Internet Archive is an American non-profit library founded in 1996 by Brewster Kahle that runs a digital library website, archive.org [4]. It provides free access to collections of digitized media including websites, software applications, music, audiovisual, and print materials [4]. Its mission is to provide \"universal access to all knowledge\" [4].\n\nDisagreement: Both Anna's Archive and Z-Library claim to be \"the world's largest e-book library,\" with Anna's Archive's slogan claiming a larger collection than Z-Library [2].",
         "followups": [
-          "Is Anna's Archive legal to use in my country?",
-          "How does Anna's Archive differ from Z-Library or Sci-Hub?",
-          "What are the risks of using shadow library search engines?"
+          "How does Anna's Archive compare to Z-Library?",
+          "What legal challenges has Anna's Archive faced?",
+          "Can users access the indexed content directly?"
         ],
         "sources": [
           {
@@ -1647,22 +1570,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4522175749999633,
-          "search": 0.41153079899999057,
-          "rank": 0.6357122510000295,
+          "plan": 0.32299969299998565,
+          "search": 0.8754461450000122,
+          "rank": 0.3697999539999728,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 1.499505221999982,
-          "total": 5.0004860299999905
+          "retrieve": 1.568283172000008,
+          "total": 8.102082664000022
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
+        "sentences": 18,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.9444444444444444
       }
     }
   ]
