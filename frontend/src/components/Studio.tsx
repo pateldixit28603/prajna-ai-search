@@ -158,7 +158,7 @@ function Lightbox({ item, onClose }: { item: StudioItem; onClose: () => void }) 
 export default function Studio({ items, busy, nvidia, provider, imageDown, onGenerate }: {
   items: StudioItem[]; busy: boolean; nvidia: boolean | null; provider?: "gemini" | "nvidia";
   /** NVIDIA's image model is not answering (from /api/health): the names, and when Prajna tries again. */
-  imageDown?: { names: string[]; retryIn: number } | null;
+  imageDown?: { names: string[]; retryIn: number; blocking?: boolean } | null;
   onGenerate: (idea: string, style: string, aspect: string, enhance: boolean) => void;
 }) {
   const gem = provider === "gemini";
@@ -258,8 +258,10 @@ export default function Studio({ items, busy, nvidia, provider, imageDown, onGen
           <p role="status" className="mx-auto mt-3 flex max-w-3xl items-start gap-2 rounded-xl border border-amber-400/40 bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-300">
             <AlertTriangle size={14} className="mt-0.5 shrink-0" />
             <span>
-              NVIDIA's image model ({imageDown.names.join(", ")}) is not answering right now, so new images may fail.
-              This is on NVIDIA's side. Prajna tries it again {imageDown.retryIn > 0 ? `in about ${Math.max(1, Math.ceil(imageDown.retryIn / 60))} min` : "with your next image"}.
+              {imageDown.blocking
+                ? <>NVIDIA's image model ({imageDown.names.join(", ")}) is blocking every picture right now, even harmless ones, so new images may fail. This is on NVIDIA's side, not about your idea.</>
+                : <>NVIDIA's image model ({imageDown.names.join(", ")}) is not answering right now, so new images may fail.
+                  This is on NVIDIA's side. Prajna tries it again {imageDown.retryIn > 0 ? `in about ${Math.max(1, Math.ceil(imageDown.retryIn / 60))} min` : "with your next image"}.</>}
             </span>
           </p>
         )}

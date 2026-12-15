@@ -97,3 +97,26 @@ async def test_retired_model_is_retried_after_half_an_hour(tmp_path):
     assert FLUX in gen.dead and 1790 <= gen.dead.left(FLUX) <= 1800
     gen.dead.add(FLUX, ttl=-1)
     assert FLUX in gen.models()
+
+
+@pytest.mark.asyncio
+async def test_filter_blocking_every_idea_is_reported_as_nvidia_problem(tmp_path):
+    state = {"ok": False}
+
+    def handler(req):
+        if state["ok"]:
+            return httpx.Response(200, json={"artifacts": [{"base64": PNG, "finishReason": "SUCCESS"}]})
+        return httpx.Response(200, json={"artifacts": [{"base64": "", "finishReason": "CONTENT_FILTERED"}]})
+    gen, _ = gen_with(handler, tmp_path)
+    with pytest.raises(ImageError) as e:                       # one idea blocked: ask for another wording
+        await gen.best_of(["a cup of masala chai"] * 3, "square", "a cup of masala chai")
+    assert e.value.status == 400 and "Try a different prompt" in str(e.value) and not gen.blocking_all()
+    with pytest.raises(ImageError) as e:                       # the same idea again doesn't change that
+        await gen.best_of(["a cup of masala chai"], "square", "a cup of masala chai")
+    assert e.value.status == 400
+    with pytest.raises(ImageError) as e:                       # a second, different idea blocked too: NVIDIA's filter
+        await gen.best_of(["a red fox in snow"] * 3, "square", "a red fox in snow")
+    assert e.value.status == 503 and "blocking every picture" in str(e.value) and gen.status()["blocking_all"]
+    state["ok"] = True                                         # an image that works clears it
+    out = await gen.best_of(["a lighthouse"], "square", "a lighthouse")
+    assert out["image"] and not gen.blocking_all()

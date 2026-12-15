@@ -35,8 +35,9 @@ const emptyTurn = (question: string): Turn => ({
 });
 
 /** NVIDIA image models the server reports as not answering, for the Studio notice. */
-function imageDown(h: Health | null): { names: string[]; retryIn: number } | null {
+function imageDown(h: Health | null): { names: string[]; retryIn: number; blocking?: boolean } | null {
   const down = Object.entries(h?.image_status?.not_answering ?? {});
+  if (!down.length && h?.image_status?.blocking_all) return { names: ["FLUX.2 klein"], retryIn: 0, blocking: true };
   if (!down.length) return null;
   const name = (m: string) => { const n = m.split("/").pop() ?? m; return n.startsWith("flux") ? "FLUX" + n.slice(4).replace("-4b", "").replace(/-/g, " ") : n; };
   return { names: down.map(([m]) => name(m)), retryIn: Math.max(...down.map(([, v]) => v.retry_in_s)) };

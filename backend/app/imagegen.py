@@ -207,6 +207,9 @@ def parse_gemini(data: dict) -> tuple[str, str, str]:
     return "", "", block
 
 
+BLOCK_WINDOW = 900.0      # seconds: blocked ideas older than this no longer count
+
+
 class TimedSet:
     """A set whose members drop out after `ttl` seconds (same `in` / `add` / `discard` as a set)."""
 
@@ -250,6 +253,10 @@ class ImageGenerator:
         self.dead = TimedSet(1800)               # retired / not offered: skipped 30 min, then tried again
         self.slow = TimedSet(settings.image_retry_seconds)   # didn't answer in time: NVIDIA-side outage
         self.slow_reason: dict[str, str] = {}
+        # ideas whose every take NVIDIA's filter blocked since the last image that worked: when different,
+        # harmless ideas are all blocked (seen 2026-12-15: CONTENT_FILTERED for "a cup of masala chai"),
+        # the filter itself is broken, so people are not told to change their idea
+        self.blocked: dict[str, float] = {}
         self.clip_error = ""
         self.plain_judges: set[str] = set()     # vision judges that take no chat_template_kwargs
         self.judge_errors: dict[str, str] = {}  # model -> last error (the daily check lists every one)
@@ -422,7 +429,10 @@ class ImageGenerator:
         """Paint every take in parallel, then let NV-CLIP pick the image closest to the idea.
         Gemini (when configured) paints the first take only: it already follows prompts closely."""
         if self.gemini or len(prompts) <= 1:
-            out = await self.generate(prompts[0], aspect, seed)
+            try:
+                out = await self.generate(prompts[0], aspect, seed)
+            except ImageError as e:
+                raise self.blocked_error(subject or prompts[0], e) if e.status == 400 else e
             return out | {"prompt": prompts[0], "takes": [], "picked_by": None, "score": None}
         res = await asyncio.gather(*(self.generate(p, aspect, seed if i == 0 else None) for i, p in enumerate(prompts)),
                                    return_exceptions=True)
@@ -435,7 +445,7 @@ class ImageGenerator:
         if not got:
             errs = [r for r in res if isinstance(r, Exception)]
             if errs and all(isinstance(e, ImageError) and e.status == 400 for e in errs):
-                raise errs[0]                  # every take was blocked by the safety filter
+                raise self.blocked_error(subject or prompts[0], errs[0])   # every take was blocked by the filter
             real = [e for e in errs if isinstance(e, ImageError) and e.status != 400]
             # an outage or rate limit explains the failure better than one take that the filter blocked
             raise (min(real, key=lambda e: {503: 0, 429: 1}.get(e.status, 2)) if real
@@ -507,13 +517,14 @@ class ImageGenerator:
             if r.status_code >= 400:
                 errors.append(f"{model}: HTTP {r.status_code} {r.text[:120]}")
                 continue
-            self.slow.discard(model)
+            self.slow.discard(model)          # it answered (even a blocked image means the service is up)
             b64, finish = parse_image(r.json())
             if "FILTER" in finish.upper():
                 raise ImageError("NVIDIA's safety filter blocked this image. Try a different prompt.", 400)
             if not b64:
                 errors.append(f"{model}: empty image")
                 continue
+            self.blocked.clear()              # an image came through: the filter works normally
             if gemini_failed:
                 log.warning("gemini image failed, used NVIDIA: %s", errors)
             return {"image": f"data:{mime_of(b64)};base64,{b64}", "model": model, "seed": seed, "provider": "nvidia",
@@ -523,6 +534,21 @@ class ImageGenerator:
         if live and all(m in self.slow for m in live):
             raise self.outage_error()
         raise ImageError("No image model answered right now. " + "; ".join(errors)[:300], 502)
+
+    def blocked_error(self, idea: str, err: ImageError) -> ImageError:
+        """One blocked idea: ask for another wording. Two or more different ideas blocked in a row within
+        BLOCK_WINDOW, with no image in between: NVIDIA's filter is blocking everything, so say that instead."""
+        now = time.monotonic()
+        self.blocked = {k: t for k, t in self.blocked.items() if now - t < BLOCK_WINDOW}
+        self.blocked[idea.strip().lower()[:200]] = now
+        if len(self.blocked) >= 2:
+            return ImageError("NVIDIA's image model is blocking every picture right now, even harmless ones, so this "
+                              "is not about your idea. It is a problem on NVIDIA's side; please try again later.", 503)
+        return err
+
+    def blocking_all(self) -> bool:
+        now = time.monotonic()
+        return sum(now - t < BLOCK_WINDOW for t in self.blocked.values()) >= 2
 
     def mark_slow(self, model: str, why: str) -> None:
         self.slow.add(model)
@@ -541,7 +567,7 @@ class ImageGenerator:
         """For /api/health: image models NVIDIA isn't answering for, and when they will be tried again."""
         return {"not_answering": {m: {"retry_in_s": self.slow.left(m), "reason": self.slow_reason.get(m, "")}
                                   for m in self.models() if m in self.slow},
-                "skipped": sorted(self.dead)}
+                "blocking_all": self.blocking_all(), "skipped": sorted(self.dead)}
 
     async def _poll(self, r: httpx.Response, headers: dict, deadline: float = 80.0) -> httpx.Response:
         req_id = r.headers.get("NVCF-REQID") or r.headers.get("nvcf-reqid")
