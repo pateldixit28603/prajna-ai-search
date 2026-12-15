@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15 01:01 UTC",
+  "date": "2026-12-15 01:10 UTC",
   "key_present": true,
   "results": [
     {
@@ -40,12 +40,12 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 2.8s, keys=['artifacts'], finish=SUCCESS, 80 KB"
+      "detail": "HTTP 200 in 2.7s, keys=['artifacts'], finish=SUCCESS, 116 KB"
     },
     {
       "check": "image:rank",
       "ok": true,
-      "detail": "nemotron-3.5-super-vl-120b-a12b scores=[0.9, 0.9] (NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"det)"
+      "detail": "nemotron-3.5-super-vl-120b-a12b scores=[0.86, 0.86] (NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"det)"
     },
     {
       "check": "image:google",
@@ -100,7 +100,7 @@
     {
       "check": "quiz:questions",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b questions=4 dropped=1"
+      "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
     },
     {
       "check": "mindmap:branches",
@@ -110,7 +110,7 @@
     {
       "check": "places:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b places=5 (Taj Mahal, Agra, India, Humayun's tomb, Delhi) span=850km"
+      "detail": "nemotron-3.5-lightning-30b-a3b places=6 (Taj Mahal, Agra, Agra Fort, India, Humayun's tomb, Delhi) span=850km"
     },
     {
       "check": "glossary:terms",
@@ -135,37 +135,37 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 8.97s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 11.99s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.61s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.95s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 4 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 14 citations, sources=['mdn', 'stackoverflow', 'wikipedia']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=8/10"
+      "detail": "nemotron-3-ultra-550b-a55b editions=6 common=5 diffs=5 quotes=20/20"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=6.5(3 backed) against=7.0(3 backed) 6.9s"
+      "detail": "Too close to call for=6.5(3 backed) against=5.5(2 backed) 5.9s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=190KB hi=84KB"
+      "detail": "magpie en=184KB hi=74KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! What's on your mind today?"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? What's on your mind today?"
     }
   ],
   "catalog": [
