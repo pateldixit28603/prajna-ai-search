@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15 01:10 UTC",
+  "date": "2026-12-15 08:44 UTC",
   "key_present": true,
   "results": [
     {
@@ -40,7 +40,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 2.7s, keys=['artifacts'], finish=SUCCESS, 116 KB"
+      "detail": "HTTP 200 in 4.1s, keys=['artifacts'], finish=SUCCESS, 62 KB"
     },
     {
       "check": "image:rank",
@@ -105,17 +105,17 @@
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=3 facts=3 dropped=1 rerank=yes"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=3 dropped=1 rerank=yes"
     },
     {
       "check": "places:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b places=6 (Taj Mahal, Agra, Agra Fort, India, Humayun's tomb, Delhi) span=850km"
+      "detail": "nemotron-3.5-lightning-30b-a3b places=5 (Taj Mahal, Agra, India, Humayun's tomb, Delhi) span=850km"
     },
     {
       "check": "glossary:terms",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b terms=5 (Neural network (machine learning), Transformer (deep learning), Attent"
+      "detail": "nemotron-3.5-lightning-30b-a3b terms=4 (Transformer (deep learning), Attention (machine learning), General-pur"
     },
     {
       "check": "connections:graph",
@@ -130,42 +130,42 @@
     {
       "check": "citecheck:verdicts",
       "ok": true,
-      "detail": "backed/partial scores=0.854/0.415 rerank=[0.8, 0.54] better=[2]"
+      "detail": "backed/partial scores=0.854/0.416 rerank=[0.8, 0.54] better=[2]"
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 11.99s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 8.67s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.95s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.02s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 14 citations, sources=['mdn', 'stackoverflow', 'wikipedia']"
+      "detail": "1 code block(s), 4 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3-ultra-550b-a55b editions=6 common=5 diffs=5 quotes=20/20"
+      "detail": "nemotron-3-ultra-550b-a55b editions=6 common=5 diffs=5 quotes=21/22"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=6.5(3 backed) against=5.5(2 backed) 5.9s"
+      "detail": "For has the stronger evidence for=6.5(3 backed) against=3.0(1 backed) 7.9s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=184KB hi=74KB"
+      "detail": "magpie en=172KB hi=82KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? What's on your mind today?"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! How are you doing today? Is there anything"
     }
   ],
   "catalog": [
