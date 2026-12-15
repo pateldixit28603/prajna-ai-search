@@ -261,6 +261,7 @@ async def health(request: Request):
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
         "image_provider": "gemini" if settings.gemini_api_key else "nvidia",
         "image_takes": 1 if settings.gemini_api_key else settings.image_takes, "image_ranker": settings.clip_model,
+        "image_status": request.app.state.images.status() if getattr(request.app.state, "images", None) else None,
         "image_styles": {k: v[0] for k, v in STYLES.items()},
         "languages": {k: {"label": v["label"], "native": v["native"], "dir": v["dir"]} for k, v in L.LANGUAGES.items()},
     }

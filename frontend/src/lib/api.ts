@@ -113,6 +113,7 @@ export type Health = {
   local_index: { chunks: number; documents: number; dense: boolean } | null;
   focus_modes: Record<string, string>;
   image_provider?: "gemini" | "nvidia";
+  image_status?: { not_answering: Record<string, { retry_in_s: number; reason: string }>; skipped: string[] } | null;
 };
 
 const BASE = import.meta.env.VITE_API_URL ?? "";

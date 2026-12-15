@@ -10,8 +10,10 @@
          ──► backup / no Gemini key: POST https://ai.api.nvidia.com/v1/genai/<publisher>/<model>
          ──► base64 image back to the browser as a data: URL (nothing is stored on disk)
 
-Models are tried in order (IMAGE_MODELS); one that answers 404/403 (retired, or terms not accepted on
-build.nvidia.com) is skipped for the rest of the process. The response shape differs per model family,
+Models are tried in order (IMAGE_MODELS); one that answers 404/403/410 (retired, or terms not accepted on
+build.nvidia.com) is skipped for 30 minutes, then tried again (a passing NVIDIA hiccup must not switch Create image
+off until the next restart). A model that doesn't answer in IMAGE_TIMEOUT seconds is marked "not answering" for
+IMAGE_RETRY_SECONDS: requests in that window fail at once with a clear message instead of a minute of waiting. The response shape differs per model family,
 so the parser accepts every known shape: artifacts[0].base64, image, data[0].b64_json.
 """
 from __future__ import annotations
@@ -22,6 +24,7 @@ import logging
 import math
 import random
 import re
+import time
 
 import httpx
 
@@ -204,11 +207,49 @@ def parse_gemini(data: dict) -> tuple[str, str, str]:
     return "", "", block
 
 
+class TimedSet:
+    """A set whose members drop out after `ttl` seconds (same `in` / `add` / `discard` as a set)."""
+
+    def __init__(self, ttl: float):
+        self.ttl, self.until = ttl, {}
+
+    def add(self, item: str, ttl: float | None = None) -> None:
+        self.until[item] = time.monotonic() + (self.ttl if ttl is None else ttl)
+
+    def discard(self, item: str) -> None:
+        self.until.pop(item, None)
+
+    def __contains__(self, item: object) -> bool:
+        t = self.until.get(item)          # type: ignore[arg-type]
+        if t is None:
+            return False
+        if t <= time.monotonic():
+            self.until.pop(item, None)    # type: ignore[arg-type]
+            return False
+        return True
+
+    def left(self, item: str) -> int:
+        return max(0, round(self.until.get(item, 0) - time.monotonic())) if item in self else 0
+
+    def __iter__(self):
+        return iter([k for k in list(self.until) if k in self])
+
+
+def short_name(model: str) -> str:
+    """"black-forest-labs/flux.2-klein-4b" -> "FLUX.2 klein" (for messages people read)."""
+    n = model.split("/")[-1]
+    if n.startswith("flux"):
+        n = "FLUX" + n[4:].replace("-4b", "").replace("-", " ")
+    return n
+
+
 class ImageGenerator:
     def __init__(self, settings: Settings, client: httpx.AsyncClient | None = None):
         self.s = settings
         self._client = client or httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
-        self.dead: set[str] = set()
+        self.dead = TimedSet(1800)               # retired / not offered: skipped 30 min, then tried again
+        self.slow = TimedSet(settings.image_retry_seconds)   # didn't answer in time: NVIDIA-side outage
+        self.slow_reason: dict[str, str] = {}
         self.clip_error = ""
         self.plain_judges: set[str] = set()     # vision judges that take no chat_template_kwargs
         self.judge_errors: dict[str, str] = {}  # model -> last error (the daily check lists every one)
@@ -392,8 +433,12 @@ class ImageGenerator:
             seen.add(r["image"])
             got.append(r | {"prompt": p})
         if not got:
-            errs = [r for r in res if isinstance(r, ImageError)]
-            raise (min(errs, key=lambda e: {400: 0, 429: 1}.get(e.status, 2)) if errs
+            errs = [r for r in res if isinstance(r, Exception)]
+            if errs and all(isinstance(e, ImageError) and e.status == 400 for e in errs):
+                raise errs[0]                  # every take was blocked by the safety filter
+            real = [e for e in errs if isinstance(e, ImageError) and e.status != 400]
+            # an outage or rate limit explains the failure better than one take that the filter blocked
+            raise (min(real, key=lambda e: {503: 0, 429: 1}.get(e.status, 2)) if real
                    else ImageError("No image model answered right now.", 502))
         scores, flaws, ranker = None, [""] * len(got), None
         if len(got) > 1:
@@ -425,17 +470,27 @@ class ImageGenerator:
         gemini_failed = bool(errors)
         headers = {"Authorization": f"Bearer {self.s.nvidia_api_key}", "Accept": "application/json",
                    "Content-Type": "application/json"}
-        for model in (self.models() if (self.s.nvidia_api_key or "localhost" in self.s.image_base_url) else []):
+        candidates = self.models() if (self.s.nvidia_api_key or "localhost" in self.s.image_base_url) else []
+        live = [m for m in candidates if m not in self.slow]
+        if candidates and not live:
+            raise self.outage_error()
+        timeout = httpx.Timeout(self.s.image_timeout, connect=10.0)
+        for model in live:
             url = f"{self.s.image_base_url.rstrip('/')}/{model}"
             body = build_body(model, prompt, aspect, seed)
             try:
-                r = await self._client.post(url, headers=headers, json=body)
+                r = await self._client.post(url, headers=headers, json=body, timeout=timeout)
                 if r.status_code == 422:      # schema differs: retry with the minimal common body
                     w, h, _ = ASPECTS.get(aspect, ASPECTS["square"])
-                    r = await self._client.post(url, headers=headers, json={"prompt": prompt, "width": w, "height": h})
+                    r = await self._client.post(url, headers=headers, json={"prompt": prompt, "width": w, "height": h},
+                                                timeout=timeout)
                     if r.status_code == 422:
-                        r = await self._client.post(url, headers=headers,
+                        r = await self._client.post(url, headers=headers, timeout=timeout,
                                                     json={"prompt": prompt, "width": 1024, "height": 1024})
+            except httpx.TimeoutException as e:
+                self.mark_slow(model, f"no answer in {self.s.image_timeout:.0f} s ({type(e).__name__})")
+                errors.append(f"{model}: {type(e).__name__}")
+                continue
             except httpx.HTTPError as e:
                 errors.append(f"{model}: {type(e).__name__}")
                 continue
@@ -452,6 +507,7 @@ class ImageGenerator:
             if r.status_code >= 400:
                 errors.append(f"{model}: HTTP {r.status_code} {r.text[:120]}")
                 continue
+            self.slow.discard(model)
             b64, finish = parse_image(r.json())
             if "FILTER" in finish.upper():
                 raise ImageError("NVIDIA's safety filter blocked this image. Try a different prompt.", 400)
@@ -464,7 +520,28 @@ class ImageGenerator:
                     "aspect": aspect, "width": w, "height": h,
                     "fallback_from": "gemini" if gemini_failed else None}
         log.warning("image generation failed: %s", errors)
+        if live and all(m in self.slow for m in live):
+            raise self.outage_error()
         raise ImageError("No image model answered right now. " + "; ".join(errors)[:300], 502)
+
+    def mark_slow(self, model: str, why: str) -> None:
+        self.slow.add(model)
+        self.slow_reason[model] = why
+        log.warning("image model %s not answering (%s): skipped for %ss", model, why, self.s.image_retry_seconds)
+
+    def outage_error(self) -> ImageError:
+        names = sorted({short_name(m) for m in self.models() if m in self.slow}) or ["the NVIDIA image model"]
+        wait = max([self.slow.left(m) for m in self.models() if m in self.slow] or [self.s.image_retry_seconds])
+        mins = max(1, math.ceil(wait / 60))
+        return ImageError(f"NVIDIA's image model ({', '.join(names)}) is not answering right now. This is a problem on "
+                          f"NVIDIA's side, not with your idea. Prajna will try it again in about {mins} minute"
+                          f"{'' if mins == 1 else 's'}.", 503)
+
+    def status(self) -> dict:
+        """For /api/health: image models NVIDIA isn't answering for, and when they will be tried again."""
+        return {"not_answering": {m: {"retry_in_s": self.slow.left(m), "reason": self.slow_reason.get(m, "")}
+                                  for m in self.models() if m in self.slow},
+                "skipped": sorted(self.dead)}
 
     async def _poll(self, r: httpx.Response, headers: dict, deadline: float = 80.0) -> httpx.Response:
         req_id = r.headers.get("NVCF-REQID") or r.headers.get("nvcf-reqid")

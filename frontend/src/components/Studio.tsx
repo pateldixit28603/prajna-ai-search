@@ -68,6 +68,10 @@ function ImageCard({ item, onOpen, onVariation, onReuse, busy }: {
         <div className="grid place-items-center bg-red-950/20 p-6 text-center" style={{ aspectRatio: RATIO[item.aspect] ?? "1 / 1" }}>
           <span className="flex max-w-xs flex-col items-center gap-2 text-sm text-red-300">
             <AlertTriangle size={18} /> {item.error}
+            <button onClick={onVariation} disabled={busy}
+              className="mt-1 rounded-lg border border-red-800 px-3 py-1 text-xs font-medium hover:bg-red-900/40 disabled:opacity-50">
+              Try again
+            </button>
           </span>
         </div>
       ) : img ? (
@@ -151,8 +155,10 @@ function Lightbox({ item, onClose }: { item: StudioItem; onClose: () => void }) 
   );
 }
 
-export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
+export default function Studio({ items, busy, nvidia, provider, imageDown, onGenerate }: {
   items: StudioItem[]; busy: boolean; nvidia: boolean | null; provider?: "gemini" | "nvidia";
+  /** NVIDIA's image model is not answering (from /api/health): the names, and when Prajna tries again. */
+  imageDown?: { names: string[]; retryIn: number } | null;
   onGenerate: (idea: string, style: string, aspect: string, enhance: boolean) => void;
 }) {
   const gem = provider === "gemini";
@@ -248,6 +254,15 @@ export default function Studio({ items, busy, nvidia, provider, onGenerate }: {
           </div>
         </div>
 
+        {imageDown && !gem && (
+          <p role="status" className="mx-auto mt-3 flex max-w-3xl items-start gap-2 rounded-xl border border-amber-400/40 bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-300">
+            <AlertTriangle size={14} className="mt-0.5 shrink-0" />
+            <span>
+              NVIDIA's image model ({imageDown.names.join(", ")}) is not answering right now, so new images may fail.
+              This is on NVIDIA's side. Prajna tries it again {imageDown.retryIn > 0 ? `in about ${Math.max(1, Math.ceil(imageDown.retryIn / 60))} min` : "with your next image"}.
+            </span>
+          </p>
+        )}
         {nvidia === false && !gem && (
           <p className="mx-auto mt-3 max-w-3xl text-center text-xs text-amber-300/90">
             Image generation needs the NVIDIA API key on the server. It isn't connected right now.

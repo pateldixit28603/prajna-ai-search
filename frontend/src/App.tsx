@@ -34,6 +34,14 @@ const emptyTurn = (question: string): Turn => ({
   question, answer: "", sources: [], followups: [], queries: [], status: "Starting…", stage: "planning", warnings: [],
 });
 
+/** NVIDIA image models the server reports as not answering, for the Studio notice. */
+function imageDown(h: Health | null): { names: string[]; retryIn: number } | null {
+  const down = Object.entries(h?.image_status?.not_answering ?? {});
+  if (!down.length) return null;
+  const name = (m: string) => { const n = m.split("/").pop() ?? m; return n.startsWith("flux") ? "FLUX" + n.slice(4).replace("-4b", "").replace(/-/g, " ") : n; };
+  return { names: down.map(([m]) => name(m)), retryIn: Math.max(...down.map(([, v]) => v.retry_in_s)) };
+}
+
 export default function App() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [threadId, setThreadId] = useState<string | null>(null);
@@ -88,6 +96,7 @@ export default function App() {
       refreshThreads();
     } catch (err) {
       patch((x) => ({ ...x, status: "error", error: (err as Error).message || "Image generation failed." }));
+      getHealth().then(setHealth).catch(() => {});      // shows the "not answering" notice when NVIDIA is down
     } finally {
       setStudioBusy(false);
     }
@@ -330,7 +339,8 @@ export default function App() {
         ) : view === "factcheck" ? (
           <FactCheck nvidia={health ? health.nvidia : null} items={checks} setItems={setChecks} />
         ) : view === "studio" ? (
-          <Studio items={studioItems} busy={studioBusy} nvidia={health ? health.nvidia : null} provider={health?.image_provider} onGenerate={generate} />
+          <Studio items={studioItems} busy={studioBusy} nvidia={health ? health.nvidia : null} provider={health?.image_provider}
+            imageDown={imageDown(health)} onGenerate={generate} />
         ) : turns.length === 0 ? (
           <Home onAsk={(q) => ask(q)} onOpen={(v) => setView(v)} onVoice={() => openVoice()} onSurprise={surprise}
             searchBox={<SearchBox onSubmit={ask} focus={focus} setFocus={setFocus} lang={lang} setLang={setLang} aspect={aspect} setAspect={setAspect} busy={busy} onVoice={() => openVoice()} hints={SURPRISES} />} />

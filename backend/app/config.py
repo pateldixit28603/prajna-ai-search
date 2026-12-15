@@ -70,6 +70,10 @@ class Settings:
     image_base_url: str = field(default_factory=lambda: os.getenv("IMAGE_BASE_URL", "https://ai.api.nvidia.com/v1/genai"))
     image_status_url: str = field(default_factory=lambda: os.getenv(
         "IMAGE_STATUS_URL", "https://api.nvcf.nvidia.com/v2/nvcf/pexec/status"))
+    # FLUX.2 klein normally answers in 3-5 s; past this NVIDIA's image service is treated as not answering
+    image_timeout: float = field(default_factory=lambda: float(os.getenv("IMAGE_TIMEOUT", "40")))
+    # ...and is skipped this long (requests fail at once with a clear message), then tried again
+    image_retry_seconds: float = field(default_factory=lambda: float(os.getenv("IMAGE_RETRY_SECONDS", "120")))
     image_models: list[str] = field(default_factory=lambda: [m.strip() for m in os.getenv(
         "IMAGE_MODELS",
         "black-forest-labs/flux.2-klein-4b,black-forest-labs/flux.1-schnell,black-forest-labs/flux.1-dev,"
