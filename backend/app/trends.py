@@ -346,7 +346,9 @@ def question_names(question: str, limit: int = 12) -> list[str]:
 def named_in(question: str, label: str) -> bool:
     """Every word of the entity's name (without a bracketed qualifier) is in the question."""
     lab = _tokens(re.sub(r"\s*\(.*?\)", "", label))
-    return bool(lab) and lab <= _tokens(question)
+    if not lab or all(w in NOT_NAMES or any(k.fullmatch(w) for k in KEYWORDS.values()) for w in lab):
+        return False            # "Population (United States)" is a measure word, not a thing the question names
+    return lab <= _tokens(question)
 
 
 def asked_measures(question: str) -> list[str]:

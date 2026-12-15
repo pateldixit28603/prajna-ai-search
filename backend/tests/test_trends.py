@@ -146,6 +146,7 @@ def test_answer_check_same_year_latest_and_nearest_number():
 def test_question_helpers():
     assert named_in("India vs China population", "India") and not named_in("India population", "People's Republic of China")
     assert named_in("Population of China", "China (country)")
+    assert not named_in("India vs China population", "Population (United States)")
     assert asked_measures("How has India's population and GDP changed?")[:2] == ["P1082", "P2131"]
 
 
