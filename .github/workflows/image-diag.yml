@@ -1,0 +1,84 @@
+name: Create image diagnostics
+
+# Manual check of Create image on the live site: every shape, several styles, with and without
+# "Enhance prompt", plus the real Studio page in a headless browser.
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://prajna-ai-search-l11b.onrender.com
+    steps:
+      - name: Wake the site
+        run: for i in 1 2 3 4 5 6; do curl -s -m 60 -o /dev/null -w "%{http_code}\n" "$SITE/api/health" && break; sleep 10; done
+      - name: API matrix
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          site = os.environ["SITE"]
+          cases = [("square", "photo", True, "A red fox sitting in fresh snow at sunrise"),
+                   ("landscape", "cinematic", True, "A tiger walking through Mumbai rain at night, neon reflections"),
+                   ("portrait", "anime", True, "A girl reading under a cherry blossom tree"),
+                   ("square", "none", False, "A cup of masala chai on a wooden table"),
+                   ("landscape", "watercolor", True, "Ek pahadi gaon mein subah ka nazara"),
+                   ("portrait", "minimal", False, "Logo for a coffee shop called Bean There")]
+          for i, (aspect, style, enhance, prompt) in enumerate(cases):
+              if i:
+                  time.sleep(12)       # the site allows 6 images a minute per visitor
+              body = json.dumps({"prompt": prompt, "aspect": aspect, "style": style, "enhance": enhance}).encode()
+              req = urllib.request.Request(site + "/api/image", data=body, headers={"Content-Type": "application/json"})
+              t0 = time.time()
+              try:
+                  with urllib.request.urlopen(req, timeout=180) as r:
+                      d = json.loads(r.read())
+                  takes = d.get("takes") or []
+                  print(f"::notice title=API {aspect}/{style}/enhance={enhance}::OK in {time.time()-t0:.1f}s "
+                        f"model={d.get('model')} provider={d.get('provider')} takes={len(takes)} "
+                        f"scores={[t.get('score') for t in takes]} picked_by={d.get('picked_by')} writer={d.get('writer')} "
+                        f"image_bytes={len(d.get('image') or '')} rank_error={d.get('rank_error') or '-'}")
+              except urllib.error.HTTPError as e:
+                  print(f"::error title=API {aspect}/{style}/enhance={enhance}::HTTP {e.code} in {time.time()-t0:.1f}s: {e.read()[:400]!r}")
+              except Exception as e:
+                  print(f"::error title=API {aspect}/{style}/enhance={enhance}::{type(e).__name__} in {time.time()-t0:.1f}s: {e}")
+          PY
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Studio page in a browser
+        run: |
+          mkdir ui && cd ui && npm init -y >/dev/null && npm i playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          cat > ui.mjs <<'JS'
+          import { chromium } from "playwright";
+          const site = process.env.SITE;
+          const b = await chromium.launch();
+          for (const [name, vp] of [["desktop", { width: 1360, height: 900 }], ["phone", { width: 390, height: 844 }]]) {
+            const p = await b.newPage({ viewport: vp });
+            const log = [];
+            p.on("pageerror", (e) => log.push("pageerror: " + e.message));
+            p.on("console", (m) => m.type() === "error" && log.push("console: " + m.text()));
+            p.on("response", (r) => r.url().includes("/api/image") && log.push(`api/image -> ${r.status()}`));
+            await p.addInitScript(() => sessionStorage.setItem("prajna-intro-seen", "1"));
+            await p.goto(site + "/#create", { waitUntil: "networkidle", timeout: 90000 });
+            const t0 = Date.now();
+            await p.getByLabel("Describe the image you want").fill("A lighthouse on a cliff at sunset");
+            await p.getByRole("button", { name: "Generate" }).click();
+            let state = "timeout";
+            try {
+              await p.waitForFunction(() => {
+                const t = document.body.innerText;
+                return document.querySelector('img[src^="data:image"], img[src*="/api/"], img[src^="blob:"]') || /failed|error|limit|try again/i.test(t.split("Describe it.").pop());
+              }, null, { timeout: 150000 });
+              state = (await p.locator('img[src^="data:image"], img[src*="/api/"], img[src^="blob:"]').count()) ? "image shown" : "error shown";
+            } catch {}
+            const text = (await p.locator("main").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 500);
+            console.log(`::${state === "image shown" ? "notice" : "error"} title=Studio ${name}::${state} after ${((Date.now() - t0) / 1000).toFixed(1)}s | ${log.join(" | ") || "no errors"} | page: ${text}`);
+            await p.screenshot({ path: `studio-${name}.png`, fullPage: true });
+            await p.close();
+          }
+          await b.close();
+          JS
+          node ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: studio-screenshots, path: ui/*.png }
