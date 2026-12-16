@@ -695,6 +695,29 @@ export async function getCiteCheck(body: { turn_id: number; thread_id: string; r
   return r.json();
 }
 
+export type CoverageStatus = "answered" | "skipped" | "unsourced" | "gap";
+export type CoverageItem = {
+  i: number; q: string; status: CoverageStatus; answer_score: number; source_score: number; rerank: number | null;
+  answer: { text: string; cites: number[]; score: number } | null;
+  source: { n: number; quote: string; score: number } | null;
+};
+export type CoverageResult = {
+  mode: "nvidia" | "partial" | "lexical"; model: string | null; rerank: string | null; question: string;
+  items: CoverageItem[];
+  summary: { answered: number; skipped: number; unsourced: number; gap: number; aspects: number; score: number | null };
+  dropped: number; sources: { n: number; title: string; url: string; domain: string }[];
+  warnings: string[]; threshold: number; cached?: boolean;
+};
+
+/** Coverage: the parts a complete answer needs (NVIDIA Nemotron), checked against the answer and its sources (Rerank 8B). */
+export async function getCoverage(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<CoverageResult> {
+  const r = await fetch(`${BASE}/api/coverage`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type TrendPoint = { t: number; year: number; date: string; value: number; text: string; ref: { label: string; url: string } | null };
 export type TrendCheck = {
   text: string; cites: number[]; says: string; says_value: number; t: number; status: "match" | "differs";

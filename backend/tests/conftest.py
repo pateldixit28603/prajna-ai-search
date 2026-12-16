@@ -151,6 +151,10 @@ def nim_transport():
                 vol = "fast" if "CEO" in user.split("STATEMENTS:")[0] else "stable"
                 content = json.dumps({"volatility": vol, "why": "Leadership can change", "sensitive": sens})
                 return httpx.Response(200, json={"choices": [{"message": {"content": "Sure. " + content}}]})
+            if "COMPLETE, honest answer" in sys_prompt:
+                content = json.dumps({"aspects": ["When was Nvidia founded?", "Who founded Nvidia?",
+                                                  "What are the main criticisms of Nvidia?"]})
+                return httpx.Response(200, json={"choices": [{"message": {"content": "Aspects: " + content}}]})
             if "chronological timeline" in sys_prompt:
                 content = json.dumps({"events": [
                     {"date": "2006", "title": "CUDA released", "detail": "Nvidia creates CUDA [2].", "cites": [2]},

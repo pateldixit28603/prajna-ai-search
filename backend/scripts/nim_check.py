@@ -403,6 +403,22 @@ async def main() -> None:
             raise RuntimeError(f"verdicts {a['verdict']}/{b['verdict']} scores {a['score']}/{b['score']} rerank={rr} better={b['better']}")
         return f"{a['verdict']}/{b['verdict']} scores={a['score']}/{b['score']} rerank={rr} better=[{(b['better'] or {}).get('n')}]"
     results.append(await probe("citecheck:verdicts", cite_check()))
+    # Coverage: Nemotron must list the parts of a question, Rerank 8B must find the covered one and not the missing one
+    from app.coverage import coverage as _coverage
+    async def coverage_check():
+        turn = {"question": "Tell me about Nvidia",
+                "answer": "Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem [1].",
+                "sources": [{"n": 1, "title": "Nvidia", "url": "https://en.wikipedia.org/wiki/Nvidia"}],
+                "meta": {"passages": {"1": ["Nvidia Corporation is an American technology company. It was founded on April 5, 1993, "
+                                            "by Jensen Huang, Chris Malachowsky, and Curtis Priem, who wanted to build graphics chips."]}}}
+        r = await _coverage(SimpleNamespace(nv=nv, s=settings), turn)
+        if r["mode"] != "nvidia":
+            raise RuntimeError(f"mode={r['mode']} warnings={r['warnings']}")
+        rows = "; ".join(f"{x['q']} {x['status']} a={x['answer_score']} s={x['source_score']} r={x['rerank']}" for x in r["items"])
+        if not r["summary"]["answered"] or not (r["summary"]["gap"] + r["summary"]["skipped"]):
+            raise RuntimeError(f"expected answered and missing parts: {rows}")
+        return f"model={r['model']} {r['summary']} | {rows}"
+    results.append(await probe("coverage:aspects", coverage_check()))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
     from app.builder import build_stream
     async def build_html():
