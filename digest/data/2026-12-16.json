@@ -6,48 +6,30 @@
     {
       "kind": "hackernews",
       "topic": "Researcher releases iOS zero-day after no response from Apple",
-      "points": 1747,
-      "comments": 888,
+      "points": 1943,
+      "comments": 1003,
       "link": "https://github.com/lostfnm/hotd0g",
       "discussion": "https://news.ycombinator.com/item?id=50906571",
       "question": "Researcher releases iOS zero-day after no response from Apple — what is this about and why does it matter?",
       "focus": "all",
       "category": "security",
       "category_by": "nvidia",
-      "signal": "▲ 1,747 points on Hacker News · 888 comments",
+      "signal": "▲ 1,943 points on Hacker News · 1,003 comments",
       "result": {
         "question": "Researcher releases iOS zero-day after no response from Apple — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "iOS zero-day exploit researcher Apple",
-          "iOS security vulnerability disclosure impact"
+          "iOS zero-day vulnerability researcher Apple",
+          "iOS security exploit disclosure impact"
         ],
-        "answer": "A researcher releasing an iOS zero-day after no response from Apple is a disclosure scenario where the vulnerability is made public despite the vendor's silence. This matters because zero-days are unknown to developers and have no available patch, leaving users exposed to threat actors [2]. When companies like Apple ignore researcher reports, the researcher may publish the exploit to force a fix, warn the community, or prevent malicious actors from discovering and weaponizing the flaw first [1]. Such actions highlight the tension between responsible disclosure and the need for vendor accountability in the zero-day ecosystem [4].\n\nKey points about this practice:\n- **Responsible disclosure**: Researchers typically report vulnerabilities to vendors first, giving them time to create patches before public release\n- **Vendor silence**: When companies like Apple do not respond, researchers may feel compelled to go public to protect users\n- **Risk trade-off**: Public disclosure informs defenders but also arms potential attackers with exploit material\n- **Market dynamics**: Zero-days have economic value in gray markets, with brokers and state-sponsored programs actively acquiring them [4]\n\nThe Coruna exploit kit case (disclosed March 2026) demonstrates how zero-days can proliferate from surveillance vendors into criminal hands, affecting iPhone models running iOS 13.0 through 17.2.1 [6]. Similarly, NSO Group's Pegasus spyware has used multiple zero-click exploit chains targeting iOS 15 and iOS 16 [7]. These examples show that unpatched zero-days can remain active in the wild for years, affecting countless devices until vendors issue fixes or researchers choose to disclose them publicly.\n\n[6]",
+        "answer": "A researcher releasing an iOS zero-day after no response from Apple refers to the coordinated vulnerability disclosure process, where security researchers discover bugs and report them to vendors for patching [3]. This matters because it highlights the tension between responsible disclosure and the risk of exploitation if vendors ignore reports.\n\nKey points from the search results:\n\n- **Disclosure process**: Researchers typically report zero-days to vendors like Apple first, giving them time to create patches before public disclosure [1][3].\n- **Operation Triangulation context**: The search results reveal that iOS zero-days have been used in sophisticated attacks. Operation Triangulation, disclosed in June 2023, used a chain of four zero-day vulnerabilities targeting iOS devices, with thousands of estimated victims [2].\n- **Coruna exploit kit**: In March 2026, the Coruna iOS exploit kit was publicly disclosed, containing five complete exploit chains targeting iPhone models running iOS 13.0 through 17.2.1 [5]. Two exploits in this kit (codenamed Photon and Gallium) target the same vulnerabilities exploited as zero-days in Operation Triangulation [5].\n- **NSO Group's Pegasus**: In 2022, the NSO Group's Pegasus spyware used three zero-click exploit chains for iOS 15 and iOS 16, discovered by the Citizen Lab after finding infections among Mexico's civil society [6].\n- **Market dynamics**: The research indicates that zero-days are actively pursued by cybercriminal groups who either find these vulnerabilities or buy them from the dark web [8]. When vendors do not respond, researchers may eventually publish their findings to pressure patching or warn the public [3][8].\n\nThe practice of releasing zero-days after vendor inaction serves as a mechanism to hold vendors accountable and protect users, though it carries risks if exploited by malicious actors before patches are deployed.",
         "followups": [
-          "What specific iOS vulnerability was disclosed and how does it work?",
-          "How does Apple typically respond to researcher reports and what is their policy?",
-          "What are the risks for iOS users until a patch is officially released?"
+          "What specific iOS vulnerability was released and how was it discovered?",
+          "How does this affect users who haven't updated their devices recently?",
+          "What are the risks of public disclosure before Apple issues a security patch?"
         ],
         "sources": [
-          {
-            "title": "Ask HN: Malwaremonger’s moral bind",
-            "url": "https://news.ycombinator.com/item?id=16294654",
-            "source": "hackernews",
-            "snippet": "I have found a zero-day cross-platform exploit that is nasty (as in make-the-nightly-news nasty). Mitnick doesn’t want it. Zerodium doesn’t want it. Apple and Microsoft don’t even want to hear about it without my agreeing to give them exclusive rights to it (even to the exclusion",
-            "published": "2018-02-02",
-            "authors": [
-              "throwaway2600Hz"
-            ],
-            "extra": {
-              "points": 9,
-              "comments": 12,
-              "discussion": "https://news.ycombinator.com/item?id=16294654"
-            },
-            "id": "9e831398271c",
-            "domain": "news.ycombinator.com",
-            "n": 1
-          },
           {
             "title": "Zero-day vulnerability",
             "url": "https://en.wikipedia.org/wiki/Zero-day_vulnerability",
@@ -63,28 +45,24 @@
             },
             "id": "1fa05cf10d81",
             "domain": "en.wikipedia.org",
-            "n": 2
+            "n": 1
           },
           {
-            "title": "Supply Chain Insecurity: Exposing Vulnerabilities in iOS Dependency Management Systems",
-            "url": "https://doi.org/10.1007/978-3-032-42939-1_1",
-            "source": "openalex",
-            "snippet": "Supply Chain Insecurity: Exposing Vulnerabilities in iOS Dependency Management Systems",
-            "published": "2026",
-            "authors": [
-              "David Schmidt",
-              "Gabriel K. Gegenhuber",
-              "Edgar R. Weippl",
-              "Sebastian Schrittwieser"
-            ],
+            "title": "Operation Triangulation",
+            "url": "https://en.wikipedia.org/wiki/Operation_Triangulation",
+            "source": "wikipedia",
+            "snippet": "Operation Triangulation is a targeted cyberattack on iOS devices conducted using a chain of four zero-day vulnerabilities. It was first disclosed in June 2023 and is notable for its unprecedented technical complexity among attacks targeting iOS. The number of victims is estimated",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 1,
-              "venue": "Lecture notes in computer science",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-02T16:33:04Z",
+              "wikidata": "Q124023538"
             },
-            "id": "d0e3f487133f",
-            "domain": "doi.org",
-            "n": 3
+            "id": "816c670f2144",
+            "domain": "en.wikipedia.org",
+            "n": 2
           },
           {
             "title": "ZERO-DAY VULNERABILITIES: ANATOMY, EXPLOITATION LIFECYCLE, AND PROACTIVE DEFENSE FRAMEWORKS IN MODERN CYBERSECURITY",
@@ -102,7 +80,7 @@
             },
             "id": "35b109ade1e1",
             "domain": "doi.org",
-            "n": 4
+            "n": 3
           },
           {
             "title": "Project Zero",
@@ -119,7 +97,7 @@
             },
             "id": "d5d55fc25b01",
             "domain": "en.wikipedia.org",
-            "n": 5
+            "n": 4
           },
           {
             "title": "Coruna (exploit kit)",
@@ -136,7 +114,7 @@
             },
             "id": "597282934b47",
             "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 5
           },
           {
             "title": "Triple Threat: NSO Group’s Pegasus Spyware Returns in 2022 with a Trio of iOS 15 and iOS 16 Zero-Click Exploit Chains",
@@ -157,529 +135,688 @@
             },
             "id": "1f0b14c2141b",
             "domain": "hdl.handle.net",
+            "n": 6
+          },
+          {
+            "title": "Challenges for Dynamic Analysis of iOS Applications",
+            "url": "https://doi.org/10.1007/978-3-642-27585-2_6",
+            "source": "openalex",
+            "snippet": "Challenges for Dynamic Analysis of iOS Applications",
+            "published": "2012",
+            "authors": [
+              "Martin Szydlowski",
+              "Manuel Egele",
+              "Christopher Kruegel",
+              "Giovanni Vigna"
+            ],
+            "extra": {
+              "cited_by": 52,
+              "venue": "Lecture notes in computer science",
+              "license": "CC0 metadata"
+            },
+            "id": "b1bbea31731a",
+            "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "IOS jailbreaking",
-            "url": "https://en.wikipedia.org/wiki/IOS_jailbreaking",
-            "source": "wikipedia",
-            "snippet": "iOS jailbreaking is the use of a kernel and/or userland exploit to remove software restrictions imposed by Apple on devices running iOS and iOS-based operating systems. While legacy jailbreaks modified the system partition, modern 'rootless' jailbreaks (iOS 15+) work around the S",
-            "published": null,
-            "authors": [],
+            "title": "Ground Zero: An In-Depth Analysis of 2022's Zero-Day Vulnerabilities",
+            "url": "https://doi.org/10.21275/sr24920135032",
+            "source": "openalex",
+            "snippet": "A zero -day vulnerability is a vulnerability in software or hardware that is typically unknown to the vendor and there is no patch or fix is available. Zero -day vulnerabilities present a significant challenge to an organization's cyber defense team. In 2022, the quantity of Zero",
+            "published": "2024",
+            "authors": [
+              "Varadharaj Varadhan Krishnan"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-14T17:41:30Z",
-              "wikidata": "Q305918"
+              "cited_by": 1,
+              "venue": "International Journal of Science and Research (IJSR)",
+              "license": "CC0 metadata"
             },
-            "id": "c60d3c23256c",
-            "domain": "en.wikipedia.org",
+            "id": "60d509850b9d",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.2802225180000164,
-          "search": 7.037428282000008,
-          "rank": 5.3458390210000175,
+          "plan": 0.522948901999996,
+          "search": 0.4646583510000255,
+          "rank": 5.735657709000009,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 12.66357793200001,
-          "total": 16.404091506999976
+          "retrieve": 6.723375451000038,
+          "total": 10.48253313600003
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 12,
-        "citation_coverage": 0.5,
+        "citation_coverage": 0.6666666666666666,
         "citation_validity": 1.0,
-        "faithfulness": 0.6666666666666666
+        "faithfulness": 0.875
       }
     },
     {
-      "kind": "github",
-      "topic": "51bodila/all-uncensored-ai",
-      "context": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-      "stars": 7008,
-      "language": "Python",
-      "created": "2026-12-10",
-      "link": "https://github.com/51bodila/all-uncensored-ai",
-      "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
-      "focus": "all",
+      "kind": "paper",
+      "topic": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+      "upvotes": 38,
+      "context": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A",
+      "link": "https://huggingface.co/papers/2612.22396",
+      "question": "What does the new AI research paper \"HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds\" propose, and why does it matter?",
+      "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "★ 7,008 GitHub stars since 2026-12-10 · Python",
+      "signal": "▲ 38 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
-        "focus": "all",
+        "question": "What does the new AI research paper \"HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds\" propose, and why does it matter?",
+        "focus": "academic",
         "lang": "en",
         "queries": [
-          "all-uncensored-ai open source installation",
-          "uncensored AI models Ollama setup",
-          "best ranked AI models for consumer hardware"
+          "HiDream Video AI research paper physical causal intelligence",
+          "HiDream Video native generation agentic programmable interactive worlds"
         ],
-        "answer": "The new open-source project **all-uncensored-ai** is a tool that lets users run a fully uncensored AI model locally on their computer or phone with a single command. It automatically checks the user's device, selects the best-ranked available model, installs it, and tunes it for use with Ollama. The project is gaining attention because it enables completely private, offline AI usage without requiring accounts or sending data to external servers, addressing growing concerns about privacy and platform instability in the current AI landscape.",
+        "answer": "HiDream Video proposes two complementary model paths: HiDream-O1-Video advances physical and causal intelligence through multi-level event coherence, synchronized audiovisual generation, and diffusion reinforcement learning, while HiDream-A1 extends this to agentic, programmable interactive worlds using a coding agent, persistent world state, and entity-grounded World Memory [1]. These models matter because they address the gap between visual fidelity and faithful physical dynamics, causal consequences, and interactive control in video generation [1]. HiDream-O1-Video ranks first on the VBench leaderboard with a Total Score of 89.74 and introduces a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior across 38 task families and 1,064 episodes [1].",
         "followups": [
-          "How does it compare to existing Ollama model management tools?",
-          "What hardware requirements are needed to run models locally?",
-          "Is there a risk of generating harmful content without safeguards?"
+          "How does HiDream-O1-Video achieve multi-level event coherence in video generation?",
+          "What specific capabilities does the coding agent provide in HiDream-A1 for interactive worlds?",
+          "How does the World Bench evaluate physical consistency across 38 task families?"
         ],
         "sources": [
           {
-            "title": "Show HN: AI Council – multi-model deliberation that runs in the browser",
-            "url": "https://github.com/prijak/Ai-council",
-            "source": "hackernews",
-            "snippet": "There's LLM Council and similar tools, but they use predefined model lineups. This one is different in a few ways that mattered to me: *Bring your own models.* Mix Ollama (local), OpenAI, Anthropic, Groq, Google — or any OpenAI-compatible endpoint — in whatever combination you wa",
-            "published": "2026-02-21",
+            "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+            "url": "https://arxiv.org/abs/2612.22396v1",
+            "source": "arxiv",
+            "snippet": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely \\textbf{HiDream-O1-Video} and \\textbf{HiDream-A1}, as complementary paths toward this obje",
+            "published": "2026-12-14",
             "authors": [
-              "prijak"
+              "Hao Ai",
+              "Qi Cai",
+              "Jingwen Chen",
+              "Yang Chen",
+              "Chengmin Gao",
+              "Zijian Gong"
             ],
             "extra": {
-              "points": 5,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=47095909"
+              "license": "arXiv"
             },
-            "id": "32a61a36abb7",
-            "domain": "github.com",
+            "id": "5252ec157ee4",
+            "domain": "arxiv.org",
             "n": 1
           },
           {
-            "title": "Local Large Language Models on Consumer Hardware: A Practical Review of Quantization",
-            "url": "https://doi.org/10.66639/k4k5kp18",
+            "title": "Long-Horizon Audio-Visual Generation for Persistent Stories and Interactive Worlds",
+            "url": "https://doi.org/10.48550/arxiv.2608.23383",
             "source": "openalex",
-            "snippet": "Cloud AI services are convenient, but prompts, source code and data leave the user’s computer, and consumer plans of major providers may use conversations for model training by default. This study argues that locally run open-weight models are a practical answer for developers, c",
+            "snippet": "Video generation is progressing beyond isolated clips toward long-form narratives and interactive worlds, requiring models to preserve identities, follow user controls, and remain stable over extended rollouts. We present JoyAI-Echo-1.5, a unified audio-visual generation system w",
             "published": "2026",
             "authors": [
-              "Xabibullo SHAMSIDDINOV",
-              "Muslimbek Pirnazarov"
+              "Nan Duan",
+              "Haoyang Huang",
+              "Weiyang Jin",
+              "Haoran Li",
+              "Yaowei Li",
+              "Yuming Li"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "Journal of Global Scientific Innovations",
+              "cited_by": 14,
+              "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "9aadcbf8aaa5",
+            "id": "bdda07fcc604",
             "domain": "doi.org",
             "n": 2
           },
           {
-            "title": "Open AI in the Wild: Adoption and Adaptation of Open Models on r/LocalLLaMA",
-            "url": "https://doi.org/10.1145/3805689.3812421",
+            "title": "Generative World Simulation with DAO and JING",
+            "url": "https://doi.org/10.48550/arxiv.2610.19726",
             "source": "openalex",
-            "snippet": "Existing work on AI openness has focused on defining what technical components or release practices qualify a system as “open”. However, less is known about how openness is understood and put into practice by people who adopt and adapt these models under real-world constraints. I",
+            "snippet": "We present a Generative World Simulation framework that couples persistent shared world state with continuous first-person audiovisual generation. The framework integrates DAO, a computable world engine, and JING, an Egocentric Interactive Experience Model, to support sustained i",
             "published": "2026",
             "authors": [
-              "Woohyeuk Lee",
-              "James Howison",
-              "Min Kyung Lee",
-              "Hanlin Li"
+              "XGEN Team",
+              "Guohao Cai",
+              "Haoxuan Che",
+              "Frank Fan",
+              "Chenran Huang",
+              "Junjia Huang"
             ],
             "extra": {
-              "cited_by": 1,
-              "venue": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
+              "cited_by": 2,
+              "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "8391c994f4c0",
+            "id": "a42d5ae005ec",
             "domain": "doi.org",
             "n": 3
           },
           {
-            "title": "Automated Malware Source Code Generation via Uncensored LLMs and Adversarial Evasion of Censored Model",
-            "url": "https://doi.org/10.3390/app15179252",
+            "title": "MetaPoint: Unlocking Precise Spatial Control in Agentic Visual Generation",
+            "url": "https://doi.org/10.1007/978-3-032-37026-6_21",
             "source": "openalex",
-            "snippet": "Malicious programs, commonly called malware, have had a pervasive presence in the world for nearly forty years and have continued to evolve and multiply exponentially. On the other hand, there are multiple research works focused on malware detection with different strategies that",
-            "published": "2025",
+            "snippet": "MetaPoint: Unlocking Precise Spatial Control in Agentic Visual Generation",
+            "published": "2026",
             "authors": [
-              "Raúl Acosta-Bermejo",
-              "José Alexis Terrazas-Chavez",
-              "Eleazar Aguirre Anaya"
+              "Dewei Zhou",
+              "Xinyu Huang",
+              "Xun Wang",
+              "Xie Ji",
+              "Yabo Zhang",
+              "Liang Li"
             ],
             "extra": {
               "cited_by": 7,
-              "venue": "Applied Sciences",
+              "venue": "Lecture notes in computer science",
               "license": "CC0 metadata"
             },
-            "id": "cd9aee85f778",
+            "id": "cc919813a3a9",
             "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "Constrained Freedom: A Hybrid Agentic Harness for Cost-Efficient Personal AI on Consumer Hardware",
-            "url": "https://doi.org/10.5281/zenodo.25118834",
+            "title": "OmniPhys: Knowledge-Graph-Driven Benchmarking and Collective Optimization for Physical Commonsense in Text-to-Image Generation",
+            "url": "https://doi.org/10.1145/3770855.3817552",
             "source": "openalex",
-            "snippet": "Deploying AI-powered personal assistants on consumer hardware faces a fundamental tension: small local language models (3B–9B parameters) are practical and private but lack the capability for complex agentic tasks, while cloud models are capable but expensive and privacy-invasive",
+            "snippet": "While text-to-image models exhibit remarkable visual fidelity, they frequently violate fundamental physical commonsense. Existing benchmarks often rely on coarse-grained descriptions, failing to diagnose the mastery of specific physical principles. Moreover, the high stochasticit",
             "published": "2026",
             "authors": [
-              "Ammar Ahmad Kidwai"
+              "Yajing Xu",
+              "Yarong Lan",
+              "Jiaoyan Chen",
+              "Yichi Zhang",
+              "Jeff Z. Pan",
+              "Mingchen Tu"
             ],
             "extra": {
               "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
               "license": "CC0 metadata"
             },
-            "id": "0802ee18e38f",
+            "id": "2d383843e903",
             "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "AI boom",
-            "url": "https://en.wikipedia.org/wiki/AI_boom",
-            "source": "wikipedia",
-            "snippet": "The AI boom refers to an ongoing period of rapid growth in the field of artificial intelligence beginning in the early 2020s, while its roots trace back to the mid-2010s. Generative AI technologies include large language models (LLM), which generate text and code, image models, v",
-            "published": null,
-            "authors": [],
+            "title": "On Agentic Manipulation Policies",
+            "url": "https://doi.org/10.48550/arxiv.2611.09892",
+            "source": "openalex",
+            "snippet": "Recent work on robot manipulation has focused on specialist policies trained on demonstrations. We show that generalist AI models can control manipulators more reliably than specialist policies such as vision-language-action models (VLAs) and world-action models (WAMs). We system",
+            "published": "2026",
+            "authors": [
+              "Omid Bagherieh",
+              "Naveen Nikamanth Appiah Balaji",
+              "Chen Chen",
+              "Jesse T. Gonzalez",
+              "Negin Heravi",
+              "Fahad Islam"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-15T14:02:52Z",
-              "wikidata": "Q117336820"
+              "cited_by": 16,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
             },
-            "id": "2c1554cc8f2d",
-            "domain": "en.wikipedia.org",
+            "id": "0592d64f28d8",
+            "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "Honeyquest for LLMs: Rethinking Cyber Deception for AI Attackers",
-            "url": "https://doi.org/10.1007/978-3-032-40367-4_19",
+            "title": "SenseNova-U1: Unifying Multimodal Understanding and Generation with NEO-unify Architecture",
+            "url": "https://doi.org/10.48550/arxiv.2605.12500",
             "source": "openalex",
-            "snippet": "Honeyquest for LLMs: Rethinking Cyber Deception for AI Attackers",
+            "snippet": "Recent large vision-language models (VLMs) remain fundamentally constrained by a persistent dichotomy: understanding and generation are treated as distinct problems, leading to fragmented architectures, cascaded pipelines, and misaligned representation spaces. We argue that this ",
             "published": "2026",
             "authors": [
-              "Kerri Prinos",
-              "Lilianne Brush",
-              "Cameron Denton"
+              "Haiwen Diao",
+              "Penghao Wu",
+              "Hanming Deng",
+              "Jiahao Wang",
+              "Shihao Bai",
+              "Silei Wu"
             ],
             "extra": {
-              "cited_by": 9,
-              "venue": "Lecture notes in computer science",
+              "cited_by": 79,
+              "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "c5ad6d08cebf",
+            "id": "3e2bd4427032",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "AI, Sacred Violence, and War—The Case of Gaza",
-            "url": "https://doi.org/10.1007/978-3-031-81501-0",
+            "title": "Are Image-to-Video Models Good Zero-Shot Image Editors?",
+            "url": "https://doi.org/10.48550/arxiv.2511.19435",
             "source": "openalex",
-            "snippet": "An open access book on Israel’s use of Algorithmic Intelligence (AI) and other military high tech in the torture and seizure of the Gaza Strip",
+            "snippet": "Large-scale video diffusion models show strong world simulation and temporal reasoning abilities, but their use as zero-shot image editors remains underexplored. We introduce IF-Edit, a tuning-free framework that repurposes pretrained image-to-video diffusion models for instructi",
             "published": "2025",
             "authors": [
-              "Chris Hables Gray"
+              "Zechuan Zhang",
+              "Chen, Zhenyuan",
+              "Yang, Zongxin",
+              "Yi Yang"
             ],
             "extra": {
-              "cited_by": 32,
-              "venue": "Springer eBooks",
+              "cited_by": 9,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
               "license": "CC0 metadata"
             },
-            "id": "43c88530ebdb",
+            "id": "b60f1be8a4e6",
             "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4079408840000269,
-          "search": 4.408442582000021,
-          "rank": 4.462225396999997,
+          "plan": 0.4411246590000246,
+          "search": 2.7241436680000106,
+          "rank": 2.5139106620000007,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 9.278690614000027,
-          "total": 10.769320229000016
+          "retrieve": 5.679234841999971,
+          "total": 7.7314541319999535
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 3,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "paper",
-      "topic": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
-      "upvotes": 37,
-      "context": "While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from s",
-      "link": "https://huggingface.co/papers/2612.18082",
-      "question": "What does the new AI research paper \"CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications\" propose, and why does it matter?",
+      "topic": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
+      "upvotes": 31,
+      "context": "We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy. From a single RGB-D observation and an instruction, TAM forecasts dense 3D scene motion anch",
+      "link": "https://huggingface.co/papers/2612.22942",
+      "question": "What does the new AI research paper \"Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "nvidia",
-      "signal": "▲ 37 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 31 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "CAMEL Framework AI research paper overview",
-          "CAMEL Framework scaling agent systems applications",
-          "CAMEL Framework comprehensive AI agents"
+          "Track Action Model 3D point tracker manipulation policy",
+          "generalizable manipulation policy AI research paper"
         ],
-        "answer": "The CAMEL Framework proposes a multi-agent system built on four core principles—evolvability, scalability, statefulness, and code-as-prompt—to enable research into scaling laws of agents [1]. It provides modular components for autonomous coding agents and human developers, and was empirically evaluated on 30+ benchmarks, demonstrating generality and effectiveness [1][2]. The framework is open-sourced under Apache-2.0 and has garnered over 18,000 stars and 2,200 forks [1][2].\n\nThe framework matters because it addresses a gap in multi-agent systems research: the lack of infrastructure for discovering scaling laws as agent populations, environments, and evolutionary processes increase. By standardizing plug-and-play modules and supporting both autonomous and human-supervised workflows, CAMEL facilitates reproducible experiments across domains [1]. Its open-source adoption signals growing community interest in systematic agent scaling research [1][2][6].",
+        "answer": "Track Action Model (TAM) repurposes a pretrained video-diffusion 3D point tracker into a generalizable manipulation policy that forecasts dense 3D scene motion from a single RGB-D observation and an instruction [1]. Its action head reads these motion latents at task-relevant points to predict complete robot poses and gripper commands [1]. Trained only on synthetic data, TAM transfers zero-shot to real-world tasks involving occlusion, distractors, and pouring, outperforming video-generation and simulation-trained VLM baselines [1]. With just ten demonstrations, it learns new tasks and adapts to previously unseen layouts where all baselines fail, demonstrating that keeping dense track supervision during action learning improves both forecasting accuracy and task success [1].",
         "followups": [
-          "What are the four core principles of the CAMEL Framework?",
-          "How does the framework evaluate agent scaling laws?",
-          "What are the practical applications of the open-source CAMEL Framework?"
+          "Can TAM handle dynamic environments with moving obstacles?",
+          "What real robot hardware was used for zero-shot transfer?",
+          "How does training data scale affect task success rates?"
         ],
         "sources": [
           {
-            "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
-            "url": "https://doi.org/10.48550/arxiv.2612.18082",
-            "source": "openalex",
-            "snippet": "While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Gu",
-            "published": "2026",
-            "authors": [
-              "CAMEL-AI. org",
-              "Guohao Li",
-              "Wendong Fan",
-              "Ziyi Yang",
-              "Aznaur Aliev",
-              "Ahmed Awelkair"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "5f997c410f6d",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
-            "url": "https://arxiv.org/abs/2612.18082v1",
+            "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
+            "url": "https://arxiv.org/abs/2612.22942v1",
             "source": "arxiv",
-            "snippet": "While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Gu",
-            "published": "2026-12-11",
+            "snippet": "We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy. From a single RGB-D observation and an instruction, TAM forecasts dense 3D scene motion anchored to the initial scene, and its action head reads these m",
+            "published": "2026-12-14",
             "authors": [
-              "CAMEL-AI. org",
-              "Guohao Li",
-              "Wendong Fan",
-              "Ziyi Yang",
-              "Aznaur Aliev",
-              "Ahmed Awelkair"
+              "Jini Yang",
+              "Chenglin Cui",
+              "Seungryong Kim",
+              "Changjae Oh"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "8a8a6af93537",
+            "id": "3d61ae044c08",
             "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Track2Act: Predicting Point Tracks from Internet Videos Enables Generalizable Robot Manipulation",
+            "url": "https://doi.org/10.1007/978-3-031-73116-7_18",
+            "source": "openalex",
+            "snippet": "Track2Act: Predicting Point Tracks from Internet Videos Enables Generalizable Robot Manipulation",
+            "published": "2024",
+            "authors": [
+              "Homanga Bharadhwaj",
+              "Roozbeh Mottaghi",
+              "Abhinav Gupta",
+              "Shubham Tulsiani"
+            ],
+            "extra": {
+              "cited_by": 313,
+              "venue": "Lecture notes in computer science",
+              "license": "CC0 metadata"
+            },
+            "id": "d6a2c02a361b",
+            "domain": "doi.org",
             "n": 2
           },
           {
-            "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
-            "url": "https://doi.org/10.52202/075280-2264",
+            "title": "Dex4D: Task-Agnostic Point Track Policy for Zero-Shot Dexterous Manipulation",
+            "url": "https://doi.org/10.48550/arxiv.2602.15828",
             "source": "openalex",
-            "snippet": "The rapid advancement of chat-based language models has led to remarkable progress in complex task-solving. However, their success heavily relies on human input to guide the conversation, which can be challenging and time-consuming. This paper explores the potential of building s",
-            "published": "2023",
+            "snippet": "Learning generalist policies capable of accomplishing a wide range of everyday tasks remains an open challenge in dexterous manipulation. In particular, collecting large-scale manipulation data via real-world teleoperation is expensive and difficult to scale. While learning in si",
+            "published": "2026",
             "authors": [
-              "Guohao Li",
-              "Hasan Abed Al Kader Hammoud",
-              "Hani Itani",
-              "Dmitrii Khizbullin",
-              "Bernard Ghanem"
+              "Yuxuan Kuang",
+              "Sungjae Park",
+              "Katerina Fragkiadaki",
+              "Shubham Tulsiani"
             ],
             "extra": {
-              "cited_by": 3016,
-              "venue": "neural information processing systems",
+              "cited_by": 22,
+              "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "2893617c8858",
+            "id": "2e380ea2d620",
             "domain": "doi.org",
             "n": 3
           },
           {
-            "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
-            "url": "https://arxiv.org/abs/2303.17760v2",
-            "source": "arxiv",
-            "snippet": "The rapid advancement of chat-based language models has led to remarkable progress in complex task-solving. However, their success heavily relies on human input to guide the conversation, which can be challenging and time-consuming. This paper explores the potential of building s",
-            "published": "2023-03-31",
+            "title": "Point Tracking Improves World Action Models",
+            "url": "https://doi.org/10.48550/arxiv.2605.23856",
+            "source": "openalex",
+            "snippet": "Robot policy learning benefits from world-action models that capture environment dynamics, but pixel-level prediction entangles dynamics with nuisance factors such as lighting and texture, making learned representations vulnerable to task-irrelevant visual variation. We propose J",
+            "published": "2026",
             "authors": [
-              "Guohao Li",
-              "Hasan Abed Al Kader Hammoud",
-              "Hani Itani",
-              "Dmitrii Khizbullin",
-              "Bernard Ghanem"
+              "Jiarui Guan",
+              "Wenshuai Zhao",
+              "Yue Pei",
+              "Ziliang Chen",
+              "Arno Solin",
+              "Juho Kannala"
+            ],
+            "extra": {
+              "cited_by": 10,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "d4a54448dc64",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "TCP4D: A Unified Tool-Center-Point Tracking and Generation Model for Robot Manipulation",
+            "url": "https://arxiv.org/abs/2611.23143v1",
+            "source": "arxiv",
+            "snippet": "Robot manipulation videos provide a rich visual experience, yet recovering robot action and gripper-state annotations from RGB observations still remains challenging. Using the embodiment-agnostic tool-center-point (TCP) pose as the action space, we present TCP4D, a unified model",
+            "published": "2026-11-17",
+            "authors": [
+              "Haosong Peng",
+              "Xiangyang Liu",
+              "Zhengshen Zhang",
+              "Yunfeng Fan",
+              "Tianyu Qi",
+              "Xin Xia"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "6f8be2be59c0",
+            "id": "b7759a9b0ae3",
             "domain": "arxiv.org",
-            "n": 4
-          },
-          {
-            "title": "Finding new routes for integrating Multi-Agent Systems using Apache Camel",
-            "url": "https://doi.org/10.5753/wesaac.2019.33345",
-            "source": "openalex",
-            "snippet": "In Multi-Agent Systems (MAS) there are two main models of interaction: among agents, and between agents and the environment. Although there are studies considering these models, there is no practical tool to afford the interaction with external entities with both models. This pap",
-            "published": "2019",
-            "authors": [
-              "Cleber Jorge Amaral",
-              "Sérgio Pereira Bernardes",
-              "Mateus Conceição",
-              "Jomi Fred Hübner",
-              "Luis Pedro Arenhart Lampert",
-              "Otávio A. Matoso"
-            ],
-            "extra": {
-              "cited_by": 6,
-              "venue": "Anais do Workshop-Escola de Sistemas de Agentes, seus Ambientes e Aplicações (WESAAC)",
-              "license": "CC0 metadata"
-            },
-            "id": "ad8cd1a27d17",
-            "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "The Rise of Agentic AI: A Review of Definitions, Frameworks, Architectures, Applications, Evaluation Metrics, and Challenges",
-            "url": "https://doi.org/10.3390/fi17090404",
+            "title": "Learning Generalizable Manipulation Policies with Object-Centric 3D Representations",
+            "url": "https://doi.org/10.48550/arxiv.2310.14386",
             "source": "openalex",
-            "snippet": "Agentic AI systems are a recently emerged and important approach that goes beyond traditional AI, generative AI, and autonomous systems by focusing on autonomy, adaptability, and goal-driven reasoning. This study provides a clear review of agentic AI systems by bringing together ",
-            "published": "2025",
+            "snippet": "We introduce GROOT, an imitation learning method for learning robust policies with object-centric and 3D priors. GROOT builds policies that generalize beyond their initial training conditions for vision-based manipulation. It constructs object-centric 3D representations that are ",
+            "published": "2023",
             "authors": [
-              "Ajay Bandi",
-              "Bhavani Kongari",
-              "Roshini Naguru",
-              "Sahitya Pasnoor",
-              "Sri Vidya Vilipala"
+              "Yifeng Zhu",
+              "Zhenyu Jiang",
+              "Peter Stone",
+              "Yuke Zhu"
             ],
             "extra": {
-              "cited_by": 433,
-              "venue": "Future Internet",
+              "cited_by": 109,
+              "venue": "Conference on Robot Learning",
               "license": "CC0 metadata"
             },
-            "id": "bfc522d3d4df",
+            "id": "94867d603781",
             "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "AI Agents vs. Agentic AI: A Conceptual taxonomy, applications and challenges",
-            "url": "https://doi.org/10.1016/j.inffus.2025.103599",
+            "title": "ManiSkill: Generalizable Manipulation Skill Benchmark with Large-Scale Demonstrations",
+            "url": "https://doi.org/10.48550/arxiv.2107.14483",
             "source": "openalex",
-            "snippet": "Information fusion, in the context of the Generative AI era, must distinguish AI Agents from Agentic AI. This review critically distinguishes between AI Agents and Agentic AI, offering a structured, conceptual taxonomy, application mapping, and analysis of opportunities and chall",
-            "published": "2025",
+            "snippet": "Object manipulation from 3D visual inputs poses many challenges on building generalizable perception and policy models. However, 3D assets in existing benchmarks mostly lack the diversity of 3D shapes that align with real-world intra-class complexity in topology and geometry. Her",
+            "published": "2021",
             "authors": [
-              "Ranjan Sapkota",
-              "Konstantinos I. Roumeliotis",
-              "Manoj Karkee"
+              "Tongzhou Mu",
+              "Zhan Ling",
+              "Fanbo Xiang",
+              "Derek Yang",
+              "Xuanlin Li",
+              "Stone Tao"
             ],
             "extra": {
-              "cited_by": 1002,
-              "venue": "Information Fusion",
+              "cited_by": 322,
+              "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "165dff5e248a",
+            "id": "298f4a0fb7f6",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "AI Agents vs. Agentic AI: A Conceptual Taxonomy, Applications and Challenges",
-            "url": "https://doi.org/10.70777/si.v2i3.15161",
-            "source": "openalex",
-            "snippet": "This review critically distinguishes between AI Agents and Agentic AI, offering a structured, conceptual taxonomy, application mapping, and analysis of opportunities and challenges to clarify their divergent design philosophies and capabilities. We begin by outlining the search s",
-            "published": "2025",
+            "title": "Towards Generalizable Vision-Language Robotic Manipulation: A Benchmark and LLM-guided 3D Policy",
+            "url": "https://arxiv.org/abs/2410.01345v2",
+            "source": "arxiv",
+            "snippet": "Generalizing language-conditioned robotic policies to new tasks remains a significant challenge, hampered by the lack of suitable simulation benchmarks. In this paper, we address this gap by introducing GemBench, a novel benchmark to assess generalization capabilities of vision-l",
+            "published": "2024-10-02",
             "authors": [
-              "Ranjan Sapkota",
-              "Konstantinos I. Roumeliotis",
-              "Manoj Karkee"
+              "Ricardo Garcia",
+              "Shizhe Chen",
+              "Cordelia Schmid"
             ],
             "extra": {
-              "cited_by": 223,
-              "venue": "SuperIntelligence - Robotics - Safety & Alignment",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "7f750e76e282",
-            "domain": "doi.org",
+            "id": "75745d964bd4",
+            "domain": "arxiv.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.346202274999996,
-          "search": 1.93079276200001,
-          "rank": 1.0789137109999842,
+          "plan": 0.2651664779999692,
+          "search": 1.6671289310000361,
+          "rank": 4.481292566999969,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 3.3559682860000066,
-          "total": 5.805815243999973
+          "retrieve": 6.41367803199995,
+          "total": 8.25692815399998
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
-        "citation_coverage": 0.8333333333333334,
+        "sentences": 4,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.8
+        "faithfulness": 1.0
       }
     },
     {
-      "kind": "paper",
-      "topic": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-      "upvotes": 43,
-      "context": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the",
-      "link": "https://huggingface.co/papers/2612.21728",
-      "question": "What does the new AI research paper \"AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models\" propose, and why does it matter?",
-      "focus": "academic",
+      "kind": "wikipedia",
+      "topic": "Anna's Archive",
+      "views": 55225,
+      "context": "Shadow library search engine",
+      "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
+      "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+      "focus": "wiki",
       "category": "science",
       "category_by": "nvidia",
-      "signal": "▲ 43 upvotes on Hugging Face Daily Papers",
+      "signal": "👁 55,225 Wikipedia views yesterday",
       "result": {
-        "question": "What does the new AI research paper \"AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models\" propose, and why does it matter?",
-        "focus": "academic",
+        "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+        "focus": "wiki",
         "lang": "en",
         "queries": [
-          "AuxGeoWAM auxiliary geometry denoising World Action Models",
-          "AuxGeoWAM AI research paper significance"
+          "Anna's Archive overview",
+          "Anna's Archive legal status",
+          "Anna's Archive alternatives"
         ],
-        "answer": "AuxGeoWAM proposes an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on visual features, using fixed asymmetric attention to supervise the backbone without creating a forward dependency on the geometry branch [1]. This matters because reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, object, and placement target, and even a few centimeters of depth error can cause missed grasps or misplaced objects [1]. By providing high-quality geometric supervision that limits the influence of estimation errors, AuxGeoWAM improves policy learning and achieves state-of-the-art results: 99.25% success on LIBERO and 93.17% on RoboTwin 2.0 [1]. It also outperforms baselines by significant margins, such as 6.35 percentage points on LIBERO-Plus and 6.80–6.46 points on RoboTwin with Clean-only training [1]. Across real-world pick-and-place tasks, it achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline [1].",
+        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1].\n\nKey facts:\n- It aggregates content from major shadow library projects including Z-Library, Sci-Hub, and Library Genesis [1][3][2].\n- According to its own data released in February 2023, Z-Library's collection comprised over 13.35 million books and over 84.8 million articles [2].\n- Library Genesis (LibGen) provides free access to works that are otherwise paywalled or not digitized elsewhere, describing itself as a \"links aggregator\" [3].\n- Publishers like Elsevier have accused Library Genesis of internet piracy [3].\n- The organization describes itself as \"the world's largest e-book library\" and \"the world's largest scientific articles store,\" though this is contested by Anna's Archive, which claims a larger collection of 63,632,048 books and 95,689,475 scientific papers [2].\n- Anna's Archive operates as a non-profit organization sustained by donations [2].\n- The site has faced legal action and blocking measures over alleged copyright infringement [1].",
         "followups": [
-          "How does AuxGeoWAM's asymmetric attention mechanism differ from standard transformer architectures?",
-          "What specific hardware or dataset requirements are needed to run AuxGeoWAM in real-world robotics?",
-          "Can AuxGeoWAM's geometric denoising approach be adapted for other robotic tasks beyond manipulation?"
+          "How does Anna's Archive compare to direct access to Z-Library or Sci-Hub?",
+          "What legal challenges has Anna's Archive faced since its launch?",
+          "Are there alternative legal sources for academic papers similar to Anna's Archive?"
         ],
         "sources": [
           {
-            "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-            "url": "https://arxiv.org/abs/2612.21728v1",
-            "source": "arxiv",
-            "snippet": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of just a f",
-            "published": "2026-12-14",
-            "authors": [
-              "ZhiYuan Feng",
-              "Zhenhua Liu",
-              "Yu Deng",
-              "Jianfeng Xiang",
-              "Sicheng Xu",
-              "Qixiu Li"
-            ],
+            "title": "Anna's Archive",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Archive",
+            "source": "wikipedia",
+            "snippet": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources. The site has faced legal action and blocking measures over alleged copyright ",
+            "published": null,
+            "authors": [],
             "extra": {
-              "license": "arXiv"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T23:16:54Z",
+              "wikidata": "Q115288326"
             },
-            "id": "7a90fdf2b243",
-            "domain": "arxiv.org",
+            "id": "5b4cf16199ec",
+            "domain": "en.wikipedia.org",
             "n": 1
+          },
+          {
+            "title": "Z-Library",
+            "url": "https://en.wikipedia.org/wiki/Z-Library",
+            "source": "wikipedia",
+            "snippet": "Z-Library (abbreviated as z-lib, formerly BookFinder) is a shadow library project for file-sharing access to scholarly journal articles, academic texts and general-interest books. It began as a mirror of Library Genesis but has expanded dramatically. According to the website's ow",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-11T09:54:06Z",
+              "wikidata": "Q104863992"
+            },
+            "id": "9b7f73df3da9",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Library Genesis",
+            "url": "https://en.wikipedia.org/wiki/Library_Genesis",
+            "source": "wikipedia",
+            "snippet": "Library Genesis (shortened to LibGen) is a shadow library project for file-sharing access to scholarly journal articles, academic and general-interest books, images, comics, audiobooks, and magazines. The site enables free access to works that are otherwise paywalled or not digit",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-26T17:42:00Z",
+              "wikidata": "Q22017206"
+            },
+            "id": "47ba323e00d3",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Internet Archive",
+            "url": "https://en.wikipedia.org/wiki/Internet_Archive",
+            "source": "wikipedia",
+            "snippet": "The Internet Archive is an American non-profit library founded in 1996 by Brewster Kahle that runs a digital library website, archive.org. It provides free access to collections of digitized media including websites, software applications, music, audiovisual, and print materials.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T13:10:01Z",
+              "wikidata": "Q461"
+            },
+            "id": "102c0b669ebc",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Anna's Taqueria",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Taqueria",
+            "source": "wikipedia",
+            "snippet": "Anna's Taqueria is a chain of quick-service Mexican-fusion restaurants in the Boston area owned by private equity firm Streetlight Ventures.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T12:56:07Z",
+              "wikidata": "Q4766769"
+            },
+            "id": "093176f48ba0",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Archive.today",
+            "url": "https://en.wikipedia.org/wiki/Archive.today",
+            "source": "wikipedia",
+            "snippet": "archive.today (also known as archive.is, among other domains) is a web archiving website that saves snapshots on demand. It has support for JavaScript-heavy sites such as Google Maps and X.com. archive.today records two snapshots: one replicates the original webpage including any",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-06T18:43:05Z",
+              "wikidata": "Q13515725"
+            },
+            "id": "0aa6d6cad6a4",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Anna's Swedish Thins",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Swedish_Thins",
+            "source": "wikipedia",
+            "snippet": "Anna's Swedish Thins or (in Swedish) Annas Pepparkakor is a brand of Swedish ginger thin. It is produced by the Swedish company AB Annas Pepparkakor in Tyresö outside Stockholm. The thins are marketed as being under Royal Warrant to the King of Sweden.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2025-11-30T22:31:01Z",
+              "wikidata": "Q4766768"
+            },
+            "id": "b7c930105244",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Vatican Apostolic Archive",
+            "url": "https://en.wikipedia.org/wiki/Vatican_Apostolic_Archive",
+            "source": "wikipedia",
+            "snippet": "The Vatican Apostolic Archive (Latin: Archivum Apostolicum Vaticanum; Italian: Archivio Apostolico Vaticano), formerly known as the Vatican Secret Archive (Latin: Archivum Secretum Vaticanum; Italian: Archivio Segreto Vaticano), is the central repository in the Vatican City of al",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T09:56:31Z",
+              "wikidata": "Q536580"
+            },
+            "id": "3c8a3b0498bc",
+            "domain": "en.wikipedia.org",
+            "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 1.1258580919999872,
-          "search": 0.36380627500000173,
-          "rank": 2.664176074000011,
+          "plan": 0.4420244639999851,
+          "search": 0.3732166209999832,
+          "rank": 2.751377570000045,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.153853630000015,
-          "total": 6.536018627000033
+          "retrieve": 3.5666583720000062,
+          "total": 6.506772850000004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 10,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -689,7 +826,7 @@
       "kind": "github",
       "topic": "tiann/iDroid",
       "context": "Open an app. You're in iOS.",
-      "stars": 13994,
+      "stars": 14148,
       "language": "C++",
       "created": "2026-12-09",
       "link": "https://github.com/tiann/iDroid",
@@ -697,20 +834,20 @@
       "focus": "all",
       "category": "gadgets",
       "category_by": "nvidia",
-      "signal": "★ 13,994 GitHub stars since 2026-12-09 · C++",
+      "signal": "★ 14,148 GitHub stars since 2026-12-09 · C++",
       "result": {
         "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "iDroid open source iOS app",
-          "iDroid iOS open source project features"
+          "iDroid open-source iOS app",
+          "iDroid iOS open-source project features"
         ],
-        "answer": "There is no open-source project called \"iDroid\" currently available for iOS that mirrors Android's open-source nature. The search results show that iOS apps can have available source code (result [2]), but they are typically dual-licensed for App Store distribution, and the GPL is incompatible with the App Store [2]. GrapheneOS [3] is an open-source mobile OS, but it is only for Google Pixel and future Motorola devices, not iOS. Ente Auth [8] is a cross-platform open-source authenticator app available on both Android and iOS.",
+        "answer": "There is no open-source project called \"iDroid\" currently available for iOS that mirrors F-Droid's functionality. The search results do not mention an iOS equivalent to F-Droid, which provides open-source, tracker-free apps with anti-feature warnings [1]. The closest reference is a Wikipedia list of free and open-source iOS applications [2], though it notes that much software is dual-licensed for non-free distribution via the App Store, and GPL v3 is incompatible with iOS distribution [2].\n\nKey points from the results:\n- F-Droid is an Android-focused alternative app store emphasizing open-source, tracker-free apps [1][2][7]\n- No comparable project exists for iOS in the provided sources\n- The Wikipedia list of free and open-source iOS apps [2] exists but lacks tracker/anti-feature analysis\n- GrapheneOS [3] is a privacy-focused Android OS, not an iOS solution\n- Ente Auth [7] is a cross-platform open-source 2FA app available on iOS via the App Store\n\nFor iOS users seeking open-source apps, the Wikipedia list [2] provides a starting point, but lacks the comprehensive F-Droid model of tracker detection and anti-feature warnings.",
         "followups": [
-          "How does iDroid compare to GrapheneOS?",
-          "Can iOS apps legally use GPL-licensed code?",
-          "What are the main features of Ente Auth?"
+          "Can iOS support F-Droid-style stores?",
+          "What are popular open-source iOS apps?",
+          "How to find tracker-free iOS apps?"
         ],
         "sources": [
           {
@@ -856,206 +993,22 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.46873085799995806,
-          "search": 0.42701959500004705,
-          "rank": 3.748420224999961,
+          "plan": 0.3345437039999979,
+          "search": 0.41192485699997405,
+          "rank": 9.487763642000004,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 4.644212258999971,
-          "total": 6.913976254999966
+          "retrieve": 10.234343329000012,
+          "total": 13.477431251999974
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
-        "citation_coverage": 0.75,
+        "sentences": 10,
+        "citation_coverage": 0.7,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "wikipedia",
-      "topic": "Anna's Archive",
-      "views": 55225,
-      "context": "Shadow library search engine",
-      "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
-      "question": "Who or what is Anna's Archive, and what are the key facts to know?",
-      "focus": "wiki",
-      "category": "bigtech",
-      "category_by": "nvidia",
-      "signal": "👁 55,225 Wikipedia views yesterday",
-      "result": {
-        "question": "Who or what is Anna's Archive, and what are the key facts to know?",
-        "focus": "wiki",
-        "lang": "en",
-        "queries": [
-          "Anna's Archive overview",
-          "Anna's Archive legal status",
-          "Anna's Archive alternatives"
-        ],
-        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1].\n\nKey facts:\n- It aggregates content from major shadow library projects [1][3][2].\n- It claims a larger collection than Z-Library, with its slogan stating \"63,632,048 books\" and \"95,689,475 [scientific] papers\" [2].\n- It operates as a search engine rather than a direct hosting site [1].\n- The platform has encountered legal challenges related to copyright [1].\n\nThe service functions as a meta-search tool that directs users to third-party sources hosting the actual content, indexing records from established shadow library projects that provide free access to paywalled academic and general-interest materials [2][3].",
-        "followups": [
-          "Is Anna's Archive legal or illegal?",
-          "How does it differ from Z-Library or Sci-Hub?",
-          "Can I access books without an account?"
-        ],
-        "sources": [
-          {
-            "title": "Anna's Archive",
-            "url": "https://en.wikipedia.org/wiki/Anna%27s_Archive",
-            "source": "wikipedia",
-            "snippet": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources. The site has faced legal action and blocking measures over alleged copyright ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-14T23:16:54Z",
-              "wikidata": "Q115288326"
-            },
-            "id": "5b4cf16199ec",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "Z-Library",
-            "url": "https://en.wikipedia.org/wiki/Z-Library",
-            "source": "wikipedia",
-            "snippet": "Z-Library (abbreviated as z-lib, formerly BookFinder) is a shadow library project for file-sharing access to scholarly journal articles, academic texts and general-interest books. It began as a mirror of Library Genesis but has expanded dramatically. According to the website's ow",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-11T09:54:06Z",
-              "wikidata": "Q104863992"
-            },
-            "id": "9b7f73df3da9",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "Library Genesis",
-            "url": "https://en.wikipedia.org/wiki/Library_Genesis",
-            "source": "wikipedia",
-            "snippet": "Library Genesis (shortened to LibGen) is a shadow library project for file-sharing access to scholarly journal articles, academic and general-interest books, images, comics, audiobooks, and magazines. The site enables free access to works that are otherwise paywalled or not digit",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-26T17:42:00Z",
-              "wikidata": "Q22017206"
-            },
-            "id": "47ba323e00d3",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "Internet Archive",
-            "url": "https://en.wikipedia.org/wiki/Internet_Archive",
-            "source": "wikipedia",
-            "snippet": "The Internet Archive is an American non-profit library founded in 1996 by Brewster Kahle that runs a digital library website, archive.org. It provides free access to collections of digitized media including websites, software applications, music, audiovisual, and print materials.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T13:10:01Z",
-              "wikidata": "Q461"
-            },
-            "id": "102c0b669ebc",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "Anna's Taqueria",
-            "url": "https://en.wikipedia.org/wiki/Anna%27s_Taqueria",
-            "source": "wikipedia",
-            "snippet": "Anna's Taqueria is a chain of quick-service Mexican-fusion restaurants in the Boston area owned by private equity firm Streetlight Ventures.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T12:56:07Z",
-              "wikidata": "Q4766769"
-            },
-            "id": "093176f48ba0",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Archive.today",
-            "url": "https://en.wikipedia.org/wiki/Archive.today",
-            "source": "wikipedia",
-            "snippet": "archive.today (also known as archive.is, among other domains) is a web archiving website that saves snapshots on demand. It has support for JavaScript-heavy sites such as Google Maps and X.com. archive.today records two snapshots: one replicates the original webpage including any",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-06T18:43:05Z",
-              "wikidata": "Q13515725"
-            },
-            "id": "0aa6d6cad6a4",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Anna's Swedish Thins",
-            "url": "https://en.wikipedia.org/wiki/Anna%27s_Swedish_Thins",
-            "source": "wikipedia",
-            "snippet": "Anna's Swedish Thins or (in Swedish) Annas Pepparkakor is a brand of Swedish ginger thin. It is produced by the Swedish company AB Annas Pepparkakor in Tyresö outside Stockholm. The thins are marketed as being under Royal Warrant to the King of Sweden.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2025-11-30T22:31:01Z",
-              "wikidata": "Q4766768"
-            },
-            "id": "b7c930105244",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Vatican Apostolic Archive",
-            "url": "https://en.wikipedia.org/wiki/Vatican_Apostolic_Archive",
-            "source": "wikipedia",
-            "snippet": "The Vatican Apostolic Archive (Latin: Archivum Apostolicum Vaticanum; Italian: Archivio Apostolico Vaticano), formerly known as the Vatican Secret Archive (Latin: Archivum Secretum Vaticanum; Italian: Archivio Segreto Vaticano), is the central repository in the Vatican City of al",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-13T09:56:31Z",
-              "wikidata": "Q536580"
-            },
-            "id": "3c8a3b0498bc",
-            "domain": "en.wikipedia.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.4201563629999896,
-          "search": 0.3632553710000366,
-          "rank": 2.805124323999962,
-          "dense": 1.0,
-          "rerank": 1.0,
-          "retrieve": 3.588569586999995,
-          "total": 5.965805515
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 8,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 0.5714285714285714
       }
     },
     {
@@ -1066,7 +1019,7 @@
       "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
       "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
       "focus": "wiki",
-      "category": "bigtech",
+      "category": "gadgets",
       "category_by": "nvidia",
       "signal": "👁 50,742 Wikipedia views yesterday",
       "result": {
@@ -1078,11 +1031,11 @@
           "GTA VI gameplay features",
           "GTA VI trailer information"
         ],
-        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games [1]. It is the eighth main entry in the series, following 2013's Grand Theft Auto V [6], and features a fictional Florida setting called Leonida [1]. The story follows protagonists Jason Duval and Lucia Caminos, a criminal couple inspired by Bonnie and Clyde, as they navigate a state-wide conspiracy [1][3]. Lucia is notable as the first non-optional playable female protagonist in the series [8]. The game's soundtrack, \"The Album,\" was released November 20, 2026, and topped the Billboard 200 [4], while the original score by the duo Justice came out December 11, 2026 [2]. A major trailer, \"An Extended Look,\" premiered on Netflix August 27, 2026, crashing the platform due to demand [3].",
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. It is set in the fictional US state of Leonida, based on Florida, and features the protagonists Jason Duval and Lucia Caminos as they lead a life of crime [1]. The game's open world allows players to roam Leonida and its Vice City or follow the main storyline [1]. The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience different areas of Leonida [1]. Preliminary work began in 2014 after the release of Grand Theft Auto V, with principal production commencing following the 2018 launch of Red Dead Redemption 2 [1]. After doubling their global development teams, Rockstar extensively researched Miami and its surrounding areas for the game's world [1]. The soundtrack album, Grand Theft Auto VI: The Album, was released on November 20, 2026, through Atlantic Records and features 34 original tracks from artists including Cardi B, Dua Lipa, Justice, Lana Del Rey, Morgan Wallen, and Travis Scott [3]. A live music festival featuring some of the album's artists was held on November 21 [3]. The score, Grand Theft Auto VI: Original Score, was composed by the French electronic duo Justice and released on December 11, 2026 [2]. Lucia Caminos is the first non-optional playable female protagonist in the series, portrayed by Manni L. Perez, who won Best Performance at The Game Awards 2026 [7]. She is designed to mirror the depth of Niko Bellic from Grand Theft Auto IV and Arthur Morgan from Red Dead Redemption 2 [7]. Niko Bellic is a fictional character and the protagonist of Grand Theft Auto IV (2008), who makes non-playable appearances in Grand Theft Auto VI [8].",
         "followups": [
-          "What is the release date and price for GTA VI?",
-          "Will GTA VI have multiplayer and co-op features?",
-          "What new gameplay mechanics does GTA VI introduce?"
+          "What is the release date for GTA VI?",
+          "How does the gameplay differ from GTA V?",
+          "What new features does the Leonida map offer?"
         ],
         "sources": [
           {
@@ -1095,7 +1048,7 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-15T22:43:55Z",
+              "edited": "2026-12-16T04:44:04Z",
               "wikidata": "Q23648408"
             },
             "id": "e02dca2e6f61",
@@ -1112,29 +1065,12 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-15T22:57:24Z",
+              "edited": "2026-12-16T02:22:09Z",
               "wikidata": "Q141919840"
             },
             "id": "2f9658afacde",
             "domain": "en.wikipedia.org",
             "n": 2
-          },
-          {
-            "title": "Grand Theft Auto VI: An Extended Look",
-            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
-            "source": "wikipedia",
-            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. The trailer ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-12T07:00:19Z",
-              "wikidata": "Q141163179"
-            },
-            "id": "a3ad5051691a",
-            "domain": "en.wikipedia.org",
-            "n": 3
           },
           {
             "title": "Grand Theft Auto VI: The Album",
@@ -1151,7 +1087,7 @@
             },
             "id": "dd56cba87008",
             "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 3
           },
           {
             "title": "Grand Theft Auto",
@@ -1168,7 +1104,7 @@
             },
             "id": "d56b41b53500",
             "domain": "en.wikipedia.org",
-            "n": 5
+            "n": 4
           },
           {
             "title": "Grand Theft Auto V",
@@ -1185,7 +1121,7 @@
             },
             "id": "e1cf99e333f0",
             "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 5
           },
           {
             "title": "Grand Theft Auto IV",
@@ -1202,7 +1138,7 @@
             },
             "id": "05d778a76757",
             "domain": "en.wikipedia.org",
-            "n": 7
+            "n": 6
           },
           {
             "title": "Lucia Caminos",
@@ -1219,25 +1155,42 @@
             },
             "id": "c18959d481d1",
             "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Niko Bellic",
+            "url": "https://en.wikipedia.org/wiki/Niko_Bellic",
+            "source": "wikipedia",
+            "snippet": "Niko Bellic (NEE-koh BEL-ək; Serbian: Нико Белић) is a fictional character and the playable protagonist of Rockstar North's video game Grand Theft Auto IV (2008), the sixth main entry in Rockstar Games' Grand Theft Auto series. He also makes non-playable appearances in the game's",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T22:00:08Z",
+              "wikidata": "Q1774685"
+            },
+            "id": "9a1d6c8ac9f4",
+            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.27882623699997566,
-          "search": 0.4014307020000274,
-          "rank": 4.5592404299999885,
+          "plan": 0.2854246309999553,
+          "search": 0.33477088500001173,
+          "rank": 3.329053062000014,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 5.239539351000019,
-          "total": 7.910887206999973
+          "retrieve": 3.949310307000019,
+          "total": 7.9674184329999775
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
-        "citation_coverage": 1.0,
+        "sentences": 13,
+        "citation_coverage": 0.9230769230769231,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1245,48 +1198,31 @@
     {
       "kind": "hackernews",
       "topic": "OpenPilot 1.0",
-      "points": 555,
-      "comments": 207,
+      "points": 698,
+      "comments": 270,
       "link": "https://blog.comma.ai/openpilot1.0/",
       "discussion": "https://news.ycombinator.com/item?id=50909348",
       "question": "OpenPilot 1.0 — what is this about and why does it matter?",
       "focus": "all",
       "category": "opensource",
       "category_by": "nvidia",
-      "signal": "▲ 555 points on Hacker News · 207 comments",
+      "signal": "▲ 698 points on Hacker News · 270 comments",
       "result": {
         "question": "OpenPilot 1.0 — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "OpenPilot 1.0 features",
-          "OpenPilot self-driving car software",
-          "OpenPilot significance automotive industry"
+          "OpenPilot 1.0 release features",
+          "OpenPilot autonomous driving platform significance",
+          "comma.ai OpenPilot 1.0 impact automotive industry"
         ],
-        "answer": "OpenPilot 1.0 refers to the open-source, semi-automated driving software developed by comma.ai that enables Level 2 autonomous driving features like automated lane centering and adaptive cruise control [3]. It matters because it democratizes advanced driver-assistance systems through a $999 aftermarket device with a single camera, supporting over 325 car models and 30,000 users as of 2026 [1]. Its end-to-end \"Supercombo\" architecture allows real-time trajectory prediction from monocular input, though its training data and process remain proprietary [2][6].\n\nKey aspects of OpenPilot 1.0 include: [2]\n\n- **Architecture**: End-to-end system design (Supercombo model) versus conventional modular frameworks, enabling sensor fusion from a single camera [2][6]\n- **Safety considerations**: Deep neural networks are susceptible to safety property violations and adversarial attacks, requiring formal verification methods [3][6]\n- **Security risks**: Part of the broader autonomous vehicle software supply chain with documented cybersecurity vulnerabilities [7]\n- **Research value**: Serves as a testbed for property falsification, bug detection, and adversarial example analysis [3][4][6]\n\nThe system's significance lies in its practical demonstration that affordable hardware can achieve L2 functionalities comparable to expensive production solutions, while simultaneously providing an open platform for safety and security research [1][2][7].",
+        "answer": "OpenPilot 1.0 refers to Comma.ai's open-source autonomous driving software, released alongside their $999 aftermarket device equipped with a single camera and board [1]. It matters because it demonstrates that a low-cost, single-device approach can achieve Level 2 autonomous driving functionalities through an end-to-end system design (Supercombo model) rather than conventional modular frameworks [1]. The system predicts the vehicle's future trajectory and road semantics from monocular input in real-time, though its training process and data are not publicly available [1]. OpenPilot has become a significant platform in open-source autonomous driving research, evaluated alongside other systems for its capabilities and limitations [2][8]. It is also used as a benchmark for comparison in localization and route generation studies [4]. Note: OpenPilot is distinct from Tesla Autopilot, which is a separate commercial ADAS developed by Tesla, Inc. [7].",
         "followups": [
-          "How does OpenPilot 1.0's single-camera architecture compare to Tesla's vision-only approach?",
-          "What specific safety certifications or limitations does the $999 device have for public road use?",
-          "Can users modify or customize the proprietary training data and model behavior?"
+          "What are the main limitations of the Supercombo model architecture?",
+          "How does OpenPilot's performance compare to commercial Level 2 systems?",
+          "What hardware requirements are needed to run OpenPilot on personal vehicles?"
         ],
         "sources": [
-          {
-            "title": "Openpilot",
-            "url": "https://en.wikipedia.org/wiki/Openpilot",
-            "source": "wikipedia",
-            "snippet": "Openpilot is an open-source, semi-automated driving software by comma.ai. When paired with aftermarket retrofit comma.ai hardware, it replaces advanced driver-assistance systems in vehicles. As of 2026, openpilot supports over 325 car models and has over 30,000 users, accumulatin",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-28T23:08:04Z",
-              "wikidata": "Q65074824"
-            },
-            "id": "d26d0d36661e",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
           {
             "title": "Level 2 Autonomous Driving on a Single Device: Diving into the Devils of Openpilot",
             "url": "https://doi.org/10.48550/arxiv.2206.08176",
@@ -1308,102 +1244,42 @@
             },
             "id": "c761dc5729ce",
             "domain": "doi.org",
-            "n": 2
+            "n": 1
           },
           {
-            "title": "Finding Property Violations through Network Falsification: Challenges, Adaptations and Lessons Learned from OpenPilot",
-            "url": "https://doi.org/10.1145/3551349.3559500",
+            "title": "A Survey of Open-Source Autonomous Driving Systems and Their Impact on Research",
+            "url": "https://doi.org/10.3390/info16040317",
             "source": "openalex",
-            "snippet": "Openpilot is an open source system to assist drivers by providing features like automated lane centering and adaptive cruise control. Like most systems for autonomous vehicles, Openpilot relies on a sophisticated deep neural network (DNN) to provide its functionality, one that is",
-            "published": "2022",
+            "snippet": "Open-source autonomous driving systems (ADS) have become a cornerstone of autonomous vehicle development. By providing access to cutting-edge technology, fostering global collaboration, and accelerating innovation, these platforms are transforming the automated vehicle landscape.",
+            "published": "2025",
             "authors": [
-              "Meriel von Stein",
-              "Sebastian G. Elbaum"
-            ],
-            "extra": {
-              "cited_by": 5,
-              "venue": "IEEE/ACM International Conference on Automated Software Engineering (ASE)",
-              "license": "CC0 metadata"
-            },
-            "id": "76c6a1874a28",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Dataset of bugs in Openpilot",
-            "url": "https://doi.org/10.5281/zenodo.23857190",
-            "source": "openalex",
-            "snippet": "Dataset of bugs in Openpilot",
-            "published": "2026",
-            "authors": [
-              "Zhang"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "935c03cf47f5",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Reliability and Security Analysis of Artificial Intelligence-Based Self-Driving Technologies in Saudi Arabia: A Case Study of Openpilot",
-            "url": "https://doi.org/10.1155/2022/2085225",
-            "source": "openalex",
-            "snippet": "Saudi Arabia has an ambitious vision that embraces artificial intelligence (AI) technologies at a mass scale in new cities such as Neom. Self-driving has recently become one of the most important AI applications due to the advancement of sensors and AI algorithms. Given that safe",
-            "published": "2022",
-            "authors": [
-              "Faisal S. Alsubaei"
+              "Nourdine Aliane"
             ],
             "extra": {
               "cited_by": 13,
-              "venue": "Journal of Advanced Transportation",
+              "venue": "Information",
               "license": "CC0 metadata"
             },
-            "id": "34a2779aeca8",
+            "id": "9819c7cc668d",
             "domain": "doi.org",
-            "n": 5
+            "n": 2
           },
           {
-            "title": "Investigación y evaluación de Openpilot mediante ejemplos contradictorios",
-            "url": "http://hdl.handle.net/10810/79150",
-            "source": "openalex",
-            "snippet": "[EN] Deep Learning (DL) models have revolutionized modern algorithms, enabling them to learn patterns among large datasets and produce results over new unseen data. End-to-end Autonomous Driving (AD) systems are very convenient since they make real-time driving decisions through ",
-            "published": "2024",
-            "authors": [
-              "Unai Elorriaga Aramburu"
-            ],
+            "title": "Performance Co-Pilot",
+            "url": "https://en.wikipedia.org/wiki/Performance_Co-Pilot",
+            "source": "wikipedia",
+            "snippet": "Performance Co-Pilot (also known as PCP) is an open source software infrastructure for monitoring, visualizing, recording, responding to, and controlling the status, activity, and performance of networks, computers, applications, and servers.",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 0,
-              "venue": "Communities in ADDI (University of the Basque Country)",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-28T20:16:39Z",
+              "wikidata": "Q7168202"
             },
-            "id": "92167594a2ea",
-            "domain": "hdl.handle.net",
-            "n": 6
-          },
-          {
-            "title": "Security Vulnerabilities in Software Supply Chain for Autonomous Vehicles",
-            "url": "https://doi.org/10.1142/9789819831548_0003",
-            "source": "openalex",
-            "snippet": "The interest in autonomous vehicles (AVs) for critical missions, including transportation, rescue, surveillance, reconnaissance, and mapping, is growing rapidly due to their significant safety and mobility benefits. AVs consist of complex software systems that leverage artificial",
-            "published": "2026",
-            "authors": [
-              "Md. Wasiul Haque",
-              "Md Erfan",
-              "Sagar Dasgupta",
-              "Md Rayhanur Rahman",
-              "Mizanur Rahman"
-            ],
-            "extra": {
-              "cited_by": 9,
-              "venue": "WORLD SCIENTIFIC eBooks",
-              "license": "CC0 metadata"
-            },
-            "id": "aa985ad5eb03",
-            "domain": "doi.org",
-            "n": 7
+            "id": "d73c761771d5",
+            "domain": "en.wikipedia.org",
+            "n": 3
           },
           {
             "title": "Effective and Low-cost Lane-based Map Localization for Vehicle-Centric Route Generation",
@@ -1426,230 +1302,511 @@
             },
             "id": "21b175def94c",
             "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.3204918299999804,
-          "search": 7.368880977000003,
-          "rank": 1.0138635829999885,
-          "dense": 1.0,
-          "rerank": 0.0,
-          "retrieve": 8.703334403999975,
-          "total": 12.009106649999978
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 9,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 0.7777777777777778
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Principles of Loop Engineering",
-      "points": 517,
-      "comments": 333,
-      "link": "https://jonathannen.com/principles-of-loop-engineering/",
-      "discussion": "https://news.ycombinator.com/item?id=50903585",
-      "question": "Principles of Loop Engineering — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "software",
-      "category_by": "nvidia",
-      "signal": "▲ 517 points on Hacker News · 333 comments",
-      "result": {
-        "question": "Principles of Loop Engineering — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "loop engineering principles",
-          "importance of loop engineering"
-        ],
-        "answer": "Principles of Loop Engineering is a 2026 Hacker News article that introduces loop engineering as a new discipline in AI-assisted development. It argues that loop engineering does not retire prompt engineering but rather complements it as a distinct tool for designing reusable loop specifications [3]. The article describes a taxonomy of loop specifications organized around trigger, goal type, a five-level verification ladder, architecture, and named terminal states [1]. A key finding from the authors' analysis of 50 real-world loops (the Loop Library) is that 70% of loops verify in the autonomous zone of the verification ladder and 74% name their terminal states, while automated triggering and durable memory remain underdeveloped [1][2]. The discipline aims to move beyond step-by-step prompting by providing engineers with design principles and anti-patterns grounded in self-correction, reward hacking, and model-as-judge fragility literature [1]. It matters because it offers a structured way to engineer \"loops\" that prompt coding agents to work autonomously, reducing hand-holding and comprehension debt [1][2][6].",
-        "followups": [
-          "How does loop engineering differ from traditional prompt engineering?",
-          "What are the five-level verification ladder criteria?",
-          "Can loop specifications be reused across different AI models?"
-        ],
-        "sources": [
-          {
-            "title": "Stop Hand-Holding Your Coding Agent: Engineering the Loops that Replace Step-by-Step Prompting",
-            "url": "https://doi.org/10.48550/arxiv.2607.00038",
-            "source": "openalex",
-            "snippet": "In mid-2026 a slogan reorganized how practitioners talk about coding agents: stop prompting your agent, start designing the loop that prompts it. We take this claim seriously and give it a careful treatment. We call the object of the new practice the loop specification: a bounded",
-            "published": "2026",
-            "authors": [
-              "Sandeco Macedo"
-            ],
-            "extra": {
-              "cited_by": 12,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "6de6d202e38f",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "Stop Hand-Holding Your Coding Agent: Engineering the Loops that Replace Step-by-Step Prompting",
-            "url": "https://arxiv.org/abs/2607.00038v1",
-            "source": "arxiv",
-            "snippet": "In mid-2026 a slogan reorganized how practitioners talk about coding agents: stop prompting your agent, start designing the loop that prompts it. We take this claim seriously and give it a careful treatment. We call the object of the new practice the loop specification: a bounded",
-            "published": "2026-06-28",
-            "authors": [
-              "Sandeco Macedo"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "32562f405cce",
-            "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "Principles of Loop Engineering",
-            "url": "https://jonathannen.com/principles-of-loop-engineering/",
-            "source": "hackernews",
-            "snippet": "Principles of Loop Engineering",
-            "published": "2026-12-15",
-            "authors": [
-              "goatley"
-            ],
-            "extra": {
-              "points": 517,
-              "comments": 334,
-              "discussion": "https://news.ycombinator.com/item?id=50903585"
-            },
-            "id": "7049e2b368d2",
-            "domain": "jonathannen.com",
-            "n": 3
-          },
-          {
-            "title": "The engineering principles of combining a transcriptional incoherent feedforward loop with negative feedback",
-            "url": "https://doi.org/10.1186/s13036-019-0190-3",
-            "source": "openalex",
-            "snippet": "BACKGROUND: Regulation of gene expression is of paramount importance in all living systems. In the past two decades, it has been discovered that certain motifs, such as the feedforward motif, are overrepresented in gene regulatory circuits. Feedforward loops are also ubiquitous i",
-            "published": "2019",
-            "authors": [
-              "Gregory T. Reeves"
-            ],
-            "extra": {
-              "cited_by": 38,
-              "venue": "Journal of Biological Engineering",
-              "license": "CC0 metadata"
-            },
-            "id": "0a89fc196780",
-            "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "Loop engineering reveals the importance of active-site-decorating loops and gating residue in substrate affinity modulation of arginine deiminase (an anti-tumor enzyme)",
-            "url": "https://doi.org/10.1016/j.bbrc.2018.03.134",
+            "title": "Design, Implementation, and Empirical Validation of a Framework for Remote Car Driving Using a Commercial Mobile Network",
+            "url": "https://doi.org/10.3390/s23031671",
             "source": "openalex",
-            "snippet": "Loop engineering reveals the importance of active-site-decorating loops and gating residue in substrate affinity modulation of arginine deiminase (an anti-tumor enzyme)",
-            "published": "2018",
+            "snippet": "Despite the fact that autonomous driving systems are progressing in terms of their automation levels, the achievement of fully self-driving cars is still far from realization. Currently, most new cars accord with the Society of Automotive Engineers (SAE) Level 2 of automation, wh",
+            "published": "2023",
             "authors": [
-              "Feng Cheng",
-              "Jianhua Yang",
-              "Marco Bocola",
-              "Ulrich Schwaneberg",
-              "Leilei Zhu"
+              "Javier Sáez-Pérez",
+              "Qi Wang",
+              "José M. Alcaraz Calero",
+              "José García‐Rodríguez"
             ],
             "extra": {
-              "cited_by": 28,
-              "venue": "Biochemical and Biophysical Research Communications",
+              "cited_by": 30,
+              "venue": "Sensors",
               "license": "CC0 metadata"
             },
-            "id": "72d049908b11",
+            "id": "a04ef8f08be9",
             "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "Where this hype is going?",
-            "url": "https://news.ycombinator.com/item?id=49460945",
-            "source": "hackernews",
-            "snippet": "Does adding \"engineering\" before any random word in a domain create a new job, or make that particular part of a system, or the person who does that, more important? We see the trend as it started: Prompt engineering. Context engineering. Loop engineering. Graph engineering. Harn",
-            "published": "2026-08-27",
+            "title": "RoboCar: A Rapidly Deployable Open Source Platform for Autonomous Driving Research",
+            "url": "https://doi.org/10.1109/mits.2025.3546755",
+            "source": "openalex",
+            "snippet": "This article introduces RoboCar, an open source research platform for autonomous driving developed at the University of Luxembourg. RoboCar provides a modular cost-effective framework for the development of experimental autonomous driving systems (ADSs), utilizing the 2018 c Soul",
+            "published": "2025",
             "authors": [
-              "arman-w-jalili"
+              "Mehdi Testouri",
+              "Gamal Elghazaly",
+              "Raphaël Frank"
             ],
             "extra": {
-              "points": 2,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=49460945"
+              "cited_by": 22,
+              "venue": "IEEE Intelligent Transportation Systems Magazine",
+              "license": "CC0 metadata"
             },
-            "id": "4186ff4935a2",
-            "domain": "news.ycombinator.com",
+            "id": "dec2c9c53602",
+            "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "Molecular Engineering of Conotoxins: The Importance of Loop Size to α-Conotoxin Structure and Function",
-            "url": "https://doi.org/10.1021/jm800278k",
-            "source": "openalex",
-            "snippet": "Alpha-conotoxins are competitive antagonists of nicotinic acetylcholine receptors (nAChRs). The majority of currently characterized alpha-conotoxins have a 4/7 loop size, and the major features of neuronal alpha-conotoxins include a globular disulfide connectivity and a helical s",
-            "published": "2008",
-            "authors": [
-              "Aihua H. Jin",
-              "Norelle L. Daly",
-              "Simon T. Nevin",
-              "Ching-I Anderson Wang",
-              "Sébastien Dutertre",
-              "Richard James Lewis"
-            ],
+            "title": "Tesla Autopilot",
+            "url": "https://en.wikipedia.org/wiki/Tesla_Autopilot",
+            "source": "wikipedia",
+            "snippet": "Tesla Autopilot/Full Self-Driving is an advanced driver-assistance system (ADAS) developed by Tesla, Inc. that provides partial vehicle automation, corresponding to Level 2 automation as defined by SAE International. All Tesla vehicles produced from April 2019 to January 2026 inc",
+            "published": null,
+            "authors": [],
             "extra": {
-              "cited_by": 33,
-              "venue": "Journal of Medicinal Chemistry",
-              "license": "CC0 metadata"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T23:38:34Z",
+              "wikidata": "Q27150149"
             },
-            "id": "84aaf521197e",
-            "domain": "doi.org",
+            "id": "523536f23fac",
+            "domain": "en.wikipedia.org",
             "n": 7
           },
           {
-            "title": "Engineering the synthetic potential of β-lactam synthetase and the importance of catalytic loop dynamics",
-            "url": "https://doi.org/10.1039/c2md00305h",
+            "title": "Security Vulnerabilities in Software Supply Chain for Autonomous Vehicles",
+            "url": "https://doi.org/10.1142/9789819831548_0003",
             "source": "openalex",
-            "snippet": "The 2-azetidinone ring of the Class A and D β-lactamase inhibitor clavulanic acid (1) is synthesized by the ATP-utilizing enzyme β-lactam synthetase (βLS). A hydroxyethyl group attached to C-6 of 1 in the (S) configuration markedly enhances the efficacy of this compound against C",
-            "published": "2012",
+            "snippet": "The interest in autonomous vehicles (AVs) for critical missions, including transportation, rescue, surveillance, reconnaissance, and mapping, is growing rapidly due to their significant safety and mobility benefits. AVs consist of complex software systems that leverage artificial",
+            "published": "2026",
             "authors": [
-              "Jason W. Labonte",
-              "Fumitaka Kudo",
-              "Michael F. Freeman",
-              "Mary L. Raber",
-              "Craig A. Townsend"
+              "Md. Wasiul Haque",
+              "Md Erfan",
+              "Sagar Dasgupta",
+              "Md Rayhanur Rahman",
+              "Mizanur Rahman"
             ],
             "extra": {
-              "cited_by": 7,
-              "venue": "MedChemComm",
+              "cited_by": 9,
+              "venue": "WORLD SCIENTIFIC eBooks",
               "license": "CC0 metadata"
             },
-            "id": "1dc6fb6deb60",
+            "id": "aa985ad5eb03",
             "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.24405491900000698,
-          "search": 3.0929717189999906,
-          "rank": 5.56579885900004,
+          "plan": 0.37698846300003197,
+          "search": 0.4338687160000063,
+          "rank": 10.69840420099996,
           "dense": 1.0,
           "rerank": 1.0,
-          "retrieve": 8.902934388000006,
-          "total": 11.179515585000047
+          "retrieve": 11.509377888000017,
+          "total": 14.36201695799997
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 6,
-        "citation_coverage": 0.8333333333333334,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.8
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "We call upon Congress to protect open source and open-weight A.I.",
+      "points": 531,
+      "comments": 222,
+      "link": "https://openintelligence.foundation/protect-open-models/",
+      "discussion": "https://news.ycombinator.com/item?id=50913048",
+      "question": "We call upon Congress to protect open source and open-weight A.I. — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "▲ 531 points on Hacker News · 222 comments",
+      "result": {
+        "question": "We call upon Congress to protect open source and open-weight A.I. — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "open source AI regulation Congress",
+          "open weight AI legislation impact",
+          "why open source AI matters policy"
+        ],
+        "answer": "This question refers to a Congressional call to protect open source and open-weight AI systems, which matters because the definition and regulation of \"open\" AI is currently ambiguous and politically charged. The EU AI Act and various research papers highlight that many models labeled as \"open source\" are actually only \"open weights,\" lacking transparency in training data and code [1]. This distinction impacts compliance, liability, economic incentives, and geopolitical competition between the US and China.\n\nKey points from the search results:\n\n- **Definition ambiguity**: \"Open-source AI\" includes full transparency (code, data, parameters), while \"open weights\" only releases learned parameters [2]. Many models marketed as open source are actually open weights at best [3][5].\n- **Regulatory implications**: The EU AI Act regulates open source systems differently, creating urgency for practical openness assessment [5]. Some models evade scrutiny by withholding training and fine-tuning data [5].\n- **Geopolitics**: Open weights AI is characterized as an \"AI arms race or AI Cold War\" between the US and China [2]. Chinese companies release models under permissive licenses, while US companies including OpenAI have different approaches [2][3].\n- **Economic and regulatory impact**: Regulation affects model release decisions and fine-tuning efforts [8]. Baseline model performance determines when regulatory penalties versus open-source thresholds will alter developer strategies [8].\n- **Compliance differences**: Open systems can be more compliant with AI regulation than closed counterparts, enabling external scrutiny and safety research [1].\n\nThe Congressional action likely responds to concerns that overbroad or poorly defined regulations could stifle open AI development while failing to address genuine risks. The debate centers on balancing transparency, accountability, and innovation in AI development [3].\n\n[1][3][5][8]",
+        "followups": [
+          "What specific regulations are being proposed for open-weight AI?",
+          "How does open weights differ from true open source in practice?",
+          "What are the economic impacts of open-weight AI policies?"
+        ],
+        "sources": [
+          {
+            "title": "The Testimony Before the US Congress of Clem Delangue, CEO of Hugging Face",
+            "url": "https://news.ycombinator.com/item?id=36499238",
+            "source": "hackernews",
+            "snippet": "AI innovation especially for popular AI systems today such as ChatGPT has been heavily influenced by open research, from the foundational work on the transformers architecture to open releases of some of the most popular language models today. Making AI more open and accessible, ",
+            "published": "2023-06-27",
+            "authors": [
+              "AnhTho_FR"
+            ],
+            "extra": {
+              "points": 8,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=36499238"
+            },
+            "id": "32d57fa0d92e",
+            "domain": "news.ycombinator.com",
+            "n": 1
+          },
+          {
+            "title": "Open weights",
+            "url": "https://en.wikipedia.org/wiki/Open_weights",
+            "source": "wikipedia",
+            "snippet": "Open weights are the publicly released learned parameters of a trained artificial intelligence model, principally its weights and biases. In an artificial neural network, weights are numerical values that determine how strongly inputs contribute to the network's calculations. Pub",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-02T22:20:59Z",
+              "wikidata": "Q140928105"
+            },
+            "id": "c3c1625655d7",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Open-source artificial intelligence",
+            "url": "https://en.wikipedia.org/wiki/Open-source_artificial_intelligence",
+            "source": "wikipedia",
+            "snippet": "Open-source artificial intelligence, as defined by the Open Source Initiative, is an AI system that is freely available to use, study, modify, and share. This includes datasets used to train the model, its code, and its model parameters, promoting a collaborative and transparent ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T13:27:19Z",
+              "wikidata": "Q120785614"
+            },
+            "id": "e0917adf7a78",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Why ‘open’ AI systems are actually closed, and why this matters",
+            "url": "https://doi.org/10.1038/s41586-024-08141-1",
+            "source": "openalex",
+            "snippet": "Why ‘open’ AI systems are actually closed, and why this matters",
+            "published": "2024",
+            "authors": [
+              "David Gray Widder",
+              "Meredith Whittaker",
+              "Sarah Myers West"
+            ],
+            "extra": {
+              "cited_by": 202,
+              "venue": "Nature",
+              "license": "CC0 metadata"
+            },
+            "id": "48cff51df95a",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Rethinking open source generative AI: open washing and the EU AI Act",
+            "url": "https://doi.org/10.1145/3630106.3659005",
+            "source": "openalex",
+            "snippet": "The past year has seen a steep rise in generative AI systems that claim to be open. But how open are they really? The question of what counts as open source in generative AI is poised to take on particular importance in light of the upcoming EU AI Act that regulates open source s",
+            "published": "2024",
+            "authors": [
+              "Andreas Liesenfeld",
+              "Mark Dingemanse"
+            ],
+            "extra": {
+              "cited_by": 200,
+              "venue": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
+              "license": "CC0 metadata"
+            },
+            "id": "ebebc72b17e7",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Open Source AI, Open Liability AI",
+            "url": "https://doi.org/10.2139/ssrn.6339098",
+            "source": "openalex",
+            "snippet": "Open Source AI, Open Liability AI",
+            "published": "2026",
+            "authors": [
+              "Bryan H. Choi"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "SSRN Electronic Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "c57ab216ad93",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Risks and Opportunities of Open-Source Generative AI",
+            "url": "https://doi.org/10.48550/arxiv.2405.08597",
+            "source": "openalex",
+            "snippet": "Applications of Generative AI (Gen AI) are expected to revolutionize a number of different areas, ranging from science & medicine to education. The potential for these seismic changes has triggered a lively debate about the potential risks of the technology, and resulted in calls",
+            "published": "2024",
+            "authors": [
+              "Francisco Eiras",
+              "Aleksandar Petrov",
+              "Bertie Vidgen",
+              "Christian Schroeder",
+              "Fabio Pizzati",
+              "Katherine Elkins"
+            ],
+            "extra": {
+              "cited_by": 80,
+              "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+              "license": "CC0 metadata"
+            },
+            "id": "0e9f83dc647c",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Modeling the Economic Impacts of AI Openness Regulation",
+            "url": "https://doi.org/10.52202/085713-1246",
+            "source": "openalex",
+            "snippet": "Regulatory frameworks, such as the EU AI Act, encourage openness of general-purpose AI models by offering legal exemptions for \"open-source\" models. Despite this legislative attention on openness, the definition of open-source foundation models remains ambiguous. This paper model",
+            "published": "2025",
+            "authors": [
+              "Tori Qiu",
+              "Benjamin Laufer",
+              "Jon Michael Kleinberg",
+              "Hoda Heidari"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "84548051e058",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.41066905299999235,
+          "search": 0.7283284459999777,
+          "rank": 5.168463368999994,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 6.30758597800002,
+          "total": 9.841587871999991
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 15,
+        "citation_coverage": 0.7333333333333333,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "walidboulanouar/freefall",
+      "context": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "stars": 9244,
+      "language": "Python",
+      "created": "2026-12-15",
+      "link": "https://github.com/walidboulanouar/freefall",
+      "question": "What is the new open-source project freefall (The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.), and why is it getting attention?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "★ 9,244 GitHub stars since 2026-12-15 · Python",
+      "result": {
+        "question": "What is the new open-source project freefall (The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Freefall open-source Skydive alternative",
+          "Freefall voice screen agent macOS features",
+          "Freefall OpenAI competitor overview"
+        ],
+        "answer": "Freefall is an open-source project described as an alternative to OpenAI Skydive, functioning as a \"talk, it clicks\" voice and screen agent for macOS that works with any model [1]. It is gaining attention because it provides a local, model-agnostic option for voice and screen interaction on macOS, offering an open-source alternative to proprietary AI agents [1].",
+        "followups": [
+          "What models does Freefall currently support?",
+          "How does Freefall compare to OpenAI Skydive features?",
+          "Can Freefall run offline without an API key?"
+        ],
+        "sources": [
+          {
+            "title": "Freefall – Open-source alternative to OpenAI Skydive",
+            "url": "https://github.com/walidboulanouar/freefall",
+            "source": "hackernews",
+            "snippet": "Freefall – Open-source alternative to OpenAI Skydive",
+            "published": "2026-12-15",
+            "authors": [
+              "punnerud"
+            ],
+            "extra": {
+              "points": 8,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50901733"
+            },
+            "id": "b3e2e463e3f2",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "An Exploratory Randomized Controlled Trial of Personalized Lifestyle Advice and Tandem Skydives as a Means to Reduce Anhedonia",
+            "url": "https://doi.org/10.1016/j.beth.2016.09.009",
+            "source": "openalex",
+            "snippet": "An Exploratory Randomized Controlled Trial of Personalized Lifestyle Advice and Tandem Skydives as a Means to Reduce Anhedonia",
+            "published": "2016",
+            "authors": [
+              "Eeske van Roekel",
+              "Charlotte Vrijen",
+              "Vera Ellen Heininga",
+              "Maurits Masselink",
+              "Elisabeth Henriette Bos",
+              "Albertine J. Oldehinkel"
+            ],
+            "extra": {
+              "cited_by": 61,
+              "venue": "Behavior Therapy",
+              "license": "CC0 metadata"
+            },
+            "id": "370a6e835e1c",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Wingsuit flying",
+            "url": "https://en.wikipedia.org/wiki/Wingsuit_flying",
+            "source": "wikipedia",
+            "snippet": "Wingsuit flying, also called wingsuiting, is flight in free fall using a specialized suit with fabric wings between the arms and torso and between the legs. The added surface area reduces vertical speed and increases horizontal speed, producing a controllable glide while restrict",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-16T07:30:52Z",
+              "wikidata": "Q592031"
+            },
+            "id": "b2d42b409a6b",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Olav Zipser",
+            "url": "https://en.wikipedia.org/wiki/Olav_Zipser",
+            "source": "wikipedia",
+            "snippet": "Olav Zipser (born 12 March 1966, Simmern, West Germany) is a Sports Emmy Award winning German professional skydiver. Zipser launched the freeflying movement of the early 1990s when he began experimenting with non-traditional forms of body flight. Since then, he has been part of t",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-09-05T02:02:11Z",
+              "wikidata": "Q7083236"
+            },
+            "id": "c302d5054761",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Exploring jump experience, risk perception, anxiety and self-confidence in skydiving: A mixed methods approach",
+            "url": "https://doi.org/10.1016/j.psychsport.2024.102649",
+            "source": "openalex",
+            "snippet": "Skydivers are required to interpret person-context characteristics to overcome inherent internal challenges (i.e., fear and anxiety) and external challenges (i.e., equipment malfunctions) to successfully perform. Research suggests that as skydiving experience increases, skydivers",
+            "published": "2024",
+            "authors": [
+              "Dominic G. McNeil",
+              "Michael Fell",
+              "Natasha M. Loi",
+              "Timothy P. Chambers",
+              "Suzanne Cosh"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": "Psychology of sport and exercise",
+              "license": "CC0 metadata"
+            },
+            "id": "e0820aa18ca7",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "The psychological benefits of risk taking in individuals with and without Attention Deficit/Hyperactivity Disorder: A phenomenological case study of skydiving",
+            "url": "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/16549/etd9596_SRochefort.pdf",
+            "source": "openalex",
+            "snippet": "This study explored the psychological experience of risk taking among experienced skydivers, with and without Attention Deficit/Hyperactivity Disorder (ADHD). A novel multi-perspectival (2-group), multi-case qualitative design was employed using a 3-interview series model of semi",
+            "published": "2016",
+            "authors": [
+              "Stephen Mark Rochefort"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Summit (Simon Fraser University)",
+              "license": "CC0 metadata"
+            },
+            "id": "547eb0d921c1",
+            "domain": "summit.sfu.ca",
+            "n": 6
+          },
+          {
+            "title": "Art in Walled Gardens",
+            "url": "https://doi.org/10.48550/arxiv.2612.00013",
+            "source": "openalex",
+            "snippet": "Years ago, Lawrence Lessig warned of a \"permission culture\" and a \"pay per use\" society requiring licenses in order to create. With generative AI catalyzing the rise of the digital creative marketplace, these predictions are coming to pass. We argue that the unsettled law surroun",
+            "published": "2026",
+            "authors": [
+              "Sonia Katyal",
+              "Angela Zhao"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "d9650a1d6f00",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "AI markets in 2026: evidence from industry reports and peer-reviewed literature",
+            "url": "https://www.utupub.fi/handle/11111/63019",
+            "source": "openalex",
+            "snippet": "This bachelor’s thesis examines the state of the global artificial intelligence (AI) market as of early 2026, focusing on its key market actors, both governmental and private and the factors that influence the market dynamics. The AI market as a concept is still as of 2026 quite ",
+            "published": "2026",
+            "authors": [
+              "Lenni Lindström"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "UTUPub (University of Turku)",
+              "license": "CC0 metadata"
+            },
+            "id": "410bd1328229",
+            "domain": "utupub.fi",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.34784356800003025,
+          "search": 0.4685445209999557,
+          "rank": 4.346957572999997,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 5.163415471999997,
+          "total": 7.011083066000026
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
       }
     }
   ]
