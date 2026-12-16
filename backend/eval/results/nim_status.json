@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16 05:06 UTC",
+  "date": "2026-12-16 20:21 UTC",
   "key_present": true,
   "results": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "check": "chat:nvidia/nemotron-3.5-bolt-e4b",
-      "ok": false,
-      "detail": "ModelUnavailable: LLM HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '9fd8dea3-511e-4771-bafb-e6f207d11cc8': DEGRADED function cannot be invoked\"}"
+      "ok": true,
+      "detail": "ready"
     },
     {
       "check": "embed:nvidia/nemotron-3.5-embed-1b",
@@ -23,29 +23,9 @@
       "detail": "[-2.4431047439575195, -3.177563428878784]"
     },
     {
-      "check": "chat:nvidia/nemotron-3-ultra-550b-a55b",
-      "ok": true,
-      "detail": "ready"
-    },
-    {
-      "check": "chat:nvidia/nemotron-3.5-bolt-e4b",
-      "ok": false,
-      "detail": "ModelUnavailable: LLM HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '9fd8dea3-511e-4771-bafb-e6f207d11cc8': DEGRADED function cannot be invoked\"}"
-    },
-    {
-      "check": "chat:nvidia/nemotron-3.5-decision-8b",
-      "ok": false,
-      "detail": "ModelUnavailable: LLM HTTP 404: 404 page not found\n"
-    },
-    {
-      "check": "chat:nvidia/nemotron-3.5-lightning-30b-a3b",
-      "ok": true,
-      "detail": "ready"
-    },
-    {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 4.3s, keys=['artifacts'], finish=SUCCESS, 73 KB"
+      "detail": "HTTP 200 in 5.9s, keys=['artifacts'], finish=SUCCESS, 85 KB"
     },
     {
       "check": "image:rank",
@@ -90,12 +70,12 @@
     {
       "check": "compare:table",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b rows=4 cited=8/8"
+      "detail": "nemotron-3.5-lightning-30b-a3b rows=1 cited=2/2"
     },
     {
       "check": "timeline:events",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
+      "detail": "nemotron-3.5-bolt-e4b events=3 dated-in-source=3"
     },
     {
       "check": "agreement:matrix",
@@ -105,27 +85,27 @@
     {
       "check": "quiz:questions",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b questions=4 dropped=1"
+      "detail": "nemotron-3.5-bolt-e4b questions=4 dropped=1"
     },
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=4 dropped=0 rerank=no"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=3 facts=3 dropped=1 rerank=yes"
     },
     {
       "check": "places:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b places=5 (Taj Mahal, Agra, India, Humayun's tomb, Delhi) span=850km"
+      "detail": "nemotron-3.5-bolt-e4b places=4 (Taj Mahal, Agra, Humayun's tomb, Delhi) span=178km"
     },
     {
       "check": "glossary:terms",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b terms=4 (Transformer (deep learning), Attention (machine learning), General-pur"
+      "detail": "nemotron-3.5-bolt-e4b terms=3 (Transformer (deep learning), GPU cluster, CUDA) rerank=yes"
     },
     {
       "check": "connections:graph",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b nodes=5 links=7 stated=6 via=sparql first=Nvidia founder Jensen Huang"
+      "detail": "nemotron-3.5-bolt-e4b nodes=5 links=7 stated=6 via=sparql first=Nvidia founder Jensen Huang"
     },
     {
       "check": "trends:chart",
@@ -135,22 +115,22 @@
     {
       "check": "citecheck:verdicts",
       "ok": true,
-      "detail": "backed/partial scores=0.854/0.415 rerank=[0.8, 0.54] better=[2]"
+      "detail": "backed/partial scores=0.854/0.416 rerank=[0.8, 0.54] better=[2]"
     },
     {
       "check": "coverage:aspects",
-      "ok": false,
-      "detail": "RuntimeError: expected answered and missing parts: What is Nvidia's primary business and industry leadership? gap a=0.254 s=0.238 r=-2.73; How did Nvidia evolve from GPUs to AI dominance? gap a=0.338 s=0.267 r=-2.59; What are Nvidia's"
+      "ok": true,
+      "detail": "model=nvidia/nemotron-3.5-bolt-e4b {'answered': 2, 'skipped': 0, 'unsourced': 0, 'gap': 3, 'aspects': 5, 'scor"
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 6.72s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 5KB in 14.98s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.39s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 6.41s"
     },
     {
       "check": "code:answer",
@@ -160,22 +140,22 @@
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=10/11"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=7/7"
     },
     {
       "check": "debate:run",
-      "ok": true,
-      "detail": "For has the stronger evidence for=6.5(3 backed) against=3.0(1 backed) 9.3s"
+      "ok": false,
+      "detail": "RuntimeError: No relevant passages were found. Try wording the motion differently."
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=182KB hi=74KB"
+      "detail": "magpie en=166KB hi=86KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? What's on your mind today?"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? What's on your mind?"
     }
   ],
   "catalog": [
