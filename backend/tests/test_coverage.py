@@ -31,7 +31,8 @@ ASPECTS = ["When was Nvidia founded?", "What products does Nvidia sell to gamers
 
 
 def test_text_helpers():
-    assert stem("founded") == stem("founding") == "found"
+    assert stem("founded") == stem("founding") == stem("founders") == stem("founder") == "found"
+    assert stem("leaders") == stem("lead") and stem("water") == "water"
     assert stem("criticisms") == stem("criticism")[:7]
     assert focus_terms("When was Nvidia founded?", QUESTION) == {"found"}          # the subject word is dropped
     assert focus_terms("Tell me about Nvidia?", QUESTION) == {"tell", "nvidia"}    # nothing left: keep all words

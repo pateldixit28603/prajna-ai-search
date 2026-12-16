@@ -59,8 +59,8 @@ def _json_from(text: str) -> dict:
 
 
 def stem(w: str) -> str:
-    """A crude English stem, enough to match 'founded' with 'founding' and 'criticism' with 'criticisms'."""
-    for suf in ("ings", "ing", "ies", "es", "ed", "s"):
+    """A crude English stem, enough to match 'founded' / 'founding' / 'founders' and 'criticism' / 'criticisms'."""
+    for suf in ("ings", "ers", "ing", "ies", "es", "ed", "er", "s"):
         if len(w) > len(suf) + 3 and w.endswith(suf):
             w = w[: -len(suf)]
             break
