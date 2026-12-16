@@ -1,0 +1,1656 @@
+{
+  "date": "2026-12-16",
+  "mode": "NVIDIA NIM (9/9 answers by the LLM)",
+  "categories_by": "nvidia",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "Researcher releases iOS zero-day after no response from Apple",
+      "points": 1736,
+      "comments": 883,
+      "link": "https://github.com/lostfnm/hotd0g",
+      "discussion": "https://news.ycombinator.com/item?id=50906571",
+      "question": "Researcher releases iOS zero-day after no response from Apple — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "nvidia",
+      "signal": "▲ 1,736 points on Hacker News · 883 comments",
+      "result": {
+        "question": "Researcher releases iOS zero-day after no response from Apple — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "iOS zero-day exploit researcher release",
+          "Apple security vulnerability disclosure policy",
+          "iOS zero-day impact cybersecurity"
+        ],
+        "answer": "A researcher releasing an iOS zero-day after no response from Apple refers to the practice of publicly disclosing a previously unknown vulnerability when the vendor fails to address it within a disclosed grace period. This matters because zero-days leave users exposed to attack until a patch is developed, and public disclosure can pressure vendors to act or warn users to apply mitigations.\n\nKey points from the search results:\n\n- **Grace periods and disclosure norms**: Vulnerability research organizations like the Zero Day Initiative impose grace periods (45 to 182 days) after which disclosure may occur with or without an effective mitigation [8]. The 182-day grace period is noted to yield benefit in speeding up the patch creation process, though it may result in more vulnerability announcements without an available patch [8].\n\n- **Operation Triangulation context**: The iOS zero-day exploits used in Operation Triangulation—a targeted cyberattack on iOS devices disclosed in June 2023—were part of a chain of four zero-day vulnerabilities [2]. The number of victims is estimated to be in the thousands [2]. Two exploits within the Coruna exploit kit (publicly disclosed March 3, 2026) target the same vulnerabilities exploited as zero-days in Operation Triangulation [5].\n\n- **Researcher incentives and vendor response**: Companies like Zerodium (founded 2015) developed and acquired zero-day exploits from security researchers, creating a market for these vulnerabilities [7]. When researchers release zero-days after no response from the vendor, it often triggers broader awareness and can lead to patches, but also leaves systems vulnerable in the interim.\n\n- **Defense and mitigation**: A multi-layered proactive defense strategy combining technical hardening with organizational processes and coordinated vulnerability disclosure offers the most resilient approach to managing zero-day risk [3]. Bug bounty programs and exploit mitigation technologies (ASLR, DEP, CFI) are among the existing frameworks evaluated [3].\n\nIn summary, researcher-released zero-days after vendor inaction are a known pathway in the vulnerability lifecycle, balancing the need for vendor accountability against the real-world risk to users [1]. The practice is governed by grace period policies, and the disclosed exploits often connect to larger campaigns targeting mobile platforms.",
+        "followups": [
+          "How does Apple typically respond to vulnerability reports?",
+          "What are the risks of iOS zero-days for average users?",
+          "Are there legal consequences for releasing zero-days publicly?"
+        ],
+        "sources": [
+          {
+            "title": "Zero-day vulnerability",
+            "url": "https://en.wikipedia.org/wiki/Zero-day_vulnerability",
+            "source": "wikipedia",
+            "snippet": "A zero-day (also known as a 0-day) is a vulnerability or security hole in a computer system unknown to its developers or anyone capable of mitigating it. Until the vulnerability is remedied, threat actors can exploit it in a zero-day exploit, or zero-day attack. The term \"zero-da",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T15:51:34Z",
+              "wikidata": "Q846726"
+            },
+            "id": "1fa05cf10d81",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Operation Triangulation",
+            "url": "https://en.wikipedia.org/wiki/Operation_Triangulation",
+            "source": "wikipedia",
+            "snippet": "Operation Triangulation is a targeted cyberattack on iOS devices conducted using a chain of four zero-day vulnerabilities. It was first disclosed in June 2023 and is notable for its unprecedented technical complexity among attacks targeting iOS. The number of victims is estimated",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-02T16:33:04Z",
+              "wikidata": "Q124023538"
+            },
+            "id": "816c670f2144",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "ZERO-DAY VULNERABILITIES: ANATOMY, EXPLOITATION LIFECYCLE, AND PROACTIVE DEFENSE FRAMEWORKS IN MODERN CYBERSECURITY",
+            "url": "https://doi.org/10.5281/zenodo.20043609",
+            "source": "openalex",
+            "snippet": "Zero-day vulnerabilities represent one of the most critical and elusive threats in the contemporary cybersecurity landscape. Unlike known vulnerabilities with available patches, zero-days are unknown to vendors at the time of exploitation, granting attackers an asymmetric advanta",
+            "published": "2026",
+            "authors": [
+              "Sarvinoz Abdukarim-qizi Raxmonberdiyeva"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "35b109ade1e1",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Project Zero",
+            "url": "https://en.wikipedia.org/wiki/Project_Zero",
+            "source": "wikipedia",
+            "snippet": "Project Zero is a team of security analysts employed by Google tasked with finding zero-day vulnerabilities. It was announced on 15 July 2014.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T09:32:15Z",
+              "wikidata": "Q18859887"
+            },
+            "id": "d5d55fc25b01",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Coruna (exploit kit)",
+            "url": "https://en.wikipedia.org/wiki/Coruna_(exploit_kit)",
+            "source": "wikipedia",
+            "snippet": "Coruna is an iOS exploit kit publicly disclosed on March 3, 2026. The kit, internally named \"Coruna\" by its developers, contains five complete exploit chains and 23 individual exploits targeting Apple iPhone models running iOS versions 13.0 through 17.2.1. It is the first documen",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T01:12:48Z",
+              "wikidata": "Q139263285"
+            },
+            "id": "597282934b47",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Triple Threat: NSO Group’s Pegasus Spyware Returns in 2022 with a Trio of iOS 15 and iOS 16 Zero-Click Exploit Chains",
+            "url": "http://hdl.handle.net/1807/127680",
+            "source": "openalex",
+            "snippet": "In 2022, the Citizen Lab gained extensive forensic visibility into new NSO Group exploit activity after finding infections among members of Mexico’s civil society, including two human rights defenders from Centro PRODH, which represents victims of military abuses in Mexico.",
+            "published": "2023",
+            "authors": [
+              "Bill Marczak",
+              "John Scott-Railton",
+              "Bahr Abdul Razzak",
+              "Ronald J. Deibert"
+            ],
+            "extra": {
+              "cited_by": 11,
+              "venue": "TSpace (University of Toronto)",
+              "license": "CC0 metadata"
+            },
+            "id": "1f0b14c2141b",
+            "domain": "hdl.handle.net",
+            "n": 6
+          },
+          {
+            "title": "Zerodium",
+            "url": "https://en.wikipedia.org/wiki/Zerodium",
+            "source": "wikipedia",
+            "snippet": "Zerodium was an American information security company. The company was founded in 2015 with operations in Washington, D.C., and Europe. The company developed and acquired zero-day exploits from security researchers.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-11T15:16:20Z",
+              "wikidata": "Q24907649"
+            },
+            "id": "cf180c7618de",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Are Vulnerability Disclosure Deadlines Justified?",
+            "url": "https://doi.org/10.1109/metrisec.2011.9",
+            "source": "openalex",
+            "snippet": "Vulnerability research organizations Rapid7, Google Security team, and Zero Day Initiative recently imposed grace periods for public disclosure of vulnerabilities. The grace periods ranged from 45 to 182 days, after which disclosure might occur with or without an effective mitiga",
+            "published": "2011",
+            "authors": [
+              "Miles McQueen",
+              "Jason L. Wright",
+              "Lawrence R Wellman"
+            ],
+            "extra": {
+              "cited_by": 10,
+              "venue": "International Workshop on Security Measurements and Metrics (MetriSec)",
+              "license": "CC0 metadata"
+            },
+            "id": "72b83aa76d01",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3476183549999945,
+          "search": 0.6917931420000087,
+          "rank": 2.730698512999993,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.7701999340000043,
+          "total": 8.005503389000012
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 14,
+        "citation_coverage": 0.6428571428571429,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "51bodila/all-uncensored-ai",
+      "context": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "stars": 7008,
+      "language": "Python",
+      "created": "2026-12-10",
+      "link": "https://github.com/51bodila/all-uncensored-ai",
+      "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "★ 7,008 GitHub stars since 2026-12-10 · Python",
+      "result": {
+        "question": "What is the new open-source project all-uncensored-ai (Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "all-uncensored-ai installation guide",
+          "all-uncensored-ai features and models",
+          "uncensored AI local deployment Ollama"
+        ],
+        "answer": "The new open-source project **all-uncensored-ai** is a one-command tool that automatically checks your device, selects the best-ranked uncensored model, installs it in Ollama, and tunes it for local use. It is getting attention because it dramatically lowers the barrier to running fully uncensored AI offline, enabling users to bypass platform restrictions and deploy models directly on consumer hardware.\n\nKey details from the search results:\n\n- The project leverages the growing ecosystem of uncensored open-weight models, which numbered 3,471 on HuggingFace between January 2024 and March 2026, each repackaged an average of 2.4 times [1].\n- Once quantized and mirrored across registries like Ollama, these models persist regardless of upstream removal and become easier to deploy downstream [1].\n- The ecosystem is highly concentrated yet structurally decentralized; the top 5% of providers account for over 60% of downloads, and the top 20 for nearly 86% [3].\n- More than half of the identified models use GGUF packaging, optimized for consumer hardware, and 4-bit quantization methods proliferate widely [3].\n- One uncensored model has been downloaded over 19 million times, highlighting the scale of distribution [4].\n\nThe attention around all-uncensored-ai stems from its ability to tap into this decentralized, rapidly growing ecosystem of locally deployable, modified LLMs that can be run offline without reliance on centralized platforms.\n\n[1][3][4]",
+        "followups": [
+          "How does the one-command installation actually work on different devices?",
+          "What are the main security risks of running fully uncensored models locally?",
+          "Can the tool automatically update models as new ones become available?"
+        ],
+        "sources": [
+          {
+            "title": "Uncensored Open-weight Models: Redistribution as the Persistence Layer",
+            "url": "https://doi.org/10.48550/arxiv.2609.05241",
+            "source": "openalex",
+            "snippet": "A rapidly expanding ecosystem of actors is removing built-in safety guardrails from open-weight AI models. We profile this ecosystem by identifying key producers, downstream reproductions, and emerging applications. Between January 2024 and March 2026, we identified 3,471 origina",
+            "published": "2026",
+            "authors": [
+              "10a Labs",
+              ":",
+              "Juliette Garcia",
+              "Hailey May",
+              "Bobby McKenzie",
+              "David Pham"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "2289fc67ae2b",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "The Uncensored AI Pipeline: Open-Source Models, Character Cards, and the Child Safety Gap",
+            "url": "https://doi.org/10.5281/zenodo.21240873",
+            "source": "openalex",
+            "snippet": "This report presents the findings of DigiShield Kids Phase Two research into the open-source AI model ecosystem and its implications for child safety. It is the founding document of the DigiShield Quarterly Intelligence Brief, a series that will track ongoing developments in this",
+            "published": "2026",
+            "authors": [
+              "Andrew Langley"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "01bd85dd3067",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Uncensored AI in the Wild: Tracking Publicly Available and Locally Deployable LLMs",
+            "url": "https://doi.org/10.3390/fi17100477",
+            "source": "openalex",
+            "snippet": "Open-weight generative large language models (LLMs) can be freely downloaded and modified. Yet, little empirical evidence exists on how these models are systematically altered and redistributed. This study provides a large-scale empirical analysis of safety-modified open-weight L",
+            "published": "2025",
+            "authors": [
+              "Bahrad Ali Sokhansanj"
+            ],
+            "extra": {
+              "cited_by": 14,
+              "venue": "Future Internet",
+              "license": "CC0 metadata"
+            },
+            "id": "7c1d17b5c7aa",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Consiglieres in the Shadow: Understanding the Use of Uncensored Large Language Models in Cybercrimes",
+            "url": "https://doi.org/10.48550/arxiv.2508.12622",
+            "source": "openalex",
+            "snippet": "The advancement of AI technologies, particularly Large Language Models (LLMs), has transformed computing while introducing new security and privacy risks. Prior research shows that cybercriminals are increasingly leveraging uncensored LLMs (ULLMs) as backends for malicious servic",
+            "published": "2025",
+            "authors": [
+              "Zilong Lin",
+              "Zichuan Li",
+              "Xiaojing Liao",
+              "Xiaofeng Wang"
+            ],
+            "extra": {
+              "cited_by": 8,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "8901829405a8",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "DeepSeek (AI)",
+            "url": "https://en.wikipedia.org/wiki/DeepSeek_(AI)",
+            "source": "wikipedia",
+            "snippet": "DeepSeek is a series of large language models developed by the Chinese company DeepSeek. The series began in November 2023. A model released on 20 January 2025, DeepSeek-R1, became a breakthrough success, surpassing ChatGPT as the most downloaded freeware app on the iOS App Store",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T13:21:15Z",
+              "wikidata": "Q132324293"
+            },
+            "id": "ca53adb20409",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Open AI in the Wild: Adoption and Adaptation of Open Models on r/LocalLLaMA",
+            "url": "https://doi.org/10.1145/3805689.3812421",
+            "source": "openalex",
+            "snippet": "Existing work on AI openness has focused on defining what technical components or release practices qualify a system as “open”. However, less is known about how openness is understood and put into practice by people who adopt and adapt these models under real-world constraints. I",
+            "published": "2026",
+            "authors": [
+              "Woohyeuk Lee",
+              "James Howison",
+              "Min Kyung Lee",
+              "Hanlin Li"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
+              "license": "CC0 metadata"
+            },
+            "id": "8391c994f4c0",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Large language model",
+            "url": "https://en.wikipedia.org/wiki/Large_language_model",
+            "source": "wikipedia",
+            "snippet": "A large language model (LLM) is a machine learning model (typically a neural network) trained on a vast amount of text for natural language processing tasks, especially language generation. LLMs can typically generate, summarize, translate, and analyze text in many contexts. They",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T16:35:09Z",
+              "wikidata": "Q115305900"
+            },
+            "id": "affed6bf9fdb",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Automated Malware Source Code Generation via Uncensored LLMs and Adversarial Evasion of Censored Model",
+            "url": "https://doi.org/10.3390/app15179252",
+            "source": "openalex",
+            "snippet": "Malicious programs, commonly called malware, have had a pervasive presence in the world for nearly forty years and have continued to evolve and multiply exponentially. On the other hand, there are multiple research works focused on malware detection with different strategies that",
+            "published": "2025",
+            "authors": [
+              "Raúl Acosta-Bermejo",
+              "José Alexis Terrazas-Chavez",
+              "Eleazar Aguirre Anaya"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "Applied Sciences",
+              "license": "CC0 metadata"
+            },
+            "id": "cd9aee85f778",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.539530960999997,
+          "search": 0.6513061429999993,
+          "rank": 3.0365042969999934,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.227432168000007,
+          "total": 6.848965590000006
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.5555555555555556,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+      "upvotes": 37,
+      "context": "While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from s",
+      "link": "https://huggingface.co/papers/2612.18082",
+      "question": "What does the new AI research paper \"CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "nvidia",
+      "signal": "▲ 37 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "CAMEL Framework AI agent systems scaling",
+          "CAMEL Framework comprehensive framework applications"
+        ],
+        "answer": "The CAMEL Framework proposes a multi-agent system built on four core principles—evolvability, scalability, statefulness, and code-as-prompt—to enable scalable agent applications [1]. It provides modular components for both autonomous coding agents and human developers, and was empirically evaluated on 30+ benchmarks, demonstrating generality and effectiveness across domains [1][2]. The framework is open-source under Apache-2.0 and has garnered over 18,000 stars and 2,200 forks, indicating strong community adoption [1][2]. It matters because it offers a research infrastructure for discovering scaling laws of agents, hypothesizing that emergent behaviors arise from scaling the number of agents, environments, and evolution [1][2]. The framework addresses a gap in multi-agent systems research by providing a plug-and-play infrastructure for studying how agent performance scales, which is critical for advancing autonomous AI systems [1][2][4].",
+        "followups": [
+          "How does the framework's evolvability principle differ from existing multi-agent systems?",
+          "What specific benchmarks were used to evaluate the framework's scalability?",
+          "Can the framework be integrated with existing LLM toolsets like LangChain or LlamaIndex?"
+        ],
+        "sources": [
+          {
+            "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+            "url": "https://doi.org/10.48550/arxiv.2612.18082",
+            "source": "openalex",
+            "snippet": "While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Gu",
+            "published": "2026",
+            "authors": [
+              "CAMEL-AI. org",
+              "Guohao Li",
+              "Wendong Fan",
+              "Ziyi Yang",
+              "Aznaur Aliev",
+              "Ahmed Awelkair"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "5f997c410f6d",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+            "url": "https://arxiv.org/abs/2612.18082v1",
+            "source": "arxiv",
+            "snippet": "While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Gu",
+            "published": "2026-12-11",
+            "authors": [
+              "CAMEL-AI. org",
+              "Guohao Li",
+              "Wendong Fan",
+              "Ziyi Yang",
+              "Aznaur Aliev",
+              "Ahmed Awelkair"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "8a8a6af93537",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
+            "url": "https://doi.org/10.52202/075280-2264",
+            "source": "openalex",
+            "snippet": "The rapid advancement of chat-based language models has led to remarkable progress in complex task-solving. However, their success heavily relies on human input to guide the conversation, which can be challenging and time-consuming. This paper explores the potential of building s",
+            "published": "2023",
+            "authors": [
+              "Guohao Li",
+              "Hasan Abed Al Kader Hammoud",
+              "Hani Itani",
+              "Dmitrii Khizbullin",
+              "Bernard Ghanem"
+            ],
+            "extra": {
+              "cited_by": 3016,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "2893617c8858",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "From Model Scaling to System Scaling: Scaling the Harness in Agentic AI",
+            "url": "https://doi.org/10.48550/arxiv.2605.26112",
+            "source": "openalex",
+            "snippet": "This paper studies the next major bottleneck in agentic AI as system scaling, not only model scaling: the design of auditable, persistent, modular, and verifiable architectures around foundation models. We refer to this shift as scaling the harness: treating the structured execut",
+            "published": "2026",
+            "authors": [
+              "Shangding Gu"
+            ],
+            "extra": {
+              "cited_by": 16,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "924b2232f2bf",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Reactive to Agentic:Next Gen AI Agent Transition Framework",
+            "url": "https://doi.org/10.1109/icaiccit68829.2025.11434242",
+            "source": "openalex",
+            "snippet": "The development of the artificial intelligence (AI) system has advanced past simple reactivity-supported and rule-based agents to high-level learning mechanisms. The current shift that is emerging is associated with agentic AI systems, that are autonomous, goal-directed, and reas",
+            "published": "2025",
+            "authors": [
+              "Rinki Singh",
+              "Tammana Sachdeva",
+              "Sabita",
+              "Shikha Arora",
+              "Deepak Garg"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "International Conference on Advances in Computation, Communication and Information Technology (ICAICCIT)",
+              "license": "CC0 metadata"
+            },
+            "id": "587511857fb6",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "AI Agents vs. Agentic AI: A Conceptual taxonomy, applications and challenges",
+            "url": "https://doi.org/10.1016/j.inffus.2025.103599",
+            "source": "openalex",
+            "snippet": "Information fusion, in the context of the Generative AI era, must distinguish AI Agents from Agentic AI. This review critically distinguishes between AI Agents and Agentic AI, offering a structured, conceptual taxonomy, application mapping, and analysis of opportunities and chall",
+            "published": "2025",
+            "authors": [
+              "Ranjan Sapkota",
+              "Konstantinos I. Roumeliotis",
+              "Manoj Karkee"
+            ],
+            "extra": {
+              "cited_by": 1002,
+              "venue": "Information Fusion",
+              "license": "CC0 metadata"
+            },
+            "id": "165dff5e248a",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "AI Agents vs. Agentic AI: A Conceptual Taxonomy, Applications and Challenges",
+            "url": "https://doi.org/10.70777/si.v2i3.15161",
+            "source": "openalex",
+            "snippet": "This review critically distinguishes between AI Agents and Agentic AI, offering a structured, conceptual taxonomy, application mapping, and analysis of opportunities and challenges to clarify their divergent design philosophies and capabilities. We begin by outlining the search s",
+            "published": "2025",
+            "authors": [
+              "Ranjan Sapkota",
+              "Konstantinos I. Roumeliotis",
+              "Manoj Karkee"
+            ],
+            "extra": {
+              "cited_by": 223,
+              "venue": "SuperIntelligence - Robotics - Safety & Alignment",
+              "license": "CC0 metadata"
+            },
+            "id": "7f750e76e282",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "MetaPermit: Scalable and Auditable Access Control for AI Agents via LLM-Inferred Meta-Attributes",
+            "url": "https://arxiv.org/abs/2609.31039v1",
+            "source": "arxiv",
+            "snippet": "The rise of autonomous AI agents equipped with tools has introduced significant security risks, ranging from unintended tool misuse to adversarial manipulation through Indirect Prompt Injection (IPI) attacks. In practice, deployed agent systems such as OpenAI Codex and Claude Cod",
+            "published": "2026-09-25",
+            "authors": [
+              "Hanzhang Ma",
+              "Ali Hariri",
+              "Tianxiang Shen",
+              "Bohua Zou",
+              "Qianjun Zheng",
+              "Ji Wang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "fde894c92b2a",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.32012037900000223,
+          "search": 0.5290001409999832,
+          "rank": 0.8357927920000066,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 1.6849536130000047,
+          "total": 4.061445307000014
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+      "upvotes": 43,
+      "context": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the",
+      "link": "https://huggingface.co/papers/2612.21728",
+      "question": "What does the new AI research paper \"AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "science",
+      "category_by": "nvidia",
+      "signal": "▲ 43 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "AuxGeoWAM auxiliary geometry denoising World Action Models",
+          "AuxGeoWAM AI research paper contribution significance"
+        ],
+        "answer": "AuxGeoWAM proposes an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on visual features, using fixed asymmetric attention to supervise the backbone without creating a forward dependency on the auxiliary branch [1]. This matters because reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, object, and placement target, and a depth error of just a few centimeters can lead to missed grasps or misplaced objects [1]. By providing high-quality geometric supervision, the method improves policy learning while limiting the influence of estimation errors [1]. In simulation, AuxGeoWAM achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0 [1]. On LIBERO-Plus, the LIBERO-trained policy outperforms Fast-WAM-Joint by 6.35 percentage points without adaptation [1]. With Clean-only training on RoboTwin, gains over the same baseline are 6.80 points on Random and 6.46 on Clean [1]. Across four real-world pick-and-place tasks, AuxGeoWAM achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline [1]. Ablations compare ground-truth XYZ and teacher features under head-only and three-view supervision [1].",
+        "followups": [
+          "How does AuxGeoWAM's asymmetric attention mechanism differ from standard transformer attention?",
+          "What specific types of placement failures does the 3D geometric supervision prevent?",
+          "Can AuxGeoWAM's geometric priors transfer to real-world robotic manipulation tasks?"
+        ],
+        "sources": [
+          {
+            "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+            "url": "https://arxiv.org/abs/2612.21728v1",
+            "source": "arxiv",
+            "snippet": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of just a f",
+            "published": "2026-12-14",
+            "authors": [
+              "ZhiYuan Feng",
+              "Zhenhua Liu",
+              "Yu Deng",
+              "Jianfeng Xiang",
+              "Sicheng Xu",
+              "Qixiu Li"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "7a90fdf2b243",
+            "domain": "arxiv.org",
+            "n": 1
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3839718959999914,
+          "search": 0.37429489100000524,
+          "rank": 1.7743272040000022,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.532606570000013,
+          "total": 7.259304896999993
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "tiann/iDroid",
+      "context": "Open an app. You're in iOS.",
+      "stars": 13985,
+      "language": "C++",
+      "created": "2026-12-09",
+      "link": "https://github.com/tiann/iDroid",
+      "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "nvidia",
+      "signal": "★ 13,985 GitHub stars since 2026-12-09 · C++",
+      "result": {
+        "question": "What is the new open-source project iDroid (Open an app. You're in iOS.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "iDroid open source iOS app",
+          "iDroid iOS open source project",
+          "iDroid app attention reasons"
+        ],
+        "answer": "iDroid is not a widely recognized open-source project in the provided search results. The term appears to be a conceptual reference to running iOS apps on other platforms, but no specific project by that name is documented in the given sources.\n\nThe search results focus on open-source mobile ecosystems, operating systems, and application lists. Key projects and concepts include:\n\n- **F-Droid**: Mentioned in [2] as an alternative app store for Android emphasizing open-source, tracker-free apps with anti-feature warnings. The closest iOS equivalent is a Wikipedia list noted in [1][3].\n- **GrapheneOS** [5]: An open-source mobile OS focused on security and privacy, available primarily on Google Pixel devices.\n- **Keep Android Open** [4]: A 2025 campaign opposing Google's identity registration requirements for Android developers, highlighting concerns about app distribution control.\n- **iOS application lists** [1][3]: Wikipedia maintains a list of free and open-source iOS applications, though noted as incomplete and subject to dual-licensing issues with the App Store.\n\nThe provided sources do not contain information about a project specifically named \"iDroid\" or details about its attention-worthiness. The question's reference seems to conflate or misname concepts related to iOS open-source alternatives.\n\n[1][3]",
+        "followups": [
+          "What is iDroid's core functionality?",
+          "How does it compare to existing iOS alternatives?",
+          "What are the main security benefits?"
+        ],
+        "sources": [
+          {
+            "title": "Ask HN: Is There an F-Droid for iOS?",
+            "url": "https://news.ycombinator.com/item?id=27560347",
+            "source": "hackernews",
+            "snippet": "I don't mean that as an alternative app store but as a list of apps that would meet the same requirement as F-Droid -- open source, free of trackers, contains warnings about anti-features -- except the apps are in the iOS App Store. The closest I can find to this concept is a Wik",
+            "published": "2021-06-19",
+            "authors": [
+              "mikece"
+            ],
+            "extra": {
+              "points": 6,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=27560347"
+            },
+            "id": "9ea9c450a9a1",
+            "domain": "news.ycombinator.com",
+            "n": 1
+          },
+          {
+            "title": "Ask HN: Donating to the mobile open source community – most impactful projects?",
+            "url": "https://news.ycombinator.com/item?id=28718049",
+            "source": "hackernews",
+            "snippet": "We owe much to the open source community and now it's more important than ever to keep developing it further. Let's say we're creating a portfolio of projects we'd like to donate to that will have the biggest impact on the mobile open source community. You can choose the impact v",
+            "published": "2021-10-01",
+            "authors": [
+              "broheme1337"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=28718049"
+            },
+            "id": "52ab7d3bef39",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "List of free and open-source iOS applications",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_iOS_applications",
+            "source": "wikipedia",
+            "snippet": "This is an incomplete list of notable applications (apps) that run on iOS where source code is available under a free software/open-source software license. Note however that much of this software is dual-licensed for non-free distribution via the iOS app store; for example, the ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-10-30T18:06:46Z",
+              "wikidata": "Q6621353"
+            },
+            "id": "630c642f41ba",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Keep Android Open",
+            "url": "https://en.wikipedia.org/wiki/Keep_Android_Open",
+            "source": "wikipedia",
+            "snippet": "Keep Android Open is a campaign launched in October 2025 to oppose a Google policy requiring all Android app developers to register their identities with Google before their applications can be installed on certified Android devices, including via sideloading. The campaign by sof",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T20:51:26Z",
+              "wikidata": "Q139855769"
+            },
+            "id": "9d5e26d5a38b",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "GrapheneOS",
+            "url": "https://en.wikipedia.org/wiki/GrapheneOS",
+            "source": "wikipedia",
+            "snippet": "GrapheneOS () is an open-source mobile operating system focused on security and privacy, available for Google Pixel and future Motorola devices, including smartphones, tablets, and foldables. It is built on the Android Open Source Project (AOSP) and was first released in 2016. Th",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T16:46:10Z",
+              "wikidata": "Q85764357"
+            },
+            "id": "77d42f404ee6",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Distribuzioni non ufficiali della piattaforma Android",
+            "url": "http://hdl.handle.net/20.500.12608/15055",
+            "source": "openalex",
+            "snippet": "Con la grande diffusione negli ultimi tempi degli Smartphone alcune grandi aziende hanno sentito la necessità di creare sistemi operativi adatti a questi dispositivi embedded. Tra i più noti sistemi operativi abbiamo Android, iOS, Maemo e Windowsphone. In questo elaborato si pr",
+            "published": "2011",
+            "authors": [
+              "Luca Biasotto"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Padova Digital University Archive (Ateneo di Padova)",
+              "license": "CC0 metadata"
+            },
+            "id": "dfa12ce2c6fa",
+            "domain": "hdl.handle.net",
+            "n": 6
+          },
+          {
+            "title": "List of free and open-source Android applications",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_Android_applications",
+            "source": "wikipedia",
+            "snippet": "This is a list of notable applications (apps) that run on the Android platform which meet guidelines for free software and open-source software.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-02T20:09:05Z",
+              "wikidata": "Q6621352"
+            },
+            "id": "e100e6e39cd1",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Show HN: Painting Droid – Open-Source Painting App with AI",
+            "url": "https://github.com/mateuszmigas/painting-droid",
+            "source": "hackernews",
+            "snippet": "Hey HN, I'm happy to share my new project, Painting Droid. As the name suggests, it's similar to MS Paint but is open source and runs in the browser, as well as a lightweight desktop app (using Tauri) on Windows/Mac and Linux. The project is only 3 months old, but it's getting mo",
+            "published": "2024-06-08",
+            "authors": [
+              "mateuszmigas"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=40619235"
+            },
+            "id": "bbaf20e76133",
+            "domain": "github.com",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.3147745609999788,
+          "search": 1.425216918000018,
+          "rank": 2.38123680999999,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 4.121301428999999,
+          "total": 6.699748984999985
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 11,
+        "citation_coverage": 0.45454545454545453,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Anna's Archive",
+      "views": 55225,
+      "context": "Shadow library search engine",
+      "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
+      "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "bigtech",
+      "category_by": "nvidia",
+      "signal": "👁 55,225 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Anna's Archive overview",
+          "Anna's Archive legal status",
+          "Anna's Archive alternatives"
+        ],
+        "answer": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna [1]. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources [1]. The site has faced legal action and blocking measures over alleged copyright infringement [1].\n\nKey facts:\n- It aggregates content from major shadow library projects including Z-Library, Sci-Hub, and Library Genesis [1][2][3].\n- It claims a larger collection than Z-Library, with its slogan stating \"63,632,048 books\" and \"95,689,475 [scientific] papers\" [2].\n- The platform operates in a legally contentious space, with publishers like Elsevier accusing Library Genesis of internet piracy [3].\n- It serves as an access point to works that are otherwise paywalled or not digitized elsewhere [3].\n- The site has faced legal action and blocking measures over alleged copyright infringement [1].\n\n[1] Wikipedia: Anna's Archive\n[2] Wikipedia: Z-Library\n[3] Wikipedia: Library Genesis",
+        "followups": [
+          "What are the legal risks of using Anna's Archive?",
+          "How does Anna's Archive compare to Z-Library?",
+          "Can I access paywalled academic papers through Anna's Archive?"
+        ],
+        "sources": [
+          {
+            "title": "Anna's Archive",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Archive",
+            "source": "wikipedia",
+            "snippet": "Anna's Archive is a search engine for shadow libraries launched in 2022 by the pseudonymous Anna. It indexes records from Z-Library, Sci-Hub, and Library Genesis, and links users to third-party sources. The site has faced legal action and blocking measures over alleged copyright ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T23:16:54Z",
+              "wikidata": "Q115288326"
+            },
+            "id": "5b4cf16199ec",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Z-Library",
+            "url": "https://en.wikipedia.org/wiki/Z-Library",
+            "source": "wikipedia",
+            "snippet": "Z-Library (abbreviated as z-lib, formerly BookFinder) is a shadow library project for file-sharing access to scholarly journal articles, academic texts and general-interest books. It began as a mirror of Library Genesis but has expanded dramatically. According to the website's ow",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-11T09:54:06Z",
+              "wikidata": "Q104863992"
+            },
+            "id": "9b7f73df3da9",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Library Genesis",
+            "url": "https://en.wikipedia.org/wiki/Library_Genesis",
+            "source": "wikipedia",
+            "snippet": "Library Genesis (shortened to LibGen) is a shadow library project for file-sharing access to scholarly journal articles, academic and general-interest books, images, comics, audiobooks, and magazines. The site enables free access to works that are otherwise paywalled or not digit",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-26T17:42:00Z",
+              "wikidata": "Q22017206"
+            },
+            "id": "47ba323e00d3",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Internet Archive",
+            "url": "https://en.wikipedia.org/wiki/Internet_Archive",
+            "source": "wikipedia",
+            "snippet": "The Internet Archive is an American non-profit library founded in 1996 by Brewster Kahle that runs a digital library website, archive.org. It provides free access to collections of digitized media including websites, software applications, music, audiovisual, and print materials.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T13:10:01Z",
+              "wikidata": "Q461"
+            },
+            "id": "102c0b669ebc",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Anna's Taqueria",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Taqueria",
+            "source": "wikipedia",
+            "snippet": "Anna's Taqueria is a chain of quick-service Mexican-fusion restaurants in the Boston area owned by private equity firm Streetlight Ventures.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T12:56:07Z",
+              "wikidata": "Q4766769"
+            },
+            "id": "093176f48ba0",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Archive.today",
+            "url": "https://en.wikipedia.org/wiki/Archive.today",
+            "source": "wikipedia",
+            "snippet": "archive.today (also known as archive.is, among other domains) is a web archiving website that saves snapshots on demand. It has support for JavaScript-heavy sites such as Google Maps and X.com. archive.today records two snapshots: one replicates the original webpage including any",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-06T18:43:05Z",
+              "wikidata": "Q13515725"
+            },
+            "id": "0aa6d6cad6a4",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Anna's Swedish Thins",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Swedish_Thins",
+            "source": "wikipedia",
+            "snippet": "Anna's Swedish Thins or (in Swedish) Annas Pepparkakor is a brand of Swedish ginger thin. It is produced by the Swedish company AB Annas Pepparkakor in Tyresö outside Stockholm. The thins are marketed as being under Royal Warrant to the King of Sweden.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2025-11-30T22:31:01Z",
+              "wikidata": "Q4766768"
+            },
+            "id": "b7c930105244",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Anna Porphyrogenita",
+            "url": "https://en.wikipedia.org/wiki/Anna_Porphyrogenita",
+            "source": "wikipedia",
+            "snippet": "Anna Porphyrogenita (Greek: Άννα Πορφυρογέννητη; 13 March 963 – 1011) was the grand princess consort of Kiev during her marriage to Vladimir the Great.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-29T00:48:04Z",
+              "wikidata": "Q2042216"
+            },
+            "id": "f9ded7cd58d5",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.2475119789999951,
+          "search": 1.589832113,
+          "rank": 0.5114654079999923,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 2.348848819000011,
+          "total": 4.369420964
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Grand Theft Auto VI",
+      "views": 50742,
+      "context": "2026 video game",
+      "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+      "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "bigtech",
+      "category_by": "nvidia",
+      "signal": "👁 50,742 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Grand Theft Auto VI, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Grand Theft Auto VI release date announcement",
+          "GTA VI gameplay features and setting",
+          "Rockstar Games GTA VI development status"
+        ],
+        "answer": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games, serving as the eighth main entry in the series following Grand Theft Auto V [1]. Key facts include its setting in the fictional US state of Leonida (based on Florida) and its two protagonists, Jason Duval and Lucia Caminos, who turn to crime to support their son Tomás [1]. The game features an open world spanning Leonida and a Miami-inspired Vice City, with gameplay inspired by the criminal duo Bonnie and Clyde [1]. Pre-orders generated $260 million in seven days, and the soundtrack album Grand Theft Auto VI: The Album topped the Billboard 200 upon its November 2026 release [4][2]. Lucia is notable as the series' first non-optional playable female protagonist, portrayed by Manni L. Perez, who won Best Performance at The Game Awards 2026 [7]. The game's development began preliminary work in 2014, with principal production starting after the 2018 launch of Red Dead Redemption 2, and Rockstar extensively researched Florida's geography and culture for the world design [1].",
+        "followups": [
+          "What is the release date for GTA VI?",
+          "How many characters can you play as in GTA VI?",
+          "What is the setting of GTA VI?"
+        ],
+        "sources": [
+          {
+            "title": "Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Flor",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T22:43:55Z",
+              "wikidata": "Q23648408"
+            },
+            "id": "e02dca2e6f61",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Marketing of Grand Theft Auto VI",
+            "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
+            "source": "wikipedia",
+            "snippet": "The marketing for the 2026 video game Grand Theft Auto VI spanned over three to four years, with the first trailer releasing in December 2023 to Rockstar Games's socials. Within this period, Grand Theft Auto VI became one of the most extensively marketed video games of all time. ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T23:58:59Z",
+              "wikidata": "Q142352222"
+            },
+            "id": "028cc17950f0",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Grand Theft Auto VI: An Extended Look",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_An_Extended_Look",
+            "source": "wikipedia",
+            "snippet": "\"Grand Theft Auto VI: An Extended Look\" is a 2026 trailer previewing the video game Grand Theft Auto VI. The plot follows criminal couple Jason Duval and Lucia Caminos as they gain a reputation as underworld contractors in Leonida, a fictionalised version of Florida. The trailer ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T07:00:19Z",
+              "wikidata": "Q141163179"
+            },
+            "id": "a3ad5051691a",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Grand Theft Auto VI: The Album",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_The_Album",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto VI: The Album is the soundtrack album for the 2026 video game Grand Theft Auto VI, released on November 20, 2026, through Atlantic Records. The album, which emulates the music of Florida within Grand Theft Auto VI's fictional setting of Leonida, features 34 origi",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T16:48:09Z",
+              "wikidata": "Q141489183"
+            },
+            "id": "dd56cba87008",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Grand Theft Auto",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto (GTA) is an action-adventure video game series created by the Scottish programmers David Jones and Mike Dailly at DMA Design, now known as Rockstar North. Later titles were developed under the oversight of brothers Dan and Sam Houser, Leslie Benzies and Aaron Gar",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T23:36:45Z",
+              "wikidata": "Q132730"
+            },
+            "id": "d56b41b53500",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Grand Theft Auto V",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto V is a 2013 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the seventh main entry in the Grand Theft Auto series, following 2008's Grand Theft Auto IV, and the fifteenth entry overall. Set within the fictional state of Sa",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-11T14:29:19Z",
+              "wikidata": "Q17452"
+            },
+            "id": "e1cf99e333f0",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Lucia Caminos",
+            "url": "https://en.wikipedia.org/wiki/Lucia_Caminos",
+            "source": "wikipedia",
+            "snippet": "Lucia Maria Rivera Caminos is a fictional character and one of the two protagonists, alongside her boyfriend, Jason Duval, in Rockstar Games' 2026 video game Grand Theft Auto VI. Portrayed by Manni L. Perez, she is the first non-optional playable female protagonist in the Grand T",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T23:27:34Z",
+              "wikidata": "Q119133151"
+            },
+            "id": "c18959d481d1",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Grand Theft Auto (video game)",
+            "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)",
+            "source": "wikipedia",
+            "snippet": "Grand Theft Auto is a 1997 action-adventure game developed by DMA Design and published by BMG Interactive. It is the first game in the Grand Theft Auto series and was released in November 1997 for MS-DOS and Windows, in December 1997 for the PlayStation and in October 1999 for th",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-29T10:56:31Z",
+              "wikidata": "Q94501"
+            },
+            "id": "b65ded0cf9d0",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.30039585699998383,
+          "search": 0.28428846500000304,
+          "rank": 3.103211606000002,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 3.6879368189999866,
+          "total": 6.018380269999994
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 0.8571428571428571,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "OpenPilot 1.0",
+      "points": 551,
+      "comments": 206,
+      "link": "https://blog.comma.ai/openpilot1.0/",
+      "discussion": "https://news.ycombinator.com/item?id=50909348",
+      "question": "OpenPilot 1.0 — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "opensource",
+      "category_by": "nvidia",
+      "signal": "▲ 551 points on Hacker News · 206 comments",
+      "result": {
+        "question": "OpenPilot 1.0 — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "OpenPilot 1.0 features",
+          "OpenPilot autonomous driving significance",
+          "OpenPilot vs Tesla Autopilot"
+        ],
+        "answer": "OpenPilot 1.0 refers to the initial release of Comma.ai's open-source Level 2 driver assistance system, which enables automated lane centering and steering using a single camera and onboard device [1][2]. It matters because it demonstrates that a low-cost, single-device end-to-end system can achieve functional L2 autonomy, challenging more modular industry approaches [2]. The system's architecture, data collection, and security vulnerabilities have been extensively studied, including its susceptibility to adversarial attacks and the effectiveness of uncertainty-based mitigation [3][5]. OpenPilot is one of several L2 systems—alongside Tesla Autopilot and Cadillac Super Cruise—that can be distinguished using machine learning classifiers analyzing telematics data [7][8].",
+        "followups": [
+          "How does OpenPilot 1.0 compare to Tesla Autopilot in real-world performance?",
+          "What are the main security vulnerabilities identified in OpenPilot's architecture?",
+          "Can OpenPilot be upgraded to full self-driving capability or is it limited to L2?"
+        ],
+        "sources": [
+          {
+            "title": "Issue Categorization and Analysis of an Open-Source Driving Assistant System",
+            "url": "https://doi.org/10.1109/issrew53611.2021.00057",
+            "source": "openalex",
+            "snippet": "Autonomous driving system (ADS) has attracted great much attention from both academia and industry in recent years. Since these systems are safety-critical, assurance of their safety and reliability is of great significance. Research efforts have been paid to Level-4 ADS systems ",
+            "published": "2021",
+            "authors": [
+              "Shuncheng Tang",
+              "Zhenya Zhang",
+              "Jia Tang",
+              "Lei Ma",
+              "Yinxing Xue"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "IEEE International Symposium on Software Reliability Engineering Workshops (ISSREW)",
+              "license": "CC0 metadata"
+            },
+            "id": "3bf617503ee6",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Level 2 Autonomous Driving on a Single Device: Diving into the Devils of Openpilot",
+            "url": "https://doi.org/10.48550/arxiv.2206.08176",
+            "source": "openalex",
+            "snippet": "Equipped with a wide span of sensors, predominant autonomous driving solutions are becoming more modular-oriented for safe system design. Though these sensors have laid a solid foundation, most massive-production solutions up to date still fall into L2 phase. Among these, Comma.a",
+            "published": "2022",
+            "authors": [
+              "Li Chen",
+              "Tutian Tang",
+              "Zhitian Cai",
+              "Yang Li",
+              "Penghao Wu",
+              "Hongyang Li"
+            ],
+            "extra": {
+              "cited_by": 26,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "c761dc5729ce",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Investigación y evaluación de Openpilot mediante ejemplos contradictorios",
+            "url": "http://hdl.handle.net/10810/79150",
+            "source": "openalex",
+            "snippet": "[EN] Deep Learning (DL) models have revolutionized modern algorithms, enabling them to learn patterns among large datasets and produce results over new unseen data. End-to-end Autonomous Driving (AD) systems are very convenient since they make real-time driving decisions through ",
+            "published": "2024",
+            "authors": [
+              "Unai Elorriaga Aramburu"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Communities in ADDI (University of the Basque Country)",
+              "license": "CC0 metadata"
+            },
+            "id": "92167594a2ea",
+            "domain": "hdl.handle.net",
+            "n": 3
+          },
+          {
+            "title": "Tesla Autopilot",
+            "url": "https://en.wikipedia.org/wiki/Tesla_Autopilot",
+            "source": "wikipedia",
+            "snippet": "Tesla Autopilot/Full Self-Driving is an advanced driver-assistance system (ADAS) developed by Tesla, Inc. that provides partial vehicle automation, corresponding to Level 2 automation as defined by SAE International. All Tesla vehicles produced from April 2019 to January 2026 inc",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T23:38:34Z",
+              "wikidata": "Q27150149"
+            },
+            "id": "523536f23fac",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "End-to-end Uncertainty-based Mitigation of Adversarial Attacks to Automated Lane Centering",
+            "url": "https://arxiv.org/abs/2103.00345v1",
+            "source": "arxiv",
+            "snippet": "In the development of advanced driver-assistance systems (ADAS) and autonomous vehicles, machine learning techniques that are based on deep neural networks (DNNs) have been widely used for vehicle perception. These techniques offer significant improvement on average perception ac",
+            "published": "2021-02-27",
+            "authors": [
+              "Ruochen Jiao",
+              "Hengyi Liang",
+              "Takami Sato",
+              "Junjie Shen",
+              "Qi Alfred Chen",
+              "Qi Zhu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b2588bc1eb69",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Reliability and Security Analysis of Artificial Intelligence-Based Self-Driving Technologies in Saudi Arabia: A Case Study of Openpilot",
+            "url": "https://doi.org/10.1155/2022/2085225",
+            "source": "openalex",
+            "snippet": "Saudi Arabia has an ambitious vision that embraces artificial intelligence (AI) technologies at a mass scale in new cities such as Neom. Self-driving has recently become one of the most important AI applications due to the advancement of sensors and AI algorithms. Given that safe",
+            "published": "2022",
+            "authors": [
+              "Faisal S. Alsubaei"
+            ],
+            "extra": {
+              "cited_by": 13,
+              "venue": "Journal of Advanced Transportation",
+              "license": "CC0 metadata"
+            },
+            "id": "34a2779aeca8",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Classification of Automated Driving Systems",
+            "url": "https://doi.org/10.1109/milcom64451.2025.11310226",
+            "source": "openalex",
+            "snippet": "Automated driving vehicles are transforming the consumer and military landscapes. Although most of them currently rely on a single, proprietary, embedded system, Software-Defined Vehicles (SDVs) are poised to accommodate multiple such systems, each best suited for different opera",
+            "published": "2025",
+            "authors": [
+              "Bidhya Shrestha",
+              "Bhargab Acharya",
+              "Jonathan Petit",
+              "Christos Papadopoulos"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "IEEE Military Communications Conference (MILCOM)",
+              "license": "CC0 metadata"
+            },
+            "id": "fb6ddddf27d9",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Sensitivity Analysis of GRU, LSTM and Transformer Encoder in Classification of Automated Driving Systems",
+            "url": "https://doi.org/10.48550/arxiv.2607.28665",
+            "source": "openalex",
+            "snippet": "Automated driving systems (ADSs) are becoming ubiquitous. Future Software Defined Vehicles (SDVs) may be able to run multiple ADSs, both native and aftermarket such as Comma.ai's Openpilot. Monitoring systems to independently verify which automated driving system is active are im",
+            "published": "2026",
+            "authors": [
+              "Bidhya Shrestha",
+              "Christos Papadopoulos"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "76bf9f3d39c5",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.40320921199999304,
+          "search": 0.3529212220000062,
+          "rank": 1.1040159779999925,
+          "dense": 1.0,
+          "rerank": 0.0,
+          "retrieve": 1.8602337419999913,
+          "total": 3.6523608979999977
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Principles of Loop Engineering",
+      "points": 516,
+      "comments": 333,
+      "link": "https://jonathannen.com/principles-of-loop-engineering/",
+      "discussion": "https://news.ycombinator.com/item?id=50903585",
+      "question": "Principles of Loop Engineering — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "nvidia",
+      "signal": "▲ 516 points on Hacker News · 333 comments",
+      "result": {
+        "question": "Principles of Loop Engineering — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "loop engineering principles",
+          "importance of loop engineering"
+        ],
+        "answer": "Principles of Loop Engineering is a 2026 Hacker News article that introduces loop engineering as a new discipline in AI-assisted development. It argues that loop engineering does not replace prompt engineering but serves as a distinct tool for automating agent tasks through reusable \"loop specifications\" containing triggers, goals, verification steps, stopping rules, and memory [1]. The article notes that 70% of analyzed loops verify in the autonomous zone of a five-level ladder and 74% name their terminal states, while automated triggering and durable memory remain underdeveloped [1]. It also identifies risks like verification burden, comprehension debt, and cognitive surrender [1]. The piece positions loop engineering as the latest in a shortening hype cycle that began with prompt engineering and includes context, graph, and harness engineering [6].",
+        "followups": [
+          "What are the core components of a loop specification?",
+          "How does loop engineering differ from traditional prompt engineering?",
+          "What risks does loop engineering introduce to AI development workflows?"
+        ],
+        "sources": [
+          {
+            "title": "Stop Hand-Holding Your Coding Agent: Engineering the Loops that Replace Step-by-Step Prompting",
+            "url": "https://doi.org/10.48550/arxiv.2607.00038",
+            "source": "openalex",
+            "snippet": "In mid-2026 a slogan reorganized how practitioners talk about coding agents: stop prompting your agent, start designing the loop that prompts it. We take this claim seriously and give it a careful treatment. We call the object of the new practice the loop specification: a bounded",
+            "published": "2026",
+            "authors": [
+              "Sandeco Macedo"
+            ],
+            "extra": {
+              "cited_by": 12,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "6de6d202e38f",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Stop Hand-Holding Your Coding Agent: Engineering the Loops that Replace Step-by-Step Prompting",
+            "url": "https://arxiv.org/abs/2607.00038v1",
+            "source": "arxiv",
+            "snippet": "In mid-2026 a slogan reorganized how practitioners talk about coding agents: stop prompting your agent, start designing the loop that prompts it. We take this claim seriously and give it a careful treatment. We call the object of the new practice the loop specification: a bounded",
+            "published": "2026-06-28",
+            "authors": [
+              "Sandeco Macedo"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "32562f405cce",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "Principles of Loop Engineering",
+            "url": "https://jonathannen.com/principles-of-loop-engineering/",
+            "source": "hackernews",
+            "snippet": "Principles of Loop Engineering",
+            "published": "2026-12-15",
+            "authors": [
+              "goatley"
+            ],
+            "extra": {
+              "points": 516,
+              "comments": 333,
+              "discussion": "https://news.ycombinator.com/item?id=50903585"
+            },
+            "id": "7049e2b368d2",
+            "domain": "jonathannen.com",
+            "n": 3
+          },
+          {
+            "title": "The engineering principles of combining a transcriptional incoherent feedforward loop with negative feedback",
+            "url": "https://doi.org/10.1186/s13036-019-0190-3",
+            "source": "openalex",
+            "snippet": "BACKGROUND: Regulation of gene expression is of paramount importance in all living systems. In the past two decades, it has been discovered that certain motifs, such as the feedforward motif, are overrepresented in gene regulatory circuits. Feedforward loops are also ubiquitous i",
+            "published": "2019",
+            "authors": [
+              "Gregory T. Reeves"
+            ],
+            "extra": {
+              "cited_by": 38,
+              "venue": "Journal of Biological Engineering",
+              "license": "CC0 metadata"
+            },
+            "id": "0a89fc196780",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Loop engineering reveals the importance of active-site-decorating loops and gating residue in substrate affinity modulation of arginine deiminase (an anti-tumor enzyme)",
+            "url": "https://doi.org/10.1016/j.bbrc.2018.03.134",
+            "source": "openalex",
+            "snippet": "Loop engineering reveals the importance of active-site-decorating loops and gating residue in substrate affinity modulation of arginine deiminase (an anti-tumor enzyme)",
+            "published": "2018",
+            "authors": [
+              "Feng Cheng",
+              "Jianhua Yang",
+              "Marco Bocola",
+              "Ulrich Schwaneberg",
+              "Leilei Zhu"
+            ],
+            "extra": {
+              "cited_by": 28,
+              "venue": "Biochemical and Biophysical Research Communications",
+              "license": "CC0 metadata"
+            },
+            "id": "72d049908b11",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Where this hype is going?",
+            "url": "https://news.ycombinator.com/item?id=49460945",
+            "source": "hackernews",
+            "snippet": "Does adding \"engineering\" before any random word in a domain create a new job, or make that particular part of a system, or the person who does that, more important? We see the trend as it started: Prompt engineering. Context engineering. Loop engineering. Graph engineering. Harn",
+            "published": "2026-08-27",
+            "authors": [
+              "arman-w-jalili"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=49460945"
+            },
+            "id": "4186ff4935a2",
+            "domain": "news.ycombinator.com",
+            "n": 6
+          },
+          {
+            "title": "Molecular Engineering of Conotoxins: The Importance of Loop Size to α-Conotoxin Structure and Function",
+            "url": "https://doi.org/10.1021/jm800278k",
+            "source": "openalex",
+            "snippet": "Alpha-conotoxins are competitive antagonists of nicotinic acetylcholine receptors (nAChRs). The majority of currently characterized alpha-conotoxins have a 4/7 loop size, and the major features of neuronal alpha-conotoxins include a globular disulfide connectivity and a helical s",
+            "published": "2008",
+            "authors": [
+              "Aihua H. Jin",
+              "Norelle L. Daly",
+              "Simon T. Nevin",
+              "Ching-I Anderson Wang",
+              "Sébastien Dutertre",
+              "Richard James Lewis"
+            ],
+            "extra": {
+              "cited_by": 33,
+              "venue": "Journal of Medicinal Chemistry",
+              "license": "CC0 metadata"
+            },
+            "id": "84aaf521197e",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Engineering the synthetic potential of β-lactam synthetase and the importance of catalytic loop dynamics",
+            "url": "https://doi.org/10.1039/c2md00305h",
+            "source": "openalex",
+            "snippet": "The 2-azetidinone ring of the Class A and D β-lactamase inhibitor clavulanic acid (1) is synthesized by the ATP-utilizing enzyme β-lactam synthetase (βLS). A hydroxyethyl group attached to C-6 of 1 in the (S) configuration markedly enhances the efficacy of this compound against C",
+            "published": "2012",
+            "authors": [
+              "Jason W. Labonte",
+              "Fumitaka Kudo",
+              "Michael F. Freeman",
+              "Mary L. Raber",
+              "Craig A. Townsend"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "MedChemComm",
+              "license": "CC0 metadata"
+            },
+            "id": "1dc6fb6deb60",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.22172092299999235,
+          "search": 0.7486830370000064,
+          "rank": 4.231008699,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 5.2015038580000095,
+          "total": 7.38102493800001
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.8,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    }
+  ]
+}

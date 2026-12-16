@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15 16:37 UTC",
+  "date": "2026-12-16 00:55 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,7 +20,7 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4418020248413086, -3.17915415763855]"
+      "detail": "[-2.4431047439575195, -3.177563428878784]"
     },
     {
       "check": "chat:nvidia/nemotron-3-ultra-550b-a55b",
@@ -44,28 +44,13 @@
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
-      "ok": false,
-      "detail": "ReadTimeout after 60.1s"
-    },
-    {
-      "check": "image:black-forest-labs/flux.1-schnell",
-      "ok": false,
-      "detail": "HTTP 410 in 0.1s: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available.\"}\n"
-    },
-    {
-      "check": "image:black-forest-labs/flux.1-dev",
-      "ok": false,
-      "detail": "HTTP 410 in 0.0s: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available.\"}\n"
-    },
-    {
-      "check": "image:stabilityai/stable-diffusion-3-medium",
-      "ok": false,
-      "detail": "HTTP 404 in 0.0s: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '1a89a4d9-bbf6-432c-95ca-4ab78fb02f28': Not found for account 'y_vONxGPuSQnSvZqLmzvHtHbP7P07gw2okHLGH8QYsI'"
+      "ok": true,
+      "detail": "HTTP 200 in 3.0s, keys=['artifacts'], finish=SUCCESS, 88 KB"
     },
     {
       "check": "image:rank",
-      "ok": false,
-      "detail": "RuntimeError: no ranker answered. NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '3072 | judges: nemotron-3.5-super-vl-120b-a12b: ; nemotron-3-nano-omni-30b-a3b-reasoning: HTTP 503: {\"error\":{\"message\":\"no ready backends\",\"type\":\"server_error\",\"param\":null,\"code; gemma-3-12b-it: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3"
+      "ok": true,
+      "detail": "nemotron-3.5-super-vl-120b-a12b scores=[0.9, 0.86] (NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"det)"
     },
     {
       "check": "image:google",
@@ -130,7 +115,7 @@
     {
       "check": "places:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b places=4 (Taj Mahal, Agra, Humayun's tomb, Delhi) span=178km"
+      "detail": "nemotron-3.5-lightning-30b-a3b places=5 (Taj Mahal, Agra, India, Humayun's tomb, Delhi) span=850km"
     },
     {
       "check": "glossary:terms",
@@ -150,17 +135,22 @@
     {
       "check": "citecheck:verdicts",
       "ok": true,
-      "detail": "backed/partial scores=0.854/0.415 rerank=[0.8, 0.54] better=[2]"
+      "detail": "backed/partial scores=0.854/0.416 rerank=[0.8, 0.54] better=[2]"
+    },
+    {
+      "check": "coverage:aspects",
+      "ok": false,
+      "detail": "RuntimeError: expected answered and missing parts: What is Nvidia's primary business and market position? gap a=0.309 s=0.298 r=-2.45; How has Nvidia's stock price and valuation changed recently? gap a=0.251 s=0.201 r=-2.91; What are "
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 18.37s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 6.39s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 7.71s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.91s"
     },
     {
       "check": "code:answer",
@@ -170,22 +160,22 @@
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=10/11"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=10/10"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=4.0(2 backed) against=4.0(2 backed) 5.8s"
+      "detail": "For has the stronger evidence for=8.5(4 backed) against=5.5(2 backed) 6.4s"
     },
     {
       "check": "tts:magpie",
-      "ok": false,
-      "detail": "TTSUnavailable: ReadTimeout"
+      "ok": true,
+      "detail": "magpie en=190KB hi=82KB"
     },
     {
       "check": "chat:smalltalk",
-      "ok": false,
-      "detail": "RuntimeError: built-in reply used (Nemotron failed)"
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? How's your day going?"
     }
   ],
   "catalog": [
@@ -206,7 +196,6 @@
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "nvidia/nemotron-3-ultra-550b-a55b",
     "nvidia/nemotron-3.5-bolt-e4b",
-    "nvidia/nemotron-3.5-content-safety",
     "nvidia/nemotron-3.5-decision-8b",
     "nvidia/nemotron-3.5-embed-1b",
     "nvidia/nemotron-3.5-embed-8b",
