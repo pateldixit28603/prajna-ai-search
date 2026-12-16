@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16 00:55 UTC",
+  "date": "2026-12-16 01:03 UTC",
   "key_present": true,
   "results": [
     {
@@ -45,12 +45,12 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 3.0s, keys=['artifacts'], finish=SUCCESS, 88 KB"
+      "detail": "HTTP 200 in 2.3s, keys=['artifacts'], finish=SUCCESS, 70 KB"
     },
     {
       "check": "image:rank",
       "ok": true,
-      "detail": "nemotron-3.5-super-vl-120b-a12b scores=[0.9, 0.86] (NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"det)"
+      "detail": "nemotron-3.5-super-vl-120b-a12b scores=[0.86, 0.86] (NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"det)"
     },
     {
       "check": "image:google",
@@ -59,8 +59,8 @@
     },
     {
       "check": "research:openalex",
-      "ok": true,
-      "detail": "8 key, 6 read-next, 30 years, warnings=[]"
+      "ok": false,
+      "detail": "RuntimeError: OpenAlex returned no papers, warnings=['openalex:relevant (HTTP 429)'] (no OPENALEX_API_KEY set)"
     },
     {
       "check": "source:arxiv",
@@ -104,8 +104,8 @@
     },
     {
       "check": "quiz:questions",
-      "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
+      "ok": false,
+      "detail": "RuntimeError: no usable quiz from the answer models (2 fallback questions)"
     },
     {
       "check": "mindmap:branches",
@@ -120,7 +120,7 @@
     {
       "check": "glossary:terms",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b terms=5 (Neural network (machine learning), Transformer (deep learning), Attent"
+      "detail": "nemotron-3.5-lightning-30b-a3b terms=4 (Transformer (deep learning), Attention (machine learning), General-pur"
     },
     {
       "check": "connections:graph",
@@ -135,47 +135,47 @@
     {
       "check": "citecheck:verdicts",
       "ok": true,
-      "detail": "backed/partial scores=0.854/0.416 rerank=[0.8, 0.54] better=[2]"
+      "detail": "backed/partial scores=0.854/0.415 rerank=[0.8, 0.54] better=[2]"
     },
     {
       "check": "coverage:aspects",
       "ok": false,
-      "detail": "RuntimeError: expected answered and missing parts: What is Nvidia's primary business and market position? gap a=0.309 s=0.298 r=-2.45; How has Nvidia's stock price and valuation changed recently? gap a=0.251 s=0.201 r=-2.91; What are "
+      "detail": "RuntimeError: expected answered and missing parts: What is Nvidia's primary business and market position? gap a=0.309 s=0.298 r=-2.45; How has Nvidia's stock performance and valuation evolved recently? gap a=0.244 s=0.194 r=-2.95; Wha"
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 6.39s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 13.47s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.91s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.91s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 5 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 0 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=10/10"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=9/9"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "For has the stronger evidence for=8.5(4 backed) against=5.5(2 backed) 6.4s"
+      "detail": "For has the stronger evidence for=8.0(4 backed) against=5.5(2 backed) 7.4s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=190KB hi=82KB"
+      "detail": "magpie en=182KB hi=74KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? How's your day going?"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? What's on your mind?"
     }
   ],
   "catalog": [
