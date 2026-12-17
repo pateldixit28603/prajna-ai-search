@@ -434,7 +434,7 @@ async def main() -> None:
                 f"{r['summary']['points']} removed={[x['reason'] for x in r['removed']]} rerank={[x['rerank'] for x in r['sentences']]}")
         if r["mode"] != "nvidia":
             raise RuntimeError(f"mode={r['mode']} warnings={r['warnings']} {info}")
-        if a is None or b is None or a >= b or not all(x["cites"] for x in r["sentences"]):
+        if a is None or b is None or a > b - 3 or not all(x["cites"] for x in r["sentences"]):
             raise RuntimeError(f"not easier or lost citations: {info}")
         return info
     results.append(await probe("easyread:rewrite", easyread_check()))

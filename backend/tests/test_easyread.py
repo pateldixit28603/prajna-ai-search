@@ -133,3 +133,23 @@ def test_easyread_api(tmp_path):
         assert not j["cached"] and j["sentences"] and j["original"] and j["level"] == "simple"
         assert c.post("/api/easyread", json={"turn_id": turn_id, "thread_id": tid, "level": "x"}).status_code == 400
         assert c.post("/api/easyread", json={"turn_id": turn_id, "thread_id": "other"}).status_code == 404
+
+
+def test_too_hard_rewrite_is_retried(tmp_path):
+    calls = []
+    copied = [{"text": o["text"], "from": [k + 1]} for k, o in enumerate(ORIG)]       # a "rewrite" that copies the answer
+
+    def handler(req: httpx.Request):
+        if req.url.path.endswith("/ranking"):
+            body = json.loads(req.content)
+            return httpx.Response(200, json={"rankings": [{"index": i, "logit": -1.0} for i, _ in enumerate(body["passages"])]})
+        user = json.loads(req.content)["messages"][1]["content"]
+        calls.append("still too hard" in user)
+        got = GOOD[:4] if "still too hard" in user else copied
+        return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps({"sentences": got})}}]})
+
+    s = make_settings(tmp_path, key="nvapi-test")
+    nv = NvidiaClient(s, client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    out = asyncio.run(easyread(SimpleNamespace(nv=nv, s=s), TURN))
+    assert calls == [False, True] and out["summary"]["sentences"] == 4
+    assert out["after"]["grade"] < out["before"]["grade"] - 5

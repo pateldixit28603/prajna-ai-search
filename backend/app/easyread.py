@@ -42,15 +42,22 @@ TRACED = 0.45                # trace score from which a sentence counts as clear
 ABS_SHIFT = 2.5              # Rerank 8B logit -2.5 -> strength 0.5 (as in the citation check)
 BETTER_BY = 2.0              # another answer sentence this many logits better than the named ones is added to the trace
 
-SYSTEM = """You rewrite an answer so that {who} can read it easily.
+SYSTEM = """You rewrite an answer so that {who} can read it easily. Aim for US school grade {target} or lower.
 Rules:
-- Short sentences (at most {max_words} words) and everyday words. Replace a hard word with a simple one when the
-  meaning stays exactly the same; keep a technical name when there is no simple word for it.
+- Split every long sentence into two or three short ones (at most {max_words} words each). Never copy an answer
+  sentence as it is unless it is already short and simple.
+- Use everyday words. Replace a hard word with a simple one when the meaning stays the same ("began" not
+  "commenced", "chips" not "semiconductors" when that is what is meant); keep a technical name when there is no
+  simple word for it.
 - Keep every fact, number, date and name exactly as the ANSWER gives it. Do NOT add any fact, number, name, example
   or opinion that is not in the ANSWER, and do not calculate anything new.
 - You may leave out a detail that is too hard, but keep the main points, in the same order.
 - Write in {language}.
 - For every sentence you write, list the numbers of the ANSWER sentences it comes from.
+Example. ANSWER: "1. The Amazon River, which flows through Peru, Colombia and Brazil, discharges more water than any
+other river in the world." -> {{"sentences": [{{"text": "The Amazon is a river.", "from": [1]}}, {{"text": "It flows
+through Peru, Colombia and Brazil.", "from": [1]}}, {{"text": "No other river in the world carries more water.",
+"from": [1]}}]}}
 Return ONLY compact JSON: {{"sentences": [{{"text": "...", "from": [1]}}, ...]}}"""
 
 _OBJ = re.compile(r'\{\s*"text"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"from"\s*:\s*\[([^\]]*)\]\s*\}')
@@ -230,23 +237,34 @@ def plain_fallback(original: list[dict], max_words: int) -> list[dict]:
 
 # ---------------------------------------------------------------- run
 
-async def _rewrite(engine, original: list[dict], level: str, lang: str, warnings: list[str]) -> tuple[list[dict], str | None]:
+async def _rewrite(engine, original: list[dict], level: str, lang: str, warnings: list[str],
+                   feedback: str = "") -> tuple[list[dict], str | None]:
     nv, s = engine.nv, engine.s
     cfg = LEVELS[level]
     language = LANGUAGES.get(lang, {}).get("name", "the language of the ANSWER")
-    msgs = [{"role": "system", "content": SYSTEM.format(who=cfg["who"], max_words=cfg["max_words"], language=language)},
-            {"role": "user", "content": "ANSWER:\n" + "\n".join(f"{k + 1}. {o['text']}" for k, o in enumerate(original))}]
+    msgs = [{"role": "system", "content": SYSTEM.format(who=cfg["who"], max_words=cfg["max_words"], language=language, target=cfg["target"])},
+            {"role": "user", "content": "ANSWER:\n" + "\n".join(f"{k + 1}. {o['text']}" for k, o in enumerate(original))
+             + (f"\n\n{feedback}" if feedback else "")}]
     for m in dict.fromkeys([s.llm_model, s.llm_backup_model, s.llm_fast_model]):
         try:
-            raw = await asyncio.wait_for(nv.chat(msgs, model=m, temperature=0.2, max_tokens=2200), 45)
+            raw = await asyncio.wait_for(nv.chat(msgs, model=m, temperature=0.4 if feedback else 0.2, max_tokens=2200), 45)
         except Exception as e:
             log.warning("easy read rewrite failed on %s: %r", m, e)
             continue
         got = parse_sentences(raw)
         if got:
             return got, served_by(nv, m)
-    warnings.append("NVIDIA could not rewrite this answer right now, so Prajna only shortened its sentences in code")
+    if not feedback:
+        warnings.append("NVIDIA could not rewrite this answer right now, so Prajna only shortened its sentences in code")
     return [], None
+
+
+def too_hard(raw: list[dict], before: dict, lang: str, target: int) -> float | None:
+    """The grade of a rewrite that is still too hard (English only), else None."""
+    if lang != "en" or before.get("grade") is None:
+        return None
+    g = readability([str(x.get("text") or "") for x in raw], lang)["grade"]
+    return g if g is not None and g > target + 3 and g > before["grade"] - 3 else None
 
 
 async def _rerank(nv, texts: list[str], original: list[dict]) -> tuple[list | None, str]:
@@ -278,6 +296,16 @@ async def easyread(engine, turn: dict, level: str = "simple") -> dict:
     removed: list[dict] = []
     if original and getattr(nv, "enabled", False):
         raw, model = await _rewrite(engine, original, level, lang, warnings)
+        before = readability([o["text"] for o in original], lang)
+        g = too_hard(raw, before, lang, cfg["target"]) if raw else None
+        if g is not None:                              # one more try, told how hard the first one still was
+            again, m2 = await _rewrite(engine, original, level, lang, warnings, feedback=(
+                f"Your first rewrite was still too hard (US grade {g:.0f}; the goal is grade {cfg['target']}). Write "
+                f"much shorter sentences (at most {cfg['max_words']} words) and plainer words, keeping the same facts."))
+            if again:
+                g2 = readability([str(x.get("text") or "") for x in again], lang)["grade"]
+                if g2 is not None and g2 < g:
+                    raw, model = again, m2
         logits = None
         if raw:
             texts = [re.sub(r"\[\d{1,2}\]", "", str(x.get("text") or "")).strip() for x in raw[:MAX_OUT]]
