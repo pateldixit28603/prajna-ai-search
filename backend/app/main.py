@@ -39,6 +39,7 @@ from .agreement import agreement as run_agreement
 from .quiz import quiz as run_quiz
 from .citecheck import citecheck as run_citecheck
 from .coverage import coverage as run_coverage
+from .easyread import LEVELS as EASY_LEVELS, easyread as run_easyread
 from .mindmap import mindmap as run_mindmap
 from .freshness import freshness as run_freshness
 from .speak import clean_spoken, spoken as run_spoken
@@ -256,7 +257,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -793,6 +794,37 @@ async def coverage_route(req: FactsRequest, request: Request):
         raise HTTPException(502, f"Coverage check failed: {type(e).__name__}. Try again in a moment.")
     if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a fallback result
         store.save_meta(turn["id"], "coverage", out)
+    return out | {"cached": False}
+
+
+class EasyReadRequest(FactsRequest):
+    level: str = Field("simple", max_length=16)
+
+
+@app.post("/api/easyread")
+async def easyread_route(req: EasyReadRequest, request: Request):
+    """Easy read: the answer rewritten in plain words by NVIDIA Nemotron, every sentence checked in code and traced
+    back to the answer (and its [n] sources) with NVIDIA Rerank 8B; reading level before/after (cached per level)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat"):
+        raise HTTPException(404, "Answer not found. Ask the question again to read it in plain words.")
+    if req.level not in EASY_LEVELS:
+        raise HTTPException(400, f"Unknown level. Use one of: {', '.join(EASY_LEVELS)}.")
+    key = f"easyread_{req.level}"
+    cached = turn["meta"].get(key)
+    if cached and not req.refresh:
+        return cached | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await run_easyread(request.app.state.engine, turn, req.level)
+    except Exception as e:
+        log.exception("easy read failed")
+        raise HTTPException(502, f"Easy read failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a fallback result
+        store.save_meta(turn["id"], key, out)
     return out | {"cached": False}
 
 

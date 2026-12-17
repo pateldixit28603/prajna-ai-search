@@ -419,6 +419,25 @@ async def main() -> None:
             raise RuntimeError(f"expected answered and missing parts: {rows}")
         return f"model={r['model']} {r['summary']} | {rows}"
     results.append(await probe("coverage:aspects", coverage_check()))
+    # Easy read: Nemotron rewrites in plain words, code checks every sentence, Rerank 8B traces it back to the answer
+    from app.easyread import easyread as _easyread
+    async def easyread_check():
+        turn = {"question": "What is Nvidia?",
+                "answer": ("Nvidia Corporation, an American multinational technology company headquartered in Santa Clara, "
+                           "California, was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem [1]. "
+                           "It designs graphics processing units, specialised processors that accelerate the rendering of "
+                           "images, and later became dominant in artificial intelligence hardware [1]."),
+                "sources": [{"n": 1, "title": "Nvidia", "url": "https://en.wikipedia.org/wiki/Nvidia"}], "meta": {}}
+        r = await _easyread(SimpleNamespace(nv=nv, s=settings), turn, "simple")
+        b, a = r["before"]["grade"], r["after"]["grade"]
+        info = (f"model={r['model']} grade {b}->{a} sentences={r['summary']['sentences']} kept={r['summary']['kept']}/"
+                f"{r['summary']['points']} removed={[x['reason'] for x in r['removed']]} rerank={[x['rerank'] for x in r['sentences']]}")
+        if r["mode"] != "nvidia":
+            raise RuntimeError(f"mode={r['mode']} warnings={r['warnings']} {info}")
+        if a is None or b is None or a >= b or not all(x["cites"] for x in r["sentences"]):
+            raise RuntimeError(f"not easier or lost citations: {info}")
+        return info
+    results.append(await probe("easyread:rewrite", easyread_check()))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
     from app.builder import build_stream
     async def build_html():

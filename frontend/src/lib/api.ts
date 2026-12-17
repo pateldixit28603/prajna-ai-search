@@ -718,6 +718,32 @@ export async function getCoverage(body: { turn_id: number; thread_id: string; re
   return r.json();
 }
 
+export type EasyLevel = "simple" | "child";
+export type Readability = {
+  sentences: number; words: number; words_per_sentence: number;
+  grade: number | null; band: "Easy" | "Plain" | "Fairly hard" | "Hard" | null; long_words_pct: number | null;
+};
+export type EasySentence = { i: number; text: string; from: number[]; cites: number[]; score: number | null; rerank: number | null };
+export type EasyReadResult = {
+  mode: "nvidia" | "partial" | "code"; model: string | null; rerank: string | null;
+  level: EasyLevel; levels: Record<EasyLevel, string>; lang: string;
+  sentences: EasySentence[]; original: { i: number; text: string; cites: number[] }[];
+  removed: { text: string; reason: string }[]; left_out: number[];
+  before: Readability; after: Readability;
+  summary: { points: number; kept: number; sentences: number; removed: number; traced: number; cited: number };
+  target_grade: number; threshold: number; sources: { n: number; title: string; url: string; domain: string }[];
+  warnings: string[]; cached?: boolean;
+};
+
+/** Easy read: the answer in plain words (NVIDIA Nemotron), every sentence checked in code and traced back (Rerank 8B). */
+export async function getEasyRead(body: { turn_id: number; thread_id: string; level: EasyLevel; refresh?: boolean }): Promise<EasyReadResult> {
+  const r = await fetch(`${BASE}/api/easyread`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type TrendPoint = { t: number; year: number; date: string; value: number; text: string; ref: { label: string; url: string } | null };
 export type TrendCheck = {
   text: string; cites: number[]; says: string; says_value: number; t: number; status: "match" | "differs";
