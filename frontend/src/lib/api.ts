@@ -744,6 +744,29 @@ export async function getEasyRead(body: { turn_id: number; thread_id: string; le
   return r.json();
 }
 
+export type OpinionStatus = "agree" | "differs" | "only_first" | "only_second";
+export type OpinionPoint = {
+  i: number; text: string; cites: number[]; status: OpinionStatus; match: number | null; score: number;
+  rerank: number | null; numbers: { first: string[]; second: string[] } | null;
+};
+export type OpinionSecond = { j: number; text: string; cites: number[]; status: OpinionStatus; match: number | null; score: number };
+export type SecondOpinionResult = {
+  mode: "nvidia" | "partial" | "code"; first_model: string | null; model: string | null; model_name: string | null;
+  rerank: string | null; lang: string; answer: string; points: OpinionPoint[]; second: OpinionSecond[];
+  summary: { points: number; second_points: number; agree: number; differs: number; only_first: number; only_second: number; consensus: number; verdict: string };
+  agree_at: number; seconds: number | null; total_seconds: number;
+  sources: { n: number; title: string; url: string; domain: string }[]; warnings: string[]; cached?: boolean;
+};
+
+/** Second opinion: an independent NVIDIA model answers from the same sources; Rerank 8B matches the two point by point. */
+export async function getSecondOpinion(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<SecondOpinionResult> {
+  const r = await fetch(`${BASE}/api/secondopinion`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type TrendPoint = { t: number; year: number; date: string; value: number; text: string; ref: { label: string; url: string } | null };
 export type TrendCheck = {
   text: string; cites: number[]; says: string; says_value: number; t: number; status: "match" | "differs";

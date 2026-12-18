@@ -54,6 +54,10 @@ class Settings:
     # DEGRADED, retires it, ...). Comma-separated; empty to disable.
     llm_spare_models: list[str] = field(default_factory=lambda: [m.strip() for m in os.getenv(
         "LLM_SPARE_MODELS", "nvidia/nemotron-3-ultra-550b-a55b").split(",") if m.strip()])
+    # Second opinion: independent models asked to answer the same question from the same sources (the model that
+    # wrote the answer is always skipped; the regular Nemotron models follow as backups). Comma-separated.
+    second_opinion_models: list[str] = field(default_factory=lambda: [m.strip() for m in os.getenv(
+        "SECOND_OPINION_MODELS", "nvidia/nemotron-3-ultra-550b-a55b").split(",") if m.strip()])
     # How long a model NVIDIA reported as unavailable is skipped before it is tried again (seconds).
     llm_down_seconds: float = field(default_factory=lambda: float(os.getenv("LLM_DOWN_SECONDS", "600")))
     # Prajna Build (website builder): model that writes the HTML/CSS/JS. Falls back to llm_model, then the backup.

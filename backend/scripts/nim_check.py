@@ -438,6 +438,30 @@ async def main() -> None:
             raise RuntimeError(f"not easier or lost citations: {info}")
         return info
     results.append(await probe("easyread:rewrite", easyread_check()))
+    # Second opinion: an independent model (Nemotron 3 Ultra first) answers from the same passages, Rerank 8B matches
+    from app.secondopinion import second_opinion as _second
+    async def second_check():
+        turn = {"question": "When was Nvidia founded and how many people does it employ?",
+                "answer": ("Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem [1]. "
+                           "It is headquartered in Santa Clara, California [1]. Nvidia employs about 29,600 people [2]."),
+                "sources": [{"n": 1, "title": "Nvidia", "url": "https://en.wikipedia.org/wiki/Nvidia"},
+                            {"n": 2, "title": "Nvidia annual report", "url": "https://investor.nvidia.com"}],
+                "meta": {"lang": "en", "passages": {
+                    "1": ["Nvidia Corporation was founded on April 5, 1993, by Jensen Huang, Chris Malachowsky and "
+                          "Curtis Priem. The company is headquartered in Santa Clara, California."],
+                    "2": ["As of the end of fiscal year 2025, Nvidia had approximately 36,000 employees in 38 countries."]},
+                    "trace": {"stages": [{"id": "answer", "model": "Nemotron 3.5 Lightning"}]}}}
+        r = await _second(SimpleNamespace(nv=nv, s=settings), turn)
+        sm = r["summary"]
+        info = (f"model={r['model']} in {r['seconds']}s agree={sm['agree']} differs={sm['differs']} "
+                f"only_first={sm['only_first']} only_second={sm['only_second']} "
+                f"scores={[(p['status'], p['score'], p['rerank']) for p in r['points']]} warnings={r['warnings']}")
+        if r["mode"] != "nvidia" and not (r["model"] and r["rerank"]):
+            raise RuntimeError(f"mode={r['mode']} {info}")
+        if sm["agree"] < 1 or sm["differs"] < 1:      # founding agrees; 29,600 vs the source's 36,000 must differ
+            raise RuntimeError(f"agreement and the planted conflict not both found: {info}")
+        return info
+    results.append(await probe("secondopinion:compare", second_check(), timeout=120, limit=600))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
     from app.builder import build_stream
     async def build_html():
