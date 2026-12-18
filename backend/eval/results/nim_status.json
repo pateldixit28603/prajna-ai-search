@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18 00:56 UTC",
+  "date": "2026-12-18 16:50 UTC",
   "key_present": true,
   "results": [
     {
@@ -20,17 +20,17 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": true,
-      "detail": "[-2.4418020248413086, -3.17915415763855]"
+      "detail": "[-2.4431040287017822, -3.1775636672973633]"
     },
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 4.7s, keys=['artifacts'], finish=SUCCESS, 86 KB"
+      "detail": "HTTP 200 in 4.4s, keys=['artifacts'], finish=CONTENT_FILTERED, 6 KB"
     },
     {
       "check": "image:rank",
-      "ok": true,
-      "detail": "nemotron-3.5-super-vl-120b-a12b scores=[0.86, 0.86] (NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"det)"
+      "ok": false,
+      "detail": "RuntimeError: no ranker answered. NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '3072 | judges: nemotron-3.5-super-vl-120b-a12b: HTTP 503: {\"error\":{\"message\":\"content safety screening is temporarily unavailable\"}}; nemotron-3-nano-omni-30b-a3b-reasoning: HTTP 503: {\"error\":{\"message\":\"content safety screening is temporarily unavailable\"}}; gemma-3-12b-it: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3"
     },
     {
       "check": "image:google",
@@ -85,12 +85,12 @@
     {
       "check": "quiz:questions",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b questions=4 dropped=1"
+      "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
     },
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=4 facts=4 dropped=0 rerank=yes"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=4 dropped=0 rerank=yes"
     },
     {
       "check": "places:map",
@@ -100,7 +100,7 @@
     {
       "check": "glossary:terms",
       "ok": true,
-      "detail": "nemotron-3.5-bolt-e4b terms=4 (Transformer (deep learning), Attention (machine learning), GPU cluster, CUDA) r"
+      "detail": "nemotron-3.5-bolt-e4b terms=5 (Neural network (machine learning), Transformer (deep learning), Attention Is Al"
     },
     {
       "check": "connections:graph",
@@ -125,47 +125,47 @@
     {
       "check": "easyread:rewrite",
       "ok": true,
-      "detail": "model=nvidia/nemotron-3.5-lightning-30b-a3b grade 18.0->11.0 sentences=6 kept=2/2 removed=[] rerank=[-1.46, -2"
+      "detail": "model=nvidia/nemotron-3.5-lightning-30b-a3b grade 18.0->11.3 sentences=6 kept=2/2 removed=[] rerank=[-1.45, -2"
     },
     {
       "check": "secondopinion:compare",
-      "ok": true,
-      "detail": "model=nvidia/nemotron-3-ultra-550b-a55b in 1.8s agree=1 differs=1 only_first=1 only_second=0 scores=[('agree', 0.604, -1.9), ('only_first', 0.233, -2.95), ('differs', 0.349, -2.91)] warnings=[]"
+      "ok": false,
+      "detail": "RuntimeError: agreement and the planted conflict not both found: model=nvidia/nemotron-3.5-bolt-e4b in 5.6s agree=2 differs=0 only_first=1 only_second=2 scores=[('agree', 0.771, -1.69), ('agree', 0.833, -1.55), ('only_first', 0.412, -2.13)] warnings=['Nemotron 3 Ultra did not answer in time, so Nemotron 3.5 Bolt gave the second opinion']"
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 9.7s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 11.72s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 2.64s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 5.67s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 4 citations, sources=['stackoverflow']"
+      "detail": "2 code block(s), 3 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=10/10"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=9/10"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Against has the stronger evidence for=7.0(3 backed) against=8.5(4 backed) 5.7s"
+      "detail": "For has the stronger evidence for=8.0(4 backed) against=5.5(2 backed) 10.6s"
     },
     {
       "check": "tts:magpie",
       "ok": true,
-      "detail": "magpie en=188KB hi=82KB"
+      "detail": "magpie en=188KB hi=100KB"
     },
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? What's on your mind?"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? How's your day going?"
     }
   ],
   "catalog": [
