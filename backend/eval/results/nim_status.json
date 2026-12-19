@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19 01:02 UTC",
+  "date": "2026-12-19 16:04 UTC",
   "key_present": true,
   "results": [
     {
@@ -45,7 +45,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 1.1s, keys=['artifacts'], finish=CONTENT_FILTERED, 6 KB"
+      "detail": "HTTP 200 in 2.2s, keys=['artifacts'], finish=CONTENT_FILTERED, 6 KB"
     },
     {
       "check": "image:rank",
@@ -94,8 +94,8 @@
     },
     {
       "check": "timeline:events",
-      "ok": false,
-      "detail": "TimeoutError: "
+      "ok": true,
+      "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
     },
     {
       "check": "agreement:matrix",
@@ -105,22 +105,22 @@
     {
       "check": "quiz:questions",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
+      "detail": "nemotron-3.5-lightning-30b-a3b questions=4 dropped=1"
     },
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=3 facts=3 dropped=1 rerank=yes"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=4 dropped=0 rerank=yes"
     },
     {
       "check": "places:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b places=2 (Taj Mahal, Humayun's tomb) span=176km"
+      "detail": "nemotron-3.5-lightning-30b-a3b places=5 (Taj Mahal, Agra, India, Humayun's tomb, Delhi) span=850km"
     },
     {
       "check": "glossary:terms",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b terms=4 (Transformer (deep learning), Attention (machine learning), GPU cluster"
+      "detail": "nemotron-3.5-lightning-30b-a3b terms=5 (Neural network (machine learning), Transformer (deep learning), Attent"
     },
     {
       "check": "connections:graph",
@@ -140,7 +140,7 @@
     {
       "check": "coverage:aspects",
       "ok": false,
-      "detail": "RuntimeError: expected answered and missing parts: What is Nvidia's primary business focus? gap a=0.356 s=0.372 r=-2.12; How did Nvidia evolve from GPUs to AI leadership? gap a=0.336 s=0.262 r=-2.61; What are Nvidia's key financial me"
+      "detail": "RuntimeError: expected answered and missing parts: What is Nvidia's primary business and market position? gap a=0.309 s=0.298 r=-2.45; How has Nvidia's stock price and valuation changed recently? gap a=0.251 s=0.201 r=-2.91; What are "
     },
     {
       "check": "easyread:rewrite",
@@ -150,7 +150,7 @@
     {
       "check": "secondopinion:compare",
       "ok": true,
-      "detail": "model=nvidia/nemotron-3-ultra-550b-a55b in 0.9s agree=1 differs=1 only_first=1 only_second=0 scores=[('agree', 0.604, -1.9), ('only_first', 0.234, -2.94), ('differs', 0.361, -2.9)] warnings=[]"
+      "detail": "model=nvidia/nemotron-3-ultra-550b-a55b in 4.9s agree=2 differs=1 only_first=0 only_second=1 scores=[('agree', 0.769, -1.71), ('agree', 0.82, -1.66), ('differs', 0.386, -2.34)] warnings=[]"
     },
     {
       "check": "sourcemix:voices",
@@ -160,27 +160,27 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 11.22s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 14.66s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.54s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 5.64s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 0 citations, sources=['mdn', 'stackoverflow', 'wikipedia']"
+      "detail": "1 code block(s), 3 citations, sources=['mdn', 'stackoverflow', 'wikipedia']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3-ultra-550b-a55b editions=6 common=5 diffs=5 quotes=20/21"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=9/9"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "For has the stronger evidence for=4.5(2 backed) against=0.5(0 backed) 72.0s"
+      "detail": "Too close to call for=5.0(2 backed) against=4.0(1 backed) 99.7s"
     },
     {
       "check": "tts:magpie",
