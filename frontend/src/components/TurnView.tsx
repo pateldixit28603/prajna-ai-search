@@ -1,4 +1,4 @@
-import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users } from "lucide-react";
+import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes } from "lucide-react";
 import { useRef, useState } from "react";
 import { splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
@@ -7,6 +7,7 @@ import CiteCheck from "./CiteCheck";
 import Coverage from "./Coverage";
 import EasyRead from "./EasyRead";
 import SecondOpinion from "./SecondOpinion";
+import SourceMix from "./SourceMix";
 import Answer from "./Answer";
 import FactCard from "./FactCard";
 import Glossary from "./Glossary";
@@ -173,7 +174,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
             key={t}
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
-            title={t === "glassbox" ? "See every step behind this answer: NVIDIA models, timings, rerank scores"
+            title={t === "sources" ? "Every source, and how independent they really are: publishers, sources that echo each other, and which points two or more independent voices back (NVIDIA Embed 1B + Rerank 8B)"
+              : t === "glassbox" ? "See every step behind this answer: NVIDIA models, timings, rerank scores"
               : t === "easyread" ? "The same answer in short sentences and everyday words, every sentence checked and traced back to its source (NVIDIA Nemotron + Rerank 8B)"
               : t === "citations" ? "Check every citation: does the cited source really back its sentence? Scored by NVIDIA Rerank 8B"
               : t === "coverage" ? "What a complete answer to this question needs, and which parts the answer and its sources really cover (NVIDIA Nemotron + Rerank 8B)"
@@ -226,6 +228,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         <ResearchPanel query={turn.queries[0] || turn.question} />
       ) : tab === "sources" ? (
         <div className="mt-5">
+          {!chat && <SourceMix turn={turn} threadId={threadId} />}
+          <h4 className={`${!chat && turn.stage === "done" && turn.turnId != null && threadId ? "mt-6" : ""} mb-2 text-xs font-semibold uppercase tracking-wide text-muted`}>All sources</h4>
           <SourceList sources={turn.sources} />
         </div>
       ) : (
@@ -298,6 +302,13 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                   className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
                   title="Ask a second NVIDIA model to answer from the same sources, and compare the two point by point">
                   <Users size={13} /> Second opinion
+                </button>
+              )}
+              {turn.answer && !chat && turn.turnId != null && turn.sources.length > 1 && (
+                <button onClick={() => { setTab("sources"); top.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                  className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
+                  title="How many independent voices are behind this answer, and which points rest on just one?">
+                  <Shapes size={13} /> Source mix
                 </button>
               )}
               {turn.answer && !chat && <InfographicButton turnId={turn.turnId} threadId={threadId} />}

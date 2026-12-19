@@ -41,6 +41,7 @@ from .citecheck import citecheck as run_citecheck
 from .coverage import coverage as run_coverage
 from .easyread import LEVELS as EASY_LEVELS, easyread as run_easyread
 from .secondopinion import second_opinion as run_second_opinion
+from .sourcemix import source_mix as run_source_mix
 from .mindmap import mindmap as run_mindmap
 from .freshness import freshness as run_freshness
 from .speak import clean_spoken, spoken as run_spoken
@@ -258,7 +259,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -850,6 +851,30 @@ async def second_opinion_route(req: FactsRequest, request: Request):
         raise HTTPException(502, f"Second opinion failed: {type(e).__name__}. Try again in a moment.")
     if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a fallback result
         store.save_meta(turn["id"], "second_opinion", out)
+    return out | {"cached": False}
+
+
+@app.post("/api/sourcemix")
+async def source_mix_route(req: FactsRequest, request: Request):
+    """Source mix: how many independent voices are behind an answer (publishers and authors in code, echoes found with
+    NVIDIA Embed 1B), and which points two or more of them back (NVIDIA Rerank 8B + code). Cached with the answer."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat") or not turn["answer"]:
+        raise HTTPException(404, "Answer not found. Ask the question again to weigh its sources.")
+    cached = turn["meta"].get("sourcemix")
+    if cached and not req.refresh:
+        return cached | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await run_source_mix(request.app.state.engine, turn)
+    except Exception as e:
+        log.exception("source mix failed")
+        raise HTTPException(502, f"Source mix failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a fallback result
+        store.save_meta(turn["id"], "sourcemix", out)
     return out | {"cached": False}
 
 

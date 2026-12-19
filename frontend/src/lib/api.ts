@@ -798,3 +798,34 @@ export async function getTrends(body: { turn_id: number; thread_id: string; refr
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
 }
+
+export type MixSource = {
+  n: number; title: string; url: string; domain: string; kind: string; origin: string; year: number | null;
+  has_text: boolean; voice: number | null;
+};
+export type MixVoice = { id: number; label: string; origins: string[]; kind: string; members: number[]; reason: string };
+export type MixEcho = { a: number; b: number; cosine: number | null; shared: number; why: string };
+export type MixBacking = { n: number; score: number; quote: string; cited: boolean; voice: number | null };
+export type MixPoint = {
+  i: number; text: string; cites: number[]; backing: MixBacking[]; voices: number[];
+  status: "corroborated" | "single" | "unbacked"; extra: number[];
+};
+export type SourceMixResult = {
+  mode: "nvidia" | "code"; embed: string | null; rerank: string | null;
+  sources: MixSource[]; voices: MixVoice[]; echoes: MixEcho[]; points: MixPoint[];
+  closest: { a: number; b: number; cosine: number }[];
+  summary: {
+    corroborated: number; single: number; unbacked: number; sources: number; voices: number; echoes: number;
+    points: number; kinds: { kind: string; count: number }[]; score: number | null; verdict: string;
+  };
+  warnings: string[]; thresholds: { echo_cosine: number; echo_wording: number }; cached?: boolean;
+};
+
+/** Source mix: independent voices behind an answer (Embed 1B finds echoes) and the points 2+ of them back (Rerank 8B). */
+export async function getSourceMix(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<SourceMixResult> {
+  const r = await fetch(`${BASE}/api/sourcemix`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}

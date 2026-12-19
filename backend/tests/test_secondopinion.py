@@ -142,3 +142,14 @@ def test_second_opinion_api(tmp_path):
         j = r.json()
         assert not j["cached"] and j["points"] and j["answer"] and "summary" in j
         assert c.post("/api/secondopinion", json={"turn_id": turn_id, "thread_id": "other"}).status_code == 404
+
+
+def test_differs_when_same_source_but_few_shared_words():
+    # 2026-12-18 daily check: "employs about 29,600 people [2]" vs "approximately 36,000 employees in 38 countries [2]"
+    first = answer_sentences("Nvidia employs about 29,600 people [2].")
+    second = answer_sentences("As of fiscal 2025, the company had approximately 36,000 employees in 38 countries [2].")
+    pts, sec = compare(first, second, [[-2.13]])
+    assert pts[0]["status"] == "differs" and pts[0]["numbers"]["second"] == ["36000", "38"]
+    assert sec[0]["status"] == "differs"
+    other = answer_sentences("As of fiscal 2025, the company had approximately 36,000 employees in 38 countries [5].")
+    assert compare(first, other, [[-2.13]])[0][0]["status"] == "only_first"   # different source, few shared words

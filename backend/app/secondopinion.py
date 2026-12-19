@@ -11,7 +11,8 @@ shows point by point where the two answers agree, where they differ and what onl
               match = 60 % rerank strength + 40 % shared words
       ──► every point gets a status, computed in code:
               agree        the other answer says the same thing (and no number in it contradicts)
-              differs      the other answer talks about the same thing but every number/date in it is different
+              differs      the other answer talks about the same thing (shared words or the same cited source) but
+                           every number/date in it is different
               only one     the other answer doesn't say it
       ──► a consensus score (share of the first answer's points the second confirms) sums it up
 
@@ -126,8 +127,9 @@ def compare(first: list[dict], second: list[dict], logits: list[list[float] | No
             c = conflict(a["text"], second[j]["text"])
             if sc >= AGREE and (c or lex_share(a["text"], second[j]["text"]) >= MIN_SHARED):
                 status = "differs" if c else "agree"
-            elif sc >= RELATED and c and lex_share(a["text"], second[j]["text"]) >= 0.3:
-                status = "differs"
+            elif sc >= RELATED and c and (lex_share(a["text"], second[j]["text"]) >= 0.3
+                                          or set(a["cites"]) & set(second[j]["cites"])):
+                status = "differs"          # same topic, same cited source, different figures (2026-12-18 probe)
             nums = {"first": c[0], "second": c[1]} if c and status == "differs" else None
         if status != "only_first":
             best_for.setdefault(j, []).append(i)

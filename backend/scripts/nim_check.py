@@ -462,6 +462,36 @@ async def main() -> None:
             raise RuntimeError(f"agreement and the planted conflict not both found: {info}")
         return info
     results.append(await probe("secondopinion:compare", second_check(), timeout=120, limit=600))
+    # Source mix: Embed 1B finds sources that echo each other, Rerank 8B counts the independent voices behind each point
+    from app.sourcemix import source_mix as _mix
+    async def sourcemix_check():
+        p1 = ("Nvidia was founded on April 5, 1993, by Jensen Huang, Chris Malachowsky and Curtis Priem. "
+              "The company is headquartered in Santa Clara, California.")
+        turn = {"question": "When was Nvidia founded?",
+                "answer": ("Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem [1][3]. "
+                           "Nvidia introduced the CUDA platform in 2006 [2]."),
+                "sources": [{"n": 1, "title": "Nvidia", "url": "https://en.wikipedia.org/wiki/Nvidia", "domain": "en.wikipedia.org", "source": "wikipedia"},
+                            {"n": 2, "title": "CUDA", "url": "https://en.wikipedia.org/wiki/CUDA", "domain": "en.wikipedia.org", "source": "wikipedia"},
+                            {"n": 3, "title": "Nvidia history", "url": "https://example.com/nvidia", "domain": "example.com", "source": "web"},
+                            {"n": 4, "title": "GPU computing", "url": "https://arxiv.org/abs/0", "domain": "arxiv.org", "source": "arxiv",
+                             "authors": ["J. Smith"]}],
+                "meta": {"passages": {
+                    "1": [p1],
+                    "2": ["CUDA is a parallel computing platform that Nvidia introduced in 2006 for general-purpose GPU computing."],
+                    "3": ["Founded in 1993 by three engineers, Jensen Huang, Chris Malachowsky and Curtis Priem, Nvidia "
+                          "started out making graphics chips for PC gaming."],
+                    "4": ["Since Nvidia released CUDA in 2006, GPUs have been used for scientific computing and deep learning."]}}}
+        r = await _mix(SimpleNamespace(nv=nv, s=settings), turn)
+        sm = r["summary"]
+        info = (f"voices={sm['voices']} echoes={sm['echoes']} corroborated={sm['corroborated']} single={sm['single']} "
+                f"unbacked={sm['unbacked']} score={sm['score']} closest={[(c['a'], c['b'], c['cosine']) for c in r['closest']]} "
+                f"points={[(p['status'], p['voices']) for p in r['points']]} warnings={r['warnings']}")
+        if r["mode"] != "nvidia":
+            raise RuntimeError(f"mode={r['mode']} {info}")
+        if sm["voices"] != 3 or sm["corroborated"] != 2:   # [1]+[2] one publisher; [3] and [4] independent
+            raise RuntimeError(f"expected 3 voices and both points corroborated: {info}")
+        return info
+    results.append(await probe("sourcemix:voices", sourcemix_check(), timeout=90, limit=600))
     # Prajna Build: the code model must stream a complete, self-contained HTML page that passes the code checks
     from app.builder import build_stream
     async def build_html():
