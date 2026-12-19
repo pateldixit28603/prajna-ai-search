@@ -1,0 +1,757 @@
+{
+  "date": "2026-12-19",
+  "mode": "NVIDIA NIM (5/5 answers by the LLM)",
+  "categories_by": "keywords",
+  "items": [
+    {
+      "kind": "paper",
+      "topic": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+      "upvotes": 337,
+      "context": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector th",
+      "link": "https://huggingface.co/papers/2612.23279",
+      "question": "What does the new AI research paper \"AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 337 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "What does the new AI research paper \"AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks\" propose, and why does it matter?"
+        ],
+        "answer": "AASIST4 proposes a speech deepfake detector built on a W2V-BERT 2.0 front-end and a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora across 40+ languages [1]. It matters because it generalizes across unseen generators, languages, and channels, achieving a pooled EER of 4.05% on 15 public benchmarks—four times lower than the best released detector (16.3%) and the best system on 16 of 20 test sets [1]. The study finds the front-end matters most, training data accounts for the gap to released systems, augmentation is essential (without it, EER rises 59%), and KAN layers do not help at scale [1]. Transfer experiments and failure analysis show unseen generator families, adversarial filtering, unit selection, and commercial voices remain hard [1]. To measure progress, the authors introduce the Speech Anti-Spoofing Arena, an open leaderboard of 76 systems on 34 datasets, plus three new benchmarks: LRLspoof (66 languages), EchoOfDysarthria (dysarthric speech), and RuASD (Russian under realistic channels) [1]. The model, code, data, and Arena are released openly [1].",
+        "followups": [
+          "What are the latest developments on What does the new AI research paper \"AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks\" propose, and why does it matter?"
+        ],
+        "sources": [
+          {
+            "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+            "url": "https://doi.org/10.48550/arxiv.2612.23279",
+            "source": "openalex",
+            "snippet": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deep",
+            "published": "2026",
+            "authors": [
+              "Kirill Borodin",
+              "Maxim Maslov",
+              "Vasilii Kudryavtsev",
+              "German Berezin",
+              "Ksenia Lysikova",
+              "Nikita Vasiliev"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "cf27cd848281",
+            "domain": "doi.org",
+            "n": 1
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 8.009177043999898,
+          "search": 12.014396846999944,
+          "rank": 2.398205767000036,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 22.42179484999997,
+          "total": 32.650573572999974
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Long Live Anna's Archive",
+      "points": 1126,
+      "comments": 305,
+      "link": "https://murugappan.com/long-live-annas-archive/",
+      "discussion": "https://news.ycombinator.com/item?id=50951237",
+      "question": "Long Live Anna's Archive — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 1,126 points on Hacker News · 305 comments",
+      "result": {
+        "question": "Long Live Anna's Archive — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Long Live Anna's Archive — what is this about and why does it matter?"
+        ],
+        "answer": "Long Live Anna's Archive appears to be a contemporary digital preservation initiative, but the provided search results do not contain information about it. The results cover topics including Anna Botsford Comstock's archival work [1], the Internet Archive founded in 1996 [2], the television series 13 Reasons Why [3], neo-craft work [4], The Dress viral phenomenon [5], gender and rape law [6], robotic AI virtue [7], and uncertainty studies [8]. Without specific sources addressing Anna's Archive, I cannot provide details about its purpose or significance.",
+        "followups": [
+          "Tell me more about Finding Anna: The Archival Search for Anna Botsford Comstock",
+          "Tell me more about Internet Archive",
+          "What are the latest developments on Long Live Anna's Archive — what is this about and why does it matter?"
+        ],
+        "sources": [
+          {
+            "title": "Finding Anna: The Archival Search for Anna Botsford Comstock",
+            "url": "https://doi.org/10.7298/x44x55zb",
+            "source": "openalex",
+            "snippet": "Finding Anna: The Archival Search for Anna Botsford Comstock Karen Penders St. Clair, Ph. D. Cornell University 2017 Anna Botsford Comstock contributed significantly to fostering imagination in nature study education at the turn of the 20th century. Through the process of restori",
+            "published": "2017",
+            "authors": [
+              "St. Clair"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "eCommons (Cornell University)",
+              "license": "CC0 metadata"
+            },
+            "id": "d1ddd1f6e7a8",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Internet Archive",
+            "url": "https://en.wikipedia.org/wiki/Internet_Archive",
+            "source": "wikipedia",
+            "snippet": "The Internet Archive is an American non-profit library founded in 1996 by Brewster Kahle that runs a digital library website, archive.org. It provides free access to collections of digitized media including websites, software applications, music, audiovisual, and print materials.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-18T22:03:04Z",
+              "wikidata": "Q461"
+            },
+            "id": "102c0b669ebc",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "13 Reasons Why",
+            "url": "https://en.wikipedia.org/wiki/13_Reasons_Why",
+            "source": "wikipedia",
+            "snippet": "13 Reasons Why (also stylized as TH1RTEEN R3ASONS WHY) is an American teen drama television series based on the 2007 novel Thirteen Reasons Why by author Jay Asher. Developed for Netflix by Brian Yorkey and with Selena Gomez serving as an executive producer, the series stars Dyla",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-08T06:27:37Z",
+              "wikidata": "Q18464203"
+            },
+            "id": "7aeb533ab26c",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "What is ‘Neo-Craft’ Work, and Why it Matters",
+            "url": "https://doi.org/10.1177/01708406231213963",
+            "source": "openalex",
+            "snippet": "Existing research has highlighted a global return into fashion of craft work in the new century. Within this context, the term ‘neo-craft’ work has been used to identify innovative craft work practices characterized by an aura of ‘coolness’, which promise a less alienated form of",
+            "published": "2023",
+            "authors": [
+              "Alessandro Gandini",
+              "Alessandro Gerosa"
+            ],
+            "extra": {
+              "cited_by": 66,
+              "venue": "Organization Studies",
+              "license": "CC0 metadata"
+            },
+            "id": "741c11ee9a3c",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "The dress",
+            "url": "https://en.wikipedia.org/wiki/The_dress",
+            "source": "wikipedia",
+            "snippet": "The dress was a 2015 online viral phenomenon where viewers of photograph of a dress disagreed on whether the garment was blue and black, or white and gold. The phenomenon revealed differences in human colour perception and became the subject of scientific investigations into neur",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-16T17:52:13Z",
+              "wikidata": "Q19362881"
+            },
+            "id": "38d61d2ae1ff",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Can a Woman Rape a Man and Why Does It Matter?",
+            "url": "https://doi.org/10.1007/s11572-018-9485-6",
+            "source": "openalex",
+            "snippet": "Under current UK legislation, only a man can commit rape. This paper argues that this is an unjustified double standard that reinforces problematic gendered stereotypes about male and female sexuality. I first reject three potential justifications for making penile penetration a ",
+            "published": "2018",
+            "authors": [
+              "Natasha McKeever"
+            ],
+            "extra": {
+              "cited_by": 43,
+              "venue": "Criminal Law and Philosophy",
+              "license": "CC0 metadata"
+            },
+            "id": "89a0dda77576",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Can Robotic AI Systems Be Virtuous and Why Does This Matter?",
+            "url": "https://doi.org/10.1007/s12369-022-00887-w",
+            "source": "openalex",
+            "snippet": "Can Robotic AI Systems Be Virtuous and Why Does This Matter?",
+            "published": "2022",
+            "authors": [
+              "Mihaela Constantinescu",
+              "Roger Crisp"
+            ],
+            "extra": {
+              "cited_by": 63,
+              "venue": "International Journal of Social Robotics",
+              "license": "CC0 metadata"
+            },
+            "id": "9c9787d86612",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "What is Uncertainty and Why Does it Matter",
+            "url": "https://figshare.com/articles/report/What_is_Uncertainty_and_Why_Does_it_Matter_/26432353",
+            "source": "openalex",
+            "snippet": "Uncertainty defines our times. Whether it is in relation to climate change, disease outbreaks, financial volatility, natural disasters or political settlements, every media headline seems to assert that things are uncertain, and increasingly so. Uncertainty, where we do not know ",
+            "published": "2019",
+            "authors": [
+              "Ian Scoones"
+            ],
+            "extra": {
+              "cited_by": 91,
+              "venue": "Figshare",
+              "license": "CC0 metadata"
+            },
+            "id": "1a6973177cde",
+            "domain": "figshare.com",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 8.009512964999999,
+          "search": 8.370474897000008,
+          "rank": 5.417141235000031,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 21.797180525000044,
+          "total": 30.924696613000037
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.3333333333333333,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Gemini Helium",
+      "points": 597,
+      "comments": 478,
+      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "discussion": "https://news.ycombinator.com/item?id=50953587",
+      "question": "Gemini Helium — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 597 points on Hacker News · 478 comments",
+      "result": {
+        "question": "Gemini Helium — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Gemini Helium — what is this about and why does it matter?"
+        ],
+        "answer": "Gemini Helium does not appear to be a recognized scientific or technical term in the provided search results. The word \"Gemini\" in the results refers to Google's LLM family [1], DNA delivery nanoparticles [2], or the Manned Orbiting Laboratory program [4]. \"Helium\" appears in astrophysics contexts [3] and general web browser market data [5][6]. No source connects \"Gemini\" and \"Helium\" as a single concept [2]. If you meant a specific Gemini model variant or helium-related research, the available results do not contain that information.",
+        "followups": [
+          "Tell me more about Gemini (language model)",
+          "Tell me more about STRUCTURAL CHARACTERIZATION OF GEMINI-BASED NANOPARTICLES FOR DELIVERY OF DNA",
+          "What are the latest developments on Gemini Helium — what is this about and why does it matter?"
+        ],
+        "sources": [
+          {
+            "title": "Gemini (language model)",
+            "url": "https://en.wikipedia.org/wiki/Gemini_(language_model)",
+            "source": "wikipedia",
+            "snippet": "Gemini is a line of multimodal large language models (LLMs) developed by Google DeepMind. Originally comprising Gemini Pro, Gemini Deep Think, Gemini Flash, and Gemini Flash Lite, the family of models were announced on December 6, 2023. These models are used by the Gemini chatbot",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-18T19:00:11Z",
+              "wikidata": "Q123688361"
+            },
+            "id": "8ba2098f5029",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "STRUCTURAL CHARACTERIZATION OF GEMINI-BASED NANOPARTICLES FOR DELIVERY OF DNA",
+            "url": "http://hdl.handle.net/10388/ETD-2014-05-1619",
+            "source": "openalex",
+            "snippet": "Cationic gemini surfactants have been used for delivery of DNA into cells. These cationic surfactants are known to strongly bind to DNA to form a complex. In the dilute regimen, when the gemini-DNA complexes are mixed with helper neutral lipids, they undergo spontaneous assembly ",
+            "published": "2014",
+            "authors": [
+              "Osama Alaidi"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "University Library - University of Saskatchewan (University of Saskatchewan)",
+              "license": "CC0 metadata"
+            },
+            "id": "dfca21d7325f",
+            "domain": "hdl.handle.net",
+            "n": 2
+          },
+          {
+            "title": "New results on the helium stars in the galactic center using BEAR spectro-imagery",
+            "url": "https://doi.org/10.1051/0004-6361:20000227",
+            "source": "openalex",
+            "snippet": "Integral field spectroscopy of the central parsec of the Galactic Center was obtained at 2.06 μm using BEAR, an imaging Fourier Transform Spectrometer, at a spectral resolution of 74 km s-1. Sixteen stars were confirmed as \"helium stars\" by detecting the HeI 2.058 μm line in emis",
+            "published": "2001",
+            "authors": [
+              "Thibaut Paumard",
+              "J. P. Maillard",
+              "M. Morris",
+              "François Rigaut"
+            ],
+            "extra": {
+              "cited_by": 126,
+              "venue": "Astronomy and Astrophysics",
+              "license": "CC0 metadata"
+            },
+            "id": "39924c041a6c",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Manned Orbiting Laboratory",
+            "url": "https://en.wikipedia.org/wiki/Manned_Orbiting_Laboratory",
+            "source": "wikipedia",
+            "snippet": "The Manned Orbiting Laboratory (MOL) was part of the United States Air Force (USAF) human spaceflight program in the 1960s. The project was developed from early USAF concepts of crewed space stations as reconnaissance satellites, and was a successor to the canceled Boeing X-20 Dy",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T13:24:15Z",
+              "wikidata": "Q948200"
+            },
+            "id": "df37ed4b78e8",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Chromium (web browser)",
+            "url": "https://en.wikipedia.org/wiki/Chromium_(web_browser)",
+            "source": "wikipedia",
+            "snippet": "Chromium is a free and open-source web browser project, primarily developed and maintained by Google. It is a widely used codebase, providing the vast majority of code for Google Chrome and many other browsers, including Microsoft Edge, Samsung Browser, and Opera. The code is als",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T16:51:00Z",
+              "wikidata": "Q48524"
+            },
+            "id": "463b59fa7251",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "What Is the Matter? A Role-First Architecture for Matter Identities, Embedded Structures, and Connective Tissue",
+            "url": "https://doi.org/10.5281/zenodo.23239809",
+            "source": "openalex",
+            "snippet": "The science of matter has a language problem. The same words—state, phase, order, and regime—are used for different physical responsibilities, while different fields often use different words for closely related organizations. Matter identities, host-bound structures, mechanisms,",
+            "published": "2026",
+            "authors": [
+              "E Burton"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "50d5841791c5",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Movement, action, and the case for naturalistic neuroimaging: Why OPMs matter",
+            "url": "https://doi.org/10.1162/imag.a.1476",
+            "source": "openalex",
+            "snippet": "Contemporary neuroimaging has been optimised for experimental control rather than for the conditions under which neural systems evolved to operate. Accumulating theoretical and empirical work suggests that cognition, perception, and regulation emerge from ongoing sensorimotor cou",
+            "published": "2026",
+            "authors": [
+              "Oliver Case",
+              "Sarah N. Garfinkel",
+              "Pier David Lambiase",
+              "Gareth Robert Barnes"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "Imaging Neuroscience",
+              "license": "CC0 metadata"
+            },
+            "id": "9b90ae4f12a5",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Web browser",
+            "url": "https://en.wikipedia.org/wiki/Web_browser",
+            "source": "wikipedia",
+            "snippet": "A web browser, often abbreviated as browser, is an application for accessing websites. When a user requests a web page from a particular website, the browser retrieves its files from a web server and then displays the page on the user's screen. Browsers can also display content s",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-17T07:45:59Z",
+              "wikidata": "Q6368"
+            },
+            "id": "66ca0f0f216b",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 8.009504159000016,
+          "search": 12.012446977999957,
+          "rank": 6.764969347000033,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 26.786976298000013,
+          "total": 36.23098492899999
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.6,
+        "citation_validity": 1.0,
+        "faithfulness": 0.6666666666666666
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Anna's Archive",
+      "views": 229018,
+      "context": "Shadow library search engine",
+      "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
+      "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "👁 229,018 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Who or what is Anna's Archive, and what are the key facts to know?"
+        ],
+        "answer": "Anna's Archive is not mentioned in any of the provided search results. The available sources discuss Anna of Arendelle from Frozen [1], Anna Karenina from Leo Tolstoy's novel [2], the TV series Big Little Lies [3], What We Do in the Shadows [4], Billy Evans [5], and the hard problem of consciousness [6]. No information about Anna's Archive appears in these results [1].",
+        "followups": [
+          "Tell me more about Anna (Frozen)",
+          "Tell me more about Anna Karenina",
+          "What are the latest developments on Who or what is Anna's Archive, and what are the key facts to know?"
+        ],
+        "sources": [
+          {
+            "title": "Anna (Frozen)",
+            "url": "https://en.wikipedia.org/wiki/Anna_(Frozen)",
+            "source": "wikipedia",
+            "snippet": "Anna of Arendelle ( AH-nə) is a fictional character who appears in Walt Disney Animation Studios' 53rd animated fantasy film Frozen (2013) and its sequel Frozen 2 (2019). She is voiced by Kristen Bell as an adult. At the beginning of the film, Livvy Stubenrauch and Katie Lopez pr",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-12T03:05:01Z",
+              "wikidata": "Q15614636"
+            },
+            "id": "647f57eec214",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Anna Karenina",
+            "url": "https://en.wikipedia.org/wiki/Anna_Karenina",
+            "source": "wikipedia",
+            "snippet": "Anna Karenina (Russian: Анна Каренина, IPA: [ˈanːə kɐˈrʲenʲɪnə]) is a novel, first published in book form in 1878, by the Russian author Leo Tolstoy. Sometimes considered to be the greatest work of world literature, Tolstoy himself called it his first true novel. It was initially",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T13:52:52Z",
+              "wikidata": "Q147787"
+            },
+            "id": "40a4e2dd32e1",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Big Little Lies (TV series)",
+            "url": "https://en.wikipedia.org/wiki/Big_Little_Lies_(TV_series)",
+            "source": "wikipedia",
+            "snippet": "Big Little Lies is an American psychological dark comedy drama television series based on the 2014 novel by Liane Moriarty. Created and written by David E. Kelley, it aired on HBO from February 19, 2017, to July 21, 2019, encompassing 14 episodes and two seasons, although it was ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-27T22:07:35Z",
+              "wikidata": "Q19873404"
+            },
+            "id": "8a18b7754690",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "What We Do in the Shadows (TV series)",
+            "url": "https://en.wikipedia.org/wiki/What_We_Do_in_the_Shadows_(TV_series)",
+            "source": "wikipedia",
+            "snippet": "What We Do in the Shadows is an American comedy horror mockumentary fantasy television series created by Jemaine Clement, first broadcast on FX on March 27, 2019, until concluding its run with the end of its sixth season on December 16, 2024. Based on the 2014 New Zealand film wr",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-18T19:27:04Z",
+              "wikidata": "Q55637582"
+            },
+            "id": "22b5be7b2b86",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Billy Evans (businessman)",
+            "url": "https://en.wikipedia.org/wiki/Billy_Evans_(businessman)",
+            "source": "wikipedia",
+            "snippet": "William Billings Evans (born (1992-01-11)January 11, 1992) is the partner of Elizabeth Holmes, the founder of Theranos, whom he met in 2017 after she was under federal investigation for fraud. He is the heir of Evans Hotels, and the founder of Haemanthus, a blood testing start-up",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-16T20:48:16Z",
+              "wikidata": "Q141857229"
+            },
+            "id": "2089b87e8f26",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Hard problem of consciousness",
+            "url": "https://en.wikipedia.org/wiki/Hard_problem_of_consciousness",
+            "source": "wikipedia",
+            "snippet": "In philosophy of mind, the hard problem of consciousness (or simply the hard problem) is to explain how and why organisms have qualia, phenomenal consciousness, or subjective experience. It is contrasted with the \"easy problems\" of explaining why and how physical systems give ris",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-27T21:40:43Z",
+              "wikidata": "Q3178207"
+            },
+            "id": "a852d9825438",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 8.009292789000028,
+          "search": 0.4369565550000516,
+          "rank": 2.370928016000107,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 10.817202147999978,
+          "total": 19.618864853000105
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Library Genesis",
+      "views": 116417,
+      "context": "File-sharing website for publications",
+      "link": "https://en.wikipedia.org/wiki/Library_Genesis",
+      "question": "Who or what is Library Genesis, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "👁 116,417 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Library Genesis, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Who or what is Library Genesis, and what are the key facts to know?"
+        ],
+        "answer": "Library Genesis is not mentioned in the provided search results. The results cover topics including the Sega Genesis console, the Torah portion Vayeira, the biblical cities Sodom and Gomorrah, Phil Collins' album Dance into the Light, the philosophical concept of Knowledge, and the Meaning of life. No information about Library Genesis appears in these sources.",
+        "followups": [
+          "Tell me more about Sega Genesis",
+          "Tell me more about Vayeira",
+          "What are the latest developments on Who or what is Library Genesis, and what are the key facts to know?"
+        ],
+        "sources": [
+          {
+            "title": "Sega Genesis",
+            "url": "https://en.wikipedia.org/wiki/Sega_Genesis",
+            "source": "wikipedia",
+            "snippet": "The Sega Genesis, known as the Mega Drive outside North America, is a 16-bit fourth generation home video game console developed and sold by Sega. It was Sega's third console and the successor to the Master System. Sega released it in October 1988 in Japan as the Mega Drive, and ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-19T02:30:36Z",
+              "wikidata": "Q10676"
+            },
+            "id": "962a7c843dc5",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Vayeira",
+            "url": "https://en.wikipedia.org/wiki/Vayeira",
+            "source": "wikipedia",
+            "snippet": "Vayeira, Vayera, or Va-yera (וַיֵּרָא—Hebrew for \"and He appeared,\" the first word in the parashah) is the fourth weekly Torah portion (פָּרָשָׁה, parashah) in the annual Jewish cycle of Torah reading. It constitutes Genesis 18:1–22:24. The parashah tells the stories of Abraham's",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-04T12:06:01Z",
+              "wikidata": "Q1861549"
+            },
+            "id": "ba266aa1860b",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Sodom and Gomorrah",
+            "url": "https://en.wikipedia.org/wiki/Sodom_and_Gomorrah",
+            "source": "wikipedia",
+            "snippet": "In the Abrahamic religions, Sodom () and Gomorrah () were two cities destroyed by God for their wickedness. Their story parallels the Genesis flood narrative in its theme of God's anger provoked by man's sin (see Genesis 19:1–28). They are mentioned frequently in the Nevi'im sect",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-18T09:55:59Z",
+              "wikidata": "Q180141"
+            },
+            "id": "26fd0e6298c1",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Dance into the Light",
+            "url": "https://en.wikipedia.org/wiki/Dance_into_the_Light",
+            "source": "wikipedia",
+            "snippet": "Dance into the Light is the sixth studio album by the English drummer and singer-songwriter Phil Collins, released on 21 October 1996 in the United Kingdom by Face Value Records. It features guest backing vocals from some of Collins' touring accompanists, including Arnold McCulle",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-15T08:47:00Z",
+              "wikidata": "Q1534279"
+            },
+            "id": "b23f45ded292",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Knowledge",
+            "url": "https://en.wikipedia.org/wiki/Knowledge",
+            "source": "wikipedia",
+            "snippet": "Knowledge is an awareness of facts (descriptive knowledge), a familiarity with individuals and situations (knowledge by acquaintance), or a practical skill (procedural knowledge). Descriptive knowledge, also called propositional knowledge, is often characterized as true belief th",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T23:34:21Z",
+              "wikidata": "Q9081"
+            },
+            "id": "b91ddccf28e4",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Meaning of life",
+            "url": "https://en.wikipedia.org/wiki/Meaning_of_life",
+            "source": "wikipedia",
+            "snippet": "The meaning of life is the concept of an individual's life, human life, or existence in general having an inherent significance or a philosophical point. There is no consensus on the specifics of such a concept, or whether the concept itself even exists in any objective sense. Th",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T18:33:37Z",
+              "wikidata": "Q223675"
+            },
+            "id": "da040d82d842",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 8.003085854999881,
+          "search": 0.47627558500016676,
+          "rank": 1.1878493679998883,
+          "dense": 1.0,
+          "rerank": 1.0,
+          "retrieve": 9.667237818000103,
+          "total": 18.544822274000126
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    }
+  ]
+}
