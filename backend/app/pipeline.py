@@ -82,10 +82,24 @@ class SearchResult:
     trace: dict = field(default_factory=dict)
 
 
-def stand_in_note(asked: str, used: str) -> str:
+def stand_in_note(asked: str, used: str, why: str = "unavailable") -> str:
     from .glassbox import model_name
-    return (f"{model_name(asked)} is unavailable at NVIDIA right now, so {model_name(used)} stood in"
-            if used != asked else "")
+    if used == asked:
+        return ""
+    if why == "slow":
+        return f"{model_name(asked)} is too slow at NVIDIA right now, so {model_name(used)} answered instead"
+    return f"{model_name(asked)} is unavailable at NVIDIA right now, so {model_name(used)} stood in"
+
+
+def answered_by(nv, asked: str) -> tuple[str, str]:
+    """(model that really answered the last request for `asked`, 'slow' | 'unavailable')."""
+    used = (getattr(nv, "last_served", None) or {}).get(asked) or served_by(nv, asked)
+    why_fn = getattr(nv, "why_down", None)
+    try:
+        why = why_fn(asked) if callable(why_fn) and getattr(nv, "is_down", lambda m: False)(asked) else "slow"
+    except Exception:
+        why = "unavailable"
+    return used, why
 
 
 def _json_from(text: str) -> dict:
@@ -106,6 +120,11 @@ class AnswerEngine:
         self.last_llm_ok = False        # did the most recent answer really come from the LLM?
         self.last_llm_error = ""
 
+    def _hedge(self) -> dict:
+        """Ask the stand-in too if the fast model is silent this long (only for the real NVIDIA client)."""
+        secs = float(getattr(self.s, "llm_hedge_seconds", 0) or 0)
+        return {"hedge": secs} if secs > 0 and isinstance(self.nv, NvidiaClient) else {}
+
     # ------------------------------------------------------------ 1. planning
     async def plan_queries(self, question: str, history: list[dict], trace: dict | None = None) -> list[str]:
         tr = trace if trace is not None else {}
@@ -118,11 +137,12 @@ class AnswerEngine:
         try:
             raw = await asyncio.wait_for(self.nv.chat(
                 [{"role": "system", "content": REWRITE_SYSTEM}, {"role": "user", "content": msg}],
-                model=self.s.llm_fast_model, temperature=0.0, max_tokens=120), timeout=8)
+                model=self.s.llm_fast_model, temperature=0.0, max_tokens=120,
+                **self._hedge()), timeout=8)
             qs = [q.strip() for q in _json_from(raw).get("queries", []) if isinstance(q, str) and q.strip()]
-            used = served_by(self.nv, self.s.llm_fast_model)
+            used, why = answered_by(self.nv, self.s.llm_fast_model)
             tr["plan"] = {"status": "ok" if qs else "fallback", "model": used,
-                          "note": stand_in_note(self.s.llm_fast_model, used) if qs
+                          "note": stand_in_note(self.s.llm_fast_model, used, why) if qs
                           else "model reply had no queries; searched the question as typed"}
             return qs[:3] or [question]
         except Exception as e:
@@ -444,11 +464,12 @@ class AnswerEngine:
                 [{"role": "system", "content": FOLLOWUP_SYSTEM.replace(
                     "LANG_RULE", L.language_instruction(lang).replace("whole answer", "questions"))},
                  {"role": "user", "content": f"Question: {question}\nAnswer summary: {answer[:800]}"}],
-                model=self.s.llm_fast_model, temperature=0.5, max_tokens=150), timeout=8)
+                model=self.s.llm_fast_model, temperature=0.5, max_tokens=150,
+                **self._hedge()), timeout=8)
             qs = [q.strip() for q in _json_from(raw).get("questions", []) if isinstance(q, str)]
-            used = served_by(self.nv, self.s.llm_fast_model)
+            used, why = answered_by(self.nv, self.s.llm_fast_model)
             ft.update(status="ok" if qs else "fallback", model=used,
-                      note=stand_in_note(self.s.llm_fast_model, used) if qs else "model reply was unusable; built from source titles")
+                      note=stand_in_note(self.s.llm_fast_model, used, why) if qs else "model reply was unusable; built from source titles")
             return qs[:3] or heuristic_followups(question, titles)
         except Exception as e:
             ft.update(status="fallback", note=f"{type(e).__name__}; built from source titles")

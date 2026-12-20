@@ -60,6 +60,13 @@ class Settings:
         "SECOND_OPINION_MODELS", "nvidia/nemotron-3-ultra-550b-a55b").split(",") if m.strip()])
     # How long a model NVIDIA reported as unavailable is skipped before it is tried again (seconds).
     llm_down_seconds: float = field(default_factory=lambda: float(os.getenv("LLM_DOWN_SECONDS", "600")))
+    # Slow-model guard. Query planning and follow-ups ask the fast model; if it is still silent after
+    # LLM_HEDGE_SECONDS its stand-in is asked too and the first good reply wins. A model that times out
+    # LLM_SLOW_STRIKES times within LLM_SLOW_WINDOW seconds is skipped for LLM_SLOW_SECONDS.
+    llm_hedge_seconds: float = field(default_factory=lambda: float(os.getenv("LLM_HEDGE_SECONDS", "3.5")))
+    llm_slow_strikes: int = field(default_factory=lambda: int(os.getenv("LLM_SLOW_STRIKES", "2")))
+    llm_slow_window: float = field(default_factory=lambda: float(os.getenv("LLM_SLOW_WINDOW", "300")))
+    llm_slow_seconds: float = field(default_factory=lambda: float(os.getenv("LLM_SLOW_SECONDS", "300")))
     # Prajna Build (website builder): model that writes the HTML/CSS/JS. Falls back to llm_model, then the backup.
     code_model: str = field(default_factory=lambda: os.getenv("CODE_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"))
     embed_model: str = field(default_factory=lambda: os.getenv("EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b"))

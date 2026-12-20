@@ -6,6 +6,7 @@ All three talk plain HTTP so the exact same code works with:
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import re
@@ -50,6 +51,10 @@ class NvidiaClient:
         self.down: dict[str, tuple[float, str]] = {}
         # how often each model stood in for another: "bolt -> lightning" -> count (for /api/health)
         self.stand_ins: dict[str, int] = {}
+        # chat models that recently timed out: model -> monotonic times of the timeouts (see note_timeout)
+        self.strikes: dict[str, list[float]] = {}
+        # which model really answered the last request for each asked model (a hedge can switch it per call)
+        self.last_served: dict[str, str] = {}
 
     # ------------------------------------------------------------ stand-ins
     def chain(self) -> list[str]:
@@ -65,10 +70,36 @@ class NvidiaClient:
             return False
         return bool(until)
 
-    def mark_down(self, model: str, reason: str) -> None:
-        secs = float(getattr(self.s, "llm_down_seconds", 600) or 600)
+    def mark_down(self, model: str, reason: str, secs: float | None = None) -> None:
+        if secs is None:
+            secs = float(getattr(self.s, "llm_down_seconds", 600) or 600)
         self.down[model] = (time.monotonic() + secs, reason[:160])
         log.warning("model %s unavailable for %.0fs: %s", model, secs, reason[:160])
+
+    def why_down(self, model: str) -> str:
+        """'slow' when the model was skipped for timing out, 'unavailable' when NVIDIA reported it down."""
+        reason = (self.down.get(model) or (0, ""))[1]
+        return "slow" if reason.startswith("slow:") else "unavailable"
+
+    def note_timeout(self, model: str) -> None:
+        """A request to `model` timed out (or lost a hedge race). NVIDIA sometimes leaves a hosted model
+        'up' but answering in 10-60 s instead of 1 s; every request then waits for its timeout. After
+        `llm_slow_strikes` timeouts within `llm_slow_window` seconds the model is skipped like a down one
+        (for `llm_slow_seconds`), so the next requests go straight to its stand-in."""
+        if model not in self.chain() or self.is_down(model):
+            return
+        now = time.monotonic()
+        window = float(getattr(self.s, "llm_slow_window", 300) or 300)
+        hits = [t for t in self.strikes.get(model, []) if now - t < window] + [now]
+        self.strikes[model] = hits
+        need = int(getattr(self.s, "llm_slow_strikes", 2) or 2)
+        if len(hits) >= need:
+            self.strikes.pop(model, None)
+            self.mark_down(model, f"slow: timed out {len(hits)} times in {window / 60:.0f} min",
+                           float(getattr(self.s, "llm_slow_seconds", 300) or 300))
+
+    def note_ok(self, model: str) -> None:
+        self.strikes.pop(model, None)
 
     def stand_in(self, model: str) -> str | None:
         """The model that answers in place of `model` while it is down (None if it isn't in the chain).
@@ -114,16 +145,22 @@ class NvidiaClient:
 
     # ------------------------------------------------------------------- chat
     async def chat(self, messages: list[dict], *, model: str | None = None,
-                   temperature: float = 0.2, max_tokens: int = 512, fallback: bool = True) -> str:
+                   temperature: float = 0.2, max_tokens: int = 512, fallback: bool = True,
+                   hedge: float | None = None) -> str:
         """Non-streaming completion. If NVIDIA reports the model unavailable (DEGRADED/retired), another
-        model from the chain answers instead (fallback=False: raise, e.g. for the daily health check)."""
+        model from the chain answers instead (fallback=False: raise, e.g. for the daily health check).
+        hedge=N: if the model has not answered after N seconds, its stand-in is asked too and the first
+        good reply wins (for short, latency-critical calls such as query planning)."""
         asked = model or self.s.llm_model
         tried: set[str] = set()
         current = self._pick(asked, fallback)
         while True:
             tried.add(current)
             try:
-                out = await self._chat_once(messages, current, temperature, max_tokens)
+                if hedge and fallback:
+                    out, current = await self._hedged(messages, current, temperature, max_tokens, hedge, tried)
+                else:
+                    out = await self._attempt(messages, current, temperature, max_tokens)
             except ModelUnavailable as e:
                 if not fallback or current not in self.chain():
                     raise
@@ -135,7 +172,65 @@ class NvidiaClient:
                 continue
             if current != asked:
                 self._note_stand_in(asked, current)
+            self.last_served[asked] = current
             return out
+
+    async def _attempt(self, messages: list[dict], model: str, temperature: float, max_tokens: int,
+                       strike: bool = True) -> str:
+        """One request; a timeout (the caller's wait_for cancelling us, or httpx giving up) is a strike."""
+        try:
+            out = await self._chat_once(messages, model, temperature, max_tokens)
+        except asyncio.CancelledError:
+            if strike:
+                self.note_timeout(model)
+            raise
+        except httpx.TimeoutException as e:
+            if strike:
+                self.note_timeout(model)
+            raise NvidiaError(f"LLM timeout: {type(e).__name__}") from e
+        self.note_ok(model)
+        return out
+
+    async def _hedged(self, messages: list[dict], model: str, temperature: float, max_tokens: int,
+                      after: float, tried: set[str]) -> tuple[str, str]:
+        """Ask `model`; if it is still silent after `after` seconds, ask its stand-in as well and return
+        (reply, model that gave it) for the first good reply. The slow model gets a strike."""
+        first = asyncio.ensure_future(self._attempt(messages, model, temperature, max_tokens, strike=False))
+        try:
+            done, _ = await asyncio.wait({first}, timeout=after)
+        except asyncio.CancelledError:
+            first.cancel()
+            self.note_timeout(model)
+            raise
+        alt = None if done else self.stand_in(model)
+        if done or not alt or alt in tried:
+            try:
+                return await first, model           # cancelling us cancels the task too
+            except asyncio.CancelledError:
+                self.note_timeout(model)
+                raise
+        tried.add(alt)
+        second = asyncio.ensure_future(self._attempt(messages, alt, temperature, max_tokens, strike=False))
+        pending = {first, second}
+        try:
+            while pending:
+                done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+                for t in done:
+                    if t.exception() is None:
+                        for p in pending:
+                            p.cancel()
+                        if t is second:
+                            self.note_timeout(model)   # the stand-in had to answer: the asked model was slow
+                            log.info("hedge: %s answered for slow %s", alt, model)
+                            return t.result(), alt
+                        return t.result(), model
+        except asyncio.CancelledError:
+            for t in (first, second):
+                t.cancel()
+            self.note_timeout(model)
+            raise
+        # both failed: report the asked model's error (the caller decides whether it is "down")
+        raise first.exception()
 
     def _pick(self, asked: str, fallback: bool) -> str:
         if fallback and self.is_down(asked):
