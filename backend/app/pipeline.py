@@ -23,7 +23,7 @@ from typing import AsyncIterator
 from .config import Settings
 from . import lang as L
 from .fallback import extractive_answer, heuristic_followups
-from .nvidia import NvidiaClient, served_by  # noqa: F401  (served_by re-exported)
+from .nvidia import NvidiaClient, NvidiaError, served_by  # noqa: F401  (served_by re-exported)
 from .prompts import ANSWER_SYSTEM, ANSWER_USER, CODE_RULE, FOLLOWUP_SYSTEM, REWRITE_SYSTEM
 from .retrieval.bm25 import BM25
 from .retrieval.fusion import argsort_desc, cosine, rrf
@@ -80,6 +80,14 @@ class SearchResult:
     # raw, per-stage record of what the pipeline did (models, timings, scores) for Glass-box mode;
     # filled by retrieve/answer_stream/followups and shaped for the UI by glassbox.build_trace
     trace: dict = field(default_factory=dict)
+
+
+def retrieval_reason(e: BaseException) -> str:
+    """A short, readable reason an Embed / Rerank call failed (for Glass-box and panel warnings)."""
+    msg = str(e).strip()
+    if isinstance(e, NvidiaError) and msg and "{" not in msg:
+        return msg[:140]
+    return type(e).__name__
 
 
 def stand_in_note(asked: str, used: str, why: str = "unavailable") -> str:
@@ -241,8 +249,9 @@ class AnswerEngine:
             t0 = time.perf_counter()
             try:
                 import numpy as np
-                vecs = await self.nv.embed(texts, input_type="passage")
-                qv = (await self.nv.embed([question], input_type="query"))[0]
+                vecs, qvs = await asyncio.gather(self.nv.embed(texts, input_type="passage"),
+                                                 self.nv.embed([question], input_type="query"))
+                qv = qvs[0]
                 rankings.append(argsort_desc(cosine(qv, np.asarray(vecs, dtype=np.float32))))
                 info["dense"] = True
                 rt["dense"] = {"status": "ok", "model": self.s.embed_model, "ms": (time.perf_counter() - t0) * 1000,
@@ -251,7 +260,7 @@ class AnswerEngine:
                 log.warning("dense ranking failed: %s", e)
                 rt["dense"] = {"status": "fallback", "model": self.s.embed_model,
                                "ms": (time.perf_counter() - t0) * 1000,
-                               "note": f"{type(e).__name__}; ranked with BM25 keywords only"}
+                               "note": f"{retrieval_reason(e)}; ranked with BM25 keywords only"}
         elif not self.nv.enabled:
             rt["dense"]["note"] = "needs NVIDIA NIM; ranked with BM25 keywords only"
 
@@ -275,7 +284,7 @@ class AnswerEngine:
                 log.warning("rerank failed: %s", e)
                 rt["rerank"] = {"status": "fallback", "model": self.s.rerank_model,
                                 "ms": (time.perf_counter() - t0) * 1000,
-                                "note": f"{type(e).__name__}; kept the fused keyword + embedding order"}
+                                "note": f"{retrieval_reason(e)}; kept the fused keyword + embedding order"}
         elif not self.nv.enabled:
             rt["rerank"]["note"] = "needs NVIDIA NIM"
         # the order (and scores) the reranker ended with, for the Glass-box view

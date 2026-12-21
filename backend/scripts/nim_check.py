@@ -58,11 +58,12 @@ async def main() -> None:
         for m in (cands[-6:] + [m for m in FALLBACK_CHAT if m in catalog])[:10]:
             results.append(await probe(f"chat:{m}", nv.chat(msg, fallback=False, model=m, max_tokens=400)))
     if not results[2]["ok"]:
-        for m in [m for m in catalog if "embed" in m][:6]:
+        for m in [m for m in catalog if "embed" in m][:10]:
             async def emb(model=m):
                 payload = {"model": model, "input": ["hello"], "input_type": "query", "encoding_format": "float"}
                 r = await nv._client.post(f"{settings.embed_base_url}/embeddings", headers=nv._headers(), json=payload)
-                r.raise_for_status()
+                if r.status_code >= 400:   # keep NVIDIA's reason (DEGRADED, bad input_type, ...) in the report
+                    raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
                 return len(r.json()["data"][0]["embedding"])
             results.append(await probe(f"embed:{m}", emb()))
     if not results[3]["ok"]:
@@ -75,7 +76,8 @@ async def main() -> None:
                 async def rr(model=m, url=url):
                     r = await nv._client.post(url, headers=nv._headers(), json={
                         "model": model, "query": {"text": "gpu"}, "passages": [{"text": "CUDA runs on GPUs"}]})
-                    r.raise_for_status()
+                    if r.status_code >= 400:
+                        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
                     return r.json()["rankings"][0]
                 results.append(await probe(f"rerank:{m} @ {url}", rr()))
     # image generation: one small render per day tells us which visual-GenAI model works.

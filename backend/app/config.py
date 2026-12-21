@@ -76,6 +76,10 @@ class Settings:
         "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
     ))
     rerank_model: str = field(default_factory=lambda: os.getenv("RERANK_MODEL", "nvidia/nemotron-3.5-rerank-8b"))
+    # Per-request limits for Embed / Rerank (normally < 1 s). Past these a call counts as a timeout, and two
+    # timeouts within LLM_SLOW_WINDOW make Prajna skip the model for LLM_SLOW_SECONDS (keyword ranking instead).
+    embed_timeout: float = field(default_factory=lambda: float(os.getenv("EMBED_TIMEOUT", "10")))
+    rerank_timeout: float = field(default_factory=lambda: float(os.getenv("RERANK_TIMEOUT", "10")))
 
     # Visual GenAI (image generation). Models are tried in order; ones that 404 are skipped.
     image_base_url: str = field(default_factory=lambda: os.getenv("IMAGE_BASE_URL", "https://ai.api.nvidia.com/v1/genai"))

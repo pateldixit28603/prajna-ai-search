@@ -25,6 +25,7 @@ import logging
 import re
 
 from .citecheck import answer_sentences, sigmoid
+from .pipeline import retrieval_reason
 from .coverage import terms
 from .infographic import NUMBER
 from .lang import LANGUAGES, detect_language
@@ -279,7 +280,7 @@ async def _rerank(nv, texts: list[str], original: list[dict]) -> tuple[list | No
     errs = [r for r in res if isinstance(r, Exception)]
     if len(errs) * 2 > len(res):
         e = errs[0]
-        return None, f"{type(e).__name__}: {str(e)[:100]}"
+        return None, retrieval_reason(e)
     return [None if isinstance(r, Exception) else list(r) for r in res], (f"{len(errs)} sentence(s) traced by shared words only" if errs else "")
 
 
@@ -313,12 +314,12 @@ async def easyread(engine, turn: dict, level: str = "simple") -> dict:
                 logits, note = await _rerank(nv, texts, original)
                 rerank_used = logits is not None
                 if not rerank_used:
-                    warnings.append(f"NVIDIA reranker unavailable ({note}): traced by shared words only")
+                    warnings.append(f"NVIDIA reranker not used ({note}): traced by shared words only")
                 elif note:
                     warnings.append(note)
             except Exception as e:                     # never fail the panel over the reranker
                 log.warning("easy read rerank failed: %s", e)
-                warnings.append(f"NVIDIA reranker unavailable ({type(e).__name__}): traced by shared words only")
+                warnings.append(f"NVIDIA reranker not used ({retrieval_reason(e)}): traced by shared words only")
         sentences, removed = check(raw, original, logits) if raw else ([], [])
         if raw and not sentences:
             warnings.append("None of NVIDIA's sentences passed the checks, so Prajna only shortened the answer's sentences in code")

@@ -20,6 +20,7 @@ import math
 import re
 
 from .agreement import source_texts
+from .pipeline import retrieval_reason
 from .codeblocks import prose
 from .infographic import CITE, NUMBER, uncite
 from .retrieval.text import tokenize
@@ -217,7 +218,7 @@ async def _rerank_all(nv, sentences: list[dict], passages: dict[int, list[str]])
     errs = [r for r in res if isinstance(r, Exception)]
     if errs and len(errs) * 2 > len(res):
         e = errs[0]
-        return None, f"{type(e).__name__}: {str(e)[:120]}"
+        return None, retrieval_reason(e)
     out = []
     for r in res:
         if isinstance(r, Exception):
@@ -242,14 +243,14 @@ async def citecheck(engine, turn: dict) -> dict:
         try:
             logits, note = await _rerank_all(nv, sentences, passages)
             if logits is None:
-                warnings.append(f"NVIDIA reranker unavailable ({note}): scored by word overlap and numbers only")
+                warnings.append(f"NVIDIA reranker not used ({note}): scored by word overlap and numbers only")
             else:
                 mode = "nvidia"
                 if note:
                     warnings.append(note)
         except Exception as e:                       # never fail the panel over the reranker
             log.warning("citecheck rerank failed: %s", e)
-            warnings.append(f"NVIDIA reranker unavailable ({type(e).__name__}): scored by word overlap and numbers only")
+            warnings.append(f"NVIDIA reranker not used ({retrieval_reason(e)}): scored by word overlap and numbers only")
     elif sentences and passages:
         warnings.append("NVIDIA reranker not configured: scored by word overlap and numbers only")
     items = assess(sentences, passages, logits)

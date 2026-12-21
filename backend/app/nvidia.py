@@ -55,6 +55,10 @@ class NvidiaClient:
         self.strikes: dict[str, list[float]] = {}
         # which model really answered the last request for each asked model (a hedge can switch it per call)
         self.last_served: dict[str, str] = {}
+        # Embed / Rerank: kind -> (monotonic time they may be tried again, "unavailable" | "slow"), and recent
+        # timeouts per kind (see _ret_post)
+        self.ret_down: dict[str, tuple[float, str]] = {}
+        self.ret_strikes: dict[str, list[float]] = {}
 
     # ------------------------------------------------------------ stand-ins
     def chain(self) -> list[str]:
@@ -123,6 +127,7 @@ class NvidiaClient:
         now = time.monotonic()
         down = {m: {"retry_in_s": max(0, round(t - now)), "reason": why, "stand_in": self.stand_in(m)}
                 for m, (t, why) in list(self.down.items()) if t > now}
+        down.update(self.retrieval_status())
         return {"down": down, "stand_ins": dict(self.stand_ins)}
 
     def _note_stand_in(self, asked: str, used: str) -> None:
@@ -319,10 +324,94 @@ class NvidiaClient:
         if tail:
             yield tail
 
+    # ------------------------------------------------- retrieval models guard
+    # Embed 1B and Rerank 8B have no stand-in, but they must never make an answer wait. NVIDIA sometimes
+    # reports them DEGRADED (fast 400) and sometimes leaves them hanging for a minute; before this guard
+    # every answer then waited up to 60 s per call. Now each call has a short timeout, a model NVIDIA
+    # reports down is skipped for `llm_down_seconds`, and one that times out twice within
+    # `llm_slow_window` is skipped for `llm_slow_seconds`. While skipped, calls fail at once with a
+    # readable reason, and every caller already falls back to keyword ranking / shared words.
+    RETRIEVAL_NAMES = {"embed": "Embed", "rerank": "Rerank"}
+
+    def _ret_key(self, kind: str) -> str:
+        return self.s.embed_model if kind == "embed" else self.s.rerank_model
+
+    def retrieval_label(self, kind: str) -> str:
+        try:
+            from .glassbox import model_name  # imported here: glassbox imports this module's users
+            return model_name(self._ret_key(kind))
+        except Exception:
+            return self._ret_key(kind).split("/")[-1]
+
+    def retrieval_down(self, kind: str) -> str | None:
+        """The reason `kind` ('embed' | 'rerank') is being skipped right now, or None if it may be called."""
+        until = self.ret_down.get(kind)
+        if not until:
+            return None
+        if until[0] <= time.monotonic():
+            self.ret_down.pop(kind, None)
+            return None
+        return until[1]
+
+    def _ret_mark(self, kind: str, why: str, secs: float) -> None:
+        self.ret_down[kind] = (time.monotonic() + secs, why)
+        log.warning("%s model %s skipped for %.0fs: %s", kind, self._ret_key(kind), secs, why)
+
+    def _ret_timeout(self, kind: str) -> None:
+        now = time.monotonic()
+        window = float(getattr(self.s, "llm_slow_window", 300) or 300)
+        hits = [t for t in self.ret_strikes.get(kind, []) if now - t < window] + [now]
+        self.ret_strikes[kind] = hits
+        if len(hits) >= int(getattr(self.s, "llm_slow_strikes", 2) or 2):
+            self.ret_strikes.pop(kind, None)
+            self._ret_mark(kind, "slow", float(getattr(self.s, "llm_slow_seconds", 300) or 300))
+
+    def _ret_error(self, kind: str) -> NvidiaError:
+        why = self.ret_down.get(kind, (0, "unavailable"))[1]
+        left = max(1, round((self.ret_down.get(kind, (time.monotonic(), ""))[0] - time.monotonic()) / 60))
+        name = self.retrieval_label(kind)
+        if why == "slow":
+            return NvidiaError(f"{name} is too slow at NVIDIA right now (tried again in {left} min)")
+        return ModelUnavailable(f"{name} is unavailable at NVIDIA right now (tried again in {left} min)")
+
+    async def _ret_post(self, kind: str, url: str, payload: dict, timeout: float) -> httpx.Response:
+        if kind in self.dead:
+            raise NvidiaError(f"{self.retrieval_label(kind)} endpoint unavailable (retired/missing)")
+        if self.retrieval_down(kind):
+            raise self._ret_error(kind)
+        try:
+            r = await asyncio.wait_for(self._client.post(url, headers=self._headers(), json=payload), timeout)
+        except (asyncio.TimeoutError, httpx.TimeoutException) as e:
+            self._ret_timeout(kind)
+            raise NvidiaError(f"{self.retrieval_label(kind)} did not answer within {timeout:.0f} s") from e
+        except asyncio.CancelledError:
+            self._ret_timeout(kind)       # the caller gave up waiting: also a sign the model is slow
+            raise
+        if r.status_code in (404, 410):
+            self.dead.add(kind)
+        if r.status_code >= 400:
+            if unavailable(r.status_code, r.text):
+                self._ret_mark(kind, "unavailable", float(getattr(self.s, "llm_down_seconds", 600) or 600))
+                raise self._ret_error(kind)
+            raise NvidiaError(f"{self.RETRIEVAL_NAMES[kind]} HTTP {r.status_code}: {r.text[:300]}")
+        self.ret_strikes.pop(kind, None)
+        return r
+
+    def retrieval_status(self) -> dict:
+        now = time.monotonic()
+        out = {}
+        for kind, (t, why) in list(self.ret_down.items()):
+            if t > now:
+                out[self._ret_key(kind)] = {"retry_in_s": round(t - now), "reason": why, "stand_in": None,
+                                            "fallback": "keyword ranking" if kind == "embed"
+                                            else "keyword + embedding order"}
+        return out
+
     # ------------------------------------------------------------- embeddings
     async def embed(self, texts: Sequence[str], input_type: str = "passage") -> list[list[float]]:
         """NeMo Retriever embeddings. input_type must be 'query' or 'passage' (asymmetric model)."""
         out: list[list[float]] = []
+        timeout = float(getattr(self.s, "embed_timeout", 10) or 10)
         for i in range(0, len(texts), 32):
             batch = [t[:6000] for t in texts[i:i + 32]]
             payload = {
@@ -332,13 +421,7 @@ class NvidiaClient:
                 "encoding_format": "float",
                 "truncate": "END",
             }
-            if "embed" in self.dead:
-                raise NvidiaError("embedding endpoint unavailable (retired/missing)")
-            r = await self._client.post(f"{self.s.embed_base_url}/embeddings", headers=self._headers(), json=payload)
-            if r.status_code in (404, 410):
-                self.dead.add("embed")
-            if r.status_code >= 400:
-                raise NvidiaError(f"Embed HTTP {r.status_code}: {r.text[:300]}")
+            r = await self._ret_post("embed", f"{self.s.embed_base_url}/embeddings", payload, timeout)
             data = sorted(r.json()["data"], key=lambda d: d["index"])
             out.extend(d["embedding"] for d in data)
         return out
@@ -354,13 +437,8 @@ class NvidiaClient:
             "passages": [{"text": p[:4000]} for p in passages],
             "truncate": "END",
         }
-        if "rerank" in self.dead:
-            raise NvidiaError("rerank endpoint unavailable (retired/missing)")
-        r = await self._client.post(self.s.rerank_url, headers=self._headers(), json=payload)
-        if r.status_code in (404, 410):
-            self.dead.add("rerank")
-        if r.status_code >= 400:
-            raise NvidiaError(f"Rerank HTTP {r.status_code}: {r.text[:300]}")
+        r = await self._ret_post("rerank", self.s.rerank_url, payload,
+                                 float(getattr(self.s, "rerank_timeout", 10) or 10))
         scores = [float("-inf")] * len(passages)
         for item in r.json().get("rankings", []):
             scores[item["index"]] = float(item["logit"])

@@ -29,6 +29,7 @@ import math
 import re
 
 from .citecheck import _rerank_all, answer_sentences, score_source, source_passages
+from .pipeline import retrieval_reason
 from .retrieval.text import tokenize
 
 log = logging.getLogger("prajna.sourcemix")
@@ -252,7 +253,7 @@ async def source_mix(engine, turn: dict) -> dict:
             embed_used = True
         except Exception as e:                     # never fail the panel over embeddings
             log.warning("source mix embed failed: %r", e)
-            warnings.append(f"NVIDIA Embed unavailable ({type(e).__name__}): echoes found from identical wording only")
+            warnings.append(f"NVIDIA Embed not used ({retrieval_reason(e)}): echoes found from identical wording only")
     echoes = find_echoes(texts, cos)
     voice_of, voices = group_voices(srcs, echoes)
     for x in srcs:
@@ -266,12 +267,12 @@ async def source_mix(engine, turn: dict) -> dict:
             logits, note = await _rerank_all(nv, sentences, passages)
             rerank_used = logits is not None
             if not rerank_used:
-                warnings.append(f"NVIDIA reranker unavailable ({note}): points matched on shared words and numbers only")
+                warnings.append(f"NVIDIA reranker not used ({note}): points matched on shared words and numbers only")
             elif note:
                 warnings.append(note)
         except Exception as e:
             log.warning("source mix rerank failed: %r", e)
-            warnings.append(f"NVIDIA reranker unavailable ({type(e).__name__}): points matched on shared words and numbers only")
+            warnings.append(f"NVIDIA reranker not used ({retrieval_reason(e)}): points matched on shared words and numbers only")
     elif sentences and passages:
         warnings.append("NVIDIA not configured: echoes found from identical wording and points matched on shared words only")
     if not passages and srcs:

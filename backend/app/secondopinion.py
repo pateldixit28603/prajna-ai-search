@@ -29,6 +29,7 @@ import re
 import time
 
 from .citecheck import answer_sentences, sigmoid, source_passages
+from .pipeline import retrieval_reason
 from .easyread import lex_share, numbers
 from .fallback import extractive_answer
 from .glassbox import model_name
@@ -209,7 +210,7 @@ async def _rerank(nv, first: list[dict], second: list[dict]) -> tuple[list | Non
     errs = [r for r in res if isinstance(r, Exception)]
     if len(errs) * 2 > len(res):
         e = errs[0]
-        return None, f"{type(e).__name__}: {str(e)[:100]}"
+        return None, retrieval_reason(e)
     return [None if isinstance(r, Exception) else list(r) for r in res], (f"{len(errs)} point(s) matched by shared words only" if errs else "")
 
 
@@ -244,12 +245,12 @@ async def second_opinion(engine, turn: dict) -> dict:
             logits, note = await _rerank(nv, first, second)
             rerank_used = logits is not None
             if not rerank_used:
-                warnings.append(f"NVIDIA reranker unavailable ({note}): matched by shared words only")
+                warnings.append(f"NVIDIA reranker not used ({note}): matched by shared words only")
             elif note:
                 warnings.append(note)
         except Exception as e:                         # never fail the panel over the reranker
             log.warning("second opinion rerank failed: %s", e)
-            warnings.append(f"NVIDIA reranker unavailable ({type(e).__name__}): matched by shared words only")
+            warnings.append(f"NVIDIA reranker not used ({retrieval_reason(e)}): matched by shared words only")
     pts, sec = compare(first, second, logits)
     sources = [{"n": x["n"], "title": x.get("title") or "", "url": x.get("url") or "", "domain": x.get("domain") or ""}
                for x in (turn.get("sources") or []) if x.get("n") is not None]

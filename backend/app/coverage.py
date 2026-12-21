@@ -27,6 +27,7 @@ import logging
 import re
 
 from .citecheck import answer_sentences, sigmoid, source_passages
+from .pipeline import retrieval_reason
 from .nvidia import served_by
 from .retrieval.text import tokenize
 
@@ -239,7 +240,7 @@ async def _rerank(nv, question: str, aspects: list[str], docs: list[str]) -> tup
     errs = [r for r in res if isinstance(r, Exception)]
     if isinstance(res[0], Exception) or len(errs) * 2 > len(res):
         e = errs[0]
-        return None, None, f"{type(e).__name__}: {str(e)[:120]}"
+        return None, None, retrieval_reason(e)
     out = [None if isinstance(r, Exception) else list(r) for r in res[1:]]
     return res[0], out, (f"{len(errs)} aspect(s) matched by shared words only" if errs else "")
 
@@ -258,14 +259,14 @@ async def coverage(engine, turn: dict) -> dict:
         try:
             ref, logits, note = await _rerank(nv, question, aspects, docs)
             if logits is None:
-                warnings.append(f"NVIDIA reranker unavailable ({note}): matched by shared words only")
+                warnings.append(f"NVIDIA reranker not used ({note}): matched by shared words only")
             else:
                 reranked = True
                 if note:
                     warnings.append(note)
         except Exception as e:                         # never fail the panel over the reranker
             log.warning("coverage rerank failed: %s", e)
-            warnings.append(f"NVIDIA reranker unavailable ({type(e).__name__}): matched by shared words only")
+            warnings.append(f"NVIDIA reranker not used ({retrieval_reason(e)}): matched by shared words only")
     items = assess(question, aspects, sentences, passages, logits, ref)
     sources = [{"n": s["n"], "title": s.get("title") or "", "url": s.get("url") or "", "domain": s.get("domain") or ""}
                for s in (turn.get("sources") or []) if s.get("n") is not None]

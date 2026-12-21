@@ -320,6 +320,17 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                   {turn.meta.timings?.rerank ? " · reranked" : ""}
                 </span>
               )}
+              {(() => {
+                // NVIDIA Embed / Rerank were down or too slow: say so instead of quietly ranking by keywords
+                const off = (turn.trace?.stages ?? []).filter((st) => (st.id === "embed" || st.id === "rerank") && st.status === "fallback");
+                if (!turn.meta?.nvidia || off.length === 0) return null;
+                return (
+                  <span className="flex items-center gap-1 rounded-md bg-amber-500/10 px-1.5 py-0.5 text-amber-300"
+                    title={off.map((st) => `${st.model ?? st.title}: ${st.note}`).join("\n")}>
+                    <AlertTriangle size={12} /> Ranked by keywords · {off.map((st) => st.model ?? st.title).join(" and ")} unavailable at NVIDIA
+                  </span>
+                );
+              })()}
               {turn.warnings.length > 0 && <span title={turn.warnings.join(", ")}>· {turn.warnings.length} source(s) unavailable</span>}
             </div>
           )}
