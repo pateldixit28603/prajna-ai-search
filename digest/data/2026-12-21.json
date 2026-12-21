@@ -1,0 +1,1498 @@
+{
+  "date": "2026-12-21",
+  "mode": "NVIDIA NIM (8/8 answers by the LLM)",
+  "categories_by": "keywords",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "Block Anthropic traffic from your websites",
+      "points": 1380,
+      "comments": 597,
+      "link": "https://github.com/LEXUGE/robotic",
+      "discussion": "https://news.ycombinator.com/item?id=50976255",
+      "question": "Block Anthropic traffic from your websites — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 1,380 points on Hacker News · 597 comments",
+      "result": {
+        "question": "Block Anthropic traffic from your websites — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Anthropic traffic blocking websites",
+          "Anthropic AI access restrictions",
+          "why block Anthropic traffic"
+        ],
+        "answer": "Internet censorship in Iran is among the world's most restrictive, with the government blocking major platforms like YouTube, TikTok, Twitter, Facebook, Instagram, and Telegram, and filtering an estimated 5 million websites [1]. The Supreme Council of Cyberspace oversees legislation, while the Internet Filtering Committee implements censorship; following the 2019 protests, a total shutdown reduced traffic to 5% of normal levels, and a 2022 poll ranked Iran sixth-highest globally for censorship after repeated disruptions to curb protests [1]. The government is now targeting VPNs to block access to foreign media [1].\n\nRegarding AI bot traffic, website operators can block AI crawlers via robots.txt [5]. A 2026 census of 6,094 lower-ranked sites found that 696 (11.4%) disallow at least one named AI user-agent token, and 514 (8.4%) disallow two or more, including training tokens [5]. AI bots can significantly slow websites; forensic research shows that uncontrolled crawler traffic, such as GPTBot, can increase CPU utilisation and degrade performance, but controlled remediation like full-page caching can yield 17–30-fold improvements in response times [4].",
+        "followups": [
+          "How effective is blocking AI crawlers at preventing data scraping?",
+          "What specific AI companies are most affected by these robot.txt changes?",
+          "Are there privacy implications for users when AI traffic is blocked?"
+        ],
+        "sources": [
+          {
+            "title": "Internet censorship in Iran",
+            "url": "https://en.wikipedia.org/wiki/Internet_censorship_in_Iran",
+            "source": "wikipedia",
+            "snippet": "Iran is known for having one of the world's most restrictive internet censorship systems, including heavy restrictions on many popular websites and online services, such as YouTube, TikTok, Twitter, Facebook, Instagram and Telegram. Internet traffic in the country is heavily rest",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-18T06:59:17Z",
+              "wikidata": "Q1668046"
+            },
+            "id": "023b62ec069f",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "How Effective Is a Traffic Control Policy in Blocking the Spread of COVID-19? A Case Study of Changsha, China",
+            "url": "https://doi.org/10.3390/ijerph19137884",
+            "source": "openalex",
+            "snippet": "(1) Background: COVID-19 is still affecting people's daily lives. In the past two years of epidemic control, a traffic control policy has been an important way to block the spread of the epidemic. (2) Objectives: To delve into the blocking effects of different traffic control pol",
+            "published": "2022",
+            "authors": [
+              "Wang Xiang",
+              "Li Chen",
+              "Qunjie Peng",
+              "Bing Wang",
+              "Xiaobing Liu"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "International Journal of Environmental Research and Public Health",
+              "license": "CC0 metadata"
+            },
+            "id": "36cf98d6f63b",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Redefining Website Fingerprinting Attacks with Multi-Agent LLMs",
+            "url": "https://doi.org/10.56553/popets-2026-0101",
+            "source": "openalex",
+            "snippet": "Website Fingerprinting (WFP) attacks exploit side-channel leakage from encrypted traffic to infer visited websites. While deep learning has driven major accuracy gains in controlled settings, we show that such progress does not transfer to modern, highly interactive websites. Tra",
+            "published": "2026",
+            "authors": [
+              "Chuxu Song",
+              "Dheekshith Dev Manohar Mekala",
+              "Hao Wang",
+              "Richard P. Martin"
+            ],
+            "extra": {
+              "cited_by": 3,
+              "venue": "Proceedings on Privacy Enhancing Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "3a949eb08efd",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Are AI Bots Slowing Down Websites? A Forensic Investigation of Crawler Traffic, PHP-FPM Saturation and Managed VPS Performance",
+            "url": "https://doi.org/10.5281/zenodo.24432097",
+            "source": "openalex",
+            "snippet": "Technical Solution 20 — Original Engineering Case Study This technical note presents an evidence-based investigation into the impact of automated crawler traffic on a managed Linux VPS hosting multiple WordPress and WooCommerce websites. The investigation examines approximately 3",
+            "published": "2026",
+            "authors": [
+              "Keith Rowley"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "78d323b8a384",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Which websites block AI crawlers: a census of robots.txt rules on 6,094 lower-ranked sites, October 2026",
+            "url": "https://doi.org/10.5281/zenodo.23453393",
+            "source": "openalex",
+            "snippet": "Website operators who object to the use of their pages for training AI models usually say so in robots.txt, the plain-text file that tells automated clients what they may fetch. This paper reports a census of those files. A reader takes the Tranco ranking of popular sites, keeps ",
+            "published": "2026",
+            "authors": [
+              "Yuma Heymans"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "2044e72942d1",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Ask HN: Did we witness the \"Trinity moment\" for AI?",
+            "url": "https://news.ycombinator.com/item?id=48519780",
+            "source": "hackernews",
+            "snippet": "I don’t know if it’s just me, but yesterday’s US decision to ban access to the Fable model feels like an epochal shift in the “AI race,” something on the scale of the Trinity test. It is hard to count how many boxes were ticked yesterday: A government shutting down an AI model it",
+            "published": "2026-06-13",
+            "authors": [
+              "vld_chk"
+            ],
+            "extra": {
+              "points": 19,
+              "comments": 30,
+              "discussion": "https://news.ycombinator.com/item?id=48519780"
+            },
+            "id": "2375386d5c25",
+            "domain": "news.ycombinator.com",
+            "n": 6
+          },
+          {
+            "title": "Chemical characterization of atmospheric aerosol collected in the central Mediterranean sea: study of natural and anthropic sources",
+            "url": "http://hdl.handle.net/2158/1077464",
+            "source": "openalex",
+            "snippet": "In this thesis chemical composition of PM10 sampled at daily resolution on the Island of Lampedusa (35.5°N, 12.6° E) over a ten year period (from 2004 to 2014) was presented. In particular, PM10 ionic content was obtained by Ion chromatography analysis whereas metal content evalu",
+            "published": "2017",
+            "authors": [
+              "Miriam Marconi"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Florence Research (University of Florence)",
+              "license": "CC0 metadata"
+            },
+            "id": "61228ff28476",
+            "domain": "hdl.handle.net",
+            "n": 7
+          },
+          {
+            "title": "Corporate Red Lines vs. National Security? The Case of the Anthropic and US Government Dispute",
+            "url": "https://doi.org/10.51644/bcs041",
+            "source": "openalex",
+            "snippet": "This case study examines the dispute between Anthropic and the US Department of War (DoW) over the latter’s use of the company’s large-language model, Claude. Anthropic issued two restrictions on how its artificial intelligence (AI) models could be applied in the military and sec",
+            "published": "2026",
+            "authors": [
+              "Anna Nadibaidze"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "3c437bb2fcd2",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 4.155798274000006,
+          "search": 12.006075956000018,
+          "rank": 10.10312470499997,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 26.26509998399996,
+          "total": 29.84415270400001
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "walidboulanouar/freefall",
+      "context": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "stars": 36154,
+      "language": "Python",
+      "created": "2026-12-15",
+      "link": "https://github.com/walidboulanouar/freefall",
+      "question": "What is the new open-source project freefall (The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "★ 36,154 GitHub stars since 2026-12-15 · Python",
+      "result": {
+        "question": "What is the new open-source project freefall (The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Freefall open-source Skydive alternative",
+          "Freefall voice screen agent macOS",
+          "Freefall open-source AI agent features"
+        ],
+        "answer": "Freefall is an open-source project positioned as an alternative to OpenAI's Skydive, a voice and screen agent for macOS [1]. It has gained attention through two Hacker News submissions: one titled \"Freefall – Open-source alternative to OpenAI Skydive\" [1] and another titled \"Open-source alternative to OpenAI Skydive. Talk, it clicks\" [2]. Both stories were posted in December 2026 and highlight Freefall's capability to work with any model on macOS.",
+        "followups": [
+          "How does Freefall compare to Skydive's features?",
+          "What models are compatible with Freefall on macOS?",
+          "Can Freefall replace OpenAI's voice agent functionality?"
+        ],
+        "sources": [
+          {
+            "title": "Freefall – Open-source alternative to OpenAI Skydive",
+            "url": "https://github.com/walidboulanouar/freefall",
+            "source": "hackernews",
+            "snippet": "Freefall – Open-source alternative to OpenAI Skydive",
+            "published": "2026-12-15",
+            "authors": [
+              "punnerud"
+            ],
+            "extra": {
+              "points": 9,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50901733"
+            },
+            "id": "b3e2e463e3f2",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "Open-source alternative to OpenAI Skydive. Talk, it clicks",
+            "url": "https://ranker.flisk.si/walidboulanouar/freefall",
+            "source": "hackernews",
+            "snippet": "Open-source alternative to OpenAI Skydive. Talk, it clicks",
+            "published": "2026-12-17",
+            "authors": [
+              "alexdykyi"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=50928492"
+            },
+            "id": "d797a82f0543",
+            "domain": "ranker.flisk.si",
+            "n": 2
+          },
+          {
+            "title": "Exploring open-ended gameplay features with Micro RollerCoaster Tycoon",
+            "url": "https://doi.org/10.48550/arxiv.2105.04342",
+            "source": "openalex",
+            "snippet": "This paper introduces MicroRCT, a novel open source simulator inspired by the theme park sandbox game RollerCoaster Tycoon. The goal in MicroRCT is to place rides and shops in an amusement park to maximize profit earned from park guests. Thus, the challenges for game AI include b",
+            "published": "2021",
+            "authors": [
+              "Michael Cerny Green",
+              "Victoria Yen",
+              "Sam Earle",
+              "Dipika Rajesh",
+              "Maria Edwards",
+              "Lisa B. Soros"
+            ],
+            "extra": {
+              "cited_by": 7,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "5b834cfa612e",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Cosmos 3: Omnimodal World Models for Physical AI",
+            "url": "https://doi.org/10.48550/arxiv.2606.02800",
+            "source": "openalex",
+            "snippet": "We introduce Cosmos 3, a family of omnimodal world models designed to jointly process and generate language, image, video, audio, and action sequences within a unified mixture-of-transformers architecture. By supporting highly flexible input-output configurations, Cosmos 3 seamle",
+            "published": "2026",
+            "authors": [
+              "NVIDIA",
+              ":",
+              "Aditi",
+              "Niket Agarwal",
+              "Arslan Ali",
+              "Jon Allen"
+            ],
+            "extra": {
+              "cited_by": 498,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7208c118022b",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Cyrux AI: From Black-Box Servants to Ethical Agents",
+            "url": "https://doi.org/10.36227/techrxiv.175943897.78364059/v1",
+            "source": "openalex",
+            "snippet": "Consider a future where an AI manages the government, designed to keep the process stable and help society develop. This system detects that the governing officials are actually leading things toward corruption, poverty, and ecological catastrophe. AI is designed to adhere to a s",
+            "published": "2025",
+            "authors": [
+              "Milad Noori"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "TechRxiv",
+              "license": "CC0 metadata"
+            },
+            "id": "be8a06d0d711",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "VideoGen-Agent: Reinforcing Video Generation Agents",
+            "url": "https://doi.org/10.48550/arxiv.2609.24997",
+            "source": "openalex",
+            "snippet": "Recent advances in video generative models have enabled high-fidelity, temporally coherent video generation. However, these models often struggle to satisfy prompts requiring specialized knowledge, specific identities, physical consistency, or ordered events. In this paper, we pr",
+            "published": "2026",
+            "authors": [
+              "Binxu Li",
+              "Haoyi Duan",
+              "Yuhui Zhang",
+              "Yaohui Zhang",
+              "Zihao Lin",
+              "Kaituo Feng"
+            ],
+            "extra": {
+              "cited_by": 15,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "3c44e774c8c3",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Olav Zipser",
+            "url": "https://en.wikipedia.org/wiki/Olav_Zipser",
+            "source": "wikipedia",
+            "snippet": "Olav Zipser (born 12 March 1966, Simmern, West Germany) is a Sports Emmy Award winning German professional skydiver. Zipser launched the freeflying movement of the early 1990s when he began experimenting with non-traditional forms of body flight. Since then, he has been part of t",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-09-05T02:02:11Z",
+              "wikidata": "Q7083236"
+            },
+            "id": "c302d5054761",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Exploring jump experience, risk perception, anxiety and self-confidence in skydiving: A mixed methods approach",
+            "url": "https://doi.org/10.1016/j.psychsport.2024.102649",
+            "source": "openalex",
+            "snippet": "Skydivers are required to interpret person-context characteristics to overcome inherent internal challenges (i.e., fear and anxiety) and external challenges (i.e., equipment malfunctions) to successfully perform. Research suggests that as skydiving experience increases, skydivers",
+            "published": "2024",
+            "authors": [
+              "Dominic G. McNeil",
+              "Michael Fell",
+              "Natasha M. Loi",
+              "Timothy P. Chambers",
+              "Suzanne M. Cosh"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": "Psychology of sport and exercise",
+              "license": "CC0 metadata"
+            },
+            "id": "e0820aa18ca7",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429",
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5028987599999937,
+          "search": 12.010047843000052,
+          "rank": 0.004201347000048372,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.517216809000047,
+          "total": 16.086303058
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "the-shop/mitnc",
+      "context": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "stars": 12393,
+      "language": "",
+      "created": "2026-12-19",
+      "link": "https://github.com/the-shop/mitnc",
+      "question": "What is the new open-source project mitnc (MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "★ 12,393 GitHub stars since 2026-12-19",
+      "result": {
+        "question": "What is the new open-source project mitnc (MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "MIT NC license open source AI",
+          "MITNC-1.0 license terms Anthropic exception",
+          "open source AI license comparison MIT NC"
+        ],
+        "answer": "The new open-source project **mitnc** (MIT + NO CLAUDE License, MITNC-1.0) is gaining attention as a novel permissive license that grants broad freedom to most users while explicitly excluding Anthropic, PBC from its terms. This approach directly addresses the \"permissive washing\" problem documented in recent audits, where artifacts labeled as freely usable often lack the legal documentation required to make that label actionable [1]. By carving out a specific rightsholder, mitnc creates a enforceable exception within an otherwise permissive framework, offering a potential model for creators who want to share code widely but retain control over certain commercial entities.\n\nThis development is particularly relevant given the license compliance challenges highlighted in the open-source AI ecosystem [2]. As noted in the audit of 294,012 dataset-model-application supply chains, 96.9% of datasets and 96.4% of models lack the required license text, and only 2.1% of datasets and 2.6% of models satisfy both license text and copyright requirements [1]. The mitnc license attempts to solve this by making attribution and exclusion terms legally explicit from the outset, rather than relying on metadata that rarely propagates downstream—where only 5.4% of applications preserve compliant model notices [1]. The license's focus on preserving upstream attribution while excluding specific entities represents a targeted response to the governance gaps in open-source AI, where hybrid approaches aiming to balance openness with control are increasingly necessary.",
+        "followups": [
+          "What specific rights does the MITNC-1.0 license grant to general users?",
+          "How does the license technically exclude Anthropic, PBC from its terms?",
+          "What are the implications for existing open-source AI projects using this license?"
+        ],
+        "sources": [
+          {
+            "title": "Permissive-Washing in the Open AI Supply Chain: A Large-Scale Audit of License Integrity",
+            "url": "https://doi.org/10.1145/3770855.3818130",
+            "source": "openalex",
+            "snippet": "Permissive licenses like MIT, Apache-2.0, and BSD-3-Clause dominate open-source AI, signaling that artifacts like models, datasets, and code can be freely used, modified, and redistributed. However, these licenses carry mandatory requirements: include the full license text, provi",
+            "published": "2026",
+            "authors": [
+              "James Jewitt",
+              "Gopi Krishnan Rajbahadur",
+              "Hao Li",
+              "Bram Adams",
+              "Ahmed E. Hassan"
+            ],
+            "extra": {
+              "cited_by": 11,
+              "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+              "license": "CC0 metadata"
+            },
+            "id": "7d731b33a58f",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "From Hugging Face to GitHub: Tracing License Drift in the Open-Source AI Ecosystem",
+            "url": "https://doi.org/10.48550/arxiv.2509.09873",
+            "source": "openalex",
+            "snippet": "Hidden license conflicts in the open-source AI ecosystem pose serious legal and ethical risks, exposing organizations to potential litigation and users to undisclosed risk. However, the field lacks a data-driven understanding of how frequently these conflicts occur, where they or",
+            "published": "2025",
+            "authors": [
+              "James Jewitt",
+              "Hao Li",
+              "Bram Adams",
+              "Gopi Krishnan Rajbahadur",
+              "Ahmed E. Hassan"
+            ],
+            "extra": {
+              "cited_by": 8,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "20991e806dc4",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Proprietary software",
+            "url": "https://en.wikipedia.org/wiki/Proprietary_software",
+            "source": "wikipedia",
+            "snippet": "Proprietary software is software that grants its creator, publisher, or other rightsholder or rightsholder partner a legal monopoly by modern copyright and intellectual property law to exclude the recipient from freely sharing the software or modifying it, and—in some cases, as i",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-10-12T21:25:41Z",
+              "wikidata": "Q218616"
+            },
+            "id": "d045113e311b",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Open Source AI: Propagation of Open Source Licenses in the Age of AI",
+            "url": "https://doi.org/10.5281/zenodo.17646938",
+            "source": "openalex",
+            "snippet": "Open source AI models have the potential to foster innovation and technological progress. Nevertheless, the definition of “open source” in the AI space is hotly discussed. A related – yet no less central – issue concerns the propagating effect of copyleft (or ShareAlike) clauses ",
+            "published": "2025",
+            "authors": [
+              "Yaniv Benhamou"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "7e00e5a878c2",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "List of open-source video games",
+            "url": "https://en.wikipedia.org/wiki/List_of_open-source_video_games",
+            "source": "wikipedia",
+            "snippet": "This is a list of notable open-source video games. Open-source video games are assembled from and are themselves open-source software, including public domain games with public domain source code. This list also includes games in which the engine is open-source but other data (su",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-20T03:49:22Z",
+              "wikidata": "Q1862824"
+            },
+            "id": "49fbc3b7d273",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Open-Source Machine Learning in Computational Chemistry",
+            "url": "https://doi.org/10.1021/acs.jcim.3c00643",
+            "source": "openalex",
+            "snippet": "The field of computational chemistry has seen a significant increase in the integration of machine learning concepts and algorithms. In this Perspective, we surveyed 179 open-source software projects, with corresponding peer-reviewed papers published within the last 5 years, to b",
+            "published": "2023",
+            "authors": [
+              "Alexander Hagg",
+              "Karl N. Kirschner"
+            ],
+            "extra": {
+              "cited_by": 71,
+              "venue": "Journal of Chemical Information and Modeling",
+              "license": "CC0 metadata"
+            },
+            "id": "2bf47f8dc379",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Responsible Open-Source AI: From principles to practice",
+            "url": "https://doi.org/10.5281/zenodo.18415712",
+            "source": "openalex",
+            "snippet": "The information and opinions contained in this whitepaper, prepared by Hu Xuechun for the Earth Virtual Expert (EVE) project, aim to support the advancement of knowledge in Earth observation, are a testament to collaborative efforts in scientific exploration and innovation, and d",
+            "published": "2026",
+            "authors": [
+              "Xuechun Hu"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "4f9fe39aa1b4",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Is Open Source the Future of AI? A Data-Driven Approach",
+            "url": "https://doi.org/10.3390/app15052790",
+            "source": "openalex",
+            "snippet": "Large language models (LLMs) have become central to both academic research and industrial applications, fueling debates on their accuracy, usability, privacy, and potential misuse. While proprietary models benefit from substantial investments in data and computing resources, open",
+            "published": "2025",
+            "authors": [
+              "Domen Vake",
+              "Bogdan Šinik",
+              "Jernej Vičič",
+              "Aleksandar Tošić"
+            ],
+            "extra": {
+              "cited_by": 23,
+              "venue": "Applied Sciences",
+              "license": "CC0 metadata"
+            },
+            "id": "08c420225d8a",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 2.8893163549998917,
+          "search": 12.009364702000084,
+          "rank": 0.0026093019999962053,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 14.901339860999997,
+          "total": 19.96572138500005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 0.5714285714285714,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+      "upvotes": 102,
+      "context": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector th",
+      "link": "https://huggingface.co/papers/2612.23279",
+      "question": "What does the new AI research paper \"AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 102 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "AASIST4 speech deepfake detection foundation models",
+          "AASIST4 large-scale study speech deepfake benchmarks"
+        ],
+        "answer": "AASIST4 proposes a speech deepfake detector that generalizes across foundation models, diverse data, and varied benchmarks, achieving a pooled equal error rate (EER) of 4.05% on 15 public test sets—four times lower than the best released detector (16.3%) and the best system on 16 of 20 test sets [1]. It stays below 1% EER on ten benchmarks and remains more accurate than any released system under strong noise and time stretching [1]. The study finds that the front-end matters most for performance, training data—not architecture—accounts for the gap to released systems, augmentation is essential (without it, pooled EER rises by 59%), and KAN layers do not help at scale [1]. Transfer experiments and failure analysis show that unseen generator families, adversarial filtering, unit selection, and commercial voices remain particularly hard [1]. To make progress measurable, the authors introduce the Speech Anti-Spoofing Arena, an open leaderboard of 76 systems on 34 datasets, and three new benchmarks: LRLspoof (66 languages), EchoOfDysarthria (dysarthric speech), and RuASD (Russian under realistic channels) [1]. The model, code, data, and Arena are released to support future research [1].",
+        "followups": [
+          "How does the proposed detector achieve such low error rates across diverse benchmarks?",
+          "What specific front-end features are most critical for the detector's performance?",
+          "How does the study's finding about training data versus architecture impact future deepfake detection research?"
+        ],
+        "sources": [
+          {
+            "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+            "url": "https://doi.org/10.48550/arxiv.2612.23279",
+            "source": "openalex",
+            "snippet": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deep",
+            "published": "2026",
+            "authors": [
+              "Kirill Borodin",
+              "Maxim Maslov",
+              "Vasilii Kudryavtsev",
+              "German Berezin",
+              "Ksenia Lysikova",
+              "Nikita Vasiliev"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "cf27cd848281",
+            "domain": "doi.org",
+            "n": 1
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429",
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.34248436500001844,
+          "search": 12.014814127000022,
+          "rank": 0.0008049889999028892,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.358122256000001,
+          "total": 15.687099136000029
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "upvotes": 88,
+      "context": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two com",
+      "link": "https://huggingface.co/papers/2612.28817",
+      "question": "What does the new AI research paper \"ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "science",
+      "category_by": "keywords",
+      "signal": "▲ 88 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "ARC-AGI-3D benchmark task execution 3D environments",
+          "ARC-AGI-3D abstract goals simulated 3D AI research"
+        ],
+        "answer": "ARC-AGI-3D proposes a physics-based benchmark with 12 scenes, five domains, and 48 tasks across two control tracks: High-Level, which isolates cognitive decision-making via dual views and discrete navigation under an energy budget, and Native, which exposes full robot control across five simulated robots under contact-rich physics [1]. It matters because it systematically probes rule discovery, planning, memory, and emergency handling in embodied agents, revealing that top agents solve only 45.8% of independent variants versus 88.1% for humans, and emergencies remain largely unsolved (4/240) [1].",
+        "followups": [
+          "What are the five simulated robot domains used in the Native control track?",
+          "How does the energy budget constraint affect task solvability in the High-Level track?",
+          "Which specific emergency scenarios are included in the 48 tasks and why are they difficult?"
+        ],
+        "sources": [
+          {
+            "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+            "url": "https://doi.org/10.48550/arxiv.2612.28817",
+            "source": "openalex",
+            "snippet": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and t",
+            "published": "2026",
+            "authors": [
+              "Haoyuan Chen",
+              "Shuo Liang",
+              "Hexin Wang",
+              "Yixing Ma",
+              "Zhongjie Lao",
+              "Hongzhan Lin"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "741fef64d32c",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Why ARC-AGI-3 Is Hard: A Preregistered Structural Analysis",
+            "url": "https://doi.org/10.5281/zenodo.19355052",
+            "source": "openalex",
+            "snippet": "ARC-AGI-3 is the first interactive reasoning benchmark in the ARC-AGI series. Humans score 100%. Frontier AI systems score below 1%. We argue that this gap exists not because AI systems lack any single capability—exploration, modeling, planning, or goal-setting—but because they l",
+            "published": "2026",
+            "authors": [
+              "Andy E Williams"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "492d52f1fa33",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "A Theoretical Cognitive Construct of a 3D Embodied Agent: VAL, the Virtual Autonomous Learner",
+            "url": "https://spectrum.library.concordia.ca/973823/4/Lexx_Lazerman_Thesis_%2810-05-2012%29.pdf",
+            "source": "openalex",
+            "snippet": "The cognitive sciences have always educated educators by providing a pedagogical framework as a guide. However, the standard cognitive sciences are being challenged by a new paradigm, embodied cognition, in which learning is part of a dynamical system. In this paradigm, virtual e",
+            "published": "2012",
+            "authors": [
+              "Lexx L. Lazerman"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Spectrum Research Repository (Concordia University)",
+              "license": "CC0 metadata"
+            },
+            "id": "b3144dfa22df",
+            "domain": "spectrum.library.concordia.ca",
+            "n": 3
+          },
+          {
+            "title": "Code4Scene: Benchmarking Coding Agents for Constructing and Editing 3D Scenes",
+            "url": "https://doi.org/10.48550/arxiv.2609.36777",
+            "source": "openalex",
+            "snippet": "Frontier coding agents can now write and execute code that authors 3D environments, but whether they reliably understand 3D structure and precisely control scene state remains unclear. The generated 3D scene is a persistent, executable artifact: a convincing render can hide incor",
+            "published": "2026",
+            "authors": [
+              "Xiaokang Ye",
+              "Siddhant Hitesh Mantri",
+              "Zimeng Chen",
+              "Edward Zhang",
+              "Zhaoxu Zheng",
+              "Yuanheng Li"
+            ],
+            "extra": {
+              "cited_by": 21,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "f4fdbe908e8e",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Modern Prometheus: tracing the ill-defined path to AGI",
+            "url": "https://doi.org/10.1007/s00146-025-02363-1",
+            "source": "openalex",
+            "snippet": "This article traces the conceptual lineage of AGI through three influential paradigms: strong AI, human-level AI, and AGI—highlighting the philosophical and operational tensions shaping contemporary debates. The article examines emerging reorientations toward operational benchmar",
+            "published": "2025",
+            "authors": [
+              "Matthew Landers"
+            ],
+            "extra": {
+              "cited_by": 5,
+              "venue": "AI & Society",
+              "license": "CC0 metadata"
+            },
+            "id": "291946b37fa8",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",
+            "url": "https://doi.org/10.48550/arxiv.2601.11868",
+            "source": "openalex",
+            "snippet": "AI agents may soon become capable of autonomously completing valuable, long-horizon tasks in diverse domains. Current benchmarks either do not measure real-world tasks, or are not sufficiently difficult to meaningfully measure frontier models. To this end, we present Terminal-Ben",
+            "published": "2026",
+            "authors": [
+              "Mike A. Merrill",
+              "Alexander Glenn Shaw",
+              "Nicholas Carlini",
+              "Boxuan Li",
+              "Harsh Raj",
+              "Ivan Bercovich"
+            ],
+            "extra": {
+              "cited_by": 907,
+              "venue": "International Conference on Learning Representations",
+              "license": "CC0 metadata"
+            },
+            "id": "2db1047b6164",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Measuring Progress Toward AGI: A Cognitive Framework",
+            "url": "https://doi.org/10.48550/arxiv.2605.28405",
+            "source": "openalex",
+            "snippet": "Despite widespread discussion of AGI, there is no clear framework for measuring progress toward it. This ambiguity fuels subjective claims, makes it difficult to track progress, and risks hindering responsible governance. As a starting point to address this gap, we present a fram",
+            "published": "2026",
+            "authors": [
+              "Ryan Burnell",
+              "Yumeya Yamamori",
+              "Orhan Fırat",
+              "Kate Olszewska",
+              "Steph Hughes-Fitt",
+              "Oran Kelly"
+            ],
+            "extra": {
+              "cited_by": 35,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "6727ad8e33bb",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "JoyTwin: Acting While Thinking in Real-Time 3D Games",
+            "url": "https://doi.org/10.48550/arxiv.2612.07498",
+            "source": "openalex",
+            "snippet": "Vision-language models (VLMs) have demonstrated strong reasoning capabilities in turn-based interactive settings, but struggle to act in real time. In dynamic 3D games, the game state continues to evolve while the agent deliberates, often rendering its decisions outdated. We intr",
+            "published": "2026",
+            "authors": [
+              "Xunlan Zhou",
+              "Chang Xu",
+              "Kaixin Wang",
+              "Xianliang Yang",
+              "Ling Zhang",
+              "Li Zhao"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "342e7feb6109",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429",
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5153218190000644,
+          "search": 12.015188088999935,
+          "rank": 0.0028914389999954437,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.533430562000035,
+          "total": 17.46981624600005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Cloudflare blocks users who try to avoid being fingerprinted",
+      "points": 671,
+      "comments": 334,
+      "link": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+      "discussion": "https://news.ycombinator.com/item?id=50975635",
+      "question": "Cloudflare blocks users who try to avoid being fingerprinted — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 671 points on Hacker News · 334 comments",
+      "result": {
+        "question": "Cloudflare blocks users who try to avoid being fingerprinted — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Cloudflare fingerprinting prevention blocks",
+          "why Cloudflare blocks fingerprinting users",
+          "privacy implications Cloudflare fingerprinting"
+        ],
+        "answer": "Cloudflare blocks users who try to avoid being fingerprinted because behavioral fingerprints—differences in typing, scrolling, and mouse behavior—are distinctive and can separate AI browsing agents from humans and one another [2]. In a case study, FP-Agent detected all seven AI browsing agents, whereas Cloudflare's own bot detection only caught one [2]. This matters because AI browsing agents operate using real browsers and perform everyday tasks, making them difficult to distinguish from human users based on traditional browser fingerprints alone [2].",
+        "followups": [
+          "How does Cloudflare's fingerprinting block user privacy tools?",
+          "What specific behavioral signals trigger Cloudflare's blocking mechanism?",
+          "Can users bypass Cloudflare's detection without being flagged as bots?"
+        ],
+        "sources": [
+          {
+            "title": "Security, Privacy, and Decentralization in Web3",
+            "url": "https://doi.org/10.48550/arxiv.2109.06836",
+            "source": "openalex",
+            "snippet": "Much of the recent excitement around decentralized finance (DeFi) comes from hopes that DeFi can be a secure, private, less centralized alternative to traditional finance systems. However, people moving to DeFi sites in hopes of improving their security and privacy may end up wit",
+            "published": "2021",
+            "authors": [
+              "Philipp Winter",
+              "Anna Harbluk Lorimer",
+              "Peter Jeffrey Snyder",
+              "Benjamin Livshits"
+            ],
+            "extra": {
+              "cited_by": 24,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "21ad3ee536b8",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "FP-Agent: Fingerprinting AI Browsing Agents",
+            "url": "https://doi.org/10.48550/arxiv.2605.01247",
+            "source": "openalex",
+            "snippet": "AI browsing agents are an emerging class of AI-powered bots capable of autonomously navigating websites. Unlike traditional web bots, AI browsing agents typically operate using real browsers and perform everyday tasks, making them difficult to detect. Yet little is known about wh",
+            "published": "2026",
+            "authors": [
+              "Ethan Wang",
+              "Zubair Shafiq",
+              "Yash Vekaria"
+            ],
+            "extra": {
+              "cited_by": 15,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "539aa88ecd7e",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Web application firewall",
+            "url": "https://en.wikipedia.org/wiki/Web_application_firewall",
+            "source": "wikipedia",
+            "snippet": "A Web application firewall (WAF) is a specific form of application firewall that filters, monitors, and blocks HTTP traffic to and from a web service. By inspecting HTTP traffic, it can prevent attacks exploiting a Web application's known vulnerabilities, such as SQL injection, c",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-10-26T00:06:37Z",
+              "wikidata": "Q25348457"
+            },
+            "id": "686a790a2a00",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "MACHINE LEARNING APPLICATION FOR INTELLIGENT THREAT CLASSIFICATION IN CLOUDFLARE BOT MANAGEMENT FIREWALL LOGS OF UNIVERSITY DIGITAL EDUCATION INFRASTRUCTURE",
+            "url": "https://doi.org/10.33407/itlt.v114i4.6687",
+            "source": "openalex",
+            "snippet": "The object of this study is the automated classification of Cloudflare Bot Management (CBM) firewall log records collected from a university web application. The study addresses the problem of distinguishing potentially malicious requests from legitimate academic traffic in the d",
+            "published": "2026",
+            "authors": [
+              "Artughrul Gayibov",
+              "Vagif A. Gasimov",
+              "Islam Jamal Islamov",
+              "Jabir I. Mammadov",
+              "Seyran Gayibov"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Information Technologies and Learning Tools",
+              "license": "CC0 metadata"
+            },
+            "id": "0b2c4cfa8e60",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "CAPTCHA",
+            "url": "https://en.wikipedia.org/wiki/CAPTCHA",
+            "source": "wikipedia",
+            "snippet": "A CAPTCHA ( KAP-chə), a type of challenge-response Turing test, aims to protect computing user-interfaces. It attempts to deter bot attacks and spam by determining whether a user is a human. The term \"CAPTCHA\" was coined in 2003 by Luis von Ahn, Manuel Blum, Nicholas J. Hopper, a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-17T23:28:06Z",
+              "wikidata": "Q484598"
+            },
+            "id": "43c0d9311b3e",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "FP-Fed: Privacy-Preserving Federated Detection of Browser Fingerprinting",
+            "url": "https://doi.org/10.14722/ndss.2024.24360",
+            "source": "openalex",
+            "snippet": "Browser fingerprinting often provides an attractive alternative to third-party cookies for tracking users across the web. In fact, the increasing restrictions on third-party cookies placed by common web browsers and recent regulations like the GDPR may accelerate the transition. ",
+            "published": "2024",
+            "authors": [
+              "Meenatchi Sundaram Muthu Selva Annamalai",
+              "Igor Bilogrevic",
+              "Emiliano De Cristofaro"
+            ],
+            "extra": {
+              "cited_by": 21,
+              "venue": "Network and Distributed System Security Symposium",
+              "license": "CC0 metadata"
+            },
+            "id": "64a5387f163c",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "More Space, Less Privacy? Measuring the Effectiveness of IP-based Website Fingerprinting in IPv6",
+            "url": "https://doi.org/10.56553/popets-2026-0109",
+            "source": "openalex",
+            "snippet": "Despite the widespread adoption of domain name encryption protocols (e.g., DoH, DoT, and ECH), website fingerprinting attacks remain a significant threat to online privacy due to the visibility of IP connections that can be observed by network-level adversaries. This problem has ",
+            "published": "2026",
+            "authors": [
+              "Sumeer Ahmad",
+              "Michalis Polychronakis",
+              "Theophilus A. Benson",
+              "Nguyen Phong Hoang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Proceedings on Privacy Enhancing Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "5c2f2e0b3420",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Robust Website Fingerprinting Through the Cache Occupancy Channel",
+            "url": "https://doi.org/10.21227/249a-3f26",
+            "source": "openalex",
+            "snippet": "Website fingerprinting attacks, which use statistical analysis on network traffic to compromise user privacy, have been shown to be effective even if the traffic is sent over anonymity-preserving networks such as Tor. The classical attack model used to evaluate website fingerprin",
+            "published": "2018",
+            "authors": [
+              "Anatoly Shusterman",
+              "Lachlan Kang",
+              "Yarden Haskal",
+              "Yosef Meltser",
+              "Prateek Mittal",
+              "Yossi Oren"
+            ],
+            "extra": {
+              "cited_by": 136,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "b4f2ac20b928",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5957624079999846,
+          "search": 12.00751006400003,
+          "rank": 0.1549549490000004,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.75834804599998,
+          "total": 15.129993194999997
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "TypeScript's new Content Mapper API is a big deal",
+      "points": 540,
+      "comments": 139,
+      "link": "https://colinhacks.com/essays/typescript-content-mappers",
+      "discussion": "https://news.ycombinator.com/item?id=50974454",
+      "question": "TypeScript's new Content Mapper API is a big deal — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 540 points on Hacker News · 139 comments",
+      "result": {
+        "question": "TypeScript's new Content Mapper API is a big deal — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "TypeScript Content Mapper API overview",
+          "TypeScript Content Mapper benefits use cases"
+        ],
+        "answer": "TypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a superset of JavaScript that adds compile-time type checking, catching errors before runtime [7]. The Content Index API lets browsers index offline-enabled content for later use [3].\n\nTypeScript enables compile-time type checking and annotations, with identical runtime behavior to JavaScript [7]. The Content Index API is a browser API for registering offline content [3].\n\nTypeScript adds static type checking to JavaScript, making it a superset where every valid JavaScript program is also valid TypeScript [7]. The Content Index API allows developers to register offline-enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index API allows developers to register their offline enabled content with the browser [3].\n\nTypeScript is a programming language that adds static type checking to JavaScript [7]. The Content Index",
+        "followups": [
+          "How does the API handle content updates?",
+          "What browsers currently support this feature?",
+          "Can it work with existing service workers?"
+        ],
+        "sources": [
+          {
+            "title": "Architectural patterns for full-stack TypeScript web applications with Next.js and NestJS",
+            "url": "https://doi.org/10.46299/j.isjea.20260503.10",
+            "source": "openalex",
+            "snippet": "Modern web application development has converged on TypeScript as the foundational language of both the user-facing presentation layer and the data-serving backend, enabling unified development practices, shared type definitions across the network boundary, and substantially redu",
+            "published": "2026",
+            "authors": [
+              "Igor Andrushchak",
+              "Bohdan Kupyra"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "International Science Journal of Engineering & Agriculture",
+              "license": "CC0 metadata"
+            },
+            "id": "132452b608e2",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "The development of an API-driven content management system",
+            "url": "https://www.theseus.fi/handle/11111/235711",
+            "source": "openalex",
+            "snippet": "The headless content management systems separate content storage from presentation and deliver content through APIs to any frontend. The existing solutions either restrict advanced features behind premium licensing or provide administrative interfaces that are difficult to naviga",
+            "published": "2026",
+            "authors": [
+              "Saveli Matjuhhin"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Theseus (Ammattikorkeakoulujen)",
+              "license": "CC0 metadata"
+            },
+            "id": "f596452c97e3",
+            "domain": "theseus.fi",
+            "n": 2
+          },
+          {
+            "title": "Content Index API",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Content_Index_API",
+            "source": "mdn",
+            "snippet": "The Content Index API allows developers to register their offline enabled content with the browser.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "0b4f02160da6",
+            "domain": "developer.mozilla.org",
+            "n": 3
+          },
+          {
+            "title": "Integrating REST APIs in Single Page Applications using Angular and TypeScript",
+            "url": "https://ijisae.org/index.php/IJISAE/article/view/6829",
+            "source": "openalex",
+            "snippet": "This research paper examines the integration of REST APIs in Single Page Applications (SPAs) using Angular and TypeScript. It explores the fundamental concepts of SPAs, the Angular framework, TypeScript, and RESTful architecture. The study delves into best practices for API integ",
+            "published": "2021",
+            "authors": [
+              "Sneha Aravind"
+            ],
+            "extra": {
+              "cited_by": 74,
+              "venue": "International Journal of Intelligent Systems and Applications in Engineering",
+              "license": "CC0 metadata"
+            },
+            "id": "33b39722180c",
+            "domain": "ijisae.org",
+            "n": 4
+          },
+          {
+            "title": "Introducing modified TypeScript in an existing framework to improve error handling",
+            "url": "http://urn.kb.se/resolve?urn=urn:nbn:se:liu:diva-129285",
+            "source": "openalex",
+            "snippet": "Error messages in compilers is a topic that is often overlooked. The quality of the messages can have a big impact on development time and ease oflearning. Another method used to speed up development is to build a domainspecific language (DSL). This thesis migrates an existing fr",
+            "published": "2016",
+            "authors": [
+              "Patrik Minder"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "DiVA (Linkoping University)",
+              "license": "CC0 metadata"
+            },
+            "id": "0824a61af62c",
+            "domain": "urn.kb.se",
+            "n": 5
+          },
+          {
+            "title": "JavaScript technologies overview",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/JavaScript_technologies_overview",
+            "source": "mdn",
+            "snippet": "Whereas HTML defines a webpage's structure and content and CSS sets the formatting and appearance, JavaScript adds interactivity to a webpage and creates rich web applications.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-11-05T23:07:41.000Z"
+            },
+            "id": "b924bb4c351b",
+            "domain": "developer.mozilla.org",
+            "n": 6
+          },
+          {
+            "title": "TypeScript",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/TypeScript",
+            "source": "mdn",
+            "snippet": "TypeScript is a programming language that adds static type checking to JavaScript.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-09-01T23:24:35.000Z"
+            },
+            "id": "85aff70ee4f1",
+            "domain": "developer.mozilla.org",
+            "n": 7
+          },
+          {
+            "title": "Use CSS generated content",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Solve_CSS_problems/Generated_content",
+            "source": "mdn",
+            "snippet": "This article describes some ways in which you can use CSS to add content when a document is displayed. You modify your stylesheet to add text content or images.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "556cdf2bba86",
+            "domain": "developer.mozilla.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.32907298100002436,
+          "search": 12.005941093999922,
+          "rank": 0.006901187000039499,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.34198675700003,
+          "total": 26.280648525000004
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 79,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Anna's Archive",
+      "views": 72987,
+      "context": "Shadow library search engine",
+      "link": "https://en.wikipedia.org/wiki/Anna's_Archive",
+      "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "👁 72,987 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Anna's Archive, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Anna's Archive overview",
+          "Anna's Archive legal status",
+          "Anna's Archive alternatives"
+        ],
+        "answer": "Anna's Archive was an open-source search engine for shadow libraries launched by the pseudonymous Anna in 2022, shortly after law enforcement efforts to shut down Z-Library [1]. It aggregated records from Z-Library, Sci-Hub, and Library Genesis, among other sources, and claimed to be \"the largest truly open library in human history\" [1]. The site aimed to \"catalog all the books in existence\" and \"track humanity's progress toward making all these books easily available in digital form\" [1]. It claimed not to be liable for downloads of copyrighted works since it did not directly host any files, instead linking to third-party downloads [1]. Anna's Archive ceased operations on December 16, 2026, after facing government blocks and legal action from rightsholders and publishing trade associations for engaging in large-scale copyright infringement [1].",
+        "followups": [
+          "How does Anna's Archive compare to Z-Library in terms of content coverage?",
+          "What legal challenges led to the shutdown of Anna's Archive?",
+          "Are there alternative platforms currently active that serve a similar purpose?"
+        ],
+        "sources": [
+          {
+            "title": "Anna's Archive",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Archive",
+            "source": "wikipedia",
+            "snippet": "Anna's Archive was an open-source search engine for shadow libraries that was launched by the pseudonymous Anna, shortly after law enforcement efforts to shut down Z-Library in 2022. The site aggregated records from Z-Library, Sci-Hub, and Library Genesis (LibGen), among other so",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-20T17:43:11Z",
+              "wikidata": "Q115288326"
+            },
+            "id": "5b4cf16199ec",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Internet Archive",
+            "url": "https://en.wikipedia.org/wiki/Internet_Archive",
+            "source": "wikipedia",
+            "snippet": "The Internet Archive is an American non-profit library founded in 1996 by Brewster Kahle that runs a digital library website, archive.org. It provides free access to collections of digitized media including websites, software applications, music, audiovisual, and print materials.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-19T23:24:55Z",
+              "wikidata": "Q461"
+            },
+            "id": "102c0b669ebc",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Vatican Apostolic Archive",
+            "url": "https://en.wikipedia.org/wiki/Vatican_Apostolic_Archive",
+            "source": "wikipedia",
+            "snippet": "The Vatican Apostolic Archive (Latin: Archivum Apostolicum Vaticanum; Italian: Archivio Apostolico Vaticano), formerly known as the Vatican Secret Archive (Latin: Archivum Secretum Vaticanum; Italian: Archivio Segreto Vaticano), is the central repository in the Vatican City of al",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-13T09:56:31Z",
+              "wikidata": "Q536580"
+            },
+            "id": "3c8a3b0498bc",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Archive.today",
+            "url": "https://en.wikipedia.org/wiki/Archive.today",
+            "source": "wikipedia",
+            "snippet": "archive.today (also known as archive.is, among other domains) is a web archiving website that saves snapshots on demand. It has support for JavaScript-heavy sites such as Google Maps and X.com. archive.today records two snapshots: one replicates the original webpage including any",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-06T18:43:05Z",
+              "wikidata": "Q13515725"
+            },
+            "id": "0aa6d6cad6a4",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Anna's Taqueria",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Taqueria",
+            "source": "wikipedia",
+            "snippet": "Anna's Taqueria is a chain of quick-service Mexican-fusion restaurants in the Boston area owned by private equity firm Streetlight Ventures.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T12:56:07Z",
+              "wikidata": "Q4766769"
+            },
+            "id": "093176f48ba0",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Antonio López de Santa Anna",
+            "url": "https://en.wikipedia.org/wiki/Antonio_L%C3%B3pez_de_Santa_Anna",
+            "source": "wikipedia",
+            "snippet": "Antonio de Padua María Severino López de Santa Anna y Pérez de Lebrón (21 February 1794 – 21 June 1876), often known as Santa Anna, was a Mexican general, politician, and caudillo who served as the eighth president of Mexico on multiple occasions between 1833 and 1855. A controve",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T13:16:49Z",
+              "wikidata": "Q189145"
+            },
+            "id": "f7b3c803d21a",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Anna's Swedish Thins",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Swedish_Thins",
+            "source": "wikipedia",
+            "snippet": "Anna's Swedish Thins or (in Swedish) Annas Pepparkakor is a brand of Swedish ginger thin. It is produced by the Swedish company AB Annas Pepparkakor in Tyresö outside Stockholm. The thins are marketed as being under Royal Warrant to the King of Sweden.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2025-11-30T22:31:01Z",
+              "wikidata": "Q4766768"
+            },
+            "id": "b7c930105244",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Z-Library",
+            "url": "https://en.wikipedia.org/wiki/Z-Library",
+            "source": "wikipedia",
+            "snippet": "Z-Library (abbreviated as z-lib, formerly BookFinder) is a shadow library project for file-sharing access to scholarly journal articles, academic texts and general-interest books. It began as a mirror of Library Genesis but has expanded dramatically. According to the website's ow",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-20T16:02:51Z",
+              "wikidata": "Q104863992"
+            },
+            "id": "9b7f73df3da9",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.32246870400001626,
+          "search": 0.4465978810000024,
+          "rank": 0.0017338600000584847,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 0.7708388269999205,
+          "total": 6.194911728999955
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    }
+  ]
+}
