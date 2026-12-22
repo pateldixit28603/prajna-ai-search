@@ -1,17 +1,17 @@
 {
   "summary": {
-    "date": "2026-12-22 01:08 UTC",
+    "date": "2026-12-22 18:08 UTC",
     "questions": 24,
     "errors": 0,
     "mode": "NVIDIA NIM (24/24 answers by the LLM)",
     "answer_accuracy": 1.0,
-    "retrieval_recall": 0.9583333333333334,
-    "citation_coverage": 0.8742481714908186,
+    "retrieval_recall": 1.0,
+    "citation_coverage": 0.8901531339031339,
     "citation_validity": 1.0,
-    "faithfulness": 0.7927191166321601,
-    "avg_sources": 7.666666666666667,
-    "latency_p50": 4.883464566500038,
-    "latency_p95": 18.4251890029999
+    "faithfulness": 0.8252870318087709,
+    "avg_sources": 7.75,
+    "latency_p50": 4.26349285699996,
+    "latency_p95": 9.462266239999963
   },
   "rows": [
     {
@@ -21,7 +21,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 6,
-      "latency": 8.910843496999973,
+      "latency": 10.65000721399997,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -38,12 +38,12 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 3.7767127619999883,
+      "latency": 2.5702842609999834,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 4,
+      "sentences": 3,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -55,14 +55,14 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 14.276592316999995,
+      "latency": 3.5880871009999282,
       "warnings": [
-        "arxiv: timeout"
+        "arxiv: HTTP 429"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 2,
+      "sentences": 3,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -74,17 +74,17 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 19.71924105800008,
+      "latency": 6.040872701000012,
       "warnings": [
-        "arxiv: timeout"
+        "arxiv: HTTP 429"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 17,
-      "citation_coverage": 0.8823529411764706,
+      "sentences": 9,
+      "citation_coverage": 0.7777777777777778,
       "citation_validity": 1.0,
-      "faithfulness": 0.5333333333333333
+      "faithfulness": 0.42857142857142855
     },
     {
       "id": "bm25",
@@ -93,15 +93,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 6,
-      "latency": 4.114205876000028,
+      "latency": 3.7634855300000254,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 6,
-      "citation_coverage": 0.8333333333333334,
+      "sentences": 5,
+      "citation_coverage": 0.8,
       "citation_validity": 1.0,
-      "faithfulness": 0.8
+      "faithfulness": 0.75
     },
     {
       "id": "everest",
@@ -110,7 +110,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 1.8117747640000061,
+      "latency": 4.798137055999973,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -127,15 +127,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 6.146716678999951,
+      "latency": 9.462266239999963,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 5,
-      "citation_coverage": 0.8,
+      "sentences": 12,
+      "citation_coverage": 0.9166666666666666,
       "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "faithfulness": 0.6363636363636364
     },
     {
       "id": "gita-chapters",
@@ -143,8 +143,8 @@
       "question": "How many chapters does the Bhagavad Gita have?",
       "answer_hit": true,
       "source_hit": true,
-      "n_sources": 6,
-      "latency": 1.6829956560000028,
+      "n_sources": 8,
+      "latency": 1.83830212700002,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -161,7 +161,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 2.446264557999939,
+      "latency": 5.581197373000009,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -178,12 +178,12 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 6,
-      "latency": 3.18963875299994,
+      "latency": 3.8230210289999604,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 4,
+      "sentences": 5,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -195,29 +195,29 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 5.22966675400005,
+      "latency": 6.033894722000014,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 7,
-      "citation_coverage": 0.42857142857142855,
+      "sentences": 6,
+      "citation_coverage": 0.6666666666666666,
       "citation_validity": 1.0,
-      "faithfulness": 0.3333333333333333
+      "faithfulness": 0.25
     },
     {
       "id": "hindi-gandhi",
       "focus": "wiki",
       "question": "महात्मा गांधी का जन्म कब हुआ था?",
       "answer_hit": true,
-      "source_hit": false,
+      "source_hit": true,
       "n_sources": 8,
-      "latency": 2.610985894999999,
+      "latency": 4.301104505000012,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 1,
+      "sentences": 6,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -229,9 +229,9 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 18.4251890029999,
+      "latency": 4.731504443000063,
       "warnings": [
-        "arxiv: timeout"
+        "arxiv: HTTP 429"
       ],
       "nvidia": true,
       "dense": false,
@@ -248,15 +248,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 15.385514701000034,
+      "latency": 7.496389149000038,
       "warnings": [
-        "arxiv: timeout"
+        "arxiv: HTTP 429"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 4,
-      "citation_coverage": 1.0,
+      "sentences": 13,
+      "citation_coverage": 0.8461538461538461,
       "citation_validity": 1.0,
       "faithfulness": 1.0
     },
@@ -267,18 +267,17 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 16.610555711000075,
+      "latency": 7.6377517439999565,
       "warnings": [
-        "arxiv: HTTP 429",
-        "arxiv: timeout"
+        "arxiv: HTTP 429"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 12,
-      "citation_coverage": 0.75,
+      "sentences": 13,
+      "citation_coverage": 0.9230769230769231,
       "citation_validity": 1.0,
-      "faithfulness": 0.7777777777777778
+      "faithfulness": 0.9166666666666666
     },
     {
       "id": "dense-retrieval",
@@ -287,15 +286,14 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 15.366452557999992,
+      "latency": 6.65413653600001,
       "warnings": [
-        "arxiv: HTTP 429",
-        "arxiv: timeout"
+        "arxiv: HTTP 429"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 4,
+      "sentences": 5,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -307,18 +305,17 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 16.466024991999916,
+      "latency": 4.225881208999908,
       "warnings": [
-        "arxiv: HTTP 429",
-        "arxiv: timeout"
+        "arxiv: HTTP 429"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 16,
-      "citation_coverage": 0.875,
+      "sentences": 5,
+      "citation_coverage": 0.6,
       "citation_validity": 1.0,
-      "faithfulness": 0.5714285714285714
+      "faithfulness": 0.6666666666666666
     },
     {
       "id": "hn-local-llm",
@@ -327,18 +324,17 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 14.772434486000066,
+      "latency": 8.474762547000068,
       "warnings": [
-        "arxiv: HTTP 429",
-        "arxiv: timeout"
+        "arxiv: HTTP 429"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 5,
+      "sentences": 7,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 0.8
+      "faithfulness": 1.0
     },
     {
       "id": "tcp-udp",
@@ -347,15 +343,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 4.144537763000017,
+      "latency": 2.920894919000034,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 7,
-      "citation_coverage": 0.8571428571428571,
+      "sentences": 3,
+      "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 0.16666666666666666
+      "faithfulness": 0.3333333333333333
     },
     {
       "id": "inflation",
@@ -364,15 +360,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 4.195395211999994,
+      "latency": 3.5751790049999954,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 9,
-      "citation_coverage": 0.8888888888888888,
+      "sentences": 6,
+      "citation_coverage": 0.8333333333333334,
       "citation_validity": 1.0,
-      "faithfulness": 0.75
+      "faithfulness": 1.0
     },
     {
       "id": "ru-nvidia",
@@ -381,7 +377,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 3.5154987019999453,
+      "latency": 3.775098565999997,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -398,24 +394,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 5.957857193999985,
-      "warnings": [],
-      "nvidia": true,
-      "dense": false,
-      "rerank": false,
-      "sentences": 3,
-      "citation_coverage": 0.6666666666666666,
-      "citation_validity": 1.0,
-      "faithfulness": 0.5
-    },
-    {
-      "id": "zh-nvidia",
-      "focus": "wiki",
-      "question": "英伟达是哪一年成立的？",
-      "answer_hit": true,
-      "source_hit": true,
-      "n_sources": 8,
-      "latency": 4.537262379000026,
+      "latency": 3.0262403279999717,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -426,13 +405,13 @@
       "faithfulness": 0.0
     },
     {
-      "id": "ar-moon",
+      "id": "zh-nvidia",
       "focus": "wiki",
-      "question": "في أي عام هبط الإنسان على سطح القمر؟",
+      "question": "英伟达是哪一年成立的？",
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 2.682560687999967,
+      "latency": 3.292269062999935,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -441,6 +420,23 @@
       "citation_coverage": 0.0,
       "citation_validity": null,
       "faithfulness": null
+    },
+    {
+      "id": "ar-moon",
+      "focus": "wiki",
+      "question": "في أي عام هبط الإنسان على سطح القمر؟",
+      "answer_hit": true,
+      "source_hit": true,
+      "n_sources": 8,
+      "latency": 2.4175754940000616,
+      "warnings": [],
+      "nvidia": true,
+      "dense": false,
+      "rerank": false,
+      "sentences": 3,
+      "citation_coverage": 1.0,
+      "citation_validity": 1.0,
+      "faithfulness": 1.0
     }
   ]
 }
