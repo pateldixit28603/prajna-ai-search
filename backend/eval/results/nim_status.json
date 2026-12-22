@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21 20:22 UTC",
+  "date": "2026-12-22 01:02 UTC",
   "key_present": true,
   "results": [
     {
@@ -15,7 +15,7 @@
     {
       "check": "embed:nvidia/nemotron-3.5-embed-1b",
       "ok": false,
-      "detail": "ModelUnavailable: Nemotron 3.5 Embed 1B is unavailable at NVIDIA right now (tried again in 10 min)"
+      "detail": "NvidiaError: Nemotron 3.5 Embed 1B did not answer within 10 s"
     },
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
@@ -25,7 +25,7 @@
     {
       "check": "chat:nvidia/nemotron-3-ultra-550b-a55b",
       "ok": false,
-      "detail": "ModelUnavailable: LLM HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9' version 'null': Specified function in account 'y_vONxGPuSQnSvZqLmzvHtHbP7P07gw2okHLGH8QYsI' is not found\"}"
+      "detail": "ModelUnavailable: LLM HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'y_vONxGPuSQnSvZqLmzvHtHbP7P07gw2okHLGH8QYsI'\"}"
     },
     {
       "check": "chat:nvidia/nemotron-3.5-bolt-e4b",
@@ -65,7 +65,7 @@
     {
       "check": "embed:nvidia/nemotron-3.5-embed-8b",
       "ok": false,
-      "detail": "RuntimeError: HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '74e6ba8f-affb-4847-80e5-1d0a79d3b834': DEGRADED function cannot be invoked\"}"
+      "detail": "TimeoutError: "
     },
     {
       "check": "embed:nvidia/nv-embedqa-mistral-7b-v2",
@@ -110,7 +110,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 3.5s, keys=['artifacts'], finish=CONTENT_FILTERED, 6 KB"
+      "detail": "HTTP 200 in 3.7s, keys=['artifacts'], finish=CONTENT_FILTERED, 6 KB"
     },
     {
       "check": "image:rank",
@@ -175,7 +175,7 @@
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=4 dropped=0 rerank=no"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=3 facts=3 dropped=1 rerank=no"
     },
     {
       "check": "places:map",
@@ -185,12 +185,12 @@
     {
       "check": "glossary:terms",
       "ok": false,
-      "detail": "RuntimeError: terms=['Neural network', 'Transformer (deep learning)', 'Attention (machine learning)', 'Graphics processing unit', 'CUDA'] from ['neural network', 'Transformer architecture', 'self-attention', 'GPU clusters', 'CUDA'] (u"
+      "detail": "RuntimeError: terms=['Transformer (deep learning)', 'Attention (machine learning)', 'GPU cluster', 'CUDA'] from ['Transformer architecture', 'self-attention', 'GPU clusters', 'CUDA'] (undefined: []) warnings=['rerank (ModelUnavailable"
     },
     {
       "check": "connections:graph",
       "ok": false,
-      "detail": "RuntimeError: expected Nvidia-Jensen Huang link, got nodes=['Nvidia', 'Jensen Huang', 'Chris Malachowsky', 'Curtis Priem', 'Santa Clara, California'] links=['Nvidia chief executive officer Jensen Huang', 'Nvidia board member Jensen Hu"
+      "detail": "RuntimeError: expected Nvidia-Jensen Huang link, got nodes=['Nvidia', 'Jensen Huang', 'Chris Malachowsky', 'Curtis Priem', 'Santa Clara, California'] links=['Nvidia board member Jensen Huang', 'Nvidia chief executive officer Jensen Hu"
     },
     {
       "check": "trends:chart",
@@ -200,42 +200,42 @@
     {
       "check": "citecheck:verdicts",
       "ok": false,
-      "detail": "RuntimeError: reranker not used: ['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 8 min)): scored by word overlap and numbers only']"
+      "detail": "RuntimeError: reranker not used: ['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): scored by word overlap and numbers only']"
     },
     {
       "check": "coverage:aspects",
       "ok": false,
-      "detail": "RuntimeError: mode=partial warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 8 min)): matched by shared words only']"
+      "detail": "RuntimeError: mode=partial warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): matched by shared words only']"
     },
     {
       "check": "easyread:rewrite",
       "ok": false,
-      "detail": "RuntimeError: mode=partial warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 8 min)): traced by shared words only'] model=nvidia/nemotron-3.5-lightning-30b-a3b grade 18.0->1"
+      "detail": "RuntimeError: mode=partial warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): traced by shared words only'] model=nvidia/nemotron-3.5-lightning-30b-a3b grade 18.0->1"
     },
     {
       "check": "secondopinion:compare",
       "ok": false,
-      "detail": "RuntimeError: mode=code model=None in Nones agree=1 differs=0 only_first=2 only_second=2 scores=[('agree', 0.909, None), ('only_first', 0.0, None), ('only_first', 0.146, None)] warnings=[\"No second NVIDIA model could answer right now (Nemotron 3 Ultra unavailable (ModelUnavailable); Nemotron 3.5 Bolt did not answer in time), so the second opinion is the sources' own sentences\", 'NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): matched by shared words only']"
+      "detail": "RuntimeError: mode=partial model=nvidia/nemotron-3.5-super-vl-120b-a12b in 0.8s agree=1 differs=0 only_first=2 only_second=1 scores=[('agree', 0.541, None), ('only_first', 0.0, None), ('only_first', 0.284, None)] warnings=['Nemotron 3 Ultra unavailable (ModelUnavailable), so Nemotron 3.5 Super VL gave the second opinion', 'NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): matched by shared words only']"
     },
     {
       "check": "sourcemix:voices",
       "ok": false,
-      "detail": "RuntimeError: mode=code voices=3 echoes=0 corroborated=2 single=0 unbacked=0 score=100 closest=[] points=[('corroborated', [0, 1]), ('corroborated', [0, 2])] warnings=['NVIDIA Embed not used (Nemotron 3.5 Embed 1B is unavailable at NVIDIA right now (tried again in 7 min)): echoes found from identical wording only', 'NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): points matched on shared words and numbers only']"
+      "detail": "RuntimeError: mode=code voices=3 echoes=0 corroborated=2 single=0 unbacked=0 score=100 closest=[] points=[('corroborated', [0, 1]), ('corroborated', [0, 2])] warnings=['NVIDIA Embed not used (Nemotron 3.5 Embed 1B did not answer within 10 s): echoes found from identical wording only', 'NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): points matched on shared words and numbers only']"
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 18.75s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 8.83s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 4.39s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.48s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 7 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 2 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
@@ -244,8 +244,8 @@
     },
     {
       "check": "debate:run",
-      "ok": false,
-      "detail": "RuntimeError: No relevant passages were found. Try wording the motion differently."
+      "ok": true,
+      "detail": "For has the stronger evidence for=5.0(2 backed) against=3.0(1 backed) 61.6s"
     },
     {
       "check": "tts:magpie",
