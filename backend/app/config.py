@@ -57,9 +57,13 @@ class Settings:
     # Second opinion: independent models asked to answer the same question from the same sources (the model that
     # wrote the answer is always skipped; the regular Nemotron models follow as backups). Comma-separated.
     second_opinion_models: list[str] = field(default_factory=lambda: [m.strip() for m in os.getenv(
-        "SECOND_OPINION_MODELS", "nvidia/nemotron-3-ultra-550b-a55b").split(",") if m.strip()])
+        "SECOND_OPINION_MODELS", "nvidia/nemotron-3-ultra-550b-a55b,nvidia/nemotron-3.5-super-vl-120b-a12b,"
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning").split(",") if m.strip()])
     # How long a model NVIDIA reported as unavailable is skipped before it is tried again (seconds).
     llm_down_seconds: float = field(default_factory=lambda: float(os.getenv("LLM_DOWN_SECONDS", "600")))
+    # A busy NVIDIA endpoint (429 Too Many Requests, 502/503/504, a dropped connection) is asked once more after
+    # this many seconds (429: NVIDIA's Retry-After, at most 4 s) before Prajna gives up on that model.
+    llm_retry_delay: float = field(default_factory=lambda: float(os.getenv("LLM_RETRY_DELAY", "1.2")))
     # Slow-model guard. Query planning and follow-ups ask the fast model; if it is still silent after
     # LLM_HEDGE_SECONDS its stand-in is asked too and the first good reply wins. A model that times out
     # LLM_SLOW_STRIKES times within LLM_SLOW_WINDOW seconds is skipped for LLM_SLOW_SECONDS.

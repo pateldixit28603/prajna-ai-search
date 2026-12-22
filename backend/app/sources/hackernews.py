@@ -1,7 +1,20 @@
 """Hacker News stories + top comments via the open Algolia HN Search API (tech news & discussion)."""
 from __future__ import annotations
 
+import re
+
 from .base import Document, HttpSource, clean_text
+
+_WORD = re.compile(r"[\w+#.-]+", re.UNICODE)
+REQUIRED = 3       # on a retry, only the first 3 words of the query must match
+
+
+def optional_words(query: str) -> str:
+    """Words Algolia may skip on the retry: everything after the first REQUIRED words. HN search matches every word
+    by default, so a planned query such as "Rust Linux kernel developer opinions" finds no story at all (benchmark,
+    2026-12-21), while "Rust Linux kernel" finds dozens."""
+    words = _WORD.findall(query or "")
+    return " ".join(words[REQUIRED:])
 
 
 class HackerNewsSource(HttpSource):
@@ -11,6 +24,13 @@ class HackerNewsSource(HttpSource):
     async def search(self, query: str, limit: int) -> list[Document]:
         r = await self.get("https://hn.algolia.com/api/v1/search",
                            query=query, tags="story", hitsPerPage=str(limit))
+        docs = parse_hn(r.json())
+        extra = optional_words(query)
+        if docs or not extra:
+            return docs
+        # nothing matched every word: ask again with the later words optional (Algolia ranks by words matched)
+        r = await self.get("https://hn.algolia.com/api/v1/search",
+                           query=query, tags="story", hitsPerPage=str(limit), optionalWords=extra)
         return parse_hn(r.json())
 
 

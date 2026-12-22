@@ -24,6 +24,13 @@ class NvidiaError(RuntimeError):
     pass
 
 
+class _Retry(Exception):
+    """Internal: the streaming request hit a busy endpoint before any token; ask once more after `wait` s."""
+    def __init__(self, why: str, wait: float):
+        super().__init__(why)
+        self.why, self.wait = why, wait
+
+
 class ModelUnavailable(NvidiaError):
     """NVIDIA says this hosted model can't be used right now (DEGRADED, retired, function not found)."""
 
@@ -33,6 +40,23 @@ class ModelUnavailable(NvidiaError):
 # take over. A plain 400 (bad parameter) or 429 (rate limit) is NOT treated as "model down".
 _DOWN_TEXT = re.compile(r"DEGRADED|cannot be invoked|function[^\n]{0,80}not found|not found for account|"
                         r"model[^\n]{0,40}(?:not found|does not exist|deprecated|retired|unavailable)|end of life", re.I)
+
+
+# Busy, not broken: NVIDIA's gateway answers 429 when the key is over its rate limit for a moment and 502/503/504 when
+# an upstream replica hiccups. In the 2026-12-21 benchmark one 429 turned a whole answer into quoted sentences, because
+# the backup model was the same Lightning stand-in. These get one more try after a short pause.
+TRANSIENT = (429, 502, 503, 504)
+
+
+def retry_after(r: httpx.Response, default: float) -> float:
+    """Seconds to wait before the one retry: NVIDIA's Retry-After for a 429 (capped at 4 s), else `default`."""
+    try:
+        ra = float(r.headers.get("retry-after", ""))
+    except ValueError:
+        ra = None
+    if r.status_code == 429 and ra is not None and ra >= 0:
+        return min(ra, 4.0)
+    return default
 
 
 def unavailable(status: int, body: str) -> bool:
@@ -251,12 +275,33 @@ class NvidiaClient:
             "stream": False,
             **self.s.llm_extra_body,
         }
-        r = await self._client.post(f"{self.s.llm_base_url}/chat/completions", headers=self._headers(), json=payload)
+        r = await self._post_retry(f"{self.s.llm_base_url}/chat/completions", payload)
         if r.status_code >= 400:
             err = ModelUnavailable if unavailable(r.status_code, r.text) else NvidiaError
             raise err(f"LLM HTTP {r.status_code}: {r.text[:300]}")
         data = r.json()
         return strip_reasoning(data["choices"][0]["message"].get("content") or "")
+
+    def _retry_delay(self) -> float:
+        return float(getattr(self.s, "llm_retry_delay", 1.2) or 0.0)
+
+    async def _post_retry(self, url: str, payload: dict) -> httpx.Response:
+        """POST, and once more after a short pause if NVIDIA is busy (429/502/503/504) or the connection dropped
+        before an answer. A model reported down (DEGRADED, 404) is not retried here: it gets a stand-in."""
+        for attempt in (0, 1):
+            try:
+                r = await self._client.post(url, headers=self._headers(), json=payload)
+            except (httpx.ConnectError, httpx.RemoteProtocolError) as e:
+                if attempt:
+                    raise NvidiaError(f"LLM connection failed: {type(e).__name__}") from e
+                log.info("NVIDIA connection failed (%s), retrying once", type(e).__name__)
+                await asyncio.sleep(self._retry_delay())
+                continue
+            if attempt or r.status_code not in TRANSIENT or unavailable(r.status_code, r.text):
+                return r
+            log.info("NVIDIA HTTP %s for %s, retrying once", r.status_code, payload.get("model"))
+            await asyncio.sleep(retry_after(r, self._retry_delay()))
+        return r  # pragma: no cover
 
     async def chat_stream(self, messages: list[dict], *, model: str | None = None,
                           temperature: float = 0.2, max_tokens: int = 1400) -> AsyncIterator[str]:
@@ -295,11 +340,35 @@ class NvidiaClient:
         }
         headers = self._headers() | {"Accept": "text/event-stream"}
         filt = ReasoningFilter()
-        async with self._client.stream("POST", f"{self.s.llm_base_url}/chat/completions",
-                                       headers=headers, json=payload) as r:
+        for attempt in (0, 1):
+            # nothing has been yielded before the status check, so a busy endpoint can be asked once more
+            try:
+                async for piece in self._stream_lines(payload, headers, filt, last=bool(attempt)):
+                    yield piece
+                break
+            except _Retry as e:
+                log.info("NVIDIA %s for %s, retrying once", e.why, model)
+                await asyncio.sleep(e.wait)
+        tail = filt.flush()
+        if tail:
+            yield tail
+
+    async def _stream_lines(self, payload: dict, headers: dict, filt: "ReasoningFilter",
+                            last: bool) -> AsyncIterator[str]:
+        try:
+            cm = self._client.stream("POST", f"{self.s.llm_base_url}/chat/completions", headers=headers, json=payload)
+            r = await cm.__aenter__()
+        except (httpx.ConnectError, httpx.RemoteProtocolError) as e:
+            if last:
+                raise NvidiaError(f"LLM connection failed: {type(e).__name__}") from e
+            raise _Retry(type(e).__name__, self._retry_delay()) from e
+        try:
             if r.status_code >= 400:
                 body = (await r.aread()).decode(errors="ignore")
-                err = ModelUnavailable if unavailable(r.status_code, body) else NvidiaError
+                down = unavailable(r.status_code, body)
+                if not last and not down and r.status_code in TRANSIENT:
+                    raise _Retry(f"HTTP {r.status_code}", retry_after(r, self._retry_delay()))
+                err = ModelUnavailable if down else NvidiaError
                 raise err(f"LLM HTTP {r.status_code}: {body[:300]}")
             async for line in r.aiter_lines():
                 if not line.startswith("data:"):
@@ -320,9 +389,8 @@ class NvidiaClient:
                     out = filt.feed(text)
                     if out:
                         yield out
-        tail = filt.flush()
-        if tail:
-            yield tail
+        finally:
+            await cm.__aexit__(None, None, None)
 
     # ------------------------------------------------- retrieval models guard
     # Embed 1B and Rerank 8B have no stand-in, but they must never make an answer wait. NVIDIA sometimes

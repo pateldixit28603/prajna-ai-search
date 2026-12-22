@@ -1,8 +1,9 @@
-import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes } from "lucide-react";
+import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes, FileSearch } from "lucide-react";
 import { useRef, useState } from "react";
 import { splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
 import Agreement from "./Agreement";
+import AskSources from "./AskSources";
 import CiteCheck from "./CiteCheck";
 import Coverage from "./Coverage";
 import EasyRead from "./EasyRead";
@@ -136,6 +137,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
   const tlTopic = pair ? null : timelineTopic(turn.question);
   const [tab, setTab] = useState<Tab>("answer");
   const top = useRef<HTMLElement>(null);
+  const askRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const [terms, setTerms] = useState<GlossaryTerm[]>([]);
   const streaming = live && turn.stage === "writing";
@@ -179,7 +181,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               : t === "easyread" ? "The same answer in short sentences and everyday words, every sentence checked and traced back to its source (NVIDIA Nemotron + Rerank 8B)"
               : t === "citations" ? "Check every citation: does the cited source really back its sentence? Scored by NVIDIA Rerank 8B"
               : t === "coverage" ? "What a complete answer to this question needs, and which parts the answer and its sources really cover (NVIDIA Nemotron + Rerank 8B)"
-              : t === "second" ? "A second NVIDIA model (Nemotron 3 Ultra) answers from the same sources without seeing this answer: see where the two agree and differ"
+              : t === "second" ? "A second, independent NVIDIA model answers from the same sources without seeing this answer: see where the two agree and differ"
               : t === "agreement" ? "Where the sources agree and disagree, claim by claim"
               : t === "quiz" ? "Test yourself on this answer: every question is proven by a quote from its source"
               : t === "mindmap" ? "The answer's key facts as a mind map: every fact is backed by a quote from its source"
@@ -311,6 +313,13 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                   <Shapes size={13} /> Source mix
                 </button>
               )}
+              {turn.answer && !chat && turn.turnId != null && turn.sources.length > 0 && (
+                <button onClick={() => { askRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); askRef.current?.querySelector("input")?.focus({ preventScroll: true }); }}
+                  className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
+                  title="Ask a follow-up that only this answer's sources may answer: no new search, a quote under every sentence">
+                  <FileSearch size={13} /> Ask these sources
+                </button>
+              )}
               {turn.answer && !chat && <InfographicButton turnId={turn.turnId} threadId={threadId} />}
               {turn.answer && <ShareButton turnId={turn.turnId} threadId={threadId} lang={shown} />}
               {turn.meta?.total != null && (
@@ -340,6 +349,10 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
           {done && turn.answer && !chat && <Freshness turnId={turn.turnId} threadId={threadId} />}
 
           {done && turn.answer && !chat && <FactCard turnId={turn.turnId} threadId={threadId} />}
+
+          {done && turn.answer && !chat && (
+            <div ref={askRef}><AskSources turn={turn} threadId={threadId} onAsk={onFollowup} /></div>
+          )}
 
           {done && turn.followups.length > 0 && (
             <div className="mt-7">

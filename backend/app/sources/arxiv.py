@@ -18,6 +18,13 @@ class ArxivSource(HttpSource):
         terms = [w for w in _WORD.findall(query) if len(w) > 2][:8]
         if not terms:
             return []
+        docs = await self._query(terms, limit)
+        if not docs and len(terms) > 3:
+            # arXiv ANDs every word, so a long planned query often matches nothing: retry with its first 3 words
+            docs = await self._query(terms[:3], limit)
+        return docs
+
+    async def _query(self, terms: list[str], limit: int) -> list[Document]:
         q = " AND ".join(f"all:{t}" for t in terms)
         r = await self.get("https://export.arxiv.org/api/query",
                            search_query=q, start="0", max_results=str(limit), sortBy="relevance")

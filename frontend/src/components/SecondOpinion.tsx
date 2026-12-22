@@ -108,7 +108,7 @@ export default function SecondOpinion({ turn, threadId }: { turn: Turn; threadId
       <div className="mt-6 space-y-3" aria-busy="true">
         <p className="flex items-center gap-2 text-sm text-muted">
           <Loader2 size={14} className="animate-spin text-nv" />
-          A second NVIDIA model (Nemotron 3 Ultra) is writing its own answer from the same {turn.sources.length || ""} sources, without seeing this one. This takes about 15-45 seconds…
+          A second, independent NVIDIA model is writing its own answer from the same {turn.sources.length || ""} sources, without seeing this one. This takes about 15-45 seconds…
         </p>
         <div className="shimmer h-28 rounded-xl" />
         <div className="grid gap-3 md:grid-cols-2"><div className="shimmer h-56 rounded-xl" /><div className="shimmer h-56 rounded-xl" /></div>

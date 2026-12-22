@@ -41,6 +41,7 @@ from .citecheck import citecheck as run_citecheck
 from .coverage import coverage as run_coverage
 from .easyread import LEVELS as EASY_LEVELS, easyread as run_easyread
 from .secondopinion import second_opinion as run_second_opinion
+from .asksources import FULLTEXT_CHARS, MAX_QUESTION as ASK_MAX, ask_sources as run_ask_sources
 from .sourcemix import source_mix as run_source_mix
 from .mindmap import mindmap as run_mindmap
 from .freshness import freshness as run_freshness
@@ -202,6 +203,13 @@ class FactsRequest(BaseModel):
     refresh: bool = False
 
 
+class AskSourcesRequest(BaseModel):
+    turn_id: int
+    thread_id: str = Field(..., min_length=1, max_length=64)
+    question: str = Field(..., min_length=2, max_length=ASK_MAX)
+    refresh: bool = False
+
+
 class ShareRequest(BaseModel):
     turn_id: int
     thread_id: str = Field(..., min_length=1, max_length=64)
@@ -259,7 +267,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -358,7 +366,10 @@ async def search(req: SearchRequest, request: Request):
                     "nvidia": bool(settings.nvidia_enabled and engine.last_llm_ok), "ttft": t_first, "total": time.perf_counter() - t0, "evidence": evidence, "trace": trace}
             # top reranked passages per source, kept server-side for the Agreement tab (not sent to the browser)
             stored = {n: [t[:900] for t in ts[:2]] for n, ts in passages_by_source(res).items()}
-            turn_id = store.add_turn(thread_id, query, answer, public_sources, follow, meta | {"passages": stored})
+            # each source's text as Prajna read it, for "Ask these sources" (server-side only, like the passages)
+            fulltext = {i + 1: (d.content or d.snippet or "")[:FULLTEXT_CHARS] for i, d in enumerate(res.sources)}
+            turn_id = store.add_turn(thread_id, query, answer, public_sources, follow,
+                                     meta | {"passages": stored, "fulltext": fulltext})
             yield sse({"type": "done", "thread_id": thread_id, "turn_id": turn_id, "meta": meta})
         except Exception as e:  # never leave the client hanging
             log.exception("search failed")
@@ -854,6 +865,34 @@ async def second_opinion_route(req: FactsRequest, request: Request):
     return out | {"cached": False}
 
 
+@app.post("/api/asksources")
+async def ask_sources_route(req: AskSourcesRequest, request: Request):
+    """Ask these sources: a follow-up answered only from the sources the answer already found (Rerank 8B picks the
+    passages, Nemotron answers from them or says the sources don't say; every sentence is checked against its source in
+    code). No new web search. Cached per question with the answer."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat") \
+            or not turn["answer"] or not turn["sources"]:
+        raise HTTPException(404, "Answer not found. Ask the question again to ask its sources.")
+    key = " ".join(req.question.lower().split())
+    asked = dict((turn["meta"] or {}).get("ask_sources") or {})
+    if key in asked and not req.refresh:
+        return asked[key] | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await run_ask_sources(request.app.state.engine, turn, req.question)
+    except Exception as e:
+        log.exception("ask sources failed")
+        raise HTTPException(502, f"Asking the sources failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a fallback result
+        asked[key] = out
+        store.save_meta(turn["id"], "ask_sources", dict(list(asked.items())[-8:]))
+    return out | {"cached": False}
+
+
 @app.post("/api/sourcemix")
 async def source_mix_route(req: FactsRequest, request: Request):
     """Source mix: how many independent voices are behind an answer (publishers and authors in code, echoes found with
@@ -1049,6 +1088,7 @@ async def get_thread(tid: str, request: Request):
         raise HTTPException(404, "Thread not found")
     for turn in t["turns"]:          # raw passages stay on the server
         turn["meta"].pop("passages", None)
+        turn["meta"].pop("fulltext", None)
     return t
 
 

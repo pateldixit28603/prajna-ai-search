@@ -829,3 +829,27 @@ export async function getSourceMix(body: { turn_id: number; thread_id: string; r
   if (!r.ok) throw new Error(await errorOf(r));
   return r.json();
 }
+
+export type AskSentence = {
+  text: string; cites: number[]; n: number | null; support: number | null; quote: string; missing_numbers: string[];
+  status: "quoted" | "partial" | "gap";
+};
+export type AskRemoved = AskSentence & { reason: string };
+export type AskSourcesResult = {
+  question: string; verdict: "answered" | "partial" | "not_found"; mode: "nvidia" | "partial" | "code";
+  model: string | null; model_name: string | null; rerank: string | null;
+  sentences: AskSentence[]; removed: AskRemoved[];
+  read: { sources: number; chunks: number; top: number };
+  passages: { n: number; title: string; text: string; score: number; rerank: number | null }[];
+  used: { n: number; title: string; url: string; domain: string }[];
+  seconds: number; warnings: string[]; cached?: boolean;
+};
+
+/** Ask these sources: a follow-up answered only from the answer's own sources (no new search), every sentence checked. */
+export async function askSources(body: { turn_id: number; thread_id: string; question: string; refresh?: boolean }): Promise<AskSourcesResult> {
+  const r = await fetch(`${BASE}/api/asksources`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}

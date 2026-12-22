@@ -43,7 +43,7 @@ AGREE = 0.5          # match score from which two sentences say the same thing
 RELATED = 0.33       # ... from which they talk about the same thing (a number conflict then counts as "differs")
 MIN_SHARED = 0.15    # a reranker match alone is not enough to agree: the two sentences must share some words
 ABS_SHIFT = 2.5      # Rerank 8B logit -2.5 -> strength 0.5 (as in the citation check)
-TIMEOUTS = {"nvidia/nemotron-3-ultra-550b-a55b": 60}
+TIMEOUTS = {"nvidia/nemotron-3-ultra-550b-a55b": 60, "nvidia/nemotron-3.5-super-vl-120b-a12b": 45}
 DEFAULT_TIMEOUT = 35
 MAX_TOKENS = 1100
 

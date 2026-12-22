@@ -22,6 +22,8 @@ MODEL_NAMES = {
     "nvidia/nemotron-3.5-embed-8b": "Nemotron 3.5 Embed 8B",
     "nvidia/nemotron-3.5-rerank-8b": "Nemotron 3.5 Rerank 8B",
     "nvidia/nemotron-3-ultra-550b-a55b": "Nemotron 3 Ultra",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": "Nemotron 3.5 Super VL",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": "Nemotron 3 Nano Omni",
 }
 
 _CITE = re.compile(r"\[(\d{1,2})\]")
