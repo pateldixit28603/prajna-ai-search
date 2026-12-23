@@ -30,7 +30,7 @@ function Cites({ nums, sources }: { nums: number[]; sources: Sources }) {
 }
 
 /** Highlights the numbers that differ between the two sentences. */
-function Marked({ text, nums }: { text: string; nums?: string[] }) {
+export function Marked({ text, nums }: { text: string; nums?: string[] }) {
   if (!nums?.length) return <>{text}</>;
   const esc = nums.map((n) => n.replace(/\d(?=(\d{3})+(?!\d))/g, "$&,?").replace(/\./g, "\\.")).join("|");
   const rx = new RegExp(`(${esc})`, "g");

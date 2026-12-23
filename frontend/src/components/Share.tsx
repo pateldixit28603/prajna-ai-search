@@ -7,6 +7,7 @@ import {
 } from "../lib/share";
 import Answer from "./Answer";
 import { SourceList } from "./Sources";
+import UpdateCheck from "./UpdateCheck";
 
 const fmtKB = (n: number) => (n < 1024 ? `${n} characters` : `${(n / 1024).toFixed(1)} KB`);
 
@@ -197,6 +198,8 @@ export function SharedAnswer({ data, onAsk, onClose }: { data: string; onAsk: (q
             className="flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-muted hover:border-nv/50 hover:text-text disabled:opacity-50"><FileDown size={13} /> Markdown</button>
           <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-muted hover:border-nv/50 hover:text-text"><Printer size={13} /> Save as PDF</button>
         </div>
+
+        <div className="print:hidden"><UpdateCheck snapshot={snap} onAsk={onAsk} auto={false} /></div>
 
         <section className="mt-8">
           <h2 className="mb-3 text-sm font-medium">Sources <span className="font-mono text-xs text-muted">{sources.length}</span></h2>

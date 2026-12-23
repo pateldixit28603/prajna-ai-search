@@ -767,6 +767,40 @@ export async function getSecondOpinion(body: { turn_id: number; thread_id: strin
   return r.json();
 }
 
+export type UpdateStatus = "still" | "changed" | "dropped" | "new";
+export type UpdatePoint = {
+  i: number; text: string; cites: number[]; status: UpdateStatus; match: number | null; score: number;
+  rerank: number | null; numbers: { first: string[]; second: string[] } | null;
+};
+export type UpdateNew = { j: number; text: string; cites: number[]; status: UpdateStatus; match: number | null; score: number };
+export type UpdateSource = { n: number; title: string; url: string; domain: string; published?: string | null };
+export type UpdateCheckResult = {
+  mode: "nvidia" | "partial" | "code"; lang: string; question: string; from: "answer" | "link";
+  made_at: string; checked_at: string; age: string; age_seconds: number;
+  old_model: string | null; model: string | null; model_name: string | null; rerank: string | null;
+  queries: string[]; answer: string; points: UpdatePoint[]; new: UpdateNew[];
+  summary: { points: number; new_points: number; still: number; changed: number; dropped: number; new: number; holds: number;
+    verdict: string; edited_pages: number; note: string };
+  old_sources: UpdateSource[]; sources: Source[];
+  source_diff: {
+    kept: { old_n: number; n: number; title: string; url: string; domain: string; changed?: number }[];
+    added: { n: number; title: string; url: string; domain: string }[];
+    gone: { old_n: number; title: string; url: string; domain: string }[];
+    edited: { n: number; old_n: number; title: string; url: string; changed: number }[];
+    compared_text: boolean;
+  };
+  total_seconds: number; warnings: string[]; cached?: boolean; signature: string | null;
+};
+
+/** Update check: the same question asked again today, compared point by point with the old answer. */
+export async function getUpdateCheck(body: { turn_id?: number; thread_id?: string; snapshot?: unknown; refresh?: boolean }): Promise<UpdateCheckResult> {
+  const r = await fetch(`${BASE}/api/updatecheck`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type TrendPoint = { t: number; year: number; date: string; value: number; text: string; ref: { label: string; url: string } | null };
 export type TrendCheck = {
   text: string; cites: number[]; says: string; says_value: number; t: number; status: "match" | "differs";

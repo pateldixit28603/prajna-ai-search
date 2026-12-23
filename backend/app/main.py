@@ -43,6 +43,7 @@ from .easyread import LEVELS as EASY_LEVELS, easyread as run_easyread
 from .secondopinion import second_opinion as run_second_opinion
 from .asksources import FULLTEXT_CHARS, MAX_QUESTION as ASK_MAX, ask_sources as run_ask_sources
 from .sourcemix import source_mix as run_source_mix
+from . import updatecheck as U
 from .mindmap import mindmap as run_mindmap
 from .freshness import freshness as run_freshness
 from .speak import clean_spoken, spoken as run_spoken
@@ -221,6 +222,14 @@ class VerifyRequest(BaseModel):
     snapshot: dict
 
 
+class UpdateCheckRequest(BaseModel):
+    """Either a stored answer (turn_id + thread_id) or a shared link's snapshot."""
+    turn_id: int | None = None
+    thread_id: str | None = Field(None, max_length=64)
+    snapshot: dict | None = None
+    refresh: bool = False
+
+
 class PerspectivesRequest(BaseModel):
     topic: str = Field(..., min_length=2, max_length=120)
 
@@ -267,7 +276,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -891,6 +900,40 @@ async def ask_sources_route(req: AskSourcesRequest, request: Request):
         asked[key] = out
         store.save_meta(turn["id"], "ask_sources", dict(list(asked.items())[-8:]))
     return out | {"cached": False}
+
+
+@app.post("/api/updatecheck")
+async def update_check_route(req: UpdateCheckRequest, request: Request):
+    """Update check: the same question asked again today through the full pipeline, compared point by point with the
+    old answer (still / changed / dropped / new, NVIDIA Rerank 8B + code), plus which source pages changed."""
+    signature = None
+    if req.snapshot is not None:
+        if not S.valid_snapshot(req.snapshot) or not req.snapshot.get("q", "").strip() or not req.snapshot.get("a", "").strip():
+            raise HTTPException(400, "This shared link is damaged or from an unsupported version.")
+        signature = S.verify(req.snapshot, _share_key())
+        old = U.old_from_snapshot(req.snapshot)
+    else:
+        store: ThreadStore = request.app.state.store
+        turn = store.get_turn(req.turn_id) if req.turn_id is not None else None
+        if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat") or not turn["answer"]:
+            raise HTTPException(404, "Answer not found. Ask the question again to check it for updates.")
+        old = U.old_from_turn(turn)
+    if old["focus"] not in FOCUS_MODES or old["focus"] == "image":
+        old["focus"] = "all"
+    hit = None if req.refresh else U.cached(old)
+    if hit:
+        return hit | {"cached": True, "signature": signature}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await U.update_check(request.app.state.engine, old)
+    except Exception as e:
+        log.exception("update check failed")
+        raise HTTPException(502, f"Update check failed: {type(e).__name__}. Try again in a moment.")
+    if out["answer"]:
+        U.remember(old, out)
+    return out | {"cached": False, "signature": signature}
 
 
 @app.post("/api/sourcemix")
