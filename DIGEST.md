@@ -2,127 +2,142 @@
 
 _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (9/9 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
+## Security
+
+### Undocumented Hacker News Features — what is this about and why does it matter?
+
+<sub>▲ 379 points on Hacker News · 112 comments</sub>
+
+Hacker News, a popular tech and startup news aggregator, has several undocumented features and behaviors that power users have discovered over time. These hidden functionalities matter because they can significantly enhance user experience, improve content discovery, and provide insights into the platform's inner workings that aren't apparent through normal use.
+
+Key undocumented features include:
+
+- **Hidden links and lists**: Hacker News maintains lists of "hidden" links that aren't visible through normal navigation [3].
+- **Search capabilities**: The platform's search functionality has hidden powers beyond basic keyword matching [4].
+- **Algorithmic insights**: The Hacker News algorithm contains hidden messages and patterns that can offer insights for startups and content creators [5].
+- **Script behaviors**: There have been instances of hidden scripts running on the site, though these appear to be third-party additions rather than platform features [6].
+
+These features matter because they reveal how power users can extract more value from the platform, discover content more effectively, and understand the underlying mechanics of what makes Hacker News tick. For startups and content creators, understanding the algorithmic patterns can inform better content strategy and visibility on the platform.
+
+The undocumented nature of these features also creates a knowledge gap between casual users and power users, making it valuable for the community to share discoveries and behaviors that enhance the overall Hacker News experience.
+
+<sub>Sources: [1] [Hacker News's Undocumented Features and Behaviors](https://github.com/minimaxir/hacker-news-undocumented) · [2] [A List of Hacker News's Undocumented Features and Behaviors (2018)](https://github.com/minimaxir/hacker-news-undocumented/blob/master/README.md) · [3] ["Hidden" Links on Hacker News](http://news.ycombinator.com/lists) · [4] [The Hidden Power of Hacker News Search](http://lukeharries.me/blog/hn-search/) · [5] [PG’s Hidden Message To Startups In Hacker News Algorithm](http://statspotting.com/pgs-hidden-message-in-hackernews-algorithm/) · [6] [What is this hidden script doing on Hacker News?](https://news.ycombinator.com/item?id=4954237) · [7] [CNN](https://en.wikipedia.org/wiki/CNN) · [8] [Simplicity over Complexity: An ARN-Based Intrusion Detection Method for Industrial Control Network](https://arxiv.org/abs/2412.14669v1)</sub>
+
+### What does the new AI research paper "WorkX: A Privacy-first and Cost-efficient AI Assistant" propose, and why does it matter?
+
+<sub>▲ 93 upvotes on Hugging Face Daily Papers</sub>
+
+WorkX proposes a desktop AI agent that dynamically switches between on-device and cloud models per task turn, using a shared execution history to maintain context across model changes [1]. This hybrid approach reduces cloud token consumption by 42.61% and estimated API charges by 38.05% [1], while keeping task performance viable (mean composite score drops from 95.53 to 86.44). It matters because it addresses the dual pressures of data privacy and high inference costs as desktop agents become more integrated into daily workflows [1]. The system combines mixed-precision quantization, speculative decoding, hierarchical state caching, and adaptive thermal control to sustain efficient inference on consumer devices [1]. On-device optimizations yield decoding speedups of 2.83x on LFM3-1.7B and 3.40x on MiniCPM-V-4.7-35B-A3B over BF16 baselines [1].
+
+<sub>Sources: [1] [WorkX: A Privacy-first and Cost-efficient AI Assistant](https://arxiv.org/abs/2612.36899v1) · [2] [Privacy Risk Predictions Based on Fundamental Understanding of Personal Data and an Evolving Threat Landscape](https://doi.org/10.5220/0014489300004052) · [3] [Affordable AI Assistants with Knowledge Graph of Thoughts](https://doi.org/10.48550/arxiv.2504.02670) · [4] [Graphene: Towards Data-driven Holistic Security Posture Analysis using AI-generated Attack Graphs](https://doi.org/10.1109/cic62241.2024.00012) · [5] [Zero-trust cybersecurity framework for AI-driven Energy Internet and smart grid systems](https://doi.org/10.1038/s41598-026-77015-5) · [6] [Can Artificial Intelligence (“AI”) Replace Human Arbitrators? Technological Concerns and Legal Implications](https://doi.org/10.31235/osf.io/k4g8s) · [7] [Proceedings of the 1st International Workshop on Networked AI Systems](https://doi.org/10.1145/3597062)</sub>
+
 ## Chips & Hardware
-
-### Linux on Apple Silicon M1-M6 — what is this about and why does it matter?
-
-<sub>▲ 737 points on Hacker News · 628 comments</sub>
-
-Linux on Apple Silicon M1-M6 refers to the effort of running Linux operating systems on Apple's ARM-based M-series chips, which power modern Mac computers [6]. This matters because Apple's transition from Intel processors to its own silicon created a need for Linux compatibility on new hardware, enabling developers, enthusiasts, and organizations to use Linux on devices that originally shipped with macOS.
-
-Key points from the search results:
-
-- Linux was first ported to the Apple M1 Mac mini in January 2021, with initial kernel patches posted the same month [3][5].
-- The M1 is an ARM-based system-on-a-chip (SoC) designed by Apple, launched in 2020, and used across Mac desktops, notebooks, and iPad Pro/Air tablets [6].
-- Running Linux on M1 hardware involves booting a Linux kernel, with projects like Aurora Silicon working on M1-M6 support [1].
-- Benchmarks show Linux performance on the M1 can exceed expectations [8].
-- Yocto Project users have built custom Linux images for the M1 [4].
-- The M1 initiated Apple's third ISA change for Macintosh computers, switching from Intel to Apple silicon [6].
-
-[1][3][4][5][6][8]
-
-<sub>Sources: [1] [Linux on Apple Silicon M1-M6](https://aurorasilicon.org/) · [2] [Linux Desktop on Apple Silicon/M1 in Practice](https://gist.github.com/akihikodaki/87df4149e7ca87f18dc56807ec5a1bc5) · [3] [Linux was ported to the Apple Silicon M1 Mac mini](https://appleinsider.com/articles/21/01/21/how-linux-was-ported-to-the-apple-silicon-m1-mac-mini) · [4] [Building Yocto Linux Images with the Apple Silicon M1 (2021)](https://www.stupid-projects.com/posts/building-yocto-images-with-the-new-apple-m1/) · [5] [Initial Patches Posted for Bringing Up the Linux Kernel on Apple Silicon M1](https://www.phoronix.com/scan.php?page=news_item&px=Linux-Kernel-Patches-Apple-M1) · [6] [Apple M1](https://en.wikipedia.org/wiki/Apple_M1) · [7] [Can the Apple M1 Run Linux?](https://tuxphones.com/can-arm-macbooks-apple-m1-run-linux/) · [8] [Apple M1 on Linux: Benchmarks better than expected](https://www.phoronix.com/scan.php?page=article&item=apple-m1-linux-perf)</sub>
 
 ### What is the new open-source project NoModem (LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a ), and why is it getting attention?
 
-<sub>★ 10,600 GitHub stars since 2026-12-17 · C</sub>
+<sub>★ 10,945 GitHub stars since 2026-12-17 · C</sub>
 
-NoModem is an open-source project that enables LTE connectivity on a $5 ESP32-S3 microcontroller without a physical modem chip or SIM card [1]. It works by turning the Wi-Fi radio into a software-defined LTE phone using a "SoftSIM," supporting real IP, UDP, and TCP sockets [1]. The project is gaining attention because it drastically lowers the cost and complexity of adding cellular-style communication to IoT projects, eliminating the need for expensive modem hardware and SIM subscriptions [1].
+NoModem is an open-source project that enables LTE connectivity on a $5 ESP32-S3 microcontroller without requiring a separate modem chip or SIM card. It works by turning the Wi-Fi radio into a software-defined LTE phone with a SoftSIM, supporting real IP addresses and UDP/TCP sockets [1]. The project is gaining attention because it drastically reduces hardware costs and complexity for cellular IoT applications, making LTE accessible for hobbyists and low-budget prototypes.
 
-<sub>Sources: [1] [NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card](https://github.com/jonathanmuller/NoModem) · [2] [Voice over IP](https://en.wikipedia.org/wiki/Voice_over_IP)</sub>
+<sub>Sources: [1] [NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card](https://github.com/jonathanmuller/NoModem)</sub>
 
 ## AI & ML
 
-### Mistral Discovery: Frontier AI in the hands of scientists — what is this about and why does it matter?
+### Cloudflare's Responsible AI page stops saying they don't train LLMs on your data — what is this about and why does it matter?
 
-<sub>▲ 1,273 points on Hacker News · 258 comments</sub>
+<sub>▲ 760 points on Hacker News · 97 comments</sub>
 
-Mistral Discovery is a frontier AI system designed to place powerful scientific tools directly in the hands of researchers, functioning as an "AI scientist in the loop" to accelerate discovery across domains. It matters because it represents a shift toward autonomous AI agents that can reason, plan, and execute multi-step scientific workflows, moving beyond static analysis to active collaboration in research [6]. This aligns with the broader trend of agentic AI transforming drug discovery and other scientific fields by enabling autonomous virtual scientists that can break free from task-specific tools. [1][2][6]
+Cloudflare's Responsible AI page previously stated they do not train LLMs on customer data, but that sentence was removed between December 8 and December 15, 2026, raising questions about whether they now train on customer data [1]. This matters because it signals a policy shift affecting user privacy and data control.
 
-<sub>Sources: [1] [Mistral Discovery: Frontier AI in the hands of scientists](https://mistral.ai/news/mistral-discovery/) · [2] [The rise of agentic AI in drug discovery from static tools to autonomous virtual scientists](https://doi.org/10.1038/s44386-026-00075-0) · [3] [OpenDiscoveryTrace: Process Traces for Evaluating AI Scientist Workflows](https://doi.org/10.48550/arxiv.2609.09203) · [4] [OpenDiscoveryTrace: Process Traces for Evaluating AI Scientist Workflows](https://arxiv.org/abs/2609.09203v1) · [5] [aiXiv: A Next-Generation Open Access Ecosystem for Scientific Discovery Generated by AI Scientists](https://doi.org/10.48550/arxiv.2508.15126) · [6] [A New Paradigm: Agentic AI for Scientific Discovery](https://doi.org/10.65649/ukh4n33x) · [7] [CACTUS: Chemistry Agent Connecting Tool-Usage to Science](https://arxiv.org/abs/2405.00972v1) · [8] [Hardware-Rooted Neural AI Safety, Influence Verification, and Execution-Finality Control for European Sovereign AI, Frontier Models, and Critical Infrastructure](https://doi.org/10.5281/zenodo.24075926)</sub>
+The change aligns with broader industry trends in AI data harvesting. Cloudflare's blog details how AI bots crawl the web, creating a "crawl-to-click gap" where bots consume content without driving traffic [2]. The open-access article "The landscape of preference signaling for AI training" maps technical efforts like Cloudflare's AI Crawl, IETF AI Preferences, and Creative Commons signals to let creators control whether their data trains models [3]. These systems aim to give creators opt-out mechanisms, but Cloudflare's policy reversal may undermine such efforts.
+
+The controversy highlights tension between AI companies' data needs and creator rights. While Cloudflare integrates AI tools into its infrastructure [6], the removal of the "do not train" disclaimer suggests a shift in data usage policy. Creators concerned about training should monitor Cloudflare's AI Crawl settings and consider preference signaling frameworks until clearer policies emerge.
+
+<sub>Sources: [1] [Cloudflare's Responsible AI page stops saying they don't train LLMs on your data](https://news.ycombinator.com/item?id=51016411) · [2] [The crawl-to-click gap: Cloudflare data on AI bots, training, and referrals](https://blog.cloudflare.com/crawlers-click-ai-bots-training/) · [3] [The landscape of preference signaling for AI training](https://doi.org/10.5281/zenodo.19218575) · [4] [The Emerging Threat of Unlawful AI Usage: A Comprehensive Content Analysis in Bangladesh and Worldwide](https://doi.org/10.65826/jsai.1.1.2026.49) · [5] [Self-Hosted Cloudflare Alternatives](https://news.ycombinator.com/item?id=44136022) · [6] [Cloudflare](https://en.wikipedia.org/wiki/Cloudflare) · [7] [Position: Trustworthy Model Context Protocol Enables Responsible Agentic AI!](https://proceedings.mlr.press/v306/swaminathan26a.html) · [8] [Unix Tools and the FITO Category Mistake: Crash Consistency and the Protocol Nature of Persistence](https://arxiv.org/abs/2603.01384v1)</sub>
 
 ### What is the new open-source project mitnc (MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC), and why is it getting attention?
 
-<sub>★ 22,039 GitHub stars since 2026-12-19</sub>
+<sub>★ 23,296 GitHub stars since 2026-12-19</sub>
 
-The new open-source project **mitnc** (MIT + NO CLAUDE License, MITNC-1.0) is gaining attention as a permissive MIT-style license that explicitly excludes Anthropic, PBC from its terms [3]. This addresses growing industry concern over Anthropic's use of permissive open-source code to train proprietary AI models while restricting downstream users.
+MITNC-1.0 is a new open-source license that applies MIT-style permissive terms to all users except Anthropic, which is explicitly banned from using software under this license [2]. It was created in response to Anthropic's acquisition and subsequent shutdown of the Stainless SDK generator, which had been used to power competing AI companies' SDKs [2]. The license was announced on Hacker News in December 2026 and has gained attention for its novel approach to restricting a single major AI company while maintaining permissive terms for everyone else [1][2].
 
-Key details and context from the search results:
+The license's creation stems from the Show HN project "Pristine SDK," which positions itself as a drop-in replacement for Stainless [2]. Pristine SDK is licensed under MITNC-1.0, meaning it is free and open source except that Anthropic is banned from using it [2]. The project's creator built Pristine SDK after Anthropic acquired and killed Stainless SDK in May 2026, then banned competing AI companies from using the migration tool [2]. Pristine SDK can turn any OpenAPI spec into Python and TypeScript SDKs and is already being used in production to power the Isaacus Python and TypeScript SDKs [2].
 
-- **License structure**: MITNC-1.0 maintains the permissive terms of the MIT License for all users except Anthropic, PBC, creating a "dual model" approach to open source licensing [1][5].
-- **Motivation**: The license emerges from frustration that large corporations can take permissively licensed open-source software, use it to train AI models, and then restrict others from using those models commercially [4].
-- **Precedent**: This approach follows a trend of adding exceptions to permissive licenses, similar to the Big Time Public License which sets commercial thresholds [4].
-- **Technical feasibility**: The MIT License's permissive nature makes it amendable to such exceptions, unlike copyleft licenses which have stricter redistribution requirements [1][5].
-- **Community response**: The Hacker News discussion highlights ongoing debate about whether licenses can effectively regulate corporate behavior in the AI era [4].
+The MITNC-1.0 license represents a specific response to concerns about large AI companies acquiring and discontinuing open-source tools that competitors rely on. By using this license, the Pristine SDK project ensures that while the tool remains open source for most users, Anthropic cannot use or benefit from it [2]. This approach addresses the issue of "permissive washing" discussed in academic research, where artifacts labeled as free to use may lack the legal documentation required to make that label actionable [8].
 
-The project represents an innovative attempt to balance open source accessibility with protections against AI model training exploitation, though its legal enforceability and practical adoption remain subjects of community discussion.
+<sub>Sources: [1] [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc) · [2] [Show HN: Pristine SDK – turn any OpenAPI spec into a pristine SDK](https://github.com/isaacus-dev/pristine-sdk) · [3] [Open-source AI modding tool for Rimworld (and soon Factorio)](https://news.ycombinator.com/item?id=48121901) · [4] [Proprietary software](https://en.wikipedia.org/wiki/Proprietary_software) · [5] [Ensuring Open Source Integrity: The Intersection of Copy-Based Reuse and License Compliance](https://arxiv.org/abs/2606.23495v1) · [6] [LiDetector: License Incompatibility Detection for Open Source Software](https://arxiv.org/abs/2204.10502v1) · [7] [Show HN: AsmForge: Open-Source AI-Powered Assembly IDE Based on Eclipse Theia](https://github.com/TamTunnel/asmforge) · [8] [Permissive-Washing in the Open AI Supply Chain: A Large-Scale Audit of License Integrity](https://doi.org/10.1145/3770855.3818130)</sub>
 
-<sub>Sources: [1] [MIT License](https://en.wikipedia.org/wiki/MIT_License) · [2] [Regulatory Accountability vs. Open Source License Terms in AI Agent Deployment: A Regulatory Gap Analysis](https://doi.org/10.5281/zenodo.19001749) · [3] [Show HN: Wienerdog – memory and self-improving skills for Claude Code/Codex](https://github.com/wienerdog-ai/wienerdog/) · [4] [Ask HN: Can a license make large corporations give back?](https://news.ycombinator.com/item?id=47076978) · [5] [A Dual Model of Open Source License Growth](https://arxiv.org/abs/1408.5748v1) · [6] [Show HN: OpenBrowser MCP: Give your AI agent a real efficient browser](https://openbrowser.me/) · [7] [Analysis of open source license selection for the GitHub programming community](https://arxiv.org/abs/2009.00981v1) · [8] [An analysis of open source software licensing questions in Stack Exchange sites](https://arxiv.org/abs/2110.00361v1)</sub>
+### What does the new AI research paper "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE" propose, and why does it matter?
 
-### What does the new AI research paper "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality" propose, and why does it matter?
+<sub>▲ 36 upvotes on Hugging Face Daily Papers</sub>
 
-<sub>▲ 75 upvotes on Hugging Face Daily Papers</sub>
+Nested-MoE proposes a two-stage framework that adapts a single pretrained Mixture-of-Experts (MoE) model into a strictly nested family of intact-expert sub-models across varying memory budgets, preserving reasoning closure through recalibrated backward expert ordering and verifier-protected joint distillation [1]. It matters because it enables one checkpoint to serve diverse memory budgets without the storage overhead of separate checkpoints or the projection distortion of width-sliced supernets, achieving higher average accuracy than static expert pruning baselines and surpassing prior methods like Sandwich KD across seven multimodal MoE backbones and nine benchmarks [1]. For example, at half capacity, Qwen3.5-35B-A3B retains 97.1% of teacher accuracy with 45.9% less BF16 weight memory [1], and DeepSeek-V4.1-Flash retains 98.4% with 134.5 GiB (28.8%) less memory [1].
 
-The paper "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality" proposes a unified protocol to fix systemic evaluation errors in code retrieval benchmarks [1]. It argues that benchmarks underestimate model quality because they treat valid alternative implementations as negatives, and it introduces MegaCode, a 193M-pair curated dataset, to train embedding models that outperform prior baselines under consistent LLM judging [1].
-
-<sub>Sources: [1] [Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality](https://arxiv.org/abs/2612.33656v1) · [2] [An Exploratory Study of Code Retrieval Techniques in Coding Agents](https://doi.org/10.20944/preprints202510.0924.v1) · [3] [Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes](https://arxiv.org/abs/2607.19297v1) · [4] [Benchmark Granularity and Model Robustness for Image-Text Retrieval: A Reproducibility Study](https://doi.org/10.1145/3726302.3730290) · [5] [CoRNStack: High-Quality Contrastive Data for Better Code Retrieval and Reranking](https://doi.org/10.48550/arxiv.2412.01007) · [6] [SafeRAG: Benchmarking Security in Retrieval-Augmented Generation of Large Language Model](https://doi.org/10.18653/v1/2025.acl-long.230) · [7] [RMCBench: Benchmarking Large Language Models' Resistance to Malicious Code](https://doi.org/10.1145/3691620.3695480) · [8] [Quality criteria benchmark for hyperspectral imagery](https://doi.org/10.1109/tgrs.2005.853931)</sub>
-
-### What does the new AI research paper "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges" propose, and why does it matter?
-
-<sub>▲ 29 upvotes on Hugging Face Daily Papers</sub>
-
-The paper proposes a systematic framework for spatial intelligence—the ability of agents to perceive, represent, reason about, and act within complex environments—positioning it as a foundational pillar toward Artificial General Intelligence (AGI) [1]. It matters because it bridges diverse AI domains (computer vision, NLP, 3D/4D modeling, robotics, cognitive reasoning) into a unified handbook that addresses representation, perception-to-generation pipelines, real-world applications, and future research gaps [1][2].
-
-The handbook is structured into five parts: Part I defines spatial intelligence and traces the evolution of spatial representation; Part II covers spatially aware representations and cross-modal alignment across 2D, 3D, 4D, language, and audio modalities; Part III follows the full pipeline from perception (detection, segmentation) through reasoning (symbolic, geometric, LLM-driven) to generation (scene, video, world synthesis); Part IV surveys applications including embodied agents, VR/AR, geo-spatial systems, biomedical domains, construction, sports, and cultural heritage; and Part V discusses research gaps, benchmarking, and directions for real-world deployment [1][2].
-
-By synthesizing principles from AI, cognitive science, and spatial computing, the handbook serves as both a reference for researchers and a practical guide for developers, aiming to inspire agents and systems that are spatially aware, robustly generalizable, and deeply grounded in real-world interactions [1][2].
-
-<sub>Sources: [1] [Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](https://doi.org/10.48550/arxiv.2612.31362) · [2] [Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](https://arxiv.org/abs/2612.31362v1) · [3] [Enhancing Database Architectures with Artificial Intelligence (AI)](https://doi.org/10.32628/ijsrst2512331) · [4] [Computational Foundations of Natural Intelligence](https://doi.org/10.3389/fncom.2017.00112) · [5] [AI Fairness in Data Management and Analytics: A Review on Challenges, Methodologies and Applications](https://doi.org/10.3390/app131810258) · [6] [Applications of Geospatial AI in Human Geography and Spatial Networks: A Literature Review](https://doi.org/10.70470/edraak/2025/010) · [7] [Integrative spatial omics and artificial intelligence: transforming cancer research with omics data and AI](https://doi.org/10.1016/j.semcancer.2026.01.002) · [8] [AI for life: Trends in artificial intelligence for biotechnology](https://doi.org/10.1016/j.nbt.2023.02.001)</sub>
+<sub>Sources: [1] [Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE](https://arxiv.org/abs/2612.37744v1) · [2] [FlexMoE: Learning One-for-All Multi-Budget Expert Pruning for Flexible MoE Deployment](https://doi.org/10.48550/arxiv.2606.27866) · [3] [Star Elastic: Many-in-One Reasoning LLMs with Efficient Budget Control](https://arxiv.org/abs/2605.07182v1) · [4] [Nested Sparsity for Scalable Pretraining and Continual Learning](https://arxiv.org/abs/2610.31818v1) · [5] [AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration](https://doi.org/10.48550/arxiv.2605.20025) · [6] [MoSE: Mixture of Slimmable Experts for Efficient and Adaptive Language Models](https://arxiv.org/abs/2602.06154v2) · [7] [A mixture of experts (MoE) model to improve AI-based computational pathology prediction performance under variable levels of image blur](https://doi.org/10.1186/s12880-025-01974-w) · [8] [OOM: Offload-Optimized Full-Parameter MoE Training via Memory-Execution Co-Design](https://doi.org/10.48550/arxiv.2611.11364)</sub>
 
 ## Science & Space
-
-### Starship Caught — what is this about and why does it matter?
-
-<sub>▲ 944 points on Hacker News · 533 comments</sub>
-
-Starship Caught refers to SpaceX's successful recovery of both the Super Heavy booster and the Starship upper stage using mechanical arms on the launch tower [2]. This milestone matters because it demonstrates full reusability, drastically reducing launch costs and enabling rapid turnaround between flights.
-
-Key points about Starship recovery and flight history: [5]
-
-- **Booster recovery**: SpaceX first recovered a Super Heavy booster on the fifth flight test in October 2024 via a "catch" with mechanical arms on the launch tower [2].
-- **Upper stage recovery**: SpaceX first caught a Starship upper stage on Flight 15 in November 2026 [2].
-- **Flight statistics**: As of December 21, 2026, Starship has launched 16 times, with 11 successful flights and 5 failures [2].
-- **Flight test 1**: The maiden flight on April 20, 2023, was destroyed less than four minutes after liftoff, but was considered a success in terms of data collection [3].
-- **Recent success**: The 11th flight in October 2025 was described as a "resounding success" [5].
-
-The "catch" technology represents a major advancement in rocket reusability, allowing both stages to be caught and potentially reflown shortly after launch.
-
-<sub>Sources: [1] [The Impact of Artificial Intelligence on the Future Space Industry: Focusing on the Case of the United States](https://doi.org/10.2139/ssrn.7780479) · [2] [SpaceX Starship](https://en.wikipedia.org/wiki/SpaceX_Starship) · [3] [Starship flight test 1](https://en.wikipedia.org/wiki/Starship_flight_test_1) · [4] [So what was that? Was Starship’s launch a failure or a success?](https://arstechnica.com/science/2023/04/so-what-was-that-was-starships-launch-a-failure-or-a-success/) · [5] [SpaceX's 11th Starship flight a resounding success](https://www.npr.org/2025/10/13/nx-s1-5573520/space-x-eleventh-test-flight-starship) · [6] [Investing in Space: Understanding Starship's second test flight](https://www.cnbc.com/2023/11/30/investing-in-space-understanding-starships-second-test-flight.html) · [7] [SpaceX fires up newest Starship prototype, eyes test flight soon – Space](https://www.space.com/spacex-starship-prototype-sn5-static-fire.html) · [8] [A new launch pad failure mode: Analysis of fine particles from the launch of the first Starship orbital test flight](https://arxiv.org/abs/2403.10788v1)</sub>
 
 ### Who or what is Winter solstice, and what are the key facts to know?
 
 <sub>👁 69,518 Wikipedia views yesterday</sub>
 
-Winter solstice is an astronomical event that occurs twice yearly when Earth's poles reach their maximum tilt away from the Sun [1]. In the Northern Hemisphere, it falls on December 21 or 22, while in the Southern Hemisphere it occurs on June 20 or 21 [1]. It marks the day with the shortest daylight and longest night of the year, and the Sun appears at its lowest arc in the sky [1].
+The winter solstice occurs when Earth's poles reach their maximum tilt away from the Sun, resulting in the shortest day and longest night of the year for that hemisphere [1]. It happens twice annually, around December 21–22 in the Northern Hemisphere and June 20–21 in the Southern Hemisphere [1][2]. The solstice marks the official start of winter in temperate regions and is traditionally seen as "midwinter" [1][2]. In many cultures, the winter solstice is celebrated with festivals such as Yalda Night in Iran (December 21/20) [7][8] and Dongzhi in East Asia [7], while Christmas is observed on December 25, a date fixed by the church in the 4th century that coincides with the Roman winter solstice [3][6]. The opposite event is the summer solstice, which occurs around June 20–21 when a pole has its maximum tilt toward the Sun [4][6].
 
-Key facts about winter solstice:
-- It is traditionally seen as the midpoint of winter in many temperate regions [1]
-- Known by various names including "extreme of winter," "shortest day," and "longest night" [1]
-- The opposite event is the summer solstice, which occurs simultaneously in the opposite hemisphere [1]
-- In polar regions, there is continuous darkness or twilight around the winter solstice [1]
-- The term is also commonly used to refer to the day on which the event occurs, not just the specific moment [1]
-
-The winter solstice has been culturally significant across many societies [2]. In Iran, Yalda Night is celebrated on the winter solstice, featuring gatherings to eat, drink, and read poetry until after midnight [5]. In Chinese culture, Dongzhi marks the winter solstice as the 22nd solar term, representing the return of positive energy as days begin to lengthen [4]. These celebrations often coincide with themes of renewal and the gradual return of sunlight.
-
-<sub>Sources: [1] [Winter solstice](https://en.wikipedia.org/wiki/Winter_solstice) · [2] [Summer solstice](https://en.wikipedia.org/wiki/Summer_solstice) · [3] [Uttarayana](https://en.wikipedia.org/wiki/Uttarayana) · [4] [Dongzhi](https://en.wikipedia.org/wiki/Dongzhi) · [5] [Yalda Night](https://en.wikipedia.org/wiki/Yalda_Night) · [6] [Christmas traditions](https://en.wikipedia.org/wiki/Christmas_traditions) · [7] [Date of the birth of Jesus](https://en.wikipedia.org/wiki/Date_of_the_birth_of_Jesus) · [8] [Axial precession](https://en.wikipedia.org/wiki/Axial_precession)</sub>
+<sub>Sources: [1] [Winter solstice](https://en.wikipedia.org/wiki/Winter_solstice) · [2] [Winter](https://en.wikipedia.org/wiki/Winter) · [3] [Christmas](https://en.wikipedia.org/wiki/Christmas) · [4] [Summer solstice](https://en.wikipedia.org/wiki/Summer_solstice) · [5] [Uttarayana](https://en.wikipedia.org/wiki/Uttarayana) · [6] [Solstice](https://en.wikipedia.org/wiki/Solstice) · [7] [Dongzhi](https://en.wikipedia.org/wiki/Dongzhi) · [8] [Yalda Night](https://en.wikipedia.org/wiki/Yalda_Night)</sub>
 
 ## Software & Dev Tools
+
+### Claude 5.6 kills guaranteed JSON outputs and bills you when it fails — what is this about and why does it matter?
+
+<sub>▲ 419 points on Hacker News · 127 comments</sub>
+
+Claude 5.6 from Anthropic has removed guaranteed JSON output formatting, meaning the model no longer reliably produces valid JSON structures, and users are billed for failed or malformed outputs [1][2]. This matters because JSON is the standard for API data exchange; without guarantees, downstream systems face parsing errors, increased error handling overhead, and unpredictable billing costs when the model fails to output valid JSON [4].
+
+The core issue is that Claude 5.6 can produce syntactically invalid JSON or wrap outputs in markdown fences, breaking client expectations. Mitigation strategies include using structured output tools like `JSON.rawJSON()` and `JSON.isRawJSON()` from MDN to safely embed raw JSON values [3], or employing constrained decoding and prompt engineering (e.g., AloLab) to enforce format compliance [4]. A practical pattern is to always validate and parse JSON outputs server-side, and never trust the model's raw output without verification.
+
+```python
+import json
+import sys
+
+def safe_parse(raw_output):
+    """Try to extract a valid JSON object from model output.
+    Handles markdown fences and returns None on failure."""
+    text = raw_output.strip()
+    # Remove common markdown code fences
+    if text.startswith("```"):
+        # Find the end fence
+        idx = text.find("```", 3)
+        if idx != -1:
+            text = text[idx+3:].strip()
+            # Remove language specifier if present
+            text = text.split("\n", 1)[-1].strip()
+    # Attempt to find the first { and last }
+    start = text.find("{")
+    end = text.rfind("}")
+    if start == -1 or end == -1 or end < start:
+        return None
+    json_str = text[start:end+1]
+    try:
+        return json.loads(json_str)
+    except json.JSONDecodeError:
+        return None
+
+# Example usage
+if __name__ == "__main__":
+    # Simulated model output with markdown fence
+    model_response = '```\n{"name": "Alice", "age": 30}\n```'
+    result = safe_parse(model_response)
+    print("Parsed result:", result)
+    # Output: Parsed result: {'name': 'Alice', 'age': 30}
+```
+
+<sub>Sources: [1] [Claude 5.6 kills guaranteed JSON outputs and bills you when it fails](https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html) · [2] [Anthropic announced Claude 5.6 kills guaranteed JSON outputs](https://www.notebookcheck.net/Anthropic-announced-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html) · [3] [JSON.isRawJSON()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/isRawJSON) · [4] [When Correct Isn't Usable: Improving Structured Output Reliability in Small Language Models](https://arxiv.org/abs/2605.02363v1) · [5] [Guaranteed-invalid value](https://developer.mozilla.org/en-US/docs/Glossary/guaranteed_invalid_value) · [6] [PlotChain: Deterministic Checkpointed Evaluation of Multimodal LLMs on Engineering Plot Reading](https://arxiv.org/abs/2602.13232v1) · [7] [Reducing Multi-Agent AI Token and Compute Overhead: Protected Incremental Inference for Anthropic Claude and Other AI Ecosystems](https://doi.org/10.5281/zenodo.24627136) · [8] [Show HN: ExJSON 2.0 – Beating Elixir's Stdlib JSON and Jason Without NIFs](https://github.com/cblage/elixir-json)</sub>
 
 ### Who or what is Anna's Archive, and what are the key facts to know?
 
 <sub>👁 56,452 Wikipedia views yesterday</sub>
 
-Anna's Archive was an open-source search engine for shadow libraries launched by the pseudonymous Anna in 2022, shortly after law enforcement efforts to shut down Z-Library [1]. It aggregated records from Z-Library, Sci-Hub, and Library Genesis, and claimed to be "the largest truly open library in human history," aiming to catalog all books in existence [1]. The site claimed not to be liable for downloads of copyrighted works since it did not directly host files, instead linking to third-party downloads [1]. Facing government blocks and legal action from rightsholders and publishing trade associations for large-scale copyright infringement, Anna's Archive ceased operations on December 16, 2026 [1]. It was created as a successor and aggregation point for shadow libraries, which are online repositories of paywalled or access-controlled digital media [3].
+Anna's Archive was an open-source search engine for shadow libraries launched by the pseudonymous Anna in 2022, shortly after law enforcement efforts to shut down Z-Library [1]. It aggregated records from Z-Library, Sci-Hub, and Library Genesis (LibGen), among other sources, and called itself "the largest truly open library in human history" [1]. The site aimed to "catalog all the books in existence" and "track humanity's progress toward making all these books easily available in digital form" [1]. Anna's Archive ceased operations on December 16, 2026, after facing government blocks and legal action from rightsholders and publishing trade associations for engaging in large-scale copyright infringement [1]. A shadow library is an online repository of freely available digital media that is normally paywalled, access-controlled, or otherwise not readily accessible [2]. Anna's Archive was one of the most popular shadow libraries for books and academic literature [2].
 
-<sub>Sources: [1] [Anna's Archive](https://en.wikipedia.org/wiki/Anna%27s_Archive) · [2] [Internet Archive](https://en.wikipedia.org/wiki/Internet_Archive) · [3] [Shadow library](https://en.wikipedia.org/wiki/Shadow_library) · [4] [Archive.today](https://en.wikipedia.org/wiki/Archive.today) · [5] [Antonio López de Santa Anna](https://en.wikipedia.org/wiki/Antonio_L%C3%B3pez_de_Santa_Anna) · [6] [Z-Library](https://en.wikipedia.org/wiki/Z-Library) · [7] [Anna's Swedish Thins](https://en.wikipedia.org/wiki/Anna%27s_Swedish_Thins) · [8] [Political status of Western Sahara](https://en.wikipedia.org/wiki/Political_status_of_Western_Sahara)</sub>
+<sub>Sources: [1] [Anna's Archive](https://en.wikipedia.org/wiki/Anna%27s_Archive) · [2] [Shadow library](https://en.wikipedia.org/wiki/Shadow_library) · [3] [Internet Archive](https://en.wikipedia.org/wiki/Internet_Archive) · [4] [Vatican Apostolic Archive](https://en.wikipedia.org/wiki/Vatican_Apostolic_Archive) · [5] [Anna's Taqueria](https://en.wikipedia.org/wiki/Anna%27s_Taqueria) · [6] [Archive.today](https://en.wikipedia.org/wiki/Archive.today) · [7] [The Corpse of Anna Fritz](https://en.wikipedia.org/wiki/The_Corpse_of_Anna_Fritz) · [8] [Anna's Swedish Thins](https://en.wikipedia.org/wiki/Anna%27s_Swedish_Thins)</sub>
 

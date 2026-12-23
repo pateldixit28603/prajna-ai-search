@@ -5,203 +5,397 @@
   "items": [
     {
       "kind": "hackernews",
-      "topic": "Linux on Apple Silicon M1-M6",
-      "points": 737,
-      "comments": 628,
-      "link": "https://aurorasilicon.org/",
-      "discussion": "https://news.ycombinator.com/item?id=51006486",
-      "question": "Linux on Apple Silicon M1-M6 — what is this about and why does it matter?",
+      "topic": "Undocumented Hacker News Features",
+      "points": 379,
+      "comments": 112,
+      "link": "https://github.com/minimaxir/hacker-news-undocumented",
+      "discussion": "https://news.ycombinator.com/item?id=51022690",
+      "question": "Undocumented Hacker News Features — what is this about and why does it matter?",
       "focus": "all",
-      "category": "chips",
+      "category": "security",
       "category_by": "keywords",
-      "signal": "▲ 737 points on Hacker News · 628 comments",
+      "signal": "▲ 379 points on Hacker News · 112 comments",
       "result": {
-        "question": "Linux on Apple Silicon M1-M6 — what is this about and why does it matter?",
+        "question": "Undocumented Hacker News Features — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Linux Apple Silicon M1 M6 performance",
-          "Apple M1 Linux compatibility benefits",
-          "ARM Linux vs x86 performance comparison"
+          "Hacker News undocumented features",
+          "Hacker News hidden tools functionality"
         ],
-        "answer": "Linux on Apple Silicon M1-M6 refers to the effort of running Linux operating systems on Apple's ARM-based M-series chips, which power modern Mac computers [6]. This matters because Apple's transition from Intel processors to its own silicon created a need for Linux compatibility on new hardware, enabling developers, enthusiasts, and organizations to use Linux on devices that originally shipped with macOS.\n\nKey points from the search results:\n\n- Linux was first ported to the Apple M1 Mac mini in January 2021, with initial kernel patches posted the same month [3][5].\n- The M1 is an ARM-based system-on-a-chip (SoC) designed by Apple, launched in 2020, and used across Mac desktops, notebooks, and iPad Pro/Air tablets [6].\n- Running Linux on M1 hardware involves booting a Linux kernel, with projects like Aurora Silicon working on M1-M6 support [1].\n- Benchmarks show Linux performance on the M1 can exceed expectations [8].\n- Yocto Project users have built custom Linux images for the M1 [4].\n- The M1 initiated Apple's third ISA change for Macintosh computers, switching from Intel to Apple silicon [6].\n\n[1][3][4][5][6][8]",
+        "answer": "Hacker News, a popular tech and startup news aggregator, has several undocumented features and behaviors that power users have discovered over time. These hidden functionalities matter because they can significantly enhance user experience, improve content discovery, and provide insights into the platform's inner workings that aren't apparent through normal use.\n\nKey undocumented features include:\n\n- **Hidden links and lists**: Hacker News maintains lists of \"hidden\" links that aren't visible through normal navigation [3].\n- **Search capabilities**: The platform's search functionality has hidden powers beyond basic keyword matching [4].\n- **Algorithmic insights**: The Hacker News algorithm contains hidden messages and patterns that can offer insights for startups and content creators [5].\n- **Script behaviors**: There have been instances of hidden scripts running on the site, though these appear to be third-party additions rather than platform features [6].\n\nThese features matter because they reveal how power users can extract more value from the platform, discover content more effectively, and understand the underlying mechanics of what makes Hacker News tick. For startups and content creators, understanding the algorithmic patterns can inform better content strategy and visibility on the platform.\n\nThe undocumented nature of these features also creates a knowledge gap between casual users and power users, making it valuable for the community to share discoveries and behaviors that enhance the overall Hacker News experience.",
         "followups": [
-          "Can Linux run all macOS features on M1 chips?",
-          "How does Linux performance compare to macOS on Apple Silicon?",
-          "What are the main challenges for M2 and M3 support?"
+          "How can I access hidden links on Hacker News?",
+          "What are the hidden powers of the search feature?",
+          "How do algorithmic patterns affect content visibility?"
         ],
         "sources": [
           {
-            "title": "Linux on Apple Silicon M1-M6",
-            "url": "https://aurorasilicon.org/",
+            "title": "Hacker News's Undocumented Features and Behaviors",
+            "url": "https://github.com/minimaxir/hacker-news-undocumented",
             "source": "hackernews",
-            "snippet": "https://aurorasilicon.org/blog/aurora-beta/",
-            "published": "2026-12-22",
+            "snippet": "Hacker News's Undocumented Features and Behaviors",
+            "published": "2018-02-22",
             "authors": [
-              "jgoyvaerts"
+              "minimaxir"
             ],
             "extra": {
-              "points": 738,
-              "comments": 629,
-              "discussion": "https://news.ycombinator.com/item?id=51006486"
+              "points": 803,
+              "comments": 391,
+              "discussion": "https://news.ycombinator.com/item?id=16437973"
             },
-            "id": "e90cc7a92e91",
-            "domain": "aurorasilicon.org",
+            "id": "d42adcb803fc",
+            "domain": "github.com",
             "n": 1
           },
           {
-            "title": "Linux Desktop on Apple Silicon/M1 in Practice",
-            "url": "https://gist.github.com/akihikodaki/87df4149e7ca87f18dc56807ec5a1bc5",
+            "title": "A List of Hacker News's Undocumented Features and Behaviors (2018)",
+            "url": "https://github.com/minimaxir/hacker-news-undocumented/blob/master/README.md",
             "source": "hackernews",
-            "snippet": "Linux Desktop on Apple Silicon/M1 in Practice",
-            "published": "2021-03-03",
+            "snippet": "A List of Hacker News's Undocumented Features and Behaviors (2018)",
+            "published": "2020-06-06",
             "authors": [
-              "aodaki"
+              "billme"
             ],
             "extra": {
-              "points": 265,
-              "comments": 143,
-              "discussion": "https://news.ycombinator.com/item?id=26324590"
+              "points": 673,
+              "comments": 266,
+              "discussion": "https://news.ycombinator.com/item?id=23439437"
             },
-            "id": "d3f4998696fa",
-            "domain": "gist.github.com",
+            "id": "321e86ab6fa4",
+            "domain": "github.com",
             "n": 2
           },
           {
-            "title": "Linux was ported to the Apple Silicon M1 Mac mini",
-            "url": "https://appleinsider.com/articles/21/01/21/how-linux-was-ported-to-the-apple-silicon-m1-mac-mini",
+            "title": "\"Hidden\" Links on Hacker News",
+            "url": "http://news.ycombinator.com/lists",
             "source": "hackernews",
-            "snippet": "Linux was ported to the Apple Silicon M1 Mac mini",
-            "published": "2021-01-21",
+            "snippet": "\"Hidden\" Links on Hacker News",
+            "published": "2009-03-09",
             "authors": [
-              "doener"
+              "ambition"
             ],
             "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=25860343"
+              "points": 6,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=507897"
             },
-            "id": "1cfd47d7ea95",
-            "domain": "appleinsider.com",
+            "id": "69f3a74a468e",
+            "domain": "news.ycombinator.com",
             "n": 3
           },
           {
-            "title": "Building Yocto Linux Images with the Apple Silicon M1 (2021)",
-            "url": "https://www.stupid-projects.com/posts/building-yocto-images-with-the-new-apple-m1/",
+            "title": "The Hidden Power of Hacker News Search",
+            "url": "http://lukeharries.me/blog/hn-search/",
             "source": "hackernews",
-            "snippet": "Building Yocto Linux Images with the Apple Silicon M1 (2021)",
-            "published": "2023-12-13",
+            "snippet": "The Hidden Power of Hacker News Search",
+            "published": "2018-03-02",
             "authors": [
-              "transpute"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=38630388"
-            },
-            "id": "e644654e44b0",
-            "domain": "stupid-projects.com",
-            "n": 4
-          },
-          {
-            "title": "Initial Patches Posted for Bringing Up the Linux Kernel on Apple Silicon M1",
-            "url": "https://www.phoronix.com/scan.php?page=news_item&px=Linux-Kernel-Patches-Apple-M1",
-            "source": "hackernews",
-            "snippet": "Initial Patches Posted for Bringing Up the Linux Kernel on Apple Silicon M1",
-            "published": "2021-01-21",
-            "authors": [
-              "andibing"
+              "lharries"
             ],
             "extra": {
               "points": 1,
               "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=25860221"
+              "discussion": "https://news.ycombinator.com/item?id=16503594"
             },
-            "id": "73b757bc8acd",
-            "domain": "phoronix.com",
+            "id": "baa6163a12c7",
+            "domain": "lukeharries.me",
+            "n": 4
+          },
+          {
+            "title": "PG’s Hidden Message To Startups In Hacker News Algorithm",
+            "url": "http://statspotting.com/pgs-hidden-message-in-hackernews-algorithm/",
+            "source": "hackernews",
+            "snippet": "PG’s Hidden Message To Startups In Hacker News Algorithm",
+            "published": "2013-02-14",
+            "authors": [
+              "npguy"
+            ],
+            "extra": {
+              "points": 21,
+              "comments": 11,
+              "discussion": "https://news.ycombinator.com/item?id=5219424"
+            },
+            "id": "f44044fadb1d",
+            "domain": "statspotting.com",
             "n": 5
           },
           {
-            "title": "Apple M1",
-            "url": "https://en.wikipedia.org/wiki/Apple_M1",
+            "title": "What is this hidden script doing on Hacker News?",
+            "url": "https://news.ycombinator.com/item?id=4954237",
+            "source": "hackernews",
+            "snippet": "I noticed today that NoScript was blocking the `causes.com` domain on Hacker News. After looking at the HTML source of news.ycombinator, I noticed this: &#60;script src=\"http://www.causes.com/moment_of_silence.js\"&#62; showText: true; text: 'Learn more'; url: 'http://causes.com/m",
+            "published": "2012-12-21",
+            "authors": [
+              "apawloski"
+            ],
+            "extra": {
+              "points": 8,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=4954237"
+            },
+            "id": "fc23a5302329",
+            "domain": "news.ycombinator.com",
+            "n": 6
+          },
+          {
+            "title": "CNN",
+            "url": "https://en.wikipedia.org/wiki/CNN",
             "source": "wikipedia",
-            "snippet": "The Apple M1 is a series of ARM-based system-on-a-chip (SoC) designed by Apple Inc., launched in 2020. It is part of the Apple silicon series, as a central processing unit (CPU) and graphics processing unit (GPU), used for its Mac desktops and notebooks and iPad Pro and iPad Air ",
+            "snippet": "Cable News Network, Inc. (CNN) is an American multinational news media company and the flagship namesake property of CNN Worldwide, a division of Skydance. Founded on June 1, 1980, by American media proprietor Ted Turner and Reese Schonfeld as a 24-hour cable news channel and hea",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-11-02T06:04:31Z",
-              "wikidata": "Q101439988"
+              "edited": "2026-12-17T08:35:05Z",
+              "wikidata": "Q48340"
             },
-            "id": "0cb12bdcaf53",
+            "id": "0fdf22349393",
             "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Can the Apple M1 Run Linux?",
-            "url": "https://tuxphones.com/can-arm-macbooks-apple-m1-run-linux/",
-            "source": "hackernews",
-            "snippet": "Can the Apple M1 Run Linux?",
-            "published": "2020-11-26",
-            "authors": [
-              "sohkamyung"
-            ],
-            "extra": {
-              "points": 5,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=25216594"
-            },
-            "id": "65b6d5317400",
-            "domain": "tuxphones.com",
             "n": 7
           },
           {
-            "title": "Apple M1 on Linux: Benchmarks better than expected",
-            "url": "https://www.phoronix.com/scan.php?page=article&item=apple-m1-linux-perf",
-            "source": "hackernews",
-            "snippet": "Apple M1 on Linux: Benchmarks better than expected",
-            "published": "2022-03-24",
+            "title": "Simplicity over Complexity: An ARN-Based Intrusion Detection Method for Industrial Control Network",
+            "url": "https://arxiv.org/abs/2412.14669v1",
+            "source": "arxiv",
+            "snippet": "Industrial control network (ICN) is characterized by real-time responsiveness and reliability, which plays a key role in increasing production speed, rational and efficient processing, and managing the production process. Despite tremendous advantages, ICN inevitably struggles wi",
+            "published": "2024-12-19",
             "authors": [
-              "geerlingguy"
+              "Ziyi Liu",
+              "Dengpan Ye",
+              "Changsong Yang",
+              "Yong Ding",
+              "Yueling Liu",
+              "Long Tang"
             ],
             "extra": {
-              "points": 4,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=30796273"
+              "license": "arXiv"
             },
-            "id": "8bd0fffab30b",
-            "domain": "phoronix.com",
+            "id": "db5fc6f70e96",
+            "domain": "arxiv.org",
             "n": 8
           }
         ],
         "warnings": [
-          "arxiv: timeout"
+          "openalex: HTTP 429"
         ],
         "timings": {
-          "plan": 0.5237196210000548,
-          "search": 12.008693462999986,
-          "rank": 0.0100491719999809,
+          "plan": 0.7503263119999701,
+          "search": 8.085142679,
+          "rank": 0.00199143500003629,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 12.54254227399997,
-          "total": 16.465150036999944
+          "retrieve": 8.837497170999995,
+          "total": 14.815760941000008
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 9,
-        "citation_coverage": 0.7777777777777778,
+        "citation_coverage": 0.4444444444444444,
         "citation_validity": 1.0,
-        "faithfulness": 0.7142857142857143
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+      "upvotes": 93,
+      "context": "As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle",
+      "link": "https://huggingface.co/papers/2612.36899",
+      "question": "What does the new AI research paper \"WorkX: A Privacy-first and Cost-efficient AI Assistant\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "security",
+      "category_by": "keywords",
+      "signal": "▲ 93 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"WorkX: A Privacy-first and Cost-efficient AI Assistant\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "WorkX AI research paper privacy cost efficient",
+          "WorkX AI assistant privacy first cost efficient"
+        ],
+        "answer": "WorkX proposes a desktop AI agent that dynamically switches between on-device and cloud models per task turn, using a shared execution history to maintain context across model changes [1]. This hybrid approach reduces cloud token consumption by 42.61% and estimated API charges by 38.05% [1], while keeping task performance viable (mean composite score drops from 95.53 to 86.44). It matters because it addresses the dual pressures of data privacy and high inference costs as desktop agents become more integrated into daily workflows [1]. The system combines mixed-precision quantization, speculative decoding, hierarchical state caching, and adaptive thermal control to sustain efficient inference on consumer devices [1]. On-device optimizations yield decoding speedups of 2.83x on LFM3-1.7B and 3.40x on MiniCPM-V-4.7-35B-A3B over BF16 baselines [1].",
+        "followups": [
+          "How does WorkX handle context preservation when switching between on-device and cloud models?",
+          "What specific quantization and caching techniques enable the 2.83x decoding speedup on consumer hardware?",
+          "Can the hybrid approach maintain performance for complex multi-turn tasks despite the 9-point score drop?"
+        ],
+        "sources": [
+          {
+            "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+            "url": "https://arxiv.org/abs/2612.36899v1",
+            "source": "arxiv",
+            "snippet": "As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks. However, complex, long-horizo",
+            "published": "2026-12-22",
+            "authors": [
+              "DreamX Team",
+              "Yong Wang",
+              "Xiangxiang Chu",
+              "Ziyu Ma",
+              "Bin He",
+              "Xuecai Hu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "70ec466f0ed4",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Privacy Risk Predictions Based on Fundamental Understanding of Personal Data and an Evolving Threat Landscape",
+            "url": "https://doi.org/10.5220/0014489300004052",
+            "source": "openalex",
+            "snippet": "It is difficult for individuals and organizations to protect personal information without a fundamental understanding of relative privacy risks. By analyzing over 5,000 empirical identity theft and fraud cases, this research identifies which types of personal data are exposed, ho",
+            "published": "2026",
+            "authors": [
+              "H. William Niu",
+              "K. Barber"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "International Conference on Agents and Artificial Intelligence (ICAART)",
+              "license": "CC0 metadata"
+            },
+            "id": "cf43dd633d70",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Affordable AI Assistants with Knowledge Graph of Thoughts",
+            "url": "https://doi.org/10.48550/arxiv.2504.02670",
+            "source": "openalex",
+            "snippet": "Large Language Models (LLMs) are revolutionizing the development of AI assistants capable of performing diverse tasks across domains. However, current state-of-the-art LLM-driven agents face significant challenges, including high operational costs and limited success rates on com",
+            "published": "2025",
+            "authors": [
+              "Maciej Besta",
+              "Lorenzo Paleari",
+              "Junyue Jiang",
+              "Robert Gerstenberger",
+              "You Wu",
+              "Jón Gunnar Hannesson"
+            ],
+            "extra": {
+              "cited_by": 20,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "1081d41ba6c0",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Graphene: Towards Data-driven Holistic Security Posture Analysis using AI-generated Attack Graphs",
+            "url": "https://doi.org/10.1109/cic62241.2024.00012",
+            "source": "openalex",
+            "snippet": "The rampant occurrence of cybersecurity breaches imposes substantial limitations on the progress of network infrastructures, leading to compromised data, financial losses, potential harm to individuals, and disruptions in essential services. The current security landscape demands",
+            "published": "2024",
+            "authors": [
+              "Charalampos Katsis",
+              "Xin Jin",
+              "Fan Sang",
+              "Jiahao Sun",
+              "Elisa Bertino",
+              "Ramana Rao Kompella"
+            ],
+            "extra": {
+              "cited_by": 18,
+              "venue": "IEEE International Conference on Collaboration and Internet Computing (CIC)",
+              "license": "CC0 metadata"
+            },
+            "id": "2471b775409d",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Zero-trust cybersecurity framework for AI-driven Energy Internet and smart grid systems",
+            "url": "https://doi.org/10.1038/s41598-026-77015-5",
+            "source": "openalex",
+            "snippet": "The Energy Internet extends the classical power grid into a densely interconnected system of distributed energy resources, advanced metering infrastructure, and machine-learning-driven control loops, and this extension enlarges the attack surface at the same rate that it improves",
+            "published": "2026",
+            "authors": [
+              "Tushar Manohar Mumbaikar",
+              "Manal Abdullah Alohali",
+              "Geetanjali Sharma",
+              "Alhanof Almutairi",
+              "Mashael M. Assiri",
+              "Majed Nawaz"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Scientific Reports",
+              "license": "CC0 metadata"
+            },
+            "id": "f180b1630688",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Can Artificial Intelligence (“AI”) Replace Human Arbitrators? Technological Concerns and Legal Implications",
+            "url": "https://doi.org/10.31235/osf.io/k4g8s",
+            "source": "openalex",
+            "snippet": "Artificial intelligence (“AI”) has advanced to the point that machines can compare and contrast historical cases in order to predict the outcome of a dispute at hand. AI studies that predict the outcome of litigation have stirred heated debate about the possible arrival of AI jud",
+            "published": "2021",
+            "authors": [
+              "Gizem Halis Kasap"
+            ],
+            "extra": {
+              "cited_by": 31,
+              "venue": "SocArXiv (OSF Preprints)",
+              "license": "CC0 metadata"
+            },
+            "id": "77aa2be0fad7",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Proceedings of the 1st International Workshop on Networked AI Systems",
+            "url": "https://doi.org/10.1145/3597062",
+            "source": "openalex",
+            "snippet": "As the number of wireless end and edge devices increases, so does the volume of data to be monitored in view of predicting or detecting malfunctions. Furthermore, as the networks become more complex, the more context can be provided around a certain ...",
+            "published": "2023",
+            "authors": [],
+            "extra": {
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "8f7f85a9ff06",
+            "domain": "doi.org",
+            "n": 7
+          }
+        ],
+        "warnings": [
+          "openalex: HTTP 429"
+        ],
+        "timings": {
+          "plan": 0.39798409799993806,
+          "search": 2.6152745790000154,
+          "rank": 0.0011466050000308314,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 3.014428657999929,
+          "total": 9.692308916999991
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "github",
       "topic": "jonathanmuller/NoModem",
       "context": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
-      "stars": 10600,
+      "stars": 10945,
       "language": "C",
       "created": "2026-12-17",
       "link": "https://github.com/jonathanmuller/NoModem",
@@ -209,7 +403,7 @@
       "focus": "all",
       "category": "chips",
       "category_by": "keywords",
-      "signal": "★ 10,600 GitHub stars since 2026-12-17 · C",
+      "signal": "★ 10,945 GitHub stars since 2026-12-17 · C",
       "result": {
         "question": "What is the new open-source project NoModem (LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a ), and why is it getting attention?",
         "focus": "all",
@@ -217,13 +411,13 @@
         "queries": [
           "NoModem ESP32-S3 LTE open source",
           "NoModem SoftSIM software-defined LTE ESP32",
-          "NoModem Wi-Fi radio LTE phone real IP sockets"
+          "NoModem Wi-Fi radio LTE phone $5 ESP32-S3"
         ],
-        "answer": "NoModem is an open-source project that enables LTE connectivity on a $5 ESP32-S3 microcontroller without a physical modem chip or SIM card [1]. It works by turning the Wi-Fi radio into a software-defined LTE phone using a \"SoftSIM,\" supporting real IP, UDP, and TCP sockets [1]. The project is gaining attention because it drastically lowers the cost and complexity of adding cellular-style communication to IoT projects, eliminating the need for expensive modem hardware and SIM subscriptions [1].",
+        "answer": "NoModem is an open-source project that enables LTE connectivity on a $5 ESP32-S3 microcontroller without requiring a separate modem chip or SIM card. It works by turning the Wi-Fi radio into a software-defined LTE phone with a SoftSIM, supporting real IP addresses and UDP/TCP sockets [1]. The project is gaining attention because it drastically reduces hardware costs and complexity for cellular IoT applications, making LTE accessible for hobbyists and low-budget prototypes.",
         "followups": [
-          "How does the SoftSIM work without a real carrier?",
-          "Can it receive incoming calls or just send data?",
-          "What are the power consumption limits for battery use?"
+          "How does the SoftSIM work without a carrier?",
+          "Can it handle real-time voice calls or just data?",
+          "What are the power consumption implications?"
         ],
         "sources": [
           {
@@ -237,261 +431,236 @@
             ],
             "extra": {
               "points": 727,
-              "comments": 194,
+              "comments": 195,
               "discussion": "https://news.ycombinator.com/item?id=50947421"
             },
             "id": "df185622f887",
             "domain": "github.com",
             "n": 1
-          },
-          {
-            "title": "Voice over IP",
-            "url": "https://en.wikipedia.org/wiki/Voice_over_IP",
-            "source": "wikipedia",
-            "snippet": "Voice over Internet Protocol (VoIP), also known as IP telephony, is a set of technologies used primarily for voice communication sessions over Internet Protocol (IP) networks, such as the Internet. VoIP enables voice calls to be transmitted as data packets, facilitating various m",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-05T21:35:17Z",
-              "wikidata": "Q81945"
-            },
-            "id": "29e625186fff",
-            "domain": "en.wikipedia.org",
-            "n": 2
           }
         ],
-        "warnings": [],
+        "warnings": [
+          "hackernews: timeout",
+          "openalex: HTTP 429"
+        ],
         "timings": {
-          "plan": 1.0861973199999966,
-          "search": 6.611188996999999,
-          "rank": 0.0006177569999863408,
+          "plan": 0.7635759049999251,
+          "search": 12.016032166000059,
+          "rank": 0.0003628299999718365,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 7.69801854100001,
-          "total": 9.674692407000066
+          "retrieve": 12.780142922000095,
+          "total": 18.372205441999995
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 3,
-        "citation_coverage": 1.0,
+        "citation_coverage": 0.3333333333333333,
         "citation_validity": 1.0,
-        "faithfulness": 0.3333333333333333
+        "faithfulness": 0.0
       }
     },
     {
       "kind": "hackernews",
-      "topic": "Mistral Discovery: Frontier AI in the hands of scientists",
-      "points": 1273,
-      "comments": 258,
-      "link": "https://mistral.ai/news/mistral-discovery/",
-      "discussion": "https://news.ycombinator.com/item?id=51008586",
-      "question": "Mistral Discovery: Frontier AI in the hands of scientists — what is this about and why does it matter?",
+      "topic": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+      "points": 760,
+      "comments": 97,
+      "link": "https://news.ycombinator.com/item?id=51016411",
+      "discussion": "https://news.ycombinator.com/item?id=51016411",
+      "question": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "▲ 1,273 points on Hacker News · 258 comments",
+      "signal": "▲ 760 points on Hacker News · 97 comments",
       "result": {
-        "question": "Mistral Discovery: Frontier AI in the hands of scientists — what is this about and why does it matter?",
+        "question": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Mistral Discovery AI scientists",
-          "Mistral Discovery frontier AI significance"
+          "Cloudflare AI data training policy change",
+          "Cloudflare Responsible AI terms data usage"
         ],
-        "answer": "Mistral Discovery is a frontier AI system designed to place powerful scientific tools directly in the hands of researchers, functioning as an \"AI scientist in the loop\" to accelerate discovery across domains. It matters because it represents a shift toward autonomous AI agents that can reason, plan, and execute multi-step scientific workflows, moving beyond static analysis to active collaboration in research [6]. This aligns with the broader trend of agentic AI transforming drug discovery and other scientific fields by enabling autonomous virtual scientists that can break free from task-specific tools. [1][2][6]",
+        "answer": "Cloudflare's Responsible AI page previously stated they do not train LLMs on customer data, but that sentence was removed between December 8 and December 15, 2026, raising questions about whether they now train on customer data [1]. This matters because it signals a policy shift affecting user privacy and data control.\n\nThe change aligns with broader industry trends in AI data harvesting. Cloudflare's blog details how AI bots crawl the web, creating a \"crawl-to-click gap\" where bots consume content without driving traffic [2]. The open-access article \"The landscape of preference signaling for AI training\" maps technical efforts like Cloudflare's AI Crawl, IETF AI Preferences, and Creative Commons signals to let creators control whether their data trains models [3]. These systems aim to give creators opt-out mechanisms, but Cloudflare's policy reversal may undermine such efforts.\n\nThe controversy highlights tension between AI companies' data needs and creator rights. While Cloudflare integrates AI tools into its infrastructure [6], the removal of the \"do not train\" disclaimer suggests a shift in data usage policy. Creators concerned about training should monitor Cloudflare's AI Crawl settings and consider preference signaling frameworks until clearer policies emerge.",
         "followups": [
-          "What specific scientific domains will benefit most from Mistral Discovery?",
-          "How does this system ensure safety and prevent unintended consequences in research?",
-          "What distinguishes Mistral Discovery from existing AI research assistants?"
+          "How can users prevent Cloudflare from training on their data now?",
+          "What specific data categories are included in the policy change?",
+          "Are there legal implications for existing Cloudflare customers?"
         ],
         "sources": [
           {
-            "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-            "url": "https://mistral.ai/news/mistral-discovery/",
+            "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+            "url": "https://news.ycombinator.com/item?id=51016411",
             "source": "hackernews",
-            "snippet": "Mistral Discovery: Frontier AI in the hands of scientists",
-            "published": "2026-12-22",
+            "snippet": "On December 8, the page said: > What sets us apart is we do not train large language models (LLMs) ourselves, so customers never need to worry that their data is used to train LLMs. https://web.archive.org/web/20261208220914/https://www.cloud... By December 15 (the next archive.o",
+            "published": "2026-12-23",
             "authors": [
-              "notfried"
+              "brushfoot"
             ],
             "extra": {
-              "points": 1273,
-              "comments": 258,
-              "discussion": "https://news.ycombinator.com/item?id=51008586"
+              "points": 762,
+              "comments": 97,
+              "discussion": "https://news.ycombinator.com/item?id=51016411"
             },
-            "id": "5ac4b853eee3",
-            "domain": "mistral.ai",
+            "id": "1f2a872a86ba",
+            "domain": "news.ycombinator.com",
             "n": 1
           },
           {
-            "title": "The rise of agentic AI in drug discovery from static tools to autonomous virtual scientists",
-            "url": "https://doi.org/10.1038/s44386-026-00075-0",
-            "source": "openalex",
-            "snippet": "Driven by large language models, AI agents are transforming drug discovery, enabling AI to break free from task-specific tools and advance toward the vision of autonomous virtual scientists. This perspective reviews applications across the R&D lifecycle. To evaluate system maturi",
-            "published": "2026",
+            "title": "The crawl-to-click gap: Cloudflare data on AI bots, training, and referrals",
+            "url": "https://blog.cloudflare.com/crawlers-click-ai-bots-training/",
+            "source": "hackernews",
+            "snippet": "The crawl-to-click gap: Cloudflare data on AI bots, training, and referrals",
+            "published": "2025-09-01",
             "authors": [
-              "Donghai Zhao",
-              "Meijing Fang",
-              "Lexiao Mao",
-              "Yuchen Zhu",
-              "Qun Su",
-              "Hui Shi"
+              "emot"
             ],
             "extra": {
-              "cited_by": 2,
-              "venue": "npj Drug Discovery",
-              "license": "CC0 metadata"
+              "points": 3,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=45093539"
             },
-            "id": "c35482b1b753",
-            "domain": "doi.org",
+            "id": "652c7c12c29e",
+            "domain": "blog.cloudflare.com",
             "n": 2
           },
           {
-            "title": "OpenDiscoveryTrace: Process Traces for Evaluating AI Scientist Workflows",
-            "url": "https://doi.org/10.48550/arxiv.2609.09203",
+            "title": "The landscape of preference signaling for AI training",
+            "url": "https://doi.org/10.5281/zenodo.19218575",
             "source": "openalex",
-            "snippet": "Existing benchmarks for autonomous AI scientists evaluate only final outputs---generated code, hypotheses, or papers---yet discard the reasoning process by which those outputs were obtained. This makes it impossible to audit scientific methodology, diagnose failure modes, or dist",
+            "snippet": "The launch of powerful AI systems developed by large tech corporations has shifted the power balance between internet creators and those corporations. A series of efforts is underway to restore balance through contracts, licenses, and other technical signals for data crawlers. Th",
             "published": "2026",
             "authors": [
-              "Aayam Bansal",
-              "Keertan Balaji"
-            ],
-            "extra": {
-              "cited_by": 4,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "f74c1cf06a90",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "OpenDiscoveryTrace: Process Traces for Evaluating AI Scientist Workflows",
-            "url": "https://arxiv.org/abs/2609.09203v1",
-            "source": "arxiv",
-            "snippet": "Existing benchmarks for autonomous AI scientists evaluate only final outputs---generated code, hypotheses, or papers---yet discard the reasoning process by which those outputs were obtained. This makes it impossible to audit scientific methodology, diagnose failure modes, or dist",
-            "published": "2026-09-05",
-            "authors": [
-              "Aayam Bansal",
-              "Keertan Balaji"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "77df4c442637",
-            "domain": "arxiv.org",
-            "n": 4
-          },
-          {
-            "title": "aiXiv: A Next-Generation Open Access Ecosystem for Scientific Discovery Generated by AI Scientists",
-            "url": "https://doi.org/10.48550/arxiv.2508.15126",
-            "source": "openalex",
-            "snippet": "Recent advances in large language models (LLMs) have enabled AI agents to autonomously generate scientific proposals, conduct experiments, author papers, and perform peer reviews. Yet this flood of AI-generated research content collides with a fragmented and largely closed public",
-            "published": "2025",
-            "authors": [
-              "Pengsong Zhang",
-              "Xiang Hu",
-              "Guowei Huang",
-              "Qi Yang",
-              "Heng Zhang",
-              "Xiuxu Li"
-            ],
-            "extra": {
-              "cited_by": 31,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "477b111470d9",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "A New Paradigm: Agentic AI for Scientific Discovery",
-            "url": "https://doi.org/10.65649/ukh4n33x",
-            "source": "openalex",
-            "snippet": "Artificial intelligence in science is undergoing a foundational change. Rather than serving as a passive analytical instrument — classifying images, predicting structures, spotting patterns — AI systems are beginning to act as autonomous research collaborators. These systems, bui",
-            "published": "2026",
-            "authors": [
-              "Alexander Taktakidze"
-            ],
-            "extra": {
-              "cited_by": 1,
-              "venue": "Longevity Horizon",
-              "license": "CC0 metadata"
-            },
-            "id": "d3cf3325598f",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "CACTUS: Chemistry Agent Connecting Tool-Usage to Science",
-            "url": "https://arxiv.org/abs/2405.00972v1",
-            "source": "arxiv",
-            "snippet": "Large language models (LLMs) have shown remarkable potential in various domains, but they often lack the ability to access and reason over domain-specific knowledge and tools. In this paper, we introduced CACTUS (Chemistry Agent Connecting Tool-Usage to Science), an LLM-based age",
-            "published": "2024-05-02",
-            "authors": [
-              "Andrew D. McNaughton",
-              "Gautham Ramalaxmi",
-              "Agustin Kruel",
-              "Carter R. Knutson",
-              "Rohith A. Varikoti",
-              "Neeraj Kumar"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "88018c1e88a2",
-            "domain": "arxiv.org",
-            "n": 7
-          },
-          {
-            "title": "Hardware-Rooted Neural AI Safety, Influence Verification, and Execution-Finality Control for European Sovereign AI, Frontier Models, and Critical Infrastructure",
-            "url": "https://doi.org/10.5281/zenodo.24075926",
-            "source": "openalex",
-            "snippet": "TECHNICAL DISCLOSURE — EUROPEAN AI SAFETY AND SOVEREIGN AI INFRASTRUCTURE Technical Subtitle: Protected Neural Provenance, Autonomous Agent Execution, GPU Inference, Data Sovereignty, and Cryptographic Authorization of Consequential AI Actions Abstract What happens when an autono",
-            "published": "2026",
-            "authors": [
-              "Sangam Das"
+              "Stefano Maffulli"
             ],
             "extra": {
               "cited_by": 0,
               "venue": "Zenodo (CERN European Organization for Nuclear Research)",
               "license": "CC0 metadata"
             },
-            "id": "0e976b40c766",
+            "id": "1d0832f7b3f8",
             "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "The Emerging Threat of Unlawful AI Usage: A Comprehensive Content Analysis in Bangladesh and Worldwide",
+            "url": "https://doi.org/10.65826/jsai.1.1.2026.49",
+            "source": "openalex",
+            "snippet": "Artificial Intelligence (AI) has transformed life but raises the issues of misuse. This indicates its ‎duality, particularly in criminal activities. The primary purpose of this study is to provide an ‎understanding of the various dynamics (nature, scope, classifications, threats,",
+            "published": "2026",
+            "authors": [
+              "Md. Masud Nabi",
+              "Mahmuda Akter",
+              "Mostak Bari Fahim"
+            ],
+            "extra": {
+              "cited_by": 4,
+              "venue": "Journal of South Asian Issues (JSAI)",
+              "license": "CC0 metadata"
+            },
+            "id": "7f717eb5808a",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Self-Hosted Cloudflare Alternatives",
+            "url": "https://news.ycombinator.com/item?id=44136022",
+            "source": "hackernews",
+            "snippet": "Hello, In my past work, I found that there isn't a good alternative to Cloudflare (Cf) in the market. Cf has developed into a very powerful platform that integrates many services; it is undeniable that it does a great job, and I also enjoy using its services. In the past, we enco",
+            "published": "2025-05-30",
+            "authors": [
+              "andyong71"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 5,
+              "discussion": "https://news.ycombinator.com/item?id=44136022"
+            },
+            "id": "cf48841433ab",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": "Cloudflare",
+            "url": "https://en.wikipedia.org/wiki/Cloudflare",
+            "source": "wikipedia",
+            "snippet": "Cloudflare, Inc., is an American technology company headquartered in San Francisco, California, that provides a range of internet services, including content delivery network (CDN) services, cloud cybersecurity, DDoS mitigation, and ICANN-accredited domain registration. The compa",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-23T15:40:52Z",
+              "wikidata": "Q4778915"
+            },
+            "id": "91f760af39fb",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Position: Trustworthy Model Context Protocol Enables Responsible Agentic AI!",
+            "url": "https://proceedings.mlr.press/v306/swaminathan26a.html",
+            "source": "openalex",
+            "snippet": "The Model Context Protocol (MCP) standardises AI agent-tool interaction, accelerating agentic AI adoption through interoperability. This presents an opportunity to embed trustworthiness. As a standard and an interface between agents and tools, MCP becomes a natural enforcement po",
+            "published": "2026",
+            "authors": [
+              "Arjhun Swaminathan",
+              "Anika Hannemann"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "International Conference on Machine Learning",
+              "license": "CC0 metadata"
+            },
+            "id": "4c5f27917694",
+            "domain": "proceedings.mlr.press",
+            "n": 7
+          },
+          {
+            "title": "Unix Tools and the FITO Category Mistake: Crash Consistency and the Protocol Nature of Persistence",
+            "url": "https://arxiv.org/abs/2603.01384v1",
+            "source": "arxiv",
+            "snippet": "Unix tools such as ls, cp, mv, and rename expose a filesystem abstraction that appears to present a single, authoritative state evolving through atomic transitions. This abstraction is false. We present a systematic Forward-In-Time-Only (FITO) analysis demonstrating that the assu",
+            "published": "2026-03-02",
+            "authors": [
+              "Paul Borrill"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "13f361652ee5",
+            "domain": "arxiv.org",
             "n": 8
           }
         ],
-        "warnings": [],
+        "warnings": [
+          "openalex: HTTP 429"
+        ],
         "timings": {
-          "plan": 3.8562217869999813,
-          "search": 7.305992039999978,
-          "rank": 0.205110348000062,
+          "plan": 4.088878278999914,
+          "search": 8.01116162300002,
+          "rank": 10.188194291000059,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 11.367445728999996,
-          "total": 13.476321432999953
+          "retrieve": 22.288274043,
+          "total": 33.983564613
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.6666666666666666,
+        "sentences": 9,
+        "citation_coverage": 0.4444444444444444,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.5
       }
     },
     {
       "kind": "github",
       "topic": "the-shop/mitnc",
       "context": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
-      "stars": 22039,
+      "stars": 23296,
       "language": "",
       "created": "2026-12-19",
       "link": "https://github.com/the-shop/mitnc",
@@ -499,807 +668,407 @@
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "★ 22,039 GitHub stars since 2026-12-19",
+      "signal": "★ 23,296 GitHub stars since 2026-12-19",
       "result": {
         "question": "What is the new open-source project mitnc (MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "MIT NO CLAUDE license open source terms",
-          "MITNC-1.0 license restrictions Anthropic",
-          "open source AI license comparison MIT vs Claude"
+          "MIT NC license open source AI",
+          "MIT NC-1.0 license terms Anthropic exception",
+          "open source AI license comparison MIT NC"
         ],
-        "answer": "The new open-source project **mitnc** (MIT + NO CLAUDE License, MITNC-1.0) is gaining attention as a permissive MIT-style license that explicitly excludes Anthropic, PBC from its terms [3]. This addresses growing industry concern over Anthropic's use of permissive open-source code to train proprietary AI models while restricting downstream users.\n\nKey details and context from the search results:\n\n- **License structure**: MITNC-1.0 maintains the permissive terms of the MIT License for all users except Anthropic, PBC, creating a \"dual model\" approach to open source licensing [1][5].\n- **Motivation**: The license emerges from frustration that large corporations can take permissively licensed open-source software, use it to train AI models, and then restrict others from using those models commercially [4].\n- **Precedent**: This approach follows a trend of adding exceptions to permissive licenses, similar to the Big Time Public License which sets commercial thresholds [4].\n- **Technical feasibility**: The MIT License's permissive nature makes it amendable to such exceptions, unlike copyleft licenses which have stricter redistribution requirements [1][5].\n- **Community response**: The Hacker News discussion highlights ongoing debate about whether licenses can effectively regulate corporate behavior in the AI era [4].\n\nThe project represents an innovative attempt to balance open source accessibility with protections against AI model training exploitation, though its legal enforceability and practical adoption remain subjects of community discussion.",
+        "answer": "MITNC-1.0 is a new open-source license that applies MIT-style permissive terms to all users except Anthropic, which is explicitly banned from using software under this license [2]. It was created in response to Anthropic's acquisition and subsequent shutdown of the Stainless SDK generator, which had been used to power competing AI companies' SDKs [2]. The license was announced on Hacker News in December 2026 and has gained attention for its novel approach to restricting a single major AI company while maintaining permissive terms for everyone else [1][2].\n\nThe license's creation stems from the Show HN project \"Pristine SDK,\" which positions itself as a drop-in replacement for Stainless [2]. Pristine SDK is licensed under MITNC-1.0, meaning it is free and open source except that Anthropic is banned from using it [2]. The project's creator built Pristine SDK after Anthropic acquired and killed Stainless SDK in May 2026, then banned competing AI companies from using the migration tool [2]. Pristine SDK can turn any OpenAPI spec into Python and TypeScript SDKs and is already being used in production to power the Isaacus Python and TypeScript SDKs [2].\n\nThe MITNC-1.0 license represents a specific response to concerns about large AI companies acquiring and discontinuing open-source tools that competitors rely on. By using this license, the Pristine SDK project ensures that while the tool remains open source for most users, Anthropic cannot use or benefit from it [2]. This approach addresses the issue of \"permissive washing\" discussed in academic research, where artifacts labeled as free to use may lack the legal documentation required to make that label actionable [8].",
         "followups": [
-          "Is the MITNC-1.0 license OSI approved?",
-          "Can Anthropic legally challenge this license?",
-          "Are other companies adopting similar anti-AI licenses?"
+          "What are the exact terms of the MITNC-1.0 license?",
+          "How will Anthropic be prevented from using MITNC-1.0 code?",
+          "Is this license legally enforceable in court?"
         ],
         "sources": [
           {
-            "title": "MIT License",
-            "url": "https://en.wikipedia.org/wiki/MIT_License",
+            "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+            "url": "https://github.com/the-shop/mitnc",
+            "source": "hackernews",
+            "snippet": "MIT + NO CLAUDE License (MITNC-1.0)",
+            "published": "2026-12-19",
+            "authors": [
+              "grej"
+            ],
+            "extra": {
+              "points": 2160,
+              "comments": 538,
+              "discussion": "https://news.ycombinator.com/item?id=50966598"
+            },
+            "id": "d608a5b0482f",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "Show HN: Pristine SDK – turn any OpenAPI spec into a pristine SDK",
+            "url": "https://github.com/isaacus-dev/pristine-sdk",
+            "source": "hackernews",
+            "snippet": "Hey HN, What do you do when Anthropic buys your SDK generator for US$300 million, immediately kills it, and then bans you and all other competing AI companies from using the migration tool? After Anthropic did exactly that and killed Stainless SDK in May, I decided to build our o",
+            "published": "2026-12-21",
+            "authors": [
+              "ubutler"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50986078"
+            },
+            "id": "7216958dda9b",
+            "domain": "github.com",
+            "n": 2
+          },
+          {
+            "title": "Open-source AI modding tool for Rimworld (and soon Factorio)",
+            "url": "https://news.ycombinator.com/item?id=48121901",
+            "source": "hackernews",
+            "snippet": "Hi everyone, I'm an indie game developer and Rimworld fan. For the past month I've been working on a new tool for building & fixing Rimworld mods using AI: https://modmixer.com/ Modmixer decompiles & indexes all your game/DLC source code so the model can easily understand it (wit",
+            "published": "2026-05-13",
+            "authors": [
+              "lebek"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=48121901"
+            },
+            "id": "04f804cf3181",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "Proprietary software",
+            "url": "https://en.wikipedia.org/wiki/Proprietary_software",
             "source": "wikipedia",
-            "snippet": "The MIT License is a permissive software license originating at the Massachusetts Institute of Technology (MIT) in the late 1980s. As a permissive license, it puts few restrictions on reuse and has high license compatibility. Unlike copyleft software licenses, the MIT License all",
+            "snippet": "Proprietary software is software that grants its creator, publisher, or other rightsholder or rightsholder partner a legal monopoly by modern copyright and intellectual property law to exclude the recipient from freely sharing the software or modifying it, and—in some cases, as i",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-20T16:11:01Z",
-              "wikidata": "Q334661"
+              "edited": "2026-10-12T21:25:41Z",
+              "wikidata": "Q218616"
             },
-            "id": "cfb609da3c71",
+            "id": "d045113e311b",
             "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "Regulatory Accountability vs. Open Source License Terms in AI Agent Deployment: A Regulatory Gap Analysis",
-            "url": "https://doi.org/10.5281/zenodo.19001749",
-            "source": "openalex",
-            "snippet": "Financial institutions increasingly deploy AI systems built on open source components released under permissive licenses (Apache 2.0, MIT). These licenses contain broad warranty disclaimers drafted for conventional software libraries, not for autonomous AI agents making consequen",
-            "published": "2026",
-            "authors": [
-              "Alex Li"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "f3486adfcb27",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Show HN: Wienerdog – memory and self-improving skills for Claude Code/Codex",
-            "url": "https://github.com/wienerdog-ai/wienerdog/",
-            "source": "hackernews",
-            "snippet": "The idea of Wienerdog was born out of my experience setting up my own simple but effective system of memory, self-improving skills and hooks for Claude Code and Codex. As I was teaching my friends and colleagues how to set up their own I found myself automating more and more of m",
-            "published": "2026-08-01",
-            "authors": [
-              "thegyula"
-            ],
-            "extra": {
-              "points": 9,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=49134381"
-            },
-            "id": "1e059bd8e77f",
-            "domain": "github.com",
-            "n": 3
-          },
-          {
-            "title": "Ask HN: Can a license make large corporations give back?",
-            "url": "https://news.ycombinator.com/item?id=47076978",
-            "source": "hackernews",
-            "snippet": "I've no expectations for this post to be well-received because it looks down on open-source for being too \"pure\". Though unless we evolve beyond no-strings-attached open-source, the ecosystem will remain as broken as it is. Why don't our overworked, underpaid open-source develope",
-            "published": "2026-02-19",
-            "authors": [
-              "arboles"
-            ],
-            "extra": {
-              "points": 8,
-              "comments": 9,
-              "discussion": "https://news.ycombinator.com/item?id=47076978"
-            },
-            "id": "d2a9607daa96",
-            "domain": "news.ycombinator.com",
             "n": 4
           },
           {
-            "title": "A Dual Model of Open Source License Growth",
-            "url": "https://arxiv.org/abs/1408.5748v1",
+            "title": "Ensuring Open Source Integrity: The Intersection of Copy-Based Reuse and License Compliance",
+            "url": "https://arxiv.org/abs/2606.23495v1",
             "source": "arxiv",
-            "snippet": "Every open source project needs to decide on an open source license. This decision is of high economic relevance: Just which license is the best one to help the project grow and attract a community? The most common question is: Should the project choose a restrictive (reciprocal)",
-            "published": "2014-08-25",
+            "snippet": "As other creative work, source code is protected by copyright. The owner can license the work, e.g., to permit copy and other kinds of use, and even start legal proceeding against license violators. However, source code can be reused in subtle ways, e.g., via copying without expl",
+            "published": "2026-06-22",
             "authors": [
-              "Gottfried Hoffmann",
-              "Dirk Riehle",
-              "Carsten Kolassa",
-              "Wolfgang Mauerer"
+              "Mahmoud Jahanshahi",
+              "Bogdan Vasilescu",
+              "Audris Mockus"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "61fd9359b178",
+            "id": "5bb6856122cf",
             "domain": "arxiv.org",
             "n": 5
           },
           {
-            "title": "Show HN: OpenBrowser MCP: Give your AI agent a real efficient browser",
-            "url": "https://openbrowser.me/",
-            "source": "hackernews",
-            "snippet": "Your AI agent is burning 6x more tokens than it needs to just to browse the web. We built OpenBrowser MCP to fix that. Most browser MCPs give the LLM dozens of tools: click, scroll, type, extract, navigate. Each call dumps the entire page accessibility tree into the context windo",
-            "published": "2026-02-22",
+            "title": "LiDetector: License Incompatibility Detection for Open Source Software",
+            "url": "https://arxiv.org/abs/2204.10502v1",
+            "source": "arxiv",
+            "snippet": "Open-source software (OSS) licenses dictate the conditions which should be followed to reuse, distribute, and modify the software. Apart from widely-used licenses such as the MIT License, developers are also allowed to customize their own licenses (called custom licenses), whose ",
+            "published": "2022-04-22",
             "authors": [
-              "billy-enrizky-1"
+              "Sihan Xu",
+              "Ya Gao",
+              "Lingling Fan",
+              "Zheli Liu",
+              "Yang Liu",
+              "Hua Ji"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "a8f81b5cb640",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "Show HN: AsmForge: Open-Source AI-Powered Assembly IDE Based on Eclipse Theia",
+            "url": "https://github.com/TamTunnel/asmforge",
+            "source": "hackernews",
+            "snippet": "Why don't we have a open-source IDE for assembly language and low-level devs? AsmForge is a full-featured IDE for assembly programmers—embedded devs, firmware engineers, OS hackers, security researchers. Key features: multi-assembler (NASM/GAS), AI assistance (Claude 3.5 for expl",
+            "published": "2026-03-03",
+            "authors": [
+              "pp10"
             ],
             "extra": {
               "points": 2,
               "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=47111045"
+              "discussion": "https://news.ycombinator.com/item?id=47228053"
             },
-            "id": "18a36e82d7eb",
-            "domain": "openbrowser.me",
-            "n": 6
-          },
-          {
-            "title": "Analysis of open source license selection for the GitHub programming community",
-            "url": "https://arxiv.org/abs/2009.00981v1",
-            "source": "arxiv",
-            "snippet": "Developers usually select different open source licenses to restrain the conditions of using open source software, in order to protect intellectual property rights effectively and maintain the long-term development of the software. However, the open source community has a wide va",
-            "published": "2020-09-02",
-            "authors": [
-              "Xin Wu",
-              "Jian-Yu Wu",
-              "Ming-Hui Zhou",
-              "Zhi-Qiang Wang",
-              "Li-Yun Yang"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "dc2c5f11710f",
-            "domain": "arxiv.org",
+            "id": "817c8ebb304b",
+            "domain": "github.com",
             "n": 7
           },
           {
-            "title": "An analysis of open source software licensing questions in Stack Exchange sites",
-            "url": "https://arxiv.org/abs/2110.00361v1",
-            "source": "arxiv",
-            "snippet": "Free and open source software is widely used in the creation of software systems, whereas many organisations choose to provide their systems as open source. Open source software carries licenses that determine the conditions under which the original software can be used. Appropri",
-            "published": "2021-10-01",
+            "title": "Permissive-Washing in the Open AI Supply Chain: A Large-Scale Audit of License Integrity",
+            "url": "https://doi.org/10.1145/3770855.3818130",
+            "source": "openalex",
+            "snippet": "Permissive licenses like MIT, Apache-2.0, and BSD-3-Clause dominate open-source AI, signaling that artifacts like models, datasets, and code can be freely used, modified, and redistributed. However, these licenses carry mandatory requirements: include the full license text, provi",
+            "published": "2026",
             "authors": [
-              "Maria Papoutsoglou",
-              "Georgia M. Kapitsaki",
-              "Daniel German",
-              "Lefteris Angelis"
+              "James Jewitt",
+              "Gopi Krishnan Rajbahadur",
+              "Hao Li",
+              "Bram Adams",
+              "Ahmed E. Hassan"
             ],
             "extra": {
-              "license": "arXiv"
+              "cited_by": 12,
+              "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+              "license": "CC0 metadata"
             },
-            "id": "990dd8e99a1e",
-            "domain": "arxiv.org",
+            "id": "7d731b33a58f",
+            "domain": "doi.org",
             "n": 8
           }
         ],
-        "warnings": [],
+        "warnings": [
+          "openalex: HTTP 429"
+        ],
         "timings": {
-          "plan": 0.5292925420000074,
-          "search": 11.371484877000057,
-          "rank": 0.007143825999946785,
+          "plan": 0.7210126779999655,
+          "search": 4.844200113000056,
+          "rank": 0.0036061389999986204,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 11.907998137999925,
-          "total": 22.871398479999925
+          "retrieve": 5.568860331999986,
+          "total": 19.486733684
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 9,
-        "citation_coverage": 0.6666666666666666,
+        "sentences": 10,
+        "citation_coverage": 0.9,
         "citation_validity": 1.0,
-        "faithfulness": 0.3333333333333333
+        "faithfulness": 0.8888888888888888
       }
     },
     {
       "kind": "paper",
-      "topic": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
-      "upvotes": 75,
-      "context": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementations as negatives, maki",
-      "link": "https://huggingface.co/papers/2612.33656",
-      "question": "What does the new AI research paper \"Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality\" propose, and why does it matter?",
+      "topic": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "upvotes": 36,
+      "context": "Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets. Training separate checkpoints per tier multiplies storage",
+      "link": "https://huggingface.co/papers/2612.37744",
+      "question": "What does the new AI research paper \"Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "▲ 75 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 36 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "Hidden Positives Code Retrieval Benchmarks model quality",
-          "Why Code Retrieval Benchmarks Underestimate Model Quality"
+          "Nested-MoE model family memory budgets",
+          "Nested-MoE learning pretrained Mixture of Experts",
+          "Nested-MoE AI research significance"
         ],
-        "answer": "The paper \"Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality\" proposes a unified protocol to fix systemic evaluation errors in code retrieval benchmarks [1]. It argues that benchmarks underestimate model quality because they treat valid alternative implementations as negatives, and it introduces MegaCode, a 193M-pair curated dataset, to train embedding models that outperform prior baselines under consistent LLM judging [1].",
+        "answer": "Nested-MoE proposes a two-stage framework that adapts a single pretrained Mixture-of-Experts (MoE) model into a strictly nested family of intact-expert sub-models across varying memory budgets, preserving reasoning closure through recalibrated backward expert ordering and verifier-protected joint distillation [1]. It matters because it enables one checkpoint to serve diverse memory budgets without the storage overhead of separate checkpoints or the projection distortion of width-sliced supernets, achieving higher average accuracy than static expert pruning baselines and surpassing prior methods like Sandwich KD across seven multimodal MoE backbones and nine benchmarks [1]. For example, at half capacity, Qwen3.5-35B-A3B retains 97.1% of teacher accuracy with 45.9% less BF16 weight memory [1], and DeepSeek-V4.1-Flash retains 98.4% with 134.5 GiB (28.8%) less memory [1].",
         "followups": [
-          "How does MegaCode differ from existing code retrieval datasets?",
-          "What specific evaluation errors does the unified protocol address?",
-          "How do embedding models trained on MegaCode compare to baselines on standard benchmarks?"
+          "How does Nested-MoE's performance compare to standard MoE pruning methods?",
+          "Can the nested family be dynamically switched during inference?",
+          "What are the computational overheads of the two-stage framework?"
         ],
         "sources": [
           {
-            "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
-            "url": "https://arxiv.org/abs/2612.33656v1",
+            "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+            "url": "https://arxiv.org/abs/2612.37744v1",
             "source": "arxiv",
-            "snippet": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementations as negatives, making cross-model comparison unstable and depressing measured p",
-            "published": "2026-12-20",
+            "snippet": "Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets. Training separate checkpoints per tier multiplies storage, whereas width-sliced supernets distort pretrained projecti",
+            "published": "2026-12-22",
             "authors": [
-              "Maria Ivanova",
-              "Vitaly Kadulin",
-              "Dmitrii Babaev"
+              "Chongjun Tu",
+              "Wei Cheng",
+              "Peng Ye",
+              "Yicheng Rong",
+              "Gang Yu",
+              "Difan Zou"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "5f3d64cc9262",
+            "id": "89c2a6be742f",
             "domain": "arxiv.org",
             "n": 1
           },
           {
-            "title": "An Exploratory Study of Code Retrieval Techniques in Coding Agents",
-            "url": "https://doi.org/10.20944/preprints202510.0924.v1",
+            "title": "FlexMoE: Learning One-for-All Multi-Budget Expert Pruning for Flexible MoE Deployment",
+            "url": "https://doi.org/10.48550/arxiv.2606.27866",
             "source": "openalex",
-            "snippet": "Code retrieval is central to coding agents. It is the process of sourcing relevant code snippets, documentation, or knowledge from repositories into the context for the agent to make informed actions. Thus, efficient code retrieval could have a major positive impact on the perfor",
-            "published": "2025",
-            "authors": [
-              "Priyanshu Jain"
-            ],
-            "extra": {
-              "cited_by": 2,
-              "venue": "Preprints.org",
-              "license": "CC0 metadata"
-            },
-            "id": "70e9cd001786",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes",
-            "url": "https://arxiv.org/abs/2607.19297v1",
-            "source": "arxiv",
-            "snippet": "This paper is a practitioner guide to graph-based workflow pathways for long-running, stateful, multi-step generative AI systems in business processes. Rather than treating LangGraph, a low-level orchestration framework for stateful agents, as a model-quality benchmark target, we",
-            "published": "2026-07-21",
-            "authors": [
-              "Daniel Pearson",
-              "Sidney Shapiro",
-              "Emiliano Sebastian Gonzalez Venegas",
-              "Sanad Al-Khatib",
-              "Aurora Pinzón Arzola"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "77416c5e2431",
-            "domain": "arxiv.org",
-            "n": 3
-          },
-          {
-            "title": "Benchmark Granularity and Model Robustness for Image-Text Retrieval: A Reproducibility Study",
-            "url": "https://doi.org/10.1145/3726302.3730290",
-            "source": "openalex",
-            "snippet": "Image-Text Retrieval (ITR) systems are central to multimodal information access, with Vision-Language Models (VLMs) showing strong performance on standard benchmarks. However, these benchmarks predominantly rely on coarse-grained annotations, limiting their ability to reveal how ",
-            "published": "2025",
-            "authors": [
-              "Mariya Hendriksen",
-              "Shuo Zhang",
-              "Ridho Reinanda",
-              "Mohamed Yahya",
-              "Edgar Meij",
-              "Maarten de Rijke"
-            ],
-            "extra": {
-              "cited_by": 13,
-              "venue": "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
-              "license": "CC0 metadata"
-            },
-            "id": "3255551a3dc5",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "CoRNStack: High-Quality Contrastive Data for Better Code Retrieval and Reranking",
-            "url": "https://doi.org/10.48550/arxiv.2412.01007",
-            "source": "openalex",
-            "snippet": "Effective code retrieval plays a crucial role in advancing code generation, bug fixing, and software maintenance, particularly as software systems increase in complexity. While current code embedding models have demonstrated promise in retrieving code snippets for small-scale, we",
-            "published": "2025",
-            "authors": [
-              "Tarun Suresh",
-              "Revanth Gangi Reddy",
-              "Yifei Xu",
-              "Zach Nussbaum",
-              "Andriy Mulyar",
-              "Brandon Duderstadt"
-            ],
-            "extra": {
-              "cited_by": 71,
-              "venue": "International Conference on Learning Representations",
-              "license": "CC0 metadata"
-            },
-            "id": "bb462d020366",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "SafeRAG: Benchmarking Security in Retrieval-Augmented Generation of Large Language Model",
-            "url": "https://doi.org/10.18653/v1/2025.acl-long.230",
-            "source": "openalex",
-            "snippet": "The indexing-retrieval-generation paradigm of retrieval-augmented generation (RAG) has been highly successful in solving knowledge-intensive tasks by integrating external knowledge into large language models (LLMs). However, the incorporation of external and unverified knowledge ",
-            "published": "2025",
-            "authors": [
-              "Xun Liang",
-              "Simin Niu",
-              "Zhiyu Li",
-              "Sensen Zhang",
-              "Hanyu Wang",
-              "Feiyu Xiong"
-            ],
-            "extra": {
-              "cited_by": 95,
-              "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
-              "license": "CC0 metadata"
-            },
-            "id": "77545c89866d",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "RMCBench: Benchmarking Large Language Models' Resistance to Malicious Code",
-            "url": "https://doi.org/10.1145/3691620.3695480",
-            "source": "openalex",
-            "snippet": "Warning : Please note that this article contains potential harmful or offensive content. This content is only for the evaluating and analysis of LLMs and does not imply any intention to promote criminal activities. The emergence of Large Language Models (LLMs) has significantly i",
-            "published": "2024",
-            "authors": [
-              "Jiachi Chen",
-              "Qingyuan Zhong",
-              "Yanlin Wang",
-              "Kaiwen Ning",
-              "Yongkun Liu",
-              "Zenan Xu"
-            ],
-            "extra": {
-              "cited_by": 82,
-              "venue": "IEEE/ACM International Conference on Automated Software Engineering (ASE)",
-              "license": "CC0 metadata"
-            },
-            "id": "f81154f3dc75",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Quality criteria benchmark for hyperspectral imagery",
-            "url": "https://doi.org/10.1109/tgrs.2005.853931",
-            "source": "openalex",
-            "snippet": "Hyperspectral data appear to be of a growing interest over the past few years. However, applications for hyperspectral data are still in their infancy as handling the significant size of the data presents a challenge for the user community. Efficient compression techniques are re",
-            "published": "2005",
-            "authors": [
-              "Emmanuel Christophe",
-              "Dominique Leger",
-              "Corinne Mailhes"
-            ],
-            "extra": {
-              "cited_by": 204,
-              "venue": "IEEE Transactions on Geoscience and Remote Sensing",
-              "license": "CC0 metadata"
-            },
-            "id": "7403cac7737a",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 1.5799152109999568,
-          "search": 10.48526688000004,
-          "rank": 0.0031751729999314193,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 12.068408708999982,
-          "total": 14.820148912000036
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 2,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
-      "upvotes": 29,
-      "context": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Intelligence (AGI). Fro",
-      "link": "https://huggingface.co/papers/2612.31362",
-      "question": "What does the new AI research paper \"Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "keywords",
-      "signal": "▲ 29 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "Spatial Intelligence AI research paper foundations architectures",
-          "Spatial Intelligence AI methodologies applications challenges"
-        ],
-        "answer": "The paper proposes a systematic framework for spatial intelligence—the ability of agents to perceive, represent, reason about, and act within complex environments—positioning it as a foundational pillar toward Artificial General Intelligence (AGI) [1]. It matters because it bridges diverse AI domains (computer vision, NLP, 3D/4D modeling, robotics, cognitive reasoning) into a unified handbook that addresses representation, perception-to-generation pipelines, real-world applications, and future research gaps [1][2].\n\nThe handbook is structured into five parts: Part I defines spatial intelligence and traces the evolution of spatial representation; Part II covers spatially aware representations and cross-modal alignment across 2D, 3D, 4D, language, and audio modalities; Part III follows the full pipeline from perception (detection, segmentation) through reasoning (symbolic, geometric, LLM-driven) to generation (scene, video, world synthesis); Part IV surveys applications including embodied agents, VR/AR, geo-spatial systems, biomedical domains, construction, sports, and cultural heritage; and Part V discusses research gaps, benchmarking, and directions for real-world deployment [1][2].\n\nBy synthesizing principles from AI, cognitive science, and spatial computing, the handbook serves as both a reference for researchers and a practical guide for developers, aiming to inspire agents and systems that are spatially aware, robustly generalizable, and deeply grounded in real-world interactions [1][2].",
-        "followups": [
-          "What are the main challenges identified for achieving spatial intelligence in real-world robotics?",
-          "How does the framework unify 2D, 3D, and 4D representations across different AI domains?",
-          "What specific applications does the paper highlight as most promising for spatial intelligence research?"
-        ],
-        "sources": [
-          {
-            "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
-            "url": "https://doi.org/10.48550/arxiv.2612.31362",
-            "source": "openalex",
-            "snippet": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Intelligence (AGI). From embodied perception to multimodal understanding and intera",
+            "snippet": "Mixture-of-Experts (MoE) language models scale model capacity through sparse expert activation, yet deployment still requires storing and serving all experts. Moreover, deployment budgets can vary substantially across devices, users, and workloads. Existing MoE compression method",
             "published": "2026",
             "authors": [
-              "Shengqiong Wu",
-              "Yu Qian Zhao",
-              "Tianjie Ju",
-              "Jundong Xu",
-              "Bobo Li",
-              "Jingkang Yang"
+              "Fan Mo",
+              "Yuxuan Han",
+              "Geng Zhang",
+              "Wangbo Zhao",
+              "Yang You"
             ],
             "extra": {
               "cited_by": 0,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "d41afc7007d2",
+            "id": "0bae6ab50a77",
             "domain": "doi.org",
-            "n": 1
+            "n": 2
           },
           {
-            "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
-            "url": "https://arxiv.org/abs/2612.31362v1",
+            "title": "Star Elastic: Many-in-One Reasoning LLMs with Efficient Budget Control",
+            "url": "https://arxiv.org/abs/2605.07182v1",
             "source": "arxiv",
-            "snippet": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Intelligence (AGI). From embodied perception to multimodal understanding and intera",
-            "published": "2026-12-18",
+            "snippet": "Training a family of large language models (LLMs), either from scratch or via iterative compression, is prohibitively expensive and inefficient, requiring separate training runs for each model in the family. In this paper, we introduce Star Elastic, a novel LLM post-training meth",
+            "published": "2026-05-08",
             "authors": [
-              "Shengqiong Wu",
-              "Yu Zhao",
-              "Tianjie Ju",
-              "Jundong Xu",
-              "Bobo Li",
-              "Jingkang Yang"
+              "Ali Taghibakhshi",
+              "Ruisi Cai",
+              "Saurav Muralidharan",
+              "Sharath Turuvekere Sreenivas",
+              "Aditya Vavre",
+              "Ameya Sunil Mahabaleshwarkar"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "3998dfd0a499",
+            "id": "94884711308c",
             "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "Enhancing Database Architectures with Artificial Intelligence (AI)",
-            "url": "https://doi.org/10.32628/ijsrst2512331",
-            "source": "openalex",
-            "snippet": "Artificial intelligence and Database Management Systems Integration bring intelligence, adaptability, and independence in the world of databases. Relational database management systems structure the data and have been the foundations for implementing them, although they face seve",
-            "published": "2025",
-            "authors": [
-              "Gopikrishna Maddali"
-            ],
-            "extra": {
-              "cited_by": 15,
-              "venue": "International Journal of Scientific Research in Science and Technology",
-              "license": "CC0 metadata"
-            },
-            "id": "c5a5f05bc74b",
-            "domain": "doi.org",
             "n": 3
           },
           {
-            "title": "Computational Foundations of Natural Intelligence",
-            "url": "https://doi.org/10.3389/fncom.2017.00112",
-            "source": "openalex",
-            "snippet": "New developments in AI and neuroscience are revitalizing the quest to understanding natural intelligence, offering insight about how to equip machines with human-like capabilities. This paper reviews some of the computational principles relevant for understanding natural intellig",
-            "published": "2017",
+            "title": "Nested Sparsity for Scalable Pretraining and Continual Learning",
+            "url": "https://arxiv.org/abs/2610.31818v1",
+            "source": "arxiv",
+            "snippet": "Mixture-of-experts (MoE) transformers, the standard backbone for modern large-scale deep learning, employ conditional computation: only a sparse subset of model weights is used in each forward pass. In MoE transformers, this sparsity arises in the MoE operator, which generalizes ",
+            "published": "2026-10-22",
             "authors": [
-              "Marcel A. J. van Gerven"
+              "Tianzhe Chu",
+              "Druv Pai",
+              "Yi Ma"
             ],
             "extra": {
-              "cited_by": 95,
-              "venue": "Frontiers in Computational Neuroscience",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "3102b6c1d827",
-            "domain": "doi.org",
+            "id": "5c89c9c5e804",
+            "domain": "arxiv.org",
             "n": 4
           },
           {
-            "title": "AI Fairness in Data Management and Analytics: A Review on Challenges, Methodologies and Applications",
-            "url": "https://doi.org/10.3390/app131810258",
+            "title": "AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration",
+            "url": "https://doi.org/10.48550/arxiv.2605.20025",
             "source": "openalex",
-            "snippet": "This article provides a comprehensive overview of the fairness issues in artificial intelligence (AI) systems, delving into its background, definition, and development process. The article explores the fairness problem in AI through practical applications and current advances and",
-            "published": "2023",
+            "snippet": "Automating scientific discovery requires more than generating papers from ideas. Real research is iterative: hypotheses are challenged from multiple perspectives, experiments fail and inform the next attempt, and lessons accumulate across cycles. Existing autonomous research syst",
+            "published": "2026",
             "authors": [
-              "Pu Chen",
-              "Linna Wu",
-              "Lei Wang"
+              "Jiaqi Liu",
+              "Shi Qiu",
+              "Mairui Li",
+              "Bingzhou Li",
+              "Haonian Ji",
+              "Siwei Han"
             ],
             "extra": {
-              "cited_by": 269,
-              "venue": "Applied Sciences",
+              "cited_by": 72,
+              "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "84769b58fd8c",
+            "id": "d233395cd17d",
             "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "Applications of Geospatial AI in Human Geography and Spatial Networks: A Literature Review",
-            "url": "https://doi.org/10.70470/edraak/2025/010",
-            "source": "openalex",
-            "snippet": "GeoAI is the internationally recognized term that describes the powerful nexus of artificial intelligence, spatial science, and big data analytics presents new and innovative avenues for understanding and addressing the challenges and opportunities faced by human societies at a g",
-            "published": "2025",
+            "title": "MoSE: Mixture of Slimmable Experts for Efficient and Adaptive Language Models",
+            "url": "https://arxiv.org/abs/2602.06154v2",
+            "source": "arxiv",
+            "snippet": "Mixture-of-Experts (MoE) models scale large language models efficiently by sparsely activating experts, but once an expert is selected, it is executed fully. Hence, the trade-off between accuracy and computation in an MoE model typically exhibits large discontinuities. We propose",
+            "published": "2026-02-05",
             "authors": [
-              "Huda Jassim Haseeb Saleh",
-              "Judith Ratu Tandi Arrang",
-              "Luis Miguel Oliveira de Barros Cardoso"
+              "Nurbek Tastan",
+              "Stefanos Laskaridis",
+              "Karthik Nandakumar",
+              "Samuel Horvath"
             ],
             "extra": {
-              "cited_by": 27,
-              "venue": "EDRAAK",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "e2f80df8ac8c",
-            "domain": "doi.org",
+            "id": "28d86995fcf6",
+            "domain": "arxiv.org",
             "n": 6
           },
           {
-            "title": "Integrative spatial omics and artificial intelligence: transforming cancer research with omics data and AI",
-            "url": "https://doi.org/10.1016/j.semcancer.2026.01.002",
+            "title": "A mixture of experts (MoE) model to improve AI-based computational pathology prediction performance under variable levels of image blur",
+            "url": "https://doi.org/10.1186/s12880-025-01974-w",
             "source": "openalex",
-            "snippet": "The integration of multi-omics data, including genomics, transcriptomics, proteomics, epigenomics, and metabolomics, coupled with histological spatial data has transformed biomedical research, offering unprecedented insights into cellular functions and disease mechanisms. However",
-            "published": "2026",
+            "snippet": "BACKGROUND: AI-based models for analysis of histopathology whole slide images (WSIs) are now common. However, image quality, particularly unsharp areas of WSIs, impacts model performance. In this study we investigate the impact of blur on deep learning models for WSI analysis. We",
+            "published": "2025",
             "authors": [
-              "Maddison E. McKenzie",
-              "Sergio Erdal Irac",
-              "Zhian Chen",
-              "Afshin Moradi",
-              "Adrianne L. Jenner",
-              "Quan Hoang Nguyen"
+              "Yujie Xiang",
+              "Bojing Liu",
+              "Mattias Rantalainen"
             ],
             "extra": {
-              "cited_by": 32,
-              "venue": "Seminars in Cancer Biology",
+              "cited_by": 14,
+              "venue": "BMC Medical Imaging",
               "license": "CC0 metadata"
             },
-            "id": "b911813f09f2",
+            "id": "cc97d75ca73b",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "AI for life: Trends in artificial intelligence for biotechnology",
-            "url": "https://doi.org/10.1016/j.nbt.2023.02.001",
+            "title": "OOM: Offload-Optimized Full-Parameter MoE Training via Memory-Execution Co-Design",
+            "url": "https://doi.org/10.48550/arxiv.2611.11364",
             "source": "openalex",
-            "snippet": "Due to popular successes (e.g., ChatGPT) Artificial Intelligence (AI) is on everyone's lips today. When advances in biotechnology are combined with advances in AI unprecedented new potential solutions become available. This can help with many global problems and contribute to imp",
-            "published": "2023",
+            "snippet": "Offloading model state to host memory and streaming layer weights let a single multi-GPU node train large mixture-of-experts (MoE) models. GPU memory then becomes a performance budget, shared by resident expert state, retained activations, and execution worksets. The best allocat",
+            "published": "2026",
             "authors": [
-              "Andreas Holzinger",
-              "Katharina Maria Keiblinger",
-              "Petr Holub",
-              "Kurt Zatloukal",
-              "Heimo Müller"
+              "Ruijia Yang",
+              "Shiyuan Lin",
+              "Chengxi Liao",
+              "Zeyi Wen"
             ],
             "extra": {
-              "cited_by": 582,
-              "venue": "New Biotechnology",
+              "cited_by": 1,
+              "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "d9e110f1c6e1",
+            "id": "2d04616612ac",
             "domain": "doi.org",
             "n": 8
           }
         ],
-        "warnings": [],
+        "warnings": [
+          "openalex: HTTP 429"
+        ],
         "timings": {
-          "plan": 1.2792639259999987,
-          "search": 9.894160173999921,
-          "rank": 0.005122136000068167,
+          "plan": 0.8099187730000494,
+          "search": 2.232235312999933,
+          "rank": 0.00251149100006387,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 11.178642945000092,
-          "total": 15.98847588700005
+          "retrieve": 3.0446997679999868,
+          "total": 7.497146286999964
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
+        "sentences": 3,
         "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Starship Caught",
-      "points": 944,
-      "comments": 533,
-      "link": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
-      "discussion": "https://news.ycombinator.com/item?id=51012156",
-      "question": "Starship Caught — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "science",
-      "category_by": "keywords",
-      "signal": "▲ 944 points on Hacker News · 533 comments",
-      "result": {
-        "question": "Starship Caught — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Starship launch success significance",
-          "Starship flight test impact space industry"
-        ],
-        "answer": "Starship Caught refers to SpaceX's successful recovery of both the Super Heavy booster and the Starship upper stage using mechanical arms on the launch tower [2]. This milestone matters because it demonstrates full reusability, drastically reducing launch costs and enabling rapid turnaround between flights.\n\nKey points about Starship recovery and flight history: [5]\n\n- **Booster recovery**: SpaceX first recovered a Super Heavy booster on the fifth flight test in October 2024 via a \"catch\" with mechanical arms on the launch tower [2].\n- **Upper stage recovery**: SpaceX first caught a Starship upper stage on Flight 15 in November 2026 [2].\n- **Flight statistics**: As of December 21, 2026, Starship has launched 16 times, with 11 successful flights and 5 failures [2].\n- **Flight test 1**: The maiden flight on April 20, 2023, was destroyed less than four minutes after liftoff, but was considered a success in terms of data collection [3].\n- **Recent success**: The 11th flight in October 2025 was described as a \"resounding success\" [5].\n\nThe \"catch\" technology represents a major advancement in rocket reusability, allowing both stages to be caught and potentially reflown shortly after launch.",
-        "followups": [
-          "What are the technical challenges of reusing both stages?",
-          "How does this compare to Falcon 9's recovery system?",
-          "What is the next scheduled Starship flight test?"
-        ],
-        "sources": [
-          {
-            "title": "The Impact of Artificial Intelligence on the Future Space Industry: Focusing on the Case of the United States",
-            "url": "https://doi.org/10.2139/ssrn.7780479",
-            "source": "openalex",
-            "snippet": "The Impact of Artificial Intelligence on the Future Space Industry: Focusing on the Case of the United States",
-            "published": "2026",
-            "authors": [
-              "Hyunwoo Jung"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "SSRN Electronic Journal",
-              "license": "CC0 metadata"
-            },
-            "id": "2579de14ba7b",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "SpaceX Starship",
-            "url": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-            "source": "wikipedia",
-            "snippet": "Starship is a two-stage, fully reusable, super heavy-lift launch vehicle being developed and operated by American aerospace company SpaceX. Built and launched from Starbase in Texas, it is intended as the successor to the company's Falcon 9 and Falcon Heavy rockets, and is part o",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-22T20:54:29Z",
-              "wikidata": "Q62833385"
-            },
-            "id": "d83613290717",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "Starship flight test 1",
-            "url": "https://en.wikipedia.org/wiki/Starship_flight_test_1",
-            "source": "wikipedia",
-            "snippet": "Starship flight test 1 was the maiden flight of the integrated SpaceX Starship launch vehicle. SpaceX performed the flight test on April 20, 2023. The prototype vehicle was destroyed less than four minutes after lifting off from the SpaceX Starbase in Boca Chica, Texas. The vehic",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-21T12:10:45Z",
-              "wikidata": "Q109928905"
-            },
-            "id": "83dc6a738cf5",
-            "domain": "en.wikipedia.org",
-            "n": 3
-          },
-          {
-            "title": "So what was that? Was Starship’s launch a failure or a success?",
-            "url": "https://arstechnica.com/science/2023/04/so-what-was-that-was-starships-launch-a-failure-or-a-success/",
-            "source": "hackernews",
-            "snippet": "So what was that? Was Starship’s launch a failure or a success?",
-            "published": "2023-04-22",
-            "authors": [
-              "tragiclos"
-            ],
-            "extra": {
-              "points": 29,
-              "comments": 73,
-              "discussion": "https://news.ycombinator.com/item?id=35662517"
-            },
-            "id": "596df58ce545",
-            "domain": "arstechnica.com",
-            "n": 4
-          },
-          {
-            "title": "SpaceX's 11th Starship flight a resounding success",
-            "url": "https://www.npr.org/2025/10/13/nx-s1-5573520/space-x-eleventh-test-flight-starship",
-            "source": "hackernews",
-            "snippet": "SpaceX's 11th Starship flight a resounding success",
-            "published": "2025-10-15",
-            "authors": [
-              "s3r3nity"
-            ],
-            "extra": {
-              "points": 32,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=45587600"
-            },
-            "id": "c8def946a1e3",
-            "domain": "npr.org",
-            "n": 5
-          },
-          {
-            "title": "Investing in Space: Understanding Starship's second test flight",
-            "url": "https://www.cnbc.com/2023/11/30/investing-in-space-understanding-starships-second-test-flight.html",
-            "source": "hackernews",
-            "snippet": "Investing in Space: Understanding Starship's second test flight",
-            "published": "2023-12-01",
-            "authors": [
-              "ronron4693"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=38482266"
-            },
-            "id": "35b108ebcf53",
-            "domain": "cnbc.com",
-            "n": 6
-          },
-          {
-            "title": "SpaceX fires up newest Starship prototype, eyes test flight soon – Space",
-            "url": "https://www.space.com/spacex-starship-prototype-sn5-static-fire.html",
-            "source": "hackernews",
-            "snippet": "SpaceX fires up newest Starship prototype, eyes test flight soon – Space",
-            "published": "2020-07-30",
-            "authors": [
-              "rbanffy"
-            ],
-            "extra": {
-              "points": 7,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=24003625"
-            },
-            "id": "331f3a8474fb",
-            "domain": "space.com",
-            "n": 7
-          },
-          {
-            "title": "A new launch pad failure mode: Analysis of fine particles from the launch of the first Starship orbital test flight",
-            "url": "https://arxiv.org/abs/2403.10788v1",
-            "source": "arxiv",
-            "snippet": "This study examines the characteristics, composition, and origin of fine particle debris samples collected following the launch of the first Starship orbital test flight, which suggests a new launch pad failure mode previously unknown. Particle shapes, sizes, bulk densities, and ",
-            "published": "2024-03-16",
-            "authors": [
-              "B. Dotson",
-              "P. Metzger",
-              "J. Hafner",
-              "A. Shackelford",
-              "K. Birkenfeld",
-              "D. Britt"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "62693d77e8af",
-            "domain": "arxiv.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.4855636449999565,
-          "search": 11.110581134999961,
-          "rank": 0.0050705429999879925,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 11.601293167999984,
-          "total": 20.29396791900001
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 9,
-        "citation_coverage": 0.7777777777777778,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1320,15 +1089,15 @@
         "focus": "wiki",
         "lang": "en",
         "queries": [
-          "Winter solstice date significance",
-          "Winter solstice traditions facts",
-          "Winter solstice astronomy basics"
+          "Winter solstice meaning and date",
+          "Winter solstice traditions and facts",
+          "Winter solstice astronomy and significance"
         ],
-        "answer": "Winter solstice is an astronomical event that occurs twice yearly when Earth's poles reach their maximum tilt away from the Sun [1]. In the Northern Hemisphere, it falls on December 21 or 22, while in the Southern Hemisphere it occurs on June 20 or 21 [1]. It marks the day with the shortest daylight and longest night of the year, and the Sun appears at its lowest arc in the sky [1].\n\nKey facts about winter solstice:\n- It is traditionally seen as the midpoint of winter in many temperate regions [1]\n- Known by various names including \"extreme of winter,\" \"shortest day,\" and \"longest night\" [1]\n- The opposite event is the summer solstice, which occurs simultaneously in the opposite hemisphere [1]\n- In polar regions, there is continuous darkness or twilight around the winter solstice [1]\n- The term is also commonly used to refer to the day on which the event occurs, not just the specific moment [1]\n\nThe winter solstice has been culturally significant across many societies [2]. In Iran, Yalda Night is celebrated on the winter solstice, featuring gatherings to eat, drink, and read poetry until after midnight [5]. In Chinese culture, Dongzhi marks the winter solstice as the 22nd solar term, representing the return of positive energy as days begin to lengthen [4]. These celebrations often coincide with themes of renewal and the gradual return of sunlight.",
+        "answer": "The winter solstice occurs when Earth's poles reach their maximum tilt away from the Sun, resulting in the shortest day and longest night of the year for that hemisphere [1]. It happens twice annually, around December 21–22 in the Northern Hemisphere and June 20–21 in the Southern Hemisphere [1][2]. The solstice marks the official start of winter in temperate regions and is traditionally seen as \"midwinter\" [1][2]. In many cultures, the winter solstice is celebrated with festivals such as Yalda Night in Iran (December 21/20) [7][8] and Dongzhi in East Asia [7], while Christmas is observed on December 25, a date fixed by the church in the 4th century that coincides with the Roman winter solstice [3][6]. The opposite event is the summer solstice, which occurs around June 20–21 when a pole has its maximum tilt toward the Sun [4][6].",
         "followups": [
           "How do different cultures celebrate the winter solstice?",
-          "What are the historical origins of winter solstice traditions?",
-          "How does the winter solstice affect daylight hours globally?"
+          "What are the historical origins of Christmas dates?",
+          "What is the significance of Yalda Night traditions?"
         ],
         "sources": [
           {
@@ -1341,12 +1110,46 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-21T12:17:05Z",
+              "edited": "2026-12-23T06:54:02Z",
               "wikidata": "Q207932"
             },
             "id": "00d32ccb9c9b",
             "domain": "en.wikipedia.org",
             "n": 1
+          },
+          {
+            "title": "Winter",
+            "url": "https://en.wikipedia.org/wiki/Winter",
+            "source": "wikipedia",
+            "snippet": "Winter is the coldest and darkest season of the year in temperate and polar climates. It occurs after autumn and before spring, when the hemisphere is oriented away from the Sun as a result of the tilt of Earth's axis. Different cultures define different dates as the start of win",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T08:57:27Z",
+              "wikidata": "Q1311"
+            },
+            "id": "e0cfaa7d65fa",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Christmas",
+            "url": "https://en.wikipedia.org/wiki/Christmas",
+            "source": "wikipedia",
+            "snippet": "Christmas is a religious and cultural celebration commemorating the birth of Jesus Christ, observed primarily on December 25 among billions of people around the world. A liturgical feast central to Christianity, Christmas preparation begins on the First Sunday of Advent. Advent i",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-23T15:38:11Z",
+              "wikidata": "Q19809"
+            },
+            "id": "475caad8565e",
+            "domain": "en.wikipedia.org",
+            "n": 3
           },
           {
             "title": "Summer solstice",
@@ -1363,7 +1166,7 @@
             },
             "id": "cf1732207714",
             "domain": "en.wikipedia.org",
-            "n": 2
+            "n": 4
           },
           {
             "title": "Uttarayana",
@@ -1380,7 +1183,24 @@
             },
             "id": "d390d359972a",
             "domain": "en.wikipedia.org",
-            "n": 3
+            "n": 5
+          },
+          {
+            "title": "Solstice",
+            "url": "https://en.wikipedia.org/wiki/Solstice",
+            "source": "wikipedia",
+            "snippet": "A solstice is the time when the Sun reaches its most northerly or southerly sun path relative to the celestial equator on the celestial sphere. Two solstices occur annually, around 20–22 June and 20–22 December. In many countries, the seasons of the year are defined by reference ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-17T17:27:13Z",
+              "wikidata": "Q123524"
+            },
+            "id": "1d831b491d45",
+            "domain": "en.wikipedia.org",
+            "n": 6
           },
           {
             "title": "Dongzhi",
@@ -1392,12 +1212,12 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-22T22:16:23Z",
+              "edited": "2026-12-23T13:32:44Z",
               "wikidata": "Q1679621"
             },
             "id": "5fe1e168de63",
             "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 7
           },
           {
             "title": "Yalda Night",
@@ -1414,78 +1234,213 @@
             },
             "id": "adae1a72038c",
             "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Christmas traditions",
-            "url": "https://en.wikipedia.org/wiki/Christmas_traditions",
-            "source": "wikipedia",
-            "snippet": "Christmas traditions include a variety of customs, religious practices, rituals, and folklore associated with the celebration of Christmas. These traditions are diverse in their origins and nature, with some having an exclusively Christian character with origins from within the r",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-14T10:46:49Z",
-              "wikidata": "Q717040"
-            },
-            "id": "0d805536834f",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "Date of the birth of Jesus",
-            "url": "https://en.wikipedia.org/wiki/Date_of_the_birth_of_Jesus",
-            "source": "wikipedia",
-            "snippet": "The date of the birth of Jesus is not stated in the gospels or in any historical sources and the evidence is insufficient to allow for consistent dating. However, most biblical scholars and ancient historians believe that his birth date is around 6 to 4 BC. Two main approaches ha",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-21T16:26:57Z",
-              "wikidata": "Q3016939"
-            },
-            "id": "1fabacfd69e0",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Axial precession",
-            "url": "https://en.wikipedia.org/wiki/Axial_precession",
-            "source": "wikipedia",
-            "snippet": "In astronomy, axial precession is a gravity-induced, slow, and continuous change in the direction of an astronomical body's rotational axis. In the absence of precession, the astronomical body's orbit would show axial parallelism. In particular, Earth's axial precession is the gr",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-28T06:19:42Z",
-              "wikidata": "Q83094"
-            },
-            "id": "3ae5f0a0cfe3",
-            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4490072170000303,
-          "search": 0.3419349329999477,
-          "rank": 0.00311454000006961,
+          "plan": 0.592012885000031,
+          "search": 0.3173513899999989,
+          "rank": 0.0017750319999549902,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 0.7940940999999384,
-          "total": 5.718459264999979
+          "retrieve": 0.9111712940000416,
+          "total": 5.651046808000046
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 13,
-        "citation_coverage": 0.8461538461538461,
+        "sentences": 5,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+      "points": 419,
+      "comments": 127,
+      "link": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+      "discussion": "https://news.ycombinator.com/item?id=51022703",
+      "question": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 419 points on Hacker News · 127 comments",
+      "result": {
+        "question": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Claude 5.6 JSON output failure",
+          "Anthropic billing AI failures",
+          "Claude 5.6 guaranteed JSON issues"
+        ],
+        "answer": "Claude 5.6 from Anthropic has removed guaranteed JSON output formatting, meaning the model no longer reliably produces valid JSON structures, and users are billed for failed or malformed outputs [1][2]. This matters because JSON is the standard for API data exchange; without guarantees, downstream systems face parsing errors, increased error handling overhead, and unpredictable billing costs when the model fails to output valid JSON [4].\n\nThe core issue is that Claude 5.6 can produce syntactically invalid JSON or wrap outputs in markdown fences, breaking client expectations. Mitigation strategies include using structured output tools like `JSON.rawJSON()` and `JSON.isRawJSON()` from MDN to safely embed raw JSON values [3], or employing constrained decoding and prompt engineering (e.g., AloLab) to enforce format compliance [4]. A practical pattern is to always validate and parse JSON outputs server-side, and never trust the model's raw output without verification.\n\n```python\nimport json\nimport sys\n\ndef safe_parse(raw_output):\n    \"\"\"Try to extract a valid JSON object from model output.\n    Handles markdown fences and returns None on failure.\"\"\"\n    text = raw_output.strip()\n    # Remove common markdown code fences\n    if text.startswith(\"```\"):\n        # Find the end fence\n        idx = text.find(\"```\", 3)\n        if idx != -1:\n            text = text[idx+3:].strip()\n            # Remove language specifier if present\n            text = text.split(\"\\n\", 1)[-1].strip()\n    # Attempt to find the first { and last }\n    start = text.find(\"{\")\n    end = text.rfind(\"}\")\n    if start == -1 or end == -1 or end < start:\n        return None\n    json_str = text[start:end+1]\n    try:\n        return json.loads(json_str)\n    except json.JSONDecodeError:\n        return None\n\n# Example usage\nif __name__ == \"__main__\":\n    # Simulated model output with markdown fence\n    model_response = '```\\n{\"name\": \"Alice\", \"age\": 30}\\n```'\n    result = safe_parse(model_response)\n    print(\"Parsed result:\", result)\n    # Output: Parsed result: {'name': 'Alice', 'age': 30}\n```",
+        "followups": [
+          "How can I enforce strict JSON output formats with Claude 5.6?",
+          "What are the exact billing implications when JSON generation fails?",
+          "Are there alternative models that guarantee valid JSON outputs?"
+        ],
+        "sources": [
+          {
+            "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+            "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+            "source": "hackernews",
+            "snippet": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+            "published": "2026-12-23",
+            "authors": [
+              "cromka"
+            ],
+            "extra": {
+              "points": 431,
+              "comments": 128,
+              "discussion": "https://news.ycombinator.com/item?id=51022703"
+            },
+            "id": "838522de5eff",
+            "domain": "notebookcheck.net",
+            "n": 1
+          },
+          {
+            "title": "Anthropic announced Claude 5.6 kills guaranteed JSON outputs",
+            "url": "https://www.notebookcheck.net/Anthropic-announced-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+            "source": "hackernews",
+            "snippet": "Anthropic announced Claude 5.6 kills guaranteed JSON outputs",
+            "published": "2026-12-23",
+            "authors": [
+              "fumar"
+            ],
+            "extra": {
+              "points": 23,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=51019243"
+            },
+            "id": "57d3e395851a",
+            "domain": "notebookcheck.net",
+            "n": 2
+          },
+          {
+            "title": "JSON.isRawJSON()",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/isRawJSON",
+            "source": "mdn",
+            "snippet": "The JSON.isRawJSON() static method tests whether a value is an object returned by JSON.rawJSON().",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-10-26T04:56:01.000Z"
+            },
+            "id": "468430373ff9",
+            "domain": "developer.mozilla.org",
+            "n": 3
+          },
+          {
+            "title": "When Correct Isn't Usable: Improving Structured Output Reliability in Small Language Models",
+            "url": "https://arxiv.org/abs/2605.02363v1",
+            "source": "arxiv",
+            "snippet": "Deployed language models must produce outputs that are both correct and format-compliant. We study this structured-output reliability gap using two mathematical benchmarks -- GSM8K and MATH -- as a controlled testbed: ground truth is unambiguous and the output contract is strict ",
+            "published": "2026-05-04",
+            "authors": [
+              "Cosimo Galeone",
+              "Minsu Park",
+              "Giuseppe Ettorre",
+              "Daniele Ligorio"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b46b78d40ad4",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Guaranteed-invalid value",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/guaranteed_invalid_value",
+            "source": "mdn",
+            "snippet": "In CSS the guaranteed-invalid value is initial.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2025-10-31T00:41:06.000Z"
+            },
+            "id": "1a0ca725de1c",
+            "domain": "developer.mozilla.org",
+            "n": 5
+          },
+          {
+            "title": "PlotChain: Deterministic Checkpointed Evaluation of Multimodal LLMs on Engineering Plot Reading",
+            "url": "https://arxiv.org/abs/2602.13232v1",
+            "source": "arxiv",
+            "snippet": "We present PlotChain, a deterministic, generator-based benchmark for evaluating multimodal large language models (MLLMs) on engineering plot reading-recovering quantitative values from classic plots (e.g., Bode/FFT, step response, stress-strain, pump curves) rather than OCR-only ",
+            "published": "2026-01-29",
+            "authors": [
+              "Mayank Ravishankara"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "4312539da52e",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "Reducing Multi-Agent AI Token and Compute Overhead: Protected Incremental Inference for Anthropic Claude and Other AI Ecosystems",
+            "url": "https://doi.org/10.5281/zenodo.24627136",
+            "source": "openalex",
+            "snippet": "Problem Space As AI systems increasingly employ multiple reasoning engines, autonomous agents and long-running research workflows, repeated reasoning, unnecessary context transfer and redundant model invocations can increase token consumption, computational expenditure, energy us",
+            "published": "2026",
+            "authors": [
+              "Sangam Das"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "641db37d4ba6",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Show HN: ExJSON 2.0 – Beating Elixir's Stdlib JSON and Jason Without NIFs",
+            "url": "https://github.com/cblage/elixir-json",
+            "source": "hackernews",
+            "snippet": "ExJSON (née JSON - the o.g.) ( https://hex.pm/packages/json ) is now the fastest pure-Elixir JSON library - not a single NIF was used during the creation of this library. It works as a drop-in :json_library / Jason replacement for Phoenix and Ecto too. I initially wrote this libr",
+            "published": "2026-12-22",
+            "authors": [
+              "demio"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=51012096"
+            },
+            "id": "f08d40375dda",
+            "domain": "github.com",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5422163910000108,
+          "search": 2.1801558119999527,
+          "rank": 0.008669475000033344,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 2.7310889790001056,
+          "total": 11.891851234
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.6,
+        "citation_validity": 1.0,
+        "faithfulness": 0.3333333333333333
       }
     },
     {
@@ -1508,11 +1463,11 @@
           "Anna's Archive legal status",
           "Anna's Archive alternatives"
         ],
-        "answer": "Anna's Archive was an open-source search engine for shadow libraries launched by the pseudonymous Anna in 2022, shortly after law enforcement efforts to shut down Z-Library [1]. It aggregated records from Z-Library, Sci-Hub, and Library Genesis, and claimed to be \"the largest truly open library in human history,\" aiming to catalog all books in existence [1]. The site claimed not to be liable for downloads of copyrighted works since it did not directly host files, instead linking to third-party downloads [1]. Facing government blocks and legal action from rightsholders and publishing trade associations for large-scale copyright infringement, Anna's Archive ceased operations on December 16, 2026 [1]. It was created as a successor and aggregation point for shadow libraries, which are online repositories of paywalled or access-controlled digital media [3].",
+        "answer": "Anna's Archive was an open-source search engine for shadow libraries launched by the pseudonymous Anna in 2022, shortly after law enforcement efforts to shut down Z-Library [1]. It aggregated records from Z-Library, Sci-Hub, and Library Genesis (LibGen), among other sources, and called itself \"the largest truly open library in human history\" [1]. The site aimed to \"catalog all the books in existence\" and \"track humanity's progress toward making all these books easily available in digital form\" [1]. Anna's Archive ceased operations on December 16, 2026, after facing government blocks and legal action from rightsholders and publishing trade associations for engaging in large-scale copyright infringement [1]. A shadow library is an online repository of freely available digital media that is normally paywalled, access-controlled, or otherwise not readily accessible [2]. Anna's Archive was one of the most popular shadow libraries for books and academic literature [2].",
         "followups": [
-          "How does Anna's Archive compare to Z-Library in terms of content coverage?",
-          "What legal challenges did Anna's Archive face from publishers?",
-          "Are there alternative shadow libraries currently operating?"
+          "What are the legal implications of shadow libraries?",
+          "How does Anna's Archive compare to Z-Library?",
+          "What alternatives exist for accessing academic papers?"
         ],
         "sources": [
           {
@@ -1525,12 +1480,29 @@
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-21T23:46:46Z",
+              "edited": "2026-12-23T07:13:03Z",
               "wikidata": "Q115288326"
             },
             "id": "5b4cf16199ec",
             "domain": "en.wikipedia.org",
             "n": 1
+          },
+          {
+            "title": "Shadow library",
+            "url": "https://en.wikipedia.org/wiki/Shadow_library",
+            "source": "wikipedia",
+            "snippet": "A shadow library (also referred to as pirate library or black open access) is a online repository of freely available digital media that is normally paywalled, access-controlled, or otherwise not readily accessible. Shadow libraries usually contain textual works such as academic ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-23T07:13:13Z",
+              "wikidata": "Q21040941"
+            },
+            "id": "38dda6458201",
+            "domain": "en.wikipedia.org",
+            "n": 2
           },
           {
             "title": "Internet Archive",
@@ -1547,24 +1519,41 @@
             },
             "id": "102c0b669ebc",
             "domain": "en.wikipedia.org",
-            "n": 2
+            "n": 3
           },
           {
-            "title": "Shadow library",
-            "url": "https://en.wikipedia.org/wiki/Shadow_library",
+            "title": "Vatican Apostolic Archive",
+            "url": "https://en.wikipedia.org/wiki/Vatican_Apostolic_Archive",
             "source": "wikipedia",
-            "snippet": "A shadow library (also referred to as pirate library or black open access) is a online repository of freely available digital media that is normally paywalled, access-controlled, or otherwise not readily accessible. Shadow libraries usually contain textual works such as academic ",
+            "snippet": "The Vatican Apostolic Archive (Latin: Archivum Apostolicum Vaticanum; Italian: Archivio Apostolico Vaticano), formerly known as the Vatican Secret Archive (Latin: Archivum Secretum Vaticanum; Italian: Archivio Segreto Vaticano), is the central repository in the Vatican City of al",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-20T17:49:18Z",
-              "wikidata": "Q21040941"
+              "edited": "2026-12-13T09:56:31Z",
+              "wikidata": "Q536580"
             },
-            "id": "38dda6458201",
+            "id": "3c8a3b0498bc",
             "domain": "en.wikipedia.org",
-            "n": 3
+            "n": 4
+          },
+          {
+            "title": "Anna's Taqueria",
+            "url": "https://en.wikipedia.org/wiki/Anna%27s_Taqueria",
+            "source": "wikipedia",
+            "snippet": "Anna's Taqueria is a chain of quick-service Mexican-fusion restaurants in the Boston area owned by private equity firm Streetlight Ventures.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T12:56:07Z",
+              "wikidata": "Q4766769"
+            },
+            "id": "093176f48ba0",
+            "domain": "en.wikipedia.org",
+            "n": 5
           },
           {
             "title": "Archive.today",
@@ -1581,41 +1570,24 @@
             },
             "id": "0aa6d6cad6a4",
             "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "Antonio López de Santa Anna",
-            "url": "https://en.wikipedia.org/wiki/Antonio_L%C3%B3pez_de_Santa_Anna",
-            "source": "wikipedia",
-            "snippet": "Antonio de Padua María Severino López de Santa Anna y Pérez de Lebrón (21 February 1794 – 21 June 1876), often known as Santa Anna, was a Mexican general, politician, and caudillo who served as the eighth president of Mexico on multiple occasions between 1833 and 1855. A controve",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-22T08:00:21Z",
-              "wikidata": "Q189145"
-            },
-            "id": "f7b3c803d21a",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Z-Library",
-            "url": "https://en.wikipedia.org/wiki/Z-Library",
-            "source": "wikipedia",
-            "snippet": "Z-Library (abbreviated as z-lib, formerly BookFinder) is a shadow library project for file-sharing access to scholarly journal articles, academic texts and general-interest books. It began as a mirror of Library Genesis but has expanded dramatically. According to the website's ow",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-21T21:42:01Z",
-              "wikidata": "Q104863992"
-            },
-            "id": "9b7f73df3da9",
-            "domain": "en.wikipedia.org",
             "n": 6
+          },
+          {
+            "title": "The Corpse of Anna Fritz",
+            "url": "https://en.wikipedia.org/wiki/The_Corpse_of_Anna_Fritz",
+            "source": "wikipedia",
+            "snippet": "The Corpse of Anna Fritz (Spanish: El cadáver de Anna Fritz) is a 2015 Spanish thriller film co-written and directed by Hèctor Hernández Vicens. It premiered at the South by Southwest film festival in Austin, Texas on 15 March 2015. The cast of the movie includes Alba Ribas, Bern",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-08-31T18:52:05Z",
+              "wikidata": "Q19354987"
+            },
+            "id": "6881af7ed9ac",
+            "domain": "en.wikipedia.org",
+            "n": 7
           },
           {
             "title": "Anna's Swedish Thins",
@@ -1632,41 +1604,24 @@
             },
             "id": "b7c930105244",
             "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Political status of Western Sahara",
-            "url": "https://en.wikipedia.org/wiki/Political_status_of_Western_Sahara",
-            "source": "wikipedia",
-            "snippet": "Western Sahara, formerly the colony of Spanish Sahara, is a disputed territory claimed by both the Kingdom of Morocco and the Polisario Front (Popular Front for the Liberation of Saguia el-Hamra and Río de Oro), which is an independence movement based in Tindouf. The annexation o",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-12T10:46:23Z",
-              "wikidata": "Q17008016"
-            },
-            "id": "d947cb7eee2b",
-            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5449219829999947,
-          "search": 0.5034339970000019,
-          "rank": 0.0016111300000147821,
+          "plan": 0.36432390300001316,
+          "search": 0.36190128700002333,
+          "rank": 0.0011861119999139191,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.050000581000063,
-          "total": 9.002474064000012
+          "retrieve": 0.7274347970000008,
+          "total": 4.849028260000068
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 6,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
