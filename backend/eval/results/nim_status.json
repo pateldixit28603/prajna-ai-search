@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22 18:04 UTC",
+  "date": "2026-12-23 00:59 UTC",
   "key_present": true,
   "results": [
     {
@@ -110,7 +110,7 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 1.9s, keys=['artifacts'], finish=CONTENT_FILTERED, 6 KB"
+      "detail": "HTTP 200 in 1.0s, keys=['artifacts'], finish=CONTENT_FILTERED, 6 KB"
     },
     {
       "check": "image:rank",
@@ -175,7 +175,7 @@
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=4 dropped=0 rerank=no"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=4 facts=4 dropped=0 rerank=no"
     },
     {
       "check": "places:map",
@@ -185,12 +185,12 @@
     {
       "check": "glossary:terms",
       "ok": false,
-      "detail": "RuntimeError: terms=['Neural network', 'Transformer (deep learning)', 'Attention (machine learning)', 'GPU cluster', 'CUDA'] from ['neural network', 'Transformer architecture', 'self-attention', 'GPU clusters', 'CUDA'] (undefined: [])"
+      "detail": "RuntimeError: terms=['Transformer (deep learning)', 'Attention (machine learning)', 'GPU cluster', 'CUDA'] from ['Transformer architecture', 'self-attention', 'GPU clusters', 'CUDA'] (undefined: []) warnings=['rerank (ModelUnavailable"
     },
     {
       "check": "connections:graph",
       "ok": false,
-      "detail": "RuntimeError: expected Nvidia-Jensen Huang link, got nodes=['Nvidia', 'Jensen Huang', 'Chris Malachowsky', 'Curtis Priem', 'Santa Clara, California'] links=['Nvidia board member Jensen Huang', 'Nvidia chief executive officer Jensen Hu"
+      "detail": "RuntimeError: expected Nvidia-Jensen Huang link, got nodes=['Nvidia', 'Jensen Huang', 'Chris Malachowsky', 'Curtis Priem', 'Santa Clara, California'] links=['Nvidia chief executive officer Jensen Huang', 'Nvidia founder Jensen Huang',"
     },
     {
       "check": "trends:chart",
@@ -215,7 +215,7 @@
     {
       "check": "secondopinion:compare",
       "ok": false,
-      "detail": "RuntimeError: mode=partial model=nvidia/nemotron-3-ultra-550b-a55b in 2.9s agree=2 differs=0 only_first=1 only_second=2 scores=[('agree', 0.889, None), ('agree', 1.0, None), ('only_first', 0.3, None)] warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 9 min)): matched by shared words only']"
+      "detail": "RuntimeError: mode=partial model=nvidia/nemotron-3-ultra-550b-a55b in 1.3s agree=2 differs=0 only_first=1 only_second=4 scores=[('agree', 0.889, None), ('agree', 1.0, None), ('only_first', 0.277, None)] warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 9 min)): matched by shared words only']"
     },
     {
       "check": "sourcemix:voices",
@@ -225,27 +225,27 @@
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 12.99s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 10.75s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 9.12s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 3.76s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 2 citations, sources=['stackoverflow']"
+      "detail": "1 code block(s), 0 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=9/10"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=9/9"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "For has the stronger evidence for=7.0(3 backed) against=3.0(1 backed) 73.0s"
+      "detail": "Too close to call for=5.0(2 backed) against=4.0(1 backed) 60.2s"
     },
     {
       "check": "tts:magpie",
@@ -255,7 +255,7 @@
     {
       "check": "chat:smalltalk",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! How about you? Is there anything I can hel"
+      "detail": "nemotron-3.5-lightning-30b-a3b: I'm doing great, thanks for asking! And you? What's on your mind today?"
     }
   ],
   "catalog": [
