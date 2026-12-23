@@ -219,6 +219,8 @@ def summarize(pts: list[dict], new: list[dict], age: float, edited: int) -> dict
     holds = round(100 * still / len(pts)) if pts else 0
     if not new:
         verdict = "No fresh answer"
+    elif changed and age < 86400:      # minutes or hours apart: two write-ups, not news
+        verdict = f"{changed} figure{'s differ' if changed != 1 else ' differs'} between the two answers"
     elif changed:
         verdict = f"Updated: {changed} point{'s' if changed != 1 else ''} changed"
     elif holds >= 60:

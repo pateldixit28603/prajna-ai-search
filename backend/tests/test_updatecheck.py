@@ -105,6 +105,8 @@ def test_update_check_young_answer_note_and_no_nvidia(tmp_path):
     assert out["mode"] == "code" and out["model"] is None and out["answer"]
     assert any("quoted from today's sources" in w for w in out["warnings"])
     assert "only 2 minutes old" in out["summary"]["note"]
+    sm = U.summarize([{"status": "changed"}, {"status": "still"}], [{"status": "changed"}], 300, 0)
+    assert sm["verdict"] == "1 figure differs between the two answers"      # not "Updated" for a 5-minute-old answer
 
 
 def test_update_check_rerank_down_is_partial(tmp_path):
