@@ -13,7 +13,7 @@ const TEXT_EXAMPLES = [
   {
     label: "A chatbot answer about Nvidia",
     text: "Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem. The company is headquartered in Austin, Texas. "
-      + "In 2006 it released CUDA, a platform that lets developers use GPUs for general-purpose computing. Its GeForce 256, launched in 1999, was marketed as the world's first GPU.",
+      + "Jensen Huang has been its chief executive since it was founded. Its GeForce 256, launched in 1999, was marketed as the world's first GPU.",
   },
   {
     label: "A travel blog paragraph",
