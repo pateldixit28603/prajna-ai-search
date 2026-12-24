@@ -27,6 +27,7 @@ from .imagegen import ASPECTS, STYLES, ImageError, ImageGenerator, apply_style
 from .evidence import build_evidence, passages_by_source
 from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
+from .textcheck import MAX_TEXT, check_text
 from .facts import FactsService
 from .places import PlacesService
 from .glossary import GlossaryService
@@ -150,6 +151,12 @@ class FactCheckRequest(BaseModel):
     claim: str = Field(..., min_length=3, max_length=500)
     focus: str = "all"
     lang: str | None = None          # language of the reasons/summary; None = detected from the claim
+
+
+class TextCheckRequest(BaseModel):
+    text: str = Field(..., min_length=20, max_length=MAX_TEXT + 1000)
+    focus: str = "all"
+    lang: str | None = None
 
 
 class CompareRequest(BaseModel):
@@ -276,7 +283,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -401,6 +408,21 @@ async def factcheck(req: FactCheckRequest, request: Request):
     except Exception as e:
         log.exception("fact-check failed")
         raise HTTPException(502, f"Fact-check failed: {type(e).__name__}. Try again in a moment.")
+
+
+@app.post("/api/textcheck")
+async def textcheck_route(req: TextCheckRequest, request: Request):
+    """Every checkable claim in a pasted text, each fact-checked against open sources."""
+    if req.focus not in FOCUS_MODES:
+        raise HTTPException(400, f"Unknown focus mode. Use one of {list(FOCUS_MODES)}")
+    client_ip = request.client.host if request.client else "anon"
+    if not (limiter.allow(client_ip) and limiter.allow(client_ip) and limiter.allow(client_ip)):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        return await check_text(request.app.state.engine, req.text, req.focus, L.normalize(req.lang))
+    except Exception as e:
+        log.exception("text check failed")
+        raise HTTPException(502, f"Text check failed: {type(e).__name__}. Try again in a moment.")
 
 
 @app.post("/api/compare")

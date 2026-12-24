@@ -217,6 +217,30 @@ export async function factCheck(body: { claim: string; focus: string }): Promise
   return r.json();
 }
 
+export type TextClaim = {
+  i: number; quote: string; claim: string; start: number; end: number;
+  result: FactCheckResult | null; error?: string;
+};
+export type TextCheckResult = {
+  text: string; claims: TextClaim[]; dropped: number; mode: "nvidia" | "code"; warnings: string[]; focus: string;
+  summary: {
+    counts: Record<"supported" | "contradicted" | "disputed" | "not_enough_evidence" | "unverified" | "error", number>;
+    total: number; judged: number; score: number | null; headline: string;
+    verdict: "holds_up" | "issues" | "mixed" | "unclear";
+  };
+  models: { extract: string | null; judge: string | null };
+  timings: Record<string, number>;
+};
+
+/** Check a whole text: Nemotron lists its checkable claims, then each one is fact-checked. */
+export async function textCheck(body: { text: string; focus: string }): Promise<TextCheckResult> {
+  const r = await fetch(`${BASE}/api/textcheck`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type CompareCell = { text: string; cites: number[]; status: "cited" | "uncited" | "missing" };
 export type CompareRow = { aspect: string; a: CompareCell; b: CompareCell };
 export type CompareEvidence = Omit<FactEvidence, "stance" | "reason"> & { side: "a" | "b" };

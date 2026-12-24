@@ -100,6 +100,16 @@ def nim_transport():
                 out = src.replace("Nvidia was founded in 1993", "Nvidia fue fundada en 1993")
                 out = out.replace("[1]", "[9]")
                 return httpx.Response(200, json={"choices": [{"message": {"content": out}}]})
+            if "CHECKABLE FACTUAL CLAIMS" in sys_prompt:
+                user = body["messages"][1]["content"]
+                rows = []
+                if "1993" in user:
+                    rows.append({"quote": "Nvidia was founded in  1993", "claim": "Nvidia was founded in 1993 [1]."})
+                if "2001" in user:
+                    rows.append({"quote": "It was founded in 2001", "claim": "Nvidia was founded in 2001."})
+                rows += [{"quote": "Nvidia was founded on the Moon by robots", "claim": "Nvidia was founded on the Moon."},
+                         {"quote": "Nvidia was founded in 1993", "claim": "Nvidia was founded in 1993."}, "junk", {"claim": "short"}]
+                return httpx.Response(200, json={"choices": [{"message": {"content": "Claims: " + json.dumps({"claims": rows})}}]})
             if "fact-checker" in sys_prompt:
                 user = body["messages"][1]["content"]
                 claim = user.split("\n", 1)[0]
