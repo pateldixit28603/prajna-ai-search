@@ -149,11 +149,14 @@ def test_split_input():
 
 
 def test_decide_headlines():
-    m = lambda page, kind, sim=1.0: {"page": page, "kind": kind, "similarity": sim, "section": "Disputed", "wording": "exact"}
-    d = decide([m("Albert Einstein", "misattributed"), m("Rita Mae Brown", "sourced", 0.95)], "Albert Einstein", "Albert Einstein")
+    m = lambda page, kind, sim=1.0, section="Disputed": {"page": page, "kind": kind, "similarity": sim, "section": section,
+                                                          "wording": "exact", "notes": []}
+    # a video game from 2012 quotes the line too: the earliest dated source is named, not the closest wording
+    d = decide([m("Albert Einstein", "misattributed"), m("Far Cry 3", "sourced", 1.0, "Vaas (2012)"),
+                m("Rita Mae Brown", "sourced", 0.95, "Sudden Death (1983)")], "Albert Einstein", "Albert Einstein")
     assert d["verdict"] == "misattributed"
     assert d["headline"] == ("Wikiquote lists this quote as misattributed to Albert Einstein. "
-                             "It is recorded on the page \u201cRita Mae Brown\u201d.")
+                             "The earliest source Wikiquote records for it is on the page \u201cRita Mae Brown\u201d (1983).")
     assert decide([m("Rita Mae Brown", "sourced")], "Mark Twain", None)["verdict"] == "elsewhere"
     assert decide([], "Mark Twain", "Mark Twain")["verdict"] == "not_found"
     assert decide([m("Albert Einstein", "sourced")], None, None)["speaker"] == "Albert Einstein"
@@ -174,7 +177,7 @@ def test_misattribution_found_with_real_origin():
     out, _ = run("Insanity is doing the same thing over and over again and expecting different results — Einstein")
     assert out["author"] == "Einstein" and out["author_page"]["title"] == "Albert Einstein"
     assert out["verdict"] == "misattributed" and out["label"] == "Misattributed"
-    assert "recorded on the page \u201cRita Mae Brown\u201d" in out["headline"]
+    assert "on the page \u201cRita Mae Brown\u201d (1983)" in out["headline"]
     pages = [m["page"] for m in out["matches"]]
     assert pages[0] == "Albert Einstein" and "Rita Mae Brown" in pages
 

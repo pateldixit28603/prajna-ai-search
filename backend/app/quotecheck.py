@@ -249,7 +249,23 @@ def same_page(a: str | None, b: str | None) -> bool:
 
 
 # ------------------------------------------------------------------------------------------ verdict
-def decide(matches: list[dict], author: str | None, author_page: str | None) -> dict:
+_YEAR = re.compile(r"\b(1[0-9]{3}|20[0-2][0-9])\b")
+
+
+def year_of(m: dict) -> int | None:
+    """Earliest year named in an entry's source lines or section heading (e.g. "Sudden Death (1983)")."""
+    years = [int(y) for y in _YEAR.findall(" ".join([m.get("section") or ""] + list(m.get("notes") or [])))]
+    return min(years) if years else None
+
+
+def origin_order(ms: list[dict], hints: list[str] | None = None) -> list[dict]:
+    """Entries on other pages, the most likely real origin first: earliest dated source, then the
+    pages Nemotron suggested, then the closest wording."""
+    hinted = {h.casefold() for h in (hints or [])}
+    return sorted(ms, key=lambda m: (year_of(m) or 9999, m["page"].casefold() not in hinted, -m["similarity"]))
+
+
+def decide(matches: list[dict], author: str | None, author_page: str | None, hints: list[str] | None = None) -> dict:
     """The verdict, in code, from where the best matching entries sit."""
     on_author = [m for m in matches if author_page and same_page(m["page"], author_page)]
     others = [m for m in matches if not (author_page and same_page(m["page"], author_page))]
@@ -268,7 +284,7 @@ def decide(matches: list[dict], author: str | None, author_page: str | None) -> 
         verdict = best["kind"] if best else "not_found"
     speaker = author or (best["page"] if best else None)
     page = (best or {}).get("page")
-    sourced_elsewhere = [m for m in others if m["kind"] == "sourced"]
+    sourced_elsewhere = origin_order([m for m in others if m["kind"] == "sourced"], hints)
     wording = (best or {}).get("wording")
     differs = " The wording Wikiquote records is a little different." if wording in ("close", "reworded") else ""
     if verdict == "sourced":
@@ -279,7 +295,10 @@ def decide(matches: list[dict], author: str | None, author_page: str | None) -> 
         label = "Misattributed"
         headline = f"Wikiquote lists this quote as misattributed to {speaker}."
         if sourced_elsewhere:
-            headline += f" It is recorded on the page \u201c{sourced_elsewhere[0]['page']}\u201d."
+            first = sourced_elsewhere[0]
+            yr = year_of(first)
+            headline += (f" The earliest source Wikiquote records for it is on the page \u201c{first['page']}\u201d ({yr})."
+                         if yr else f" It is recorded on the page \u201c{first['page']}\u201d.")
     elif verdict == "disputed":
         label = "Unverified attribution"
         headline = (f"Wikiquote lists this under \u201c{best['section']}\u201d on {page}'s page: "
@@ -465,7 +484,11 @@ class QuoteService:
                 break
         timings["judge"] = time.perf_counter() - t0
 
-        d = decide(matches, author, author_page)
+        d = decide(matches, author, author_page, hints)
+        if d["best"] is not None:
+            rest = [m for m in matches if m is not d["best"]]
+            matches = [d["best"]] + origin_order([m for m in rest if m["kind"] == "sourced"], hints) \
+                + [m for m in rest if m["kind"] != "sourced"]
         out_matches = []
         for m in matches[:4]:
             out_matches.append({
