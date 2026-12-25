@@ -32,7 +32,7 @@ export const SURPRISES = [
 
 export type ToolView = "factcheck" | "compare" | "perspectives" | "debate" | "timeline" | "build" | "code" | "studio" | "scorecard";
 export const TOOLS: { view: ToolView; title: string; text: string; models: string; icon: LucideIcon }[] = [
-  { view: "factcheck", title: "Fact-check", text: "Paste a claim or a whole text, get a verdict for every fact, with evidence for and against.", models: "Rerank 8B · Lightning", icon: ShieldCheck },
+  { view: "factcheck", title: "Fact-check", text: "Paste a claim, a whole text or a quote, get a verdict for every fact, with evidence for and against.", models: "Rerank 8B · Lightning", icon: ShieldCheck },
   { view: "compare", title: "Compare", text: "“CUDA vs OpenCL” as a side-by-side table, every cell cited.", models: "Rerank 8B · Lightning", icon: Columns2 },
   { view: "perspectives", title: "Perspectives", text: "One topic in six language Wikipedias, and where they differ.", models: "Lightning", icon: Globe2 },
   { view: "debate", title: "Debate", text: "Two AI agents argue; the evidence decides who wins.", models: "Bolt · Lightning", icon: MessagesSquare },

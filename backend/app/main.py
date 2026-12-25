@@ -28,6 +28,7 @@ from .evidence import build_evidence, passages_by_source
 from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
 from .textcheck import MAX_TEXT, check_text
+from .quotecheck import MAX_AUTHOR as QUOTE_MAX_AUTHOR, MAX_QUOTE, QuoteService
 from .facts import FactsService
 from .places import PlacesService
 from .glossary import GlossaryService
@@ -101,6 +102,8 @@ async def lifespan(app: FastAPI):
                                              api_key=settings.openalex_api_key)
     if not getattr(app.state, "facts", None):
         app.state.facts = FactsService(http, settings.user_agent, settings.http_timeout)
+    if not getattr(app.state, "quotes", None):
+        app.state.quotes = QuoteService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "places", None):
         app.state.places = PlacesService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "glossary", None):
@@ -157,6 +160,11 @@ class TextCheckRequest(BaseModel):
     text: str = Field(..., min_length=20, max_length=MAX_TEXT + 1000)
     focus: str = "all"
     lang: str | None = None
+
+
+class QuoteCheckRequest(BaseModel):
+    quote: str = Field(..., min_length=8, max_length=MAX_QUOTE + 100)
+    author: str | None = Field(None, max_length=QUOTE_MAX_AUTHOR + 20)
 
 
 class CompareRequest(BaseModel):
@@ -283,7 +291,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -423,6 +431,21 @@ async def textcheck_route(req: TextCheckRequest, request: Request):
     except Exception as e:
         log.exception("text check failed")
         raise HTTPException(502, f"Text check failed: {type(e).__name__}. Try again in a moment.")
+
+
+@app.post("/api/quotecheck")
+async def quotecheck_route(req: QuoteCheckRequest, request: Request):
+    """Did they really say it? A quote (and who supposedly said it) checked against Wikiquote's record."""
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        return await request.app.state.quotes.check(request.app.state.engine, req.quote, req.author)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except Exception as e:
+        log.exception("quote check failed")
+        raise HTTPException(502, f"Quote check failed: {str(e)[:120] or type(e).__name__}. Try again in a moment.")
 
 
 @app.post("/api/compare")

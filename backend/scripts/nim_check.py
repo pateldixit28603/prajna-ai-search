@@ -219,6 +219,22 @@ async def main() -> None:
             return (f"{out['entity']['id']} {out['picked_by']['mode']} facts={len(out['facts'])} "
                     f"ref={out['referenced']} check={out['check']}")
         results.append(await probe("facts:wikidata", fact_card()))
+        # Quote check: a famous misattribution must be found on Wikiquote's Misattributed section
+        from types import SimpleNamespace as _NS
+        from app.quotecheck import QuoteService
+        qs = QuoteService(http, settings.user_agent)
+        async def quote_check():
+            out = await qs.check(_NS(nv=nv, s=settings),
+                                 "Insanity is doing the same thing over and over again and expecting different results.",
+                                 "Albert Einstein")
+            best = out["matches"][0] if out["matches"] else {}
+            line = (f"verdict={out['verdict']} pages={[p['title'] for p in out['pages_checked']]} "
+                    f"entries={out['entries_compared']} best={best.get('page')}/{best.get('section')} "
+                    f"hints={out['hints']} models={out['models']} {out['timings'].get('total')}s")
+            if out["verdict"] != "misattributed":
+                raise RuntimeError(line)
+            return line
+        results.append(await probe("quote:wikiquote", quote_check()))
     # Fact-check mode: the answer model must label passage stances as parseable JSON
     from types import SimpleNamespace
     from app.factcheck import judge

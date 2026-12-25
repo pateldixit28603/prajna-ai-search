@@ -241,6 +241,30 @@ export async function textCheck(body: { text: string; focus: string }): Promise<
   return r.json();
 }
 
+export type QuoteSeg = { t: string; same: boolean };
+export type QuoteMatch = {
+  page: string; url: string; section: string; kind: "sourced" | "disputed" | "misattributed" | "about"; kind_label: string;
+  text: string; notes: string[]; similarity: number; wording: "exact" | "close" | "reworded"; rerank: number | null;
+  note: string | null; on_author_page: boolean; diff: QuoteSeg[]; quote_diff: QuoteSeg[]; best: boolean;
+};
+export type QuoteCheckResult = {
+  quote: string; author: string | null; author_page: { title: string; url: string } | null;
+  verdict: "sourced" | "disputed" | "misattributed" | "about" | "elsewhere" | "not_found";
+  label: string; headline: string; speaker: string | null; matches: QuoteMatch[];
+  pages_checked: { title: string; url: string }[]; entries_compared: number; mode: "nvidia" | "code";
+  models: { hints: string | null; rerank: string | null; judge: string | null }; hints: string[];
+  warnings: string[]; timings: Record<string, number>;
+};
+
+/** Did they really say it? A quote checked against Wikiquote's sourced record. */
+export async function quoteCheck(body: { quote: string; author?: string }): Promise<QuoteCheckResult> {
+  const r = await fetch(`${BASE}/api/quotecheck`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type CompareCell = { text: string; cites: number[]; status: "cited" | "uncited" | "missing" };
 export type CompareRow = { aspect: string; a: CompareCell; b: CompareCell };
 export type CompareEvidence = Omit<FactEvidence, "stance" | "reason"> & { side: "a" | "b" };

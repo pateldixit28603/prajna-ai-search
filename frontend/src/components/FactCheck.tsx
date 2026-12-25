@@ -2,11 +2,12 @@ import {
   AlertTriangle, CheckCircle2, ChevronDown, CircleHelp, ExternalLink, FileSearch, Loader2, Scale, ShieldCheck, XCircle, Zap,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { factCheck, textCheck, type FactCheckResult, type FactEvidence, type TextCheckResult, type TextClaim } from "../lib/api";
+import { factCheck, quoteCheck, textCheck, type FactCheckResult, type FactEvidence, type TextCheckResult, type TextClaim } from "../lib/api";
+import { QUOTE_EXAMPLES, QuoteIcon, QuoteResultView, type QuoteItem } from "./QuoteCheck";
 
 export type CheckItem = {
   id: string; claim: string; status: "pending" | "done" | "error"; result?: FactCheckResult; error?: string;
-  kind?: "claim" | "text"; text?: string; textResult?: TextCheckResult;
+  kind?: "claim" | "text" | "quote"; text?: string; textResult?: TextCheckResult; quote?: QuoteItem;
 };
 
 const TEXT_EXAMPLES = [
@@ -382,22 +383,24 @@ function TextResultView({ item }: { item: CheckItem }) {
 export default function FactCheck({ nvidia, items, setItems }: {
   nvidia: boolean | null; items: CheckItem[]; setItems: (fn: (xs: CheckItem[]) => CheckItem[]) => void;
 }) {
-  const [mode, setMode] = useState<"claim" | "text">("claim");
+  const [mode, setMode] = useState<"claim" | "text" | "quote">("claim");
   const [claim, setClaim] = useState("");
+  const [quote, setQuote] = useState("");
+  const [author, setAuthor] = useState("");
   const [text, setText] = useState("");
   const [focus, setFocus] = useState("all");
   const busy = items.some((x) => x.status === "pending");
   const ref = useRef<HTMLTextAreaElement>(null);
-  const value = mode === "claim" ? claim : text;
-  const minLen = mode === "claim" ? 3 : 20;
+  const value = mode === "claim" ? claim : mode === "text" ? text : quote;
+  const minLen = mode === "text" ? 20 : mode === "quote" ? 8 : 3;
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     el.style.height = "auto";
-    const [lo, hi] = mode === "claim" ? [76, 200] : [150, 360];
+    const [lo, hi] = mode === "text" ? [150, 360] : [76, 200];
     el.style.height = Math.min(Math.max(el.scrollHeight, lo), hi) + "px";
-  }, [claim, text, mode]);
+  }, [claim, text, quote, mode]);
 
   const run = async (input = claim) => {
     const v = input.trim();
@@ -427,28 +430,47 @@ export default function FactCheck({ nvidia, items, setItems }: {
     }
   };
 
-  const submit = () => (mode === "claim" ? run() : runText());
+  const runQuote = async (q = quote, a = author) => {
+    const v = q.trim();
+    if (v.length < 8 || busy) return;
+    const id = `${Date.now()}`;
+    const qi: QuoteItem = { quote: v, author: a.trim() || undefined };
+    setItems((xs) => [{ id, claim: v.slice(0, 80), status: "pending", kind: "quote", quote: qi }, ...xs]);
+    setQuote(""); setAuthor("");
+    const patch = (p: Partial<CheckItem>) => setItems((xs) => xs.map((x) => (x.id === id ? { ...x, ...p } : x)));
+    try {
+      patch({ status: "done", quote: { ...qi, result: await quoteCheck({ quote: v, author: qi.author }) } });
+    } catch (err) {
+      patch({ status: "error", error: (err as Error).message || "Quote check failed." });
+    }
+  };
+
+  const submit = () => (mode === "claim" ? run() : mode === "text" ? runText() : runQuote());
 
   return (
     <div className="scroll-thin flex-1 overflow-y-auto">
       <div className="mx-auto max-w-4xl px-4 pt-10 pb-24 md:px-8 md:pt-14">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-nv/40 bg-nv-soft px-3 py-1 text-xs font-medium text-nv">
-            <ShieldCheck size={12} /> Fact-check · NVIDIA Rerank + Nemotron
+            <ShieldCheck size={12} /> {mode === "quote" ? "Quote check · Wikiquote + NVIDIA Nemotron" : "Fact-check · NVIDIA Rerank + Nemotron"}
           </span>
           <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-            {mode === "claim" ? <>Heard it somewhere? <span className="text-nv">Check it.</span></> : <>Got a whole answer? <span className="text-nv">Check every fact.</span></>}
+            {mode === "claim" ? <>Heard it somewhere? <span className="text-nv">Check it.</span></>
+              : mode === "text" ? <>Got a whole answer? <span className="text-nv">Check every fact.</span></>
+              : <>Did they really <span className="text-nv">say that?</span></>}
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted md:text-base">
             {mode === "claim"
               ? "Paste a claim. Prajna finds the most relevant passages in open sources, labels each one as for or against, and shows you the verdict with the evidence on both sides."
+              : mode === "quote"
+              ? "Paste a quote and who it's credited to. Prajna looks it up on Wikiquote and shows what the record says: a sourced quote, a disputed one, a known misattribution, or no record at all, with the original wording and its source."
               : "Paste a paragraph, an article or an answer from any chatbot. Prajna picks out every checkable fact, checks each one against open sources and marks your text: what holds up, what doesn't."}
           </p>
         </div>
 
         <div className="mx-auto mt-7 flex max-w-3xl justify-center">
           <div className="inline-flex rounded-xl border border-line bg-panel p-1" role="tablist" aria-label="What to check">
-            {([["claim", "One claim", ShieldCheck], ["text", "Whole text", FileSearch]] as const).map(([m, label, Icon]) => (
+            {([["claim", "One claim", ShieldCheck], ["text", "Whole text", FileSearch], ["quote", "Quote", QuoteIcon]] as const).map(([m, label, Icon]) => (
               <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
                 className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm transition ${
                   mode === m ? "bg-nv text-ink font-semibold" : "text-muted hover:text-text"
@@ -460,18 +482,31 @@ export default function FactCheck({ nvidia, items, setItems }: {
         </div>
 
         <div className="mx-auto mt-4 max-w-3xl rounded-2xl border border-line bg-panel p-2 glow focus-within:border-nv/70">
-          <textarea ref={ref} value={value} maxLength={mode === "claim" ? 500 : MAX_TEXT}
-            onChange={(e) => (mode === "claim" ? setClaim(e.target.value) : setText(e.target.value))}
+          <textarea ref={ref} value={value} maxLength={mode === "claim" ? 500 : mode === "quote" ? 600 : MAX_TEXT}
+            onChange={(e) => (mode === "claim" ? setClaim(e.target.value) : mode === "text" ? setText(e.target.value) : setQuote(e.target.value))}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && (mode === "claim" ? !e.shiftKey : e.metaKey || e.ctrlKey)) { e.preventDefault(); submit(); }
+              if (e.key === "Enter" && (mode === "text" ? e.metaKey || e.ctrlKey : !e.shiftKey)) { e.preventDefault(); submit(); }
             }}
             placeholder={mode === "claim"
               ? "e.g. The Great Wall of China is visible from space with the naked eye."
+              : mode === "quote"
+              ? "e.g. Insanity is doing the same thing over and over again and expecting different results."
               : "Paste a paragraph, an article or a chatbot answer (up to 4,000 characters)…"}
-            aria-label={mode === "claim" ? "Claim to fact-check" : "Text to fact-check"}
+            aria-label={mode === "claim" ? "Claim to fact-check" : mode === "quote" ? "Quote to check" : "Text to fact-check"}
             className="w-full resize-none bg-transparent px-3.5 pt-3 pb-2 text-[1.05rem] outline-none placeholder:text-muted" />
+          {mode === "quote" && (
+            <label className="mx-2 mb-1 flex items-center gap-2 rounded-lg border border-line bg-panel-2/60 px-3 py-2 focus-within:border-nv/60">
+              <span className="shrink-0 text-xs text-muted">Said by</span>
+              <input value={author} maxLength={80} onChange={(e) => setAuthor(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } }}
+                placeholder="Who is it credited to? (optional)" aria-label="Who the quote is credited to"
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted" />
+            </label>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-2 pt-2.5 pb-1.5">
-            <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1" role="group" aria-label="Sources to check">
+            {mode === "quote" ? (
+              <span className="px-1 text-[11px] text-muted">Checked against Wikiquote, the open, sourced collection of quotations.</span>
+            ) : <div className="scroll-thin -mx-1 flex gap-1.5 overflow-x-auto px-1" role="group" aria-label="Sources to check">
               {FOCUS.map((f) => (
                 <button key={f.id} onClick={() => setFocus(f.id)} aria-pressed={focus === f.id}
                   className={`shrink-0 rounded-full border px-3 py-1 text-xs transition ${
@@ -480,13 +515,13 @@ export default function FactCheck({ nvidia, items, setItems }: {
                   {f.label}
                 </button>
               ))}
-            </div>
+            </div>}
             <div className="flex w-full items-center gap-3 sm:w-auto">
               {mode === "text" && <span className="hidden font-mono text-[10px] text-muted sm:inline">{text.length}/{MAX_TEXT}</span>}
               <button onClick={submit} disabled={busy || value.trim().length < minLen}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-nv px-4 py-2 text-sm font-semibold text-ink transition hover:brightness-110 disabled:bg-panel-2 disabled:text-muted sm:w-auto">
-                {busy ? <Loader2 size={15} className="animate-spin" /> : mode === "claim" ? <ShieldCheck size={15} /> : <FileSearch size={15} />}
-                {busy ? "Checking…" : mode === "claim" ? "Check claim" : "Check every fact"}
+                {busy ? <Loader2 size={15} className="animate-spin" /> : mode === "claim" ? <ShieldCheck size={15} /> : mode === "quote" ? <QuoteIcon size={15} /> : <FileSearch size={15} />}
+                {busy ? "Checking…" : mode === "claim" ? "Check claim" : mode === "quote" ? "Check quote" : "Check every fact"}
               </button>
             </div>
           </div>
@@ -522,9 +557,25 @@ export default function FactCheck({ nvidia, items, setItems }: {
             ))}
           </div>
         )}
+        {mode === "quote" && !items.some((x) => x.kind === "quote") && (
+          <div className="mx-auto mt-6 grid max-w-3xl gap-2 sm:grid-cols-2">
+            {QUOTE_EXAMPLES.map((q) => (
+              <button key={q.quote} onClick={() => runQuote(q.quote, q.author)} disabled={busy}
+                className="group flex items-start gap-3 rounded-xl border border-line bg-panel/40 px-3.5 py-3 text-left transition hover:border-nv/60 hover:bg-panel">
+                <QuoteIcon size={16} className="mt-0.5 shrink-0 text-muted group-hover:text-nv" />
+                <span>
+                  <span className="block text-[13px] text-text/90 group-hover:text-text">“{q.quote}”</span>
+                  <span className="mt-0.5 block text-[12px] text-muted">— {q.author}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
         {items.length > 0 && (
           <div className="mx-auto mt-8 max-w-3xl space-y-6">
-            {items.map((it) => (it.kind === "text" ? <TextResultView key={it.id} item={it} /> : <ResultView key={it.id} item={it} />))}
+            {items.map((it) => (it.kind === "text" ? <TextResultView key={it.id} item={it} />
+              : it.kind === "quote" && it.quote ? <QuoteResultView key={it.id} id={it.id} item={it.quote} status={it.status} error={it.error} />
+              : <ResultView key={it.id} item={it} />))}
           </div>
         )}
       </div>
