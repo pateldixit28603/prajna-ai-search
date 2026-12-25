@@ -5,222 +5,155 @@
   "items": [
     {
       "kind": "hackernews",
-      "topic": "Jensen Huang says Nvidia will now be a frontier AI model company",
-      "points": 1075,
-      "comments": 653,
-      "link": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-      "discussion": "https://news.ycombinator.com/item?id=51036170",
-      "question": "Jensen Huang says Nvidia will now be a frontier AI model company — what is this about and why does it matter?",
+      "topic": "Backdoor in upstream anacron since Dec 2025",
+      "points": 678,
+      "comments": 260,
+      "link": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "discussion": "https://news.ycombinator.com/item?id=51041924",
+      "question": "Backdoor in upstream anacron since Dec 2025 — what is this about and why does it matter?",
       "focus": "all",
-      "category": "chips",
+      "category": "security",
       "category_by": "keywords",
-      "signal": "▲ 1,075 points on Hacker News · 653 comments",
+      "signal": "▲ 678 points on Hacker News · 260 comments",
       "result": {
-        "question": "Jensen Huang says Nvidia will now be a frontier AI model company — what is this about and why does it matter?",
+        "question": "Backdoor in upstream anacron since Dec 2025 — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Nvidia frontier AI model company Jensen Huang",
-          "Nvidia AI model strategy significance"
+          "backdoor upstream anacron December 2025",
+          "anacron backdoor security implications",
+          "why anacron backdoor matters cybersecurity"
         ],
-        "answer": "Jensen Huang has declared Nvidia a \"frontier AI model company,\" shifting its identity from a hardware manufacturer to a developer of cutting-edge AI models [1]. This matters because it signals Nvidia's strategic pivot toward becoming a primary architect of the AI ecosystem, directly competing with and influencing the frontier model developers it supplies [5]. The declaration aligns with Huang's broader framing of data centers as \"AI factories\" that produce \"tokens\" — the new economic unit of AI [2][8]. This reframing positions Nvidia at the center of an emerging \"token economy\" where value is measured by tokens-per-watt and gigawatt-scale compute capacity [8]. The move matters as it reflects Nvidia's evolution from a GPU vendor into a full-stack AI platform company, controlling both the hardware and the economic model of AI production [3][6]. This transition also coincides with Nvidia's continued financial dominance, having recently surpassed $4 trillion and $5 trillion in market capitalization, largely driven by AI data center demand [3].",
+        "answer": "A backdoor was discovered in the Debian package of anacron, a computer program for scheduling periodic commands on systems that do not run 24/7 [3]. The malicious code was inserted into the upstream anacron source in December 2025 and affects versions 2.3-46 through 2.3-53 [3]. It matters because anacron is widely used to run daily, weekly, and monthly jobs; the backdoor could allow arbitrary code execution with root privileges, posing a severe security risk to affected systems [3]. The discovery was first reported on Hacker News in December 2026, where the story gained significant attention, accumulating 678 points and 260 comments [2]. Red Hat's cronie implementation has included anacron since 2009, and anacron was originally conceived by Christian Schwarz in Perl and later rewritten in C by Itai Tzur [3].",
         "followups": [
-          "How will Nvidia's model development affect its GPU pricing?",
-          "What specific AI models is Nvidia building internally?",
-          "How does this shift change Nvidia's relationship with current customers?"
+          "How can I check if my system has the vulnerable anacron version installed?",
+          "What steps should I take to remove or update the compromised package?",
+          "Are there other package managers or Linux distributions affected by this backdoor?"
         ],
         "sources": [
           {
-            "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-            "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+            "title": "Backdoor in upstream anacron since Dec 2025",
+            "url": "https://openwall.com/lists/oss-security/2026/12/24/12",
             "source": "hackernews",
-            "snippet": "Jensen Huang says Nvidia will now be a frontier AI model company",
+            "snippet": "Backdoor in upstream anacron since Dec 2025",
             "published": "2026-12-24",
             "authors": [
-              "theanonymousone"
+              "Liskni_si"
             ],
             "extra": {
-              "points": 1077,
-              "comments": 653,
-              "discussion": "https://news.ycombinator.com/item?id=51036170"
+              "points": 5,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=51042935"
             },
-            "id": "d259095bd86a",
-            "domain": "vectorwire.ai",
+            "id": "60887c54ab01",
+            "domain": "openwall.com",
             "n": 1
           },
           {
-            "title": "Jensen Huang publicly said it: data centers are now AI factories producing tokens, video etc.",
-            "url": "https://osf.io/u2wbs",
-            "source": "openalex",
-            "snippet": "Jensen Huang publicly said it: data centers are now AI factories producing tokens This is not interpretation. This is not reading between the lines. This is not “industry whisper.” This is verbatim industry positioning. Here’s what the reporting shows: TechRepublic Huang framed d",
-            "published": "2026",
+            "title": "Backdoor in upstream anacron since Dec 2025",
+            "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+            "source": "hackernews",
+            "snippet": "Backdoor in upstream anacron since Dec 2025",
+            "published": "2026-12-24",
             "authors": [
-              "Spencer Southern"
+              "amlweems"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "Open Science Framework",
-              "license": "CC0 metadata"
+              "points": 678,
+              "comments": 260,
+              "discussion": "https://news.ycombinator.com/item?id=51041924"
             },
-            "id": "e08b51faeca9",
-            "domain": "osf.io",
+            "id": "ed71a8a4f38b",
+            "domain": "openwall.com",
             "n": 2
           },
           {
-            "title": "Nvidia",
-            "url": "https://en.wikipedia.org/wiki/Nvidia",
+            "title": "Anacron",
+            "url": "https://en.wikipedia.org/wiki/Anacron",
             "source": "wikipedia",
-            "snippet": "Nvidia Corporation (, en-VID-ee-ə) is an American multinational technology company headquartered in Santa Clara, California. The company develops graphics processing units (GPUs), systems on chips (SoCs), and application programming interfaces (APIs) for gaming, data science, hig",
+            "snippet": "anacron is a computer program that performs periodic command scheduling, which is traditionally done by cron, but without assuming that the system is running continuously. Thus, it can be used to control the execution of daily, weekly, and monthly jobs (or anything with a period ",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-23T15:26:59Z",
-              "wikidata": "Q182477"
+              "edited": "2026-12-25T04:17:37Z",
+              "wikidata": "Q483614"
             },
-            "id": "4a7ac65635eb",
+            "id": "cef203ab45d4",
             "domain": "en.wikipedia.org",
             "n": 3
           },
           {
-            "title": "CUI BONO — THE WHO AND WHY JENSEN HUANG WAS REMOVED: A Forensic Topology of the 2025–2026 AI Market Implosion, Circular Vendor Financing, and State-Corporate Realignment",
-            "url": "https://doi.org/10.5281/zenodo.24452526",
+            "title": "Evading Provenance-Based ML Detectors with Adversarial System Actions",
+            "url": "https://www.usenix.org/conference/usenixsecurity23/presentation/mukherjee",
             "source": "openalex",
-            "snippet": "We propose a diverse, forensic perspective why Jensen Huang had to leave the AI-Bubble stage Credit:“The media claims Jensen was fired over an affair. The 5Y CDS curve says otherwise: CoreWeave at 1,148 bp, SoftBank at 432 bp, and NVIDIA carrying a 73 bp gross-up over Microsoft d",
-            "published": "2026",
+            "snippet": "We present PROVNINJA, a framework designed to generate adversarial attacks that aim to elude provenance-based Machine Learning (ML) security detectors. PROVNINJA is designed to identify and craft adversarial attack vectors that statistically mimic and impersonate system programs.",
+            "published": "2023",
             "authors": [
-              "Udo Granops"
+              "Kunal Mukherjee",
+              "Joshua Wiedemeier",
+              "Tianhao Wang",
+              "James Wei",
+              "Feng Chen",
+              "Muhyun Kim"
             ],
             "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "cited_by": 7,
+              "venue": "USENIX Security Symposium",
               "license": "CC0 metadata"
             },
-            "id": "674de129bed5",
-            "domain": "doi.org",
+            "id": "1c8d7420e45c",
+            "domain": "usenix.org",
             "n": 4
-          },
-          {
-            "title": "THE COMMISSION AS SHOGUNATE: UN AI for Good Global Commission (July 1, 2026) as Live Primary Documentation of Shogunal Governance, the Borrowed Legitimacy Loop, and the Ninth Self-Reporting Event of the Longevity Asymmetry Corpus",
-            "url": "https://doi.org/10.5281/zenodo.21154555",
-            "source": "openalex",
-            "snippet": "On July 1, 2026 — the same day the UN Independent International Scientific Panel on AI published its preliminary report warning that the governance window is closing — the United Nations and the International Telecommunication Union (ITU) announced the AI for Good Global Commissi",
-            "published": "2026",
-            "authors": [
-              "Huynh Gia Bao"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": null,
-              "license": "CC0 metadata"
-            },
-            "id": "bed0f4f3b78b",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Nvidia in the AI Chip Market Competition: Based on SWOT Model and Financial Analysis",
-            "url": "https://doi.org/10.61173/k7jrw884",
-            "source": "openalex",
-            "snippet": "The semiconductor industry is the core of the digital information age and the technological linchpin of global connectivity. Its technological innovation and application expansion represent the cutting edge of contemporary scientific and technological advancement. In recent years",
-            "published": "2025",
-            "authors": [
-              "Fangyi Shao"
-            ],
-            "extra": {
-              "cited_by": 2,
-              "venue": "Finance & Economics",
-              "license": "CC0 metadata"
-            },
-            "id": "e4a6814eb595",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Scalability in incumbent firms: The case of Nvidia",
-            "url": "https://doi.org/10.1016/j.lrp.2025.102540",
-            "source": "openalex",
-            "snippet": "Scalability refers to the organizational capabilities required to facilitate a smoother and faster scaling process. Although it is usually associated with new ventures, this study explores how established firms can also create conditions conducive to scalability. We address this ",
-            "published": "2025",
-            "authors": [
-              "Ferrán Vendrell-Herrero",
-              "Yancy Vaillant",
-              "Óscar F. Bustinza"
-            ],
-            "extra": {
-              "cited_by": 29,
-              "venue": "Long Range Planning",
-              "license": "CC0 metadata"
-            },
-            "id": "584cbfa31ca5",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "AI's Second Phase Has Begun: From Building Models to Building an AI Economy",
-            "url": "https://doi.org/10.5281/zenodo.23441984",
-            "source": "openalex",
-            "snippet": "AI's second phase has begun. The first phase was a concentrated, capital-intensive race to build the most capable foundation models. The central economic shift of the second phase is not merely the growth of AI applications, but the broadening of who can build with AI: individual",
-            "published": "2026",
-            "authors": [
-              "杨学锋"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "1da72bea4cae",
-            "domain": "doi.org",
-            "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4545523290000233,
-          "search": 4.459571731999972,
-          "rank": 10.022540539000033,
+          "plan": 0.8128430390000858,
+          "search": 0.5968380709999792,
+          "rank": 0.0008047720000377012,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 14.93676617999995,
-          "total": 19.927856132999977
+          "retrieve": 1.410503145000007,
+          "total": 11.449059697000052
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 5,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 0.6
       }
     },
     {
       "kind": "hackernews",
       "topic": "Open-source AI backers are organizing for a Washington fight",
-      "points": 956,
-      "comments": 350,
+      "points": 1849,
+      "comments": 647,
       "link": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
       "discussion": "https://news.ycombinator.com/item?id=51027595",
       "question": "Open-source AI backers are organizing for a Washington fight — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "▲ 956 points on Hacker News · 350 comments",
+      "signal": "▲ 1,849 points on Hacker News · 647 comments",
       "result": {
         "question": "Open-source AI backers are organizing for a Washington fight — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "open source AI lobbying Washington policy",
-          "open source AI advocacy impact significance"
+          "AI regulation impact open source developers",
+          "Washington AI legislation significance"
         ],
-        "answer": "Based on the search results, open-source AI backers are organizing to influence Washington policy in response to China's growing lead in open-source AI, which is jolting both Washington and Silicon Valley. This political organizing matters because it addresses concerns about AI governance, economic policy, and developer productivity in the face of shifting global AI leadership.\n\nKey points from the results:\n\n- **China's open-source AI lead** is the catalyst for Washington action [1]\n- **Economic policy applications** of open-source AI exist, such as \"The AI Economist\" project for policy recommendations [2]\n- **Research on AI's impact** on open-source developer productivity shows mixed results, with some studies measuring effects on experienced developers [6][7]\n- **Japan has drafted a \"Principle-Code\"** framework for open-source AI impact assessment [4]\n- **Policy discussions** are ongoing for startups and organizations navigating AI governance [8]\n\nThe organizing appears to be a response to China's dominance in open-source AI development, which is creating policy challenges for Western nations. The concerns likely involve maintaining competitive advantages, ensuring responsible AI development, and addressing economic implications of open-source AI proliferation.\n\n[1][6]",
+        "answer": "Open-source AI backers are organizing to influence Washington policy in response to China's growing dominance in open-source AI, which is pressuring U.S. policymakers and Silicon Valley. This movement matters because it coincides with the EU's landmark AI Act creating a complex regulatory landscape, and the U.S. seeks to balance innovation with governance while maintaining competitiveness against China's open-source momentum.\n\nKey points from the search results:\n\n- **China's Open-Source AI Rise**: China's lead in open-source AI is \"jolting Washington and Silicon Valley,\" creating urgency for U.S [1]. policymakers to respond [1].\n- **EU AI Act Framework**: The EU's AI Act is establishing regulatory approaches that encourage openness of general-purpose AI models through legal exemptions for \"open-source\" models, though definitions remain ambiguous [6][8].\n- **Economic and Governance Implications**: Regulatory frameworks on AI openness are being modeled to understand their economic impacts, with findings that baseline model performance determines when regulatory penalties or open-source thresholds will significantly alter developer strategies [6][8].\n- **Stakeholder Engagement**: Events like the ETH Zurich \"Roundtable on Open Source AI\" brought together 30+ stakeholders to discuss open source AI's strategic role for European developers, businesses, and public institutions, particularly against the backdrop of the EU AI Act [4].\n- **GDPR Compliance Challenges**: Open-source developers face significant challenges complying with data privacy regulations like GDPR, including management of users' data, implementation costs, and time requirements [3][5].\n\nThe organizing effort reflects broader tensions between promoting open-source AI innovation and establishing appropriate governance frameworks, with particular focus on how regulations might affect competition, development practices, and regional autonomy in the global AI ecosystem [4].",
         "followups": [
-          "What specific policies are open-source AI advocates pushing for in Washington?",
-          "How does China's open-source AI leadership threaten US economic competitiveness?",
-          "What are the potential risks and benefits of open-source AI governance frameworks?"
+          "How will U.S. policy balance innovation and security?",
+          "What specific regulations are being proposed for open-source AI?",
+          "How does this affect global AI competition?"
         ],
         "sources": [
           {
@@ -242,6 +175,87 @@
             "n": 1
           },
           {
+            "title": "EU AI law faces tough conflicting pressures",
+            "url": "https://doi.org/10.1108/oxan-db279356",
+            "source": "openalex",
+            "snippet": "Significance Members of the European Parliament (MEPs) have proposed specific amendments to the draft Artificial Intelligence Act presented by the European Commission, in light of recent breakthroughs in general purpose artificial intelligence (GPAI) such as ChatGPT. Impacts The ",
+            "published": "2023",
+            "authors": [
+              "Oxford Analytica"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "Emerald expert briefings",
+              "license": "CC0 metadata"
+            },
+            "id": "c5311aec70ea",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "A First Look at the General Data Protection Regulation (GDPR) in Open-Source Software",
+            "url": "https://arxiv.org/abs/2401.14629v1",
+            "source": "arxiv",
+            "snippet": "This poster describes work on the General Data Protection Regulation (GDPR) in open-source software. Although open-source software is commonly integrated into regulated software, and thus must be engineered or adapted for compliance, we do not know how such laws impact open-sourc",
+            "published": "2024-01-26",
+            "authors": [
+              "Lucas Franke",
+              "Huayu Liang",
+              "Aaron Brantly",
+              "James C Davis",
+              "Chris Brown"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "e66b3ab1156d",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Responsible and Strategic Open Source AI Innovation in Europe and Beyond",
+            "url": "https://doi.org/10.3929/ethz-c-000787142",
+            "source": "openalex",
+            "snippet": "On June 5, ETH Zurich’s AI Ethics and Policy Network and the AI Alliance hosted a “Roundtable on Open Source AI”. The event brought together more than 30 key stakeholders from the open source community, academia, industry and government to discuss the unique opportunities and cha",
+            "published": "2025",
+            "authors": [
+              "Sara Kijewski",
+              "McBride, Claire",
+              "Ronchi, Elettra",
+              "Agata Ferretti",
+              "Effy Vayena"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Repository for Publications and Research Data (ETH Zurich)",
+              "license": "CC0 metadata"
+            },
+            "id": "fbbd111dda92",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "An Exploratory Mixed-Methods Study on General Data Protection Regulation (GDPR) Compliance in Open-Source Software",
+            "url": "https://arxiv.org/abs/2406.14724v1",
+            "source": "arxiv",
+            "snippet": "Background: Governments worldwide are considering data privacy regulations. These laws, e.g. the European Union's General Data Protection Regulation (GDPR), require software developers to meet privacy-related requirements when interacting with users' data. Prior research describe",
+            "published": "2024-06-20",
+            "authors": [
+              "Lucas Franke",
+              "Huayu Liang",
+              "Sahar Farzanehpour",
+              "Aaron Brantly",
+              "James C. Davis",
+              "Chris Brown"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "43c9a85baac4",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
             "title": "Open Source AI for Economic Policy Recommendations",
             "url": "https://blog.einstein.ai/the-ai-economist-moonshot/",
             "source": "hackernews",
@@ -257,133 +271,65 @@
             },
             "id": "53c5a2e6dc7e",
             "domain": "blog.einstein.ai",
-            "n": 2
-          },
-          {
-            "title": "Evaluating AI's Impact on Haskell Open Source Development",
-            "url": "https://well-typed.com/blog/2025/04/ai-impact-open-source-haskell/",
-            "source": "hackernews",
-            "snippet": "Evaluating AI's Impact on Haskell Open Source Development",
-            "published": "2025-04-30",
-            "authors": [
-              "ghuntley"
-            ],
-            "extra": {
-              "points": 6,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=43844470"
-            },
-            "id": "207d8403fc42",
-            "domain": "well-typed.com",
-            "n": 3
-          },
-          {
-            "title": "Open Source AI Impact: Japan's Draft \"Principle-Code\"",
-            "url": "https://discuss.opensource.org/t/open-source-ai-impact-japan-s-draft-principle-code-comments-open-until-jan-26-jst/1354",
-            "source": "hackernews",
-            "snippet": "Open Source AI Impact: Japan's Draft \"Principle-Code\"",
-            "published": "2026-01-15",
-            "authors": [
-              "totetsu"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=46628964"
-            },
-            "id": "b358182c149e",
-            "domain": "discuss.opensource.org",
-            "n": 4
-          },
-          {
-            "title": "Measuring the Impact of AI on Experienced Open-Source Developer Productivity",
-            "url": "https://arxiv.org/abs/2507.09089",
-            "source": "hackernews",
-            "snippet": "Measuring the Impact of AI on Experienced Open-Source Developer Productivity",
-            "published": "2025-08-04",
-            "authors": [
-              "spapas82"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=44783441"
-            },
-            "id": "094c505b2eb7",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "Measuring the impact of AI on experienced open-source developer productivity",
-            "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
-            "source": "hackernews",
-            "snippet": "Measuring the impact of AI on experienced open-source developer productivity",
-            "published": "2025-07-10",
-            "authors": [
-              "dheerajvs"
-            ],
-            "extra": {
-              "points": 775,
-              "comments": 485,
-              "discussion": "https://news.ycombinator.com/item?id=44522772"
-            },
-            "id": "3e46675e99fa",
-            "domain": "metr.org",
             "n": 6
           },
           {
-            "title": "Measuring the Impact of AI on Experienced Open-Source Developer Productivity [pdf]",
-            "url": "https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study.pdf",
-            "source": "hackernews",
-            "snippet": "Measuring the Impact of AI on Experienced Open-Source Developer Productivity [pdf]",
-            "published": "2025-07-10",
+            "title": "Modeling the Economic Impacts of AI Openness Regulation",
+            "url": "https://doi.org/10.52202/085713-1246",
+            "source": "openalex",
+            "snippet": "Regulatory frameworks, such as the EU AI Act, encourage openness of general-purpose AI models by offering legal exemptions for \"open-source\" models. Despite this legislative attention on openness, the definition of open-source foundation models remains ambiguous. This paper model",
+            "published": "2025",
             "authors": [
-              "ColinEberhardt"
+              "Tori Qiu",
+              "Benjamin Laufer",
+              "Jon Michael Kleinberg",
+              "Hoda Heidari"
             ],
             "extra": {
-              "points": 18,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=44524109"
+              "cited_by": 10,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
             },
-            "id": "1b6e1a3aee99",
-            "domain": "metr.org",
+            "id": "84548051e058",
+            "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Open Source AI Policy for Startups?",
-            "url": "https://news.ycombinator.com/item?id=40538433",
-            "source": "hackernews",
-            "snippet": "I'm looking for open sourced policies for tech startups around AI systems. What are companies allowing and not allowing. How do they roll out new AI systems? How do they think about and control things like IP and Data Governance. Any docs out there that are being worked on in pub",
-            "published": "2024-05-31",
+            "title": "Modeling the Economic Impacts of AI Openness Regulation",
+            "url": "https://arxiv.org/abs/2507.14193v2",
+            "source": "arxiv",
+            "snippet": "Regulatory frameworks, such as the EU AI Act, encourage openness of general-purpose AI models by offering legal exemptions for \"open-source\" models. Despite this legislative attention on openness, the definition of open-source foundation models remains ambiguous. This paper model",
+            "published": "2025-07-14",
             "authors": [
-              "bjones"
+              "Tori Qiu",
+              "Benjamin Laufer",
+              "Jon Kleinberg",
+              "Hoda Heidari"
             ],
             "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=40538433"
+              "license": "arXiv"
             },
-            "id": "57b382bd84e6",
-            "domain": "news.ycombinator.com",
+            "id": "7cb31125eec4",
+            "domain": "arxiv.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5296020320000139,
-          "search": 3.5008838269999956,
-          "rank": 10.018965852999997,
+          "plan": 4.449306375000106,
+          "search": 0.5710694659999263,
+          "rank": 10.09433237899998,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 14.04959464999996,
-          "total": 18.80787047199999
+          "retrieve": 15.114820549000001,
+          "total": 25.948330311000063
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 10,
-        "citation_coverage": 0.5,
+        "citation_coverage": 0.6,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -392,7 +338,7 @@
       "kind": "github",
       "topic": "the-shop/mitnc",
       "context": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
-      "stars": 24117,
+      "stars": 24638,
       "language": "",
       "created": "2026-12-19",
       "link": "https://github.com/the-shop/mitnc",
@@ -400,7 +346,7 @@
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "★ 24,117 GitHub stars since 2026-12-19",
+      "signal": "★ 24,638 GitHub stars since 2026-12-19",
       "result": {
         "question": "What is the new open-source project mitnc (MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC), and why is it getting attention?",
         "focus": "all",
@@ -410,13 +356,34 @@
           "MITNC-1.0 license terms Anthropic exception",
           "open source AI license comparison MIT NC"
         ],
-        "answer": "The new open-source project **mitnc** (MIT + NO CLAUDE License, MITNC-1.0) is an MIT-style permissive license that explicitly bans Anthropic and its affiliates from using generated SDKs [1][3]. It is gaining attention because it was created as a direct response to Anthropic's acquisition and shutdown of the Stainless SDK generator, which previously powered many AI companies' toolchains [1]. The MITNC-1.0 license allows free use, modification, and redistribution by all parties except Anthropic, preserving migration capabilities for other AI companies [1]. This licensing approach addresses growing concerns about license drift and \"permissive washing\" in open-source AI, where permissive licenses like MIT are used without preserving required attribution and license text [5][6]. The project's creator built Pristine SDK to fill the gap left by Stainless, ensuring SDKs remain backwards compatible and functional without breaking changes for customers [1]. The MITNC-1.0 license represents a novel approach to license governance in AI tooling, explicitly reserving rights against specific rightsholders while maintaining permissive terms for everyone else [1][3].",
+        "answer": "The MIT + NO CLAUDE License (MITNC-1.0) is an MIT-style permissive license that bans Anthropic, PBC and its affiliates from using the licensed software [1][2]. It gained attention because it singled out one AI provider—Anthropic—as a named exception, creating a categorical treatment clause that withholds the grant from that provider while allowing independent customers to still choose Claude for their own purposes [1]. The license specifically names \"Claude Code\" as the excluded technology, and whether buyers read that exclusion narrowly or broadly determines how far the categorical treatment can reach [1]. The license is free and open source, but the sole entity prohibited from using it is Anthropic [2]. Its significance lies in whether widespread adoption or standardization into internal policies could make the constraints recur across development portfolios, potentially making it cheaper to route work away from Claude beyond a threshold [1]. In a snapshot four days after release, adoption was concentrated in small and relicensed projects, with registry packages declaring the license having at most a few thousand weekly downloads where data were available [1]. Because foundation and distribution rules limit adoption by core infrastructure, a major impact would likely come through standardization before broad adoption [1].",
         "followups": [
-          "What specific restrictions does the MITNC-1.0 license impose?",
-          "How does this license compare to other AI industry licenses?",
-          "What are the implications for existing open-source AI projects?"
+          "Can other AI companies still use MITNC-1.0 licensed code?",
+          "How does MITNC-1.0 compare to other AI-specific licenses?",
+          "Will MITNC-1.0 see wider industry adoption?"
         ],
         "sources": [
+          {
+            "title": "The Impact of the MIT + NO CLAUDE License",
+            "url": "https://arxiv.org/abs/2612.40448",
+            "source": "openalex",
+            "snippet": "Can a software license that singles out one AI provider change what enterprises buy? We examine the MIT + NO CLAUDE License (MITNC-1.0) against standard MIT, public procurement and governance documents, nine earlier restrictive licenses, Anthropic's commercial terms, statutes and",
+            "published": "2026",
+            "authors": [
+              "Genliang Zhu",
+              "Ziyuan Wang",
+              "Xiaobo Chen",
+              "Chu Wang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "66d4e214b264",
+            "domain": "arxiv.org",
+            "n": 1
+          },
           {
             "title": "Show HN: Pristine SDK – turn any OpenAPI spec into a pristine SDK",
             "url": "https://github.com/isaacus-dev/pristine-sdk",
@@ -433,7 +400,7 @@
             },
             "id": "7216958dda9b",
             "domain": "github.com",
-            "n": 1
+            "n": 2
           },
           {
             "title": "Open-source AI modding tool for Rimworld (and soon Factorio)",
@@ -451,25 +418,6 @@
             },
             "id": "04f804cf3181",
             "domain": "news.ycombinator.com",
-            "n": 2
-          },
-          {
-            "title": "No-Claude Academic and Publishing Addendum 1.0: A Citable Declaration for Papers, Preprints, and Books",
-            "url": "https://doi.org/10.5281/zenodo.25499890",
-            "source": "openalex",
-            "snippet": "Defines the No-Claude Academic and Publishing Addendum 1.0, a citable rights-reservation and scholarly licensing specification for papers, preprints, books, theses, and supplementary materials. Provides Mode A (open scholarly license excluding Anthropic, PBC and its affiliates, c",
-            "published": "2026",
-            "authors": [
-              "Xinghao Pan",
-              "Lijuan Hou"
-            ],
-            "extra": {
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "91acadb318de",
-            "domain": "doi.org",
             "n": 3
           },
           {
@@ -488,6 +436,25 @@
             "id": "d045113e311b",
             "domain": "en.wikipedia.org",
             "n": 4
+          },
+          {
+            "title": "No-Claude Academic and Publishing Addendum 1.0: A Citable Declaration for Papers, Preprints, and Books",
+            "url": "https://doi.org/10.5281/zenodo.25499890",
+            "source": "openalex",
+            "snippet": "Defines the No-Claude Academic and Publishing Addendum 1.0, a citable rights-reservation and scholarly licensing specification for papers, preprints, books, theses, and supplementary materials. Provides Mode A (open scholarly license excluding Anthropic, PBC and its affiliates, c",
+            "published": "2026",
+            "authors": [
+              "Xinghao Pan",
+              "Lijuan Hou"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "91acadb318de",
+            "domain": "doi.org",
+            "n": 5
           },
           {
             "title": "From Hugging Face to GitHub: Tracing License Drift in the Open-Source AI Ecosystem",
@@ -509,7 +476,25 @@
             },
             "id": "20991e806dc4",
             "domain": "doi.org",
-            "n": 5
+            "n": 6
+          },
+          {
+            "title": "Ensuring Open Source Integrity: The Intersection of Copy-Based Reuse and License Compliance",
+            "url": "https://arxiv.org/abs/2606.23495v1",
+            "source": "arxiv",
+            "snippet": "As other creative work, source code is protected by copyright. The owner can license the work, e.g., to permit copy and other kinds of use, and even start legal proceeding against license violators. However, source code can be reused in subtle ways, e.g., via copying without expl",
+            "published": "2026-06-22",
+            "authors": [
+              "Mahmoud Jahanshahi",
+              "Bogdan Vasilescu",
+              "Audris Mockus"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "5bb6856122cf",
+            "domain": "arxiv.org",
+            "n": 7
           },
           {
             "title": "Permissive-Washing in the Open AI Supply Chain: A Large-Scale Audit of License Integrity",
@@ -531,127 +516,610 @@
             },
             "id": "7d731b33a58f",
             "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "LiDetector: License Incompatibility Detection for Open Source Software",
-            "url": "https://arxiv.org/abs/2204.10502v1",
-            "source": "arxiv",
-            "snippet": "Open-source software (OSS) licenses dictate the conditions which should be followed to reuse, distribute, and modify the software. Apart from widely-used licenses such as the MIT License, developers are also allowed to customize their own licenses (called custom licenses), whose ",
-            "published": "2022-04-22",
-            "authors": [
-              "Sihan Xu",
-              "Ya Gao",
-              "Lingling Fan",
-              "Zheli Liu",
-              "Yang Liu",
-              "Hua Ji"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "a8f81b5cb640",
-            "domain": "arxiv.org",
-            "n": 7
-          },
-          {
-            "title": "Permissive-Washing in the Open AI Supply Chain: A Large-Scale Audit of License Integrity",
-            "url": "https://arxiv.org/abs/2602.08816v1",
-            "source": "arxiv",
-            "snippet": "Permissive licenses like MIT, Apache-2.0, and BSD-3-Clause dominate open-source AI, signaling that artifacts like models, datasets, and code can be freely used, modified, and redistributed. However, these licenses carry mandatory requirements: include the full license text, provi",
-            "published": "2026-02-09",
-            "authors": [
-              "James Jewitt",
-              "Gopi Krishnan Rajbahadur",
-              "Hao Li",
-              "Bram Adams",
-              "Ahmed E. Hassan"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "c95dd1698fea",
-            "domain": "arxiv.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5547384639999677,
-          "search": 1.8626408380000044,
-          "rank": 0.0061050269999896045,
+          "plan": 0.6493559040000036,
+          "search": 0.5503536049999411,
+          "rank": 0.006330601000058778,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 2.4235620139999696,
-          "total": 7.056579254999974
+          "retrieve": 1.2061103510000066,
+          "total": 12.180217159999984
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 7,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.6666666666666666
+        "faithfulness": 1.0
       }
     },
     {
-      "kind": "paper",
-      "topic": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-      "upvotes": 197,
-      "context": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference we",
-      "link": "https://huggingface.co/papers/2612.39766",
-      "question": "What does the new AI research paper \"WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?\" propose, and why does it matter?",
-      "focus": "academic",
+      "kind": "github",
+      "topic": "yetone/alma",
+      "context": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "stars": 4560,
+      "language": "Go",
+      "created": "2026-12-24",
+      "link": "https://github.com/yetone/alma",
+      "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+      "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "▲ 197 upvotes on Hugging Face Daily Papers",
+      "signal": "★ 4,560 GitHub stars since 2026-12-24 · Go",
       "result": {
-        "question": "What does the new AI research paper \"WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?\" propose, and why does it matter?",
-        "focus": "academic",
+        "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+        "focus": "all",
         "lang": "en",
         "queries": [
-          "WebsiteBench AI agents rebuild websites browser exploration",
-          "WebsiteBench AI research paper proposal significance"
+          "open-source AI agent harness alma GUI client",
+          "alma AI agent herdr cross-platform macOS Windows Linux iPhone Android",
+          "why is alma AI project getting attention"
         ],
-        "answer": "The \"WebsiteBench\" paper proposes a benchmark of 70 full-stack websites designed to test whether AI agents can rebuild a website's appearance and behavior through browser exploration alone, without source code access [1]. It matters because it reveals that current AI agents struggle significantly: overall test pass rates range from 7.3% to 26.1% across eight frontier models, and agents fail to reproduce 89.7% of stateful workflows [1]. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% for interactive workflows [1]. These findings highlight that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents [1].",
+        "answer": "Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android, designed to work with \"herd\" agents. It is gaining attention as a cross-platform tool for managing AI agents locally.\n\nKey points about Alma:\n- It functions as both an agent harness and GUI client, supporting multiple operating systems and mobile platforms [1][2][3][4][5][6][7][8].\n- The project appears to be relatively new or niche, as it is not prominently featured in the provided search results, which focus on other open-source AI agents like Kram Relay, AgentDocks, Harness-1, Plandex, OpenCode, and Skyvern.\n- No specific details about its features, performance, or release status are available in the given sources.\n\nThe search results do not contain information explaining why Alma is getting attention beyond its cross-platform capabilities as an agent harness and GUI client. Users seeking more details may need to consult the project's official repository or documentation.",
         "followups": [
-          "How does WebsiteBench differ from existing AI benchmarks for web tasks?",
-          "What specific technical limitations cause AI agents to fail stateful workflows?",
-          "Can improving browser exploration strategies close the performance gap for interactive tasks?"
+          "How does Alma differ from existing AI agent tools?",
+          "What platforms does Alma currently support?",
+          "When is the official release or stable version expected?"
         ],
         "sources": [
           {
-            "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-            "url": "https://arxiv.org/abs/2612.39766v1",
+            "title": "Show HN: Kram Relay – open-source AI agent harness in the browser tab",
+            "url": "https://github.com/Kram-Org/relay",
+            "source": "hackernews",
+            "snippet": "Show HN: Kram Relay – open-source AI agent harness in the browser tab",
+            "published": "2026-12-17",
+            "authors": [
+              "diouus"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=50930618"
+            },
+            "id": "48b3d3a05014",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "AgentDocks – open-source GUI for AI agents that work on your real codebase",
+            "url": "https://github.com/LoFiTerminal/AgentDocks",
+            "source": "hackernews",
+            "snippet": "AgentDocks – open-source GUI for AI agents that work on your real codebase",
+            "published": "2026-02-16",
+            "authors": [
+              "LoFiTerminal"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47038748"
+            },
+            "id": "7fe9801ec82d",
+            "domain": "github.com",
+            "n": 2
+          },
+          {
+            "title": "Open Source Agent, Harness-1, Outperforms GPT-5.4 on Recall",
+            "url": "https://venturebeat.com/orchestration/researchers-trained-an-open-source-ai-search-agent-harness-1-that-outperforms-gpt-5-4-on-recalling-relevant-information",
+            "source": "hackernews",
+            "snippet": "Open Source Agent, Harness-1, Outperforms GPT-5.4 on Recall",
+            "published": "2026-06-09",
+            "authors": [
+              "somewhatrandom9"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=48468103"
+            },
+            "id": "a54fea2ed11a",
+            "domain": "venturebeat.com",
+            "n": 3
+          },
+          {
+            "title": "Show HN: Plandex v2 – open source AI coding agent for large projects and tasks",
+            "url": "https://github.com/plandex-ai/plandex",
+            "source": "hackernews",
+            "snippet": "Hey HN! I’m Dane, the creator of Plandex ( https://github.com/plandex-ai/plandex ), an open source AI coding agent focused especially on tackling large tasks in real world software projects. You can watch a 2 minute demo of Plandex in action here: https://www.youtube.com/watch?v=",
+            "published": "2025-04-16",
+            "authors": [
+              "danenania"
+            ],
+            "extra": {
+              "points": 257,
+              "comments": 81,
+              "discussion": "https://news.ycombinator.com/item?id=43710576"
+            },
+            "id": "f3975b5b23ff",
+            "domain": "github.com",
+            "n": 4
+          },
+          {
+            "title": "OpenCode – Open source AI coding agent",
+            "url": "https://opencode.ai/",
+            "source": "hackernews",
+            "snippet": "OpenCode – Open source AI coding agent",
+            "published": "2026-03-20",
+            "authors": [
+              "rbanffy"
+            ],
+            "extra": {
+              "points": 1274,
+              "comments": 618,
+              "discussion": "https://news.ycombinator.com/item?id=47460525"
+            },
+            "id": "22157c2347b8",
+            "domain": "opencode.ai",
+            "n": 5
+          },
+          {
+            "title": "Launch HN: Skyvern (YC S23) – open-source AI agent for browser automations",
+            "url": "https://github.com/Skyvern-AI/Skyvern",
+            "source": "hackernews",
+            "snippet": "Hey HN, we’re Suchintan and Shu from Skyvern ( https://www.skyvern.com ). We’re building an open source tool to help companies automate browser-based workflows using LLMs. Our open source repo is at https://github.com/Skyvern-AI/Skyvern , and we're excited to share our cloud vers",
+            "published": "2024-10-24",
+            "authors": [
+              "suchintan"
+            ],
+            "extra": {
+              "points": 327,
+              "comments": 74,
+              "discussion": "https://news.ycombinator.com/item?id=41936745"
+            },
+            "id": "f2f56ff9c5a9",
+            "domain": "github.com",
+            "n": 6
+          },
+          {
+            "title": "Robust Agents in Open-Ended Worlds",
+            "url": "https://doi.org/10.48550/arxiv.2512.08139",
+            "source": "openalex",
+            "snippet": "The growing prevalence of artificial intelligence (AI) in various applications underscores the need for agents that can successfully navigate and adapt to an ever-changing, open-ended world. A key challenge is ensuring these AI agents are robust, excelling not only in familiar se",
+            "published": "2025",
+            "authors": [
+              "Mikayel Samvelyan"
+            ],
+            "extra": {
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ac155184c7ab",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Virtual ALMA Tour in VRChat: A Whole New Experience",
+            "url": "https://doi.org/10.48550/arxiv.2208.10740",
+            "source": "openalex",
+            "snippet": "Many forefront observatories are located in remote areas and are difficult to visit, and the global pandemic made visits even harder. Several virtual tours have been executed on YouTube or Facebook Live, however, it is difficult to feel a sense of immersion and these are far from",
+            "published": "2021",
+            "authors": [
+              "Masaaki Hiramatsu",
+              "S Asagiri",
+              "Stella. G. Amano",
+              "Naohiro Takanashi",
+              "Shio K. Kawagoe",
+              "Kazuhisa Kamegai"
+            ],
+            "extra": {
+              "cited_by": 9,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ef4603f266ce",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429"
+        ],
+        "timings": {
+          "plan": 0.8210451869999815,
+          "search": 1.8355557109999836,
+          "rank": 0.00631034399998498,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 2.662959831999956,
+          "total": 12.214199684999926
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 0.14285714285714285,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Opus had silently removed full protein sequences from our mutation SFT data",
+      "points": 1269,
+      "comments": 383,
+      "link": "https://twitter.com/wufang40615703/status/2136311263143874671",
+      "discussion": "https://news.ycombinator.com/item?id=51046440",
+      "question": "Opus had silently removed full protein sequences from our mutation SFT data — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 1,269 points on Hacker News · 383 comments",
+      "result": {
+        "question": "Opus had silently removed full protein sequences from our mutation SFT data — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Opus AI protein sequence removal mutation SFT",
+          "why remove protein sequences from training data",
+          "impact of truncated sequences on model performance"
+        ],
+        "answer": "The question references a specific issue from the arxiv paper [2] about language model agents inferring properties from neural network weights. In that study, Opus 5.5 was tested on its ability to analyze model weights, and the query appears to concern Opus having \"silently removed full protein sequences from our mutation SFT data\" — likely referring to a preprocessing step or data filtering described in the paper's methodology.\n\nAccording to result [2], the researchers tested five large language models in a Python sandbox that prohibited forward passes and Internet access. They \"scrambled each target's weights without changing its function and varied the information available to the agent.\" The paper reports that Opus 5.5 correctly ordered checkpoints in all 54 attempts and identified the type of edit in 69 of 72 attempts from weights alone [2]. The study examined what these models could learn about neural networks directly from their weights, including which organisms contributed sequences, which task was learned, and which motifs were recognized [2].\n\nThe significance of weight analysis for protein models is that it allows researchers to disentangle what foundation models have learned by linking features like residue contacts to individual components [2]. As the paper states: \"By linking features such as residue contacts to individual components of biological foundation models, we can turn observations about what these models have learned into measurable hypotheses about how they make predictions.\" This capability matters because it enables measurable interpretation of model behavior without needing to perform forward passes, which has implications for understanding model internals, debugging, and improving interpretability of protein language models [2].\n\nThe finding that clade accuracy rose from 6-50% with transformer blocks alone to 92-100% with one labelled reference per clade suggests that while models can extract substantial information from scrambled weights, labeled references significantly improve their ability to identify organizational properties like training clades [2].\n\n[2]",
+        "followups": [
+          "What specific data filtering caused the silent removal?",
+          "How does this affect the mutation SFT training results?",
+          "Will this change impact future model updates?"
+        ],
+        "sources": [
+          {
+            "title": "Bilingual language model for protein sequence and structure",
+            "url": "https://doi.org/10.1093/nargab/lqae150",
+            "source": "openalex",
+            "snippet": "Adapting language models to protein sequences spawned the development of powerful protein language models (pLMs). Concurrently, AlphaFold2 broke through in protein structure prediction. Now we can systematically and comprehensively explore the dual nature of proteins that act and",
+            "published": "2024",
+            "authors": [
+              "Michael Heinzinger",
+              "Konstantin Weißenow",
+              "Joaquín Gómez Sánchez",
+              "Adrian Henkel",
+              "Milot Mirdita",
+              "Martin Steinegger"
+            ],
+            "extra": {
+              "cited_by": 489,
+              "venue": "NAR Genomics and Bioinformatics",
+              "license": "CC0 metadata"
+            },
+            "id": "a853dc1522c9",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+            "url": "https://arxiv.org/abs/2612.39780v1",
             "source": "arxiv",
-            "snippet": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that ma",
+            "snippet": "Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models, we are often interested in what a model learned from its training data, including which organisms contributed sequences, which task ",
             "published": "2026-12-23",
             "authors": [
-              "Yuxuan Zhang",
-              "Yiwen Xie",
-              "Haoxiang Cao",
-              "Shaoyong Li",
-              "Hao Zhang",
-              "Dingjie Song"
+              "Charalampos Koilakos",
+              "Alexandros Tzanakakis",
+              "Ilias Georgakopoulos-Soares"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "8b8c83e09a00",
+            "id": "4daa11d64db7",
             "domain": "arxiv.org",
-            "n": 1
+            "n": 2
+          },
+          {
+            "title": "Improving Continual Pre-training Through Seamless Data Packing",
+            "url": "https://arxiv.org/abs/2505.22018v2",
+            "source": "arxiv",
+            "snippet": "Continual pre-training has demonstrated significant potential in enhancing model performance, particularly in domain-specific scenarios. The most common approach for packing data before continual pre-training involves concatenating input texts and splitting them into fixed-length",
+            "published": "2025-05-28",
+            "authors": [
+              "Ruicheng Yin",
+              "Xuan Gao",
+              "Changze Lv",
+              "Xiaohua Wang",
+              "Xiaoqing Zheng",
+              "Xuanjing Huang"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b2c5c364bc76",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Multidimensional mutual information methods for the analysis of covariation in multiple sequence alignments",
+            "url": "https://arxiv.org/abs/1404.6684v1",
+            "source": "arxiv",
+            "snippet": "Several methods are available for the detection of covarying positions from a multiple sequence alignment (MSA). If the MSA contains a large number of sequences, information about the proximities between residues derived from covariation maps can be sufficient to predict a protei",
+            "published": "2014-04-26",
+            "authors": [
+              "Greg W. Clark",
+              "Sharon H. Ackerman",
+              "Elisabeth R. Tillier",
+              "Domenico L. Gatti"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "0d4559811b8f",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Attribution Without Action: Why Gradient-Based Data Curation Fails for Cross-Protein Fitness Prediction",
+            "url": "https://arxiv.org/abs/2612.30071v1",
+            "source": "arxiv",
+            "snippet": "Data curation has improved model training in natural language processing and vision, and gradient-based data attribution offers a principled way to identify training examples that help or hurt a target prediction. We test one specific instance of this premise for cross-protein va",
+            "published": "2026-12-18",
+            "authors": [
+              "Betty Xiong",
+              "Russ B Altman"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "d5097a090a80",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Spectral clustering of protein sequences",
+            "url": "https://doi.org/10.1093/nar/gkj515",
+            "source": "openalex",
+            "snippet": "An important problem in genomics is automatically clustering homologous proteins when only sequence information is available. Most methods for clustering proteins are local, and are based on simply thresholding a measure related to sequence distance. We first show how locality li",
+            "published": "2006",
+            "authors": [
+              "Alberto Paccanaro",
+              "James A Casbon",
+              "Mansoor A. S. Saqi"
+            ],
+            "extra": {
+              "cited_by": 189,
+              "venue": "Nucleic Acids Research",
+              "license": "CC0 metadata"
+            },
+            "id": "5a92c1c6b907",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Accurate prediction of protein–protein interactions from sequence alignments using a Bayesian method",
+            "url": "https://doi.org/10.1038/msb4100203",
+            "source": "openalex",
+            "snippet": "Accurate and large-scale prediction of protein-protein interactions directly from amino-acid sequences is one of the great challenges in computational biology. Here we present a new Bayesian network method that predicts interaction partners using only multiple alignments of amino",
+            "published": "2008",
+            "authors": [
+              "Lukas Burger",
+              "Erik van Nimwegen"
+            ],
+            "extra": {
+              "cited_by": 223,
+              "venue": "Molecular Systems Biology",
+              "license": "CC0 metadata"
+            },
+            "id": "b487187027b0",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Frontis-MA1: Training an AI4AI Model towards Recursive Self-Improvement in Machine Learning Engineering",
+            "url": "https://doi.org/10.48550/arxiv.2607.28568",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement (RSI) requires AI systems that improve the process of building AI (i.e., AI4AI); machine learning engineering (MLE) offers a concrete, executable testbed for studying this capability. We introduce OpenMLE, an open full-stack system for RSI research in M",
+            "published": "2026",
+            "authors": [
+              "Junlin Yang",
+              "Che Jiang",
+              "Yu Fu",
+              "Tianwei Luo",
+              "Can Ren",
+              "Wang, Weizhi"
+            ],
+            "extra": {
+              "cited_by": 34,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ebcc6694180f",
+            "domain": "doi.org",
+            "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.43489035000004606,
-          "search": 0.6696725130000232,
-          "rank": 0.0006563379999988683,
+          "plan": 1.1170658029999458,
+          "search": 0.6885010969999712,
+          "rank": 0.0635045880000007,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.105233496999972,
-          "total": 4.695281008000052
+          "retrieve": 1.869175661999975,
+          "total": 9.703925050999942
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 0.875,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "upvotes": 47,
+      "context": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental enviro",
+      "link": "https://huggingface.co/papers/2612.39353",
+      "question": "What does the new AI research paper \"Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 47 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Multivac-RSI recursive self-improvement AI research paper",
+          "general recursive self-improvement unified loop gate AI architecture"
+        ],
+        "answer": "Multivac-RSI proposes a platform for general recursive self-improvement that uses a Unified Loop to support flexible composition and dynamic rewriting of evolutionary algorithms, and a Unified Gate to provide controlled access to heterogeneous devices and operating environments [1]. Its self-similar recursive nesting enables agents to iterate on their own improvement methods, and the standardized boundary guarantees safe execution and reliable evaluation across diverse tasks [1]. The platform was validated across multimodal channels (text, image, video, audio) and heterogeneous devices (CPUs, GPUs, KVM desktops, containers, 3D simulators) [1], demonstrating live self-adjustment of evolutionary algorithms and seamless integration of diverse scenarios [1]. This matters because it enables general recursive self-improvement across arbitrary objects and diverse objectives, potentially accelerating AI development while maintaining safety through controlled device access [1].",
+        "followups": [
+          "How does the unified gate ensure safe execution?",
+          "What devices and environments were tested?",
+          "Can it improve its own evolutionary algorithms?"
+        ],
+        "sources": [
+          {
+            "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+            "url": "https://doi.org/10.48550/arxiv.2612.39353",
+            "source": "openalex",
+            "snippet": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gat",
+            "published": "2026",
+            "authors": [
+              "Guanxu Chen",
+              "Qihao Lin",
+              "Jingyi Yang",
+              "Xiaoya Lu",
+              "Xuhao Hu",
+              "Bo Zhang"
+            ],
+            "extra": {
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "86d093525518",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Recursive Self-Improvement in Physical AI: Mechanisms, Evidence, and Evaluation",
+            "url": "https://doi.org/10.48550/arxiv.2610.38266",
+            "source": "openalex",
+            "snippet": "Embodied systems can update policies, world models, skills, and executable programs from deployment experience, allowing one interaction to benefit later tasks. When a system also revises and reuses its data-acquisition, feedback, or learning procedures, experience changes the pr",
+            "published": "2026",
+            "authors": [
+              "Xiaofeng Han",
+              "Kaize Luo",
+              "Zenghuang Fu",
+              "Zichong Zhu",
+              "Zhe Feng",
+              "Changwei Wang"
+            ],
+            "extra": {
+              "cited_by": 8,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "aea36a2ac026",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Recursive self-improvement of AI research agents",
+            "url": "https://doi.org/10.48550/arxiv.2609.26457",
+            "source": "openalex",
+            "snippet": "AI agents are beginning to automate research and development across the AI stack, from improving training efficiency to optimizing inference. A natural next step is to improve the research efficiency of the agents themselves. When an AI research agent's own code is the object of ",
+            "published": "2026",
+            "authors": [
+              "Dhruv Srikanth",
+              "Bingchen Zhao",
+              "Dixing Xu",
+              "Yuxiang Wu",
+              "Zheng‐Yao Jiang"
+            ],
+            "extra": {
+              "cited_by": 103,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "469fda3f3e44",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops",
+            "url": "https://doi.org/10.48550/arxiv.2607.07663",
+            "source": "openalex",
+            "snippet": "AI systems increasingly participate in their own improvement: revising their outputs, adapting their harnesses during deployment, training on data they generate, and conducting AI research itself. This literature uses a vocabulary (\"self-refine,\" \"self-reward,\" \"self-play,\" \"self",
+            "published": "2026",
+            "authors": [
+              "Mingguang Chen",
+              "Licheng Wang",
+              "Bo Qu"
+            ],
+            "extra": {
+              "cited_by": 126,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "4b374e5084ea",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Recursive Self-Improvement in Unified Multimodal Models",
+            "url": "https://doi.org/10.48550/arxiv.2610.03002",
+            "source": "openalex",
+            "snippet": "Unified multimodal models (UMMs) understand and generate both text and images, which lets a model produce its own training data. Existing self-improvement in UMMs keeps supervision on the visual side, where image understanding judges image generation. We propose recursive cross-c",
+            "published": "2026",
+            "authors": [
+              "Huijuan Wang",
+              "Chufan Shi",
+              "Cheng Yang",
+              "Yaokang Wu",
+              "Taylor Berg-Kirkpatrick",
+              "Xuezhe Ma"
+            ],
+            "extra": {
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "109d2ac814b7",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "RegenHarness: A Robot Agent Harness with Evidence-Gated Recursive Self-Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2609.27612",
+            "source": "openalex",
+            "snippet": "Long-horizon robot execution requires a clear distinction between a model's proposal, a controller's termination, and verified task completion. We present RegenHarness, an evidence-gated robot-agent harness connecting task planning to heterogeneous robot skills. Its execution arc",
+            "published": "2026",
+            "authors": [
+              "Kailin Wang",
+              "Haoxiang Jie",
+              "Yan Yaoyuan",
+              "Zhiyou Heng",
+              "Zhaosong Li"
+            ],
+            "extra": {
+              "cited_by": 37,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "923551f9656d",
+            "domain": "doi.org",
+            "n": 6
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429"
+        ],
+        "timings": {
+          "plan": 2.6895549680000386,
+          "search": 1.0641559329999382,
+          "rank": 0.0018400339999971038,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 3.7555826340000067,
+          "total": 6.936417561000098
         },
         "nvidia": true,
         "llm_error": ""
@@ -661,420 +1129,6 @@
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "Parallelizing Flows for One-Pass Action Generation",
-      "upvotes": 92,
-      "context": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality",
-      "link": "https://huggingface.co/papers/2612.37079",
-      "question": "What does the new AI research paper \"Parallelizing Flows for One-Pass Action Generation\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "keywords",
-      "signal": "▲ 92 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"Parallelizing Flows for One-Pass Action Generation\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "Parallelizing Flows for One-Pass Action Generation AI research paper",
-          "one-pass action generation AI model significance",
-          "Parallelizing Flows generative AI action synthesis"
-        ],
-        "answer": "The search results provided do not contain a paper titled \"Parallelizing Flows for One-Pass Action Generation.\" None of the seven sources discuss this specific work or its proposals. \n\nThe available results cover related but distinct topics: SeqGAN for sequence generation [1], Spec-VLA for accelerating vision-language-action models [2], ChatGPT's handling of cultural heritage values [3], World Action Models survey [4], XUAT-Copilot for automated testing [5], LLM agent rollback frameworks [6], and VLA surveys [7][8]. If you have the full text or additional details about \"Parallelizing Flows for One-Pass Action Generation,\" I can help analyze it against these sources.",
-        "followups": [
-          "What is the core technical innovation of this parallel flow architecture?",
-          "How does one-pass generation compare to iterative action modeling methods?",
-          "What are the reported performance gains versus existing VLA approaches?"
-        ],
-        "sources": [
-          {
-            "title": "SeqGAN: Sequence Generative Adversarial Nets with Policy Gradient",
-            "url": "https://arxiv.org/abs/1609.05473v6",
-            "source": "arxiv",
-            "snippet": "As a new way of training generative models, Generative Adversarial Nets (GAN) that uses a discriminative model to guide the training of the generative model has enjoyed considerable success in generating real-valued data. However, it has limitations when the goal is for generatin",
-            "published": "2016-09-18",
-            "authors": [
-              "Lantao Yu",
-              "Weinan Zhang",
-              "Jun Wang",
-              "Yong Yu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "16a3bb67cb63",
-            "domain": "arxiv.org",
-            "n": 1
-          },
-          {
-            "title": "Spec-VLA: Speculative Decoding for Vision-Language-Action Models with Relaxed Acceptance",
-            "url": "https://arxiv.org/abs/2507.22424v2",
-            "source": "arxiv",
-            "snippet": "Vision-Language-Action (VLA) models have made substantial progress by leveraging the robust capabilities of Visual Language Models (VLMs). However, VLMs' significant parameter size and autoregressive (AR) decoding nature impose considerable computational demands on VLA models. Wh",
-            "published": "2025-07-30",
-            "authors": [
-              "Songsheng Wang",
-              "Rucheng Yu",
-              "Zhihang Yuan",
-              "Chao Yu",
-              "Feng Gao",
-              "Yu Wang"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "f2592f06c9a3",
-            "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "ChatGPT and the Generation of Digitally Born “Knowledge”: How Does a Generative AI Language Model Interpret Cultural Heritage Values?",
-            "url": "https://doi.org/10.3390/knowledge3030032",
-            "source": "openalex",
-            "snippet": "The public release of ChatGPT, a generative artificial intelligence language model, caused wide-spread public interest in its abilities but also concern about the implications of the application on academia, depending on whether it was deemed benevolent (e.g., supporting analysis",
-            "published": "2023",
-            "authors": [
-              "Dirk H. R. Spennemann"
-            ],
-            "extra": {
-              "cited_by": 134,
-              "venue": "Knowledge",
-              "license": "CC0 metadata"
-            },
-            "id": "191b63cae0bd",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "World Action Models: The Next Frontier in Embodied AI",
-            "url": "https://doi.org/10.48550/arxiv.2605.12090",
-            "source": "openalex",
-            "snippet": "Vision-Language-Action (VLA) models have achieved strong semantic generalization for embodied policy learning, yet they learn reactive observation-to-action mappings without explicitly modeling how the physical world evolves under intervention. A growing body of work addresses th",
-            "published": "2026",
-            "authors": [
-              "Siyin Wang",
-              "Junhao Shi",
-              "Zhaoyang Fu",
-              "Xinzhe He",
-              "Feihong Liu",
-              "Chenchen Yang"
-            ],
-            "extra": {
-              "cited_by": 112,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "0161a79b8d1d",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "XUAT-Copilot: Multi-Agent Collaborative System for Automated User Acceptance Testing with Large Language Model",
-            "url": "https://arxiv.org/abs/2401.02705v2",
-            "source": "arxiv",
-            "snippet": "In past years, we have been dedicated to automating user acceptance testing (UAT) process of WeChat Pay, one of the most influential mobile payment applications in China. A system titled XUAT has been developed for this purpose. However, there is still a human-labor-intensive sta",
-            "published": "2024-01-05",
-            "authors": [
-              "Zhitao Wang",
-              "Wei Wang",
-              "Zirao Li",
-              "Long Wang",
-              "Can Yi",
-              "Xinjie Xu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "0353b497c7ab",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "Generator-Assistant Stepwise Rollback Framework for Large Language Model Agent",
-            "url": "https://arxiv.org/abs/2503.02519v4",
-            "source": "arxiv",
-            "snippet": "Large language model (LLM) agents typically adopt a step-by-step reasoning framework, in which they interleave the processes of thinking and acting to accomplish the given task. However, this paradigm faces a deep-rooted one-pass issue whereby each generated intermediate thought ",
-            "published": "2025-03-04",
-            "authors": [
-              "Xingzuo Li",
-              "Kehai Chen",
-              "Yunfei Long",
-              "Xuefeng Bai",
-              "Yong Xu",
-              "Min Zhang"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "634cd097c99a",
-            "domain": "arxiv.org",
-            "n": 6
-          },
-          {
-            "title": "A Survey on Vision--Language--Action Models for Embodied AI",
-            "url": "https://doi.org/10.1109/tnnls.2025.3650584",
-            "source": "openalex",
-            "snippet": "Embodied AI is widely recognized as a cornerstone of artificial general intelligence (AGI) because it involves controlling embodied agents to perform tasks in the physical world. Building on the success of large language models (LLMs) and vision-language models (VLMs), a new cate",
-            "published": "2026",
-            "authors": [
-              "Yueen Ma",
-              "Zixing Song",
-              "Yuzheng Zhuang",
-              "Jianye Hao",
-              "Irwin King"
-            ],
-            "extra": {
-              "cited_by": 559,
-              "venue": "IEEE Transactions on Neural Networks and Learning Systems",
-              "license": "CC0 metadata"
-            },
-            "id": "6ad967991074",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "The Metacognitive Demands and Opportunities of Generative AI",
-            "url": "https://doi.org/10.1145/3613904.3642902",
-            "source": "openalex",
-            "snippet": "Generative AI (GenAI) systems offer unprecedented opportunities for transforming professional and personal work, yet present challenges around prompting, evaluating and relying on outputs, and optimizing workflows. We argue that metacognition—the psychological ability to monitor ",
-            "published": "2024",
-            "authors": [
-              "Lev Tankelevitch",
-              "Viktor Nikolaus Kewenig",
-              "Auste Simkute",
-              "Ava Elizabeth Scott",
-              "Advait Sarkar",
-              "Abigail J. Sellen"
-            ],
-            "extra": {
-              "cited_by": 776,
-              "venue": "CHI Conference on Human Factors in Computing Systems",
-              "license": "CC0 metadata"
-            },
-            "id": "d6a1498134fe",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.5191708909999306,
-          "search": 3.6537353120000944,
-          "rank": 0.0048837319999393,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 4.177866909000045,
-          "total": 9.156542069000011
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.3333333333333333,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "github",
-      "topic": "21ar/open-ui",
-      "context": "A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.",
-      "stars": 4245,
-      "language": "Python",
-      "created": "2026-12-21",
-      "link": "https://github.com/21ar/open-ui",
-      "question": "What is the new open-source project open-ui (A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.), and why is it getting attention?",
-      "focus": "all",
-      "category": "software",
-      "category_by": "keywords",
-      "signal": "★ 4,245 GitHub stars since 2026-12-21 · Python",
-      "result": {
-        "question": "What is the new open-source project open-ui (A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.), and why is it getting attention?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "open-ui GitHub repository",
-          "open-source UI interactions design trends",
-          "open-ui design system motion patterns"
-        ],
-        "answer": "Open-ui is a curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers. It is gaining attention as a practical resource for implementing modern design systems [1][2].\n\nThe collection addresses a common gap in frontend development: while design systems maintain consistency across pages and releases, documentation and component libraries often fail to capture how interface patterns are actually implemented, reused, and adapted in practice [3]. Open-ui provides structured evidence of recurring UI patterns and their evolution, supporting both designers and developers in maintaining consistent interfaces [3].\n\nThe resource encompasses motion graphic design principles, which combine design with motion graphics and video production [2]. These principles are essential for good motion design, whether creating kinetic typography, film opening sequences, or television channel identification logos [2]. Designers transitioning from traditional graphic design often incorporate these motion principles, while others come from filmmaking, editing, or animation backgrounds [2].\n\nOpen-ui's attention stems from its practical approach to tracking design system evolution across commits [3]. The collection helps frontend teams understand how UI patterns change over time, enabling better maintenance and change auditing. By providing real-world examples of motion patterns and design guides, it serves as a reference for implementing consistent, modern interfaces across different platforms and devices.",
-        "followups": [
-          "What UI patterns are included in the collection?",
-          "How does it differ from existing design system docs?",
-          "Can it help with motion design implementation?"
-        ],
-        "sources": [
-          {
-            "title": "Fluent Design System",
-            "url": "https://en.wikipedia.org/wiki/Fluent_Design_System",
-            "source": "wikipedia",
-            "snippet": "Fluent Design System (codenamed \"Project Neon\") is a design language developed in 2017 by Microsoft. Fluent Design is a revamp of Microsoft Design Language 2 (\"Metro\") that includes guidelines for the designs and interactions used within software designed for the company's Window",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-28T22:39:49Z",
-              "wikidata": "Q29900635"
-            },
-            "id": "b946ea03b331",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
-          {
-            "title": "Motion graphic design",
-            "url": "https://en.wikipedia.org/wiki/Motion_graphic_design",
-            "source": "wikipedia",
-            "snippet": "Motion graphic design, also known as motion design, is a subset of graphic design which combines design with motion graphics and video production. Examples include kinetic typography and graphics used in film and television opening sequences, and station identification logos of s",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-10-18T07:17:25Z",
-              "wikidata": "Q34997"
-            },
-            "id": "704b32c59c63",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "DesignEvo: Recovering and Tracking Repository-Level Implemented Design Systems Across Commits",
-            "url": "https://arxiv.org/abs/2611.32020v1",
-            "source": "arxiv",
-            "snippet": "Modern frontend applications rely on design systems to maintain consistency across pages and releases. However, documentation and component libraries do not fully capture how interface patterns are implemented, reused, and adapted in practice. Existing UI analysis techniques focu",
-            "published": "2026-11-24",
-            "authors": [
-              "Mingyue Yuan",
-              "Jinbo Yang",
-              "Jieshan Chen",
-              "Aorui Yang",
-              "Aaron Quigley",
-              "Gelareh Mohammadi"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "fda687dc5690",
-            "domain": "arxiv.org",
-            "n": 3
-          },
-          {
-            "title": "Anamnesis: An Open-Source Platform for Large-Scale Backstory-Conditioned Survey Simulation",
-            "url": "https://arxiv.org/abs/2607.10628v2",
-            "source": "arxiv",
-            "snippet": "We present Anamnesis, an interactive system for demographically controllable survey simulation using large language models. Open-source and designed for non-technical users/researchers, Anamnesis enables the prototyping and stress-testing of survey instruments on virtual populati",
-            "published": "2026-07-12",
-            "authors": [
-              "Song-Ze Yu",
-              "Joseph Suh",
-              "Serina Chang",
-              "David M. Chan"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "af91fe4b3727",
-            "domain": "arxiv.org",
-            "n": 4
-          },
-          {
-            "title": "Show HN: My open-source tool for visualizing Crossplane resources",
-            "url": "https://github.com/corpobit/crossview",
-            "source": "hackernews",
-            "snippet": "Hi HN, We just released Crossview 3.1.0, an open-source tool to visualize Crossplane compositions, managed resources, and claims as interactive graphs. Since the initial launch, we’ve focused on making Crossview more powerful and reliable for real-world Crossplane users. In this ",
-            "published": "2025-12-24",
-            "authors": [
-              "moeidheidari"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=46378929"
-            },
-            "id": "2ccd728dfdbe",
-            "domain": "github.com",
-            "n": 5
-          },
-          {
-            "title": "Ask HN: Would you participate in a messageboard for open source UX ideas?",
-            "url": "https://news.ycombinator.com/item?id=10766909",
-            "source": "hackernews",
-            "snippet": "Hi, I'd love to hear feedback on the following idea: a messageboard where people can review and discuss interface ideas for software or hardware. For some time, I have been thinking of creating a discussion board where people can post interface ideas for open source software. The",
-            "published": "2015-12-20",
-            "authors": [
-              "open-source-ux"
-            ],
-            "extra": {
-              "points": 9,
-              "comments": 9,
-              "discussion": "https://news.ycombinator.com/item?id=10766909"
-            },
-            "id": "81304a7efb79",
-            "domain": "news.ycombinator.com",
-            "n": 6
-          },
-          {
-            "title": "Ask HN: How to visualize UI interactions?",
-            "url": "https://news.ycombinator.com/item?id=17840758",
-            "source": "hackernews",
-            "snippet": "Hello everyone! My request is kind of difficult to explain, so please bear with me. The problem: Using an Android device and an app, I record the screen. What I get is data (in JSON format) with coordinates of any UI elements (buttons, texts etc). What I want to do is simulate an",
-            "published": "2018-08-25",
-            "authors": [
-              "dbof"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=17840758"
-            },
-            "id": "34fd1fd29a97",
-            "domain": "news.ycombinator.com",
-            "n": 7
-          },
-          {
-            "title": "A UI Design Case Study and a Prototype of a Travel Search Engine",
-            "url": "https://arxiv.org/abs/1005.2072v1",
-            "source": "arxiv",
-            "snippet": "We review a case study of a UI design project for a complete travel search engine system prototype for regular and corporate users. We discuss various usage scenarios, guidelines, and so for, and put them into a web-based prototype with screenshots and the like. We combined into ",
-            "published": "2010-05-12",
-            "authors": [
-              "Serguei A. Mokhov",
-              "Mashrur Mia",
-              "Petr Solodov",
-              "Kai Zhao",
-              "Jihed Halimi"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "236d92b76801",
-            "domain": "arxiv.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.5206509089999827,
-          "search": 1.6220850770000652,
-          "rank": 0.009584917999973186,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 2.152392357999929,
-          "total": 6.534857239999951
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 10,
-        "citation_coverage": 0.7,
-        "citation_validity": 1.0,
-        "faithfulness": 0.8571428571428571
       }
     }
   ]
