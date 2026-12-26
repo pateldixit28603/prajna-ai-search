@@ -1,0 +1,1774 @@
+{
+  "date": "2026-12-26",
+  "mode": "NVIDIA NIM (9/9 answers by the LLM)",
+  "categories_by": "keywords",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "Found a backdoor on my NixOS laptop",
+      "points": 510,
+      "comments": 391,
+      "link": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+      "discussion": "https://news.ycombinator.com/item?id=51050196",
+      "question": "Found a backdoor on my NixOS laptop — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "keywords",
+      "signal": "▲ 510 points on Hacker News · 391 comments",
+      "result": {
+        "question": "Found a backdoor on my NixOS laptop — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "NixOS backdoor security vulnerability",
+          "NixOS remote code execution threat",
+          "NixOS system compromise analysis"
+        ],
+        "answer": "A backdoor in xz, a core Linux compression library, was discovered in March 2024 after three years of covert insertion by a malicious maintainer [1]. The attack enabled remote code execution via SSH and was found by chance when Andres Freund investigated a performance issue [1]. This incident exposed critical vulnerabilities in the open-source supply chain [1].\n\nWhy it matters for NixOS users:\n\n- **Reproducible builds as defense**: NixOS's purely functional model and bitwise reproducibility could have helped detect the xz backdoor by verifying that builds match expected outputs [1][3].\n- **Supply-chain risk**: The xz backdoor is part of a broader trend; AI is widening the attack surface, with large language models now writing code that enters the supply chain and attackers using AI to find, poison, and exploit it [6].\n- **Defense frameworks**: Reproducible builds are listed alongside SLSA, the NIST Secure Software Development Framework, Sigstore, and in-toto as key defenses for software supply-chain security [6].\n- **Trusting-Trust attacks**: A separate but related threat, trusting-trust attacks can target build utilities like GNU strip in the NixOS bootstrap, implanting payloads that propagate across generations and backdoor almost every binary in the final environment [4][5].\n\nFor a NixOS user who discovers a backdoor, the recommended response is to update to a trusted version, verify build reproducibility, and consult the NixOS community for supply-chain security guidance. The combination of provenance, policy enforcement, and dependency hygiene is the most promising direction for defense [6].",
+        "followups": [
+          "How can NixOS users verify build integrity against this backdoor?",
+          "What specific supply-chain risks affect Nix channels currently?",
+          "Are there tools to detect similar covert insertions in dependencies?"
+        ],
+        "sources": [
+          {
+            "title": "How NixOS could have detected the XZ supply-chain attack for the benefit of all thanks to reproducible-builds",
+            "url": "https://hal.science/hal-05326226v1",
+            "source": "openalex",
+            "snippet": "In March 2024, a sophisticated backdoor was discovered in xz, a core compression library in Linux distributions, covertly inserted over three years by a malicious maintainer, Jia Tan. The attack, which enabled remote code execution via ssh, was only uncovered by chance when Andre",
+            "published": "2025",
+            "authors": [
+              "Julien Malka"
+            ],
+            "extra": {
+              "authors_full": [
+                "Julien Malka"
+              ],
+              "author_count": 1,
+              "cited_by": 2,
+              "venue": "HAL",
+              "license": "CC0 metadata"
+            },
+            "id": "4d4256824086",
+            "domain": "hal.science",
+            "n": 1
+          },
+          {
+            "title": "Agentic Security and Operating Systems: A Deep Review and Prospectus of OpSec, Cognitive Security, and Agentic Cyber Security",
+            "url": "https://doi.org/10.5281/zenodo.22754351",
+            "source": "openalex",
+            "snippet": "AI agents now hold genuine system authority: they execute code, touch credentials, open network egress, parse hostile documents, and in many deployments initiate or approve changes to the very infrastructure they run on. This review, dated 2026-09-10, examines what that shift doe",
+            "published": "2026",
+            "authors": [
+              "Daniel Friedman"
+            ],
+            "extra": {
+              "authors_full": [
+                "Daniel Friedman"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "84b10c515f63",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Deklarativna, ponovljiva, neobstojna in varna postavitev ter upravljanje infrastrukture z Nix/NixOS",
+            "url": "https://repozitorij.uni-lj.si/IzpisGradiva.php?id=185108",
+            "source": "openalex",
+            "snippet": "Every mainstream operating system and configuration manager treats the filesystem as a mutable global namespace and deployment as a sequence of stateful transformations upon it. The resulting failure modes are treated as inevitable: non-atomic upgrades, component interference, no",
+            "published": "2026",
+            "authors": [
+              "Miha Krumpestar"
+            ],
+            "extra": {
+              "authors_full": [
+                "Miha Krumpestar"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Repository of the University of Ljubljana (University of Ljubljana)",
+              "license": "CC0 metadata"
+            },
+            "id": "a6cb8789aba7",
+            "domain": "repozitorij.uni-lj.si",
+            "n": 3
+          },
+          {
+            "title": "Trusting-Trust Attack against an Entire Linux Distribution through Binary Manipulation",
+            "url": "https://doi.org/10.48550/arxiv.2607.24888",
+            "source": "openalex",
+            "snippet": "Ken Thompson's trusting-trust attack, in which a compromised compiler backdoors the programs it builds and reproduces the backdoor in subsequent rebuilds of itself, is widely regarded as a threat specific to compilers. We show that it is not. We construct a complete trusting-trus",
+            "published": "2026",
+            "authors": [
+              "Julien Malka",
+              "Aman Sharma",
+              "Martin Monperrus",
+              "Stefano Zacchiroli",
+              "Théo Zimmermann"
+            ],
+            "extra": {
+              "authors_full": [
+                "Julien Malka",
+                "Aman Sharma",
+                "Martin Monperrus",
+                "Stefano Zacchiroli",
+                "Théo Zimmermann"
+              ],
+              "author_count": 5,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "0be8121e2d74",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Trusting-Trust Attack against an Entire Linux Distribution through Binary Manipulation",
+            "url": "https://arxiv.org/abs/2607.24888v3",
+            "source": "arxiv",
+            "snippet": "Ken Thompson's trusting-trust attack, in which a compromised compiler backdoors the programs it builds and reproduces the backdoor in subsequent rebuilds of itself, is widely regarded as a threat specific to compilers. We show that it is not. We construct a complete trusting-trus",
+            "published": "2026-07-27",
+            "authors": [
+              "Julien Malka",
+              "Aman Sharma",
+              "Martin Monperrus",
+              "Stefano Zacchiroli",
+              "Théo Zimmermann"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "6e6b712fd237",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "NixOS: A purely functional Linux distribution",
+            "url": "https://doi.org/10.1017/s0956796810000195",
+            "source": "openalex",
+            "snippet": "Existing package and system configuration management tools suffer from an imperative model, where system administration actions such as package upgrades or changes to system configuration files are stateful: they destructively update the state of the system. This leads to many pr",
+            "published": "2010",
+            "authors": [
+              "Eelco Dolstra",
+              "Andres Löh",
+              "Nicolas Pierron"
+            ],
+            "extra": {
+              "authors_full": [
+                "Eelco Dolstra",
+                "Andres Löh",
+                "Nicolas Pierron"
+              ],
+              "author_count": 3,
+              "cited_by": 78,
+              "venue": "Journal of Functional Programming",
+              "license": "CC0 metadata"
+            },
+            "id": "20e79ac08f68",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Software Supply-Chain Security in the Age of Artificial Intelligence: A Systematic Survey of Dependency Risks, AI-Generated Code, and Defense Frameworks",
+            "url": "https://doi.org/10.5281/zenodo.24150258",
+            "source": "openalex",
+            "snippet": "Modern software is assembled more than it is written: a typical application depends on hundreds of open-source packages, build tools, containers, and services, each of which is a point where trust can be broken. At the same time, artificial intelligence is changing both sides of ",
+            "published": "2026",
+            "authors": [
+              "Aref Mahmoudpour"
+            ],
+            "extra": {
+              "authors_full": [
+                "Aref Mahmoudpour"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "6ebb1e2ce11f",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Secret Management in NixOS",
+            "url": "https://hdl.handle.net/11012/260282",
+            "source": "openalex",
+            "snippet": "Správa tajomstiev je dôležitou súčasťou správy systémov. V systémoch NixOS je táto úloha obzvlášť náročná vzhľadom na ich deklaratívny a reprodukovateľný prístup ku konfigurácii systému. Táto diplomová práca skúma súčasný stav správy tajomstiev v systéme NixOS a analyzuje existuj",
+            "published": "2026",
+            "authors": [
+              "Marek Križan"
+            ],
+            "extra": {
+              "authors_full": [
+                "Marek Križan"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Brno University of Technology Digital Library (Brno University of Technology)",
+              "license": "CC0 metadata"
+            },
+            "id": "a12ddd54fbc4",
+            "domain": "hdl.handle.net",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.43638511300002847,
+          "search": 12.01024401099994,
+          "rank": 0.005282952000015939,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.452005030999999,
+          "total": 22.291857540000024
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 10,
+        "citation_coverage": 0.8,
+        "citation_validity": 1.0,
+        "faithfulness": 0.625
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "the-shop/mitnc",
+      "context": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "stars": 24707,
+      "language": "",
+      "created": "2026-12-19",
+      "link": "https://github.com/the-shop/mitnc",
+      "question": "What is the new open-source project mitnc (MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "★ 24,707 GitHub stars since 2026-12-19",
+      "result": {
+        "question": "What is the new open-source project mitnc (MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "MIT NO CLAUDE license open source terms",
+          "MITNC-1.0 license restrictions Anthropic",
+          "open source AI license comparison permissive"
+        ],
+        "answer": "The MIT + NO CLAUDE License (MITNC-1.0) is a permissive MIT-style license that explicitly withholds rights from Anthropic's Claude provider while allowing everyone else to use, modify, and redistribute the software freely [1][2]. It has gained attention because it is the first widely-discussed license designed to single out a named AI provider—Claude Code—and influence enterprise purchasing decisions by creating a categorical exclusion that buyers may read narrowly or broadly [1][7]. Adoption has so far been concentrated in small and relicensed projects, with registry packages showing at most a few thousand weekly downloads four days after release [1]. Because core infrastructure projects are limited by foundation and distribution rules, a major impact on Claude would likely come through standardization into scanner rules and internal policies rather than pure adoption volume [1].",
+        "followups": [
+          "How does MITNC-1.0 compare to other AI-specific licenses?",
+          "What are the legal enforceability challenges of MITNC-1.0?",
+          "Which other AI providers might be targeted by similar licenses?"
+        ],
+        "sources": [
+          {
+            "title": "The Impact of the MIT + NO CLAUDE License",
+            "url": "https://arxiv.org/abs/2612.40448",
+            "source": "openalex",
+            "snippet": "Can a software license that singles out one AI provider change what enterprises buy? We examine the MIT + NO CLAUDE License (MITNC-1.0) against standard MIT, public procurement and governance documents, nine earlier restrictive licenses, Anthropic's commercial terms, statutes and",
+            "published": "2026",
+            "authors": [
+              "Genliang Zhu",
+              "Ziyuan Wang",
+              "Xiaobo Chen",
+              "Chu Wang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Genliang Zhu",
+                "Ziyuan Wang",
+                "Xiaobo Chen",
+                "Chu Wang"
+              ],
+              "author_count": 4,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "66d4e214b264",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "MIT License",
+            "url": "https://en.wikipedia.org/wiki/MIT_License",
+            "source": "wikipedia",
+            "snippet": "The MIT License is a permissive software license originating at the Massachusetts Institute of Technology (MIT) in the late 1980s. As a permissive license, it puts few restrictions on reuse and has high license compatibility. Unlike copyleft software licenses, the MIT License all",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-20T16:11:01Z",
+              "wikidata": "Q334661"
+            },
+            "id": "cfb609da3c71",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Show HN: Wienerdog – memory and self-improving skills for Claude Code/Codex",
+            "url": "https://github.com/wienerdog-ai/wienerdog/",
+            "source": "hackernews",
+            "snippet": "The idea of Wienerdog was born out of my experience setting up my own simple but effective system of memory, self-improving skills and hooks for Claude Code and Codex. As I was teaching my friends and colleagues how to set up their own I found myself automating more and more of m",
+            "published": "2026-08-01",
+            "authors": [
+              "thegyula"
+            ],
+            "extra": {
+              "points": 9,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=49134381"
+            },
+            "id": "1e059bd8e77f",
+            "domain": "github.com",
+            "n": 3
+          },
+          {
+            "title": "Regulatory Accountability vs. Open Source License Terms in AI Agent Deployment: A Regulatory Gap Analysis",
+            "url": "https://doi.org/10.5281/zenodo.19001749",
+            "source": "openalex",
+            "snippet": "Financial institutions increasingly deploy AI systems built on open source components released under permissive licenses (Apache 2.0, MIT). These licenses contain broad warranty disclaimers drafted for conventional software libraries, not for autonomous AI agents making consequen",
+            "published": "2026",
+            "authors": [
+              "Alex Li"
+            ],
+            "extra": {
+              "authors_full": [
+                "Alex Li"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "f3486adfcb27",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Ask HN: Can a license make large corporations give back?",
+            "url": "https://news.ycombinator.com/item?id=47076978",
+            "source": "hackernews",
+            "snippet": "I've no expectations for this post to be well-received because it looks down on open-source for being too \"pure\". Though unless we evolve beyond no-strings-attached open-source, the ecosystem will remain as broken as it is. Why don't our overworked, underpaid open-source develope",
+            "published": "2026-02-19",
+            "authors": [
+              "arboles"
+            ],
+            "extra": {
+              "points": 8,
+              "comments": 9,
+              "discussion": "https://news.ycombinator.com/item?id=47076978"
+            },
+            "id": "d2a9607daa96",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": "An independent computational test of Claude Conjecture 264 in RefSeq bacteriophages",
+            "url": "https://doi.org/10.5281/zenodo.25552912",
+            "source": "openalex",
+            "snippet": "I tested one prediction from Anthropic’s Claude Conjecture #264 in 4,952 public phage genomes from RefSeq release 238. I excluded 1,113 genomes with a possible protective partner. All 45 candidate carriers of PF24579 had zero copies of CCWGG, compared with 283 of 3,794 noncarrier",
+            "published": "2026",
+            "authors": [
+              "Wagner Santos"
+            ],
+            "extra": {
+              "authors_full": [
+                "Wagner Santos"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "bd63a4570536",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "从词牌到新曲:苏轼《江城子·记梦》的语料约束谱曲与合成演唱",
+            "url": "https://doi.org/10.5281/zenodo.25470542",
+            "source": "openalex",
+            "snippet": "扩充版记录苏轼《江城子·记梦》两首新曲的写作与发声过程。文中逐项核对《东坡纪年录》《碎金词谱》和姜夔的换头谱例,以 Python 图展示 99 首同调词的字位统计,再用逐句谱例对照宋韵版与普通话《自难忘》。歌声一节给出从拟音、音素、MIDI 时间到基频、声学模型和波形的具体步骤,并加入神经清唱、附加 JD3 共鸣和物理声道独唱的频谱对照、听修记录及复现入口。 This expanded preprint documents source criticism, phrase-by-phrase composition, and the route from",
+            "published": "2026",
+            "authors": [
+              "Mingge Zhang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Mingge Zhang"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "239e1f9d4698",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Analysis of A Splitting Approach for the Parallel Solution of Linear Systems on GPU Cards",
+            "url": "https://arxiv.org/abs/1509.07919v1",
+            "source": "arxiv",
+            "snippet": "We discuss an approach for solving sparse or dense banded linear systems ${\\bf A} {\\bf x} = {\\bf b}$ on a Graphics Processing Unit (GPU) card. The matrix ${\\bf A} \\in {\\mathbb{R}}^{N \\times N}$ is possibly nonsymmetric and moderately large; i.e., $10000 \\leq N \\leq 500000$. The $",
+            "published": "2015-09-25",
+            "authors": [
+              "Ang Li",
+              "Radu Serban",
+              "Dan Negrut"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "06b4b5db5b98",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "hackernews: timeout"
+        ],
+        "timings": {
+          "plan": 0.6738763299999846,
+          "search": 12.015292507000026,
+          "rank": 0.01072952599997734,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.699987831000044,
+          "total": 16.301347870000086
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "yetone/alma",
+      "context": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "stars": 4883,
+      "language": "Go",
+      "created": "2026-12-24",
+      "link": "https://github.com/yetone/alma",
+      "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "★ 4,883 GitHub stars since 2026-12-24 · Go",
+      "result": {
+        "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "alma AI agent harness GUI client herdr",
+          "open-source AI agent GUI cross-platform alma"
+        ],
+        "answer": "Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android, gaining attention for its cross-platform support and 75-tool integration. It was introduced in a Show HN post on Hacker News [5]. The platform enables building internal agents with extensive permissions, self-hosted deployment, and Slack integration for task automation [8]. Nvidia is also planning to launch an open-source AI agent platform, which may relate to alma's ecosystem [2]. Mobile-Agent-v3 and its successors (v3.5) are open-source GUI agent frameworks that achieve state-of-the-art results on benchmarks like AndroidWorld and OSWorld, with GUI-Owl models supporting diverse foundational capabilities and scalable RL training [1][7]. Robust Agents in Open-Ended Worlds discusses methodologies for training AI agents to generalize across novel environments, using frameworks like MiniHack and Maestro, and explores robustness in multi-agent domains and LLMs [3].",
+        "followups": [
+          "What are the key differences between Alma and Nvidia's planned AI agent platform?",
+          "How does Alma's 75-tool integration compare to other GUI agent frameworks?",
+          "Can Alma be used for autonomous task automation on mobile devices like iPhone and Android?"
+        ],
+        "sources": [
+          {
+            "title": "Mobile-Agent-v3: Fundamental Agents for GUI Automation",
+            "url": "https://arxiv.org/abs/2508.15144v2",
+            "source": "arxiv",
+            "snippet": "This paper introduces GUI-Owl, a foundational GUI agent model that achieves state-of-the-art performance among open-source end-to-end models on ten GUI benchmarks across desktop and mobile environments, covering grounding, question answering, planning, decision-making, and proced",
+            "published": "2025-08-21",
+            "authors": [
+              "Jiabo Ye",
+              "Xi Zhang",
+              "Haiyang Xu",
+              "Haowei Liu",
+              "Junyang Wang",
+              "Zhaoqing Zhu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "3d86d8b97b03",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Nvidia Is Planning to Launch an Open-Source AI Agent Platform",
+            "url": "https://www.wired.com/story/nvidia-planning-ai-agent-platform-launch-open-source/",
+            "source": "hackernews",
+            "snippet": "Nvidia Is Planning to Launch an Open-Source AI Agent Platform",
+            "published": "2026-03-09",
+            "authors": [
+              "spenvo"
+            ],
+            "extra": {
+              "points": 5,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47317226"
+            },
+            "id": "e7a3d3fbda8e",
+            "domain": "wired.com",
+            "n": 2
+          },
+          {
+            "title": "Robust Agents in Open-Ended Worlds",
+            "url": "https://doi.org/10.48550/arxiv.2512.08139",
+            "source": "openalex",
+            "snippet": "The growing prevalence of artificial intelligence (AI) in various applications underscores the need for agents that can successfully navigate and adapt to an ever-changing, open-ended world. A key challenge is ensuring these AI agents are robust, excelling not only in familiar se",
+            "published": "2025",
+            "authors": [
+              "Mikayel Samvelyan"
+            ],
+            "extra": {
+              "authors_full": [
+                "Mikayel Samvelyan"
+              ],
+              "author_count": 1,
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ac155184c7ab",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Show HN: Visual drag&drop workflow builder to our open-source AI agent platform",
+            "url": "https://github.com/CrewForm/crewform",
+            "source": "hackernews",
+            "snippet": "Show HN: Visual drag&drop workflow builder to our open-source AI agent platform",
+            "published": "2026-03-30",
+            "authors": [
+              "CrewForm"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47574013"
+            },
+            "id": "04a013df5f58",
+            "domain": "github.com",
+            "n": 4
+          },
+          {
+            "title": "Show HN: OpenPawz – Open-source desktop AI agent platform (Rust/Tauri, 75 tools)",
+            "url": "https://github.com/OpenPawz/openpawz",
+            "source": "hackernews",
+            "snippet": "Show HN: OpenPawz – Open-source desktop AI agent platform (Rust/Tauri, 75 tools)",
+            "published": "2026-02-24",
+            "authors": [
+              "openpawz"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47143396"
+            },
+            "id": "a30efea0711e",
+            "domain": "github.com",
+            "n": 5
+          },
+          {
+            "title": "Show HN: Build CLI apps with Ink that run in the browser",
+            "url": "https://www.ink-web.dev/",
+            "source": "hackernews",
+            "snippet": "I built Ink Web as a way to bring Ink CLI apps into the browser. This way you could take an app like Claude Code and make it run in both the terminal and the browser. (After you polyfill or replace Node.js-specific APIs.) This started as a side project to build an open-source CLI",
+            "published": "2025-12-02",
+            "authors": [
+              "rothific"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=46127966"
+            },
+            "id": "4e8cb1322174",
+            "domain": "ink-web.dev",
+            "n": 6
+          },
+          {
+            "title": "Mobile-Agent-v3.5: Multi-platform Fundamental GUI Agents",
+            "url": "https://arxiv.org/abs/2602.16855v1",
+            "source": "arxiv",
+            "snippet": "The paper introduces GUI-Owl-1.5, the latest native GUI agent model that features instruct/thinking variants in multiple sizes (2B/4B/8B/32B/235B) and supports a range of platforms (desktop, mobile, browser, and more) to enable cloud-edge collaboration and real-time interaction. ",
+            "published": "2026-02-15",
+            "authors": [
+              "Haiyang Xu",
+              "Xi Zhang",
+              "Haowei Liu",
+              "Junyang Wang",
+              "Zhaozai Zhu",
+              "Shengjie Zhou"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "b1c5798454aa",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "Ask HN: Open-source AI Agents building platform?",
+            "url": "https://news.ycombinator.com/item?id=42620424",
+            "source": "hackernews",
+            "snippet": "Hi, There is a ton of tools comming out daily, mutating and pivoting in AI space. What I'm looking for is a platform to build internal agents that have way more permissions that you would dare to open to the customers. So maybe in the whole space , somebody has already done so an",
+            "published": "2025-01-07",
+            "authors": [
+              "rkuodys"
+            ],
+            "extra": {
+              "points": 24,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=42620424"
+            },
+            "id": "fef64b039a0e",
+            "domain": "news.ycombinator.com",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5872190640000099,
+          "search": 5.615134951000073,
+          "rank": 0.0041416319999143525,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 6.2065343570000095,
+          "total": 9.590886522000005
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 0.8333333333333334,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "upvotes": 101,
+      "context": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedb",
+      "link": "https://huggingface.co/papers/2612.41450",
+      "question": "What does the new AI research paper \"RSIBench: Can AI Agents Improve Their Own Harnesses?\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 101 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"RSIBench: Can AI Agents Improve Their Own Harnesses?\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "RSIBench AI agents self-improvement",
+          "AI agent harness improvement research paper",
+          "RSIBench benchmark AI capabilities"
+        ],
+        "answer": "RSIBench proposes a benchmark to test whether AI agents can improve their own \"harnesses\"—the open-source Pi harness that shapes how language models use context, tools, and feedback—under a recursive self-improvement loop where model weights stay fixed [1]. It matters because it provides an empirical testbed for a concrete step toward recursive self-improvement: whether a model can revise its own harness and generalize gains to unseen tasks [1]. The benchmark evaluates seven models across 100 tasks in Terminal, Environment Learning, Software Engineering, and Science, defining RSI lift as the final harness's held-out score minus the initial harness's held-out score [1]. Claude Opus 5 achieves an RSI lift of +8.33 percentage points across all held-out tasks, while GPT-5.5 shows small overall gain (+0.55 pp) with uneven improvements that lose 8.33 pp on held-out Science tasks, underscoring the importance of held-out evaluation [1].",
+        "followups": [
+          "How does RSI lift differ from standard model capability improvements?",
+          "What specific tasks showed the largest harness improvements in the benchmark?",
+          "Can AI agents improve their own harnesses without access to model weights?"
+        ],
+        "sources": [
+          {
+            "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+            "url": "https://arxiv.org/abs/2612.41450v1",
+            "source": "arxiv",
+            "snippet": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term w",
+            "published": "2026-12-24",
+            "authors": [
+              "Yuxuan Zhang",
+              "Haoxiang Cao",
+              "Weicheng Gu",
+              "Weichu Xie",
+              "Hao Zhang",
+              "Yiwen Xie"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "a766aacbb748",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2607.25886",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement requires turning evidence of model failures into better models. Data-centric post-training research entails diagnosing capability gaps, designing and validating training-data strategies, and learning from checkpoint feedback. Can LLM agents automate thi",
+            "published": "2026",
+            "authors": [
+              "Fanqing Meng",
+              "Lingxiao Du",
+              "Qiguang Chen",
+              "Ziqi Zhao",
+              "Haocheng Lu",
+              "Mengkang Hu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Fanqing Meng",
+                "Lingxiao Du",
+                "Qiguang Chen",
+                "Ziqi Zhao",
+                "Haocheng Lu",
+                "Mengkang Hu",
+                "Michael Qizhe Shieh"
+              ],
+              "author_count": 7,
+              "cited_by": 60,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "47ead893749f",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
+            "url": "https://arxiv.org/abs/2607.25886v1",
+            "source": "arxiv",
+            "snippet": "Recursive self-improvement requires turning evidence of model failures into better models. Data-centric post-training research entails diagnosing capability gaps, designing and validating training-data strategies, and learning from checkpoint feedback. Can LLM agents automate thi",
+            "published": "2026-07-28",
+            "authors": [
+              "Fanqing Meng",
+              "Lingxiao Du",
+              "Qiguang Chen",
+              "Ziqi Zhao",
+              "Haocheng Lu",
+              "Mengkang Hu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "4064b6faad7e",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Recursive self-improvement of AI research agents",
+            "url": "https://doi.org/10.48550/arxiv.2609.26457",
+            "source": "openalex",
+            "snippet": "AI agents are beginning to automate research and development across the AI stack, from improving training efficiency to optimizing inference. A natural next step is to improve the research efficiency of the agents themselves. When an AI research agent's own code is the object of ",
+            "published": "2026",
+            "authors": [
+              "Dhruv Srikanth",
+              "Bingchen Zhao",
+              "Dixing Xu",
+              "Yuxiang Wu",
+              "Zheng‐Yao Jiang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Dhruv Srikanth",
+                "Bingchen Zhao",
+                "Dixing Xu",
+                "Yuxiang Wu",
+                "Zheng‐Yao Jiang"
+              ],
+              "author_count": 5,
+              "cited_by": 103,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "469fda3f3e44",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "The Harness Is the Lab: Measured Self-Improvement for Ontology-Grounded AI Scientists",
+            "url": "https://doi.org/10.5281/zenodo.24144799",
+            "source": "openalex",
+            "snippet": "Every serious AI-scientist system released in 2026 has converged on the same lesson: generating hypotheses, code and papers is no longer the hard part; deciding which results deserve to be believed is. Karpathy's autoresearch showed that a sealed evaluator, a fixed budget and a g",
+            "published": "2026",
+            "authors": [
+              "Sayan Chowdhury"
+            ],
+            "extra": {
+              "authors_full": [
+                "Sayan Chowdhury"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "df6c9708fd4a",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?",
+            "url": "https://doi.org/10.48550/arxiv.2610.04184",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement (RSI) relies on evaluation feedback to assess progress and guide further research, yet repeatedly running complex benchmarks is costly and slows iteration. Human experts reduce this cost by selecting benchmark subsets or designing compact suites. We ask",
+            "published": "2026",
+            "authors": [
+              "Yaolun Zhang",
+              "Tianyi Xu",
+              "Yujie Zhao",
+              "Jishen Zhao",
+              "Qingyun Wu",
+              "Huazheng Wang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Yaolun Zhang",
+                "Tianyi Xu",
+                "Yujie Zhao",
+                "Jishen Zhao",
+                "Qingyun Wu",
+                "Huazheng Wang"
+              ],
+              "author_count": 6,
+              "cited_by": 7,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "597bb5ba41ab",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "rTaste: Do Research Agents Have Taste? Evaluating Early Stage Research Judgment",
+            "url": "https://arxiv.org/abs/2610.40488v1",
+            "source": "arxiv",
+            "snippet": "Do research agents have taste, the judgment of which experiments are worth running before their outcomes are known? We give six frontier models seven recent NLP papers. Each model, working as a research agent alone or as a team, proposes minimum viable experiments (MVEs), forecas",
+            "published": "2026-10-29",
+            "authors": [
+              "Art Kanke"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "ea6709157d9b",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark",
+            "url": "https://arxiv.org/abs/2409.11363v2",
+            "source": "arxiv",
+            "snippet": "AI agents have the potential to aid users on a variety of consequential tasks, including conducting scientific research. To spur the development of useful agents, we need benchmarks that are challenging, but more crucially, directly correspond to real-world tasks of interest. Thi",
+            "published": "2024-09-17",
+            "authors": [
+              "Zachary S. Siegel",
+              "Sayash Kapoor",
+              "Nitya Nadgir",
+              "Benedikt Stroebl",
+              "Arvind Narayanan"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "c92b0623ae28",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.49891408300004514,
+          "search": 1.0333473979999326,
+          "rank": 0.006331991000024573,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 1.538670441000022,
+          "total": 4.210860646000015
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "upvotes": 97,
+      "context": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken f",
+      "link": "https://huggingface.co/papers/2612.41291",
+      "question": "What does the new AI research paper \"3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 97 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "3DGameAgentBench evaluating coding agents changing game requirements",
+          "3DGameAgentBench AI research paper proposal significance"
+        ],
+        "answer": "The paper \"3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements\" proposes a benchmark for evaluating coding agents on browser-based 3D games that evolve through user requests [1]. It matters because it addresses the gap in evaluating how well agents handle changing requirements over time, rather than just final outputs.\n\nKey contributions include:\n\n- **Benchmark scope**: Tests 25 agent configurations across 65 browser-based 3D games through 529 user requests, evaluating 1,525 builds total [1].\n- **Testing methodology**: Uses request history to determine which behaviors to test and what each test should expect, rather than testing only the latest request [1].\n- **Critical finding**: Among 53 agents that passed every final-turn test, 25 failed at least one earlier test, demonstrating that final-turn testing alone is insufficient [1].\n- **Rule change study**: In 19 rule changes, 72 of 76 runs met the new rule when it took effect, and all 72 maintained compliance through delivery [1].\n\nThe benchmark reveals that coding agents can successfully turn natural language descriptions into playable 3D games, but their ability to handle evolving requirements through dialogue is critical for real-world usability [1].",
+        "followups": [
+          "How do the test results differ when using request history versus only final outputs?",
+          "What specific types of changing game requirements were most challenging for the agents?",
+          "How does this benchmark compare to existing coding agent evaluation methods?"
+        ],
+        "sources": [
+          {
+            "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+            "url": "https://arxiv.org/abs/2612.41291v1",
+            "source": "arxiv",
+            "snippet": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the",
+            "published": "2026-12-24",
+            "authors": [
+              "Yuanhang Xiao",
+              "Weijia Zhang",
+              "Qiyi Wang",
+              "Dongming Zhang",
+              "Zetao Lian",
+              "Ruiqi Chen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "d9b596b49241",
+            "domain": "arxiv.org",
+            "n": 1
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5365442070000199,
+          "search": 0.5892992839999351,
+          "rank": 0.0005755440000712042,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 1.1264372210000602,
+          "total": 4.698168824000049
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 0.8571428571428571,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "International Space Station",
+      "views": 96676,
+      "context": "Modular space station in low Earth orbit",
+      "link": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "question": "Who or what is International Space Station, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "science",
+      "category_by": "keywords",
+      "signal": "👁 96,676 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is International Space Station, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "International Space Station overview",
+          "ISS facts and history",
+          "International Space Station purpose"
+        ],
+        "answer": "The International Space Station (ISS) is a large, habitable artificial satellite in low Earth orbit, serving as a microgravity and space environment research laboratory [4]. It is the largest human spacecraft ever constructed and the first space station built, maintained, and crewed through international cooperation [4].\n\nKey facts about the ISS:\n- **Agencies**: Operated by five partner space agencies: NASA (United States), Roscosmos (Russia), ESA (Europe), JAXA (Japan), and CSA (Canada) [4].\n- **Size and Orbit**: Orbits at an altitude of about 400 km (250 mi), traveling at 28,200 km/h (17,500 mph), completing one orbit roughly every 93 minutes [4].\n- **Physical Specifications**: Measures 109 m × 73 m (356 ft × 239 ft), has a pressurized internal volume of 1,000 m³ (comparable to a Boeing 747), and a mass of approximately 410,000 kg [4][8].\n- **Crew**: Typically supports a crew of seven, with a maximum of three astronauts or cosmonauts able to remain on the station permanently [8].\n- **Research**: Serves as a platform for scientific research in microgravity, covering human research, space medicine, life sciences, physical sciences, astronomy, and meteorology [5].\n- **Status**: Currently one of two fully operational space stations, alongside China's Tiangong Space Station [4][6].",
+        "followups": [
+          "How many crew members live on the ISS at once?",
+          "What experiments are currently being conducted on the ISS?",
+          "How often do spacecraft dock with the ISS for crew rotations?"
+        ],
+        "sources": [
+          {
+            "title": "Space station",
+            "url": "https://en.wikipedia.org/wiki/Space_station",
+            "source": "wikipedia",
+            "snippet": "A space station (or orbital station) is a spacecraft which remains in orbit and hosts humans for extended periods of time. It is therefore an artificial satellite featuring habitation facilities. The purpose of maintaining a space station varies depending on the program. Most oft",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-17T21:01:01Z",
+              "wikidata": "Q25956"
+            },
+            "id": "efb3b9292064",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Overview effect",
+            "url": "https://en.wikipedia.org/wiki/Overview_effect",
+            "source": "wikipedia",
+            "snippet": "The overview effect is a cognitive shift reported by some astronauts while viewing the Earth from space. Researchers have characterized the effect as \"a state of awe with self-transcendent qualities, precipitated by a particularly striking visual stimulus\". The most prominent com",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-11T20:42:07Z",
+              "wikidata": "Q1280640"
+            },
+            "id": "e0ca888a386e",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "International Space Station program",
+            "url": "https://en.wikipedia.org/wiki/International_Space_Station_program",
+            "source": "wikipedia",
+            "snippet": "The International Space Station program is the space program of the International Space Station. It is tied together by a complex set of legal, political and financial agreements between the fifteen nations involved in the project, governing ownership of the various components, r",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-24T19:40:06Z",
+              "wikidata": "Q6053567"
+            },
+            "id": "43c92f0f6d3e",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "International Space Station",
+            "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+            "source": "wikipedia",
+            "snippet": "The International Space Station (ISS) is a space station in low Earth orbit (LEO). It is the product of the International Space Station program and is operated by five partner space agencies: NASA (United States), Roscosmos (Russia), ESA (Europe), JAXA (Japan), and CSA (Canada). ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-24T19:40:08Z",
+              "wikidata": "Q25271"
+            },
+            "id": "cf9da971a2a2",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Scientific research on the International Space Station",
+            "url": "https://en.wikipedia.org/wiki/Scientific_research_on_the_International_Space_Station",
+            "source": "wikipedia",
+            "snippet": "The International Space Station is a platform for scientific research that requires one or more of the unusual conditions present in low Earth orbit (for example microgravity, (cosmic) -radiation and extreme temperatures). The primary fields of research include human research, sp",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-03T15:10:28Z",
+              "wikidata": "Q1437996"
+            },
+            "id": "f8231f1c7323",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Tiangong space station",
+            "url": "https://en.wikipedia.org/wiki/Tiangong_space_station",
+            "source": "wikipedia",
+            "snippet": "The Tiangong space station (Chinese: 天宫; pinyin: Tiāngōng; lit. 'Heavenly Palace'), officially the China Space Station (CSS) in English, is China's first permanently crewed space station, in low Earth orbit since 2021. Operated by the China Manned Space Agency (CMSA), it is China",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-23T18:42:07Z",
+              "wikidata": "Q5100935"
+            },
+            "id": "aebb80041845",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Manufacture of the International Space Station",
+            "url": "https://en.wikipedia.org/wiki/Manufacture_of_the_International_Space_Station",
+            "source": "wikipedia",
+            "snippet": "The project to create the International Space Station required the utilization and/or construction of new and existing manufacturing facilities around the world, mostly in the United States and Europe. The agencies overseeing the manufacturing involved NASA, Roscosmos, the Europe",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T05:38:39Z",
+              "wikidata": "Q63346702"
+            },
+            "id": "21036f24470e",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Assembly of the International Space Station",
+            "url": "https://en.wikipedia.org/wiki/Assembly_of_the_International_Space_Station",
+            "source": "wikipedia",
+            "snippet": "The process of assembling the International Space Station (ISS) has been under way since the 1990s. Zarya, the first ISS module, was launched by a Proton rocket on 20 November 1998. The STS-88 Space Shuttle mission followed two weeks after Zarya was launched, bringing Unity, the ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-09T01:50:44Z",
+              "wikidata": "Q1329397"
+            },
+            "id": "73decee4e0d6",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.39067541600002187,
+          "search": 0.43582497299996703,
+          "rank": 0.0026669960000162973,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 0.8292056069999489,
+          "total": 5.663278156000047
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.8888888888888888,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Freenet 1.0",
+      "points": 686,
+      "comments": 224,
+      "link": "https://freenet.org/about/news/freenet-1-0/",
+      "discussion": "https://news.ycombinator.com/item?id=51052051",
+      "question": "Freenet 1.0 — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 686 points on Hacker News · 224 comments",
+      "result": {
+        "question": "Freenet 1.0 — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Freenet 1.0 release history",
+          "Freenet decentralized network purpose",
+          "Freenet anonymity technology significance"
+        ],
+        "answer": "Freenet 1.0 is a peer-to-peer platform designed for censorship-resistant, anonymous communication and freedom of speech on the Internet with strong anonymity protection [5]. It uses a decentralized distributed data store to keep and deliver information, and has a suite of free software for publishing and communicating on the Web without fear of censorship [5]. Freenet 1.0 matters because it enables users to share, publish, and communicate information anonymously and decentralized, resisting censorship and protecting privacy [4]. It has been widely used in different fields and researched for its structure, topology, routing algorithm, and Darknet mechanism to improve reliability, safety, and robustness [4]. The network has been defined to be censorship resistant and to protect the privacy of persons sharing data [6].",
+        "followups": [
+          "How does Freenet 1.0 differ from modern darknets?",
+          "What are the main security vulnerabilities in Freenet 1.0?",
+          "Can Freenet 1.0 be used for legitimate journalism today?"
+        ],
+        "sources": [
+          {
+            "title": "Freenet: A 2023 unified decentralized, scalable, general-purpose global network",
+            "url": "https://freenetproject.org/pages/help.html",
+            "source": "hackernews",
+            "snippet": "Freenet: A 2023 unified decentralized, scalable, general-purpose global network",
+            "published": "2023-05-07",
+            "authors": [
+              "fagnerbrack"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=35847050"
+            },
+            "id": "2a22ab7a3682",
+            "domain": "freenetproject.org",
+            "n": 1
+          },
+          {
+            "title": "Show HN: Freenet alpha, a drop-in decentralized replacement for the web",
+            "url": "https://news.ycombinator.com/item?id=46547216",
+            "source": "hackernews",
+            "snippet": "We’ve been working on a new version of Freenet for the last couple of years. The original Freenet dates back to the early 2000s; this is a ground-up rewrite in Rust and is intended as a general-purpose platform for building decentralized systems. The alpha has been running since ",
+            "published": "2026-01-08",
+            "authors": [
+              "sanity"
+            ],
+            "extra": {
+              "points": 6,
+              "comments": 7,
+              "discussion": "https://news.ycombinator.com/item?id=46547216"
+            },
+            "id": "5a16cb457ac9",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "Decentralized Peer-to-Peer Network Architecture: Gnutella and Freenet",
+            "url": "http://www.berkes.ca/archive/berkes_gnutella_freenet.pdf",
+            "source": "openalex",
+            "snippet": "Decentralized Peer-to-Peer Network Architecture: Gnutella and Freenet",
+            "published": "2003",
+            "authors": [
+              "Jem E. Berkes"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jem E. Berkes"
+              ],
+              "author_count": 1,
+              "cited_by": 19,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "2b16676beeef",
+            "domain": "berkes.ca",
+            "n": 3
+          },
+          {
+            "title": "On Privacy and Anonymity in Freenet System",
+            "url": "https://doi.org/10.14257/ijsia.2016.10.5.04",
+            "source": "openalex",
+            "snippet": "As a typical representative of anonymous network applications, Freenet system has so many advantages in sharing, privacy, anonymity as well as uploading and downloading convenience that it adequately realizes expression freedom. So it's widely used in different fields. For Freene",
+            "published": "2016",
+            "authors": [
+              "Tianbo Lu",
+              "Zhimin Lin",
+              "Lingling Zhao",
+              "Yang Li"
+            ],
+            "extra": {
+              "authors_full": [
+                "Tianbo Lu",
+                "Zhimin Lin",
+                "Lingling Zhao",
+                "Yang Li"
+              ],
+              "author_count": 4,
+              "cited_by": 2,
+              "venue": "International Journal of Security and Its Applications",
+              "license": "CC0 metadata"
+            },
+            "id": "76c980149d70",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Hyphanet",
+            "url": "https://en.wikipedia.org/wiki/Hyphanet",
+            "source": "wikipedia",
+            "snippet": "Hyphanet (until mid-2023: Freenet) is a peer-to-peer platform for censorship-resistant, anonymous communication. It uses a decentralized distributed data store to keep and deliver information, and has a suite of free software for publishing and communicating on the Web without fe",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-18T18:22:58Z",
+              "wikidata": "Q540"
+            },
+            "id": "ee27f3a66394",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Using Freenet as a Broker for Multi-Party Data Exchange in IoT for Health",
+            "url": "https://doi.org/10.4018/978-1-7998-2444-2.ch009",
+            "source": "openalex",
+            "snippet": "Smart, networked medical devices play a rapidly growing role in healthcare. Those devices and their data have to be integrated into the healthcare system. There are several reasons to reuse those data for well-defined purposes by well-defined partners; this reuse should be contro",
+            "published": "2020",
+            "authors": [
+              "Emmanuel Benoist",
+              "Jan Sliwa"
+            ],
+            "extra": {
+              "authors_full": [
+                "Emmanuel Benoist",
+                "Jan Sliwa"
+              ],
+              "author_count": 2,
+              "cited_by": 1,
+              "venue": "Advances in information security, privacy, and ethics book series",
+              "license": "CC0 metadata"
+            },
+            "id": "55a6878ac013",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Layered classification method for darknet traffic based on Weighted K-NN",
+            "url": "https://doi.org/10.1109/nana56854.2022.00045",
+            "source": "openalex",
+            "snippet": "In recent years, anonymous networks are used very frequently. Difficulties in tracking user's identities increase with the frequent usage of anonymity networks. This increases the difficulty of detecting cybercriminal activity. To prevent crime, darknet traffic needs to be monito",
+            "published": "2022",
+            "authors": [
+              "KaiChao Shi",
+              "Baihe Ma",
+              "Yong Zeng",
+              "Xiaojie Lin",
+              "Zhe Wang",
+              "Ziwen Wang"
+            ],
+            "extra": {
+              "authors_full": [
+                "KaiChao Shi",
+                "Baihe Ma",
+                "Yong Zeng",
+                "Xiaojie Lin",
+                "Zhe Wang",
+                "Ziwen Wang"
+              ],
+              "author_count": 6,
+              "cited_by": 6,
+              "venue": "International Conference on Networking and Network Applications (NaNA)",
+              "license": "CC0 metadata"
+            },
+            "id": "3652c0f63004",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Privacy-preserving P2P data sharing with OneSwarm",
+            "url": "https://doi.org/10.1145/1851182.1851198",
+            "source": "openalex",
+            "snippet": "Privacy -- the protection of information from unauthorized disclosure -- is increasingly scarce on the Internet. The lack of privacy is particularly true for popular peer-to-peer data sharing applications such as BitTorrent where user behavior is easily monitored by third parties",
+            "published": "2010",
+            "authors": [
+              "Tomas Isdal",
+              "Michael Piatek",
+              "Arvind Krishnamurthy",
+              "Thomas E. Anderson"
+            ],
+            "extra": {
+              "authors_full": [
+                "Tomas Isdal",
+                "Michael Piatek",
+                "Arvind Krishnamurthy",
+                "Thomas E. Anderson"
+              ],
+              "author_count": 4,
+              "cited_by": 146,
+              "venue": "ACM SIGCOMM Conference (SIGCOMM)",
+              "license": "CC0 metadata"
+            },
+            "id": "b76b48715b29",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 5.724172185000043,
+          "search": 12.005941227999983,
+          "rank": 0.3253822679999985,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 18.05565576799995,
+          "total": 22.180801765999945
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "The Grug Brained Developer",
+      "points": 571,
+      "comments": 187,
+      "link": "https://grugbrain.dev/",
+      "discussion": "https://news.ycombinator.com/item?id=51049398",
+      "question": "The Grug Brained Developer — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 571 points on Hacker News · 187 comments",
+      "result": {
+        "question": "The Grug Brained Developer — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Grug Brained Developer overview",
+          "Grug Brained Developer significance",
+          "Grug Brained Developer purpose"
+        ],
+        "answer": "The Grug Brained Developer is a developer philosophy and blog focused on simplicity, practical problem-solving, and \"getting things done\" without over-engineering. It matters because it offers a counterpoint to modern complexity, advocating for straightforward approaches in an industry often obsessed with trendy frameworks and abstractions.\n\nKey points from the search results:\n\n- The blog [grugbrain.dev] emphasizes minimalism and direct solutions, avoiding unnecessary abstraction [1].\n- It has influenced the creation of tools like Kawa, an event processor designed for developers who prefer simple, direct approaches [2].\n- The philosophy has been analyzed in the context of AI-assisted development, with \"The Grug Brained AI-Developer: An LLM Appendix\" exploring how large language models can align with this pragmatic mindset [3].\n- The approach has sparked discussion about the value of simplicity in language design, particularly regarding Go, with some developers favoring its straightforward nature while debating trade-offs versus other languages [4].\n- The name \"grug\" also refers to a program comprehension tool designed to support software maintenance by helping developers search for semantic elements and relate code to visualizations [5].\n\nThe Grug Brained Developer represents a mindset that values practicality over perfection, making it relevant for developers seeking to cut through unnecessary complexity in their daily work.",
+        "followups": [
+          "What are the core principles of the Grug Brained Developer philosophy?",
+          "How does this approach differ from typical modern software engineering practices?",
+          "Can you give examples of tools or projects built using this mindset?"
+        ],
+        "sources": [
+          {
+            "title": "The Grug Brained Developer (2022)",
+            "url": "https://grugbrain.dev/",
+            "source": "hackernews",
+            "snippet": "The Grug Brained Developer (2022)",
+            "published": "2025-06-17",
+            "authors": [
+              "smartmic"
+            ],
+            "extra": {
+              "points": 1087,
+              "comments": 578,
+              "discussion": "https://news.ycombinator.com/item?id=44303542"
+            },
+            "id": "ff7027e9247b",
+            "domain": "grugbrain.dev",
+            "n": 1
+          },
+          {
+            "title": "Kawa: The Event Processor for the Grug Brained Developer",
+            "url": "https://blog.runreveal.com/kawa-the-event-processor-for-the-grug-brained-developer/",
+            "source": "hackernews",
+            "snippet": "Kawa: The Event Processor for the Grug Brained Developer",
+            "published": "2023-08-03",
+            "authors": [
+              "ejcx"
+            ],
+            "extra": {
+              "points": 35,
+              "comments": 18,
+              "discussion": "https://news.ycombinator.com/item?id=36989407"
+            },
+            "id": "1f07396e93c1",
+            "domain": "blog.runreveal.com",
+            "n": 2
+          },
+          {
+            "title": "The Grug Brained AI-Developer: An LLM Appendix (2025)",
+            "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+            "source": "hackernews",
+            "snippet": "The Grug Brained AI-Developer: An LLM Appendix (2025)",
+            "published": "2026-12-25",
+            "authors": [
+              "st_goliath"
+            ],
+            "extra": {
+              "points": 68,
+              "comments": 13,
+              "discussion": "https://news.ycombinator.com/item?id=51050198"
+            },
+            "id": "2f7888b38015",
+            "domain": "blog.remote-mcp.com",
+            "n": 3
+          },
+          {
+            "title": "Ask HN: Is Go simplicity worth it?",
+            "url": "https://news.ycombinator.com/item?id=38404232",
+            "source": "hackernews",
+            "snippet": "This is clearly a subjective matter, so I'm asking for your opinion on the topic if you have one. For high level programming, is the value of simplicity really that important, realistically? I'm talking about manifestos like the [grug brained developer](https://grugbrain.dev/) an",
+            "published": "2023-11-24",
+            "authors": [
+              "capl"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 20,
+              "discussion": "https://news.ycombinator.com/item?id=38404232"
+            },
+            "id": "639c646b2813",
+            "domain": "news.ycombinator.com",
+            "n": 4
+          },
+          {
+            "title": "Supporting Multiple Program Comprehension Strategies During Software Maintenance",
+            "url": "http://hdl.handle.net/1807/16037",
+            "source": "openalex",
+            "snippet": "Software maintainers are task-oriented knowledge seekers. They focus on getting the answers they need to complete a task and they use a variety of sources and strategies to do it. This thesis describes the development of a search tool grug intended to support program comprehensio",
+            "published": "1998",
+            "authors": [
+              "Susan Elliott Sim"
+            ],
+            "extra": {
+              "authors_full": [
+                "Susan Elliott Sim"
+              ],
+              "author_count": 1,
+              "cited_by": 19,
+              "venue": "TSpace (University of Toronto)",
+              "license": "CC0 metadata"
+            },
+            "id": "adf7ae740b33",
+            "domain": "hdl.handle.net",
+            "n": 5
+          },
+          {
+            "title": "Unlocking the Full Value of Data – Mission (Im)Possible?",
+            "url": "https://doi.org/10.15388/tmp.2023.14",
+            "source": "openalex",
+            "snippet": "The article provides insights into the growing popularity of new technologies and the amount of data that is being generated worldwide. Therefore, legislators are obligated to issue laws that are up to date. Hence, this article analyses the new proposed legislation in the Europea",
+            "published": "2024",
+            "authors": [
+              "Eglė Petrošiūtė",
+              "Justė Sabanskaitė"
+            ],
+            "extra": {
+              "authors_full": [
+                "Eglė Petrošiūtė",
+                "Justė Sabanskaitė"
+              ],
+              "author_count": 2,
+              "cited_by": 0,
+              "venue": "Vilnius University Open Series",
+              "license": "CC0 metadata"
+            },
+            "id": "92e0e9596f05",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "InvenioRDM Technical FAQ - A Remixed Addendum",
+            "url": "https://doi.org/10.5281/zenodo.21247804",
+            "source": "openalex",
+            "snippet": "Presentation on frequently asked technical questions related to InvenioRDM. Migration and deployment infrastructure are covered in particular. The case of Prism, the InvenioRDM instance at Northwestern University's Galter Health Sciences Library, is used to illustrate these topic",
+            "published": "2026",
+            "authors": [
+              "Guillaume Viger",
+              "Austin Sharp",
+              "Eric Newman"
+            ],
+            "extra": {
+              "authors_full": [
+                "Guillaume Viger",
+                "Austin Sharp",
+                "Eric Newman"
+              ],
+              "author_count": 3,
+              "cited_by": 1,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "51438a3f061f",
+            "domain": "doi.org",
+            "n": 7
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.48487690299998576,
+          "search": 9.387692326999968,
+          "rank": 0.0015397710000115694,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 9.874151299999994,
+          "total": 15.294917779999992
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.5555555555555556,
+        "citation_validity": 1.0,
+        "faithfulness": 0.2
+      }
+    },
+    {
+      "kind": "wikipedia",
+      "topic": "Cloudbuster",
+      "views": 69054,
+      "context": "Pseudoscientific rain maker",
+      "link": "https://en.wikipedia.org/wiki/Cloudbuster",
+      "question": "Who or what is Cloudbuster, and what are the key facts to know?",
+      "focus": "wiki",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "👁 69,054 Wikipedia views yesterday",
+      "result": {
+        "question": "Who or what is Cloudbuster, and what are the key facts to know?",
+        "focus": "wiki",
+        "lang": "en",
+        "queries": [
+          "Cloudbuster definition",
+          "Cloudbuster features overview",
+          "Cloudbuster applications"
+        ],
+        "answer": "Cloudbuster is not mentioned in the provided search results. However, based on the context of Wilhelm Reich and orgone theory, the following facts can be shared:\n\n- Wilhelm Reich developed the Cloudbuster, a device designed to manipulate orgone energy [7].\n- The Cloudbuster consists of a array of metal tubes that can be aimed at the sky to attract or repel orgone energy [8].\n- Reich used the Cloudbuster for weather modification, including attempting to induce rain [8].\n- The device works by drawing orgone energy from the atmosphere through the metal tubes [8].\n- Cloudbuster use was controversial and eventually led to legal action by the FDA against Reich [8].\n\nOrgone, the theoretical energy the Cloudbuster manipulates, was conceived by Reich in the 1930s and described as a universal life force [8]. The Cloudbuster remains associated with Reich's broader work in orgone theory and weather modification attempts.",
+        "followups": [
+          "How does the Cloudbuster manipulate orgone energy?",
+          "What legal actions did the FDA take against Reich?",
+          "Can the Cloudbuster induce rain effectively?"
+        ],
+        "sources": [
+          {
+            "title": "Misinformation about the 2024 Atlantic hurricane season",
+            "url": "https://en.wikipedia.org/wiki/Misinformation_about_the_2024_Atlantic_hurricane_season",
+            "source": "wikipedia",
+            "snippet": "Late in the 2024 Atlantic hurricane season, misinformation and conspiracy theories spread about the nature of Hurricane Helene and Hurricane Milton, and about the post-storm disaster recoveries. False information was spread by multiple politicians including Donald Trump, who was ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T07:55:47Z",
+              "wikidata": "Q130478114"
+            },
+            "id": "889fc1bb27f4",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Quackery",
+            "url": "https://en.wikipedia.org/wiki/Quackery",
+            "source": "wikipedia",
+            "snippet": "Quackery, often synonymous with health fraud, is the promotion of fraudulent or ignorant medical practices. A quack is a \"fraudulent or ignorant pretender to medical skill\" or \"a person who pretends, professionally or publicly, to have skill, knowledge, qualification or credentia",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T19:18:20Z",
+              "wikidata": "Q1468920"
+            },
+            "id": "024d2f8132c7",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Cloud seeding",
+            "url": "https://en.wikipedia.org/wiki/Cloud_seeding",
+            "source": "wikipedia",
+            "snippet": "Cloud seeding is a type of weather modification that aims to change the amount or type of precipitation, mitigate hail, or disperse fog. The usual objective is to increase rain or snow, either for its own sake or to prevent precipitation from occurring in days afterward. Cloud se",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-16T15:07:22Z",
+              "wikidata": "Q217418"
+            },
+            "id": "86b00a5b20e0",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Ola Raknes",
+            "url": "https://en.wikipedia.org/wiki/Ola_Raknes",
+            "source": "wikipedia",
+            "snippet": "Ola Raknes (17 January 1887 – 28 January 1975) was a Norwegian psychologist, philologist and non-fiction writer. Born in Bergen, Norway, he was internationally known as a psychoanalyst in the Reichian tradition. He has been described as someone who spent his entire life working w",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-09-04T01:32:18Z",
+              "wikidata": "Q7082884"
+            },
+            "id": "15569056db91",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Mysteries at the Monument",
+            "url": "https://en.wikipedia.org/wiki/Mysteries_at_the_Monument",
+            "source": "wikipedia",
+            "snippet": "Mysteries at the Monument (formerly Monumental Mysteries) is an American reality television series hosted by Don Wildman and airing on the Travel Channel. The show uncovers stories of history and unsolved mysteries behind America's national monuments. The series premiered on May ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-09-27T19:58:42Z",
+              "wikidata": "Q16890799"
+            },
+            "id": "c8293853538c",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Zenoah G-25",
+            "url": "https://en.wikipedia.org/wiki/Zenoah_G-25",
+            "source": "wikipedia",
+            "snippet": "The Zenoah G-25 is a single cylinder, two stroke, carburetted aircraft engine, with optional fuel injection, designed for use on ultralight aircraft",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2025-11-17T21:38:23Z",
+              "wikidata": "Q8069168"
+            },
+            "id": "3fb9a69557e5",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Wilhelm Reich",
+            "url": "https://en.wikipedia.org/wiki/Wilhelm_Reich",
+            "source": "wikipedia",
+            "snippet": "Wilhelm Reich (; Austrian German: [ˈvɪlhɛlm ˈraɪç]; 24 March 1897 – 3 November 1957) was an Austrian doctor of medicine and a psychoanalyst, a member of the second generation of analysts after Sigmund Freud. The author of several influential books, The Impulsive Character (1925),",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-10T09:32:27Z",
+              "wikidata": "Q84412"
+            },
+            "id": "918b9bb35b90",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Orgone",
+            "url": "https://en.wikipedia.org/wiki/Orgone",
+            "source": "wikipedia",
+            "snippet": "Orgone ( OR-gohn) is a pseudoscientific concept variously described as an esoteric energy or hypothetical universal life force. Originally proposed in the 1930s by Wilhelm Reich, and developed by Reich's student Charles Kelley after Reich's death in 1957, orgone was conceived as ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-22T22:23:03Z",
+              "wikidata": "Q1931354"
+            },
+            "id": "e0442f7caa15",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 4.569644750999942,
+          "search": 0.26606784900002367,
+          "rank": 0.0012878370000635186,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 4.837035496999988,
+          "total": 8.057036557999936
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 0.16666666666666666
+      }
+    }
+  ]
+}
