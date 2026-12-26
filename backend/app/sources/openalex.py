@@ -47,7 +47,8 @@ def parse_openalex(data: dict) -> list[Document]:
             title=title, url=url, content=f"{title}. {abstract}".strip(), snippet=(abstract or title)[:280],
             source="openalex", published=str(w.get("publication_year") or "") or None,
             authors=[a for a in authors if a][:6],
-            extra={"cited_by": w.get("cited_by_count", 0), "venue": ((loc.get("source") or {}).get("display_name")),
+            extra={"authors_full": [a for a in authors if a][:20], "author_count": len([a for a in authors if a]),
+                   "cited_by": w.get("cited_by_count", 0), "venue": ((loc.get("source") or {}).get("display_name")),
                    "license": "CC0 metadata"},
         ))
     return docs

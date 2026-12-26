@@ -29,6 +29,7 @@ from .compare import compare as run_compare, split_pair
 from .factcheck import fact_check
 from .textcheck import MAX_TEXT, check_text
 from .quotecheck import MAX_AUTHOR as QUOTE_MAX_AUTHOR, MAX_QUOTE, QuoteService
+from .cite import MAX_TEXT as CITE_MAX_TEXT, find_sources
 from .facts import FactsService
 from .places import PlacesService
 from .glossary import GlossaryService
@@ -167,6 +168,12 @@ class QuoteCheckRequest(BaseModel):
     author: str | None = Field(None, max_length=QUOTE_MAX_AUTHOR + 20)
 
 
+class CiteRequest(BaseModel):
+    text: str = Field(..., min_length=12, max_length=CITE_MAX_TEXT + 200)
+    focus: str = "all"                 # all | academic | wiki
+    lang: str | None = None
+
+
 class CompareRequest(BaseModel):
     a: str | None = Field(None, max_length=80)
     b: str | None = Field(None, max_length=80)
@@ -291,7 +298,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "cite", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -446,6 +453,23 @@ async def quotecheck_route(req: QuoteCheckRequest, request: Request):
     except Exception as e:
         log.exception("quote check failed")
         raise HTTPException(502, f"Quote check failed: {str(e)[:120] or type(e).__name__}. Try again in a moment.")
+
+
+@app.post("/api/cite")
+async def cite_route(req: CiteRequest, request: Request):
+    """Find sources: real, citable references for a sentence, formatted in APA, MLA, Chicago, Harvard and BibTeX."""
+    if req.focus not in ("all", "academic", "wiki"):
+        raise HTTPException(400, "Unknown source filter. Use all, academic or wiki.")
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        return await find_sources(request.app.state.engine, req.text, req.focus, L.normalize(req.lang))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except Exception as e:
+        log.exception("find sources failed")
+        raise HTTPException(502, f"Finding sources failed: {type(e).__name__}. Try again in a moment.")
 
 
 @app.post("/api/compare")

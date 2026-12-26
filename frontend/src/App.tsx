@@ -26,7 +26,8 @@ import { createImage, deleteThread, getHealth, getThread, listThreads, streamSea
 type View = "search" | "studio" | "factcheck" | "compare" | "timeline" | "build" | "code" | "perspectives" | "debate" | "scorecard";
 const HASH: Record<View, string> = { search: "", studio: "#create", factcheck: "#factcheck", compare: "#compare", timeline: "#timeline", build: "#build", code: "#code", perspectives: "#perspectives", debate: "#debate", scorecard: "#scorecard" };
 const viewFromHash = (): View =>
-  (Object.keys(HASH) as View[]).find((v) => HASH[v] && HASH[v] === window.location.hash) ?? "search";
+  (window.location.hash === "#cite" ? "factcheck"
+    : (Object.keys(HASH) as View[]).find((v) => HASH[v] && HASH[v] === window.location.hash)) ?? "search";
 
 const sharedFromHash = () => (window.location.hash.startsWith("#s=") ? window.location.hash.slice(3) : null);
 

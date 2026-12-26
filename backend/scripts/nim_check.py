@@ -235,6 +235,24 @@ async def main() -> None:
                 raise RuntimeError(line)
             return line
         results.append(await probe("quote:wikiquote", quote_check()))
+        # Find sources: a sentence must come back with real references, judged by Nemotron, formatted in code
+        from app.cite import find_sources
+        from app.pipeline import AnswerEngine
+        from app.sources.openalex import OpenAlexSource
+        cite_engine = AnswerEngine(settings, nv, {
+            "wikipedia": wp, "openalex": OpenAlexSource(http, settings.user_agent, mailto=settings.contact_email,
+                                                        api_key=settings.openalex_api_key)})
+        async def cite_check():
+            out = await find_sources(cite_engine, "The Transformer architecture, introduced in 2017, relies entirely "
+                                                  "on attention mechanisms instead of recurrence.")
+            refs = out["references"]
+            line = (f"status={out['status']} judge={(out['models']['judge'] or '-').split('/')[-1]} refs={len(refs)} "
+                    f"kinds={[r['kind'] for r in refs]} counts={out['counts']} {out['timings'].get('total')}s "
+                    f"| {(refs[0]['citations']['apa'] if refs else '')[:160]}")
+            if out["status"] not in ("backed", "contested"):
+                raise RuntimeError(line)
+            return line
+        results.append(await probe("cite:references", cite_check()))
     # Fact-check mode: the answer model must label passage stances as parseable JSON
     from types import SimpleNamespace
     from app.factcheck import judge

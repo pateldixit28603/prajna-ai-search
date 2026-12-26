@@ -265,6 +265,33 @@ export async function quoteCheck(body: { quote: string; author?: string }): Prom
   return r.json();
 }
 
+export type CiteStyle = "apa" | "mla" | "chicago" | "harvard" | "bibtex";
+export type CiteSupport = "backs" | "mixed" | "related" | "disagrees" | "unjudged";
+export type CiteReference = {
+  n: number; support: CiteSupport; support_label: string; kind: "article" | "preprint" | "encyclopedia";
+  source: string; title: string; authors: string[]; more_authors: boolean; year: string; venue: string; doi: string;
+  url: string; domain: string; cited_by: number | null; passage: string; highlight: [number, number] | null;
+  cut_before: boolean; cut_after: boolean; reason: string; stance: string; score: number | null; key: string;
+  citations: Record<CiteStyle, string>; in_text: Record<CiteStyle, string>; references_url: string | null;
+};
+export type CiteResult = {
+  text: string; lang: string; focus: string; status: "backed" | "contested" | "related_only" | "none" | "unjudged";
+  label: string; headline: string; references: CiteReference[]; styles: Record<CiteStyle, string>;
+  cited_text: Record<CiteStyle, string> | null; counts: Record<CiteSupport, number>; skipped: number;
+  queries: string[]; sources: number; warnings: string[]; nvidia: boolean; accessed: string;
+  models: { plan: string | null; embed: string | null; rerank: string | null; judge: string | null };
+  timings: Record<string, number>;
+};
+
+/** Find sources: real references for a sentence, formatted in APA, MLA, Chicago, Harvard and BibTeX. */
+export async function findSources(body: { text: string; focus?: string }): Promise<CiteResult> {
+  const r = await fetch(`${BASE}/api/cite`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type CompareCell = { text: string; cites: number[]; status: "cited" | "uncited" | "missing" };
 export type CompareRow = { aspect: string; a: CompareCell; b: CompareCell };
 export type CompareEvidence = Omit<FactEvidence, "stance" | "reason"> & { side: "a" | "b" };
