@@ -33,6 +33,7 @@ import httpx
 
 from .citecheck import answer_sentences, missing_numbers, overlap, sigmoid
 from .pipeline import retrieval_reason
+from .retrieval.text import tokenize
 from .sources.base import err_label, polite_get
 
 log = logging.getLogger("prajna.origins")
@@ -40,8 +41,11 @@ log = logging.getLogger("prajna.origins")
 MAX_PAGES = 3
 MAX_SENTENCES = 20
 MAX_HTML = 3_000_000          # characters of article HTML read at most
+WINDOW = 3                   # consecutive footnoted pieces of a paragraph tried as one passage
+PART_SHARE = 0.2             # each piece of a run must hold this share of the claim's words
 SHORTLIST = 10               # passages per sentence sent to the reranker
 MATCH = 0.45                 # combined score for "this passage says it"
+LEAD_MATCH = 0.3             # claim vs the article's opening, when the opening's sentence is then found in the body
 REF_MARGIN = 0.15            # a passage with a footnote may score this much lower than the best one and still win
 CACHE_TTL = 1800
 CACHE_MAX = 8
@@ -317,11 +321,21 @@ def parse_article(html: str) -> dict:
     refs = {nid: resolve_note(n, p.cites) for nid, n in p.notes.items()}
     passages = []
     for pi, para in enumerate(p.paras):
-        for si, s in enumerate(para["segments"]):
-            passages.append({"para": pi, "seg": si, "text": s["text"], "notes": s["notes"], "flags": s["flags"],
-                             "section": para["section"]["title"], "section_id": para["section"]["id"],
-                             "lead": not para["section"]["title"]})
-    return {"passages": passages, "refs": refs}
+        segs = para["segments"]
+        # a sentence of an answer often sums up two or three footnoted pieces of one paragraph, so runs of up to
+        # WINDOW consecutive pieces are candidates too (their footnotes together)
+        for si in range(len(segs)):
+            for w in range(1, WINDOW + 1):
+                part = segs[si:si + w]
+                if len(part) < w:
+                    break
+                notes = list({n["id"]: n for s in part for n in s["notes"]}.values())
+                flags = list(dict.fromkeys(f for s in part for f in s["flags"]))
+                passages.append({"para": pi, "seg": si, "len": w, "text": " ".join(s["text"] for s in part)[:1800],
+                                 "parts": [s["text"] for s in part] if w > 1 else [],
+                                 "notes": notes, "flags": flags, "section": para["section"]["title"],
+                                 "section_id": para["section"]["id"], "lead": not para["section"]["title"]})
+    return {"passages": passages, "refs": refs, "paragraphs": len(p.paras)}
 
 
 # ------------------------------------------------------------------------------------------ matching
@@ -334,7 +348,10 @@ def choose(claim: str, passages: list[dict], logits: list[float] | None = None) 
     Prefers a passage that carries a footnote when it is almost as good as the best one (an article's opening often
     says the same thing without a footnote; the body gives the reference)."""
     scored = []
+    terms = set(tokenize(claim))
     for i, ps in enumerate(passages):
+        if not fits(terms, ps):
+            continue
         lex, quote_ = overlap(claim, ps["text"])
         rr = None
         if logits is not None and i < len(logits) and logits[i] is not None and logits[i] == logits[i] and logits[i] != float("-inf"):
@@ -347,22 +364,49 @@ def choose(claim: str, passages: list[dict], logits: list[float] | None = None) 
                        "missing": miss, "quote": quote_})
     if not scored:
         return None
-    best = max(scored, key=lambda x: x["score"])
+    size = lambda x: (x["score"], -passages[x["i"]].get("len", 1))      # noqa: E731  equal score: fewer pieces
+    best = max(scored, key=size)
     with_ref = [x for x in scored if passages[x["i"]]["notes"]]
-    best_ref = max(with_ref, key=lambda x: x["score"]) if with_ref else None
+    best_ref = max(with_ref, key=size) if with_ref else None
     pick = best
     if best_ref and best_ref["score"] >= MATCH and best_ref["score"] >= best["score"] - REF_MARGIN:
         pick = best_ref
     return pick | {"lead_unreferenced": pick is not best and passages[best["i"]]["lead"] and not passages[best["i"]]["notes"]}
 
 
+def fits(terms: set[str], passage: dict) -> bool:
+    """A run of several pieces is a candidate only if every piece shares words with the claim, so a footnote of
+    the next sentence is never credited to this one."""
+    if not passage.get("parts"):
+        return True
+    return bool(terms) and all(len(set(tokenize(p)) & terms) / len(terms) >= PART_SHARE for p in passage["parts"])
+
+
+def via_lead(claim: str, pick: dict, passages: list[dict]) -> dict | None:
+    """An article's opening sums up its body and rarely carries footnotes. When an answer sentence matches only the
+    opening, the opening's own sentence is looked up in the body, where Wikipedia gives the reference."""
+    quote_ = pick.get("quote") or ""
+    body = [p for p in passages if p["notes"] and not p["lead"]]
+    if len(quote_.split()) < 5 or not body:
+        return None
+    idx = shortlist(quote_, body)
+    hop = choose(quote_, [body[j] for j in idx])
+    if not hop or hop["score"] < MATCH or not body[idx[hop["i"]]]["notes"]:
+        return None
+    found = body[idx[hop["i"]]]
+    return pick | {"passage": found, "missing": missing_numbers(claim, [found["text"], quote_]),
+                   "lead_unreferenced": True, "via": quote_, "hop_score": hop["score"]}
+
+
 def shortlist(claim: str, passages: list[dict], k: int = SHORTLIST) -> list[int]:
-    ranked = sorted(range(len(passages)), key=lambda i: -overlap(claim, passages[i]["text"])[0])
+    terms = set(tokenize(claim))
+    ok = [i for i in range(len(passages)) if fits(terms, passages[i])]
+    ranked = sorted(ok, key=lambda i: -overlap(claim, passages[i]["text"])[0])
     return ranked[:k]
 
 
 def status_of(pick: dict | None, passage: dict | None) -> str:
-    if not pick or not passage or pick["score"] < MATCH:
+    if not pick or not passage or pick["score"] < (LEAD_MATCH if pick.get("via") else MATCH):
         return "not_found"
     if passage["notes"]:
         return "traced"
@@ -443,7 +487,7 @@ class OriginsService:
                 continue
             pages[n] = res
             page_info.append({"n": n, "title": res.get("title") or src.get("title") or "", "url": src.get("url") or "",
-                              "ok": True, "passages": len(res["passages"]), "footnotes": len(res["refs"])})
+                              "ok": True, "passages": res.get("paragraphs", len(res["passages"])), "footnotes": len(res["refs"])})
 
         # which sentences to trace, against which page
         todo = []
@@ -494,6 +538,8 @@ class OriginsService:
                 if pick is None:
                     continue
                 pick = pick | {"n": n, "passage": ps[idx[pick["i"]]]}
+                if pick["score"] >= LEAD_MATCH and not pick["passage"]["notes"] and pick["passage"]["lead"]:
+                    pick = via_lead(s["text"], pick, ps) or pick
                 if best is None or (pick["score"] + (0.1 if pick["passage"]["notes"] else 0)) > (best["score"] + (0.1 if best["passage"]["notes"] else 0)):
                     best = pick
             n = best["n"] if best else wn[0]
@@ -509,7 +555,7 @@ class OriginsService:
                 item |= {"passage": passage["text"][:700], "section": passage["section"] or "Introduction",
                          "section_url": f"{base}#{quote(passage['section_id'])}" if passage["section_id"] else base,
                          "flags": passage["flags"], "missing": best["missing"],
-                         "lead_unreferenced": bool(best.get("lead_unreferenced"))}
+                         "lead_unreferenced": bool(best.get("lead_unreferenced")), "lead_quote": best.get("via") or ""}
                 for note in passage["notes"][:4]:
                     refs = pages[n]["refs"].get(note["id"]) or []
                     item["notes"].append({"label": note["label"], "url": f"{base}#{quote(note['id'])}"})

@@ -780,7 +780,7 @@ export type OriginItem = {
   i: number; text: string; cites: number[]; status: OriginStatus; n: number;
   page_title?: string; page_url?: string; score?: number; rerank?: number | null; refs?: number[];
   notes?: { label: string; url: string }[]; passage?: string; section?: string; section_url?: string;
-  flags?: string[]; missing?: string[]; lead_unreferenced?: boolean;
+  flags?: string[]; missing?: string[]; lead_unreferenced?: boolean; lead_quote?: string;
 };
 export type OriginsResult = {
   mode: "nvidia" | "lexical"; model: string | null; question: string; items: OriginItem[]; originals: OriginRef[];

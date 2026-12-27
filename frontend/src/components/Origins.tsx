@@ -106,7 +106,9 @@ function Sentence({ x, r }: { x: OriginItem; r: OriginsResult }) {
               </p>
               <p dir="auto" className="mt-1.5 text-[12.5px] leading-relaxed text-text/75">“{x.passage}”</p>
               {x.lead_unreferenced && (
-                <p className="mt-1.5 text-[11.5px] text-muted">The article's opening says this without a footnote; this is where its body gives the reference.</p>
+                <p className="mt-1.5 text-[11.5px] text-muted">
+                  The article's opening says this without a footnote{x.lead_quote ? <> (<i dir="auto">“{x.lead_quote.length > 160 ? `${x.lead_quote.slice(0, 160)}…` : x.lead_quote}”</i>)</> : ""}; this is where its body gives the reference.
+                </p>
               )}
               {(x.missing ?? []).length > 0 && (
                 <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-amber-300">
