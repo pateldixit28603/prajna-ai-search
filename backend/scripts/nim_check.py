@@ -439,6 +439,27 @@ async def main() -> None:
             raise RuntimeError(f"verdicts {a['verdict']}/{b['verdict']} scores {a['score']}/{b['score']} rerank={rr} better={b['better']}")
         return f"{a['verdict']}/{b['verdict']} scores={a['score']}/{b['score']} rerank={rr} better=[{(b['better'] or {}).get('n')}]"
     results.append(await probe("citecheck:verdicts", cite_check()))
+    # Original sources: the real Nvidia article must be split at its footnotes and the founding sentence traced
+    from app.origins import OriginsService
+    async def origins_check():
+        import httpx as _httpx
+        turn = {"question": "Who founded Nvidia?",
+                "answer": "Nvidia was founded on April 5, 1993, by Jensen Huang, Chris Malachowsky and Curtis Priem [1]. "
+                          "Nvidia is headquartered in Santa Clara, California [1].",
+                "sources": [{"n": 1, "title": "Nvidia", "url": "https://en.wikipedia.org/wiki/Nvidia",
+                             "domain": "en.wikipedia.org", "source": "wikipedia"}]}
+        async with _httpx.AsyncClient(follow_redirects=True) as http:
+            r = await OriginsService(http, settings.user_agent, settings.http_timeout).origins(SimpleNamespace(nv=nv, s=settings), turn)
+        pg = (r["pages"] or [{}])[0]
+        a = r["items"][0] if r["items"] else {}
+        kinds = [r["originals"][j]["kind"] for j in a.get("refs", [])]
+        detail = (f"mode={r['mode']} passages={pg.get('passages')} footnotes={pg.get('footnotes')} "
+                  f"statuses={[x['status'] for x in r['items']]} section={a.get('section')} refs={kinds} "
+                  f"score={a.get('score')} rerank={a.get('rerank')} {r['seconds']}s")
+        if not pg.get("ok") or pg.get("footnotes", 0) < 20 or a.get("status") != "traced" or not kinds:
+            raise RuntimeError(detail + f" warnings={r['warnings']}")
+        return detail
+    results.append(await probe("origins:trace", origins_check()))
     # Coverage: Nemotron must list the parts of a question, Rerank 8B must find the covered one and not the missing one
     from app.coverage import coverage as _coverage
     async def coverage_check():

@@ -770,6 +770,39 @@ export async function getCiteCheck(body: { turn_id: number; thread_id: string; r
   return r.json();
 }
 
+export type OriginStatus = "traced" | "unreferenced" | "citation_needed" | "not_found" | "primary";
+export type OriginRef = {
+  kind: string; title: string; authors: string[]; work: string; publisher: string; date: string; url: string;
+  archive_url: string; doi: string; isbn: string; page: string; text: string; used_by: number[]; n: number;
+  note_label: string; note_url: string;
+};
+export type OriginItem = {
+  i: number; text: string; cites: number[]; status: OriginStatus; n: number;
+  page_title?: string; page_url?: string; score?: number; rerank?: number | null; refs?: number[];
+  notes?: { label: string; url: string }[]; passage?: string; section?: string; section_url?: string;
+  flags?: string[]; missing?: string[]; lead_unreferenced?: boolean;
+};
+export type OriginsResult = {
+  mode: "nvidia" | "lexical"; model: string | null; question: string; items: OriginItem[]; originals: OriginRef[];
+  summary: {
+    traced: number; unreferenced: number; citation_needed: number; not_found: number; primary: number;
+    sentences: number; wiki_sentences: number; originals: number; kinds: Record<string, number>; with_url: number;
+    score: number | null;
+  };
+  pages: { n: number; title: string; url: string; ok: boolean; passages: number; footnotes: number }[];
+  sources: { n: number; title: string; url: string; domain: string }[];
+  warnings: string[]; seconds: number; cached?: boolean;
+};
+
+/** Original sources: the references Wikipedia itself gives for each sentence that cites it (NVIDIA Rerank 8B finds the passage). */
+export async function getOrigins(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<OriginsResult> {
+  const r = await fetch(`${BASE}/api/origins`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type CoverageStatus = "answered" | "skipped" | "unsourced" | "gap";
 export type CoverageItem = {
   i: number; q: string; status: CoverageStatus; answer_score: number; source_score: number; rerank: number | null;

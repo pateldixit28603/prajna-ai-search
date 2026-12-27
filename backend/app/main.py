@@ -41,6 +41,7 @@ from .infographic import infographic as run_infographic
 from .agreement import agreement as run_agreement
 from .quiz import quiz as run_quiz
 from .citecheck import citecheck as run_citecheck
+from .origins import OriginsService
 from .coverage import coverage as run_coverage
 from .easyread import LEVELS as EASY_LEVELS, easyread as run_easyread
 from .secondopinion import second_opinion as run_second_opinion
@@ -115,6 +116,8 @@ async def lifespan(app: FastAPI):
         app.state.connections = ConnectionsService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "perspectives", None):
         app.state.perspectives = PerspectiveService(http, settings.user_agent, settings.http_timeout)
+    if not getattr(app.state, "origins", None):
+        app.state.origins = OriginsService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "benchmark", None):
         app.state.benchmark = BenchmarkService(http)
     if not getattr(app.state, "images", None):
@@ -298,7 +301,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "cite", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "cite", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "origins", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -861,6 +864,30 @@ async def citecheck_route(req: FactsRequest, request: Request):
         raise HTTPException(502, f"Citation check failed: {type(e).__name__}. Try again in a moment.")
     if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a word-overlap-only result
         store.save_meta(turn["id"], "citecheck", out)
+    return out | {"cached": False}
+
+
+@app.post("/api/origins")
+async def origins_route(req: FactsRequest, request: Request):
+    """Original sources: for each sentence citing Wikipedia, the reference Wikipedia itself gives there
+    (MediaWiki parse API + NVIDIA Rerank 8B to find the passage, cached)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat"):
+        raise HTTPException(404, "Answer not found. Ask the question again to trace its sources.")
+    cached = turn["meta"].get("origins")
+    if cached and not req.refresh:
+        return cached | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await request.app.state.origins.origins(request.app.state.engine, turn)
+    except Exception as e:
+        log.exception("original sources failed")
+        raise HTTPException(502, f"Original sources failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a word-overlap-only or partial result
+        store.save_meta(turn["id"], "origins", out)
     return out | {"cached": False}
 
 

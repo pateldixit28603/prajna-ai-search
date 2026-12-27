@@ -1,10 +1,11 @@
-import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes, FileSearch, CalendarClock } from "lucide-react";
+import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes, FileSearch, CalendarClock, ScrollText } from "lucide-react";
 import { useRef, useState } from "react";
 import { splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
 import Agreement from "./Agreement";
 import AskSources from "./AskSources";
 import CiteCheck from "./CiteCheck";
+import Origins from "./Origins";
 import Coverage from "./Coverage";
 import EasyRead from "./EasyRead";
 import SecondOpinion from "./SecondOpinion";
@@ -110,12 +111,13 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "easyread" | "sources" | "citations" | "coverage" | "second" | "updates" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "trends" | "research" | "glassbox";
+type Tab = "answer" | "easyread" | "sources" | "citations" | "origins" | "coverage" | "second" | "updates" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "trends" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "easyread", label: "Easy read", icon: BookA },
   { id: "sources", label: "Sources", icon: Layers },
   { id: "citations", label: "Citations", icon: BadgeCheck },
+  { id: "origins", label: "Originals", icon: ScrollText },
   { id: "coverage", label: "Coverage", icon: ListChecks },
   { id: "second", label: "Second opinion", icon: Users },
   { id: "updates", label: "Update check", icon: CalendarClock },
@@ -182,6 +184,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               : t === "glassbox" ? "See every step behind this answer: NVIDIA models, timings, rerank scores"
               : t === "easyread" ? "The same answer in short sentences and everyday words, every sentence checked and traced back to its source (NVIDIA Nemotron + Rerank 8B)"
               : t === "citations" ? "Check every citation: does the cited source really back its sentence? Scored by NVIDIA Rerank 8B"
+              : t === "origins" ? "Go one step further back than Wikipedia: the news articles, books and papers Wikipedia itself cites for each sentence"
               : t === "coverage" ? "What a complete answer to this question needs, and which parts the answer and its sources really cover (NVIDIA Nemotron + Rerank 8B)"
               : t === "second" ? "A second, independent NVIDIA model answers from the same sources without seeing this answer: see where the two agree and differ"
               : t === "updates" ? "Is this answer still true? Prajna asks the question again today and shows point by point what changed since"
@@ -211,6 +214,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         <EasyRead turn={turn} threadId={threadId} />
       ) : tab === "citations" ? (
         <CiteCheck turn={turn} threadId={threadId} />
+      ) : tab === "origins" ? (
+        <Origins turn={turn} threadId={threadId} />
       ) : tab === "coverage" ? (
         <Coverage turn={turn} threadId={threadId} onAsk={onFollowup} />
       ) : tab === "second" ? (
@@ -295,6 +300,13 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                   className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
                   title="Does each cited source really back its sentence? Scored by NVIDIA Rerank 8B">
                   <BadgeCheck size={13} /> Check citations
+                </button>
+              )}
+              {turn.answer && !chat && turn.turnId != null && turn.sources.some((x) => /wikipedia\.org\/wiki\//.test(x.url)) && (
+                <button onClick={() => { setTab("origins"); top.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                  className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
+                  title="The original news articles, books and papers Wikipedia cites for each sentence">
+                  <ScrollText size={13} /> Original sources
                 </button>
               )}
               {turn.answer && !chat && turn.turnId != null && (
