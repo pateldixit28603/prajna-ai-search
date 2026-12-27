@@ -2,7 +2,7 @@
 import asyncio
 from types import SimpleNamespace
 
-from app.origins import OriginsService, choose, parse_article, resolve_note, status_of, wiki_page
+from app.origins import OriginsService, choose, shortlist, parse_article, resolve_note, status_of, wiki_page
 
 # Shaped like MediaWiki parser output (action=parse, formatversion=2): cite-bracket spans, COinS, a shortened
 # footnote pointing at the bibliography, a citation-needed flag, new-style headings, an infobox table.
@@ -34,7 +34,7 @@ def test_wiki_page():
 
 def test_parse_splits_paragraphs_at_footnotes():
     art = parse_article(HTML)
-    ps = art["passages"]
+    ps = [p for p in art["passages"] if p["len"] == 1]
     texts = [p["text"] for p in ps]
     # lead paragraph has no footnote; infobox (table) text is not a passage
     assert ps[0]["lead"] and not ps[0]["notes"] and "Santa Clara, California" in ps[0]["text"]
@@ -49,6 +49,22 @@ def test_parse_splits_paragraphs_at_footnotes():
     assert [n["id"] for n in geforce["notes"]] == ["cite_note-3"]
     # the references section itself is never a passage
     assert not any("How Nvidia became" in t for t in texts)
+    # runs of consecutive pieces are candidates too, with all their footnotes
+    run = next(p for p in art["passages"] if p["len"] == 2 and "founded on" in p["text"] and "Denny's" in p["text"])
+    assert len(run["notes"]) == 2 and run["flags"] == ["citation needed"] and len(run["parts"]) == 2
+    assert art["paragraphs"] == 2
+
+
+def test_runs_only_when_every_piece_matches():
+    ps = parse_article(HTML)["passages"]
+    # the Denny's piece in between shares no words with this claim, so no run may jump over it to footnote 3
+    claim = ("Nvidia was founded on April 5, 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem, "
+             "and in 1999 released the GeForce 256, marketed as the first GPU.")
+    assert all(ps[i]["len"] == 1 or "Denny" not in ps[i]["text"] for i in shortlist(claim, ps, 50))
+    # a claim that sums up two neighbouring pieces gets the run, with the flag of the unsourced piece
+    pick = choose("Jensen Huang, Chris Malachowsky and Curtis Priem founded Nvidia in 1993 after the three founders "
+                  "met at a Denny's restaurant in San Jose.", ps)
+    assert ps[pick["i"]]["len"] == 2 and ps[pick["i"]]["flags"] == ["citation needed"]
 
 
 def test_references_resolved_from_coins_and_bibliography():

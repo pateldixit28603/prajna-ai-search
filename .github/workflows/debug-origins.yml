@@ -1,0 +1,43 @@
+name: Debug origins (temporary)
+on:
+  push:
+    branches: [claude-debug-origins]
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r backend/requirements.txt
+      - name: Trace a live answer with this branch's code
+        env:
+          SITE: https://prajna-ai-search-l11b.onrender.com
+        run: |
+          ids=$(curl -s -m 120 -X POST "$SITE/api/search" -H "Content-Type: application/json" -d '{"query":"History of Nvidia","focus":"wiki"}' | python3 -c "import json,sys; ev=[json.loads(l[5:]) for l in sys.stdin if l.startswith('data:')]; d=next((e for e in ev if e.get('type')=='done'), {}); print(d.get('turn_id',''), d.get('thread_id',''))")
+          set -- $ids
+          curl -s -m 60 "$SITE/api/threads/$2" > /tmp/thread.json
+          cd backend && python - <<'PY'
+          import asyncio, json, httpx
+          from types import SimpleNamespace
+          from app.origins import OriginsService, overlap, fits, shortlist, choose
+          from app.retrieval.text import tokenize
+          t = json.load(open("/tmp/thread.json"))["turns"][-1]
+          async def main():
+              async with httpx.AsyncClient(follow_redirects=True) as http:
+                  svc = OriginsService(http, "PrajnaDebug/1.0 (https://github.com/pateldixit28603/prajna-ai-search)")
+                  out = await svc.origins(SimpleNamespace(nv=None, s=SimpleNamespace(rerank_model="x")), t)
+                  print("::notice title=summary::" + json.dumps(out["summary"]) + " pages=" + json.dumps(out["pages"]))
+                  for x in out["items"][:7]:
+                      n = x["n"]
+                      from app.origins import wiki_page
+                      art = await svc.article(*wiki_page([s for s in t["sources"] if s["n"] == n][0]["url"]))
+                      ps = art["passages"]
+                      idx = shortlist(x["text"], ps, 5)
+                      cands = " || ".join("%.2f notes=%d len=%d lead=%s: %s" % (overlap(x["text"], ps[i]["text"])[0], len(ps[i]["notes"]), ps[i]["len"], ps[i]["lead"], ps[i]["text"][:160]) for i in idx)
+                      print(("::notice title=S%d %s %.2f::" % (x["i"], x["status"], x.get("score") or 0)) + x["text"][:200] + " ### " + cands[:3000])
+                  one = [p for p in ps if p["len"] == 1]
+                  print("::notice title=stats::single pieces=%d with notes=%d sample=%s" % (len(one), sum(1 for p in one if p["notes"]), json.dumps([p["text"][:80] + str([n["label"] for n in p["notes"]]) for p in one[5:15]])[:3000]))
+          asyncio.run(main())
+          PY
