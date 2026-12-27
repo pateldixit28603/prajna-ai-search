@@ -45,6 +45,7 @@ WINDOW = 3                   # consecutive footnoted pieces of a paragraph tried
 PART_SHARE = 0.2             # each piece of a run must hold this share of the claim's words
 SHORTLIST = 10               # passages per sentence sent to the reranker
 MATCH = 0.45                 # combined score for "this passage says it"
+LEAD_MATCH = 0.3             # claim vs the article's opening, when the opening's sentence is then found in the body
 REF_MARGIN = 0.15            # a passage with a footnote may score this much lower than the best one and still win
 CACHE_TTL = 1800
 CACHE_MAX = 8
@@ -381,6 +382,22 @@ def fits(terms: set[str], passage: dict) -> bool:
     return bool(terms) and all(len(set(tokenize(p)) & terms) / len(terms) >= PART_SHARE for p in passage["parts"])
 
 
+def via_lead(claim: str, pick: dict, passages: list[dict]) -> dict | None:
+    """An article's opening sums up its body and rarely carries footnotes. When an answer sentence matches only the
+    opening, the opening's own sentence is looked up in the body, where Wikipedia gives the reference."""
+    quote_ = pick.get("quote") or ""
+    body = [p for p in passages if p["notes"] and not p["lead"]]
+    if len(quote_.split()) < 5 or not body:
+        return None
+    idx = shortlist(quote_, body)
+    hop = choose(quote_, [body[j] for j in idx])
+    if not hop or hop["score"] < MATCH or not body[idx[hop["i"]]]["notes"]:
+        return None
+    found = body[idx[hop["i"]]]
+    return pick | {"passage": found, "missing": missing_numbers(claim, [found["text"], quote_]),
+                   "lead_unreferenced": True, "via": quote_, "hop_score": hop["score"]}
+
+
 def shortlist(claim: str, passages: list[dict], k: int = SHORTLIST) -> list[int]:
     terms = set(tokenize(claim))
     ok = [i for i in range(len(passages)) if fits(terms, passages[i])]
@@ -389,7 +406,7 @@ def shortlist(claim: str, passages: list[dict], k: int = SHORTLIST) -> list[int]
 
 
 def status_of(pick: dict | None, passage: dict | None) -> str:
-    if not pick or not passage or pick["score"] < MATCH:
+    if not pick or not passage or pick["score"] < (LEAD_MATCH if pick.get("via") else MATCH):
         return "not_found"
     if passage["notes"]:
         return "traced"
@@ -521,6 +538,8 @@ class OriginsService:
                 if pick is None:
                     continue
                 pick = pick | {"n": n, "passage": ps[idx[pick["i"]]]}
+                if pick["score"] >= LEAD_MATCH and not pick["passage"]["notes"] and pick["passage"]["lead"]:
+                    pick = via_lead(s["text"], pick, ps) or pick
                 if best is None or (pick["score"] + (0.1 if pick["passage"]["notes"] else 0)) > (best["score"] + (0.1 if best["passage"]["notes"] else 0)):
                     best = pick
             n = best["n"] if best else wn[0]
@@ -536,7 +555,7 @@ class OriginsService:
                 item |= {"passage": passage["text"][:700], "section": passage["section"] or "Introduction",
                          "section_url": f"{base}#{quote(passage['section_id'])}" if passage["section_id"] else base,
                          "flags": passage["flags"], "missing": best["missing"],
-                         "lead_unreferenced": bool(best.get("lead_unreferenced"))}
+                         "lead_unreferenced": bool(best.get("lead_unreferenced")), "lead_quote": best.get("via") or ""}
                 for note in passage["notes"][:4]:
                     refs = pages[n]["refs"].get(note["id"]) or []
                     item["notes"].append({"label": note["label"], "url": f"{base}#{quote(note['id'])}"})

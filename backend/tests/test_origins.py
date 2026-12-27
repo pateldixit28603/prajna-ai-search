@@ -2,7 +2,7 @@
 import asyncio
 from types import SimpleNamespace
 
-from app.origins import OriginsService, choose, shortlist, parse_article, resolve_note, status_of, wiki_page
+from app.origins import OriginsService, choose, shortlist, via_lead, parse_article, resolve_note, status_of, wiki_page
 
 # Shaped like MediaWiki parser output (action=parse, formatversion=2): cite-bracket spans, COinS, a shortened
 # footnote pointing at the bibliography, a citation-needed flag, new-style headings, an infobox table.
@@ -197,3 +197,18 @@ def test_service_with_nvidia_rerank_and_api(tmp_path):
             assert c.post("/api/origins", json={"turn_id": turn_id, "thread_id": "other"}).status_code == 404
     finally:
         app.state.origins = None
+
+
+def test_lead_sentence_is_looked_up_in_the_body():
+    lead = {"text": "Huang led Nvidia to explosive growth during the AI boom; in 2025 it became the first company to "
+                    "surpass US$5 trillion in market capitalization.", "notes": [], "flags": [], "lead": True}
+    body = {"text": "In October 2025, Nvidia became the first publicly traded company in the world to reach a market "
+                    "capitalization exceeding $5 trillion.", "notes": [{"id": "cite_note-9", "label": "9"}], "flags": [], "lead": False}
+    other = {"text": "Huang was born in Taipei.", "notes": [{"id": "cite_note-2", "label": "2"}], "flags": [], "lead": False}
+    claim = "Under Huang, Nvidia grew from near-bankruptcy into a company worth $5 trillion in 2025."
+    pick = choose(claim, [lead, body, other])
+    assert pick["i"] == 0 and status_of(pick, lead) != "traced"            # the opening alone has no footnote
+    hop = via_lead(claim, pick, [lead, body, other])
+    assert hop and hop["passage"] is body and hop["lead_unreferenced"] and hop["via"].startswith("Huang led Nvidia")
+    assert status_of(hop, hop["passage"]) == "traced"
+    assert via_lead(claim, pick, [lead, other]) is None
