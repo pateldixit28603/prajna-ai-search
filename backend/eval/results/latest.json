@@ -1,17 +1,17 @@
 {
   "summary": {
-    "date": "2026-12-27 01:11 UTC",
+    "date": "2026-12-27 01:22 UTC",
     "questions": 24,
     "errors": 0,
-    "mode": "NVIDIA NIM (24/24 answers by the LLM)",
+    "mode": "NVIDIA NIM (22/24 answers by the LLM)",
     "answer_accuracy": 1.0,
     "retrieval_recall": 0.9166666666666666,
-    "citation_coverage": 0.9334946371711078,
+    "citation_coverage": 0.9056100217864924,
     "citation_validity": 1.0,
-    "faithfulness": 0.794675925925926,
+    "faithfulness": 0.8236714975845411,
     "avg_sources": 7.583333333333333,
-    "latency_p50": 4.657816496500061,
-    "latency_p95": 12.485444485000016
+    "latency_p50": 4.32540536800002,
+    "latency_p95": 7.484593851999989
   },
   "rows": [
     {
@@ -21,7 +21,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 6,
-      "latency": 9.340796509000029,
+      "latency": 20.317560909999997,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -38,12 +38,12 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 3.5286576209999794,
+      "latency": 4.412651501000028,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 6,
+      "sentences": 4,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -55,14 +55,12 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 3.7600776909999922,
-      "warnings": [
-        "arxiv: HTTP 429"
-      ],
+      "latency": 3.9701608579999856,
+      "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 2,
+      "sentences": 3,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -74,17 +72,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 6.633917495999981,
-      "warnings": [
-        "arxiv: HTTP 429"
-      ],
+      "latency": 7.342090578000011,
+      "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 9,
-      "citation_coverage": 0.8888888888888888,
+      "sentences": 17,
+      "citation_coverage": 0.8235294117647058,
       "citation_validity": 1.0,
-      "faithfulness": 0.625
+      "faithfulness": 1.0
     },
     {
       "id": "bm25",
@@ -93,15 +89,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 6,
-      "latency": 4.0390571760000284,
+      "latency": 3.3992925579999564,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 6,
-      "citation_coverage": 0.8333333333333334,
+      "sentences": 5,
+      "citation_coverage": 0.8,
       "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "faithfulness": 0.75
     },
     {
       "id": "everest",
@@ -109,13 +105,13 @@
       "question": "How tall is Mount Everest?",
       "answer_hit": true,
       "source_hit": true,
-      "n_sources": 6,
-      "latency": 2.235529270000029,
+      "n_sources": 8,
+      "latency": 2.6689986950000275,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 2,
+      "sentences": 1,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -127,15 +123,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 4.196447140000032,
+      "latency": 3.852808364999987,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
       "sentences": 9,
-      "citation_coverage": 1.0,
+      "citation_coverage": 0.7777777777777778,
       "citation_validity": 1.0,
-      "faithfulness": 0.8888888888888888
+      "faithfulness": 1.0
     },
     {
       "id": "gita-chapters",
@@ -144,12 +140,12 @@
       "answer_hit": true,
       "source_hit": false,
       "n_sources": 6,
-      "latency": 1.9737928020000481,
+      "latency": 1.95184003199995,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 2,
+      "sentences": 1,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -161,15 +157,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 2.368739261000087,
+      "latency": 3.132907947000035,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 3,
+      "sentences": 4,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "faithfulness": 0.75
     },
     {
       "id": "isro-chandrayaan3",
@@ -178,12 +174,12 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 6,
-      "latency": 6.429731904999926,
+      "latency": 4.873165803999996,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 4,
+      "sentences": 3,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -195,13 +191,13 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 6.799000405000015,
+      "latency": 5.26988505700001,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
       "sentences": 5,
-      "citation_coverage": 0.2,
+      "citation_coverage": 0.8,
       "citation_validity": 1.0,
       "faithfulness": 0.0
     },
@@ -212,7 +208,7 @@
       "answer_hit": true,
       "source_hit": false,
       "n_sources": 8,
-      "latency": 2.0905052329999307,
+      "latency": 2.158910922000018,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -229,15 +225,13 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 4.961085457000081,
-      "warnings": [
-        "arxiv: HTTP 429"
-      ],
+      "latency": 6.348469160000036,
+      "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 5,
-      "citation_coverage": 1.0,
+      "sentences": 15,
+      "citation_coverage": 0.8666666666666667,
       "citation_validity": 1.0,
       "faithfulness": 1.0
     },
@@ -248,14 +242,12 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 5.286656332999996,
-      "warnings": [
-        "arxiv: HTTP 429"
-      ],
+      "latency": 5.013356400000021,
+      "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 5,
+      "sentences": 7,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -267,17 +259,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 12.485444485000016,
-      "warnings": [
-        "arxiv: HTTP 429"
-      ],
+      "latency": 4.606004053999982,
+      "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 13,
-      "citation_coverage": 0.7692307692307693,
+      "sentences": 9,
+      "citation_coverage": 0.6666666666666666,
       "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "faithfulness": 0.6666666666666666
     },
     {
       "id": "dense-retrieval",
@@ -286,14 +276,12 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 7.311857035999992,
-      "warnings": [
-        "arxiv: HTTP 429"
-      ],
+      "latency": 4.545749886000067,
+      "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 5,
+      "sentences": 4,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -305,17 +293,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 3.836422932000005,
-      "warnings": [
-        "arxiv: HTTP 429"
-      ],
+      "latency": 6.027371311000024,
+      "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 5,
+      "sentences": 9,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 0.6
+      "faithfulness": 0.7777777777777778
     },
     {
       "id": "hn-local-llm",
@@ -324,15 +310,13 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 12.654190452999956,
-      "warnings": [
-        "arxiv: HTTP 429"
-      ],
-      "nvidia": true,
+      "latency": 3.4371095719999403,
+      "warnings": [],
+      "nvidia": false,
       "dense": false,
       "rerank": false,
-      "sentences": 17,
-      "citation_coverage": 0.8235294117647058,
+      "sentences": 6,
+      "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
     },
@@ -342,16 +326,16 @@
       "question": "What is the difference between TCP and UDP?",
       "answer_hit": true,
       "source_hit": true,
-      "n_sources": 8,
-      "latency": 2.6860420729999532,
+      "n_sources": 6,
+      "latency": 4.238159235000012,
       "warnings": [],
-      "nvidia": true,
+      "nvidia": false,
       "dense": false,
       "rerank": false,
-      "sentences": 3,
+      "sentences": 6,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 0.3333333333333333
+      "faithfulness": 1.0
     },
     {
       "id": "inflation",
@@ -360,15 +344,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 7.542697389999944,
+      "latency": 7.484593851999989,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 9,
-      "citation_coverage": 0.8888888888888888,
+      "sentences": 5,
+      "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 0.625
+      "faithfulness": 1.0
     },
     {
       "id": "ru-nvidia",
@@ -377,7 +361,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 7.01942571699999,
+      "latency": 4.193432556000062,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -394,7 +378,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 2.2475507980000202,
+      "latency": 3.26639481299992,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -411,7 +395,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 4.354547536000041,
+      "latency": 5.116684882999948,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -428,15 +412,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 8.993833685000027,
+      "latency": 2.8120500769999808,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 1,
-      "citation_coverage": 1.0,
-      "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "sentences": 0,
+      "citation_coverage": 0.0,
+      "citation_validity": null,
+      "faithfulness": null
     }
   ]
 }

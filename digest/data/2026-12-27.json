@@ -6,29 +6,28 @@
     {
       "kind": "hackernews",
       "topic": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-      "points": 755,
-      "comments": 321,
+      "points": 763,
+      "comments": 322,
       "link": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
       "discussion": "https://news.ycombinator.com/item?id=51062875",
       "question": "Frontier AI arrives in laptop-sized open models approximately 11 months later — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "▲ 755 points on Hacker News · 321 comments",
+      "signal": "▲ 763 points on Hacker News · 322 comments",
       "result": {
         "question": "Frontier AI arrives in laptop-sized open models approximately 11 months later — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "Frontier AI laptop-sized open models",
-          "open source AI models 2024 size",
-          "Frontier AI impact on hardware"
+          "open source large language models 2024 impact"
         ],
-        "answer": "Frontier AI models have become available in laptop-sized open-source formats approximately 11 months after their initial release, marking a significant shift in AI accessibility and deployment capabilities [1]. This development matters because it democratizes access to cutting-edge AI, enabling individuals and organizations with limited computational resources to run powerful models locally rather than relying on expensive cloud APIs.\n\nThe implications are multifaceted:\n\n- **Accessibility**: Laptop-sized models eliminate the need for datacenter-scale infrastructure, making advanced AI capabilities available to researchers, small businesses, and developers worldwide.\n\n- **Privacy and Security**: Local deployment ensures sensitive data never leaves the user's device, addressing growing concerns about data privacy in AI applications.\n\n- **Cost Efficiency**: Organizations can avoid recurring API fees and reduce operational expenses by running models on existing hardware.\n\n- **Innovation Acceleration**: Lower barriers to entry foster experimentation and rapid prototyping across diverse fields, from scientific research to creative applications.\n\n- **Competitive Dynamics**: This trend challenges the dominance of closed, proprietary models and encourages more open, collaborative AI ecosystems.\n\nThe 11-month gap between frontier model release and laptop-sized open availability suggests a deliberate pacing in model distillation and optimization, balancing capability with practical deployment constraints. This timeline reflects the ongoing tension between pushing AI capabilities forward and ensuring responsible, accessible deployment.",
+        "answer": "Frontier AI models have recently become available in laptop-sized open-source form, arriving approximately 11 months after initial deployment [1]. This development matters because it democratizes access to cutting-edge AI capabilities, allowing developers and researchers to run powerful models locally on personal hardware rather than relying on cloud services. The significance lies in reduced latency, improved privacy, lower operational costs, and the ability to work offline or in disconnected environments. This trend aligns with broader industry movements toward local inference and hybrid execution patterns seen across major platform vendors [7].\n\nThe 11-month gap reflects the typical timeline for open-source communities to replicate and optimize frontier model architectures for consumer hardware. When frontier models first launch on cloud infrastructure, they often require significant engineering effort to downsize efficiently. The resulting laptop-sized models maintain much of the capability while enabling new use cases in field work, education, and regions with limited connectivity. This accessibility also fosters innovation as more developers can experiment with state-of-the-art AI without proportional infrastructure costs.\n\nThe implications extend beyond individual users to organizational contexts. Companies can maintain proprietary data on-premises while still leveraging advanced AI capabilities. Educational institutions can provide students with hands-on experience with cutting-edge models. The open-source nature ensures transparency and community-driven improvements, contrasting with purely proprietary approaches. As AI becomes increasingly central to software development, data analysis, and creative work, the ability to run these models locally represents a significant shift in the AI accessibility landscape.",
         "followups": [
-          "What are the main limitations of running frontier AI models on laptops?",
-          "How does this shift impact the future of AI research and development?",
-          "What privacy and security risks are associated with local deployment of powerful AI models?"
+          "What are the main technical challenges in running frontier models locally?",
+          "How does this impact data privacy and security for users?",
+          "What are the performance trade-offs compared to cloud-based inference?"
         ],
         "sources": [
           {
@@ -41,99 +40,13 @@
               "ksec"
             ],
             "extra": {
-              "points": 758,
+              "points": 764,
               "comments": 322,
               "discussion": "https://news.ycombinator.com/item?id=51062875"
             },
             "id": "a9af9ae6594c",
             "domain": "epoch.ai",
             "n": 1
-          },
-          {
-            "title": "Exploring the Agentic Frontier of Verilog Code Generation",
-            "url": "https://arxiv.org/abs/2603.19347v3",
-            "source": "arxiv",
-            "snippet": "Large language models (LLMs) have made rapid advancements in code generation for popular languages such as Python and C++. Many of these recent gains can be attributed to the use of ``agents'' that wrap domain-relevant tools alongside LLMs. Hardware design languages such as Veril",
-            "published": "2026-03-19",
-            "authors": [
-              "Patrick Yubeaton",
-              "Siddharth Garg",
-              "Chinmay Hegde"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "aa4762d771e0",
-            "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "Medical mT5: An Open-Source Multilingual Text-to-Text LLM for The Medical Domain",
-            "url": "https://arxiv.org/abs/2404.07613v1",
-            "source": "arxiv",
-            "snippet": "Research on language technology for the development of medical applications is currently a hot topic in Natural Language Understanding and Generation. Thus, a number of large language models (LLMs) have recently been adapted to the medical domain, so that they can be used as a to",
-            "published": "2024-04-11",
-            "authors": [
-              "Iker García-Ferrero",
-              "Rodrigo Agerri",
-              "Aitziber Atutxa Salazar",
-              "Elena Cabrio",
-              "Iker de la Iglesia",
-              "Alberto Lavelli"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "33bfb6856c69",
-            "domain": "arxiv.org",
-            "n": 3
-          },
-          {
-            "title": "TinyLlama: An Open-Source Small Language Model",
-            "url": "https://doi.org/10.48550/arxiv.2401.02385",
-            "source": "openalex",
-            "snippet": "We present TinyLlama, a compact 1.1B language model pretrained on around 1 trillion tokens for approximately 3 epochs. Building on the architecture and tokenizer of Llama 2, TinyLlama leverages various advances contributed by the open-source community (e.g., FlashAttention and Li",
-            "published": "2024",
-            "authors": [
-              "Zhang, Peiyuan",
-              "Guangtao Zeng",
-              "Tianduo Wang",
-              "Wei Lu"
-            ],
-            "extra": {
-              "authors_full": [
-                "Zhang, Peiyuan",
-                "Guangtao Zeng",
-                "Tianduo Wang",
-                "Wei Lu"
-              ],
-              "author_count": 4,
-              "cited_by": 1435,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "bf1f5dce7d35",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "TinyLlama: An Open-Source Small Language Model",
-            "url": "https://arxiv.org/abs/2401.02385v2",
-            "source": "arxiv",
-            "snippet": "We present TinyLlama, a compact 1.1B language model pretrained on around 1 trillion tokens for approximately 3 epochs. Building on the architecture and tokenizer of Llama 2, TinyLlama leverages various advances contributed by the open-source community (e.g., FlashAttention and Li",
-            "published": "2024-01-04",
-            "authors": [
-              "Peiyuan Zhang",
-              "Guangtao Zeng",
-              "Tianduo Wang",
-              "Wei Lu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "ae96bf98b105",
-            "domain": "arxiv.org",
-            "n": 5
           },
           {
             "title": "CADMAGEDDON: High-Fidelity CAD Reconstruction with Local Inference",
@@ -154,74 +67,155 @@
             },
             "id": "e52727ead883",
             "domain": "arxiv.org",
-            "n": 6
+            "n": 2
           },
           {
-            "title": "The State of Open Source AI: Insights from the Global Summit on Open Source AI 2026",
-            "url": "https://doi.org/10.5281/zenodo.25197988",
+            "title": "Stress-Testing Frontier AI for Africa: A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation",
+            "url": "https://doi.org/10.5281/zenodo.24658654",
             "source": "openalex",
-            "snippet": "On 30 November 2026, SOFAIR, the UCL-led Science of Fundamental AI Research Lab, hosted the Global Summit on Open Source AI at the Francis Crick Institute in London. Teams building open source AI models in Europe, Asia, Africa and North America presented their work and discussed ",
+            "snippet": "Automated evaluations report high scores for AI models on everyday service work. It is unclear whether those scores hold under the conditions of African frontline services: local languages, short-message channels and phone calls. We test 29 language models (16 closed, 13 open-wei",
             "published": "2026",
             "authors": [
-              "Michael Meagher"
+              "Njenga Kariuki"
             ],
             "extra": {
               "authors_full": [
-                "Michael Meagher"
+                "Njenga Kariuki"
               ],
               "author_count": 1,
               "cited_by": 0,
               "venue": "Zenodo (CERN European Organization for Nuclear Research)",
               "license": "CC0 metadata"
             },
-            "id": "78243b987afa",
+            "id": "2a89d0d6c1aa",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Mistral AI",
+            "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+            "source": "wikipedia",
+            "snippet": "Mistral AI SAS (French: [mistʁal]) is a French artificial intelligence (AI) company headquartered in Paris. Founded in 2023, it develops large language models (LLMs). As of November 2026, its largest public model is Mistral Large 4, released on 29 October 2026, a mixture of exper",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-23T12:38:00Z",
+              "wikidata": "Q119718658"
+            },
+            "id": "0acbfe807c90",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Model Context Protocol",
+            "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+            "source": "wikipedia",
+            "snippet": "The Model Context Protocol (MCP) is an open standard and open-source framework introduced by Anthropic in November 2024 to standardize the way artificial intelligence (AI) systems like large language models (LLMs) integrate and share data with external tools, systems, and data so",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-21T10:02:41Z",
+              "wikidata": "Q133436854"
+            },
+            "id": "b44ef5957c36",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "The Impact of Large Language Models on Open-source Innovation: Evidence from GitHub Copilot",
+            "url": "https://doi.org/10.2139/ssrn.4684662",
+            "source": "openalex",
+            "snippet": "The Impact of Large Language Models on Open-source Innovation: Evidence from GitHub Copilot",
+            "published": "2024",
+            "authors": [
+              "Doron Yeverechyahu",
+              "Raveesh Mayya",
+              "Gal Oestreicher-Singer"
+            ],
+            "extra": {
+              "authors_full": [
+                "Doron Yeverechyahu",
+                "Raveesh Mayya",
+                "Gal Oestreicher-Singer"
+              ],
+              "author_count": 3,
+              "cited_by": 63,
+              "venue": "SSRN Electronic Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "5689a6784883",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Securing the Personal AI Frontier: Agent Boundary Assurance for Local and Enterprise AI",
+            "url": "https://doi.org/10.5281/zenodo.20815335",
+            "source": "openalex",
+            "snippet": "Personal and enterprise AI agents are moving from remote chat surfaces into laptops, workstations, local servers, and desk-side accelerators. Apple, Microsoft, NVIDIA, Google, and the open-source model ecosystem are all pushing more inference, memory, tool use, and agent orchestr",
+            "published": "2026",
+            "authors": [
+              "Jason Lovell"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jason Lovell"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "08a0c01d05e2",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Impact Analysis of CA SB1047 - Safe and Secure Innovation for Frontier AI Models",
-            "url": "https://docs.google.com/document/d/1rk8uRTs0tiQ8O4k6ZVkwnOQX5n2PSdFhh0sXeXoDNM4/edit",
-            "source": "hackernews",
-            "snippet": "Impact Analysis of CA SB1047 - Safe and Secure Innovation for Frontier AI Models",
-            "published": "2024-04-29",
-            "authors": [
-              "sgammon"
-            ],
+            "title": "Gemma (language model)",
+            "url": "https://en.wikipedia.org/wiki/Gemma_(language_model)",
+            "source": "wikipedia",
+            "snippet": "Gemma is a series of source-available large language models developed by Google DeepMind. It is based on similar technologies as Gemini. The first version was released in February 2024, followed by Gemma 2 in June 2024, Gemma 3 in March 2025, and the open-weights Gemma 4 in April",
+            "published": null,
+            "authors": [],
             "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=40193442"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-05T00:37:41Z",
+              "wikidata": "Q124629757"
             },
-            "id": "6a08c5a066f4",
-            "domain": "docs.google.com",
+            "id": "3e103cc33400",
+            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 4.086603965999984,
-          "search": 0.8774419060000582,
-          "rank": 10.17324513799997,
+          "plan": 4.265965858999948,
+          "search": 1.389455632000022,
+          "rank": 10.062493484000015,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 15.137459983999975,
-          "total": 19.44029444599994
+          "retrieve": 15.718007343999943,
+          "total": 21.871867204999944
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 9,
-        "citation_coverage": 0.1111111111111111,
+        "sentences": 13,
+        "citation_coverage": 0.15384615384615385,
         "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "github",
       "topic": "yetone/alma",
       "context": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
-      "stars": 6152,
+      "stars": 6157,
       "language": "Go",
       "created": "2026-12-24",
       "link": "https://github.com/yetone/alma",
@@ -229,21 +223,21 @@
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "★ 6,152 GitHub stars since 2026-12-24 · Go",
+      "signal": "★ 6,157 GitHub stars since 2026-12-24 · Go",
       "result": {
         "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "open-source AI agent harness alma",
-          "AI agent GUI client alma herdr",
-          "alma AI agent platform features"
+          "alma AI agent harness GUI client herdr",
+          "open source AI agent platform macOS Windows Linux iPhone Android",
+          "alma AI agent why getting attention"
         ],
-        "answer": "Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android, designed to work with the herdr framework [1]. It is gaining attention as a cross-platform tool for AI agent interaction, offering a GUI client that integrates with agent harnesses to control applications and workflows across multiple operating systems and devices.",
+        "answer": "Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android [1]. It is designed to work with herdr, providing a unified interface for AI agents across multiple platforms [1].\n\nKey aspects of alma include:\n\n- **Cross-platform support**: Functions on macOS, Windows, Linux, iPhone, and Android, making it versatile for different user environments [1].\n- **GUI client role**: Serves as the graphical interface for herdr, enabling users to interact with AI agents more intuitively [1].\n- **Open-source nature**: Part of the growing ecosystem of open-source AI tools, aligning with trends seen in projects like Cua-Bench, T2T, and Notate [1][3][4].\n- **Integration capabilities**: Likely supports integration with various AI models and services, consistent with the MCP (Model Context Protocol) approach seen in other open-source projects [3][5].\n\nThe project is gaining attention because it addresses the need for platform-agnostic AI agent interfaces, allowing users to harness AI capabilities regardless of their operating system or device. This aligns with the broader movement toward open-source, cross-platform AI tools that prioritize user control and flexibility [1][3][4][5].\n\nUnlike proprietary solutions, alma represents the open-source approach to AI agent management, offering transparency and community-driven development [1][3][4]. Its compatibility with multiple platforms makes it particularly valuable for users who work across different systems or want to deploy AI agents in diverse environments [1].",
         "followups": [
-          "What are the key features of Alma's GUI client?",
-          "How does Alma integrate with the herdr framework?",
-          "Which platforms does Alma currently support and prioritize?"
+          "What AI models does alma support?",
+          "How does alma differ from existing AI agent tools?",
+          "Can alma run offline without internet access?"
         ],
         "sources": [
           {
@@ -265,149 +259,148 @@
             "n": 1
           },
           {
-            "title": "Show HN: DynoTable – The DynamoDB GUI with real SQL and your AI agent",
-            "url": "https://dynotable.com/",
-            "source": "hackernews",
-            "snippet": "I've been using DynamoDB every day for work and I needed a fast, keyboard first, modern desktop client that will allow me to query, aggregate, edit items in few clicks and that integrates well with Claude Code or Codex. I didn't like any existing solutions. I have been using Dyno",
-            "published": "2026-07-28",
-            "authors": [
-              "dynotable"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=49082126"
-            },
-            "id": "bef9cc0ff70a",
-            "domain": "dynotable.com",
-            "n": 2
-          },
-          {
-            "title": "F.E.A.R. 2: Project Origin",
-            "url": "https://en.wikipedia.org/wiki/F.E.A.R._2:_Project_Origin",
+            "title": "Google Chrome",
+            "url": "https://en.wikipedia.org/wiki/Google_Chrome",
             "source": "wikipedia",
-            "snippet": "F.E.A.R. 2: Project Origin is a 2009 first-person shooter psychological horror video game for PlayStation 3, Windows, and Xbox 360. Developed by Monolith Productions and published by Warner Bros. Games., it was released for all platforms in February 2009. It is the second game in",
+            "snippet": "Google Chrome is a cross-platform web browser developed by Google. It was launched in September 2008 for Microsoft Windows, built with free and open-source (FOSS) components from Apple WebKit and Mozilla Firefox. Versions for Linux, macOS, iOS, iPadOS, and Android were later rele",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-26T23:23:54Z",
-              "wikidata": "Q1777409"
+              "edited": "2026-12-10T22:36:50Z",
+              "wikidata": "Q777"
             },
-            "id": "a49394eaf405",
+            "id": "c5a562ebd23b",
             "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Show HN: T2T – Voice-to-text with MCP support local and cross-platform",
+            "url": "https://t2t.now/",
+            "source": "hackernews",
+            "snippet": "I've been building t2t, a voice-to-text app that works system-wide with a twist: it supports MCP (Model Context Protocol) servers for extensible automation. *What it does:* - Hold `fn` → speak → text appears anywhere (local Whisper transcription) - Hold `fn+ctrl` → agent mode tha",
+            "published": "2025-12-24",
+            "authors": [
+              "acoyfellow"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=46371645"
+            },
+            "id": "2ee618718955",
+            "domain": "t2t.now",
             "n": 3
           },
           {
-            "title": "Show HN: The open-source alternative to Claude Tag",
-            "url": "https://www.agent-swarm.dev",
+            "title": "Show HN: Notate – Open-source AI research assistant with local LLM support",
+            "url": "https://notate.hairetsu.com",
             "source": "hackernews",
-            "snippet": "Hi there HN! Been working on agent-swarm since Nov last year, and talking with a lot of companies on the exact same narrative that Claude Tag and Karpathy are pushing as \"breaking change\" and \"the new UX era of AI\". We believe that as you move to an AI-native approach in your com",
-            "published": "2026-06-29",
+            "snippet": "I built Notate, a desktop research assistant that combines AI-driven analysis with vector search technology. It's designed to help researchers and knowledge workers organize and analyze documents, audio, and text while maintaining data privacy. Key features: - Local-first archite",
+            "published": "2025-01-07",
             "authors": [
-              "tarasyarema"
+              "hairetsu"
             ],
             "extra": {
-              "points": 3,
+              "points": 2,
               "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=48717304"
+              "discussion": "https://news.ycombinator.com/item?id=42628930"
             },
-            "id": "c95fb9ffc85d",
-            "domain": "agent-swarm.dev",
+            "id": "79d891fcc7c4",
+            "domain": "notate.hairetsu.com",
             "n": 4
           },
           {
-            "title": "Show HN: Free native macOS Photoshop Clone with integrated AI harness",
-            "url": "https://news.ycombinator.com/item?id=49981700",
+            "title": "Show HN: MCP Orchestrator – Spawn parallel AI sub-agents from one prompt",
+            "url": "https://github.com/Ask149/orchestrator",
             "source": "hackernews",
-            "snippet": "Hey all! For the past months I've been vibe-coding a free Photoshop editor for macOS (Native using Swift and a bit of Rust). It has many features that I've always wanted in such an editor (but was unwilling to pay the Adobe tax). I did try open source solutions such as Gimp but t",
-            "published": "2026-10-06",
+            "snippet": "I built an open-source MCP server (TypeScript/Node.js) that lets you spawn up to 10 parallel sub-agents using Copilot CLI or Claude Code CLI. Key features: - Context passing to each agent (full file, summary, or grep mode) - Smart timeout selection based on MCP servers requested ",
+            "published": "2026-02-10",
             "authors": [
-              "terhechte"
+              "Ask149"
             ],
             "extra": {
-              "points": 1,
+              "points": 2,
               "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=49981700"
+              "discussion": "https://news.ycombinator.com/item?id=46955848"
             },
-            "id": "385937bfc0a3",
-            "domain": "news.ycombinator.com",
+            "id": "c21fc378025f",
+            "domain": "github.com",
             "n": 5
           },
           {
-            "title": "Ask HN: AI Agents vs. Gateways vs. Harnesses",
-            "url": "https://news.ycombinator.com/item?id=47397737",
+            "title": "Show HN: Pluely v0.1.5 Released, Open Source Invisible AI Assistant",
+            "url": "https://pluely.com/downloads",
             "source": "hackernews",
-            "snippet": "Hi, I'd like to get everyone's take on the different components in the AI Agents ecoysystem. I find the current terminology quite confusing as it's not always obvious what I'll be actually getting when I examine the available options. A lot of things get called Agents, but that t",
-            "published": "2026-03-16",
+            "snippet": "Pluely is an open-source alternative to all stealth AI products/companies, and Pluely is your go-to AI companion that lives silently on your desktop as a translucent overlay—always on display, one click away. At just ~10 MB, it’s ultra-lightweight (27× smaller than Cluely), uses ",
+            "published": "2025-10-05",
             "authors": [
-              "snthpy"
+              "truly_sn"
             ],
             "extra": {
               "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=47397737"
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=45486229"
             },
-            "id": "df9ac3f49ac1",
-            "domain": "news.ycombinator.com",
+            "id": "1c8778d0c138",
+            "domain": "pluely.com",
             "n": 6
           },
           {
-            "title": "Show HN: legacy-use – add REST APIs to legacy software with computer-use",
-            "url": "https://www.legacy-use.com/",
-            "source": "hackernews",
-            "snippet": "Hello HN! Sebastian here from Schub. We just open-sourced a new project I've been working on, called legacy-use, and I’d love to get your thoughts. At Schub, we’ve been building agents that automate legacy Windows software (healthcare systems, finance tools, EHRs), the kind of st",
-            "published": "2025-07-14",
-            "authors": [
-              "schuon"
-            ],
+            "title": "Telegram (software)",
+            "url": "https://en.wikipedia.org/wiki/Telegram_(software)",
+            "source": "wikipedia",
+            "snippet": "Telegram (also known as Telegram Messenger) is a Russian-Emirati cloud-based, cross-platform social media and instant messaging (IM) service. It launched for iOS on 14 August 2013 and Android on 20 October 2013. It allows users to exchange messages, share media and files, and hol",
+            "published": null,
+            "authors": [],
             "extra": {
-              "points": 15,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=44557169"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-22T19:12:53Z",
+              "wikidata": "Q15616276"
             },
-            "id": "a3e0cc94e240",
-            "domain": "legacy-use.com",
+            "id": "6336688b4b6d",
+            "domain": "en.wikipedia.org",
             "n": 7
           },
           {
-            "title": "Show HN: Vessel Browser – An open-source browser built for AI agents, not humans",
-            "url": "https://quantaintellect.com/",
+            "title": "Show HN: AionUi – Open-Source Cowork for Claude Code, Gemini CLI, Codex and More",
+            "url": "https://github.com/iOfficeAI/AionUi",
             "source": "hackernews",
-            "snippet": "I'm Tyler - the solo operator of Quanta Intellect based in Portland, Oregon. I recently participated in Nous Research's Hermes Agent Hackathon, which is where this project was born. I've used agents extensively in my workflows for the better part of the last year - the biggest pa",
-            "published": "2026-03-21",
+            "snippet": "Anthropic just dropped Cowork today – a nicer way to let Claude act as your agent on files without wrestling the CLI. I've been building something in the same spirit but open-source, cross-platform, and multi-model: AionUi. It's a free desktop GUI (Electron-based) that turns popu",
+            "published": "2026-01-13",
             "authors": [
-              "unmodeledtyler"
+              "waili"
             ],
             "extra": {
-              "points": 6,
-              "comments": 5,
-              "discussion": "https://news.ycombinator.com/item?id=47470156"
+              "points": 2,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=46601652"
             },
-            "id": "d8425ed542ed",
-            "domain": "quantaintellect.com",
+            "id": "4932c34616ff",
+            "domain": "github.com",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5863970950000521,
-          "search": 0.7561070739999423,
-          "rank": 0.01003391400001874,
+          "plan": 1.4542345909999312,
+          "search": 3.1188049380000393,
+          "rank": 0.0056903680000459644,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.352598736999994,
-          "total": 3.1349023339998894
+          "retrieve": 4.578763047000052,
+          "total": 9.705273768999973
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
-        "citation_coverage": 0.5,
+        "sentences": 11,
+        "citation_coverage": 0.8181818181818182,
         "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "faithfulness": 0.2222222222222222
       }
     },
     {
@@ -426,14 +419,15 @@
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "RSIBench AI agents improve harnesses",
-          "RSIBench AI research paper significance"
+          "RSIBench AI agents self-improvement",
+          "RSIBench AI harness improvement research",
+          "AI agent harness optimization paper significance"
         ],
-        "answer": "RSIBench proposes a benchmark to test whether AI agents can improve their own \"harnesses\"—the system-level configurations governing how models use context, tools, and feedback—while keeping model weights fixed [1]. It introduces a recursive loop where agents revise their harnesses using task trajectories, and evaluates whether gains on training tasks generalize to unseen held-out tasks [1]. The benchmark evaluates seven models across 100 tasks in four domains, defining \"RSI lift\" as the final harness's held-out score minus the initial harness's held-out score [1]. It matters because it provides an empirical testbed for a concrete step toward recursive self-improvement: determining if models can revise their own harnesses and generalize those gains to new tasks [1].\n\nClaude Opus 5 achieves an RSI lift of +8.33 percentage points across all held-out tasks, but GPT-5.5 shows small overall gains (+0.55 pp) that are uneven, improving on Science training tasks while losing 8.33 pp on held-out tasks, highlighting the importance of held-out evaluation [1].",
+        "answer": "RSIBench proposes a benchmark to test whether AI agents can improve their own \"harnesses\"—the code and configurations that control how models use context, tools, and feedback—while keeping model weights fixed [1]. It introduces a recursive loop where agents revise their harnesses using task trajectories, and evaluates whether gains on training tasks transfer to unseen, held-out tasks [1]. The study evaluates seven models across 100 tasks in four domains, defining \"RSI lift\" as the difference between the final and initial harness's held-out performance [1]. This matters because it provides an empirical testbed for a concrete step toward recursive self-improvement (RSI): determining if models can generalize harness improvements to new tasks [1][2].\n\nKey findings show that Claude Opus 5 achieves a significant RSI lift of +8.33 percentage points across all held-out tasks, while GPT-5.5 shows uneven gains, improving on training tasks but losing 8.33 pp on held-out tasks, highlighting the importance of held-out evaluation [1][2]. The benchmark reveals that harness revision is promising but inconsistent; gains often fail to transfer across domains, and current agents struggle to consistently improve their own systems [1][2][4]. RSIBench is open-source and available at rsigym.org, offering a controlled testbed for researchers exploring recursive self-improvement in agent harnesses [1][2].",
         "followups": [
-          "Can AI agents improve their own harnesses without changing model weights?",
-          "Do harness improvements on training tasks generalize to unseen tasks?",
-          "What are the limitations of the recursive self-improvement approach proposed in RSIBench?"
+          "How does RSI lift transfer across unseen tasks?",
+          "What defines a successful harness improvement?",
+          "Can smaller models achieve comparable RSI gains?"
         ],
         "sources": [
           {
@@ -483,6 +477,63 @@
             "n": 1
           },
           {
+            "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+            "url": "https://arxiv.org/abs/2612.41450v1",
+            "source": "arxiv",
+            "snippet": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term w",
+            "published": "2026-12-24",
+            "authors": [
+              "Yuxuan Zhang",
+              "Haoxiang Cao",
+              "Weicheng Gu",
+              "Weichu Xie",
+              "Hao Zhang",
+              "Yiwen Xie"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "a766aacbb748",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "VibeTraining-Bench: Data-Trainer-Harness Co-Design for Iterative System Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2610.26342",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement (RSI) requires agents to diagnose system bottlenecks and coordinate improvements across training and inference. We refer to the agents' capability to jointly optimize training data, the trainer, and the inference harness as cross-component co-design. We",
+            "published": "2026",
+            "authors": [
+              "Ruotian Peng",
+              "Yuanyi Ren",
+              "Shuaiqi Liu",
+              "Xin Guo",
+              "Fang Zhu",
+              "Yangyi Huang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ruotian Peng",
+                "Yuanyi Ren",
+                "Shuaiqi Liu",
+                "Xin Guo",
+                "Fang Zhu",
+                "Yangyi Huang",
+                "Yue Wu",
+                "Zheng Wang",
+                "Yandong Wen",
+                "Zhihang Fu"
+              ],
+              "author_count": 10,
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "9636e8bf42ea",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
             "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
             "url": "https://doi.org/10.48550/arxiv.2607.25886",
             "source": "openalex",
@@ -513,29 +564,28 @@
             },
             "id": "47ead893749f",
             "domain": "doi.org",
-            "n": 2
+            "n": 4
           },
           {
-            "title": "A New Paradigm: Agentic AI for Scientific Discovery",
-            "url": "https://doi.org/10.65649/ukh4n33x",
-            "source": "openalex",
-            "snippet": "Artificial intelligence in science is undergoing a foundational change. Rather than serving as a passive analytical instrument — classifying images, predicting structures, spotting patterns — AI systems are beginning to act as autonomous research collaborators. These systems, bui",
-            "published": "2026",
+            "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
+            "url": "https://arxiv.org/abs/2607.25886v1",
+            "source": "arxiv",
+            "snippet": "Recursive self-improvement requires turning evidence of model failures into better models. Data-centric post-training research entails diagnosing capability gaps, designing and validating training-data strategies, and learning from checkpoint feedback. Can LLM agents automate thi",
+            "published": "2026-07-28",
             "authors": [
-              "Alexander Taktakidze"
+              "Fanqing Meng",
+              "Lingxiao Du",
+              "Qiguang Chen",
+              "Ziqi Zhao",
+              "Haocheng Lu",
+              "Mengkang Hu"
             ],
             "extra": {
-              "authors_full": [
-                "Alexander Taktakidze"
-              ],
-              "author_count": 1,
-              "cited_by": 1,
-              "venue": "Longevity Horizon",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "d3cf3325598f",
-            "domain": "doi.org",
-            "n": 3
+            "id": "4064b6faad7e",
+            "domain": "arxiv.org",
+            "n": 5
           },
           {
             "title": "EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?",
@@ -567,178 +617,92 @@
             },
             "id": "597bb5ba41ab",
             "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science",
-            "url": "https://doi.org/10.48550/arxiv.2612.10785",
-            "source": "openalex",
-            "snippet": "Large language model agents can now complete many scientific tasks independently. Whether they can also improve their research methods through practice, as human scientists do, remains an open question. Existing benchmarks rarely separate optimizing a scientific solution from imp",
-            "published": "2026",
-            "authors": [
-              "Munan Ning",
-              "Yuwei Niu",
-              "Li Hao",
-              "Jiayu Yao",
-              "Kunpeng Ning",
-              "Meng Cao"
-            ],
-            "extra": {
-              "authors_full": [
-                "Munan Ning",
-                "Yuwei Niu",
-                "Li Hao",
-                "Jiayu Yao",
-                "Kunpeng Ning",
-                "Meng Cao",
-                "Yuyang Liu",
-                "Pan Zhou",
-                "Yonghong Tian",
-                "Li Yuan"
-              ],
-              "author_count": 10,
-              "cited_by": 1,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "127fdfd7223b",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?",
-            "url": "https://doi.org/10.48550/arxiv.2611.24395",
-            "source": "openalex",
-            "snippet": "Improving the efficiency of training and inference infrastructure is a practical component of recursive self-improvement. Existing benchmarks for agent-driven optimization largely focus on individual software layers such as kernel, leaving unclear whether agents can deliver end-t",
-            "published": "2026",
-            "authors": [
-              "Hanlin Wu",
-              "Yifei Wang",
-              "Zhicheng Cai",
-              "Wenxuan Tan",
-              "Jiahao Li",
-              "Huan-ang Gao"
-            ],
-            "extra": {
-              "authors_full": [
-                "Hanlin Wu",
-                "Yifei Wang",
-                "Zhicheng Cai",
-                "Wenxuan Tan",
-                "Jiahao Li",
-                "Huan-ang Gao",
-                "Wei-Ying Ma",
-                "Ya-Qin Zhang",
-                "Jingjing Liu",
-                "Hao Zhou"
-              ],
-              "author_count": 10,
-              "cited_by": 6,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "8050fa0d5c43",
-            "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "ParetoRSI-Gym: Can AI Agents Improve Language Models Across Multiple Domains?",
-            "url": "https://doi.org/10.48550/arxiv.2610.34386",
+            "title": "The Agent Harness as Extended Phenotype: Multilevel Selection, Governed Transfer, and the Hidden Cost of Improving AI Agents",
+            "url": "https://doi.org/10.5281/zenodo.22164061",
             "source": "openalex",
-            "snippet": "Recursive self-improvement (RSI) requires an agentic system to design, train, and evaluate its own successor. Data-driven post-training is a central part of that loop, yet existing evaluations measure it on a single benchmark, where an agent selects from a static pool or distills",
+            "snippet": "The effective capability of a language-model agent is not determined by model weights alone. This working paper develops a bounded bridge between agent-harness evolution, extended phenotype theory, and evolutionary game theory, then evaluates that bridge in a deterministic mechan",
             "published": "2026",
             "authors": [
-              "Haojin Wang",
-              "Yangzhen Wu",
-              "Zeyi Chen",
-              "Jian Xie",
-              "Jiaying Ye",
-              "Lili Meng"
+              "Ignacio Adrián LERER"
             ],
             "extra": {
               "authors_full": [
-                "Haojin Wang",
-                "Yangzhen Wu",
-                "Zeyi Chen",
-                "Jian Xie",
-                "Jiaying Ye",
-                "Lili Meng",
-                "Shuyun Tang",
-                "Shangding Gu",
-                "Dawn Song"
+                "Ignacio Adrián LERER"
               ],
-              "author_count": 9,
-              "cited_by": 3,
-              "venue": "arXiv",
+              "author_count": 1,
+              "cited_by": 1,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
               "license": "CC0 metadata"
             },
-            "id": "f41c7d3e30fb",
+            "id": "50c481499b2f",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "Singularity-Bench: Can Agents Build Agents?",
-            "url": "https://doi.org/10.48550/arxiv.2611.16591",
+            "title": "Code as Agent Harness",
+            "url": "https://doi.org/10.48550/arxiv.2605.18747",
             "source": "openalex",
-            "snippet": "Frontier AI agents increasingly succeed on realistic, long-horizon tasks and are beginning to improve the systems through which they operate. Yet existing benchmarks often restrict agents to narrow action spaces, use simplified environments, or rely on verification methods that a",
+            "snippet": "Recent large language models (LLMs) have demonstrated strong capabilities in understanding and generating code, from competitive programming to repository-level software engineering. In emerging agentic systems, code is no longer only a target output. It increasingly serves as an",
             "published": "2026",
             "authors": [
-              "Yang Zhou",
-              "Krish Agarwal",
-              "Zhuoming Chen",
-              "Zerui Wang",
-              "Zhenyu Zhang",
-              "Wenshuang Li"
+              "Xuying Ning",
+              "Katherine Tieu",
+              "Dongqi Fu",
+              "Tianxin Wei",
+              "Zihao Li",
+              "Yuanchen Bei"
             ],
             "extra": {
               "authors_full": [
-                "Yang Zhou",
-                "Krish Agarwal",
-                "Zhuoming Chen",
-                "Zerui Wang",
-                "Zhenyu Zhang",
-                "Wenshuang Li",
-                "Xinpeng Wei",
+                "Xuying Ning",
+                "Katherine Tieu",
+                "Dongqi Fu",
+                "Tianxin Wei",
+                "Zihao Li",
+                "Yuanchen Bei",
+                "Jiaru Zou",
+                "Mengting Ai",
+                "Zhining Liu",
+                "Ting-Wei Li",
+                "Lingjie Chen",
+                "Yanjun Zhao",
+                "Ke Yang",
+                "Bingxuan Li",
+                "Cheng Qian",
+                "Gaotang Li",
+                "Xiao Lin",
                 "Zhichen Zeng",
-                "Jingyu Liu",
-                "Jue Wang",
-                "Sen Wu",
-                "Ziheng Jiang",
-                "Zhen Dong",
-                "Han Cai",
-                "Binhang Yuan",
-                "Ying Sheng",
-                "Ce Zhang",
-                "Bo Li",
-                "Beidi Chen"
+                "Ruizhong Qiu",
+                "Sirui Chen"
               ],
-              "author_count": 19,
-              "cited_by": 3,
+              "author_count": 42,
+              "cited_by": 142,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "fe13bfcfdf18",
+            "id": "beb1e3912c20",
             "domain": "doi.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 429"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.5555558009999686,
-          "search": 1.123635390000004,
-          "rank": 0.0034821609999653447,
+          "plan": 0.590197427000021,
+          "search": 0.6026482889999443,
+          "rank": 0.0035807450000220342,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.6827211909999278,
-          "total": 6.423613765999903
+          "retrieve": 1.1964731419999453,
+          "total": 7.34576033299993
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 7,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -763,11 +727,11 @@
           "3DGameAgentBench evaluating coding agents changing game requirements",
           "AI research paper 3DGameAgentBench propose why it matters"
         ],
-        "answer": "The paper \"3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements\" proposes a benchmark for evaluating coding agents that handle evolving game requirements over multiple dialogue turns [1]. It matters because it addresses a critical gap: testing only the latest request can miss broken earlier features, while reusing all prior tests can unfairly penalize requested changes [1]. The benchmark follows 65 browser-based 3D games through 529 user requests, using request history to determine which behaviors to test and what each test should expect [1].\n\nKey contributions include ranking 25 agent configurations on delivered games and replaying selected tests across builds to identify when failures first appear and whether requested changes persist [1]. A significant finding is that among 53 builds that passed every final-turn test, 25 failed at least one earlier test, demonstrating that passing final tests does not guarantee earlier requirements remain satisfied [1]. Additionally, in a study of 19 rule changes, 72 of 76 runs met the new rule when it took effect, and all 72 met it at every subsequent check through delivery [1]. This work provides a more robust evaluation framework for AI coding agents in dynamic, real-world scenarios.",
+        "answer": "The paper \"3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements\" proposes a benchmark designed to evaluate coding agents on browser-based 3D games as they evolve through user requests [1]. It matters because it addresses a critical gap in current evaluation: standard tests often miss broken features introduced by changes or unfairly penalize requested modifications. The benchmark follows 65 games through 529 user requests, tracking how agents handle shifting requirements [1].\n\nKey contributions include:\n\n- **Dynamic evaluation framework**: Tests are determined by request history, ensuring earlier requirements still in force are re-checked alongside final-turn tests [1].\n- **Agent ranking and failure analysis**: Among 25 agent configurations, the top two switched places when tests for earlier requirements were added, revealing that 25 of 53 agents that passed final-turn tests failed at least one earlier test [1].\n- **Rule change resilience**: In a study of 19 rule changes, 72 of 76 runs met the new rule when it took effect, and all 72 maintained compliance at every subsequent check through delivery [1].\n\nThis work provides a more realistic assessment of coding agents' ability to maintain and evolve software under continuous user interaction, moving beyond snapshot evaluations to capture persistence and regression risks.\n\n[1][2]",
         "followups": [
-          "How does the benchmark handle conflicting requirements between earlier and later game features?",
-          "What specific metrics are used to rank the 25 agent configurations?",
-          "Can the evaluation framework detect and report regressions in previously working features?"
+          "How do agents handle conflicting user requests?",
+          "What metrics track feature breakage over time?",
+          "Which agent configurations performed worst?"
         ],
         "sources": [
           {
@@ -815,28 +779,267 @@
             "id": "764a3ca4de41",
             "domain": "doi.org",
             "n": 1
+          },
+          {
+            "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+            "url": "https://arxiv.org/abs/2612.41291v1",
+            "source": "arxiv",
+            "snippet": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the",
+            "published": "2026-12-24",
+            "authors": [
+              "Yuanhang Xiao",
+              "Weijia Zhang",
+              "Qiyi Wang",
+              "Dongming Zhang",
+              "Zetao Lian",
+              "Ruiqi Chen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "d9b596b49241",
+            "domain": "arxiv.org",
+            "n": 2
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 429"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.35676010500003486,
-          "search": 1.1720265910000762,
-          "rank": 0.0005908019999196767,
+          "plan": 0.4392084739999973,
+          "search": 0.6065537990000394,
+          "rank": 0.0006917109999449167,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.529394183999898,
-          "total": 4.847877238999899
+          "retrieve": 1.0464780899999369,
+          "total": 4.300361877
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 7,
-        "citation_coverage": 0.8571428571428571,
+        "citation_coverage": 0.7142857142857143,
         "citation_validity": 1.0,
         "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "The bitter lesson of biology: Compute doesn’t always win",
+      "points": 258,
+      "comments": 303,
+      "link": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
+      "discussion": "https://news.ycombinator.com/item?id=51061657",
+      "question": "The bitter lesson of biology: Compute doesn’t always win — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "science",
+      "category_by": "keywords",
+      "signal": "▲ 258 points on Hacker News · 303 comments",
+      "result": {
+        "question": "The bitter lesson of biology: Compute doesn’t always win — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "bitter lesson biology compute AI",
+          "AI compute limitations biological constraints"
+        ],
+        "answer": "The \"bitter lesson\" in biology and AI refers to the observation that general-purpose methods that scale with compute—such as deep learning and large language models—eventually outperform hand-designed, domain-specific solutions, no matter how clever the engineering [1][2]. This pattern, first noted by Rich Sutton in 2019, suggests that raw computational power and general algorithms ultimately surpass human expertise in designing specialized tools.\n\nThis matters because it shifts the focus of AI research from crafting intricate, domain-specific rules to building scalable, general systems that can leverage increasing compute. In practice, this means that minimal agent shells like Freehand can outperform specialized harnesses as models improve, since they benefit from broader capabilities rather than brittle, fixed logic [2]. The lesson implies that long-term progress depends more on scale and generality than on incremental improvements to domain expertise, influencing how resources are allocated in AI development and regulation [5].",
+        "followups": [
+          "What specific examples show compute beating hand-designed solutions in biology?",
+          "How does this lesson affect current AI research priorities and funding?",
+          "Can small teams compete with big tech using this compute-driven approach?"
+        ],
+        "sources": [
+          {
+            "title": "The bitter lesson of biology: Compute doesn’t always win",
+            "url": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
+            "source": "hackernews",
+            "snippet": "The bitter lesson of biology: Compute doesn’t always win",
+            "published": "2026-12-26",
+            "authors": [
+              "JohnHammersley"
+            ],
+            "extra": {
+              "points": 258,
+              "comments": 305,
+              "discussion": "https://news.ycombinator.com/item?id=51061657"
+            },
+            "id": "c0e7367c6d10",
+            "domain": "aaronfeller.substack.com",
+            "n": 1
+          },
+          {
+            "title": "The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses",
+            "url": "https://arxiv.org/abs/2612.38860v2",
+            "source": "arxiv",
+            "snippet": "In AI, general methods that scale with compute overtake hand-coded rules, a pattern known as the Bitter Lesson. For language-model agents, this suggests that minimal shells with basic tools may overtake specialized software harnesses as models improve. We test this in retrosynthe",
+            "published": "2026-12-23",
+            "authors": [
+              "Alejandro Flores Sepúlveda",
+              "Jean-Louis Reymond"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "9ac6bb6aa24f",
+            "domain": "arxiv.org",
+            "n": 2
+          },
+          {
+            "title": "The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning",
+            "url": "https://doi.org/10.48550/arxiv.2406.04328",
+            "source": "openalex",
+            "snippet": "The past few years have seen remarkable progress in the decoding of speech from brain activity, primarily driven by large single-subject datasets. However, due to individual variation, such as anatomy, and differences in task design and scanning hardware, leveraging data across s",
+            "published": "2025",
+            "authors": [
+              "Dulhan Jayalath",
+              "Gilad Landau",
+              "Brendan Shillingford",
+              "Mark W. Woolrich",
+              "Ōiwi Parker Jones"
+            ],
+            "extra": {
+              "authors_full": [
+                "Dulhan Jayalath",
+                "Gilad Landau",
+                "Brendan Shillingford",
+                "Mark W. Woolrich",
+                "Ōiwi Parker Jones"
+              ],
+              "author_count": 5,
+              "cited_by": 34,
+              "venue": "International Conference on Machine Learning",
+              "license": "CC0 metadata"
+            },
+            "id": "4f9a0611b7f4",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Biologically plausible solutions for spiking networks with efficient coding",
+            "url": "https://arxiv.org/abs/2210.07069v2",
+            "source": "arxiv",
+            "snippet": "Understanding how the dynamics of neural networks is shaped by the computations they perform is a fundamental question in neuroscience. Recently, the framework of efficient coding proposed a theory of how spiking neural networks can compute low-dimensional stimulus signals with h",
+            "published": "2022-10-13",
+            "authors": [
+              "Veronika Koren",
+              "Stefano Panzeri"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "98ebb4505784",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Training Compute Thresholds: Features and Functions in AI Regulation",
+            "url": "https://doi.org/10.48550/arxiv.2405.10799",
+            "source": "openalex",
+            "snippet": "Regulators in the US and EU are using thresholds based on training compute--the number of computational operations used in training--to identify general-purpose artificial intelligence (GPAI) models that may pose risks of large-scale societal harm. We argue that training compute ",
+            "published": "2024",
+            "authors": [
+              "Lennart Heim",
+              "Leonie Koessler"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lennart Heim",
+                "Leonie Koessler"
+              ],
+              "author_count": 2,
+              "cited_by": 69,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "a9ef9c632432",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Show HN: ByteNite – Distributed compute meets serverless for AI and data",
+            "url": "https://docs.bytenite.com",
+            "source": "hackernews",
+            "snippet": "Hi HN, I’m one of the creators of ByteNite ( https://bytenite.com ). We built it for developers running compute-heavy containerized workloads (AI, ETL, batch jobs) who are frustrated with the limitations of traditional serverless platforms: timeouts, cold starts, orchestration co",
+            "published": "2025-05-06",
+            "authors": [
+              "fabcairo"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=43907408"
+            },
+            "id": "6ce9a614c769",
+            "domain": "docs.bytenite.com",
+            "n": 6
+          },
+          {
+            "title": "The De-democratization of AI: Deep Learning and the Compute Divide in Artificial Intelligence Research",
+            "url": "https://doi.org/10.48550/arxiv.2010.15581",
+            "source": "openalex",
+            "snippet": "Increasingly, modern Artificial Intelligence (AI) research has become more computationally intensive. However, a growing concern is that due to unequal access to computing power, only certain firms and elite universities have advantages in modern AI research. Using a novel datase",
+            "published": "2020",
+            "authors": [
+              "Nur Ahmed",
+              "Muntasir Wahed"
+            ],
+            "extra": {
+              "authors_full": [
+                "Nur Ahmed",
+                "Muntasir Wahed"
+              ],
+              "author_count": 2,
+              "cited_by": 365,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "f442002fe4f4",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "BBTA-001 — Biological, Biohybrid, and Thinking-Substrate Admissibility Framework: Recoverability Constraints for Organoid Intelligence, Neurotechnology, Wetware Computing, Synthetic Biology, and AI–Bio Convergence",
+            "url": "https://doi.org/10.5281/zenodo.20262832",
+            "source": "openalex",
+            "snippet": "This publication establishes a recoverability-constrained admissibility framework governing biological, biohybrid, neural, cognition-linked, organoid, synthetic-biological, and thinking-substrate systems whose operation may produce irreversible human, ecological, cognitive, infor",
+            "published": "2026",
+            "authors": [
+              "Noelia Sanchez",
+              "United Kingdom Interval Studio"
+            ],
+            "extra": {
+              "authors_full": [
+                "Noelia Sanchez",
+                "United Kingdom Interval Studio"
+              ],
+              "author_count": 2,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "e76d7b976bac",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.539085612000008,
+          "search": 0.6942116069999429,
+          "rank": 0.00534078300006513,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 1.2386782610000182,
+          "total": 10.271922654000036
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.6,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
       }
     },
     {
@@ -856,46 +1059,46 @@
         "lang": "en",
         "queries": [
           "Cape Cod Space Force Station location purpose",
-          "Space Force Station history facts"
+          "Space Force Station Cape Cod history facts"
         ],
-        "answer": "Cape Cod Space Force Station does not exist as a military installation [1]. The search results contain no information about a Space Force station on Cape Cod. \n\nThe closest relevant information involves Cape Canaveral and related facilities:\n\n- **Cape Canaveral Space Force Station** is located in Florida and houses the Cape Canaveral Space Force Museum at Launch Complex 26 [1]. The museum displays rockets, missiles, and space-related equipment chronicling U.S [1]. Air Force, U.S. Space Force, and other military branch history [1]. It is accessible to U.S. citizens and residents only via Canaveral Tours [1].\n\n- **Cavalier Space Force Station** is in North Dakota and hosts the 10th Space Warning Squadron, which monitors and tracks potential missile launches against North America using the GE AN/FPQ-16 PARCS radar [2].\n\n- The **United States Space Force** itself was established on December 20, 2019, as part of the Department of Defense [8]. It traces its origins to military space programs from the Cold War era [8].\n\n- **Eareckson Air Station** in Alaska is a U.S [5]. Air Force military airport, not a Space Force installation [5].\n\n- **Space Launch Delta 45** was formed in May 2021 from the 45th Space Wing following the establishment of the Space Force [1].\n\n- The **Sands Space History Center** is a companion to the Cape Canaveral museum and is open to the general public six days a week [1].\n\nNo search results mention a \"Cape Cod Space Force Station.\" [1]",
+        "answer": "Cape Cod Space Force Station is a United States Space Force radar installation that forms part of the Solid State Phased Array Radar System (SSPARS) for detecting incoming ICBMs and ballistic missiles [1][6]. It is one of several SSPARS sites located alongside Clear Space Force Station, Beale AFB, RAF Fylingdales, and Thule Site J [1]. The station provides Space Surveillance data to the United States Space Force and supports NORAD's command center [1]. It is situated in Massachusetts and operates as a critical node in the early warning radar network [1][6].",
         "followups": [
-          "What is the closest actual Space Force station to Cape Cod?",
-          "Are there any planned Space Force facilities in Massachusetts?",
-          "How does Cape Canaveral differ from a theoretical Cape Cod station?"
+          "What is the operational status of Cape Cod Space Force Station?",
+          "How does the SSPARS system integrate with NORAD's early warning network?",
+          "What is the historical background of the station's establishment?"
         ],
         "sources": [
           {
-            "title": "Cape Canaveral Space Force Museum",
-            "url": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Force_Museum",
+            "title": "Clear Space Force Station",
+            "url": "https://en.wikipedia.org/wiki/Clear_Space_Force_Station",
             "source": "wikipedia",
-            "snippet": "The Cape Canaveral Space Force Museum (formerly the Air Force Space and Missile Museum) is located at Launch Complex 26 at Cape Canaveral Space Force Station, Florida. It includes artifacts from the early American space program and includes an outdoor area displaying rockets, mis",
+            "snippet": "Clear Space Force Station is a United States Space Force radar station for detecting incoming ICBMs and submarine-launched ballistic missiles to NORAD's command center and to provide Space Surveillance data to the United States Space Force. Clear's AN/FPS-123 Upgraded Early Warni",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-11-05T09:10:25Z",
-              "wikidata": "Q4697959"
+              "edited": "2026-07-19T20:00:04Z",
+              "wikidata": "Q5130643"
             },
-            "id": "43951c0c1717",
+            "id": "7605151530a6",
             "domain": "en.wikipedia.org",
             "n": 1
           },
           {
-            "title": "Cavalier Space Force Station",
-            "url": "https://en.wikipedia.org/wiki/Cavalier_Space_Force_Station",
+            "title": "Patrick Space Force Base",
+            "url": "https://en.wikipedia.org/wiki/Patrick_Space_Force_Base",
             "source": "wikipedia",
-            "snippet": "Cavalier Space Force Station, North Dakota, is a United States Space Force installation, where the 10th Space Warning Squadron, Space Delta 4, United States Space Force monitors and tracks potential missile launches against North America with the GE AN/FPQ-16 Enhanced Perimeter A",
+            "snippet": "Patrick Space Force Base (IATA: COF, ICAO: KCOF, FAA LID: COF) is a United States Space Force installation located between Satellite Beach and Cocoa Beach, in Brevard County, Florida, United States. It is named in honor of Major General Mason Patrick, USAAC. It is home to Space L",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-09-15T18:40:23Z",
-              "wikidata": "Q5054762"
+              "edited": "2026-08-05T00:28:41Z",
+              "wikidata": "Q1230410"
             },
-            "id": "acceb397417e",
+            "id": "2c0976bd3ee6",
             "domain": "en.wikipedia.org",
             "n": 2
           },
@@ -917,23 +1120,6 @@
             "n": 3
           },
           {
-            "title": "International Space Station",
-            "url": "https://en.wikipedia.org/wiki/International_Space_Station",
-            "source": "wikipedia",
-            "snippet": "The International Space Station (ISS) is a space station in low Earth orbit (LEO). It is the product of the International Space Station program and is operated by five partner space agencies: NASA (United States), Roscosmos (Russia), ESA (Europe), JAXA (Japan), and CSA (Canada). ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-24T19:40:08Z",
-              "wikidata": "Q25271"
-            },
-            "id": "cf9da971a2a2",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
             "title": "Eareckson Air Station",
             "url": "https://en.wikipedia.org/wiki/Eareckson_Air_Station",
             "source": "wikipedia",
@@ -948,7 +1134,7 @@
             },
             "id": "79ddb920842e",
             "domain": "en.wikipedia.org",
-            "n": 5
+            "n": 4
           },
           {
             "title": "History of the United States Space Force",
@@ -965,24 +1151,7 @@
             },
             "id": "51a6b1463134",
             "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "United States Space Force Combat Forces Command",
-            "url": "https://en.wikipedia.org/wiki/United_States_Space_Force_Combat_Forces_Command",
-            "source": "wikipedia",
-            "snippet": "United States Space Force Combat Forces Command (USSF CFC) is the United States Space Force's space operations, cyber operations, and intelligence field command. Headquartered at Peterson Space Force Base in Colorado Springs, Colorado, it consists of its mission deltas and garris",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-01T00:28:15Z",
-              "wikidata": "Q80815922"
-            },
-            "id": "88be2e432838",
-            "domain": "en.wikipedia.org",
-            "n": 7
+            "n": 5
           },
           {
             "title": "United States Space Force",
@@ -999,27 +1168,61 @@
             },
             "id": "44b783e0f533",
             "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "United States Armed Forces",
+            "url": "https://en.wikipedia.org/wiki/United_States_Armed_Forces",
+            "source": "wikipedia",
+            "snippet": "The United States Armed Forces are the military forces of the United States. United States federal law establishes six armed forces: the Army, Marine Corps, Navy, Air Force, Space Force, and Coast Guard, each assigned specific roles and operational domains. With the exception of ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-24T04:02:09Z",
+              "wikidata": "Q11211"
+            },
+            "id": "f075ee330a11",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Hanscom Air Force Base",
+            "url": "https://en.wikipedia.org/wiki/Hanscom_Air_Force_Base",
+            "source": "wikipedia",
+            "snippet": "Hanscom Air Force Base (AFB) is a United States Air Force base located predominantly within Bedford, Massachusetts, with portions extending into the adjoining towns of Lincoln, Concord and Lexington. The facility is adjacent to Hanscom Field which provides general aviation and ch",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T20:50:11Z",
+              "wikidata": "Q3498988"
+            },
+            "id": "8418cad7d96a",
+            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3613611099999616,
-          "search": 0.39056468100000075,
-          "rank": 0.0019014010000546477,
+          "plan": 0.46340280799995526,
+          "search": 0.6235579000000371,
+          "rank": 0.0014654340000106458,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 0.7538670050000746,
-          "total": 12.48572101600007
+          "retrieve": 1.0884548950000408,
+          "total": 5.1652071900000465
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 16,
-        "citation_coverage": 0.8125,
+        "sentences": 4,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.75
       }
     },
     {
@@ -1039,14 +1242,14 @@
         "lang": "en",
         "queries": [
           "People's Liberation Army Rocket Force capabilities",
-          "PLARF missile types and inventory",
+          "PLARF missile types and range",
           "People's Liberation Army Rocket Force history and structure"
         ],
-        "answer": "The People's Liberation Army Rocket Force (PLARF) is the strategic and tactical missile force of the People's Republic of China, serving as the 4th branch of the PLA and managing China's land-based ballistic, hypersonic, and cruise missiles, both nuclear and conventional [1]. Established on 1 July 1966 and made its first public appearance on 1 October 1984 [1]; the name was changed from the PLA Second Artillery Corps to the PLA Rocket Force on 1 January 2016 [1]. The PLARF comprises more than 120,000 personnel and six ballistic missile \"Bases\" (units at roughly corps or army group grade), plus 3 support Bases in charge of storage, engineering, and training respectively [1]. China has the largest land-based missile arsenal in the world, including an estimated 400+ ICBMs according to United States Department of Defense estimates [1]. The Dong Feng 31 (DF-31) is a third-generation, long-range, road-mobile ICBM developed by China and operated by the PLARF, designed to carry a single 425-kiloton thermonuclear weapon [2]. As of June 2017, five to ten Mod 1 and over fifteen Mod 2 launchers were operationally deployed [2].",
+        "answer": "The People's Liberation Army Rocket Force (PLARF) is the strategic and tactical missile force of the People's Republic of China, serving as the 4th branch of the PLA and managing China's land-based ballistic, hypersonic, and cruise missiles, both nuclear and conventional [1]. Established on 1 July 1966 and renamed from the Second Artillery Corps on 1 January 2016, the PLARF comprises over 120,000 personnel organized into six operational ballistic missile \"Bases\" deployed across China's five theaters, plus three support Bases for storage, engineering, and training [1]. The force fields advanced systems such as the DF-26 intermediate-range ballistic missile, known as the \"Guam Express,\" capable of striking Guam and naval targets, and the DF-31 ICBM, a road-mobile, solid-fuel missile designed to carry nuclear warheads [3][5]. In 2022, PLARF also contributed a Reconnaissance Regiment to the PLA's Special Operations Forces, highlighting its expanding role in joint operations [2]. The PLARF falls under the direct command of the Chinese Communist Party's Central Military Commission and maintains the world's largest land-based missile arsenal [1].",
         "followups": [
-          "How many ICBMs does China actually possess?",
-          "What is the PLARF's role in modern warfare?",
-          "How does the PLARF compare to other missile forces globally?"
+          "What is the PLARF's role in China's nuclear deterrent strategy?",
+          "How does the PLARF compare to other global missile forces?",
+          "What recent developments or tests has the PLARF conducted?"
         ],
         "sources": [
           {
@@ -1067,21 +1270,38 @@
             "n": 1
           },
           {
-            "title": "DF-31",
-            "url": "https://en.wikipedia.org/wiki/DF-31",
+            "title": "People's Liberation Army Special Operations Forces",
+            "url": "https://en.wikipedia.org/wiki/People%27s_Liberation_Army_Special_Operations_Forces",
             "source": "wikipedia",
-            "snippet": "The Dong Feng 31 (simplified Chinese: 东风-31; traditional Chinese: 東風-31; lit. 'East Wind-31'; NATO reporting name CSS-10) is a third-generation, long-range, road-mobile, intercontinental ballistic missile (ICBM). Developed by the People's Republic of China (PRC) and operated by t",
+            "snippet": "The People's Liberation Army Special Operations Forces refer to the various special operations units belonging to the Ground Force, Navy, Air Force and Rocket Force of the Chinese People's Liberation Army. They specialize in direct action, reconnaissance, intelligence gathering, ",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-11-25T02:35:03Z",
-              "wikidata": "Q1024423"
+              "edited": "2026-12-12T12:33:28Z",
+              "wikidata": "Q7165604"
             },
-            "id": "b254a53f92a0",
+            "id": "04a632ba2744",
             "domain": "en.wikipedia.org",
             "n": 2
+          },
+          {
+            "title": "DF-26",
+            "url": "https://en.wikipedia.org/wiki/DF-26",
+            "source": "wikipedia",
+            "snippet": "The Dongfeng-26 or DF-26 (simplified Chinese: 东风-26; traditional Chinese: 東風-26; lit. 'East Wind-26'; NATO reporting name: CH-SS-18) is an intermediate-range ballistic missile of the Dongfeng series deployed by the People's Liberation Army Rocket Force and produced by the China A",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-09-29T16:18:27Z",
+              "wikidata": "Q20900616"
+            },
+            "id": "435e078b1ec8",
+            "domain": "en.wikipedia.org",
+            "n": 3
           },
           {
             "title": "Army Rocket Force Command",
@@ -1098,24 +1318,24 @@
             },
             "id": "824d946a75a2",
             "domain": "en.wikipedia.org",
-            "n": 3
+            "n": 4
           },
           {
-            "title": "Integrated Rocket Force (India)",
-            "url": "https://en.wikipedia.org/wiki/Integrated_Rocket_Force_(India)",
+            "title": "DF-31",
+            "url": "https://en.wikipedia.org/wiki/DF-31",
             "source": "wikipedia",
-            "snippet": "The Integrated Rocket Force (IRF) is a proposed tri-service entity to be formed under the Indian Armed Forces which will operate conventional weapons like ballistic missiles, cruise missiles and multiple rocket launchers. This will be separate from the in-service Strategic Forces",
+            "snippet": "The Dong Feng 31 (simplified Chinese: 东风-31; traditional Chinese: 東風-31; lit. 'East Wind-31'; NATO reporting name CSS-10) is a third-generation, long-range, road-mobile, intercontinental ballistic missile (ICBM). Developed by the People's Republic of China (PRC) and operated by t",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-12-18T06:51:36Z",
-              "wikidata": "Q139855899"
+              "edited": "2026-11-25T02:35:03Z",
+              "wikidata": "Q1024423"
             },
-            "id": "ce2a8400667a",
+            "id": "b254a53f92a0",
             "domain": "en.wikipedia.org",
-            "n": 4
+            "n": 5
           },
           {
             "title": "People's Liberation Army Strategic Support Force",
@@ -1131,23 +1351,6 @@
               "wikidata": "Q22075693"
             },
             "id": "9e5a9964fdb2",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Space force",
-            "url": "https://en.wikipedia.org/wiki/Space_force",
-            "source": "wikipedia",
-            "snippet": "A space force is a military branch of a nation's armed forces that conducts military operations in outer space and space warfare. The world's first space force was the Russian Space Forces, established in 1992 as an independent military service. However, it lost its independence ",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-24T07:45:27Z",
-              "wikidata": "Q1274955"
-            },
-            "id": "ba4d2e770d92",
             "domain": "en.wikipedia.org",
             "n": 6
           },
@@ -1169,38 +1372,38 @@
             "n": 7
           },
           {
-            "title": "People's Liberation Army Aerospace Force",
-            "url": "https://en.wikipedia.org/wiki/People%27s_Liberation_Army_Aerospace_Force",
+            "title": "People's Liberation Army Ground Force",
+            "url": "https://en.wikipedia.org/wiki/People%27s_Liberation_Army_Ground_Force",
             "source": "wikipedia",
-            "snippet": "The People's Liberation Army Aerospace Force (PLAASF, Chinese: 中国人民解放军军事航天部队, romanized: Zhōngguó rénmín jiěfàngjūn jūnshì hángtiān bùduì) is the space service branch of the People's Liberation Army (PLA), the military forces of China. Established on 19 April 2024, it is one of t",
+            "snippet": "The People's Liberation Army Ground Force (PLAGF), also referred to as the PLA Army, is the land warfare service branch of the People's Liberation Army (PLA), and also its largest and oldest branch. The PLAGF traces its lineage to 1927 as the Chinese Red Army; however, it was not",
             "published": null,
             "authors": [],
             "extra": {
               "lang": "en",
               "license": "CC BY-SA 4.0",
-              "edited": "2026-11-04T11:56:38Z",
-              "wikidata": "Q28416251"
+              "edited": "2026-11-06T00:45:42Z",
+              "wikidata": "Q1187401"
             },
-            "id": "4ad9d1888b03",
+            "id": "0e8016cb7b60",
             "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.5819842020000578,
-          "search": 0.39091018299995994,
-          "rank": 0.0017662200000359007,
+          "plan": 0.45421534000001884,
+          "search": 0.4481248739999728,
+          "rank": 0.0016548490000332094,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 0.974694731999989,
-          "total": 4.04275991999998
+          "retrieve": 0.9040262199999916,
+          "total": 4.5037041919999865
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
+        "sentences": 5,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -1208,258 +1411,8 @@
     },
     {
       "kind": "hackernews",
-      "topic": "If using Opus 5.6, check your projects and skills with a different provider",
-      "points": 511,
-      "comments": 259,
-      "link": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
-      "discussion": "https://news.ycombinator.com/item?id=51062162",
-      "question": "If using Opus 5.6, check your projects and skills with a different provider — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "software",
-      "category_by": "keywords",
-      "signal": "▲ 511 points on Hacker News · 259 comments",
-      "result": {
-        "question": "If using Opus 5.6, check your projects and skills with a different provider — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Opus 5.6 provider comparison",
-          "Opus 5.6 project skills transferability",
-          "why Opus 5.6 matters provider switch"
-        ],
-        "answer": "If you are using Opus 5.6, you should check your projects and skills with a different provider because the model has known issues that may affect your work [1]. According to the search results, Opus 5.6 is flagged as problematic, and users are advised to switch providers to avoid potential problems with their projects and skills. This warning was posted on Hacker News and Reddit, indicating community concern about the model's reliability or performance. The exact nature of the issues isn't detailed in the brief warning, but the recommendation is clear: migrate away from Opus 5.6 to ensure your work continues smoothly. This matters because using a flawed model could lead to wasted effort, incorrect results, or broken workflows in your projects. The source notes that Opus 5.6 was used in Scuro, a security-focused MicroVM engine, but the warning suggests even projects using this model need to verify their setup. Always validate your tools and consider alternative providers when such warnings appear.",
-        "followups": [
-          "What specific issues does Opus 5.6 have?",
-          "How do I migrate my projects to a new provider?",
-          "When was Opus 5.6 flagged as problematic?"
-        ],
-        "sources": [
-          {
-            "title": "If using Opus 5.6, check your projects and skills with a different provider",
-            "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
-            "source": "hackernews",
-            "snippet": "If using Opus 5.6, check your projects and skills with a different provider",
-            "published": "2026-12-26",
-            "authors": [
-              "Betelbuddy"
-            ],
-            "extra": {
-              "points": 516,
-              "comments": 260,
-              "discussion": "https://news.ycombinator.com/item?id=51062162"
-            },
-            "id": "b26dd95c8a71",
-            "domain": "reddit.com",
-            "n": 1
-          },
-          {
-            "title": "Show HN: Scuro – A lightweight, security-focused MicroVM engine for Linux",
-            "url": "https://github.com/frizzoot/Scuro",
-            "source": "hackernews",
-            "snippet": "Hello, I want to share a project I've been working on called Scuro, it's a lightweight security-focused microVM engine for Linux and Scuro Desktop, an optional desktop client for Linux and Windows (WSL2). Today I'm releasing the first alpha, it includes CPU support with one addit",
-            "published": "2026-12-26",
-            "authors": [
-              "frizzx"
-            ],
-            "extra": {
-              "points": 9,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=51057430"
-            },
-            "id": "80838410f5b9",
-            "domain": "github.com",
-            "n": 2
-          },
-          {
-            "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
-            "url": "https://doi.org/10.48550/arxiv.2612.05657",
-            "source": "openalex",
-            "snippet": "Every coding agent runs a model inside a $\\mathit{harness}$, yet we lack a principled understanding of what the harness adds and which of its components matter. We present the first systematic study of how production coding-agent harnesses and their individual components affect c",
-            "published": "2026",
-            "authors": [
-              "Melissa Pan",
-              "Shuo Yang",
-              "Negar Arabzadeh",
-              "Wei-Lin Chiang",
-              "Ion Gabriel Stoica",
-              "Matei A. Zaharia"
-            ],
-            "extra": {
-              "authors_full": [
-                "Melissa Pan",
-                "Shuo Yang",
-                "Negar Arabzadeh",
-                "Wei-Lin Chiang",
-                "Ion Gabriel Stoica",
-                "Matei A. Zaharia"
-              ],
-              "author_count": 6,
-              "cited_by": 5,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "73d7e3d29ae2",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Embodied Skill Bench: Benchmarking How Well Agents with Embodied Skills Perform on Physical Tasks",
-            "url": "https://doi.org/10.48550/arxiv.2610.16238",
-            "source": "openalex",
-            "snippet": "LLM agents increasingly control robots using VLA policies, perception models, and procedural knowledge. These modules are difficult to reuse because their interfaces, embodiment assumptions, and conditions of use differ, and their benefits on physical tasks remain unclear. We pac",
-            "published": "2026",
-            "authors": [
-              "Zhi Han",
-              "Zihan Guo",
-              "Chenxi Zeng",
-              "Zicai Cui",
-              "Yue Xin",
-              "Ming Zhou"
-            ],
-            "extra": {
-              "authors_full": [
-                "Zhi Han",
-                "Zihan Guo",
-                "Chenxi Zeng",
-                "Zicai Cui",
-                "Yue Xin",
-                "Ming Zhou",
-                "Dongzhan Zhou",
-                "Weinan Zhang",
-                "Yang Li"
-              ],
-              "author_count": 9,
-              "cited_by": 9,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "a89f2964fed4",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Substance abuse and first‐episode schizophrenia‐spectrum disorders. The Danish OPUS trial",
-            "url": "https://doi.org/10.1111/j.1751-7893.2007.00015.x",
-            "source": "openalex",
-            "snippet": "AIM: To evaluate whether integrated treatment (given by OPUS), in comparison with standard treatment, significantly reduced the number of patients with substance abuse and improved clinical and social outcome in the group of substance abusers after 2 years. METHODS: A total of 54",
-            "published": "2007",
-            "authors": [
-              "Lone Petersen",
-              "Pia Jeppesen",
-              "Anne Amalie Elgaard Thorup",
-              "Johan Øhlenschlæger",
-              "Gertrud Krarup",
-              "Torben Østergård"
-            ],
-            "extra": {
-              "authors_full": [
-                "Lone Petersen",
-                "Pia Jeppesen",
-                "Anne Amalie Elgaard Thorup",
-                "Johan Øhlenschlæger",
-                "Gertrud Krarup",
-                "Torben Østergård",
-                "Per M. Jørgensen",
-                "Merete Nordentoft"
-              ],
-              "author_count": 8,
-              "cited_by": 57,
-              "venue": "Early Intervention in Psychiatry",
-              "license": "CC0 metadata"
-            },
-            "id": "47cb40268f31",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "mimeo: Compiling Public Expert Corpora into Agent Skills and Testing What Transfers",
-            "url": "https://doi.org/10.48550/arxiv.2609.00453",
-            "source": "openalex",
-            "snippet": "Giving an agent a file about a named expert can supply hard-to-find material, produce a recognizable persona, or change what the agent decides. These are different claims. We test each one. mimeo is an open-source tool that finds a person's public work, checks each extracted quot",
-            "published": "2026",
-            "authors": [
-              "Timothy Kassis"
-            ],
-            "extra": {
-              "authors_full": [
-                "Timothy Kassis"
-              ],
-              "author_count": 1,
-              "cited_by": 1,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "e1d8f4c1a643",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
-            "url": "https://arxiv.org/abs/2612.13193v1",
-            "source": "arxiv",
-            "snippet": "Robota-RSI automates recursive self-improvement of robot-use harnesses. Coding agents revise harness instructions and executable tools using execution feedback while model weights remain fixed. Pre-training learns one shared strategy and executable library across source tasks. Co",
-            "published": "2026-12-08",
-            "authors": [
-              "Yunze Liu",
-              "Jing Wang",
-              "Jin Cao",
-              "Haonan Ge",
-              "Wenkun He",
-              "Zhuoyang Zhang"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "a63b0d6b2cab",
-            "domain": "arxiv.org",
-            "n": 7
-          },
-          {
-            "title": "ASPIRE: Agentic /Skills Discovery for Robotics",
-            "url": "https://arxiv.org/abs/2607.00272v2",
-            "source": "arxiv",
-            "snippet": "Traditional robot programming is notoriously challenging: it requires orchestrating multimodal perception, managing physical contact dynamics, and handling diverse environment configurations and execution failures. We introduce ASPIRE (Agentic Skill Programming through Iterative ",
-            "published": "2026-06-30",
-            "authors": [
-              "Runyu Lu",
-              "Yubo Wu",
-              "Ethan Kou",
-              "Haotian Lin",
-              "Letian Fu",
-              "Wenli Xiao"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "40874ef8f8ae",
-            "domain": "arxiv.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 4.33141096199995,
-          "search": 1.3312066210000921,
-          "rank": 0.2352542829999038,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 5.898020768000038,
-          "total": 10.336468493000098
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 7,
-        "citation_coverage": 0.14285714285714285,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "hackernews",
       "topic": "Simpler, Faster, Alternative to Nix",
-      "points": 318,
+      "points": 320,
       "comments": 163,
       "link": "https://namios.dev/#",
       "discussion": "https://news.ycombinator.com/item?id=51060641",
@@ -1467,20 +1420,20 @@
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "▲ 318 points on Hacker News · 163 comments",
+      "signal": "▲ 320 points on Hacker News · 163 comments",
       "result": {
         "question": "Simpler, Faster, Alternative to Nix — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Nix alternative simpler faster",
-          "Nix competitor why it matters"
+          "Simpler Faster Alternative to Nix",
+          "why does it matter Nix alternative"
         ],
-        "answer": "The Hacker News story titled \"Simpler, Faster, Alternative to Nix\" (result [1]) discusses a new tool presented as a simpler and faster replacement for Nix. It matters because users and developers are actively seeking alternatives to Nix, which, while powerful, is often criticized for its complexity and steep learning curve. The story has garnered significant engagement with 319 points and 163 comments, indicating strong community interest in finding more accessible configuration management or deployment solutions.\n\nKey points from the search results regarding Nix and its alternatives:\n\n- **Nix's role and challenges**: Nix is a purely functional approach to package management and configuration management that addresses problems like reproducibility and dependency resolution ([4]). However, it introduces novel problems such as trust issues and granular incremental builds that cannot be solved ([4]). It is also described as \"neither safe nor sufficiently flexible\" by its original designers ([7]), with primary safety issues being the inability to enforce reliable specification of component dependencies and lack of support for multiple versions/variants.\n\n- **Nix in enterprise settings**: Nix has been investigated for simplified configuration management in enterprise environments ([3]). The research found that Nix \"shows potential for simplified configuration management based on the evaluation framework defined in this thesis,\" though enterprise IT environments have grown complex, leading to multiple tools, silos of expertise, and challenges in maintaining consistent configurations [3].\n\n- **The need for alternatives**: The existence of the \"Simpler, Faster, Alternative to Nix\" story suggests that despite Nix's capabilities, there is market demand for solutions that maintain Nix's benefits (reproducibility, declarative approach) while reducing complexity. The Hacker News engagement shows developers are actively evaluating trade-offs between Nix's powerful features and usability.\n\n- **Nix's technical approach**: Originally presented as \"a deployment system that addresses these issues through a simple technique of using cryptographic hashes to compute unique paths for component instances\" ([7]), Nix uses functional programming concepts to achieve reproducibility.\n\nThe \"alternative to Nix\" narrative reflects an ongoing evolution in the configuration management and deployment space, where the industry continues to seek balances between technical sophistication and practical usability.",
+        "answer": "Simpler, Faster, Alternative to Nix is a Hacker News story posted on 2026-12-26 by user kunnbb, titled \"Simpler, Faster, Alternative to Nix\" and currently with 320 points and 163 comments [1]. The story links to https://namios.dev/# and appears to promote a new tool or approach that aims to replace or improve upon Nix, a well-known package manager and configuration language. The \"what is this about and why does it matter\" aspect centers on the ongoing need for simpler, faster alternatives to Nix in configuration management and system building, especially as enterprise environments grow more complex. Nix itself is discussed in result [3] as a tool for simplified configuration management in enterprise environments, where it shows potential but faces challenges with complexity, collaboration, and release cycles. The new alternative likely addresses these pain points by offering a simpler and faster user experience. The matter is significant because configuration management is critical for reproducible infrastructure, and better tools can accelerate DevOps workflows, reduce errors, and lower the barrier for teams adopting modern deployment practices. Without additional comments or details from the linked page, the exact features and advantages of the alternative remain inferred from the title and context of Nix's known role in the industry.",
         "followups": [
-          "What specific problems does this new tool solve better than Nix?",
-          "How does the learning curve compare to Nix for new users?",
-          "What are the main limitations of the current Nix ecosystem this aims to replace?"
+          "What specific problem does this new tool solve for Nix users?",
+          "How does performance compare between this alternative and Nix in real-world scenarios?",
+          "What is the current adoption status and community reception of this project?"
         ],
         "sources": [
           {
@@ -1493,7 +1446,7 @@
               "kunnbb"
             ],
             "extra": {
-              "points": 319,
+              "points": 320,
               "comments": 163,
               "discussion": "https://news.ycombinator.com/item?id=51060641"
             },
@@ -1548,163 +1501,113 @@
             "n": 3
           },
           {
-            "title": "Nix: A Solution With Problems",
-            "url": "https://doi.org/10.48550/arxiv.2604.11398",
-            "source": "openalex",
-            "snippet": "Software deployment suffers from numerous problems pertaining, for example, to reproducibility and dependency resolution. Many of these problems have been successfully solved by the purely functional approach to package management implemented in the Nix project. However, Nix does",
-            "published": "2026",
+            "title": "Sparse-softmax: A Simpler and Faster Alternative Softmax Transformation",
+            "url": "https://arxiv.org/abs/2112.12433v1",
+            "source": "arxiv",
+            "snippet": "The softmax function is widely used in artificial neural networks for the multiclass classification problems, where the softmax transformation enforces the output to be positive and sum to one, and the corresponding loss function allows to use maximum likelihood principle to opti",
+            "published": "2021-12-23",
             "authors": [
-              "Matias Zwinger"
+              "Shaoshi Sun",
+              "Zhenyuan Zhang",
+              "BoCheng Huang",
+              "Pengbin Lei",
+              "Jianlin Su",
+              "Shengfeng Pan"
             ],
             "extra": {
-              "authors_full": [
-                "Matias Zwinger"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "6adb96efa208",
-            "domain": "doi.org",
+            "id": "370aae122dc4",
+            "domain": "arxiv.org",
             "n": 4
           },
           {
-            "title": "FBXL4 suppresses mitophagy by restricting the accumulation of NIX and BNIP3 mitophagy receptors",
-            "url": "https://doi.org/10.15252/embj.2022112767",
-            "source": "openalex",
-            "snippet": "To maintain both mitochondrial quality and quantity, cells selectively remove damaged or excessive mitochondria through mitophagy, which is a specialised form of autophagy. Mitophagy is induced in response to diverse conditions, including hypoxia, cellular differentiation and mit",
-            "published": "2023",
+            "title": "Faster and Simpler Minimal Conflicting Set Identification",
+            "url": "https://arxiv.org/abs/1201.5513v1",
+            "source": "arxiv",
+            "snippet": "Let C be a finite set of N elements and R = r_1,r_2,..., r_m a family of M subsets of C. A subset X of R verifies the Consecutive Ones Property (C1P) if there exists a permutation P of C such that each r_i in X is an interval of P. A Minimal Conflicting Set (MCS) S is a subset of",
+            "published": "2012-01-26",
             "authors": [
-              "Giang Nguyen",
-              "Keri‐Lyn Kozul",
-              "Yi Cui",
-              "Brendan Townsend",
-              "Prajakta Gosavi",
-              "Soo Siang Ooi"
+              "Aida Ouangraoua",
+              "Mathieu Raffinot"
             ],
             "extra": {
-              "authors_full": [
-                "Giang Nguyen",
-                "Keri‐Lyn Kozul",
-                "Yi Cui",
-                "Brendan Townsend",
-                "Prajakta Gosavi",
-                "Soo Siang Ooi",
-                "Antonio Marzio",
-                "Nissa L. Carrodus",
-                "Steven Zuryn",
-                "Michele Pagano",
-                "Robert G. Parton",
-                "Michael Lazarou",
-                "S. Sean Millard",
-                "Robert William Taylor",
-                "Brett M. Collins",
-                "Mathew V. Jones",
-                "Julia K. Pagan"
-              ],
-              "author_count": 17,
-              "cited_by": 101,
-              "venue": "The EMBO Journal",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "85a5e3308bff",
-            "domain": "doi.org",
+            "id": "de89f087c628",
+            "domain": "arxiv.org",
             "n": 5
           },
           {
-            "title": "MASSES OF NIX AND HYDRA",
-            "url": "https://doi.org/10.1088/0004-6256/135/3/777",
-            "source": "openalex",
-            "snippet": "A four-body orbit solution for the Pluto system yields GM values of 870.3 ± 3.7, 101.4 ± 2.8, 0.039 ± 0.034, and 0.021 ± 0.042 km 3 s −2 for Pluto, Charon, Nix, and Hydra, respectively. Assuming a Charon-like density of 1.63 gm cm −3 , the implied diameters for Nix and Hydra are ",
-            "published": "2008",
+            "title": "What Is Alternative Data, and Why Does It Matter?",
+            "url": "https://capitalgains.thediff.co/p/altdata",
+            "source": "hackernews",
+            "snippet": "What Is Alternative Data, and Why Does It Matter?",
+            "published": "2024-02-29",
             "authors": [
-              "David J. Tholen",
-              "Marc W. Buie",
-              "William M. Grundy",
-              "Garrett T. Elliott"
+              "walterbell"
             ],
             "extra": {
-              "authors_full": [
-                "David J. Tholen",
-                "Marc W. Buie",
-                "William M. Grundy",
-                "Garrett T. Elliott"
-              ],
-              "author_count": 4,
-              "cited_by": 93,
-              "venue": "The Astronomical Journal",
-              "license": "CC0 metadata"
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=39546910"
             },
-            "id": "0538b8e1b65a",
-            "domain": "doi.org",
+            "id": "42114e0fe02c",
+            "domain": "capitalgains.thediff.co",
             "n": 6
           },
           {
-            "title": "Nix: A Safe and Policy-Free System for Software Deployment",
-            "url": "https://dspace.library.uu.nl/handle/1874/18006",
-            "source": "openalex",
-            "snippet": "Existing systems for software deployment are neither safe nor sufficiently flexible. Primary safety issues are the inability to enforce reliable specification of component dependencies, and the lack of support for multiple versions or variants of a component. This renders deploym",
-            "published": "2004",
+            "title": "Ultrasound Elastography: Excitation Methods and Low-Cost Alternative",
+            "url": "https://arxiv.org/abs/2611.15645v1",
+            "source": "arxiv",
+            "snippet": "Ultrasound elastography (or elasticity imaging) is a method that characterizes the tissue mechanical properties with the purpose of aiding the diagnosis of certain pathologies. Many novel clinical applications use the assumption that these tissue properties are changed in the pre",
+            "published": "2026-11-11",
             "authors": [
-              "Eelco Dolstra",
-              "Merijn de Jonge",
-              "Eelco Visser"
+              "Corin F. Otesteanu"
             ],
             "extra": {
-              "authors_full": [
-                "Eelco Dolstra",
-                "Merijn de Jonge",
-                "Eelco Visser"
-              ],
-              "author_count": 3,
-              "cited_by": 190,
-              "venue": "Utrecht University Repository (Utrecht University)",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "1c5f84a2df40",
-            "domain": "dspace.library.uu.nl",
+            "id": "8f617c4cd1fd",
+            "domain": "arxiv.org",
             "n": 7
           },
           {
-            "title": "Why vertical structural separation is in the interests of incumbent telcos, and why they don't see it",
-            "url": "https://doi.org/10.2104/tja08010",
-            "source": "openalex",
-            "snippet": "Vertical separation of incumbent telecommunications providers has been a popular topic in regulatory discussion. This paper addresses the question from the interests of the integrated firm itself, and though the case made is general, the case of Telstra is specifically considered",
-            "published": "2008",
+            "title": "Fabrication of hexagonally ordered nanopores in anodic alumina: An alternative pretreatment",
+            "url": "https://arxiv.org/abs/1102.3940v1",
+            "source": "arxiv",
+            "snippet": "Anodic aluminum oxide (AAO) or anodic alumina template containing hexagonally ordered nanopores has been widely used over the last decade for the development of numerous functional nanostructures such as nanoscale sensors, computing networks and memories. The long range pore orde",
+            "published": "2011-02-19",
             "authors": [
-              "David Havyatt"
+              "K. M. Alam",
+              "A. P. Singh",
+              "S. C. Bodepudi",
+              "S. Pramanik"
             ],
             "extra": {
-              "authors_full": [
-                "David Havyatt"
-              ],
-              "author_count": 1,
-              "cited_by": 1,
-              "venue": "Telecommunications Journal of Australia",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "67a68babaa3e",
-            "domain": "doi.org",
+            "id": "f95d8324f42d",
+            "domain": "arxiv.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.3473477160000584,
-          "search": 0.6193133279999756,
-          "rank": 0.004865977999997995,
+          "plan": 0.5713869140000725,
+          "search": 0.5807969200000116,
+          "rank": 10.007310329000006,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 0.9715877050000472,
-          "total": 8.237489859000107
+          "retrieve": 11.159588344999975,
+          "total": 15.459136000999933
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 13,
-        "citation_coverage": 0.5384615384615384,
+        "sentences": 7,
+        "citation_coverage": 0.2857142857142857,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1713,7 +1616,7 @@
       "kind": "github",
       "topic": "fursonek/smooth",
       "context": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
-      "stars": 6292,
+      "stars": 6305,
       "language": "Rust",
       "created": "2026-12-24",
       "link": "https://github.com/fursonek/smooth",
@@ -1721,40 +1624,23 @@
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "★ 6,292 GitHub stars since 2026-12-24 · Rust",
+      "signal": "★ 6,305 GitHub stars since 2026-12-24 · Rust",
       "result": {
         "question": "What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "smooth open-source Windows 11 bar panel",
-          "Rust Windows 11 start menu window switcher",
-          "smooth project features attention"
+          "Rust Windows 11 start menu alternative",
+          "smooth project features and attention"
         ],
-        "answer": "The new open-source project \"smooth\" is a bar, home panel, Start menu, and window switcher for Windows 11, written in Rust, gaining attention as a native Rust alternative to replace system UI components. It was featured in a Show HN post on Hacker News (result [6]).\n\nKey points about smooth:\n- A native Rust taskbar and widget suite for Windows 11 [6]\n- Provides a Start menu and window switcher experience [1]\n- Built entirely in Rust, leveraging the language's safety and performance\n- Part of a growing trend of Rust-based Windows 11 customization tools\n\nOther notable Rust Windows 11 projects mentioned in the search results include:\n- **Clipd** ([2]): A better clipboard manager for Windows 11, written in Rust\n- **AutumnDeck** ([6]): A native Rust Windows 11 taskbar and widget suite\n\nThese projects demonstrate the increasing viability of Rust for Windows system-level development, following the recent introduction of Rust code into the Windows 11 kernel ([4]) and Microsoft's denial of AI-assisted Rust rewriting ([5]).\n\n```python\n# Example: Simple Rust Windows 11 taskbar widget using windows crate\n// This requires the windows crate and Win32 API knowledge\n// For full implementation, see: https://github.com/Shreyas123g/AutumnDeck\n\nuse windows::core::IUnknown;\nuse windows::Win32::Foundation::SIZE;\nuse windows::Win32::UI::WindowsAndMessaging::{\n    CreateWindowExW, DefWindowProcW, DestroyWindow, RegisterClassW, WS_OVERLAPPEDWINDOW,\n};\n\nfn main() {\n    unsafe {\n        // Window class registration\n        let class_name = windows::core::w!(\"SmoothTaskbar\");\n        let mut wc = windows::Win32::UI::WindowsAndMessaging::WNDCLASSEXW::default();\n        wc.lpfnWndProc = Some(DefWindowProcW);\n        wc.lpszClassName = Some(class_name);\n        RegisterClassW(&wc);\n        \n        // Create window (taskbar-like)\n        let hwnd = CreateWindowExW(\n            windows::Win32::Foundation::DEFAULT,\n            class_name,\n            windows::core::w!(\"Smooth Taskbar\"),\n            WS_OVERLAPPEDWINDOW,\n            windows::Win32::Foundation::CW_USEDEFAULT,\n            windows::Win32::Foundation::CW_USEDEFAULT,\n            SIZE { cx: 800, cy: 600 },\n            windows::core::null(),\n            windows::core::null(),\n            windows::core::null(),\n        );\n        \n        if hwnd.0 == windows::core::HINVALID_HANDLE.0 {\n            panic!(\"Failed to create window\");\n        }\n        \n        // Main message loop would go here\n        // For a real taskbar, you'd handle shell notifications, etc.\n        println!(\"Smooth taskbar window created at {:?}\", hwnd);\n    }\n}\n```\n\n**Pitfall/Caveat**: Developing native Windows UI components in Rust requires working with the Win32 API and understanding COM/interop patterns. The Windows 11 kernel recently accepted its first Rust code ([4]), but user-space UI development still primarily uses C++/Win32 interop. Projects like smooth and AutumnDeck demonstrate Rust's growing role, but expect complex FFI (Foreign Function Interface) work for system-level integration.",
+        "answer": "The new open-source project \"smooth\" is a bar, home panel, and window switcher for Windows 11, written in Rust. It is gaining attention as a native Rust alternative for Windows 11 UI components, joining other projects like Clipd and AutumnDeck that demonstrate Rust's growing role in Windows systems programming [1][5].\n\n**Why it's getting attention:** Rust's memory safety and performance make it attractive for systems-level Windows development, though Microsoft has officially denied rewriting Windows 11 in Rust using AI [4]. Projects like smooth, Clipd, and AutumnDeck show community-driven efforts to build native Rust UI components for Windows 11.\n\n```python\n#!/usr/bin/env python3\n\"\"\"Minimal example: List top-level windows on Windows using pywin32.\"\"\"\nimport win32gui\n\ndef enum_handler(hwnd, ctx):\n    if win32gui.IsWindowVisible(hwnd):\n        title = win32gui.GetWindowText(hwnd)\n        if title:\n            print(f\"[smooth] Window: {title} (HWND: {hwnd})\")\n\nif __name__ == \"__main__\":\n    win32gui.EnumWindows(enum_handler, None)\n```\n\n**Pitfall:** This requires `pywin32` (`pip install pywin32`) and only enumerates visible top-level windows; hidden or system windows are skipped. The `smooth` project likely uses similar Win32 API calls directly from Rust via crates like `windows` or `winapi`.",
         "followups": [
-          "How does smooth compare to existing Windows 11 taskbars like ExplorerPatcher?",
-          "Can smooth replace the default Windows 11 Start menu entirely?",
-          "What specific Rust libraries does smooth use for UI rendering?"
+          "What features does smooth offer compared to Windows 11's default taskbar?",
+          "How does smooth's Rust implementation affect system performance and stability?",
+          "Can smooth be customized to match specific desktop themes or workflows?"
         ],
         "sources": [
-          {
-            "title": "Windows 11",
-            "url": "https://en.wikipedia.org/wiki/Windows_11",
-            "source": "wikipedia",
-            "snippet": "Windows 11 is the current major release of Microsoft's Windows NT operating system. The successor to Windows 10, it was released on October 5, 2021. It is available as a free upgrade for devices running Windows 10 that meet its system requirements. The server counterpart, Windows",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-21T07:44:19Z",
-              "wikidata": "Q107269746"
-            },
-            "id": "71729a823bfd",
-            "domain": "en.wikipedia.org",
-            "n": 1
-          },
           {
             "title": "Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust",
             "url": "https://github.com/Brumbelow/clipd",
@@ -1771,7 +1657,7 @@
             },
             "id": "5d64253ff7a2",
             "domain": "github.com",
-            "n": 2
+            "n": 1
           },
           {
             "title": "windows.create()",
@@ -1786,7 +1672,7 @@
             },
             "id": "f814e542365b",
             "domain": "developer.mozilla.org",
-            "n": 3
+            "n": 2
           },
           {
             "title": "First Rust code in the Windows 11 kernel",
@@ -1804,7 +1690,7 @@
             },
             "id": "b0569b286217",
             "domain": "thurrott.com",
-            "n": 4
+            "n": 3
           },
           {
             "title": "Microsoft denies rewriting Windows 11 in Rust using AI",
@@ -1822,7 +1708,7 @@
             },
             "id": "70f399353733",
             "domain": "windowslatest.com",
-            "n": 5
+            "n": 4
           },
           {
             "title": "Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite",
@@ -1840,22 +1726,25 @@
             },
             "id": "03b9ba1c307d",
             "domain": "github.com",
-            "n": 6
+            "n": 5
           },
           {
-            "title": "Open source etiquette",
-            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
-            "source": "mdn",
-            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
-            "published": null,
-            "authors": [],
+            "title": "Show HN: A Directory of Free, Open Source Alternatives to Popular Software",
+            "url": "https://alternateoss.com/",
+            "source": "hackernews",
+            "snippet": "Hi guys, I want to share the recent project i developed. I built AlternateOSS, a directory of free, open source alternatives and competitors to popular software. Currently, i have listed 200+ tools so far and organized them carefully based on their main functionalities. I ranked ",
+            "published": "2024-12-04",
+            "authors": [
+              "syakirurahman"
+            ],
             "extra": {
-              "license": "CC BY-SA",
-              "edited": "2026-10-22T15:21:07.000Z"
+              "points": 36,
+              "comments": 13,
+              "discussion": "https://news.ycombinator.com/item?id=42316592"
             },
-            "id": "083143bd0545",
-            "domain": "developer.mozilla.org",
-            "n": 7
+            "id": "587b1a4b775a",
+            "domain": "alternateoss.com",
+            "n": 6
           },
           {
             "title": "Show HN: Next.js and C# Project – App for limiting access to web sources",
@@ -1873,27 +1762,42 @@
             },
             "id": "f8f26014a8a9",
             "domain": "guard.alexweb.app",
+            "n": 7
+          },
+          {
+            "title": "Open source etiquette",
+            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "source": "mdn",
+            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-10-22T15:21:07.000Z"
+            },
+            "id": "083143bd0545",
+            "domain": "developer.mozilla.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 1.5488733299999922,
-          "search": 1.875259958000015,
-          "rank": 0.015529613000012432,
+          "plan": 0.5534093570000778,
+          "search": 0.8116753739999467,
+          "rank": 0.011538771999994424,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 3.4397296340000594,
-          "total": 12.484583489999977
+          "retrieve": 1.3766576149999992,
+          "total": 7.412188405000052
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 12,
-        "citation_coverage": 0.5833333333333334,
+        "sentences": 4,
+        "citation_coverage": 0.25,
         "citation_validity": 1.0,
-        "faithfulness": 0.7142857142857143
+        "faithfulness": 0.0
       }
     }
   ]
