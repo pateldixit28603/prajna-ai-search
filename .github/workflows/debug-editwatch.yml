@@ -1,0 +1,50 @@
+name: Debug edit watch (temporary)
+on:
+  push:
+    branches: [claude-debug-editwatch]
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r backend/requirements.txt
+      - name: Watch live answers with this branch's code
+        env:
+          SITE: https://prajna-ai-search-l11b.onrender.com
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          curl -s -m 90 "$SITE/api/health" > /dev/null || true
+          i=0
+          for q in "History of Nvidia" "Who is the president of the United States?" "What is Bitcoin?"; do
+            i=$((i+1))
+            ids=$(curl -s -m 150 -X POST "$SITE/api/search" -H "Content-Type: application/json" -d "{\"query\":\"$q\",\"focus\":\"wiki\"}" | python3 -c "import json,sys; ev=[json.loads(l[5:]) for l in sys.stdin if l.startswith('data:')]; d=next((e for e in ev if e.get('type')=='done'), {}); print(d.get('turn_id',''), d.get('thread_id',''))")
+            set -- $ids
+            curl -s -m 60 "$SITE/api/threads/$2" > /tmp/thread$i.json
+          done
+          cd backend && python - <<'PY'
+          import asyncio, json, httpx
+          from types import SimpleNamespace
+          from app.config import Settings
+          from app.nvidia import NvidiaClient
+          from app.editwatch import EditWatchService
+          s = Settings()
+          async def main():
+              async with httpx.AsyncClient(follow_redirects=True) as http:
+                  nv = NvidiaClient(s)
+                  svc = EditWatchService(http, "PrajnaDebug/1.0 (https://github.com/pateldixit28603/prajna-ai-search)")
+                  for i in (1, 2, 3):
+                      try:
+                          t = json.load(open(f"/tmp/thread{i}.json"))["turns"][-1]
+                      except Exception as e:
+                          print(f"::warning::thread {i}: {e!r}"); continue
+                      out = await svc.watch(SimpleNamespace(nv=nv, s=s), t)
+                      print("::notice title=%s::" % t["question"][:60] + json.dumps({"mode": out["mode"], "model": out["model"], "summary": out["summary"], "warnings": out["warnings"], "seconds": out["seconds"]}))
+                      for p in out["pages"]:
+                          print("::notice title=page %s::" % p.get("title") + json.dumps({k: p.get(k) for k in ("ok", "activity", "summary", "since", "diff_url")})[:3500] + " EDITS " + json.dumps([(e["timestamp"], e["delta"], e["revert"], e["comment"][:60]) for e in p.get("edits", [])])[:1500])
+                      for x in out["items"][:8]:
+                          print(("::notice title=S%d %s %s::" % (x["i"], x["status"], x.get("score"))) + x["text"][:160] + " ## NOW " + (x.get("now") or "")[:200] + " ## BEFORE " + (x.get("before") or "")[:200] + " ## nums " + str(x.get("numbers_changed")))
+          asyncio.run(main())
+          PY
