@@ -54,6 +54,8 @@ NEW = 0.35                    # below this share the sentence was not there 30 d
 CACHE_TTL = 900
 CACHE_MAX = 8
 REVERT_TAGS = {"mw-undo", "mw-rollback", "mw-manual-revert"}
+VANDAL_WORDS = re.compile(r"vandal|non-?constructive|unconstructive|disruptive|\bspam|test edits?\b|\brvv\b|\bHG\b|huggle|"
+                          r"cluebot|interceptor|\bRW\b|\bLTA\b|sock|blanking|nonsense", re.I)
 REVERT_WORDS = re.compile(r"\b(?:revert(?:ed|ing)?|rv|rvv|undid|undo|rollback|restor(?:e|ed))\b", re.I)
 FLAG_TEMPLATES = {
     "current": "Current event", "current event": "Current event", "current related": "Current event",
@@ -140,7 +142,7 @@ def compare_then(sentence: str, before: list[dict], before_grams: set | None = N
     if share >= SAME and not lost:
         status = "unchanged"
     elif share < NEW and best < 0.5:
-        status = "new"
+        status, lost = "new", []
     else:
         status = "reworded"
     return {"status": status, "kept": round(share, 3),
@@ -164,6 +166,18 @@ def is_ip(user: str) -> bool:
         return False
 
 
+def is_vandal_fix(rev: dict) -> bool:
+    """A revert of vandalism or spam: routine on any popular page, not a sign that editors disagree."""
+    return is_revert(rev) and bool(VANDAL_WORDS.search(rev.get("comment") or ""))
+
+
+def clean_comment(c: str) -> str:
+    """An edit summary as plain text: section markers and wiki links made readable."""
+    c = re.sub(r"/\*\s*(.*?)\s*\*/", r"\1:", c or "")
+    c = re.sub(r"\[\[(?:[^\[\]|]*\|)?([^\[\]]*)\]\]", r"\1", c)
+    return re.sub(r"\s+", " ", c).strip(" :")
+
+
 def is_revert(rev: dict) -> bool:
     return bool(set(rev.get("tags") or []) & REVERT_TAGS) or bool(REVERT_WORDS.search(rev.get("comment") or ""))
 
@@ -176,7 +190,9 @@ def activity(revs: list[dict], now: datetime, wikitext: str = "", protection: li
     stamps = [(_ts(r.get("timestamp")), r) for r in revs]
     in7 = [r for t, r in stamps if t and t >= week]
     reverts = [r for r in revs if is_revert(r)]
-    reverts7 = [r for r in in7 if is_revert(r)]
+    vandal = [r for r in reverts if is_vandal_fix(r)]
+    disputes = [r for r in reverts if not is_vandal_fix(r)]           # one editor undoing another's content
+    disputes7 = [r for r in in7 if is_revert(r) and not is_vandal_fix(r)]
     editors = {r.get("user") or "?" for r in revs}
     anon = sum(1 for r in revs if r.get("anon") or is_ip(r.get("user") or ""))
     flags: list[str] = []
@@ -190,7 +206,7 @@ def activity(revs: list[dict], now: datetime, wikitext: str = "", protection: li
         if p.get("type") == "edit":
             prot = PROTECTION.get(p.get("level") or "", "Protected")
     disputed = any(f in ("Accuracy disputed", "Neutrality disputed") for f in flags)
-    if len(reverts) >= 4 or len(reverts7) >= 3 or disputed:
+    if len(disputes) >= 6 or len(disputes7) >= 3 or disputed:
         verdict = "contested"
     elif "Current event" in flags or "Recent death" in flags or len(in7) >= 15:
         verdict = "busy"
@@ -200,7 +216,7 @@ def activity(revs: list[dict], now: datetime, wikitext: str = "", protection: li
         verdict = "quiet"
     last = stamps[0][0] if stamps and stamps[0][0] else None
     return {"edits": len(revs), "edits_7d": len(in7), "edits_1d": sum(1 for t, _ in stamps if t and t >= day),
-            "editors": len(editors) if revs else 0, "anon": anon, "reverts": len(reverts), "reverts_7d": len(reverts7),
+            "editors": len(editors) if revs else 0, "anon": anon, "reverts": len(reverts), "vandalism": len(vandal), "disputes": len(disputes), "disputes_7d": len(disputes7),
             "bytes": sum(int(r.get("delta") or 0) for r in revs), "truncated": len(revs) >= MAX_REVS,
             "last_edit": last.isoformat().replace("+00:00", "Z") if last else None,
             "flags": flags, "citation_needed": cn, "protection": prot, "verdict": verdict}
@@ -210,7 +226,7 @@ def notable_edits(revs: list[dict], k: int = 6) -> list[dict]:
     """The edits worth a look: reverts first, then the largest changes with an edit summary."""
     def size(r):
         return abs(int(r.get("delta") or 0))
-    pick = sorted(revs, key=lambda r: (not is_revert(r), not (r.get("comment") or "").strip(), -size(r)))[:k]
+    pick = sorted(revs, key=lambda r: (is_vandal_fix(r), not is_revert(r), not (r.get("comment") or "").strip(), -size(r)))[:k]
     return sorted(pick, key=lambda r: r.get("timestamp") or "", reverse=True)
 
 
@@ -273,6 +289,7 @@ def summarize(items: list[dict], pages: list[dict]) -> dict:
     return count | {"sentences": len(items), "checked": checked, "pages": len(ok_pages),
                     "edits": sum(p["activity"]["edits"] for p in ok_pages),
                     "reverts": sum(p["activity"]["reverts"] for p in ok_pages),
+                    "disputes": sum(p["activity"].get("disputes", 0) for p in ok_pages),
                     "score": round(100 * count["unchanged"] / checked) if checked else None,
                     "verdict": verdict}
 
@@ -352,7 +369,7 @@ class EditWatchService:
         if len(withc) < 2 or not getattr(nv, "enabled", False):
             return [], None
         lines = [f"{i}. {r.get('timestamp', '')[:10]} {int(r.get('delta') or 0):+d} bytes"
-                 f"{' REVERT' if is_revert(r) else ''}: {(r.get('comment') or '')[:160]}" for i, r in enumerate(withc, 1)]
+                 f"{' REVERT' if is_revert(r) else ''}: {clean_comment(r.get('comment') or '')[:160]}" for i, r in enumerate(withc, 1)]
         msgs = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": f"ARTICLE: {title}\nEDIT SUMMARIES (newest first):\n" + "\n".join(lines)}]
         for m in dict.fromkeys([s.llm_model, s.llm_fast_model]):
@@ -364,7 +381,7 @@ class EditWatchService:
             pts = clean_points(_json_from(raw).get("points"), len(withc))
             for p in pts:
                 p["edits"] = [{"revid": withc[e - 1].get("revid"), "timestamp": withc[e - 1].get("timestamp"),
-                               "comment": (withc[e - 1].get("comment") or "")[:200]} for e in p["edits"]]
+                               "comment": clean_comment(withc[e - 1].get("comment") or "")[:200]} for e in p["edits"]]
             return pts, served_by(nv, m)
         warnings.append(f"NVIDIA could not sum up the edits to {title}: the largest edits are listed instead")
         return [], None
@@ -487,7 +504,8 @@ class EditWatchService:
                 "activity": p["activity"], "summary": pts,
                 "edits": [{"revid": r.get("revid"), "timestamp": r.get("timestamp"), "user": r.get("user") or "",
                            "anon": bool(r.get("anon")) or is_ip(r.get("user") or ""), "delta": int(r.get("delta") or 0),
-                           "comment": (r.get("comment") or "")[:200], "revert": is_revert(r),
+                           "comment": clean_comment(r.get("comment") or "")[:200], "revert": is_revert(r),
+                           "vandalism": is_vandal_fix(r),
                            "url": f"https://{lang}.wikipedia.org/w/index.php?diff={r.get('revid')}"}
                           for r in notable_edits(p["revs"])],
                 "sentences": sum(1 for x in items if x["n"] == n)})

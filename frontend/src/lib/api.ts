@@ -803,6 +803,40 @@ export async function getOrigins(body: { turn_id: number; thread_id: string; ref
   return r.json();
 }
 
+export type EditStatus = "unchanged" | "reworded" | "new" | "not_found";
+export type EditVerdict = "quiet" | "active" | "busy" | "contested";
+export type EditItem = {
+  i: number; text: string; cites: number[]; n: number; status: EditStatus; page_title: string; quiet_page?: boolean;
+  now?: string; section?: string; before?: string; kept?: number; numbers_changed?: string[]; score?: number; rerank?: number | null;
+};
+export type EditActivity = {
+  edits: number; edits_7d: number; edits_1d: number; editors: number; anon: number; reverts: number; vandalism: number; disputes: number; disputes_7d: number;
+  bytes: number; truncated: boolean; last_edit: string | null; flags: string[]; citation_needed: number; protection: string;
+  verdict: EditVerdict;
+};
+export type EditPage = {
+  n: number; ok: boolean; title: string; url: string; history_url?: string; diff_url?: string; since?: string | null;
+  activity?: EditActivity; summary?: { text: string; edits: { revid: number; timestamp: string; comment: string }[] }[];
+  edits?: { revid: number; timestamp: string; user: string; anon: boolean; delta: number; comment: string; revert: boolean; vandalism: boolean; url: string }[];
+  sentences?: number;
+};
+export type EditWatchResult = {
+  mode: "nvidia" | "lexical" | "history"; model: string | null; rerank: string | null; question: string; window_days: number;
+  items: EditItem[]; pages: EditPage[];
+  summary: { unchanged: number; reworded: number; new: number; not_found: number; sentences: number; checked: number; pages: number;
+    edits: number; reverts: number; disputes: number; score: number | null; verdict: "stable" | "changed" | "busy" | "contested" | "none" };
+  checked_at: string; warnings: string[]; seconds: number; cached?: boolean;
+};
+
+/** Edit watch: was the Wikipedia text behind this answer edited in the last 30 days, or is the article contested? */
+export async function getEditWatch(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<EditWatchResult> {
+  const r = await fetch(`${BASE}/api/editwatch`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type CoverageStatus = "answered" | "skipped" | "unsourced" | "gap";
 export type CoverageItem = {
   i: number; q: string; status: CoverageStatus; answer_score: number; source_score: number; rerank: number | null;

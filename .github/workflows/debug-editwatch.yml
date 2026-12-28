@@ -41,10 +41,8 @@ jobs:
                       except Exception as e:
                           print(f"::warning::thread {i}: {e!r}"); continue
                       out = await svc.watch(SimpleNamespace(nv=nv, s=s), t)
-                      print("::notice title=%s::" % t["question"][:60] + json.dumps({"mode": out["mode"], "model": out["model"], "summary": out["summary"], "warnings": out["warnings"], "seconds": out["seconds"]}))
-                      for p in out["pages"]:
-                          print("::notice title=page %s::" % p.get("title") + json.dumps({k: p.get(k) for k in ("ok", "activity", "summary", "since", "diff_url")})[:3500] + " EDITS " + json.dumps([(e["timestamp"], e["delta"], e["revert"], e["comment"][:60]) for e in p.get("edits", [])])[:1500])
-                      for x in out["items"][:8]:
-                          print(("::notice title=S%d %s %s::" % (x["i"], x["status"], x.get("score"))) + x["text"][:160] + " ## NOW " + (x.get("now") or "")[:200] + " ## BEFORE " + (x.get("before") or "")[:200] + " ## nums " + str(x.get("numbers_changed")))
+                      pg = [(p.get("title"), p.get("activity", {}).get("verdict"), {k: p.get("activity", {}).get(k) for k in ("edits", "edits_7d", "reverts", "vandalism", "disputes", "flags", "protection")}, [x["text"][:90] for x in p.get("summary") or []], [(e["delta"], e["revert"], e["vandalism"], e["comment"][:50]) for e in p.get("edits", [])[:4]]) for p in out["pages"]]
+                      its = [(x["i"], x["status"], x.get("score"), x["text"][:70], (x.get("before") or "")[:80], x.get("numbers_changed")) for x in out["items"][:8]]
+                      print("::notice title=%s::" % t["question"][:60] + json.dumps({"mode": out["mode"], "model": out["model"], "summary": out["summary"], "warnings": out["warnings"], "seconds": out["seconds"], "pages": pg, "items": its})[:6000])
           asyncio.run(main())
           PY

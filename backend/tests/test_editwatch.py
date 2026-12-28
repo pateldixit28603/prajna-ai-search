@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import httpx
 
-from app.editwatch import (EditWatchService, activity, clean_points, compare_then, is_revert, notable_edits,
+from app.editwatch import (EditWatchService, activity, clean_comment, clean_points, compare_then, is_revert, notable_edits,
                            plain_text, summarize)
 
 NOW = datetime(2026, 12, 27, 12, 0, tzinfo=timezone.utc)
@@ -52,7 +52,7 @@ def test_compare_then_statuses():
     assert changed["status"] == "reworded" and changed["numbers_changed"] == ["36,000"]
     assert "29,600" in changed["before"]
     new = compare_then("In December 2026 Nvidia announced a new data center in Mumbai, India.", then)
-    assert new["status"] == "new" and not new["before"]
+    assert new["status"] == "new" and not new["before"] and new["numbers_changed"] == []
 
 
 def test_activity_verdicts():
@@ -72,6 +72,11 @@ def test_activity_verdicts():
     assert flagged["citation_needed"] == 2 and flagged["protection"] == "Extended-protected"
     assert activity([_rev(1, 20)], NOW, "{{Current event}}")["verdict"] == "busy"
     assert is_revert({"comment": "rv vandalism"}) and not is_revert({"comment": "Revised the lead"})
+    # reverting vandals is routine on a popular page, not a dispute between editors
+    patrol = [_rev(i, 2, comment="Reverted edits by 1.2.3.4 (HG) (3.4.14)", tags=["mw-rollback"]) for i in range(8)]
+    v = activity(patrol + [_rev(9, 3, comment="Undid revision 5: not in the source", tags=["mw-undo"])], NOW)
+    assert v["verdict"] == "active" and v["reverts"] == 9 and v["vandalism"] == 8 and v["disputes"] == 1
+    assert clean_comment("/* Early life */ fixed [[Tektronix|the Oregon company]] per [[WP:RS]]") == "Early life: fixed the Oregon company per WP:RS"
 
 
 def test_notable_edits_and_points():
