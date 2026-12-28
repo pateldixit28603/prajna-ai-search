@@ -42,6 +42,7 @@ from .agreement import agreement as run_agreement
 from .quiz import quiz as run_quiz
 from .citecheck import citecheck as run_citecheck
 from .origins import OriginsService
+from .editwatch import EditWatchService
 from .coverage import coverage as run_coverage
 from .easyread import LEVELS as EASY_LEVELS, easyread as run_easyread
 from .secondopinion import second_opinion as run_second_opinion
@@ -118,6 +119,8 @@ async def lifespan(app: FastAPI):
         app.state.perspectives = PerspectiveService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "origins", None):
         app.state.origins = OriginsService(http, settings.user_agent, settings.http_timeout)
+    if not getattr(app.state, "editwatch", None):
+        app.state.editwatch = EditWatchService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "benchmark", None):
         app.state.benchmark = BenchmarkService(http)
     if not getattr(app.state, "images", None):
@@ -301,7 +304,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "cite", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "origins", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "cite", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "origins", "editwatch", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -888,6 +891,30 @@ async def origins_route(req: FactsRequest, request: Request):
         raise HTTPException(502, f"Original sources failed: {type(e).__name__}. Try again in a moment.")
     if out["mode"] == "nvidia" and not out["warnings"]:      # don't pin a word-overlap-only or partial result
         store.save_meta(turn["id"], "origins", out)
+    return out | {"cached": False}
+
+
+@app.post("/api/editwatch")
+async def editwatch_route(req: FactsRequest, request: Request):
+    """Edit watch: were the Wikipedia passages behind this answer edited in the last 30 days, and is the article
+    being fought over? (MediaWiki history + NVIDIA Rerank 8B + Nemotron, cached for an hour.)"""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat"):
+        raise HTTPException(404, "Answer not found. Ask the question again to watch its sources.")
+    cached = turn["meta"].get("editwatch")
+    if cached and not req.refresh and time.time() - cached.get("_at", 0) < 3600:
+        return {k: v for k, v in cached.items() if k != "_at"} | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await request.app.state.editwatch.watch(request.app.state.engine, turn)
+    except Exception as e:
+        log.exception("edit watch failed")
+        raise HTTPException(502, f"Edit watch failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] != "lexical" and not out["warnings"]:     # an hour, then the history is read again
+        store.save_meta(turn["id"], "editwatch", out | {"_at": time.time()})
     return out | {"cached": False}
 
 
