@@ -37,6 +37,7 @@ from .citecheck import answer_sentences, missing_numbers, overlap, sigmoid
 from .nvidia import served_by
 from .origins import is_wikipedia, wiki_page
 from .pipeline import retrieval_reason
+from .retrieval.text import tokenize
 from .sources.base import err_label, polite_get
 
 log = logging.getLogger("prajna.editwatch")
@@ -48,11 +49,11 @@ MAX_REVS = 200                # edits read per article (the API's page size is 5
 MAX_WIKITEXT = 600_000
 SHORTLIST = 8
 MATCH = 0.45                  # combined score for "this article sentence states it"
-LEX_MATCH = 0.55              # word overlap alone, without the reranker
+LEX_MATCH = 0.5               # word overlap alone, without the reranker
 SAME = 0.9                    # share of the sentence's word 3-grams already there 30 days ago: unchanged
 NEW = 0.35                    # below this share the sentence was not there 30 days ago
 CACHE_TTL = 900
-CACHE_MAX = 8
+CACHE_MAX = 4
 REVERT_TAGS = {"mw-undo", "mw-rollback", "mw-manual-revert"}
 VANDAL_WORDS = re.compile(r"vandal|non-?constructive|unconstructive|disruptive|\bspam|test edits?\b|\brvv\b|\bHG\b|huggle|"
                           r"cluebot|interceptor|\bRW\b|\bLTA\b|sock|blanking|nonsense", re.I)
@@ -112,6 +113,17 @@ def plain_text(wikitext: str) -> list[dict]:
             s = re.sub(r"\s+([.,;:!?)])", r"\1", s).replace("( ", "(").replace("()", "").strip()
             if len(s.split()) >= 4:
                 out.append({"text": s, "section": section})
+    return out
+
+
+def candidates(sentences: list[dict]) -> list[dict]:
+    """Every sentence of the article and every pair of neighbours in the same section (an answer sentence often
+    joins two), each with its set of terms for a fast first pass."""
+    out = [s | {"terms": set(tokenize(s["text"]))} for s in sentences]
+    for a, b in zip(sentences, sentences[1:]):
+        if a["section"] == b["section"]:
+            t = f"{a['text']} {b['text']}"
+            out.append({"text": t, "section": a["section"], "terms": set(tokenize(t)), "pair": True})
     return out
 
 
@@ -355,7 +367,7 @@ class EditWatchService:
         then_text = texts.get(base["revid"], now_text) if base else now_text
         out = {"title": title, "lang": lang, "revs": revs, "latest": latest,
                "base": {"revid": base.get("revid"), "timestamp": base.get("timestamp")} if base else None,
-               "now": await asyncio.to_thread(plain_text, now_text),
+               "now": await asyncio.to_thread(lambda: candidates(plain_text(now_text))),
                "then": await asyncio.to_thread(plain_text, then_text) if base and base.get("revid") != latest else None,
                "activity": activity(revs, now, now_text, pg.get("protection") or [])}
         if len(self.cache) >= CACHE_MAX:
@@ -417,7 +429,11 @@ class EditWatchService:
         # which sentence of today's article states each answer sentence: NVIDIA Rerank 8B over a shortlist
         def short(text: str, n: int) -> list[int]:
             cand = pages[n]["now"]
-            scored = sorted(range(len(cand)), key=lambda j: -overlap(text, cand[j]["text"])[0])
+            terms = set(tokenize(text))
+            if not terms:
+                return []
+            first = sorted(range(len(cand)), key=lambda j: -len(terms & cand[j]["terms"]))[:SHORTLIST * 3]
+            scored = sorted(first, key=lambda j: -overlap(text, cand[j]["text"])[0])
             return [j for j in scored[:SHORTLIST] if overlap(text, cand[j]["text"])[0] > 0.15]
 
         needs = [(i, s, n) for i, s, wn in todo for n in wn if pages[n]["then"] is not None]

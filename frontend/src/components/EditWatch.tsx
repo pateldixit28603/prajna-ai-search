@@ -67,7 +67,7 @@ function Sentence({ x, pages }: { x: EditItem; pages: EditPage[] }) {
             <p className="text-[11px] font-medium uppercase tracking-wide text-muted">Wikipedia today{x.section ? ` · ${x.section}` : ""}</p>
             <p dir="auto" className="mt-1 text-[12.5px] leading-relaxed text-text/80">“{x.now}”</p>
           </div>
-          <div className={`rounded-lg border p-3 ${x.status === "unchanged" ? "border-line bg-ink/20" : "border-amber-500/30 bg-amber-500/5"}`}>
+          <div className={`rounded-lg border p-3 ${x.status === "unchanged" ? "border-line bg-ink/20" : x.status === "new" ? "border-sky-500/30 bg-sky-500/5" : "border-amber-500/30 bg-amber-500/5"}`}>
             <p className="text-[11px] font-medium uppercase tracking-wide text-muted">30 days ago{page?.since ? ` · ${day(page.since)}` : ""}</p>
             {x.status === "unchanged" ? (
               <p className="mt-1 text-[12.5px] text-muted">The same words were already there.</p>
@@ -99,7 +99,7 @@ function PageCard({ p }: { p: EditPage }) {
   const a = p.activity;
   const v = VERDICT[a.verdict];
   const stats: [string, string][] = [
-    [`${a.edits}${a.truncated ? "+" : ""}`, "edits in 30 days"], [`${a.edits_7d}`, "this week"],
+    [`${a.edits}${a.truncated ? "+" : ""}`, "edits, 30 days"], [`${a.edits_7d}`, "this week"],
     [`${a.editors}`, a.editors === 1 ? "editor" : "editors"], [`${a.disputes}`, a.disputes === 1 ? "edit undone" : "edits undone"],
   ];
   return (
@@ -139,7 +139,8 @@ function PageCard({ p }: { p: EditPage }) {
                 <span>{pt.text}{" "}
                   {pt.edits.map((e) => (
                     <a key={e.revid} href={`${new URL(p.url).origin}/w/index.php?diff=${e.revid}`} target="_blank" rel="noreferrer"
-                      title={`Edit summary: ${e.comment}`} className="ms-0.5 font-mono text-[10.5px] text-muted hover:text-nv">{day(e.timestamp)}</a>
+                      title={`Open this edit on Wikipedia. Edit summary: ${e.comment}`}
+                      className="me-1 inline-block whitespace-nowrap rounded border border-nv/30 px-1 font-mono text-[10px] leading-4 text-muted hover:text-nv">{day(e.timestamp)}</a>
                   ))}
                 </span>
               </li>
@@ -154,12 +155,14 @@ function PageCard({ p }: { p: EditPage }) {
           </summary>
           <ul className="mt-2 divide-y divide-line rounded-lg border border-line">
             {p.edits!.map((e) => (
-              <li key={e.revid} className="flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3 py-2 text-[12px]">
-                <span className="w-24 shrink-0 text-muted">{day(e.timestamp)}</span>
-                <span className={`w-14 shrink-0 font-mono ${e.delta > 0 ? "text-nv" : e.delta < 0 ? "text-red-300" : "text-muted"}`}>{e.delta > 0 ? "+" : ""}{e.delta}</span>
-                {e.revert && <span className={`flex items-center gap-1 rounded-full border px-1.5 text-[10.5px] ${e.vandalism ? "border-line text-muted" : "border-red-500/40 text-red-300"}`}><RotateCcw size={9} /> {e.vandalism ? "vandalism reverted" : "undone"}</span>}
-                <a href={e.url} target="_blank" rel="noreferrer" dir="auto" className="min-w-0 flex-1 truncate text-text/85 hover:text-nv">{e.comment || <i className="text-muted">no edit summary</i>}</a>
-                <span className="shrink-0 text-[11px] text-muted">{e.anon ? "anonymous" : e.user}</span>
+              <li key={e.revid} className="px-3 py-2 text-[12px]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span className="text-muted">{day(e.timestamp)}</span>
+                  <span className={`font-mono ${e.delta > 0 ? "text-nv" : e.delta < 0 ? "text-red-300" : "text-muted"}`}>{e.delta > 0 ? "+" : ""}{e.delta.toLocaleString("en-US")}</span>
+                  {e.revert && <span className={`flex items-center gap-1 rounded-full border px-1.5 text-[10.5px] ${e.vandalism ? "border-line text-muted" : "border-red-500/40 text-red-300"}`}><RotateCcw size={9} /> {e.vandalism ? "vandalism reverted" : "undone"}</span>}
+                  <span className="ms-auto truncate text-[11px] text-muted">{e.anon ? "anonymous" : e.user}</span>
+                </div>
+                <a href={e.url} target="_blank" rel="noreferrer" dir="auto" className="mt-0.5 line-clamp-2 break-words text-text/85 hover:text-nv">{e.comment || <i className="text-muted">no edit summary</i>}</a>
               </li>
             ))}
           </ul>
