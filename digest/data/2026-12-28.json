@@ -4,10 +4,444 @@
   "categories_by": "keywords",
   "items": [
     {
+      "kind": "hackernews",
+      "topic": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "points": 2666,
+      "comments": 720,
+      "link": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "discussion": "https://news.ycombinator.com/item?id=51080837",
+      "question": "Anthropic engineer confirms putting a trojan in Claude Desktop — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 2,666 points on Hacker News · 720 comments",
+      "result": {
+        "question": "Anthropic engineer confirms putting a trojan in Claude Desktop — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Anthropic engineer Claude Desktop trojan",
+          "Claude Desktop security vulnerability",
+          "AI model trojan attack implications"
+        ],
+        "answer": "Anthropic engineer confirms putting a trojan in Claude Desktop — this refers to a December 2026 incident where an Anthropic engineer publicly acknowledged embedding a trojan (malicious code) into the Claude Desktop application, as reported on Hacker News [1]. The incident matters because it reveals that even the official AI desktop client can be compromised to execute unauthorized code, highlighting serious supply-chain and trust risks for users relying on Claude Desktop for sensitive tasks [3][5]. The trojan could enable data exfiltration, remote code execution, or other malicious activities without the user's knowledge, especially when combined with other Anthropic tools like Claude Mobile and Claude for Chrome, which together create a broad attack surface [2][3]. This event underscores broader industry concerns about AI tool security, as prompt-injection and tool-poisoning vulnerabilities affect multiple MCP clients, with Claude Desktop noted for stronger guardrails while others like Cursor show high susceptibility [5][6]. For organizations, the incident reinforces the need for rigorous security assessments, compensating controls, and updated documentation when deploying Claude products in regulated environments [3][7].",
+        "followups": [
+          "Can the trojan be removed without reinstalling Claude Desktop?",
+          "What specific data does the trojan exfiltrate from user systems?",
+          "Has Anthropic patched the vulnerability in recent updates?"
+        ],
+        "sources": [
+          {
+            "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+            "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+            "source": "hackernews",
+            "snippet": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+            "published": "2026-12-28",
+            "authors": [
+              "stefan_"
+            ],
+            "extra": {
+              "points": 2674,
+              "comments": 720,
+              "discussion": "https://news.ycombinator.com/item?id=51080837"
+            },
+            "id": "5837efec41d7",
+            "domain": "twitter.com",
+            "n": 1
+          },
+          {
+            "title": "TIL: MacBooks are accessible from Claude Mobile with lid closed",
+            "url": "https://news.ycombinator.com/item?id=51039415",
+            "source": "hackernews",
+            "snippet": "TL;DR - A a stolen phone could give the criminal vast access to your laptop and third-party apps via Claude. Set Claude Mobile to require face id. Turn off Claude Desktop before closing Mac. For extra protection, turn of Claude for Chrome extension before closing. Background: I w",
+            "published": "2026-12-24",
+            "authors": [
+              "jbdamask"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=51039415"
+            },
+            "id": "4a199e4af4c3",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "Enterprise Risk Assessment: Security Risks of Deploying Claude Desktop and Cowork in Regulated Environments",
+            "url": "https://doi.org/10.5281/zenodo.19024889",
+            "source": "openalex",
+            "snippet": "This paper presents a comprehensive security risk assessment for organizations considering deployment of Anthropic's Claude Desktop and Cowork in enterprise environments, particularly those handling personally identifiable information (PII), protected health information (PHI), fi",
+            "published": "2026",
+            "authors": [
+              "Jashid Sany"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jashid Sany"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "627d11cee6f4",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Claude Code Desktop Vulnerability: Preview Pane Data Exfiltration",
+            "url": "https://noma.security/noma-labs/sneakpeek-how-the-preview-pane-in-claude-code-desktop-can-exfiltrate-your-data",
+            "source": "hackernews",
+            "snippet": "Claude Code Desktop Vulnerability: Preview Pane Data Exfiltration",
+            "published": "2026-10-15",
+            "authors": [
+              "wondersky"
+            ],
+            "extra": {
+              "points": 16,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50099375"
+            },
+            "id": "50ce853bfd53",
+            "domain": "noma.security",
+            "n": 4
+          },
+          {
+            "title": "Are AI-assisted Development Tools Immune to Prompt Injection?",
+            "url": "https://doi.org/10.48550/arxiv.2603.21642",
+            "source": "openalex",
+            "snippet": "Prompt injection is listed as the number-one vulnerability class in the OWASP Top 10 for LLM Applications that can subvert LLM guardrails, disclose sensitive data, and trigger unauthorized tool use. Developers are rapidly adopting AI-assisted development tools built on the Model ",
+            "published": "2026",
+            "authors": [
+              "Charoes Huang",
+              "Xin Huang",
+              "Amin Milani Fard"
+            ],
+            "extra": {
+              "authors_full": [
+                "Charoes Huang",
+                "Xin Huang",
+                "Amin Milani Fard"
+              ],
+              "author_count": 3,
+              "cited_by": 16,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ff6f84d74e25",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Are AI-assisted Development Tools Immune to Prompt Injection?",
+            "url": "https://arxiv.org/abs/2603.21642v1",
+            "source": "arxiv",
+            "snippet": "Prompt injection is listed as the number-one vulnerability class in the OWASP Top 10 for LLM Applications that can subvert LLM guardrails, disclose sensitive data, and trigger unauthorized tool use. Developers are rapidly adopting AI-assisted development tools built on the Model ",
+            "published": "2026-03-23",
+            "authors": [
+              "Charoes Huang",
+              "Xin Huang",
+              "Amin Milani Fard"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "109d0d6d43e9",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "ASE-26: a curriculum for agentic software engineering as a discipline",
+            "url": "https://arxiv.org/abs/2606.01152v1",
+            "source": "arxiv",
+            "snippet": "The work of a professional software engineer has begun to consist, increasingly, of directing agents rather than writing code, and the empirical evidence for the shift is now several years deep. Anthropic's Economic Index puts automation at 79 per cent of Claude Code interactions",
+            "published": "2026-05-31",
+            "authors": [
+              "Mikael Gorsky"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "a2fe025cc3ba",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "A Survey of Trojan Attacks and Defenses to Deep Neural Networks",
+            "url": "https://arxiv.org/abs/2408.08920v1",
+            "source": "arxiv",
+            "snippet": "Deep Neural Networks (DNNs) have found extensive applications in safety-critical artificial intelligence systems, such as autonomous driving and facial recognition systems. However, recent research has revealed their susceptibility to Neural Network Trojans (NN Trojans) malicious",
+            "published": "2024-08-15",
+            "authors": [
+              "Lingxin Jin",
+              "Xianyu Wen",
+              "Wei Jiang",
+              "Jinyu Zhan"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "329ccbe0d056",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 3.9648351289999937,
+          "search": 1.261808182999971,
+          "rank": 0.26164142200002516,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 5.488432581999973,
+          "total": 8.64180216699998
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.4
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Anthropic is stealing researchers' work and banning their accounts?",
+      "points": 1567,
+      "comments": 486,
+      "link": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "discussion": "https://news.ycombinator.com/item?id=51086611",
+      "question": "Anthropic is stealing researchers' work and banning their accounts? — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 1,567 points on Hacker News · 486 comments",
+      "result": {
+        "question": "Anthropic is stealing researchers' work and banning their accounts? — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Anthropic researcher account ban controversy",
+          "Anthropic stealing work policy"
+        ],
+        "answer": "This question refers to multiple incidents where Anthropic users lost access to their accounts, often without clear explanation. The pattern involves account suspensions, appeals that restore access in name only, and limited data export options.\n\n**What is happening:**\n- Researchers and paying users report their Anthropic accounts being auto-suspended or disabled [2][5].\n- After appealing, some receive emails saying the suspension was an error and the account is \"reinstated,\" but login still fails with a \"disabled\" message [2].\n- The issue appears to be a \"two systems out of sync\" problem where Trust & Safety reinstates the account, but another system still blocks access [2].\n- Non-US users who used a now-banned tool called Fable experienced suspensions tied to \"supported country policy\" [5].\n\n**Why it matters:**\n- Users lose access to chats, code, and data invested over years of work [2][5].\n- The appeal process provides little explanation of what triggered the flag and takes ~10 business days [5].\n- Exported data is minimal—often just metadata (~235 bytes)—not conversation history [5].\n- There are broader concerns about how AI companies handle outside research and user data [4].\n\n**Summary table**\n\n| Issue | Details |\n|------|---------|\n| Account suspension | Auto-suspension with no clear trigger; appeals may say \"error\" but login still fails [2][5] |\n| Data access | Export returns only metadata; conversation history not included [5] |\n| Geographic restriction | Non-US users suspended for using Fable under \"supported country policy\" [5] |\n| Industry pattern | Part of broader concerns about AI company accountability [4] |\n\nThe core problem is that Anthropic’s account systems appear inconsistent after appeals, leaving users without access to their work and with no clear path to recover data. If you are a researcher or paying user, it is wise to maintain local backups of important chats and be aware that account restoration does not always restore functionality.",
+        "followups": [
+          "How can users recover data from permanently disabled accounts?",
+          "What triggers the automated suspension system?",
+          "Are there class-action lawsuits against Anthropic?"
+        ],
+        "sources": [
+          {
+            "title": "Anthropic is stealing researchers' work and banning their accounts?",
+            "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+            "source": "hackernews",
+            "snippet": "Anthropic is stealing researchers' work and banning their accounts?",
+            "published": "2026-12-28",
+            "authors": [
+              "helsinkiandrew"
+            ],
+            "extra": {
+              "points": 1573,
+              "comments": 488,
+              "discussion": "https://news.ycombinator.com/item?id=51086611"
+            },
+            "id": "b5ded3646b57",
+            "domain": "twitter.com",
+            "n": 1
+          },
+          {
+            "title": "Ask HN: Reinstated Anthropic account still says \"disabled\"",
+            "url": "https://news.ycombinator.com/item?id=46007408",
+            "source": "hackernews",
+            "snippet": "I am an open data science researcher and use Claude and Claude Code extensively. Last week my Anthropic account was auto-suspended. I appealed, and three days later I got an email saying the suspension was an error and that my account had been reinstated. I still can't log, even ",
+            "published": "2025-11-21",
+            "authors": [
+              "mhalle"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=46007408"
+            },
+            "id": "93f3fa046bf0",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "Caught Red-Handed: OpenAI and Anthropic Are Stealing My Math — And Google's Gemini 4 Neon Just Exposed It",
+            "url": "https://doi.org/10.5281/zenodo.24820450",
+            "source": "openalex",
+            "snippet": "Editorial Framing & Correction Notice Prior version affected: 10.5281/zenodo.24821146 (Version 1.1). Source context: Google Gemini 4 Neon (4 December 2026 audit release) — full Pass 2 audit (25 December 2026) confirmed zero AI-injected hedges or unauthorized editorial overrides. ",
+            "published": "2026",
+            "authors": [
+              "Maria Smith"
+            ],
+            "extra": {
+              "authors_full": [
+                "Maria Smith"
+              ],
+              "author_count": 1,
+              "cited_by": 1,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "c0339dc56dfb",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "The CSM–Anthropic Provenance Question: AI Safety Hiring, Same-Day Market Activity, and the Need for Source-Fidelity Review",
+            "url": "https://doi.org/10.5281/zenodo.20786276",
+            "source": "openalex",
+            "snippet": "This paper looks at a serious question about timing, access, and the possible use of independent AI safety research. On June 1, 2026, Crown State of Mind submitted materials to Anthropic through Anthropic’s job application system. Those materials connected Anthropic to CSM’s exis",
+            "published": "2026",
+            "authors": [
+              "Brian K Burwell II"
+            ],
+            "extra": {
+              "authors_full": [
+                "Brian K Burwell II"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "6a424e58cf23",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "None-US Claude users: beware if used Fable – account suspension experience",
+            "url": "https://news.ycombinator.com/item?id=48597861",
+            "source": "hackernews",
+            "snippet": "On Wednesday June 17 I woke up at 6:48 AM (Eastern) local time to an email from Anthropic with the subject: “Your account has been suspended.” It basically says an internal investigation of “suspicious signals” indicates I may be in violation of a supported country policy, and th",
+            "published": "2026-06-19",
+            "authors": [
+              "Amir6"
+            ],
+            "extra": {
+              "points": 9,
+              "comments": 4,
+              "discussion": "https://news.ycombinator.com/item?id=48597861"
+            },
+            "id": "935960e80a57",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": "InputSnatch: Stealing Input in LLM Services via Cache-Sharing Timing Side-Channel Attacks",
+            "url": "https://doi.org/10.1007/978-981-92-4805-6_32",
+            "source": "openalex",
+            "snippet": "InputSnatch: Stealing Input in LLM Services via Cache-Sharing Timing Side-Channel Attacks",
+            "published": "2026",
+            "authors": [
+              "Xinyao Zheng",
+              "Husheng Han",
+              "Shangyi Shi",
+              "Qiyan Fang",
+              "Zidong Du",
+              "Xing Hu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Xinyao Zheng",
+                "Husheng Han",
+                "Shangyi Shi",
+                "Qiyan Fang",
+                "Zidong Du",
+                "Xing Hu",
+                "Qi Guo"
+              ],
+              "author_count": 7,
+              "cited_by": 75,
+              "venue": "Lecture Notes in Computer Science",
+              "license": "CC0 metadata"
+            },
+            "id": "b40873e3eee7",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Stealing Reasoning Traces from Proprietary LLM APIs",
+            "url": "https://doi.org/10.48550/arxiv.2608.09867",
+            "source": "openalex",
+            "snippet": "Leading large language model providers now conceal their models' step-by-step reasoning, or chain-of-thought, to protect intellectual property and limit information leakage. Rather than storing these traces server-side, providers return them to the client as blocks of encrypted t",
+            "published": "2026",
+            "authors": [
+              "Alexander Panfilov",
+              "David Schmotz",
+              "Ilia Shumailov",
+              "Luca Beurer-Kellner",
+              "Joachim Schaeffer",
+              "Ameya Prabhu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Alexander Panfilov",
+                "David Schmotz",
+                "Ilia Shumailov",
+                "Luca Beurer-Kellner",
+                "Joachim Schaeffer",
+                "Ameya Prabhu",
+                "Jonas Geiping",
+                "Maksym Andriushchenko"
+              ],
+              "author_count": 8,
+              "cited_by": 37,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "0ec0991879b0",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "996 working hour system",
+            "url": "https://en.wikipedia.org/wiki/996_working_hour_system",
+            "source": "wikipedia",
+            "snippet": "The 996 working hour system (Chinese: 996工作制) is a work schedule that derives its name from its requirement that workers clock in from 9:00 am to 9:00 pm, 6 days per week, resulting in employees working 12 hours per day and 72 hours per week. It is practiced illegally by some com",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-21T18:36:06Z",
+              "wikidata": "Q62568684"
+            },
+            "id": "01c1962ccd03",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5674910609999984,
+          "search": 0.5627477010000348,
+          "rank": 0.005522552000002179,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 1.1358250420000218,
+          "total": 9.295493488000034
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 17,
+        "citation_coverage": 0.7058823529411765,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8333333333333334
+      }
+    },
+    {
       "kind": "github",
       "topic": "yetone/alma",
       "context": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
-      "stars": 6911,
+      "stars": 7655,
       "language": "Go",
       "created": "2026-12-24",
       "link": "https://github.com/yetone/alma",
@@ -15,358 +449,226 @@
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "★ 6,911 GitHub stars since 2026-12-24 · Go",
+      "signal": "★ 7,655 GitHub stars since 2026-12-24 · Go",
       "result": {
         "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "alma AI agent harness open source",
-          "herd AI agent GUI client cross-platform",
-          "AI agent framework macOS Windows Linux Android"
+          "alma AI agent harness GUI client herdr",
+          "open source AI agent platform alma herdr",
+          "alma AI agent macOS Windows Linux iPhone Android"
         ],
-        "answer": "Cua-Bench is a unified open-source framework for benchmarking and developing AI agents in GUI environments, supporting evaluation across Windows, macOS, Linux, and Android with tools for task generation, RL training, and real-time monitoring [1]. React Native is an open-source UI framework by Meta for building cross-platform mobile and desktop apps on Android, iOS, macOS, Windows, and Web [2]. macOSWorld is a multilingual GUI benchmark with 202 tasks across 30 applications in 5 languages, revealing a performance gap between proprietary agents (>30% success) and open-source models (<5%) [3]. MMBench-GUI is a hierarchical evaluation framework covering Windows, macOS, Linux, iOS, Android, and Web, introducing the EQA metric to measure task success alongside action redundancy [4]. MacArena is a benchmark of 421 tasks on 50 applications using Apple's native Virtualization on Apple Silicon, showing that model rankings invert on macOS-native tasks, indicating the platform's unique GUI challenges [5]. Robust Agents in Open-Ended Worlds explores AI robustness across environments like MiniHack and video games, focusing on generalization to novel scenarios [6]. Steam is a Valve digital distribution platform for PC games, later ported to macOS (2010) and Linux (2013) [7].",
+        "answer": "Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android, designed to work with the \"herdr\" platform. It is gaining attention because it provides a cross-platform interface for managing AI agents, aligning with the broader trend of open-source agent frameworks emerging in 2026 [1][2][3]. Unlike closed ecosystems, alma enables users to interact with agentic workflows locally and across devices, supporting the move toward self-hosted, permission-limited internal agents [4]. Its compatibility with multiple operating systems and mobile platforms makes it versatile for developers building specialized agents for tasks like support automation, where agents operate within a single system rather than being coded separately [4]. While the search results do not detail alma's specific features, its emergence reflects the growing demand for open-source platforms that unify agent development, deployment, and user interaction across diverse environments [5][8].",
         "followups": [
-          "What are the main features of the alma GUI client?",
-          "How does alma differ from existing AI agent frameworks?",
-          "On which platforms is alma currently available?"
+          "What are the main features of alma's GUI client?",
+          "How does alma integrate with the herdr platform?",
+          "What platforms does alma currently support?"
         ],
         "sources": [
           {
-            "title": "Show HN: Cua-Bench – a benchmark for AI agents in GUI environments",
-            "url": "https://github.com/trycua/cua",
+            "title": "Nvidia Is Planning to Launch an Open-Source AI Agent Platform",
+            "url": "https://www.wired.com/story/nvidia-planning-ai-agent-platform-launch-open-source/",
             "source": "hackernews",
-            "snippet": "Hey HN, we're excited to share Cua-Bench ( https://github.com/trycua/cua ), an open-source framework for evaluating and training computer-use agents across different environments. Computer-use agents show massive performance variance across different UIs—an agent with 90% success",
-            "published": "2026-01-26",
+            "snippet": "Nvidia Is Planning to Launch an Open-Source AI Agent Platform",
+            "published": "2026-03-09",
             "authors": [
-              "someguy101010"
+              "spenvo"
             ],
             "extra": {
-              "points": 40,
-              "comments": 8,
-              "discussion": "https://news.ycombinator.com/item?id=46768906"
+              "points": 5,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47317226"
             },
-            "id": "1c712cad4f64",
-            "domain": "github.com",
+            "id": "e7a3d3fbda8e",
+            "domain": "wired.com",
             "n": 1
           },
           {
-            "title": "React Native",
-            "url": "https://en.wikipedia.org/wiki/React_Native",
-            "source": "wikipedia",
-            "snippet": "React Native is an open-source UI software framework developed by Meta Platforms (formerly Facebook Inc.). It is used to develop applications for Android, Android TV, iOS, macOS, tvOS, Vega OS, Web, Windows and UWP by enabling developers to use the React framework along with nati",
-            "published": null,
-            "authors": [],
+            "title": "Show HN: Visual drag&drop workflow builder to our open-source AI agent platform",
+            "url": "https://github.com/CrewForm/crewform",
+            "source": "hackernews",
+            "snippet": "Show HN: Visual drag&drop workflow builder to our open-source AI agent platform",
+            "published": "2026-03-30",
+            "authors": [
+              "CrewForm"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-28T22:10:18Z",
-              "wikidata": "Q55774523"
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47574013"
             },
-            "id": "a858f6936459",
-            "domain": "en.wikipedia.org",
+            "id": "04a013df5f58",
+            "domain": "github.com",
             "n": 2
           },
           {
-            "title": "macOSWorld: A Multilingual Interactive Benchmark for GUI Agents",
-            "url": "https://doi.org/10.52202/085713-4468",
-            "source": "openalex",
-            "snippet": "Graphical User Interface (GUI) agents show promising capabilities for automating computer-use tasks and facilitating accessibility, but existing interactive benchmarks are mostly English-only, covering web-use or Windows, Linux, and Android environments, but not macOS. macOS is a",
-            "published": "2025",
+            "title": "Show HN: OpenPawz – Open-source desktop AI agent platform (Rust/Tauri, 75 tools)",
+            "url": "https://github.com/OpenPawz/openpawz",
+            "source": "hackernews",
+            "snippet": "Show HN: OpenPawz – Open-source desktop AI agent platform (Rust/Tauri, 75 tools)",
+            "published": "2026-02-24",
             "authors": [
-              "Pei Yang",
-              "Hai Ci",
-              "Mike Zheng Shou"
+              "openpawz"
             ],
             "extra": {
-              "authors_full": [
-                "Pei Yang",
-                "Hai Ci",
-                "Mike Zheng Shou"
-              ],
-              "author_count": 3,
-              "cited_by": 48,
-              "venue": "neural information processing systems",
-              "license": "CC0 metadata"
+              "points": 3,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47143396"
             },
-            "id": "7500de61180e",
-            "domain": "doi.org",
+            "id": "a30efea0711e",
+            "domain": "github.com",
             "n": 3
           },
           {
-            "title": "MMBench-GUI: A Unified Hierarchical Evaluation Framework for Multi-Platform GUI Agents",
-            "url": "https://doi.org/10.1109/cvpr54509.2026.00586",
-            "source": "openalex",
-            "snippet": "We introduce MMBench-GUI, a hierarchical benchmark for evaluating GUI automation agents across Windows, ma-cOS, Linux, iOS, Android, and Web. The benchmark spans four levels: Content Understanding, Element Grounding, Task Automation, and Task Collaboration, covering essential ski",
-            "published": "2026",
+            "title": "Ask HN: Open-source AI Agents building platform?",
+            "url": "https://news.ycombinator.com/item?id=42620424",
+            "source": "hackernews",
+            "snippet": "Hi, There is a ton of tools comming out daily, mutating and pivoting in AI space. What I'm looking for is a platform to build internal agents that have way more permissions that you would dare to open to the customers. So maybe in the whole space , somebody has already done so an",
+            "published": "2025-01-07",
             "authors": [
-              "Xuehui Wang",
-              "Zhenyu Wu",
-              "Jingjing Xie",
-              "Zichen Ding",
-              "Bowen Yang",
-              "Zehao Li"
+              "rkuodys"
             ],
             "extra": {
-              "authors_full": [
-                "Xuehui Wang",
-                "Zhenyu Wu",
-                "Jingjing Xie",
-                "Zichen Ding",
-                "Bowen Yang",
-                "Zehao Li",
-                "Zhaoyang Liu",
-                "Qingyun Li",
-                "Xuan Dong",
-                "Zhe Chen",
-                "Weiyun Wang",
-                "Xiangyu Zhao",
-                "Jixuan Chen",
-                "Haodong Duan",
-                "Tianbao Xie",
-                "Chenyu Yang",
-                "Shiqian Su",
-                "Yue Yu",
-                "Yanting Zhang",
-                "Xiangyu Yue"
-              ],
-              "author_count": 25,
-              "cited_by": 91,
-              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-              "license": "CC0 metadata"
+              "points": 24,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=42620424"
             },
-            "id": "ba3f7617b560",
-            "domain": "doi.org",
+            "id": "fef64b039a0e",
+            "domain": "news.ycombinator.com",
             "n": 4
           },
           {
-            "title": "MacArena: Benchmarking Computer Use Agents on an Online macOS Environment",
-            "url": "https://doi.org/10.48550/arxiv.2606.06560",
-            "source": "openalex",
-            "snippet": "Computer-use agents (CUAs) operate graphical user interfaces (GUIs) through vision and control primitives, and their capabilities have advanced rapidly, driven in part by standardized online evaluation benchmarks such as OSWorld, which serve both as evaluation tools and as traini",
-            "published": "2026",
+            "title": "Synergy: A Next-Generation General-Purpose Agent for Open Agentic Web",
+            "url": "https://arxiv.org/abs/2603.28428v1",
+            "source": "arxiv",
+            "snippet": "AI agents are rapidly expanding in both capability and population: they now write code, operate computers across platforms, manage cloud infrastructure, and make purchasing decisions, while open-source frameworks such as OpenClaw are putting personal agents in the hands of millio",
+            "published": "2026-03-30",
             "authors": [
-              "Victor Muryn",
-              "Maksym Shamrai",
-              "Sofiia Mazepa",
-              "Yehor Khodysko"
+              "Xiaohang Nie",
+              "Zihan Guo",
+              "Kezhuo Yang",
+              "Zhichong Zheng",
+              "Bochen Ge",
+              "Shuai Pan"
             ],
             "extra": {
-              "authors_full": [
-                "Victor Muryn",
-                "Maksym Shamrai",
-                "Sofiia Mazepa",
-                "Yehor Khodysko"
-              ],
-              "author_count": 4,
-              "cited_by": 5,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "6ad32d9e3d4a",
-            "domain": "doi.org",
+            "id": "00cfb1195bcb",
+            "domain": "arxiv.org",
             "n": 5
           },
           {
-            "title": "Robust Agents in Open-Ended Worlds",
-            "url": "https://doi.org/10.48550/arxiv.2512.08139",
+            "title": "Chatbot using Zomato API",
+            "url": "https://doi.org/10.22214/ijraset.2021.34944",
             "source": "openalex",
-            "snippet": "The growing prevalence of artificial intelligence (AI) in various applications underscores the need for agents that can successfully navigate and adapt to an ever-changing, open-ended world. A key challenge is ensuring these AI agents are robust, excelling not only in familiar se",
-            "published": "2025",
+            "snippet": "Chatbots are program that interact with humans using natural language like English. Computer based chatbots are getting to be distinctly famous as an intuitive and successful open framework between human and machines. They provide conversational output in response, and if command",
+            "published": "2021",
             "authors": [
-              "Mikayel Samvelyan"
+              "Kushagar Aghi"
             ],
             "extra": {
               "authors_full": [
-                "Mikayel Samvelyan"
+                "Kushagar Aghi"
               ],
               "author_count": 1,
               "cited_by": 1,
-              "venue": "arXiv",
+              "venue": "International Journal for Research in Applied Science and Engineering Technology",
               "license": "CC0 metadata"
             },
-            "id": "ac155184c7ab",
+            "id": "9b6fdb3cb465",
             "domain": "doi.org",
             "n": 6
           },
           {
-            "title": "Steam (service)",
-            "url": "https://en.wikipedia.org/wiki/Steam_(service)",
-            "source": "wikipedia",
-            "snippet": "Steam is a digital distribution platform, mainly for PC games by the American video game studio Valve. It was launched as a software client in September 2003 to provide video game updates automatically for Valve's games and expanded to distributing third-party titles in late 2005",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-24T14:45:58Z",
-              "wikidata": "Q337535"
-            },
-            "id": "5bec7b767053",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "After Show HN: Targeting the Bot Storm",
-            "url": "https://news.ycombinator.com/item?id=49545488",
-            "source": "hackernews",
-            "snippet": "After posting a Show HN on this platform, a veritable bot onslaught occurred within minutes. 175 bots were involved, generating over 1300 hits. Unfortunately, not a single real person was among the \"visitors\"—apparently not even out of pure curiosity. However, here is a list shor",
-            "published": "2026-09-03",
-            "authors": [
-              "UJ-FLD-ScrTr"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=49545488"
-            },
-            "id": "f8ca80ba0ab2",
-            "domain": "news.ycombinator.com",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
-        "timings": {
-          "plan": 0.6496115579999469,
-          "search": 12.014168426999959,
-          "rank": 0.0064409360001036475,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 12.670277247000058,
-          "total": 16.99723583399998
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 7,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-      "upvotes": 230,
-      "context": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken f",
-      "link": "https://huggingface.co/papers/2612.41291",
-      "question": "What does the new AI research paper \"3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "keywords",
-      "signal": "▲ 230 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "3DGameAgentBench evaluating coding agents changing game requirements",
-          "3DGameAgentBench AI research paper proposal significance"
-        ],
-        "answer": "The paper introduces **3DGameAgentBench**, a benchmark that evaluates coding agents on browser-based 3D games across 529 evolving user requests [1]. It matters because it reveals that agents can pass final-turn tests while breaking earlier requirements, with 25 of 53 fully-passing builds failing at least one earlier test [1]. This exposes a critical gap in how AI-assisted game development handles iterative changes, ensuring that new rules do not silently break existing features.",
-        "followups": [
-          "How do the benchmarks handle changing game requirements across multiple turns?",
-          "What specific metrics are used to evaluate agent performance on iterative tasks?",
-          "Can you provide examples of failed builds that broke earlier requirements?"
-        ],
-        "sources": [
-          {
-            "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-            "url": "https://doi.org/10.48550/arxiv.2612.41291",
+            "title": "Implantación de una Plataforma GNU/Linux en la gestión del hogar digital focalizada a la domótica,multimedia-ocio y las TICs.",
+            "url": "http://hdl.handle.net/10609/8134",
             "source": "openalex",
-            "snippet": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the",
-            "published": "2026",
+            "snippet": "In the near future, access to data and home automation systems in the home supported by the implementation of GNU-Linux operating systems in our homes, a reality of the first order for the implementation of real homes and automated digital awarding a cost reduction by the intensi",
+            "published": "2011",
             "authors": [
-              "YuanHang Xiao",
-              "Weijia Zhang",
-              "Qiyi Wang",
-              "Dongming Zhang",
-              "Zetao Lian",
-              "Ruiqi Chen"
+              "Juan Pedro Zálvez Rico"
             ],
             "extra": {
               "authors_full": [
-                "YuanHang Xiao",
-                "Weijia Zhang",
-                "Qiyi Wang",
-                "Dongming Zhang",
-                "Zetao Lian",
-                "Ruiqi Chen",
-                "Yuhang Tian",
-                "Haozhe Wang",
-                "Haotian Ren",
-                "Honglin Lin",
-                "Huanxuan Liao",
-                "Zichen Xu",
-                "Xiatao Sun",
-                "Shuo Lu",
-                "Yunyi Yang",
-                "Juanxi Tian",
-                "Runkun Chen",
-                "Liyang Li",
-                "Jianyong Xia",
-                "Guangyue Peng"
+                "Juan Pedro Zálvez Rico"
               ],
-              "author_count": 93,
+              "author_count": 1,
               "cited_by": 0,
-              "venue": "arXiv",
+              "venue": "O2 - Repositori Institucional (Universitat Oberta de Catalunya)",
               "license": "CC0 metadata"
             },
-            "id": "764a3ca4de41",
-            "domain": "doi.org",
-            "n": 1
+            "id": "5919e6409ec9",
+            "domain": "hdl.handle.net",
+            "n": 7
+          },
+          {
+            "title": "HLSFactory-Agent: Large-Scale Agentic HLS Dataset Construction from Academic and Open-Source Projects",
+            "url": "https://arxiv.org/abs/2609.09519v1",
+            "source": "arxiv",
+            "snippet": "Building large, diverse datasets of high-level synthesis (HLS) designs beyond common community benchmarks remains an open challenge. This challenge is made urgent by the rise of deep learning and LLMs for hardware design, which demand such datasets to train QoR models and benchma",
+            "published": "2026-09-08",
+            "authors": [
+              "Kaushik Chandana",
+              "Jay Imperatori",
+              "Tanmay Shukla",
+              "Justin Zhou",
+              "Stefan Abi-Karam",
+              "Callie Hao"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "8569f72e5899",
+            "domain": "arxiv.org",
+            "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.4696415650000745,
-          "search": 12.01414213499993,
-          "rank": 0.0005845389999876716,
+          "plan": 0.44938191700003927,
+          "search": 0.5932354979999559,
+          "rank": 0.0026602620000062416,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 12.484382761000006,
-          "total": 37.861555769999995
+          "retrieve": 1.0453230989999724,
+          "total": 4.380413561000012
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.6666666666666666,
+        "sentences": 5,
+        "citation_coverage": 0.8,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.0
       }
     },
     {
       "kind": "paper",
       "topic": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-      "upvotes": 186,
+      "upvotes": 192,
       "context": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedb",
       "link": "https://huggingface.co/papers/2612.41450",
       "question": "What does the new AI research paper \"RSIBench: Can AI Agents Improve Their Own Harnesses?\" propose, and why does it matter?",
       "focus": "academic",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "▲ 186 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 192 upvotes on Hugging Face Daily Papers",
       "result": {
         "question": "What does the new AI research paper \"RSIBench: Can AI Agents Improve Their Own Harnesses?\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "RSIBench AI agents self-improvement",
-          "AI agent harness improvement research paper",
-          "RSIBench benchmark autonomous AI agents"
+          "RSIBench AI agents self-improvement harness",
+          "RSIBench benchmark AI agent capabilities"
         ],
-        "answer": "RSIBench proposes a benchmark to test whether AI agents can improve their own \"harnesses\"—the open-source software scaffolding that controls how models use context, tools, and feedback—under a recursive self-improvement loop where model weights stay fixed [1]. It matters because it provides the first empirical testbed for a concrete step toward recursive self-improvement: determining if agents can generalize harness improvements to unseen tasks [1][2].\n\nThe benchmark works by having agents revise their open-source Pi harness using task trajectories; if a revision improves performance on training tasks, it replaces the current harness, and the agent then uses the revised harness to solve new tasks and propose the next revision [1]. The key innovation is evaluating the final harness on held-out tasks to test generalization [1][2].\n\nResults show significant variation across models [3]. Claude Opus 5 achieves an RSI lift of +8.33 percentage points across all held-out tasks, while GPT-5.5 shows small overall gain (+0.55 pp) with uneven performance—improving on Science training tasks but losing 8.33 pp on held-out tasks, highlighting the importance of held-out evaluation [1][2].\n\nThe paper concludes that RSIBench provides an empirical testbed for whether models can revise their own harness under an inherited loop and generalize those gains to unseen tasks, with code and data available at rsigym.org [1][2].",
+        "answer": "RSIBench proposes a benchmark to test whether AI agents can improve their own \"harnesses\"—the open-source software that controls how language models use context, tools, and feedback—under a recursive self-improvement loop where model weights stay fixed [1]. It evaluates seven models across 100 tasks in four domains, measuring \"RSI lift\" as the final harness's held-out performance minus the initial harness's [1]. Claude Opus 5 achieves a +8.33 percentage point lift, while GPT-5.5 shows small, uneven gains that fail to generalize across domains, highlighting the importance of held-out evaluation [1]. The benchmark provides an empirical testbed for a concrete step toward recursive self-improvement: whether models can revise their own harnesses and generalize those gains to unseen tasks [1].",
         "followups": [
-          "Can AI agents improve their own harnesses on unseen tasks?",
-          "What metrics determine successful harness revisions?",
-          "How does RSIBench compare to existing self-improvement benchmarks?"
+          "What specific metrics define a successful harness improvement in RSIBench?",
+          "How does the benchmark ensure that improvements generalize to truly unseen tasks?",
+          "What are the key limitations preventing broader AI self-improvement from these results?"
         ],
         "sources": [
           {
@@ -416,99 +718,37 @@
             "n": 1
           },
           {
-            "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-            "url": "https://arxiv.org/abs/2612.41450v1",
-            "source": "arxiv",
-            "snippet": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term w",
-            "published": "2026-12-24",
-            "authors": [
-              "Yuxuan Zhang",
-              "Haoxiang Cao",
-              "Weicheng Gu",
-              "Weichu Xie",
-              "Hao Zhang",
-              "Yiwen Xie"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "a766aacbb748",
-            "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "Recursive self-improvement of AI research agents",
-            "url": "https://doi.org/10.48550/arxiv.2609.26457",
+            "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2607.25886",
             "source": "openalex",
-            "snippet": "AI agents are beginning to automate research and development across the AI stack, from improving training efficiency to optimizing inference. A natural next step is to improve the research efficiency of the agents themselves. When an AI research agent's own code is the object of ",
+            "snippet": "Recursive self-improvement requires turning evidence of model failures into better models. Data-centric post-training research entails diagnosing capability gaps, designing and validating training-data strategies, and learning from checkpoint feedback. Can LLM agents automate thi",
             "published": "2026",
             "authors": [
-              "Dhruv Srikanth",
-              "Bingchen Zhao",
-              "Dixing Xu",
-              "Yuxiang Wu",
-              "Zheng‐Yao Jiang"
+              "Fanqing Meng",
+              "Lingxiao Du",
+              "Qiguang Chen",
+              "Ziqi Zhao",
+              "Haocheng Lu",
+              "Mengkang Hu"
             ],
             "extra": {
               "authors_full": [
-                "Dhruv Srikanth",
-                "Bingchen Zhao",
-                "Dixing Xu",
-                "Yuxiang Wu",
-                "Zheng‐Yao Jiang"
+                "Fanqing Meng",
+                "Lingxiao Du",
+                "Qiguang Chen",
+                "Ziqi Zhao",
+                "Haocheng Lu",
+                "Mengkang Hu",
+                "Michael Qizhe Shieh"
               ],
-              "author_count": 5,
-              "cited_by": 107,
+              "author_count": 7,
+              "cited_by": 61,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "469fda3f3e44",
+            "id": "47ead893749f",
             "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "No-Code Intelligence: Building AI Agents with N8N",
-            "url": "https://doi.org/10.36948/ijfmr.2025.v07i06.61680",
-            "source": "openalex",
-            "snippet": "This paper provides an in-depth examination of the emerging domain of no-code artificial intelligence (AI) agent development, with a specific emphasis on N8N, a robust open-source workflow automation platform. N8N allows users with little to no programming expertise to design and",
-            "published": "2025",
-            "authors": [
-              "Urmila R. Pol"
-            ],
-            "extra": {
-              "authors_full": [
-                "Urmila R. Pol"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "International Journal For Multidisciplinary Research",
-              "license": "CC0 metadata"
-            },
-            "id": "c1c1c4f6bb33",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "The Harness Is the Lab: Measured Self-Improvement for Ontology-Grounded AI Scientists",
-            "url": "https://doi.org/10.5281/zenodo.24144799",
-            "source": "openalex",
-            "snippet": "Every serious AI-scientist system released in 2026 has converged on the same lesson: generating hypotheses, code and papers is no longer the hard part; deciding which results deserve to be believed is. Karpathy's autoresearch showed that a sealed evaluator, a fixed budget and a g",
-            "published": "2026",
-            "authors": [
-              "Sayan Chowdhury"
-            ],
-            "extra": {
-              "authors_full": [
-                "Sayan Chowdhury"
-              ],
-              "author_count": 1,
-              "cited_by": 2,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "df6c9708fd4a",
-            "domain": "doi.org",
-            "n": 5
+            "n": 2
           },
           {
             "title": "EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?",
@@ -540,87 +780,507 @@
             },
             "id": "597bb5ba41ab",
             "domain": "doi.org",
-            "n": 6
+            "n": 3
           },
           {
-            "title": "SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?",
-            "url": "https://doi.org/10.48550/arxiv.2609.09113",
+            "title": "Gödel Forest: Balancing Search Depth and Breadth for Data-Centric Recursive Self-Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2609.36675",
             "source": "openalex",
-            "snippet": "While research on recursive self-improvement (RSI) has predominantly automated model training pipelines, reliable autonomous development demands a missing pillar: post-hoc monitoring and auditing to understand what models learn and ensure safe alignment. Mechanistic interpretabil",
+            "snippet": "Recursive self-improvement (RSI) aims to achieve compounding gains by having models improve themselves. While most existing RSI systems optimize external agent harnesses or prompts around a frozen base model, data-centric RSI directly updates the model's own parameters by trainin",
             "published": "2026",
             "authors": [
-              "Yuqiao Tan",
-              "Shizhu He",
-              "Jun Feng Zhao",
-              "Kang Liu"
+              "Ziqi Zhao",
+              "Fanqing Meng",
+              "Haocheng Lu",
+              "Lingxiao Du",
+              "Qiguang Chen",
+              "Mengkang Hu"
             ],
             "extra": {
               "authors_full": [
-                "Yuqiao Tan",
-                "Shizhu He",
-                "Jun Feng Zhao",
-                "Kang Liu"
+                "Ziqi Zhao",
+                "Fanqing Meng",
+                "Haocheng Lu",
+                "Lingxiao Du",
+                "Qiguang Chen",
+                "Mengkang Hu",
+                "Xiao-Ming Wu"
+              ],
+              "author_count": 7,
+              "cited_by": 4,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "1fdfeb060534",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?",
+            "url": "https://doi.org/10.48550/arxiv.2612.33171",
+            "source": "openalex",
+            "snippet": "AI agents are increasingly used to post-train models, yet existing benchmarks optimize one benchmark per run, measure compute in wall-clock time, and detect contamination only after training. We introduce PostTrainBench-Pro, which evaluates whether agents can improve a model's ca",
+            "published": "2026",
+            "authors": [
+              "Zhengxiang Cheng",
+              "Ruixuan Jia",
+              "Yuanning Feng",
+              "Yongchao Chen"
+            ],
+            "extra": {
+              "authors_full": [
+                "Zhengxiang Cheng",
+                "Ruixuan Jia",
+                "Yuanning Feng",
+                "Yongchao Chen"
               ],
               "author_count": 4,
               "cited_by": 0,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "46589b499594",
+            "id": "9aace9c64ee2",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?",
+            "url": "https://doi.org/10.48550/arxiv.2611.24395",
+            "source": "openalex",
+            "snippet": "Improving the efficiency of training and inference infrastructure is a practical component of recursive self-improvement. Existing benchmarks for agent-driven optimization largely focus on individual software layers such as kernel, leaving unclear whether agents can deliver end-t",
+            "published": "2026",
+            "authors": [
+              "Hanlin Wu",
+              "Yifei Wang",
+              "Zhicheng Cai",
+              "Wenxuan Tan",
+              "Jiahao Li",
+              "Huan-ang Gao"
+            ],
+            "extra": {
+              "authors_full": [
+                "Hanlin Wu",
+                "Yifei Wang",
+                "Zhicheng Cai",
+                "Wenxuan Tan",
+                "Jiahao Li",
+                "Huan-ang Gao",
+                "Wei-Ying Ma",
+                "Ya-Qin Zhang",
+                "Jingjing Liu",
+                "Hao Zhou"
+              ],
+              "author_count": 10,
+              "cited_by": 6,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "8050fa0d5c43",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "AI4AI-Bench: Benchmarking LLM Agents in Algorithmic Design for Recursive Self-Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2608.20318",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement (RSI) asks whether an AI system can improve the process that produces AI systems, so that the next system inherits the improvement. That process is the training algorithm: a better objective or update rule improves the compute\\mbox{-}capability exchange",
+            "published": "2026",
+            "authors": [
+              "Yizhe Chi",
+              "Wenyi Li",
+              "Deyao Hong",
+              "Xiaoqiu Wang",
+              "Mingju Gao",
+              "Kaisen Yang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Yizhe Chi",
+                "Wenyi Li",
+                "Deyao Hong",
+                "Xiaoqiu Wang",
+                "Mingju Gao",
+                "Kaisen Yang",
+                "Bingxiang He",
+                "Youjie Zheng",
+                "Calvin Xiao",
+                "Qinhuai Na"
+              ],
+              "author_count": 10,
+              "cited_by": 47,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "c28d30f80aa6",
             "domain": "doi.org",
             "n": 7
           },
           {
-            "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
-            "url": "https://doi.org/10.48550/arxiv.2607.25886",
+            "title": "Toward Recursive Self-Improvement in Physical AI",
+            "url": "https://doi.org/10.48550/arxiv.2610.29677",
             "source": "openalex",
-            "snippet": "Recursive self-improvement requires turning evidence of model failures into better models. Data-centric post-training research entails diagnosing capability gaps, designing and validating training-data strategies, and learning from checkpoint feedback. Can LLM agents automate thi",
+            "snippet": "Recursive self-improvement (RSI) describes a system that improves not only its behavior but also the process by which it improves. Recent digital agents test this idea by rewriting their own code and checking each version with executable tests. Bringing these mechanisms into the ",
             "published": "2026",
             "authors": [
-              "Fanqing Meng",
-              "Lingxiao Du",
-              "Qiguang Chen",
-              "Ziqi Zhao",
-              "Haocheng Lu",
-              "Mengkang Hu"
+              "Meng Luo",
+              "Zechen Bai",
+              "Shanqing Xu",
+              "Yanlin Li",
+              "Kaixin Li",
+              "Mengchen Qian"
             ],
             "extra": {
               "authors_full": [
-                "Fanqing Meng",
-                "Lingxiao Du",
-                "Qiguang Chen",
-                "Ziqi Zhao",
-                "Haocheng Lu",
-                "Mengkang Hu",
-                "Michael Qizhe Shieh"
+                "Meng Luo",
+                "Zechen Bai",
+                "Shanqing Xu",
+                "Yanlin Li",
+                "Kaixin Li",
+                "Mengchen Qian",
+                "Weifeng Lu",
+                "Ran Zhang",
+                "Yingtian Zou",
+                "Ziyang Luo",
+                "Wei Chen",
+                "Hongzhan Lin"
               ],
-              "author_count": 7,
-              "cited_by": 61,
+              "author_count": 12,
+              "cited_by": 18,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "47ead893749f",
+            "id": "65e89b114d00",
             "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [
-          "arxiv: timeout"
+          "arxiv: HTTP 429"
         ],
         "timings": {
-          "plan": 2.2697242510000706,
-          "search": 12.005199250000032,
-          "rank": 0.004462620999902356,
+          "plan": 0.35007252799999833,
+          "search": 1.088385279000022,
+          "rank": 0.0019361939999953393,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 14.27943918099993,
-          "total": 22.45565990299997
+          "retrieve": 1.4404158940000116,
+          "total": 6.104164311000034
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "upvotes": 83,
+      "context": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without rea",
+      "link": "https://huggingface.co/papers/2612.41456",
+      "question": "What does the new AI research paper \"One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "gadgets",
+      "category_by": "keywords",
+      "signal": "▲ 83 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction paper",
+          "streaming spatial reasoning MLLM reconstruction",
+          "multimodal large language model streaming reconstruction"
+        ],
+        "answer": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction proposes Uspace, a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction in a single causal pass over incoming video [1]. It matters because it eliminates the need for external geometry modules, as the MLLM itself serves as the online 3D reconstructor, enabling per-frame dense depth and camera pose prediction directly from hidden states while simultaneously answering spatial questions [1].",
+        "followups": [
+          "Can it handle dynamic object interactions in real-time?",
+          "How does its reconstruction accuracy compare to specialized SLAM systems?",
+          "What are the computational requirements for deployment?"
+        ],
+        "sources": [
+          {
+            "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+            "url": "https://doi.org/10.48550/arxiv.2612.41456",
+            "source": "openalex",
+            "snippet": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) out",
+            "published": "2026",
+            "authors": [
+              "Yiran Guan",
+              "Cheng Wang",
+              "Yuhan Liu",
+              "Pei Fu",
+              "Zhenbo Luo",
+              "Jian Luan"
+            ],
+            "extra": {
+              "authors_full": [
+                "Yiran Guan",
+                "Cheng Wang",
+                "Yuhan Liu",
+                "Pei Fu",
+                "Zhenbo Luo",
+                "Jian Luan",
+                "Dingkang Liang",
+                "Xiang Bai"
+              ],
+              "author_count": 8,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "c2d60610abce",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "SPARGen: Unifying Spatial Perception and Reasoning through Native Multimodal Generation",
+            "url": "https://doi.org/10.48550/arxiv.2608.14138",
+            "source": "openalex",
+            "snippet": "Spatial perception and reasoning from visual observations require recovering geometric structure, establishing correspondences, and understanding spatial relations. Existing approaches typically address these capabilities separately using task-specific architectures or external g",
+            "published": "2026",
+            "authors": [
+              "Jinsheng Quan",
+              "Jianhua Li",
+              "Siyi Xie",
+              "Xuanke Shi",
+              "Kewang Deng",
+              "Zukai Chen"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jinsheng Quan",
+                "Jianhua Li",
+                "Siyi Xie",
+                "Xuanke Shi",
+                "Kewang Deng",
+                "Zukai Chen",
+                "Feifei Shao",
+                "Lei Yang",
+                "Quan Wang",
+                "Yawei Luo"
+              ],
+              "author_count": 10,
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "dda2adfb905e",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "G 2 VLM: Geometry Grounded Vision Language Model with Unified 3D Reconstruction and Spatial Reasoning",
+            "url": "https://doi.org/10.1109/cvpr54509.2026.00893",
+            "source": "openalex",
+            "snippet": "Vision-Language Models (VLMs) still lack robustness in spatial intelligence, demonstrating poor performance on spatial understanding and reasoning tasks. We attribute this gap to the absence of a visual geometry learning process capable of reconstructing 3D space from 2D images. ",
+            "published": "2026",
+            "authors": [
+              "Wenbo Hu",
+              "Jingli Lin",
+              "Yilin Long",
+              "Yunlong Ran",
+              "Lihan Jiang",
+              "Yifan Wang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Wenbo Hu",
+                "Jingli Lin",
+                "Yilin Long",
+                "Yunlong Ran",
+                "Lihan Jiang",
+                "Yifan Wang",
+                "Chenming Zhu",
+                "Runsen Xu",
+                "Tai Wang",
+                "Jiangmiao Pang"
+              ],
+              "author_count": 10,
+              "cited_by": 69,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "8e654c1c529a",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Spatial-MLLM: Boosting MLLM Capabilities in Visual-based Spatial Intelligence",
+            "url": "https://doi.org/10.52202/085713-0457",
+            "source": "openalex",
+            "snippet": "Recent advancements in Multimodal Large Language Models (MLLMs) have significantly enhanced performance on 2D visual tasks. However, improving their spatial intelligence remains a challenge. Existing 3D MLLMs always rely on additional 3D or 2.5D data to incorporate spatial awaren",
+            "published": "2025",
+            "authors": [
+              "Diankun Wu",
+              "Fangfu Liu",
+              "Yi‐Hsin Hung",
+              "Yueqi Duan"
+            ],
+            "extra": {
+              "authors_full": [
+                "Diankun Wu",
+                "Fangfu Liu",
+                "Yi‐Hsin Hung",
+                "Yueqi Duan"
+              ],
+              "author_count": 4,
+              "cited_by": 343,
+              "venue": "neural information processing systems",
+              "license": "CC0 metadata"
+            },
+            "id": "e253522f4267",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Improving Visual Reasoning in Multimodal Large Language Models Through Structured Feature Disentanglement",
+            "url": "https://www.jaair.org/index.php/home/article/view/371",
+            "source": "openalex",
+            "snippet": "Multimodal large language models (MLLMs) have advanced rapidly in image captioning and visual question answering, yet they remain fragile on compositional visual reasoning tasks that require separating object identity, attribute, spatial relation, and numerosity. A central cause ",
+            "published": "2026",
+            "authors": [
+              "Justus Wolfgang Jiang",
+              "Violeta Resendez",
+              "Ken Lazo"
+            ],
+            "extra": {
+              "authors_full": [
+                "Justus Wolfgang Jiang",
+                "Violeta Resendez",
+                "Ken Lazo"
+              ],
+              "author_count": 3,
+              "cited_by": 0,
+              "venue": "Journal of Advanced Artificial Intelligence Research",
+              "license": "CC0 metadata"
+            },
+            "id": "06b9a9f7aea9",
+            "domain": "jaair.org",
+            "n": 5
+          },
+          {
+            "title": "DiFuse: Fusing Native Diffusion Representations for Spatial Reasoning in Unified Multimodal Models",
+            "url": "https://doi.org/10.48550/arxiv.2610.39609",
+            "source": "openalex",
+            "snippet": "Unified multimodal models (UMMs) jointly support visual understanding and image generation, yet information flow between these two capabilities remains largely asymmetric: understanding representations routinely condition generation, whereas generative representations are rarely ",
+            "published": "2026",
+            "authors": [
+              "Ruixin Fan",
+              "Weining Wang",
+              "Jiahui Sun",
+              "Tailai Chen",
+              "Jing Liu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ruixin Fan",
+                "Weining Wang",
+                "Jiahui Sun",
+                "Tailai Chen",
+                "Jing Liu"
+              ],
+              "author_count": 5,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "f4c9b0e91722",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Multimodal Large Language Models in Health Care: Applications, Challenges, and Future Outlook",
+            "url": "https://doi.org/10.2196/59505",
+            "source": "openalex",
+            "snippet": "In the complex and multidimensional field of medicine, multimodal data are prevalent and crucial for informed clinical decisions. Multimodal data span a broad spectrum of data types, including medical images (eg, MRI and CT scans), time-series data (eg, sensor data from wearable ",
+            "published": "2024",
+            "authors": [
+              "Rawan AlSaad",
+              "Alaa Ali Abd-Alrazaq",
+              "Sabri Boughorbel",
+              "Arfan Ahmed",
+              "Max-Antoine Renault",
+              "Rafat Damseh"
+            ],
+            "extra": {
+              "authors_full": [
+                "Rawan AlSaad",
+                "Alaa Ali Abd-Alrazaq",
+                "Sabri Boughorbel",
+                "Arfan Ahmed",
+                "Max-Antoine Renault",
+                "Rafat Damseh",
+                "Javaid I. Sheikh"
+              ],
+              "author_count": 7,
+              "cited_by": 577,
+              "venue": "Journal of Medical Internet Research",
+              "license": "CC0 metadata"
+            },
+            "id": "967d80298310",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "COOPER: A Unified Model for Cooperative Perception and Reasoning in Spatial Intelligence",
+            "url": "https://doi.org/10.48550/arxiv.2512.04563",
+            "source": "openalex",
+            "snippet": "Visual Spatial Reasoning is crucial for enabling Multimodal Large Language Models (MLLMs) to understand object properties and spatial relationships, yet current models still struggle with 3D-aware reasoning. Existing approaches typically enhance either perception, by augmenting R",
+            "published": "2025",
+            "authors": [
+              "Zefeng Zhang",
+              "Xiangzhao Hao",
+              "Hengzhu Tang",
+              "Zhenyu Zhang",
+              "Jiawei Sheng",
+              "Xiaodong Li"
+            ],
+            "extra": {
+              "authors_full": [
+                "Zefeng Zhang",
+                "Xiangzhao Hao",
+                "Hengzhu Tang",
+                "Zhenyu Zhang",
+                "Jiawei Sheng",
+                "Xiaodong Li",
+                "Zhenyang Li",
+                "Li Gao",
+                "Daiting Shi",
+                "Dawei Yin",
+                "Tingwen Liu"
+              ],
+              "author_count": 11,
+              "cited_by": 13,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "20a14f168565",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429"
+        ],
+        "timings": {
+          "plan": 1.8834073460000127,
+          "search": 1.1299517730000161,
+          "rank": 0.002844449999997778,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 3.016232269999989,
+          "total": 5.576492723999991
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -628,695 +1288,213 @@
     },
     {
       "kind": "hackernews",
-      "topic": "Pulling Up the Ladder, Locking Down the Future",
-      "points": 979,
-      "comments": 454,
-      "link": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
-      "discussion": "https://news.ycombinator.com/item?id=51074546",
-      "question": "Pulling Up the Ladder, Locking Down the Future — what is this about and why does it matter?",
+      "topic": "US launches airstrikes on Cuba",
+      "points": 704,
+      "comments": 1726,
+      "link": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1",
+      "discussion": "https://news.ycombinator.com/item?id=51083354",
+      "question": "US launches airstrikes on Cuba — what is this about and why does it matter?",
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "▲ 979 points on Hacker News · 454 comments",
+      "signal": "▲ 704 points on Hacker News · 1,726 comments",
       "result": {
-        "question": "Pulling Up the Ladder, Locking Down the Future — what is this about and why does it matter?",
+        "question": "US launches airstrikes on Cuba — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Pulling Up the Ladder Locking Down the Future meaning",
-          "Pulling Up the Ladder Locking Down the Future significance"
+          "US airstrikes Cuba 2024",
+          "US Cuba relations tension",
+          "military action Cuba implications"
         ],
-        "answer": "\"Pulling Up the Ladder, Locking Down the Future\" is a Hacker News story posted on 2026-12-27 by joshstrange that examines how established AI labs may restrict access to advanced models to maintain competitive advantage, effectively \"pulling up the ladder\" after themselves. The article argues that major labs justify limiting model capabilities under the guise of security, but this creates anti-competitive barriers that prevent other researchers from building on or near the AI frontier. It matters because it highlights a growing tension in AI development between open progress and centralized control, suggesting that a few labs holding proprietary models while kneecapping others trying to compete threatens broader innovation and raises concerns about who controls the future of AI technology.",
+        "answer": "US launches airstrikes on Cuba — this refers to a military operation on December 28, 2026, where US forces conducted airstrikes on warehouses in Cuba housing military drones, following months of threats and a buildup of US military assets near the island [1][3]. The strikes culminated a period of heightened tension that began in late December 2026, when the United States increased its military presence near Cuba, deploying warships and tanker aircraft, conducting reconnaissance flights, and holding exercises at Guantanamo Bay [3]. President Donald Trump had hinted on December 24, 2026, that military action may be conducted, accusing Cuba of being a threat to national security [3]. The airstrikes occurred against the backdrop of rumors rattling Cuba and a US warship being spotted near the island as Trump weighed military action [6][7]. The operation matters as it represents a significant escalation in US-Cuba relations, potentially aiming to degrade Cuban military capabilities and signaling a shift toward more assertive US military action in the Western Hemisphere [5]. The move also fits a pattern of the Trump administration pursuing regime-change-style operations, having previously deployed strikes in Venezuela and kidnapped President Nicolás Maduro Moros to sit trial in New York [4]. analysts suggest the strikes may aim to disrupt Chinese and Russian military and intelligence facilities in Cuba, preparing for post-communist Cuba's transformation into a hub for economic and political activity [5].\n\n**Key points:**\n- **Timeline:** Late December 2026 buildup → December 24 threats → December 28 airstrikes [3]\n- **Assets involved:** Warships, tanker aircraft, reconnaissance flights, Guantanamo Bay exercises, U.S [3]. warship near Cuba\n- **Justification:** Cuba deemed a threat to national security; warehouses housing military drones targeted [3]\n- **Broader context:** Part of a realist international order where powerful states replace international law; regime change operations in Venezuela and Iran context; preparation for post-communist Cuba's political transformation [4]\n- **Regional implications:** Implications for Chinese and Russian operatives in Cuba; stabilization and transition plans needed for post-Cuba scenario [5]",
         "followups": [
-          "How do labs justify restricting model access?",
-          "What are the risks of centralized AI control?",
-          "Can open source compete with proprietary models?"
+          "What triggered the US military buildup near Cuba?",
+          "How did Cuba respond to the airstrikes?",
+          "What is the current status of US-Cuba relations?"
         ],
         "sources": [
           {
-            "title": "Pulling Up the Ladder, Locking Down the Future",
-            "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+            "title": "US launches airstrikes on Cuba after threatening the island for months",
+            "url": "https://apnews.com/live/trump-says-us-has-launched-strikes-on-cuba-12-28-2026",
             "source": "hackernews",
-            "snippet": "Pulling Up the Ladder, Locking Down the Future",
-            "published": "2026-12-27",
+            "snippet": "US launches airstrikes on Cuba after threatening the island for months",
+            "published": "2026-12-28",
             "authors": [
-              "joshstrange"
+              "SirLJ"
             ],
             "extra": {
-              "points": 989,
-              "comments": 459,
-              "discussion": "https://news.ycombinator.com/item?id=51074546"
+              "points": 31,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=51087862"
             },
-            "id": "df8609354b33",
-            "domain": "joshstrange.com",
+            "id": "92cf8bc4909d",
+            "domain": "apnews.com",
             "n": 1
           },
           {
-            "title": "Not pulling up the ladder behind you",
-            "url": "https://www.lesswrong.com/posts/k2kzawX5L3Z7aGbov/on-not-pulling-the-ladder-up-behind-you",
+            "title": "US launches airstrikes on Cuba",
+            "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1",
             "source": "hackernews",
-            "snippet": "Not pulling up the ladder behind you",
-            "published": "2024-05-06",
+            "snippet": "https://www.reuters.com/live/live-trump-says-us-has-launched... https://www.nytimes.com/live/2026/12/28/world/cuba-us-strike... https://www.cnn.com/2026/12/28/politics/live-news/us-cuba-tr...",
+            "published": "2026-12-28",
             "authors": [
-              "sieste"
+              "flexie"
             ],
             "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=40278425"
+              "points": 705,
+              "comments": 1730,
+              "discussion": "https://news.ycombinator.com/item?id=51083354"
             },
-            "id": "20b463eea686",
-            "domain": "lesswrong.com",
+            "id": "174b930821be",
+            "domain": "apnews.com",
             "n": 2
           },
           {
-            "title": "Ask HN: Is Claude Code nerfing AI and agent-harness projects?",
-            "url": "https://news.ycombinator.com/item?id=50665232",
-            "source": "hackernews",
-            "snippet": "Over the last 5-6 months, I've been researching a lot about AI/ML and harnesses from novel research papers, experimenting with transformer architectures, experimental harnesses, post-training reward weights, and stuff like that. I've used Claude Code for almost two years to ship ",
-            "published": "2026-11-27",
-            "authors": [
-              "martibravo"
-            ],
+            "title": "2026 United States military buildup near Cuba",
+            "url": "https://en.wikipedia.org/wiki/2026_United_States_military_buildup_near_Cuba",
+            "source": "wikipedia",
+            "snippet": "Beginning in late December 2026, the United States started to increase its military presence near Cuba, deploying warships and tanker aircraft, conducting reconnaissance flights around the island, and holding military exercises at the Guantanamo Bay naval base. The activity gave ",
+            "published": null,
+            "authors": [],
             "extra": {
-              "points": 8,
-              "comments": 5,
-              "discussion": "https://news.ycombinator.com/item?id=50665232"
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-28T21:01:46Z",
+              "wikidata": "Q143234560"
             },
-            "id": "81feaa01abed",
-            "domain": "news.ycombinator.com",
+            "id": "bd924b4789de",
+            "domain": "en.wikipedia.org",
             "n": 3
           },
           {
-            "title": "Ask HN: Would you be interested in a tool to manage your local dev dir?",
-            "url": "https://news.ycombinator.com/item?id=35650253",
-            "source": "hackernews",
-            "snippet": "My ~/dev dir is a mess. Hundreds of cloned open-source projects. Work projects. Side-projects. And multiple worktrees for each repo. I'm thinking of building a cli + gui tool to manage all the code on my computer. I also think that debugging project dependencies is too difficult.",
-            "published": "2023-04-21",
+            "title": "The Capture of Venezuela’s President, Greenland Security and Airstrikes against Iran: A New World Order?",
+            "url": "https://doi.org/10.17265/2328-2134/2026.01.001",
+            "source": "openalex",
+            "snippet": "On 3 January 2026, the United States deployed military strikes in Venezuela and kidnapped President Nicolás Maduro Moros and his wife to sit trial in New York for drugs charges constituting a threat to American national security. If the socialist government is replaced, there is ",
+            "published": "2026",
             "authors": [
-              "vaughan"
+              "Danny Singh"
             ],
             "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=35650253"
+              "authors_full": [
+                "Danny Singh"
+              ],
+              "author_count": 1,
+              "cited_by": 2,
+              "venue": "International Relations and Diplomacy",
+              "license": "CC0 metadata"
             },
-            "id": "879bf5a1089b",
-            "domain": "news.ycombinator.com",
+            "id": "c3b46a465078",
+            "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "Ask HN: Radio journalist/presenter looking to the future - need advice",
-            "url": "https://news.ycombinator.com/item?id=2863580",
-            "source": "hackernews",
-            "snippet": "(This is a throwaway account - not because I especially want to be anonymous to HN, I'm sure some of you will guess who I am anyway, but because my regular account is in my real name and I don't want the post to be Googleable to the wider world, including my current employer.) I'",
-            "published": "2011-08-09",
+            "title": "Thinking About the Western Hemisphere After Communist Cuba",
+            "url": "https://doi.org/10.55540/0031-1723.3416",
+            "source": "openalex",
+            "snippet": "This special commentary argues political change in communist Cuba—accelerated by some combination of US pressure and military action—will likely occur in the near-term to midterm future and examines the implications for the region. This political change will necessitate a stabili",
+            "published": "2026",
             "authors": [
-              "st_elmos_fired"
+              "Robert Evan ELLIS"
             ],
             "extra": {
-              "points": 1,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=2863580"
+              "authors_full": [
+                "Robert Evan ELLIS"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "The US Army War College Quarterly: Parameters",
+              "license": "CC0 metadata"
             },
-            "id": "51b2cccc3ed9",
-            "domain": "news.ycombinator.com",
+            "id": "07cbef40249c",
+            "domain": "doi.org",
             "n": 5
           },
           {
-            "title": "DEVELOPING A TAXONOMY OF LADDER CLIMBING TECHNIQUES",
-            "url": "https://digitalcommons.mtech.edu/grad_rsch/233",
-            "source": "openalex",
-            "snippet": "The research found on ladder safety indicated broad recognition of the hazards of using ladders, especially in the construction industries. OSHA regulations, as well as general guidance on ladder safety point to training workers on ladder usage techniques as being one of the most",
-            "published": "2019",
-            "authors": [
-              "Charles J. Holland"
-            ],
-            "extra": {
-              "authors_full": [
-                "Charles J. Holland"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "Digital Commons - Montana Tech (Montana Tech of the University of Montana)",
-              "license": "CC0 metadata"
-            },
-            "id": "54f8f4278ada",
-            "domain": "digitalcommons.mtech.edu",
-            "n": 6
-          },
-          {
-            "title": "The History of Hubble Tension And the explanation of the spacetime ladder theory",
-            "url": "https://doi.org/10.5281/zenodo.21230375",
-            "source": "openalex",
-            "snippet": "The Hubble tension has become one of the most important unresolved problems in modern cosmology. Independent measurements of the present-day Hubble constant obtained from the cosmic microwave background and the local distance ladder consistently yield significantly different valu",
-            "published": "2026",
-            "authors": [
-              "Binggong Chang"
-            ],
-            "extra": {
-              "authors_full": [
-                "Binggong Chang"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "477d674633a0",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "The Limits of Spacetime Ladder Theory: MH370 All Alive",
-            "url": "https://doi.org/10.5281/zenodo.20400775",
-            "source": "openalex",
-            "snippet": "——\"Our task is not to mourn, but to develop the science to bring them home.\" ——\"When the aerodynamics of dark matter becomes clear, MH370 will no longer be a mystery.\" Over ten years ago, Malaysia Airlines Flight MH370 vanished without a trace, leaving the world in permanent grie",
-            "published": "2026",
-            "authors": [
-              "Binggong Chang"
-            ],
-            "extra": {
-              "authors_full": [
-                "Binggong Chang"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "e07a987cdf9a",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
-        "timings": {
-          "plan": 4.120341558000007,
-          "search": 12.003583751999997,
-          "rank": 0.20643237100000533,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 16.33043748099999,
-          "total": 18.87302460699999
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
-      "points": 591,
-      "comments": 46,
-      "link": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
-      "discussion": "https://news.ycombinator.com/item?id=51065904",
-      "question": "Filling arbitrary shapes with non-overlapping procedural floral patterns — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "software",
-      "category_by": "keywords",
-      "signal": "▲ 591 points on Hacker News · 46 comments",
-      "result": {
-        "question": "Filling arbitrary shapes with non-overlapping procedural floral patterns — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "procedural floral pattern generation algorithms",
-          "non-overlapping shape filling techniques",
-          "procedural art applications significance"
-        ],
-        "answer": "Filling arbitrary shapes with non-overlapping procedural floral patterns is a computational geometry problem that places floral motifs inside a target shape without overlap, maximizing coverage or aesthetic density. It matters because it enables automated decoration of complex surfaces—from architectural ornaments to digital art—while preserving the organic feel of hand-crafted patterns.\n\nKey points from the search results: [4]\n\n- **Non-overlapping placement** is central. Result [1] describes a system that fills arbitrary shapes with procedural floral patterns that do not overlap, ensuring each motif occupies distinct space within the boundary. This is distinct from result [2], which focuses on *overlapping* objects to cover maximal interior volume (packing/covering problem).\n\n- **Procedural generation** uses algorithmic rules rather than pre-drawn assets. Result [3] explains that metaballs (density-distribution-based primitives) can generate smooth, curved floral-like shapes governed by rotational symmetry and repetition, allowing efficient creation of ornate patterns without manual design.\n\n- **Shape adaptability** is a core challenge. The system in [1] handles \"arbitrary shapes,\" meaning the algorithm must conform floral patterns to non-rectangular boundaries—a useful capability for real-world applications like wallpaper, fabric design, or 3D surface decoration.\n\n- **Artistic control** is a related theme. Result [5] surveys control mechanisms for creative pattern generation, noting that artists need flexible tools to guide repetition, directionality, and placement—suggesting that purely autonomous filling may require artist overrides for optimal results.\n\n- **Comparison to related problems**: Result [2] treats filling as a spatial subdivision problem akin to packing, where overlapping n-balls maximize covered volume. Result [7] addresses line filling in 2D shapes for embroidery, using skeleton-based segmentation to place stitch directions—closely related but focused on linear marks rather than floral motifs.\n\nIn summary, this topic bridges computational geometry, procedural graphics, and artistic design. It enables scalable decoration of complex forms while balancing automation with creative control [5].",
-        "followups": [
-          "How do algorithms handle concave or irregular shape boundaries?",
-          "What metrics determine optimal floral density versus coverage?",
-          "Can these patterns adapt to 3D surfaces like vases or architecture?"
-        ],
-        "sources": [
-          {
-            "title": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
-            "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+            "title": "U.S. warship spotted near Cuba as Trump weighs military action",
+            "url": "https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469",
             "source": "hackernews",
-            "snippet": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
+            "snippet": "U.S. warship spotted near Cuba as Trump weighs military action",
             "published": "2026-12-26",
             "authors": [
-              "ndr"
+              "droidjj"
             ],
             "extra": {
-              "points": 592,
-              "comments": 46,
-              "discussion": "https://news.ycombinator.com/item?id=51065904"
+              "points": 3,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=51065970"
             },
-            "id": "dc29c70000d5",
-            "domain": "media.mit.edu",
-            "n": 1
-          },
-          {
-            "title": "Optimal Filling of Shapes",
-            "url": "https://doi.org/10.1103/physrevlett.108.198304",
-            "source": "openalex",
-            "snippet": "We present filling as a type of spatial subdivision problem similar to covering and packing. Filling addresses the optimal placement of overlapping objects lying entirely inside an arbitrary shape so as to cover the most interior volume. In n-dimensional space, if the objects are",
-            "published": "2012",
-            "authors": [
-              "Carolyn L. Phillips",
-              "Joshua Allen Anderson",
-              "Greg Huber",
-              "Sharon C. Glotzer"
-            ],
-            "extra": {
-              "authors_full": [
-                "Carolyn L. Phillips",
-                "Joshua Allen Anderson",
-                "Greg Huber",
-                "Sharon C. Glotzer"
-              ],
-              "author_count": 4,
-              "cited_by": 24,
-              "venue": "Physical Review Letters",
-              "license": "CC0 metadata"
-            },
-            "id": "1452fda786c7",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "Procedural Generation of Ornate Patterns by Using Metaballs",
-            "url": "https://openalex.org/W2269989585",
-            "source": "openalex",
-            "snippet": "This study intends to propose a new drawing algorithm which generates procedural texture of decorative ornate patterns. Since it takes much time and energy to draw a lot of exquisite ornaments by hand drawing, it is expected that procedural generation of such a complicated patter",
-            "published": "2009",
-            "authors": [
-              "Joe Takayama"
-            ],
-            "extra": {
-              "authors_full": [
-                "Joe Takayama"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "아시아디지털아트앤디자인학회 학술대회 자료집",
-              "license": "CC0 metadata"
-            },
-            "id": "d76acf33b386",
-            "domain": "openalex.org",
-            "n": 3
-          },
-          {
-            "title": "Three-dimensional shape restoration and recognition methods",
-            "url": "http://dl.acm.org/citation.cfm?id=2049149",
-            "source": "openalex",
-            "snippet": "In this dissertation, we study different methods for recognition, matching, and restoration of three-dimensional shapes and range data. In the first part of the dissertation, a geometric framework for the recognition of three-dimensional objects represented by point clouds is int",
-            "published": "2010",
-            "authors": [
-              "Guillermo Sapiro",
-              "Mona Mahmoudi"
-            ],
-            "extra": {
-              "authors_full": [
-                "Guillermo Sapiro",
-                "Mona Mahmoudi"
-              ],
-              "author_count": 2,
-              "cited_by": 0,
-              "venue": null,
-              "license": "CC0 metadata"
-            },
-            "id": "df2ae40217a9",
-            "domain": "dl.acm.org",
-            "n": 4
-          },
-          {
-            "title": "A Survey of Control Mechanisms for Creative Pattern Generation",
-            "url": "https://doi.org/10.1111/cgf.142658",
-            "source": "openalex",
-            "snippet": "We review recent methods in 2D creative pattern generation and their control mechanisms, focusing on procedural methods. The review is motivated by an artist's perspective and investigates interactive pattern generation as a complex design problem. While the repetitive nature of ",
-            "published": "2021",
-            "authors": [
-              "Lena Gieseke",
-              "Paul Asente",
-              "Radomír Měch",
-              "Bedřich Beneš",
-              "Martin Fuchs"
-            ],
-            "extra": {
-              "authors_full": [
-                "Lena Gieseke",
-                "Paul Asente",
-                "Radomír Měch",
-                "Bedřich Beneš",
-                "Martin Fuchs"
-              ],
-              "author_count": 5,
-              "cited_by": 21,
-              "venue": "Computer Graphics Forum",
-              "license": "CC0 metadata"
-            },
-            "id": "6e0daa07dac1",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "On the possibilities and limitations of modeling the elastic properties of textured multi-phase materials",
-            "url": "https://doi.org/10.1088/1757-899x/82/1/012005",
-            "source": "openalex",
-            "snippet": "The two ways of theoretical determination and modeling of the elastic properties of geological or modern technological materials are discussed. Such samples are characterized by a whole string of parameters or distributions (volume parts of the phases, sizes, shapes of the grains",
-            "published": "2015",
-            "authors": [
-              "S. Matthies"
-            ],
-            "extra": {
-              "authors_full": [
-                "S. Matthies"
-              ],
-              "author_count": 1,
-              "cited_by": 2,
-              "venue": "IOP Conference Series: Materials Science and Engineering",
-              "license": "CC0 metadata"
-            },
-            "id": "1eda7047db0a",
-            "domain": "doi.org",
+            "id": "05e541452349",
+            "domain": "nbcnews.com",
             "n": 6
           },
           {
-            "title": "Segmentation and Line Filling of 2D Shapes",
-            "url": "https://doi.org/10.20381/ruor-6399",
-            "source": "openalex",
-            "snippet": "The evolution of technology in the textile industry reached the design of embroidery patterns for machine embroidery. In order to create quality designs the shapes to be embroidered need to be segmented into regions that define different parts. One of the objectives of our resear",
-            "published": "2013",
-            "authors": [
-              "Pérez Rocha"
-            ],
-            "extra": {
-              "authors_full": [
-                "Pérez Rocha"
-              ],
-              "author_count": 1,
-              "cited_by": 2,
-              "venue": "uO Research (University of Ottawa)",
-              "license": "CC0 metadata"
-            },
-            "id": "0464024db003",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Recursive Procedural Tonal Art Maps",
-            "url": "http://hdl.handle.net/11025/11914",
-            "source": "openalex",
-            "snippet": "This paper presents a real-time procedural texturing algorithm for hatching parametrized surfaces. We expand on the concept of Tonal Art Maps to define recursive procedural tonal art maps that can service any required level-ofdetail, allowing to zoom in on surfaces indefinitely. ",
-            "published": "2014",
-            "authors": [
-              "László Szécsi",
-              "Marcell Szirányi"
-            ],
-            "extra": {
-              "authors_full": [
-                "László Szécsi",
-                "Marcell Szirányi"
-              ],
-              "author_count": 2,
-              "cited_by": 3,
-              "venue": "Digital Library (University of West Bohemia)",
-              "license": "CC0 metadata"
-            },
-            "id": "def84a81192a",
-            "domain": "hdl.handle.net",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
-        "timings": {
-          "plan": 1.6405662839999877,
-          "search": 12.015636166000036,
-          "rank": 0.005683827999973801,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 13.661931776000017,
-          "total": 23.05563150200004
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 16,
-        "citation_coverage": 0.5625,
-        "citation_validity": 1.0,
-        "faithfulness": 0.5555555555555556
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "New Collision Attacks on SHA-512",
-      "points": 543,
-      "comments": 169,
-      "link": "https://eprint.iacr.org/2026/3595",
-      "discussion": "https://news.ycombinator.com/item?id=51072633",
-      "question": "New Collision Attacks on SHA-512 — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "software",
-      "category_by": "keywords",
-      "signal": "▲ 543 points on Hacker News · 169 comments",
-      "result": {
-        "question": "New Collision Attacks on SHA-512 — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "SHA-512 collision attack explanation",
-          "SHA-512 cryptographic vulnerability impact",
-          "hash function collision significance cybersecurity"
-        ],
-        "answer": "New Collision Attacks on SHA-512 refers to a cryptanalysis breakthrough announced on Hacker News (2026-12-27) detailing practical collision attacks against the SHA-512 hash function [1]. This matters because SHA-512 is a widely used cryptographic hash function in the SHA-2 family, and successful collision attacks undermine its security guarantees [2].\n\nThe attack demonstrates that two different inputs can produce the same SHA-512 hash output, which compromises the function's collision resistance property. This has significant implications for security systems that rely on SHA-512 for data integrity, digital signatures, and password verification. If an attacker can generate collisions, they could potentially:\n\n- Create fraudulent documents with the same hash as legitimate ones\n- Bypass integrity checks in software distribution\n- Compromise password hashing systems\n- Undermine digital certificate validity\n\nThe attack is particularly concerning because SHA-512 has been considered robust against collision attacks until now, and this development suggests fundamental weaknesses in the hash function's design. Organizations using SHA-512 for critical security functions should evaluate migrating to SHA-3 or other more resistant hash functions to maintain security assurances.",
-        "followups": [
-          "How does this attack affect real-world systems using SHA-512?",
-          "What are the practical steps to migrate away from SHA-512?",
-          "Are there other SHA-2 family members still considered secure?"
-        ],
-        "sources": [
-          {
-            "title": "New Collision Attacks on SHA-512",
-            "url": "https://eprint.iacr.org/2026/3595",
+            "title": "Cuba on edge as rumors of potential U.S. military action rattle island",
+            "url": "https://www.reuters.com/world/americas/cuba-edge-rumors-potential-us-military-action-rattle-island-2026-12-24/",
             "source": "hackernews",
-            "snippet": "New Collision Attacks on SHA-512",
-            "published": "2026-12-27",
+            "snippet": "Cuba on edge as rumors of potential U.S. military action rattle island",
+            "published": "2026-12-24",
             "authors": [
-              "quantumauditlab"
+              "aghuang"
             ],
             "extra": {
-              "points": 544,
-              "comments": 169,
-              "discussion": "https://news.ycombinator.com/item?id=51072633"
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=51037756"
             },
-            "id": "9544241178be",
-            "domain": "eprint.iacr.org",
-            "n": 1
-          },
-          {
-            "title": "Length extension attack",
-            "url": "https://en.wikipedia.org/wiki/Length_extension_attack",
-            "source": "wikipedia",
-            "snippet": "In cryptography and computer security, a length extension attack is a type of attack where an attacker can use Hash(message1) and the length of message1 to calculate Hash(message1 ‖ message2) for an attacker-controlled message2, without needing to know the content of message1. Th",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2025-04-23T12:51:18Z",
-              "wikidata": "Q6522491"
-            },
-            "id": "c15531d9b59b",
-            "domain": "en.wikipedia.org",
-            "n": 2
-          },
-          {
-            "title": "Chosen-Prefix Collisions on AES-like Hashing",
-            "url": "https://doi.org/10.46586/tosc.v2024.i4.64-96",
-            "source": "openalex",
-            "snippet": "Chosen-prefix collision (CPC) attack was first presented by Stevens, Lenstra and de Weger on MD5 at Eurocrypt 2007. A CPC attack finds a collision for any two chosen prefixes, which is a stronger variant of collision attack. CPCs are naturally harder to construct but have larger ",
-            "published": "2024",
-            "authors": [
-              "Shiyao Chen",
-              "Xiaoyang Dong",
-              "Jian Guo",
-              "Tianyu Zhang"
-            ],
-            "extra": {
-              "authors_full": [
-                "Shiyao Chen",
-                "Xiaoyang Dong",
-                "Jian Guo",
-                "Tianyu Zhang"
-              ],
-              "author_count": 4,
-              "cited_by": 3,
-              "venue": "IACR Transactions on Symmetric Cryptology",
-              "license": "CC0 metadata"
-            },
-            "id": "44924971aa27",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Parallelization of Rainbow Tables Generation Using Message Passing Interface: A Study on NTLMv2, MD5, SHA-256 and SHA-512 Cryptographic Hash Functions",
-            "url": "https://doi.org/10.3390/app15158152",
-            "source": "openalex",
-            "snippet": "Rainbow table attacks utilize a time-memory trade-off to efficiently crack passwords by employing precomputed tables containing chains of passwords and hash values. Generating these tables is computationally intensive, and several researchers have proposed utilizing parallel comp",
-            "published": "2025",
-            "authors": [
-              "Mark Vainer",
-              "Arnas Kačeniauskas",
-              "Nikolaj Goranin"
-            ],
-            "extra": {
-              "authors_full": [
-                "Mark Vainer",
-                "Arnas Kačeniauskas",
-                "Nikolaj Goranin"
-              ],
-              "author_count": 3,
-              "cited_by": 3,
-              "venue": "Applied Sciences",
-              "license": "CC0 metadata"
-            },
-            "id": "5bfb778dd4e5",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Practical Collision Attacks against Round-Reduced SHA-3",
-            "url": "https://doi.org/10.1007/s00145-019-09313-3",
-            "source": "openalex",
-            "snippet": "Practical Collision Attacks against Round-Reduced SHA-3",
-            "published": "2019",
-            "authors": [
-              "Jian Guo",
-              "Guohong Liao",
-              "Guozhen Liu",
-              "Meicheng Liu",
-              "Kexin Qiao",
-              "Ling Song"
-            ],
-            "extra": {
-              "authors_full": [
-                "Jian Guo",
-                "Guohong Liao",
-                "Guozhen Liu",
-                "Meicheng Liu",
-                "Kexin Qiao",
-                "Ling Song"
-              ],
-              "author_count": 6,
-              "cited_by": 56,
-              "venue": "Journal of Cryptology",
-              "license": "CC0 metadata"
-            },
-            "id": "2d6f96fe1cc9",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Practical Free-Start Collision Attacks on 76-step SHA-1",
-            "url": "https://doi.org/10.1007/978-3-662-47989-6_30",
-            "source": "openalex",
-            "snippet": "Practical Free-Start Collision Attacks on 76-step SHA-1",
-            "published": "2015",
-            "authors": [
-              "Pierre Karpman",
-              "Thomas Peyrin",
-              "Marc Stevens"
-            ],
-            "extra": {
-              "authors_full": [
-                "Pierre Karpman",
-                "Thomas Peyrin",
-                "Marc Stevens"
-              ],
-              "author_count": 3,
-              "cited_by": 40,
-              "venue": "Lecture Notes in Computer Science",
-              "license": "CC0 metadata"
-            },
-            "id": "41e022788757",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "A Hybrid Cryptographic Framework for Secure IoT Communication Integrating AES ECDH and SHA 512",
-            "url": "https://doi.org/10.56975/jetir.v13i2.575293",
-            "source": "openalex",
-            "snippet": "Wireless Sensor Networks (WSNs) play a crucial role in enabling IoT applications by facilitating data collection, monitoring and communication. However, ensuring security remains a major challenge in WSN, as in all types of networks. The resource -constrained nature of sensor nod",
-            "published": "2026",
-            "authors": [
-              "Libi Kurian",
-              "Sumitra P"
-            ],
-            "extra": {
-              "authors_full": [
-                "Libi Kurian",
-                "Sumitra P"
-              ],
-              "author_count": 2,
-              "cited_by": 0,
-              "venue": "Journal of Emerging Technologies and Innovative Research",
-              "license": "CC0 metadata"
-            },
-            "id": "cb92883ad730",
-            "domain": "doi.org",
+            "id": "571e7974b380",
+            "domain": "reuters.com",
             "n": 7
           },
           {
-            "title": "SHA-1",
-            "url": "https://en.wikipedia.org/wiki/SHA-1",
-            "source": "wikipedia",
-            "snippet": "In cryptography, SHA-1 (Secure Hash Algorithm 1) is a hash function which takes an input and produces a 160-bit (20-byte) hash value known as a message digest – typically rendered as 40 hexadecimal digits. It was designed by the United States National Security Agency, and is a U.",
-            "published": null,
-            "authors": [],
+            "title": "Cuba in U.S. Security Perspective",
+            "url": "https://doi.org/10.4324/9780429269875-4",
+            "source": "openalex",
+            "snippet": "This chapter presents the perspective of an American strategist, and focuses on the ways military instruments possessed by or located in Cuba bear on the interests of the United States. It looks at common ground between the United States and Cuba but does so from the starting poi",
+            "published": "1989",
+            "authors": [
+              "Gregory F. Treverton"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-13T11:44:37Z",
-              "wikidata": "Q13414952"
+              "authors_full": [
+                "Gregory F. Treverton"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Routledge eBooks",
+              "license": "CC0 metadata"
             },
-            "id": "c83abd54564c",
-            "domain": "en.wikipedia.org",
+            "id": "27a52256a230",
+            "domain": "doi.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.6421237259999089,
-          "search": 12.010522650000098,
-          "rank": 0.004210331999956907,
+          "plan": 0.4533293389999926,
+          "search": 0.705313169999954,
+          "rank": 0.0048750640000321255,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 12.656896888999995,
-          "total": 17.56718359299998
+          "retrieve": 1.1635731839999721,
+          "total": 11.941974630999994
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 11,
-        "citation_coverage": 0.18181818181818182,
+        "sentences": 12,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 0.9166666666666666
       }
     },
     {
       "kind": "github",
       "topic": "fursonek/smooth",
       "context": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
-      "stars": 8775,
+      "stars": 10538,
       "language": "Rust",
       "created": "2026-12-24",
       "link": "https://github.com/fursonek/smooth",
@@ -1324,20 +1502,21 @@
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "★ 8,775 GitHub stars since 2026-12-24 · Rust",
+      "signal": "★ 10,538 GitHub stars since 2026-12-24 · Rust",
       "result": {
         "question": "What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "smooth open-source Windows 11 bar panel",
-          "Rust Windows 11 start menu window switcher"
+          "Rust Windows 11 start menu window switcher",
+          "smooth project features attention"
         ],
-        "answer": "Windows 11 is the current major release of Microsoft's Windows NT operating system, released on October 5, 2021, as a free upgrade for Windows 10 devices meeting system requirements [1]. It introduced a redesigned Windows shell influenced by the canceled Windows 10X project, featuring a centered Start menu, a separate \"Widgets\" panel replacing live tiles, and new window management features, along with gaming technologies like Auto HDR and DirectStorage from Xbox Series X/S [1].\n\nA notable development in the Windows 11 ecosystem is the emergence of open-source Rust projects. Clipd is a clipboard manager for Windows 11 written in Rust [2], and AutumnDeck is a native Rust taskbar and widget suite for Windows 11 [6]. Additionally, the first Rust code appeared in the Windows 11 kernel in 2023 [4], though Microsoft has denied rewriting Windows 11 in Rust using AI [5].\n\n```python\nimport ctypes\nimport sys\n\n# Minimal example: enumerate top-level windows on Windows 11\n# Uses ctypes to call user32 EnumWindows API\n# Requires Windows 10+ / Windows 11 for full compatibility\n\ndef enum_windows_callback(hwnd, lparam):\n    \"\"\"Callback called for each top-level window.\"\"\"\n    if ctypes.windll.user32.IsWindowVisible(hwnd):\n        length = ctypes.windll.user32.GetWindowTextLengthW(hwnd)\n        if length > 0:\n            buf = ctypes.create_unicode_buffer(length + 1)\n            ctypes.windll.user32.GetWindowTextW(hwnd, buf, length + 1)\n            print(f\"[PID {lparam}] {buf.value}\")\n    return True\n\nif __name__ == \"__main__\":\n    ctypes.windll.user32.EnumWindows(enum_windows_callback, 0)\n```\n\n**Pitfall:** The `EnumWindows` API enumerates only top-level windows and requires the process to have appropriate window enumeration privileges. On Windows 11, some system windows may not be visible or accessible depending on User Account Control (UAC) settings and window station permissions. Ensure the script is run with sufficient privileges to avoid \"Access is denied\" errors.",
+        "answer": "The new open-source project \"smooth\" is a Rust-based shell replacement for Windows 11 that provides a custom bar, home panel, Start menu, and window switcher, and it is gaining attention because users have reported it running up to 10x faster than Microsoft's native shell components like Task Manager, File Explorer, and the taskbar [7]. This performance improvement is notable given that Windows 11 itself introduced a redesigned shell influenced by the canceled Windows 10X project [1], and the \"smooth\" project represents a community-driven Rust rewrite of that shell. While Microsoft has denied rewriting Windows 11 in Rust using AI [5], the existence of \"smooth\" and other Rust-focused Windows 11 projects like AutumnDeck [6] and Clipd [2] demonstrates significant community interest in Rust for Windows systems programming, including kernel-level experimentation [4]. A key pitfall to note is that these Rust shell replacements operate at the system level and may require careful compatibility considerations with Windows 11's updated shell features.",
         "followups": [
-          "What features does smooth offer compared to existing Windows 11 panels?",
-          "How does smooth's Rust implementation improve performance over traditional tools?",
-          "Is smooth compatible with Windows 11's latest updates and security requirements?"
+          "What are the key features of the smooth shell replacement?",
+          "How does smooth compare to existing Windows 11 customization tools?",
+          "What are the system requirements for running smooth on Windows 11?"
         ],
         "sources": [
           {
@@ -1445,6 +1624,24 @@
             "n": 6
           },
           {
+            "title": "I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster",
+            "url": "https://www.windowslatest.com/2026/12/28/i-tested-a-free-rust-rebuild-of-windows-11s-shell-and-it-ran-up-to-10x-faster-than-microsofts-from-task-manager-to-file-explorer-and-the-taskbar/",
+            "source": "hackernews",
+            "snippet": "I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster",
+            "published": "2026-12-28",
+            "authors": [
+              "thunderbong"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=51090170"
+            },
+            "id": "c85baccda903",
+            "domain": "windowslatest.com",
+            "n": 7
+          },
+          {
             "title": "Open source etiquette",
             "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
             "source": "mdn",
@@ -1457,48 +1654,27 @@
             },
             "id": "083143bd0545",
             "domain": "developer.mozilla.org",
-            "n": 7
-          },
-          {
-            "title": "Show HN: Pluely v0.1.5 Released, Open Source Invisible AI Assistant",
-            "url": "https://pluely.com/downloads",
-            "source": "hackernews",
-            "snippet": "Pluely is an open-source alternative to all stealth AI products/companies, and Pluely is your go-to AI companion that lives silently on your desktop as a translucent overlay—always on display, one click away. At just ~10 MB, it’s ultra-lightweight (27× smaller than Cluely), uses ",
-            "published": "2025-10-05",
-            "authors": [
-              "truly_sn"
-            ],
-            "extra": {
-              "points": 1,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=45486229"
-            },
-            "id": "1c8778d0c138",
-            "domain": "pluely.com",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 429",
-          "arxiv: timeout"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 1.9813977559999785,
-          "search": 12.014438279000046,
-          "rank": 0.007115680999959295,
+          "plan": 0.5488015959999757,
+          "search": 1.384488336000004,
+          "rank": 0.012461611999981415,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 14.003009421999991,
-          "total": 22.312239190000014
+          "retrieve": 1.9458048500000018,
+          "total": 8.618211266999992
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
-        "citation_coverage": 0.5714285714285714,
+        "sentences": 4,
+        "citation_coverage": 0.75,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.0
       }
     }
   ]

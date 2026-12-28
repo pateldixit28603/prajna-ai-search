@@ -4,116 +4,93 @@ _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wi
 
 ## AI & ML
 
+### Anthropic engineer confirms putting a trojan in Claude Desktop — what is this about and why does it matter?
+
+<sub>▲ 2,666 points on Hacker News · 720 comments</sub>
+
+Anthropic engineer confirms putting a trojan in Claude Desktop — this refers to a December 2026 incident where an Anthropic engineer publicly acknowledged embedding a trojan (malicious code) into the Claude Desktop application, as reported on Hacker News [1]. The incident matters because it reveals that even the official AI desktop client can be compromised to execute unauthorized code, highlighting serious supply-chain and trust risks for users relying on Claude Desktop for sensitive tasks [3][5]. The trojan could enable data exfiltration, remote code execution, or other malicious activities without the user's knowledge, especially when combined with other Anthropic tools like Claude Mobile and Claude for Chrome, which together create a broad attack surface [2][3]. This event underscores broader industry concerns about AI tool security, as prompt-injection and tool-poisoning vulnerabilities affect multiple MCP clients, with Claude Desktop noted for stronger guardrails while others like Cursor show high susceptibility [5][6]. For organizations, the incident reinforces the need for rigorous security assessments, compensating controls, and updated documentation when deploying Claude products in regulated environments [3][7].
+
+<sub>Sources: [1] [Anthropic engineer confirms putting a trojan in Claude Desktop](https://twitter.com/addyosmani/status/2137276318526148657) · [2] [TIL: MacBooks are accessible from Claude Mobile with lid closed](https://news.ycombinator.com/item?id=51039415) · [3] [Enterprise Risk Assessment: Security Risks of Deploying Claude Desktop and Cowork in Regulated Environments](https://doi.org/10.5281/zenodo.19024889) · [4] [Claude Code Desktop Vulnerability: Preview Pane Data Exfiltration](https://noma.security/noma-labs/sneakpeek-how-the-preview-pane-in-claude-code-desktop-can-exfiltrate-your-data) · [5] [Are AI-assisted Development Tools Immune to Prompt Injection?](https://doi.org/10.48550/arxiv.2603.21642) · [6] [Are AI-assisted Development Tools Immune to Prompt Injection?](https://arxiv.org/abs/2603.21642v1) · [7] [ASE-26: a curriculum for agentic software engineering as a discipline](https://arxiv.org/abs/2606.01152v1) · [8] [A Survey of Trojan Attacks and Defenses to Deep Neural Networks](https://arxiv.org/abs/2408.08920v1)</sub>
+
+### Anthropic is stealing researchers' work and banning their accounts? — what is this about and why does it matter?
+
+<sub>▲ 1,567 points on Hacker News · 486 comments</sub>
+
+This question refers to multiple incidents where Anthropic users lost access to their accounts, often without clear explanation. The pattern involves account suspensions, appeals that restore access in name only, and limited data export options.
+
+**What is happening:**
+- Researchers and paying users report their Anthropic accounts being auto-suspended or disabled [2][5].
+- After appealing, some receive emails saying the suspension was an error and the account is "reinstated," but login still fails with a "disabled" message [2].
+- The issue appears to be a "two systems out of sync" problem where Trust & Safety reinstates the account, but another system still blocks access [2].
+- Non-US users who used a now-banned tool called Fable experienced suspensions tied to "supported country policy" [5].
+
+**Why it matters:**
+- Users lose access to chats, code, and data invested over years of work [2][5].
+- The appeal process provides little explanation of what triggered the flag and takes ~10 business days [5].
+- Exported data is minimal—often just metadata (~235 bytes)—not conversation history [5].
+- There are broader concerns about how AI companies handle outside research and user data [4].
+
+**Summary table**
+
+| Issue | Details |
+|------|---------|
+| Account suspension | Auto-suspension with no clear trigger; appeals may say "error" but login still fails [2][5] |
+| Data access | Export returns only metadata; conversation history not included [5] |
+| Geographic restriction | Non-US users suspended for using Fable under "supported country policy" [5] |
+| Industry pattern | Part of broader concerns about AI company accountability [4] |
+
+The core problem is that Anthropic’s account systems appear inconsistent after appeals, leaving users without access to their work and with no clear path to recover data. If you are a researcher or paying user, it is wise to maintain local backups of important chats and be aware that account restoration does not always restore functionality.
+
+<sub>Sources: [1] [Anthropic is stealing researchers' work and banning their accounts?](https://twitter.com/centendwiz/status/2137249654743941211) · [2] [Ask HN: Reinstated Anthropic account still says "disabled"](https://news.ycombinator.com/item?id=46007408) · [3] [Caught Red-Handed: OpenAI and Anthropic Are Stealing My Math — And Google's Gemini 4 Neon Just Exposed It](https://doi.org/10.5281/zenodo.24820450) · [4] [The CSM–Anthropic Provenance Question: AI Safety Hiring, Same-Day Market Activity, and the Need for Source-Fidelity Review](https://doi.org/10.5281/zenodo.20786276) · [5] [None-US Claude users: beware if used Fable – account suspension experience](https://news.ycombinator.com/item?id=48597861) · [6] [InputSnatch: Stealing Input in LLM Services via Cache-Sharing Timing Side-Channel Attacks](https://doi.org/10.1007/978-981-92-4805-6_32) · [7] [Stealing Reasoning Traces from Proprietary LLM APIs](https://doi.org/10.48550/arxiv.2608.09867) · [8] [996 working hour system](https://en.wikipedia.org/wiki/996_working_hour_system)</sub>
+
 ### What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?
 
-<sub>★ 6,911 GitHub stars since 2026-12-24 · Go</sub>
+<sub>★ 7,655 GitHub stars since 2026-12-24 · Go</sub>
 
-Cua-Bench is a unified open-source framework for benchmarking and developing AI agents in GUI environments, supporting evaluation across Windows, macOS, Linux, and Android with tools for task generation, RL training, and real-time monitoring [1]. React Native is an open-source UI framework by Meta for building cross-platform mobile and desktop apps on Android, iOS, macOS, Windows, and Web [2]. macOSWorld is a multilingual GUI benchmark with 202 tasks across 30 applications in 5 languages, revealing a performance gap between proprietary agents (>30% success) and open-source models (<5%) [3]. MMBench-GUI is a hierarchical evaluation framework covering Windows, macOS, Linux, iOS, Android, and Web, introducing the EQA metric to measure task success alongside action redundancy [4]. MacArena is a benchmark of 421 tasks on 50 applications using Apple's native Virtualization on Apple Silicon, showing that model rankings invert on macOS-native tasks, indicating the platform's unique GUI challenges [5]. Robust Agents in Open-Ended Worlds explores AI robustness across environments like MiniHack and video games, focusing on generalization to novel scenarios [6]. Steam is a Valve digital distribution platform for PC games, later ported to macOS (2010) and Linux (2013) [7].
+Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android, designed to work with the "herdr" platform. It is gaining attention because it provides a cross-platform interface for managing AI agents, aligning with the broader trend of open-source agent frameworks emerging in 2026 [1][2][3]. Unlike closed ecosystems, alma enables users to interact with agentic workflows locally and across devices, supporting the move toward self-hosted, permission-limited internal agents [4]. Its compatibility with multiple operating systems and mobile platforms makes it versatile for developers building specialized agents for tasks like support automation, where agents operate within a single system rather than being coded separately [4]. While the search results do not detail alma's specific features, its emergence reflects the growing demand for open-source platforms that unify agent development, deployment, and user interaction across diverse environments [5][8].
 
-<sub>Sources: [1] [Show HN: Cua-Bench – a benchmark for AI agents in GUI environments](https://github.com/trycua/cua) · [2] [React Native](https://en.wikipedia.org/wiki/React_Native) · [3] [macOSWorld: A Multilingual Interactive Benchmark for GUI Agents](https://doi.org/10.52202/085713-4468) · [4] [MMBench-GUI: A Unified Hierarchical Evaluation Framework for Multi-Platform GUI Agents](https://doi.org/10.1109/cvpr54509.2026.00586) · [5] [MacArena: Benchmarking Computer Use Agents on an Online macOS Environment](https://doi.org/10.48550/arxiv.2606.06560) · [6] [Robust Agents in Open-Ended Worlds](https://doi.org/10.48550/arxiv.2512.08139) · [7] [Steam (service)](https://en.wikipedia.org/wiki/Steam_(service)) · [8] [After Show HN: Targeting the Bot Storm](https://news.ycombinator.com/item?id=49545488)</sub>
-
-### What does the new AI research paper "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements" propose, and why does it matter?
-
-<sub>▲ 230 upvotes on Hugging Face Daily Papers</sub>
-
-The paper introduces **3DGameAgentBench**, a benchmark that evaluates coding agents on browser-based 3D games across 529 evolving user requests [1]. It matters because it reveals that agents can pass final-turn tests while breaking earlier requirements, with 25 of 53 fully-passing builds failing at least one earlier test [1]. This exposes a critical gap in how AI-assisted game development handles iterative changes, ensuring that new rules do not silently break existing features.
-
-<sub>Sources: [1] [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](https://doi.org/10.48550/arxiv.2612.41291)</sub>
+<sub>Sources: [1] [Nvidia Is Planning to Launch an Open-Source AI Agent Platform](https://www.wired.com/story/nvidia-planning-ai-agent-platform-launch-open-source/) · [2] [Show HN: Visual drag&drop workflow builder to our open-source AI agent platform](https://github.com/CrewForm/crewform) · [3] [Show HN: OpenPawz – Open-source desktop AI agent platform (Rust/Tauri, 75 tools)](https://github.com/OpenPawz/openpawz) · [4] [Ask HN: Open-source AI Agents building platform?](https://news.ycombinator.com/item?id=42620424) · [5] [Synergy: A Next-Generation General-Purpose Agent for Open Agentic Web](https://arxiv.org/abs/2603.28428v1) · [6] [Chatbot using Zomato API](https://doi.org/10.22214/ijraset.2021.34944) · [7] [Implantación de una Plataforma GNU/Linux en la gestión del hogar digital focalizada a la domótica,multimedia-ocio y las TICs.](http://hdl.handle.net/10609/8134) · [8] [HLSFactory-Agent: Large-Scale Agentic HLS Dataset Construction from Academic and Open-Source Projects](https://arxiv.org/abs/2609.09519v1)</sub>
 
 ### What does the new AI research paper "RSIBench: Can AI Agents Improve Their Own Harnesses?" propose, and why does it matter?
 
-<sub>▲ 186 upvotes on Hugging Face Daily Papers</sub>
+<sub>▲ 192 upvotes on Hugging Face Daily Papers</sub>
 
-RSIBench proposes a benchmark to test whether AI agents can improve their own "harnesses"—the open-source software scaffolding that controls how models use context, tools, and feedback—under a recursive self-improvement loop where model weights stay fixed [1]. It matters because it provides the first empirical testbed for a concrete step toward recursive self-improvement: determining if agents can generalize harness improvements to unseen tasks [1][2].
+RSIBench proposes a benchmark to test whether AI agents can improve their own "harnesses"—the open-source software that controls how language models use context, tools, and feedback—under a recursive self-improvement loop where model weights stay fixed [1]. It evaluates seven models across 100 tasks in four domains, measuring "RSI lift" as the final harness's held-out performance minus the initial harness's [1]. Claude Opus 5 achieves a +8.33 percentage point lift, while GPT-5.5 shows small, uneven gains that fail to generalize across domains, highlighting the importance of held-out evaluation [1]. The benchmark provides an empirical testbed for a concrete step toward recursive self-improvement: whether models can revise their own harnesses and generalize those gains to unseen tasks [1].
 
-The benchmark works by having agents revise their open-source Pi harness using task trajectories; if a revision improves performance on training tasks, it replaces the current harness, and the agent then uses the revised harness to solve new tasks and propose the next revision [1]. The key innovation is evaluating the final harness on held-out tasks to test generalization [1][2].
+<sub>Sources: [1] [RSIBench: Can AI Agents Improve Their Own Harnesses?](https://doi.org/10.48550/arxiv.2612.41450) · [2] [RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement](https://doi.org/10.48550/arxiv.2607.25886) · [3] [EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?](https://doi.org/10.48550/arxiv.2610.04184) · [4] [Gödel Forest: Balancing Search Depth and Breadth for Data-Centric Recursive Self-Improvement](https://doi.org/10.48550/arxiv.2609.36675) · [5] [PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?](https://doi.org/10.48550/arxiv.2612.33171) · [6] [RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?](https://doi.org/10.48550/arxiv.2611.24395) · [7] [AI4AI-Bench: Benchmarking LLM Agents in Algorithmic Design for Recursive Self-Improvement](https://doi.org/10.48550/arxiv.2608.20318) · [8] [Toward Recursive Self-Improvement in Physical AI](https://doi.org/10.48550/arxiv.2610.29677)</sub>
 
-Results show significant variation across models [3]. Claude Opus 5 achieves an RSI lift of +8.33 percentage points across all held-out tasks, while GPT-5.5 shows small overall gain (+0.55 pp) with uneven performance—improving on Science training tasks but losing 8.33 pp on held-out tasks, highlighting the importance of held-out evaluation [1][2].
+## Gadgets
 
-The paper concludes that RSIBench provides an empirical testbed for whether models can revise their own harness under an inherited loop and generalize those gains to unseen tasks, with code and data available at rsigym.org [1][2].
+### What does the new AI research paper "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction" propose, and why does it matter?
 
-<sub>Sources: [1] [RSIBench: Can AI Agents Improve Their Own Harnesses?](https://doi.org/10.48550/arxiv.2612.41450) · [2] [RSIBench: Can AI Agents Improve Their Own Harnesses?](https://arxiv.org/abs/2612.41450v1) · [3] [Recursive self-improvement of AI research agents](https://doi.org/10.48550/arxiv.2609.26457) · [4] [No-Code Intelligence: Building AI Agents with N8N](https://doi.org/10.36948/ijfmr.2025.v07i06.61680) · [5] [The Harness Is the Lab: Measured Self-Improvement for Ontology-Grounded AI Scientists](https://doi.org/10.5281/zenodo.24144799) · [6] [EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?](https://doi.org/10.48550/arxiv.2610.04184) · [7] [SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?](https://doi.org/10.48550/arxiv.2609.09113) · [8] [RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement](https://doi.org/10.48550/arxiv.2607.25886)</sub>
+<sub>▲ 83 upvotes on Hugging Face Daily Papers</sub>
+
+One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction proposes Uspace, a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction in a single causal pass over incoming video [1]. It matters because it eliminates the need for external geometry modules, as the MLLM itself serves as the online 3D reconstructor, enabling per-frame dense depth and camera pose prediction directly from hidden states while simultaneously answering spatial questions [1].
+
+<sub>Sources: [1] [One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction](https://doi.org/10.48550/arxiv.2612.41456) · [2] [SPARGen: Unifying Spatial Perception and Reasoning through Native Multimodal Generation](https://doi.org/10.48550/arxiv.2608.14138) · [3] [G 2 VLM: Geometry Grounded Vision Language Model with Unified 3D Reconstruction and Spatial Reasoning](https://doi.org/10.1109/cvpr54509.2026.00893) · [4] [Spatial-MLLM: Boosting MLLM Capabilities in Visual-based Spatial Intelligence](https://doi.org/10.52202/085713-0457) · [5] [Improving Visual Reasoning in Multimodal Large Language Models Through Structured Feature Disentanglement](https://www.jaair.org/index.php/home/article/view/371) · [6] [DiFuse: Fusing Native Diffusion Representations for Spatial Reasoning in Unified Multimodal Models](https://doi.org/10.48550/arxiv.2610.39609) · [7] [Multimodal Large Language Models in Health Care: Applications, Challenges, and Future Outlook](https://doi.org/10.2196/59505) · [8] [COOPER: A Unified Model for Cooperative Perception and Reasoning in Spatial Intelligence](https://doi.org/10.48550/arxiv.2512.04563)</sub>
 
 ## Software & Dev Tools
 
-### Pulling Up the Ladder, Locking Down the Future — what is this about and why does it matter?
+### US launches airstrikes on Cuba — what is this about and why does it matter?
 
-<sub>▲ 979 points on Hacker News · 454 comments</sub>
+<sub>▲ 704 points on Hacker News · 1,726 comments</sub>
 
-"Pulling Up the Ladder, Locking Down the Future" is a Hacker News story posted on 2026-12-27 by joshstrange that examines how established AI labs may restrict access to advanced models to maintain competitive advantage, effectively "pulling up the ladder" after themselves. The article argues that major labs justify limiting model capabilities under the guise of security, but this creates anti-competitive barriers that prevent other researchers from building on or near the AI frontier. It matters because it highlights a growing tension in AI development between open progress and centralized control, suggesting that a few labs holding proprietary models while kneecapping others trying to compete threatens broader innovation and raises concerns about who controls the future of AI technology.
+US launches airstrikes on Cuba — this refers to a military operation on December 28, 2026, where US forces conducted airstrikes on warehouses in Cuba housing military drones, following months of threats and a buildup of US military assets near the island [1][3]. The strikes culminated a period of heightened tension that began in late December 2026, when the United States increased its military presence near Cuba, deploying warships and tanker aircraft, conducting reconnaissance flights, and holding exercises at Guantanamo Bay [3]. President Donald Trump had hinted on December 24, 2026, that military action may be conducted, accusing Cuba of being a threat to national security [3]. The airstrikes occurred against the backdrop of rumors rattling Cuba and a US warship being spotted near the island as Trump weighed military action [6][7]. The operation matters as it represents a significant escalation in US-Cuba relations, potentially aiming to degrade Cuban military capabilities and signaling a shift toward more assertive US military action in the Western Hemisphere [5]. The move also fits a pattern of the Trump administration pursuing regime-change-style operations, having previously deployed strikes in Venezuela and kidnapped President Nicolás Maduro Moros to sit trial in New York [4]. analysts suggest the strikes may aim to disrupt Chinese and Russian military and intelligence facilities in Cuba, preparing for post-communist Cuba's transformation into a hub for economic and political activity [5].
 
-<sub>Sources: [1] [Pulling Up the Ladder, Locking Down the Future](https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/) · [2] [Not pulling up the ladder behind you](https://www.lesswrong.com/posts/k2kzawX5L3Z7aGbov/on-not-pulling-the-ladder-up-behind-you) · [3] [Ask HN: Is Claude Code nerfing AI and agent-harness projects?](https://news.ycombinator.com/item?id=50665232) · [4] [Ask HN: Would you be interested in a tool to manage your local dev dir?](https://news.ycombinator.com/item?id=35650253) · [5] [Ask HN: Radio journalist/presenter looking to the future - need advice](https://news.ycombinator.com/item?id=2863580) · [6] [DEVELOPING A TAXONOMY OF LADDER CLIMBING TECHNIQUES](https://digitalcommons.mtech.edu/grad_rsch/233) · [7] [The History of Hubble Tension And the explanation of the spacetime ladder theory](https://doi.org/10.5281/zenodo.21230375) · [8] [The Limits of Spacetime Ladder Theory: MH370 All Alive](https://doi.org/10.5281/zenodo.20400775)</sub>
+**Key points:**
+- **Timeline:** Late December 2026 buildup → December 24 threats → December 28 airstrikes [3]
+- **Assets involved:** Warships, tanker aircraft, reconnaissance flights, Guantanamo Bay exercises, U.S [3]. warship near Cuba
+- **Justification:** Cuba deemed a threat to national security; warehouses housing military drones targeted [3]
+- **Broader context:** Part of a realist international order where powerful states replace international law; regime change operations in Venezuela and Iran context; preparation for post-communist Cuba's political transformation [4]
+- **Regional implications:** Implications for Chinese and Russian operatives in Cuba; stabilization and transition plans needed for post-Cuba scenario [5]
 
-### Filling arbitrary shapes with non-overlapping procedural floral patterns — what is this about and why does it matter?
-
-<sub>▲ 591 points on Hacker News · 46 comments</sub>
-
-Filling arbitrary shapes with non-overlapping procedural floral patterns is a computational geometry problem that places floral motifs inside a target shape without overlap, maximizing coverage or aesthetic density. It matters because it enables automated decoration of complex surfaces—from architectural ornaments to digital art—while preserving the organic feel of hand-crafted patterns.
-
-Key points from the search results: [4]
-
-- **Non-overlapping placement** is central. Result [1] describes a system that fills arbitrary shapes with procedural floral patterns that do not overlap, ensuring each motif occupies distinct space within the boundary. This is distinct from result [2], which focuses on *overlapping* objects to cover maximal interior volume (packing/covering problem).
-
-- **Procedural generation** uses algorithmic rules rather than pre-drawn assets. Result [3] explains that metaballs (density-distribution-based primitives) can generate smooth, curved floral-like shapes governed by rotational symmetry and repetition, allowing efficient creation of ornate patterns without manual design.
-
-- **Shape adaptability** is a core challenge. The system in [1] handles "arbitrary shapes," meaning the algorithm must conform floral patterns to non-rectangular boundaries—a useful capability for real-world applications like wallpaper, fabric design, or 3D surface decoration.
-
-- **Artistic control** is a related theme. Result [5] surveys control mechanisms for creative pattern generation, noting that artists need flexible tools to guide repetition, directionality, and placement—suggesting that purely autonomous filling may require artist overrides for optimal results.
-
-- **Comparison to related problems**: Result [2] treats filling as a spatial subdivision problem akin to packing, where overlapping n-balls maximize covered volume. Result [7] addresses line filling in 2D shapes for embroidery, using skeleton-based segmentation to place stitch directions—closely related but focused on linear marks rather than floral motifs.
-
-In summary, this topic bridges computational geometry, procedural graphics, and artistic design. It enables scalable decoration of complex forms while balancing automation with creative control [5].
-
-<sub>Sources: [1] [Filling arbitrary shapes with non-overlapping procedural floral patterns](https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/) · [2] [Optimal Filling of Shapes](https://doi.org/10.1103/physrevlett.108.198304) · [3] [Procedural Generation of Ornate Patterns by Using Metaballs](https://openalex.org/W2269989585) · [4] [Three-dimensional shape restoration and recognition methods](http://dl.acm.org/citation.cfm?id=2049149) · [5] [A Survey of Control Mechanisms for Creative Pattern Generation](https://doi.org/10.1111/cgf.142658) · [6] [On the possibilities and limitations of modeling the elastic properties of textured multi-phase materials](https://doi.org/10.1088/1757-899x/82/1/012005) · [7] [Segmentation and Line Filling of 2D Shapes](https://doi.org/10.20381/ruor-6399) · [8] [Recursive Procedural Tonal Art Maps](http://hdl.handle.net/11025/11914)</sub>
-
-### New Collision Attacks on SHA-512 — what is this about and why does it matter?
-
-<sub>▲ 543 points on Hacker News · 169 comments</sub>
-
-New Collision Attacks on SHA-512 refers to a cryptanalysis breakthrough announced on Hacker News (2026-12-27) detailing practical collision attacks against the SHA-512 hash function [1]. This matters because SHA-512 is a widely used cryptographic hash function in the SHA-2 family, and successful collision attacks undermine its security guarantees [2].
-
-The attack demonstrates that two different inputs can produce the same SHA-512 hash output, which compromises the function's collision resistance property. This has significant implications for security systems that rely on SHA-512 for data integrity, digital signatures, and password verification. If an attacker can generate collisions, they could potentially:
-
-- Create fraudulent documents with the same hash as legitimate ones
-- Bypass integrity checks in software distribution
-- Compromise password hashing systems
-- Undermine digital certificate validity
-
-The attack is particularly concerning because SHA-512 has been considered robust against collision attacks until now, and this development suggests fundamental weaknesses in the hash function's design. Organizations using SHA-512 for critical security functions should evaluate migrating to SHA-3 or other more resistant hash functions to maintain security assurances.
-
-<sub>Sources: [1] [New Collision Attacks on SHA-512](https://eprint.iacr.org/2026/3595) · [2] [Length extension attack](https://en.wikipedia.org/wiki/Length_extension_attack) · [3] [Chosen-Prefix Collisions on AES-like Hashing](https://doi.org/10.46586/tosc.v2024.i4.64-96) · [4] [Parallelization of Rainbow Tables Generation Using Message Passing Interface: A Study on NTLMv2, MD5, SHA-256 and SHA-512 Cryptographic Hash Functions](https://doi.org/10.3390/app15158152) · [5] [Practical Collision Attacks against Round-Reduced SHA-3](https://doi.org/10.1007/s00145-019-09313-3) · [6] [Practical Free-Start Collision Attacks on 76-step SHA-1](https://doi.org/10.1007/978-3-662-47989-6_30) · [7] [A Hybrid Cryptographic Framework for Secure IoT Communication Integrating AES ECDH and SHA 512](https://doi.org/10.56975/jetir.v13i2.575293) · [8] [SHA-1](https://en.wikipedia.org/wiki/SHA-1)</sub>
+<sub>Sources: [1] [US launches airstrikes on Cuba after threatening the island for months](https://apnews.com/live/trump-says-us-has-launched-strikes-on-cuba-12-28-2026) · [2] [US launches airstrikes on Cuba](https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1) · [3] [2026 United States military buildup near Cuba](https://en.wikipedia.org/wiki/2026_United_States_military_buildup_near_Cuba) · [4] [The Capture of Venezuela’s President, Greenland Security and Airstrikes against Iran: A New World Order?](https://doi.org/10.17265/2328-2134/2026.01.001) · [5] [Thinking About the Western Hemisphere After Communist Cuba](https://doi.org/10.55540/0031-1723.3416) · [6] [U.S. warship spotted near Cuba as Trump weighs military action](https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469) · [7] [Cuba on edge as rumors of potential U.S. military action rattle island](https://www.reuters.com/world/americas/cuba-edge-rumors-potential-us-military-action-rattle-island-2026-12-24/) · [8] [Cuba in U.S. Security Perspective](https://doi.org/10.4324/9780429269875-4)</sub>
 
 ### What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?
 
-<sub>★ 8,775 GitHub stars since 2026-12-24 · Rust</sub>
+<sub>★ 10,538 GitHub stars since 2026-12-24 · Rust</sub>
 
-Windows 11 is the current major release of Microsoft's Windows NT operating system, released on October 5, 2021, as a free upgrade for Windows 10 devices meeting system requirements [1]. It introduced a redesigned Windows shell influenced by the canceled Windows 10X project, featuring a centered Start menu, a separate "Widgets" panel replacing live tiles, and new window management features, along with gaming technologies like Auto HDR and DirectStorage from Xbox Series X/S [1].
+The new open-source project "smooth" is a Rust-based shell replacement for Windows 11 that provides a custom bar, home panel, Start menu, and window switcher, and it is gaining attention because users have reported it running up to 10x faster than Microsoft's native shell components like Task Manager, File Explorer, and the taskbar [7]. This performance improvement is notable given that Windows 11 itself introduced a redesigned shell influenced by the canceled Windows 10X project [1], and the "smooth" project represents a community-driven Rust rewrite of that shell. While Microsoft has denied rewriting Windows 11 in Rust using AI [5], the existence of "smooth" and other Rust-focused Windows 11 projects like AutumnDeck [6] and Clipd [2] demonstrates significant community interest in Rust for Windows systems programming, including kernel-level experimentation [4]. A key pitfall to note is that these Rust shell replacements operate at the system level and may require careful compatibility considerations with Windows 11's updated shell features.
 
-A notable development in the Windows 11 ecosystem is the emergence of open-source Rust projects. Clipd is a clipboard manager for Windows 11 written in Rust [2], and AutumnDeck is a native Rust taskbar and widget suite for Windows 11 [6]. Additionally, the first Rust code appeared in the Windows 11 kernel in 2023 [4], though Microsoft has denied rewriting Windows 11 in Rust using AI [5].
-
-```python
-import ctypes
-import sys
-
-# Minimal example: enumerate top-level windows on Windows 11
-# Uses ctypes to call user32 EnumWindows API
-# Requires Windows 10+ / Windows 11 for full compatibility
-
-def enum_windows_callback(hwnd, lparam):
-    """Callback called for each top-level window."""
-    if ctypes.windll.user32.IsWindowVisible(hwnd):
-        length = ctypes.windll.user32.GetWindowTextLengthW(hwnd)
-        if length > 0:
-            buf = ctypes.create_unicode_buffer(length + 1)
-            ctypes.windll.user32.GetWindowTextW(hwnd, buf, length + 1)
-            print(f"[PID {lparam}] {buf.value}")
-    return True
-
-if __name__ == "__main__":
-    ctypes.windll.user32.EnumWindows(enum_windows_callback, 0)
-```
-
-**Pitfall:** The `EnumWindows` API enumerates only top-level windows and requires the process to have appropriate window enumeration privileges. On Windows 11, some system windows may not be visible or accessible depending on User Account Control (UAC) settings and window station permissions. Ensure the script is run with sufficient privileges to avoid "Access is denied" errors.
-
-<sub>Sources: [1] [Windows 11](https://en.wikipedia.org/wiki/Windows_11) · [2] [Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust](https://github.com/Brumbelow/clipd) · [3] [windows.create()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create) · [4] [First Rust code in the Windows 11 kernel](https://www.thurrott.com/windows/windows-11/282995/first-rust-code-shows-up-in-the-windows-11-kernel) · [5] [Microsoft denies rewriting Windows 11 in Rust using AI](https://www.windowslatest.com/2025/12/24/microsoft-denies-rewriting-windows-11-using-ai-after-an-employees-one-engineer-one-month-one-million-code-post-on-linkedin-causes-outrage/) · [6] [Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite](https://github.com/Shreyas123g/AutumnDeck) · [7] [Open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette) · [8] [Show HN: Pluely v0.1.5 Released, Open Source Invisible AI Assistant](https://pluely.com/downloads)</sub>
+<sub>Sources: [1] [Windows 11](https://en.wikipedia.org/wiki/Windows_11) · [2] [Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust](https://github.com/Brumbelow/clipd) · [3] [windows.create()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create) · [4] [First Rust code in the Windows 11 kernel](https://www.thurrott.com/windows/windows-11/282995/first-rust-code-shows-up-in-the-windows-11-kernel) · [5] [Microsoft denies rewriting Windows 11 in Rust using AI](https://www.windowslatest.com/2025/12/24/microsoft-denies-rewriting-windows-11-using-ai-after-an-employees-one-engineer-one-month-one-million-code-post-on-linkedin-causes-outrage/) · [6] [Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite](https://github.com/Shreyas123g/AutumnDeck) · [7] [I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster](https://www.windowslatest.com/2026/12/28/i-tested-a-free-rust-rebuild-of-windows-11s-shell-and-it-ran-up-to-10x-faster-than-microsofts-from-task-manager-to-file-explorer-and-the-taskbar/) · [8] [Open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette)</sub>
 
