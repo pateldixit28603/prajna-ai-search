@@ -1,142 +1,119 @@
-# Prajna Daily — 2026-12-27
+# Prajna Daily — 2026-12-28
 
-_What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (9/9 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
+_What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (7/7 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
 
 ## AI & ML
 
-### Frontier AI arrives in laptop-sized open models approximately 11 months later — what is this about and why does it matter?
-
-<sub>▲ 1,132 points on Hacker News · 445 comments</sub>
-
-Frontier AI arriving in laptop-sized open models approximately 11 months after its initial release marks a significant milestone in making advanced AI accessible on personal devices [1]. This development matters because it democratizes access to cutting-edge AI capabilities, allowing users to run powerful models locally without relying on cloud services or expensive hardware. The 11-month gap suggests a maturation period where the technology becomes optimized enough to fit within the constraints of laptop form factors while maintaining performance levels comparable to larger, cloud-based systems.
-
-This trend aligns with the broader open-source AI movement, where models like TinyLlama [2] demonstrate that compact architectures can achieve remarkable performance despite their small size. The availability of open models on laptops enables offline operation, enhanced privacy, and reduced latency for applications ranging from creative work to code assistance. However, as noted in domain-specific translation studies [5], even advanced open models still face quality gaps compared to specialized systems in certain tasks, highlighting that "laptop-sized" doesn't automatically mean "task-ready" for all applications.
-
-The implications extend to geopolitical dynamics as well. Open-source AI has become a major issue in international competition, with varying "Openness Index" scores across different regions [3]. Models developed by companies in different regions show significant disparities in transparency, with some scoring substantially higher on openness metrics than others. This accessibility wave, combined with the transparency variations, suggests that laptop-sized frontier AI could reshape both technological capability and global power structures in the coming years.
-
-<sub>Sources: [1] [Frontier AI arrives in laptop-sized open models approximately 11 months later](https://epoch.ai/data-insights/laptop-open-models-eci-gap) · [2] [TinyLlama: An Open-Source Small Language Model](https://doi.org/10.48550/arxiv.2401.02385) · [3] [Open-source artificial intelligence](https://en.wikipedia.org/wiki/Open-source_artificial_intelligence) · [4] [Open-Ethical AI: Advancements in Open-Source Human-Centric Neural Language Models](https://doi.org/10.1145/3703454) · [5] [Domain-Specific Translation with Open-Source Large Language Models: Resource-Oriented Analysis](https://arxiv.org/abs/2412.05862v4) · [6] [Stress-Testing Frontier AI for Africa: A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation](https://doi.org/10.5281/zenodo.24658654) · [7] [Deployment Corrections: An incident response framework for frontier AI models](https://doi.org/10.48550/arxiv.2310.00328) · [8] [Gemma (language model)](https://en.wikipedia.org/wiki/Gemma_(language_model))</sub>
-
 ### What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?
 
-<sub>★ 6,728 GitHub stars since 2026-12-24 · Go</sub>
+<sub>★ 6,911 GitHub stars since 2026-12-24 · Go</sub>
 
-ALMA (Automated meta-Learning of Memory designs for Agentic systems) is an open-source framework introduced in a 2026 arxiv paper [1] that meta-learns memory designs to replace hand-engineered ones, enabling agentic systems to continually learn across diverse domains. It employs a Meta Agent that searches over memory designs expressed as executable code, theoretically allowing the discovery of arbitrary memory designs including database schemas and their retrieval and update mechanisms [1]. Extensive experiments across four sequential decision-making domains demonstrate that learned memory designs enable more effective and efficient learning from experience than state-of-the-art human-crafted memory designs on all benchmarks [1]. The statelessness of foundation models bottlenecks agentic systems' ability to continually learn, making memory modules essential for retaining and reusing past experience [1].
+Cua-Bench is a unified open-source framework for benchmarking and developing AI agents in GUI environments, supporting evaluation across Windows, macOS, Linux, and Android with tools for task generation, RL training, and real-time monitoring [1]. React Native is an open-source UI framework by Meta for building cross-platform mobile and desktop apps on Android, iOS, macOS, Windows, and Web [2]. macOSWorld is a multilingual GUI benchmark with 202 tasks across 30 applications in 5 languages, revealing a performance gap between proprietary agents (>30% success) and open-source models (<5%) [3]. MMBench-GUI is a hierarchical evaluation framework covering Windows, macOS, Linux, iOS, Android, and Web, introducing the EQA metric to measure task success alongside action redundancy [4]. MacArena is a benchmark of 421 tasks on 50 applications using Apple's native Virtualization on Apple Silicon, showing that model rankings invert on macOS-native tasks, indicating the platform's unique GUI challenges [5]. Robust Agents in Open-Ended Worlds explores AI robustness across environments like MiniHack and video games, focusing on generalization to novel scenarios [6]. Steam is a Valve digital distribution platform for PC games, later ported to macOS (2010) and Linux (2013) [7].
 
-MobileUse is a GUI agent with hierarchical reflection for autonomous mobile operation published in 2025 [7][8]. It introduces a hierarchical reflection architecture enabling self-monitoring, error detection, and recovery across multiple temporal scales, plus a proactive exploration module to tackle the cold-start problem [7]. Evaluations on AndroidWorld and AndroidLab benchmarks show success rates of 62.9% and 44.2% respectively, establishing new state-of-the-art performance [7][8]. To facilitate real-world applications, an out-of-the-box toolkit for automated task execution on physical mobile devices was released on GitHub [7][8].
-
-Herd is a Go sidecar designed to stop stateful processes like Puppeteer/LLMs from OOM, introduced in a 2026 Hacker News Show HN [6]. It uses a persistent gRPC/Unix socket stream as a dead-man's switch; if the client script dies, the stream breaks and Herd instantly fires a SIGKILL to the worker process relying on Pdeathsig on Linux [6]. For heavy data, HTTP traffic routes through Herd's internal proxy directly to the active process port [6]. The project aims to eventually become a multi-node distributed mesh with a Redis registry for routing clients to pods holding their stateful memory [6].
-
-Agent-desktop is a cross-platform CLI for structured desktop automation through the accessibility tree, released as a 2026 Show HN [4]. It exposes 53 commands with JSON output so an LLM can inspect and operate native apps without screenshots or vision models [4]. A typical loop involves snapshot, decide, act, and snapshot again [4]. The main design problem was context size, as naive approaches dumping full accessibility trees can exceed 50,000 tokens, making them impractical [4].
-
-Vy is a cross-platform AI agent that automates apps without APIs, shown in a 2026 Show HN [5]. It sees the screen and controls mouse and keyboard to automate workflows across apps, including those without APIs [5]. It works best for tasks explainable in a paragraph that take a human a few minutes, not hours, and workflows involving clicking, typing, scrolling, and copying between known tools [5]. It does not depend on app-specific APIs or DOM selectors, operating on what is actually on screen [5].
-
-<sub>Sources: [1] [Learning to Continually Learn via Meta-learning Agentic Memory Designs](https://arxiv.org/abs/2602.07755v1) · [2] [Show HN: Yeehaw – Infrastructure as Farm](https://github.com/Colmbus72/yeehaw) · [3] [After Show HN: Targeting the Bot Storm](https://news.ycombinator.com/item?id=49545488) · [4] [Show HN: Agent-desktop – Native desktop automation CLI for AI agents](https://github.com/lahfir/agent-desktop) · [5] [Show HN: Vy, a cross platform AI agent that automates apps without APIs](https://vercept.com/) · [6] [Show HN: Herd – A Go sidecar to stop stateful processes Puppeteer/LLMs from OOM](https://news.ycombinator.com/item?id=47511866) · [7] [MobileUse: A GUI Agent with Hierarchical Reflection for Autonomous Mobile Operation](https://doi.org/10.48550/arxiv.2507.16853) · [8] [MobileUse: A Hierarchical Reflection-Driven GUI Agent for Autonomous Mobile Operation](https://doi.org/10.52202/085713-1347)</sub>
+<sub>Sources: [1] [Show HN: Cua-Bench – a benchmark for AI agents in GUI environments](https://github.com/trycua/cua) · [2] [React Native](https://en.wikipedia.org/wiki/React_Native) · [3] [macOSWorld: A Multilingual Interactive Benchmark for GUI Agents](https://doi.org/10.52202/085713-4468) · [4] [MMBench-GUI: A Unified Hierarchical Evaluation Framework for Multi-Platform GUI Agents](https://doi.org/10.1109/cvpr54509.2026.00586) · [5] [MacArena: Benchmarking Computer Use Agents on an Online macOS Environment](https://doi.org/10.48550/arxiv.2606.06560) · [6] [Robust Agents in Open-Ended Worlds](https://doi.org/10.48550/arxiv.2512.08139) · [7] [Steam (service)](https://en.wikipedia.org/wiki/Steam_(service)) · [8] [After Show HN: Targeting the Bot Storm](https://news.ycombinator.com/item?id=49545488)</sub>
 
 ### What does the new AI research paper "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements" propose, and why does it matter?
 
-<sub>▲ 228 upvotes on Hugging Face Daily Papers</sub>
+<sub>▲ 230 upvotes on Hugging Face Daily Papers</sub>
 
-The paper "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements" proposes a benchmark designed to evaluate coding agents on browser-based 3D games as user requirements evolve over time [1]. It matters because it addresses a critical gap in current evaluation: standard tests often miss broken features introduced by changing requirements or unfairly penalize requested changes. The benchmark follows 65 games through 529 user requests, tracking how agents handle persistent earlier requirements alongside new ones [1].
+The paper introduces **3DGameAgentBench**, a benchmark that evaluates coding agents on browser-based 3D games across 529 evolving user requests [1]. It matters because it reveals that agents can pass final-turn tests while breaking earlier requirements, with 25 of 53 fully-passing builds failing at least one earlier test [1]. This exposes a critical gap in how AI-assisted game development handles iterative changes, ensuring that new rules do not silently break existing features.
 
-Key contributions include:
-- A methodology that uses request history to determine which behaviors to test for each saved build [1]
-- The finding that among 25 agent configurations, the top two switched places when tests for earlier requirements were added [1]
-- Analysis of 1,525 builds showing that 25 of 53 agents passing final-turn tests failed at least one earlier test [1]
-- A study of 19 rule changes where 72 of 76 runs met the new requirement when it took effect, and all 72 maintained compliance through delivery [1]
-
-The benchmark reveals that evaluating only final-turn tests can mask persistent issues, making it essential to test both earlier and final requirements to accurately assess agent reliability in dynamic development environments.
-
-<sub>Sources: [1] [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](https://doi.org/10.48550/arxiv.2612.41291) · [2] [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](https://arxiv.org/abs/2612.41291v1)</sub>
+<sub>Sources: [1] [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](https://doi.org/10.48550/arxiv.2612.41291)</sub>
 
 ### What does the new AI research paper "RSIBench: Can AI Agents Improve Their Own Harnesses?" propose, and why does it matter?
 
 <sub>▲ 186 upvotes on Hugging Face Daily Papers</sub>
 
-RSIBench proposes a benchmark to test whether AI agents can improve their own "harnesses"—the prompts, tools, and control flow that shape how models operate—while keeping model weights fixed [1]. It introduces a recursive loop where an agent revises its harness using task trajectories; if the revision improves training performance, it replaces the current harness and the process repeats [1]. The benchmark evaluates the final harness on held-out tasks to measure "RSI lift," or generalization to unseen tasks [1]. It matters because it provides an empirical testbed for a concrete step toward recursive self-improvement, answering whether agents can harness improvements that transfer across domains [1][2].
+RSIBench proposes a benchmark to test whether AI agents can improve their own "harnesses"—the open-source software scaffolding that controls how models use context, tools, and feedback—under a recursive self-improvement loop where model weights stay fixed [1]. It matters because it provides the first empirical testbed for a concrete step toward recursive self-improvement: determining if agents can generalize harness improvements to unseen tasks [1][2].
 
-Key findings show that Claude Opus 5 achieves an RSI lift of +8.33 percentage points across held-out tasks, while GPT-5.5 shows small, uneven gains that fail to generalize cross-domain [1][2]. The benchmark covers 100 tasks across Terminal, Environment Learning, Software Engineering, and Science, using seven models [1]. Results underscore that evaluating RSI on held-out tasks is critical, as gains on training tasks may not transfer [1][2]. Code and data are open-sourced at rsigym.org [1][2].
+The benchmark works by having agents revise their open-source Pi harness using task trajectories; if a revision improves performance on training tasks, it replaces the current harness, and the agent then uses the revised harness to solve new tasks and propose the next revision [1]. The key innovation is evaluating the final harness on held-out tasks to test generalization [1][2].
 
-<sub>Sources: [1] [RSIBench: Can AI Agents Improve Their Own Harnesses?](https://doi.org/10.48550/arxiv.2612.41450) · [2] [RSIBench: Can AI Agents Improve Their Own Harnesses?](https://arxiv.org/abs/2612.41450v1) · [3] [HarnessOpt-Bench: Evaluating LLMs at Harness Optimization](https://doi.org/10.48550/arxiv.2608.06301) · [4] [RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement](https://doi.org/10.48550/arxiv.2607.25886) · [5] [RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement](https://arxiv.org/abs/2607.25886v1) · [6] [VibeTraining-Bench: Data-Trainer-Harness Co-Design for Iterative System Improvement](https://doi.org/10.48550/arxiv.2610.26342) · [7] [EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?](https://doi.org/10.48550/arxiv.2610.04184) · [8] [RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?](https://doi.org/10.48550/arxiv.2611.24395)</sub>
+Results show significant variation across models [3]. Claude Opus 5 achieves an RSI lift of +8.33 percentage points across all held-out tasks, while GPT-5.5 shows small overall gain (+0.55 pp) with uneven performance—improving on Science training tasks but losing 8.33 pp on held-out tasks, highlighting the importance of held-out evaluation [1][2].
 
-## Science & Space
+The paper concludes that RSIBench provides an empirical testbed for whether models can revise their own harness under an inherited loop and generalize those gains to unseen tasks, with code and data available at rsigym.org [1][2].
 
-### The bitter lesson of biology: Compute doesn’t always win — what is this about and why does it matter?
-
-<sub>▲ 449 points on Hacker News · 456 comments</sub>
-
-The "bitter lesson" is a pattern in AI where general methods that scale with compute eventually overtake hand-coded, human-designed solutions [2]. As described in result [1], this principle suggests that raw computational power, rather than human ingenuity in algorithm design, becomes the primary driver of progress once systems can scale effectively. The lesson matters because it shifts focus toward scalable learning approaches—particularly those leveraging massive compute—over expert-crafted rules.
-
-In the specific context of retrosynthesis (predicting chemical syntheses), result [2] demonstrates this tension. General-purpose "minimal agent shells" like Freehand and Freehand+MLP, which rely on basic tools and scale with model improvement, outperform specialized harnesses like RetroGraft and AOT* on novel drug-like molecules [2]. Freehand variants achieve 16–29 percentage-point gains on plausible first routes while costing about one quarter of AOT*'s API price [2]. However, on known compounds, specialized RetroGraft still holds an edge, and the best general methods only match specialized planners at high reasoning effort [2]. This shows that while the bitter lesson predicts general methods will eventually dominate, specialized designs retain value in the near term, especially where precise chemical constraints matter.
-
-The broader implication across AI, as noted in result [7], is a "compute divide": unequal access to computational resources concentrates AI progress in large firms and elite universities, crowding out mid-tier and lower-tier institutions. This de-democratizes AI research, raising concerns about bias and fairness [7]. Meanwhile, result [3] shows the bitter lesson applied to neuroscience—scaling self-supervised learning across 900 subjects yields 15–27% improvements, proving that general, scalable methods can overcome domain-specific challenges like individual variation.
-
-<sub>Sources: [1] [The bitter lesson of biology: Compute doesn’t always win](https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology) · [2] [The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses](https://arxiv.org/abs/2612.38860v2) · [3] [The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning](https://doi.org/10.48550/arxiv.2406.04328) · [4] [Biologically plausible solutions for spiking networks with efficient coding](https://arxiv.org/abs/2210.07069v2) · [5] [Training Compute Thresholds: Features and Functions in AI Regulation](https://doi.org/10.48550/arxiv.2405.10799) · [6] [Show HN: ByteNite – Distributed compute meets serverless for AI and data](https://docs.bytenite.com) · [7] [The De-democratization of AI: Deep Learning and the Compute Divide in Artificial Intelligence Research](https://doi.org/10.48550/arxiv.2010.15581) · [8] [BBTA-001 — Biological, Biohybrid, and Thinking-Substrate Admissibility Framework: Recoverability Constraints for Organoid Intelligence, Neurotechnology, Wetware Computing, Synthetic Biology, and AI–Bio Convergence](https://doi.org/10.5281/zenodo.20262832)</sub>
-
-### Who or what is Cape Cod Space Force Station, and what are the key facts to know?
-
-<sub>👁 90,310 Wikipedia views yesterday</sub>
-
-Cape Cod Space Force Station is a United States Space Force station located in the northwest corner of Joint Base Cape Cod in Bourne, Massachusetts [1]. It began construction in 1976 as the Cape Cod Missile Early Warning Station and was renamed Cape Cod Air Force Station in 1982 before assuming its current name in 2021 [1].
-
-The station conducts missile warning and space surveillance operations via Space Delta 4's 6th Space Warning Squadron [2]. That squadron operates the PAVE PAWS radar to watch for missiles launched toward North America and was first organized in October 1979 [2]. Base administration is the responsibility of Buckley Garrison [1].
-
-The station is part of the Solid State Phased Array Radar System (SSPARS), which also includes radar sites at Beale AFB, RAF Fylingdales, and Thule Site J [4].
-
-<sub>Sources: [1] [Cape Cod Space Force Station](https://en.wikipedia.org/wiki/Cape_Cod_Space_Force_Station) · [2] [6th Space Warning Squadron](https://en.wikipedia.org/wiki/6th_Space_Warning_Squadron) · [3] [Cape Canaveral Space Force Museum](https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Force_Museum) · [4] [Clear Space Force Station](https://en.wikipedia.org/wiki/Clear_Space_Force_Station) · [5] [New Boston Space Force Station](https://en.wikipedia.org/wiki/New_Boston_Space_Force_Station) · [6] [Fall River/New Bedford Line](https://en.wikipedia.org/wiki/Fall_River/New_Bedford_Line) · [7] [Buckley Space Force Base](https://en.wikipedia.org/wiki/Buckley_Space_Force_Base) · [8] [Cavalier Space Force Station](https://en.wikipedia.org/wiki/Cavalier_Space_Force_Station)</sub>
-
-### Who or what is People's Liberation Army Rocket Force, and what are the key facts to know?
-
-<sub>👁 72,897 Wikipedia views yesterday</sub>
-
-The People's Liberation Army Rocket Force (PLARF) is the strategic and tactical missile force of the People's Republic of China, serving as the 4th branch of the PLA established on 1 July 1966 [1]. It manages China's land-based ballistic, hypersonic, and cruise missiles in both nuclear and conventional variants, with over 120,000 personnel and six operational ballistic missile "Bases" deployed across five theaters [1]. The force was renamed from the Second Artillery Corps on 1 January 2016 [1], and fields systems like the DF-26 intermediate-range ballistic missile, known as the "Guam Express" for its claimed ability to strike U.S. installations [2]. The PLARF also operates the road-mobile DF-31 ICBM, estimated in fewer than 30 units as of 2009 [4].
-
-<sub>Sources: [1] [People's Liberation Army Rocket Force](https://en.wikipedia.org/wiki/People%27s_Liberation_Army_Rocket_Force) · [2] [DF-26](https://en.wikipedia.org/wiki/DF-26) · [3] [Army Rocket Force Command](https://en.wikipedia.org/wiki/Army_Rocket_Force_Command) · [4] [DF-31](https://en.wikipedia.org/wiki/DF-31) · [5] [People's Liberation Army Strategic Support Force](https://en.wikipedia.org/wiki/People%27s_Liberation_Army_Strategic_Support_Force) · [6] [People's Liberation Army](https://en.wikipedia.org/wiki/People%27s_Liberation_Army) · [7] [Space force](https://en.wikipedia.org/wiki/Space_force) · [8] [People's Liberation Army Ground Force](https://en.wikipedia.org/wiki/People%27s_Liberation_Army_Ground_Force)</sub>
+<sub>Sources: [1] [RSIBench: Can AI Agents Improve Their Own Harnesses?](https://doi.org/10.48550/arxiv.2612.41450) · [2] [RSIBench: Can AI Agents Improve Their Own Harnesses?](https://arxiv.org/abs/2612.41450v1) · [3] [Recursive self-improvement of AI research agents](https://doi.org/10.48550/arxiv.2609.26457) · [4] [No-Code Intelligence: Building AI Agents with N8N](https://doi.org/10.36948/ijfmr.2025.v07i06.61680) · [5] [The Harness Is the Lab: Measured Self-Improvement for Ontology-Grounded AI Scientists](https://doi.org/10.5281/zenodo.24144799) · [6] [EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?](https://doi.org/10.48550/arxiv.2610.04184) · [7] [SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?](https://doi.org/10.48550/arxiv.2609.09113) · [8] [RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement](https://doi.org/10.48550/arxiv.2607.25886)</sub>
 
 ## Software & Dev Tools
 
+### Pulling Up the Ladder, Locking Down the Future — what is this about and why does it matter?
+
+<sub>▲ 979 points on Hacker News · 454 comments</sub>
+
+"Pulling Up the Ladder, Locking Down the Future" is a Hacker News story posted on 2026-12-27 by joshstrange that examines how established AI labs may restrict access to advanced models to maintain competitive advantage, effectively "pulling up the ladder" after themselves. The article argues that major labs justify limiting model capabilities under the guise of security, but this creates anti-competitive barriers that prevent other researchers from building on or near the AI frontier. It matters because it highlights a growing tension in AI development between open progress and centralized control, suggesting that a few labs holding proprietary models while kneecapping others trying to compete threatens broader innovation and raises concerns about who controls the future of AI technology.
+
+<sub>Sources: [1] [Pulling Up the Ladder, Locking Down the Future](https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/) · [2] [Not pulling up the ladder behind you](https://www.lesswrong.com/posts/k2kzawX5L3Z7aGbov/on-not-pulling-the-ladder-up-behind-you) · [3] [Ask HN: Is Claude Code nerfing AI and agent-harness projects?](https://news.ycombinator.com/item?id=50665232) · [4] [Ask HN: Would you be interested in a tool to manage your local dev dir?](https://news.ycombinator.com/item?id=35650253) · [5] [Ask HN: Radio journalist/presenter looking to the future - need advice](https://news.ycombinator.com/item?id=2863580) · [6] [DEVELOPING A TAXONOMY OF LADDER CLIMBING TECHNIQUES](https://digitalcommons.mtech.edu/grad_rsch/233) · [7] [The History of Hubble Tension And the explanation of the spacetime ladder theory](https://doi.org/10.5281/zenodo.21230375) · [8] [The Limits of Spacetime Ladder Theory: MH370 All Alive](https://doi.org/10.5281/zenodo.20400775)</sub>
+
 ### Filling arbitrary shapes with non-overlapping procedural floral patterns — what is this about and why does it matter?
 
-<sub>▲ 490 points on Hacker News · 38 comments</sub>
+<sub>▲ 591 points on Hacker News · 46 comments</sub>
 
-Filling arbitrary shapes with non-overlapping procedural floral patterns is a computational geometry problem that generates seamless, plant-like decorations inside irregular boundaries without overlaps. It matters because it enables automated, adaptive pattern design for digital art, textiles, architecture, and UI design, replacing manual layout with algorithmic efficiency.
+Filling arbitrary shapes with non-overlapping procedural floral patterns is a computational geometry problem that places floral motifs inside a target shape without overlap, maximizing coverage or aesthetic density. It matters because it enables automated decoration of complex surfaces—from architectural ornaments to digital art—while preserving the organic feel of hand-crafted patterns.
 
-Key points from the search results: [8]
+Key points from the search results: [4]
 
-- **Result [1]** describes the core problem: filling arbitrary shapes with non-overlapping procedural floral patterns, as discussed on Hacker News. This is a recent (2026) project that directly addresses the user's question.
-- **Result [3]** presents a related method using arbitrary quadrilateral tilings for digital art pattern generation. It supports real-time editing and generates periodic seamless patterns with global symmetry and controllable local details, adapting to any quadrilateral structure from rectangles to non-convex polygons [3].
-- **Result [2]** explores procedural generation of ornate patterns using metaballs, focusing on medallions with rotational symmetry and relief-like elements defined by acute angles.
-- **Result [4]** surveys control mechanisms for creative pattern generation, emphasizing the need for flexible artist intent and interactive design.
-- **Result [6]** discusses procedural generation of aesthetic patterns from dynamics and iteration processes, noting GPU implementation enables real-time generation with speed-ups of 1000–2500× compared to CPU.
+- **Non-overlapping placement** is central. Result [1] describes a system that fills arbitrary shapes with procedural floral patterns that do not overlap, ensuring each motif occupies distinct space within the boundary. This is distinct from result [2], which focuses on *overlapping* objects to cover maximal interior volume (packing/covering problem).
 
-The primary motivation is to automate the creation of complex, natural-looking patterns that adapt to arbitrary shapes, reducing designer workload while maintaining artistic control over symmetry, texture, and visual rhythm.
+- **Procedural generation** uses algorithmic rules rather than pre-drawn assets. Result [3] explains that metaballs (density-distribution-based primitives) can generate smooth, curved floral-like shapes governed by rotational symmetry and repetition, allowing efficient creation of ornate patterns without manual design.
 
-<sub>Sources: [1] [Filling arbitrary shapes with non-overlapping procedural floral patterns](https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/) · [2] [Procedural Generation of Ornate Patterns by Using Metaballs](https://openalex.org/W2269989585) · [3] [Digital Art Pattern Generation with Arbitrary Quadrilateral Tilings](https://doi.org/10.3390/sym17081315) · [4] [A Survey of Control Mechanisms for Creative Pattern Generation](https://doi.org/10.1111/cgf.142658) · [5] [gMotion: A Spatio-Temporal Grammar for the Procedural Generation of Motion Graphics](https://doi.org/10.20380/gi2018.14) · [6] [Procedural generation of aesthetic patterns from dynamics and iteration processes](https://doi.org/10.1515/amcs-2017-0058) · [7] [Techniques for the Generation of Arbitrary Three-Dimensional Shapes in Tile-Based Self-Assembly Systems](https://www.ronpub.com/ojiot/ojiot_2018v4i1n10_lau.html) · [8] [Significance of Configuration and Subassemblies in Sequential Procedural Instructions and Role of Text-Graphical Aid: An Explorative Study](https://doi.org/10.1109/tpc.2007.897618)</sub>
+- **Shape adaptability** is a core challenge. The system in [1] handles "arbitrary shapes," meaning the algorithm must conform floral patterns to non-rectangular boundaries—a useful capability for real-world applications like wallpaper, fabric design, or 3D surface decoration.
+
+- **Artistic control** is a related theme. Result [5] surveys control mechanisms for creative pattern generation, noting that artists need flexible tools to guide repetition, directionality, and placement—suggesting that purely autonomous filling may require artist overrides for optimal results.
+
+- **Comparison to related problems**: Result [2] treats filling as a spatial subdivision problem akin to packing, where overlapping n-balls maximize covered volume. Result [7] addresses line filling in 2D shapes for embroidery, using skeleton-based segmentation to place stitch directions—closely related but focused on linear marks rather than floral motifs.
+
+In summary, this topic bridges computational geometry, procedural graphics, and artistic design. It enables scalable decoration of complex forms while balancing automation with creative control [5].
+
+<sub>Sources: [1] [Filling arbitrary shapes with non-overlapping procedural floral patterns](https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/) · [2] [Optimal Filling of Shapes](https://doi.org/10.1103/physrevlett.108.198304) · [3] [Procedural Generation of Ornate Patterns by Using Metaballs](https://openalex.org/W2269989585) · [4] [Three-dimensional shape restoration and recognition methods](http://dl.acm.org/citation.cfm?id=2049149) · [5] [A Survey of Control Mechanisms for Creative Pattern Generation](https://doi.org/10.1111/cgf.142658) · [6] [On the possibilities and limitations of modeling the elastic properties of textured multi-phase materials](https://doi.org/10.1088/1757-899x/82/1/012005) · [7] [Segmentation and Line Filling of 2D Shapes](https://doi.org/10.20381/ruor-6399) · [8] [Recursive Procedural Tonal Art Maps](http://hdl.handle.net/11025/11914)</sub>
+
+### New Collision Attacks on SHA-512 — what is this about and why does it matter?
+
+<sub>▲ 543 points on Hacker News · 169 comments</sub>
+
+New Collision Attacks on SHA-512 refers to a cryptanalysis breakthrough announced on Hacker News (2026-12-27) detailing practical collision attacks against the SHA-512 hash function [1]. This matters because SHA-512 is a widely used cryptographic hash function in the SHA-2 family, and successful collision attacks undermine its security guarantees [2].
+
+The attack demonstrates that two different inputs can produce the same SHA-512 hash output, which compromises the function's collision resistance property. This has significant implications for security systems that rely on SHA-512 for data integrity, digital signatures, and password verification. If an attacker can generate collisions, they could potentially:
+
+- Create fraudulent documents with the same hash as legitimate ones
+- Bypass integrity checks in software distribution
+- Compromise password hashing systems
+- Undermine digital certificate validity
+
+The attack is particularly concerning because SHA-512 has been considered robust against collision attacks until now, and this development suggests fundamental weaknesses in the hash function's design. Organizations using SHA-512 for critical security functions should evaluate migrating to SHA-3 or other more resistant hash functions to maintain security assurances.
+
+<sub>Sources: [1] [New Collision Attacks on SHA-512](https://eprint.iacr.org/2026/3595) · [2] [Length extension attack](https://en.wikipedia.org/wiki/Length_extension_attack) · [3] [Chosen-Prefix Collisions on AES-like Hashing](https://doi.org/10.46586/tosc.v2024.i4.64-96) · [4] [Parallelization of Rainbow Tables Generation Using Message Passing Interface: A Study on NTLMv2, MD5, SHA-256 and SHA-512 Cryptographic Hash Functions](https://doi.org/10.3390/app15158152) · [5] [Practical Collision Attacks against Round-Reduced SHA-3](https://doi.org/10.1007/s00145-019-09313-3) · [6] [Practical Free-Start Collision Attacks on 76-step SHA-1](https://doi.org/10.1007/978-3-662-47989-6_30) · [7] [A Hybrid Cryptographic Framework for Secure IoT Communication Integrating AES ECDH and SHA 512](https://doi.org/10.56975/jetir.v13i2.575293) · [8] [SHA-1](https://en.wikipedia.org/wiki/SHA-1)</sub>
 
 ### What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?
 
-<sub>★ 8,201 GitHub stars since 2026-12-24 · Rust</sub>
+<sub>★ 8,775 GitHub stars since 2026-12-24 · Rust</sub>
 
-The new open-source project "smooth" is a bar, home panel, and window switcher for Windows 11, written entirely in Rust, and it is gaining attention as a native Rust alternative for customizing the Windows 11 UI experience [6].
+Windows 11 is the current major release of Microsoft's Windows NT operating system, released on October 5, 2021, as a free upgrade for Windows 10 devices meeting system requirements [1]. It introduced a redesigned Windows shell influenced by the canceled Windows 10X project, featuring a centered Start menu, a separate "Widgets" panel replacing live tiles, and new window management features, along with gaming technologies like Auto HDR and DirectStorage from Xbox Series X/S [1].
 
-For developers building native Windows applications with Rust, the Windows 11 kernel has already seen its first Rust code, signaling growing language support at the system level [4]. However, Microsoft has officially denied any effort to rewrite Windows 11 in Rust using AI [5].
+A notable development in the Windows 11 ecosystem is the emergence of open-source Rust projects. Clipd is a clipboard manager for Windows 11 written in Rust [2], and AutumnDeck is a native Rust taskbar and widget suite for Windows 11 [6]. Additionally, the first Rust code appeared in the Windows 11 kernel in 2023 [4], though Microsoft has denied rewriting Windows 11 in Rust using AI [5].
 
-Below is a minimal Rust example using the `windows` WebExtension API to create a new window, as documented on MDN [3].
+```python
+import ctypes
+import sys
 
-```javascript
-// Minimal WebExtension code to create a new window
-browser.windows.create({
-  url: "https://example.com",
-  type: "popup",
-  width: 400,
-  height: 300
-}).then(win => {
-  console.log("Created window ID:", win.id);
-}).catch(err => {
-  console.error("Failed to create window:", err);
-});
+# Minimal example: enumerate top-level windows on Windows 11
+# Uses ctypes to call user32 EnumWindows API
+# Requires Windows 10+ / Windows 11 for full compatibility
+
+def enum_windows_callback(hwnd, lparam):
+    """Callback called for each top-level window."""
+    if ctypes.windll.user32.IsWindowVisible(hwnd):
+        length = ctypes.windll.user32.GetWindowTextLengthW(hwnd)
+        if length > 0:
+            buf = ctypes.create_unicode_buffer(length + 1)
+            ctypes.windll.user32.GetWindowTextW(hwnd, buf, length + 1)
+            print(f"[PID {lparam}] {buf.value}")
+    return True
+
+if __name__ == "__main__":
+    ctypes.windll.user32.EnumWindows(enum_windows_callback, 0)
 ```
 
-**Pitfall:** The `windows.create()` API is asynchronous and returns a Promise [3]. Ensure your environment has the `browser` global (e.g., Firefox or Edge WebExtensions) and proper permissions for `windows` in your `manifest.json`. Positional arguments like `left` and `top` are ignored for panel or popup window types in older Firefox versions; use `windows.update()` as a workaround if needed [3].
+**Pitfall:** The `EnumWindows` API enumerates only top-level windows and requires the process to have appropriate window enumeration privileges. On Windows 11, some system windows may not be visible or accessible depending on User Account Control (UAC) settings and window station permissions. Ensure the script is run with sufficient privileges to avoid "Access is denied" errors.
 
-<sub>Sources: [1] [Windows 11](https://en.wikipedia.org/wiki/Windows_11) · [2] [Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust](https://github.com/Brumbelow/clipd) · [3] [windows.create()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create) · [4] [First Rust code in the Windows 11 kernel](https://www.thurrott.com/windows/windows-11/282995/first-rust-code-shows-up-in-the-windows-11-kernel) · [5] [Microsoft denies rewriting Windows 11 in Rust using AI](https://www.windowslatest.com/2025/12/24/microsoft-denies-rewriting-windows-11-using-ai-after-an-employees-one-engineer-one-month-one-million-code-post-on-linkedin-causes-outrage/) · [6] [Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite](https://github.com/Shreyas123g/AutumnDeck) · [7] [Open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette) · [8] [Ask HN: What Stack for mobile/desktop cross-platform native development in 2021?](https://news.ycombinator.com/item?id=28934879)</sub>
+<sub>Sources: [1] [Windows 11](https://en.wikipedia.org/wiki/Windows_11) · [2] [Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust](https://github.com/Brumbelow/clipd) · [3] [windows.create()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create) · [4] [First Rust code in the Windows 11 kernel](https://www.thurrott.com/windows/windows-11/282995/first-rust-code-shows-up-in-the-windows-11-kernel) · [5] [Microsoft denies rewriting Windows 11 in Rust using AI](https://www.windowslatest.com/2025/12/24/microsoft-denies-rewriting-windows-11-using-ai-after-an-employees-one-engineer-one-month-one-million-code-post-on-linkedin-causes-outrage/) · [6] [Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite](https://github.com/Shreyas123g/AutumnDeck) · [7] [Open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette) · [8] [Show HN: Pluely v0.1.5 Released, Open Source Invisible AI Assistant](https://pluely.com/downloads)</sub>
 
