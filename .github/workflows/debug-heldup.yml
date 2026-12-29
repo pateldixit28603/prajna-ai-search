@@ -10,16 +10,8 @@ jobs:
     steps:
       - run: |
           SITE=https://prajna-ai-search-l11b.onrender.com
-          curl -s -m 60 "$SITE/api/health" | head -c 1500; echo
-          for q in "What is retrieval-augmented generation?" "Attention is all you need transformer"; do
-            curl -s -m 120 -X POST "$SITE/api/search" -H "Content-Type: application/json" -d "{\"query\":\"$q\",\"focus\":\"academic\"}" > out.txt
-            python3 - <<'PY'
-          import json
-          ev=[json.loads(l[5:]) for l in open('out.txt') if l.startswith('data:')]
-          for e in ev:
-              if e.get('type')=='sources':
-                  print('SOURCES', [(s['n'], s.get('source'), s['url'][:60]) for s in e['sources']], e.get('warnings'))
-              if e.get('type') in ('done','error'): print(e)
-          ans=''.join(e.get('text','') for e in ev if e.get('type')=='token'); print('ANSWER', ans[:400])
-          PY
-          done
+          curl -s -m 150 -X POST "$SITE/api/heldup" -H "Content-Type: application/json" -d '{"turn_id":10,"thread_id":"0b7a5173b822455d"}' | python3 -c "
+          import json,sys; d=json.load(sys.stdin)
+          print('RES', d.get('mode'), d.get('seconds'), d.get('summary'), d.get('warnings'), d.get('detail'))
+          for p in d.get('papers',[]): print('PAPER', p['n'], p.get('ok'), p['title'][:60], p.get('status'), p.get('cited_by'), p.get('verdict'), [(w['stance'], w['title'][:50]) for w in p.get('later',[])])
+          "
