@@ -51,7 +51,7 @@ CACHE_TTL = 6 * 3600
 CACHE_MAX = 32
 STANCES = ("confirms", "builds", "questions", "mentions")
 WORK_FIELDS = ("id,doi,title,publication_year,publication_date,type,cited_by_count,is_retracted,primary_location,"
-               "locations,open_access,counts_by_year,authorships")
+               "locations,open_access,counts_by_year,authorships,abstract_inverted_index")
 LATER_FIELDS = "id,doi,title,publication_year,type,cited_by_count,is_retracted,primary_location,abstract_inverted_index,authorships"
 CRITIQUE = ("retraction OR retracted OR erratum OR corrigendum OR correction OR \"comment on\" OR \"reply to\" OR "
             "replication OR reproducibility OR reproduce OR limitations OR critique OR revisiting OR rethinking OR fails")
@@ -223,11 +223,15 @@ def summarize(papers: list[dict]) -> dict:
 
 
 SYSTEM = """You read the abstracts of later research works that CITE an earlier paper, and say what each one does
-with it, judging ONLY from that work's title and abstract:
-- "confirms": it reproduces, replicates or finds results consistent with the earlier paper's main claim;
-- "builds": it extends, improves or applies the earlier paper's method or idea (it relies on it being right);
-- "questions": it reports limitations, failures to replicate, errors, contradicting results, or argues against it;
-- "mentions": anything else (background, a survey, a different topic, or the abstract does not say).
+with the earlier paper's main claim or method (given with its abstract), judging ONLY from the later work's title and
+abstract:
+- "confirms": it reproduces or replicates the earlier paper's result, or its own findings agree with that claim;
+- "builds": it extends, improves or applies the earlier paper's method or idea, so it relies on it being sound;
+- "questions": it shows the earlier paper's claim or method is wrong, limited, not reproducible, fraudulent or
+  refuted (only if the criticism clearly targets that claim or method, not other approaches in general);
+- "mentions": anything else: background, surveys, studies about how the paper is cited, a different topic, or the
+  abstract does not say.
+Mind the direction: a work finding NO link where the earlier paper claimed one "questions" it.
 For every stance except "mentions" give "quote": 6 to 25 words copied EXACTLY from that work's abstract or title that
 show it. Do not guess beyond the text. Return ONLY compact JSON:
 {"works": [{"n": 1, "stance": "builds", "quote": "..."}]} with one entry per numbered work."""
@@ -281,7 +285,7 @@ class HeldUpService:
         self.headers = {"User-Agent": user_agent}
         self.mailto, self.api_key = mailto, api_key
         self.cache: dict[str, tuple[float, dict]] = {}
-        self.sem = asyncio.Semaphore(3)
+        self.sem = asyncio.Semaphore(2)
 
     async def _get(self, path: str = "", **params) -> dict:
         if self.mailto:
@@ -289,7 +293,7 @@ class HeldUpService:
         if self.api_key:
             params["api_key"] = self.api_key
         async with self.sem:
-            r = await polite_get(self.http, API + path, params, self.headers, self.timeout)
+            r = await polite_get(self.http, API + path, params, self.headers, self.timeout, retries=2)
         return r.json()
 
     def _remember(self, key: str, val: dict) -> dict:
@@ -433,7 +437,8 @@ class HeldUpService:
             lines = [f"{i}. {w['title']} ({w['year'] or 'n.d.'})\n   ABSTRACT: {w['abstract'][:ABSTRACT] or '(no abstract)'}"
                      for i, w in enumerate(works, 1)]
             msgs = [{"role": "system", "content": SYSTEM},
-                    {"role": "user", "content": f"EARLIER PAPER: {clean_text(rec.get('title') or '')} ({rec.get('publication_year') or ''})\n\n"
+                    {"role": "user", "content": f"EARLIER PAPER: {clean_text(rec.get('title') or '')} ({rec.get('publication_year') or ''})\n"
+                                                f"ITS ABSTRACT: {clean_text(rebuild_abstract(rec.get('abstract_inverted_index')))[:700] or '(none)'}\n\n"
                                                 f"LATER WORKS THAT CITE IT:\n" + "\n".join(lines)}]
             for m in dict.fromkeys([s.llm_model, s.llm_fast_model]):
                 try:
