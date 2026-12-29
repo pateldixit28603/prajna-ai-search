@@ -837,6 +837,39 @@ export async function getEditWatch(body: { turn_id: number; thread_id: string; r
   return r.json();
 }
 
+export type HeldStance = "confirms" | "builds" | "questions" | "mentions" | "unjudged";
+export type HeldVerdict = "retracted" | "questioned" | "holding" | "cited" | "early";
+export type HeldLater = {
+  id: string; title: string; year: number | null; url: string; venue: string | null; cited_by: number; authors: string[];
+  score: number; rerank: number | null; found_by: string; stance: HeldStance; quote: string; notice_kind: string; about: boolean;
+  abstract: string; dropped: string; retracted: boolean; openalex_url: string;
+};
+export type HeldPaper = {
+  n: number; ok: boolean; title: string; url: string; openalex_url?: string; all_citing_url?: string; year?: number | null; authors?: string[];
+  status?: { kind: "published" | "preprint" | "retracted" | "unknown"; venue: string | null; type: string; retracted: boolean; oa_url: string | null };
+  cited_by?: number;
+  citations?: { years: { year: number; count: number; partial: boolean }[]; trend: "rising" | "steady" | "fading" | "new" | "quiet" | "none"; last_full: number | null; last_full_year: number | null };
+  used_for?: { i: number; text: string }[]; later?: HeldLater[]; stances?: Record<HeldStance, number>; verdict?: HeldVerdict;
+};
+export type HeldUpResult = {
+  mode: "nvidia" | "partial" | "lexical" | "none"; model: string | null; rerank: string | null; question: string; papers: HeldPaper[];
+  summary: { retracted: number; questioned: number; holding: number; cited: number; early: number; papers: number; later_read: number;
+    citing_works: number; preprints: number; verdict: "retracted" | "questioned" | "holding" | "early" | "mixed" | "none" };
+  checked_at: string; warnings: string[]; seconds: number; cached?: boolean;
+};
+
+/** Held up? What later research says about the papers behind this answer (OpenAlex + NVIDIA Rerank 8B + Nemotron). */
+export async function getHeldUp(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<HeldUpResult> {
+  const r = await fetch(`${BASE}/api/heldup`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
+/** Sources that are research papers (OpenAlex or arXiv records): the ones Held up? can follow forward in time. */
+export const isPaper = (s: { source: string }) => s.source === "openalex" || s.source === "arxiv";
+
 export type CoverageStatus = "answered" | "skipped" | "unsourced" | "gap";
 export type CoverageItem = {
   i: number; q: string; status: CoverageStatus; answer_score: number; source_score: number; rerank: number | null;

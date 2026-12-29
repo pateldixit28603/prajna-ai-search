@@ -43,6 +43,7 @@ from .quiz import quiz as run_quiz
 from .citecheck import citecheck as run_citecheck
 from .origins import OriginsService
 from .editwatch import EditWatchService
+from .heldup import HeldUpService
 from .coverage import coverage as run_coverage
 from .easyread import LEVELS as EASY_LEVELS, easyread as run_easyread
 from .secondopinion import second_opinion as run_second_opinion
@@ -121,6 +122,9 @@ async def lifespan(app: FastAPI):
         app.state.origins = OriginsService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "editwatch", None):
         app.state.editwatch = EditWatchService(http, settings.user_agent, settings.http_timeout)
+    if not getattr(app.state, "heldup", None):
+        app.state.heldup = HeldUpService(http, settings.user_agent, settings.contact_email, settings.http_timeout,
+                                         api_key=settings.openalex_api_key)
     if not getattr(app.state, "benchmark", None):
         app.state.benchmark = BenchmarkService(http)
     if not getattr(app.state, "images", None):
@@ -304,7 +308,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "cite", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "origins", "editwatch", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "cite", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "origins", "editwatch", "heldup", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -915,6 +919,31 @@ async def editwatch_route(req: FactsRequest, request: Request):
         raise HTTPException(502, f"Edit watch failed: {type(e).__name__}. Try again in a moment.")
     if out["mode"] != "lexical" and not out["warnings"]:     # an hour, then the history is read again
         store.save_meta(turn["id"], "editwatch", out | {"_at": time.time()})
+    return out | {"cached": False}
+
+
+@app.post("/api/heldup")
+async def heldup_route(req: FactsRequest, request: Request):
+    """Held up? What later research says about the papers behind this answer: retractions, publication status,
+    citations per year, and the citing works that confirm, build on or question them (OpenAlex + NVIDIA Rerank 8B +
+    Nemotron, cached for 6 hours)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat"):
+        raise HTTPException(404, "Answer not found. Ask the question again to check its papers.")
+    cached = turn["meta"].get("heldup")
+    if cached and not req.refresh and time.time() - cached.get("_at", 0) < 6 * 3600:
+        return {k: v for k, v in cached.items() if k != "_at"} | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await request.app.state.heldup.check(request.app.state.engine, turn)
+    except Exception as e:
+        log.exception("held up failed")
+        raise HTTPException(502, f"Later research check failed: {type(e).__name__}. Try again in a moment.")
+    if out["mode"] in ("nvidia", "none") and not out["warnings"]:
+        store.save_meta(turn["id"], "heldup", out | {"_at": time.time()})
     return out | {"cached": False}
 
 

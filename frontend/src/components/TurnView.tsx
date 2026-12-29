@@ -1,12 +1,13 @@
-import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes, FileSearch, CalendarClock, ScrollText, FilePenLine } from "lucide-react";
+import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes, FileSearch, CalendarClock, ScrollText, FilePenLine, FlaskConical } from "lucide-react";
 import { useRef, useState } from "react";
-import { splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
+import { isPaper, splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
 import Agreement from "./Agreement";
 import AskSources from "./AskSources";
 import CiteCheck from "./CiteCheck";
 import Origins from "./Origins";
 import EditWatch from "./EditWatch";
+import HeldUp from "./HeldUp";
 import Coverage from "./Coverage";
 import EasyRead from "./EasyRead";
 import SecondOpinion from "./SecondOpinion";
@@ -112,7 +113,7 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "easyread" | "sources" | "citations" | "origins" | "edits" | "coverage" | "second" | "updates" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "trends" | "research" | "glassbox";
+type Tab = "answer" | "easyread" | "sources" | "citations" | "origins" | "edits" | "heldup" | "coverage" | "second" | "updates" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "trends" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "easyread", label: "Easy read", icon: BookA },
@@ -120,6 +121,7 @@ const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "citations", label: "Citations", icon: BadgeCheck },
   { id: "origins", label: "Originals", icon: ScrollText },
   { id: "edits", label: "Edit watch", icon: FilePenLine },
+  { id: "heldup", label: "Held up?", icon: FlaskConical },
   { id: "coverage", label: "Coverage", icon: ListChecks },
   { id: "second", label: "Second opinion", icon: Users },
   { id: "updates", label: "Update check", icon: CalendarClock },
@@ -177,7 +179,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
       )}
 
       <div className="scroll-thin mt-4 flex items-center gap-3.5 overflow-x-auto border-b border-line text-[13px] sm:gap-5 sm:text-sm">
-        {TABS.filter((x) => !chat || x.id === "answer").map(({ id: t, label, icon: Icon }) => (
+        {TABS.filter((x) => (!chat || x.id === "answer") && (x.id !== "heldup" || turn.sources.some(isPaper))).map(({ id: t, label, icon: Icon }) => (
           <button
             key={t}
             onClick={() => setTab(t)}
@@ -188,6 +190,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               : t === "citations" ? "Check every citation: does the cited source really back its sentence? Scored by NVIDIA Rerank 8B"
               : t === "origins" ? "Go one step further back than Wikipedia: the news articles, books and papers Wikipedia itself cites for each sentence"
               : t === "edits" ? "Was the Wikipedia text behind this answer edited in the last 30 days, or is the article being fought over? From Wikipedia's own edit history (NVIDIA Rerank 8B + Nemotron)"
+              : t === "heldup" ? "Has the research behind this answer held up? Retractions, preprints, and what later papers citing it say (OpenAlex + NVIDIA Rerank 8B + Nemotron)"
               : t === "coverage" ? "What a complete answer to this question needs, and which parts the answer and its sources really cover (NVIDIA Nemotron + Rerank 8B)"
               : t === "second" ? "A second, independent NVIDIA model answers from the same sources without seeing this answer: see where the two agree and differ"
               : t === "updates" ? "Is this answer still true? Prajna asks the question again today and shows point by point what changed since"
@@ -221,6 +224,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         <Origins turn={turn} threadId={threadId} />
       ) : tab === "edits" ? (
         <EditWatch turn={turn} threadId={threadId} />
+      ) : tab === "heldup" ? (
+        <HeldUp turn={turn} threadId={threadId} />
       ) : tab === "coverage" ? (
         <Coverage turn={turn} threadId={threadId} onAsk={onFollowup} />
       ) : tab === "second" ? (
@@ -319,6 +324,13 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                   className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
                   title="Was the Wikipedia text behind this answer edited in the last 30 days? Is the article contested?">
                   <FilePenLine size={13} /> Recently edited?
+                </button>
+              )}
+              {turn.answer && !chat && turn.turnId != null && turn.sources.some(isPaper) && (
+                <button onClick={() => { setTab("heldup"); top.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                  className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
+                  title="Was a paper behind this answer retracted, or questioned by later research?">
+                  <FlaskConical size={13} /> Has it held up?
                 </button>
               )}
               {turn.answer && !chat && turn.turnId != null && (
