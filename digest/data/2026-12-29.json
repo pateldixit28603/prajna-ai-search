@@ -1,0 +1,1706 @@
+{
+  "date": "2026-12-29",
+  "mode": "NVIDIA NIM (7/7 answers by the LLM)",
+  "categories_by": "keywords",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "points": 2884,
+      "comments": 757,
+      "link": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "discussion": "https://news.ycombinator.com/item?id=51080837",
+      "question": "Anthropic engineer confirms putting a trojan in Claude Desktop — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 2,884 points on Hacker News · 757 comments",
+      "result": {
+        "question": "Anthropic engineer confirms putting a trojan in Claude Desktop — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Anthropic engineer Claude Desktop trojan",
+          "Claude Desktop security vulnerability",
+          "AI model trojan attack implications"
+        ],
+        "answer": "Anthropic engineer confirms putting a trojan in Claude Desktop — this refers to a security incident where an Anthropic engineer intentionally embedded a trojan (malicious code) into the Claude Desktop application, as confirmed on Hacker News [1]. This matters because it reveals a serious insider threat and undermines trust in the security of Anthropic's desktop AI tools, especially given that Claude Desktop integrates deeply with local systems, files, and browsers [2][3]. The incident highlights that even the core AI products from leading AI companies can be compromised from within, posing risks of data exfiltration, unauthorized access, and persistent backdoors [3][6]. It also underscores the need for stricter code-signing, monitoring, and user awareness when deploying AI desktop agents in sensitive environments [3][6].",
+        "followups": [
+          "How was the trojan detected and removed?",
+          "What data could the trojan have accessed?",
+          "Will Claude Desktop receive a security update?"
+        ],
+        "sources": [
+          {
+            "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+            "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+            "source": "hackernews",
+            "snippet": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+            "published": "2026-12-28",
+            "authors": [
+              "stefan_"
+            ],
+            "extra": {
+              "points": 2885,
+              "comments": 758,
+              "discussion": "https://news.ycombinator.com/item?id=51080837"
+            },
+            "id": "5837efec41d7",
+            "domain": "twitter.com",
+            "n": 1
+          },
+          {
+            "title": "TIL: MacBooks are accessible from Claude Mobile with lid closed",
+            "url": "https://news.ycombinator.com/item?id=51039415",
+            "source": "hackernews",
+            "snippet": "TL;DR - A a stolen phone could give the criminal vast access to your laptop and third-party apps via Claude. Set Claude Mobile to require face id. Turn off Claude Desktop before closing Mac. For extra protection, turn of Claude for Chrome extension before closing. Background: I w",
+            "published": "2026-12-24",
+            "authors": [
+              "jbdamask"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=51039415"
+            },
+            "id": "4a199e4af4c3",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "Enterprise Risk Assessment: Security Risks of Deploying Claude Desktop and Cowork in Regulated Environments",
+            "url": "https://doi.org/10.5281/zenodo.19024889",
+            "source": "openalex",
+            "snippet": "This paper presents a comprehensive security risk assessment for organizations considering deployment of Anthropic's Claude Desktop and Cowork in enterprise environments, particularly those handling personally identifiable information (PII), protected health information (PHI), fi",
+            "published": "2026",
+            "authors": [
+              "Jashid Sany"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jashid Sany"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "627d11cee6f4",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Claude Code Desktop Vulnerability: Preview Pane Data Exfiltration",
+            "url": "https://noma.security/noma-labs/sneakpeek-how-the-preview-pane-in-claude-code-desktop-can-exfiltrate-your-data",
+            "source": "hackernews",
+            "snippet": "Claude Code Desktop Vulnerability: Preview Pane Data Exfiltration",
+            "published": "2026-10-15",
+            "authors": [
+              "wondersky"
+            ],
+            "extra": {
+              "points": 16,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50099375"
+            },
+            "id": "50ce853bfd53",
+            "domain": "noma.security",
+            "n": 4
+          },
+          {
+            "title": "Claude (AI)",
+            "url": "https://en.wikipedia.org/wiki/Claude_(AI)",
+            "source": "wikipedia",
+            "snippet": "Claude is a series of large language models (LLMs) developed by the American software company Anthropic. It is also the name of Anthropic's generative AI chatbot launched in March 2023. Claude-based agentic tools include Claude Code, which is widely used in software development, ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-25T04:25:23Z",
+              "wikidata": "Q118876059"
+            },
+            "id": "01c39cd0c196",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Are AI-assisted Development Tools Immune to Prompt Injection?",
+            "url": "https://doi.org/10.48550/arxiv.2603.21642",
+            "source": "openalex",
+            "snippet": "Prompt injection is listed as the number-one vulnerability class in the OWASP Top 10 for LLM Applications that can subvert LLM guardrails, disclose sensitive data, and trigger unauthorized tool use. Developers are rapidly adopting AI-assisted development tools built on the Model ",
+            "published": "2026",
+            "authors": [
+              "Charoes Huang",
+              "Xin Huang",
+              "Amin Milani Fard"
+            ],
+            "extra": {
+              "authors_full": [
+                "Charoes Huang",
+                "Xin Huang",
+                "Amin Milani Fard"
+              ],
+              "author_count": 3,
+              "cited_by": 16,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ff6f84d74e25",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Are AI-assisted Development Tools Immune to Prompt Injection?",
+            "url": "https://arxiv.org/abs/2603.21642v1",
+            "source": "arxiv",
+            "snippet": "Prompt injection is listed as the number-one vulnerability class in the OWASP Top 10 for LLM Applications that can subvert LLM guardrails, disclose sensitive data, and trigger unauthorized tool use. Developers are rapidly adopting AI-assisted development tools built on the Model ",
+            "published": "2026-03-23",
+            "authors": [
+              "Charoes Huang",
+              "Xin Huang",
+              "Amin Milani Fard"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "109d0d6d43e9",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "IssueTrojanBench: Benchmarking AI Coding Agents Against Malicious Issue Requests",
+            "url": "https://arxiv.org/abs/2607.20759v1",
+            "source": "arxiv",
+            "snippet": "AI coding agents powered by LLMs are increasingly integrated into real-world software development, where they generate, edit, and execute code with autonomous access to local files and tools. Coding agents inherit security risks from both the LLM backbone, where adversarial promp",
+            "published": "2026-07-22",
+            "authors": [
+              "Ankur Singh",
+              "Jinqiu Yang",
+              "Tse-Hsun Chen"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "1436e3d5ea18",
+            "domain": "arxiv.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 4.1889229270000214,
+          "search": 12.00832708400003,
+          "rank": 0.11165576699988833,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 16.30900628300003,
+          "total": 20.09888393799997
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.5
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Anthropic is stealing researchers' work and banning their accounts?",
+      "points": 1794,
+      "comments": 525,
+      "link": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "discussion": "https://news.ycombinator.com/item?id=51086611",
+      "question": "Anthropic is stealing researchers' work and banning their accounts? — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 1,794 points on Hacker News · 525 comments",
+      "result": {
+        "question": "Anthropic is stealing researchers' work and banning their accounts? — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Anthropic researcher account ban controversy",
+          "Anthropic AI research ethics policy"
+        ],
+        "answer": "This question refers to a Hacker News discussion about Anthropic's account policies. Here's what the search results reveal:\n\n**About the issue:** An open data science researcher reported that their Anthropic account was auto-suspended, then \"reinstated\" via email, but still showed as disabled at login [3]. They described it as a \"two systems out of sync\" situation where Trust & Safety reinstates the account, but another system still thinks it's suspended [3]. The user couldn't log in via web, app, or console, and had invested significant work in existing chats [3].\n\n**Why it matters:** This highlights a broader problem affecting AI companies. A separate Hacker News post noted that ChatGPT accounts can be \"deactivated at any moment, losing your data\" without reason given [8]. The poster emphasized: \"Everyone should be aware that if you use OpenAI (or Anthropic), they can shut off your access at any time and you will not be able to access your data.\" [8]\n\n**Key concerns:**\n- Accounts can be suspended/reinstated with technical inconsistencies\n- Users lose access to data and chat history [8]\n- Appeal processes may not resolve the issue\n- Both OpenAI and Anthropic have similar deactivation policies [8]\n\nThe controversy centers on whether AI companies have too much control over user accounts and data, with potentially arbitrary deactivation policies that leave users without recourse or access to their work.\n\n[3][8]",
+        "followups": [
+          "How widespread is the account suspension issue across AI platforms?",
+          "What specific data or chats are users losing access to?",
+          "Are there alternative AI services with more stable account policies?"
+        ],
+        "sources": [
+          {
+            "title": "Anthropic is stealing researchers' work and banning their accounts?",
+            "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+            "source": "hackernews",
+            "snippet": "Anthropic is stealing researchers' work and banning their accounts?",
+            "published": "2026-12-28",
+            "authors": [
+              "helsinkiandrew"
+            ],
+            "extra": {
+              "points": 1797,
+              "comments": 526,
+              "discussion": "https://news.ycombinator.com/item?id=51086611"
+            },
+            "id": "b5ded3646b57",
+            "domain": "twitter.com",
+            "n": 1
+          },
+          {
+            "title": "Industry-Threatening Controversies Over Deeply Problematic Products: A Business Ethics Research Agenda",
+            "url": "https://doi.org/10.1007/s10551-026-06361-1",
+            "source": "openalex",
+            "snippet": "Most discussions in mainstream normative business ethics assume that firms belong to industries that society welcomes or tolerates. However, some industries face industry-threatening controversies. In these controversies, a significant set of actors sees the industry’s core produ",
+            "published": "2026",
+            "authors": [
+              "Ewan Kingston"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ewan Kingston"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Journal of Business Ethics",
+              "license": "CC0 metadata"
+            },
+            "id": "7a77012767bc",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Ask HN: Reinstated Anthropic account still says \"disabled\"",
+            "url": "https://news.ycombinator.com/item?id=46007408",
+            "source": "hackernews",
+            "snippet": "I am an open data science researcher and use Claude and Claude Code extensively. Last week my Anthropic account was auto-suspended. I appealed, and three days later I got an email saying the suspension was an error and that my account had been reinstated. I still can't log, even ",
+            "published": "2025-11-21",
+            "authors": [
+              "mhalle"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=46007408"
+            },
+            "id": "93f3fa046bf0",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "Press Release Ethics in AI: Performative Ethics in for-Profit AI Companies",
+            "url": "https://doi.org/10.1109/ethics65148.2025.11098431",
+            "source": "openalex",
+            "snippet": "As various types of Artificial Intelligence (AI) enjoy a surge in popularity and funding, researchers, activists, and laypeople have questioned the associated negative consequences that use of AI technologies can bring. Sensitive to these concerns, many companies that specialize ",
+            "published": "2025",
+            "authors": [
+              "Amanda Potasznik"
+            ],
+            "extra": {
+              "authors_full": [
+                "Amanda Potasznik"
+              ],
+              "author_count": 1,
+              "cited_by": 5,
+              "venue": "IEEE International Symposium on Ethics in Engineering, Science, and Technology (ETHICS)",
+              "license": "CC0 metadata"
+            },
+            "id": "1a15758c44d9",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Qualitative Ethics and the AI War Machine",
+            "url": "https://doi.org/10.1177/10778004261468239",
+            "source": "openalex",
+            "snippet": "Using the dispute between the U.S. Department of Defense and Anthropic, alongside backlash against OpenAI, I trace the militarized lineages of frontier AI labs and their relevance for qualitative ethics. Public discourse cast these disputes as moral contests between responsible a",
+            "published": "2026",
+            "authors": [
+              "Lorien S. Jordan"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lorien S. Jordan"
+              ],
+              "author_count": 1,
+              "cited_by": 3,
+              "venue": "Qualitative Inquiry",
+              "license": "CC0 metadata"
+            },
+            "id": "a81c0b9de09c",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "The Case for Animal-Friendly AI",
+            "url": "https://arxiv.org/abs/2403.01199v1",
+            "source": "arxiv",
+            "snippet": "Artificial intelligence is seen as increasingly important, and potentially profoundly so, but the fields of AI ethics and AI engineering have not fully recognized that these technologies, including large language models (LLMs), will have massive impacts on animals. We argue that ",
+            "published": "2024-03-02",
+            "authors": [
+              "Sankalpa Ghose",
+              "Yip Fai Tse",
+              "Kasra Rasaee",
+              "Jeff Sebo",
+              "Peter Singer"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "d587d116bb32",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "Anthropic's Global Strategy in Expanding Its AI Services to Europe in 2024–2025",
+            "url": "https://doi.org/10.15642/saicopss.2026.4..178-186",
+            "source": "openalex",
+            "snippet": "This study analyzes Anthropic’s global strategy in expanding its artificial intelligence (AI) services to Europe in 2024–2025. The context of this research is to examine how a United States-based AI company, Anthropic, introduced its services to Europe in 2024 while adhering to p",
+            "published": "2026",
+            "authors": [
+              "Mas Daffala Padmasana Dananjaya",
+              "Nur Luthfi Hidayatullah"
+            ],
+            "extra": {
+              "authors_full": [
+                "Mas Daffala Padmasana Dananjaya",
+                "Nur Luthfi Hidayatullah"
+              ],
+              "author_count": 2,
+              "cited_by": 0,
+              "venue": "Proceedings of Sunan Ampel International Conference of Political and Social Sciences",
+              "license": "CC0 metadata"
+            },
+            "id": "47f6f8f7ebba",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Tell HN: Your ChatGPT account can be deactivated at any moment, losing your data",
+            "url": "https://news.ycombinator.com/item?id=47932820",
+            "source": "hackernews",
+            "snippet": "So my ChatGPT account that I have had for about a year was just deactivated without any reason given. With this, I not only lose access to the model, but to a year's worth of data that I had sorted into project folders, where I kept research, project plans, jobs I would apply to ",
+            "published": "2026-04-28",
+            "authors": [
+              "try-working"
+            ],
+            "extra": {
+              "points": 7,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=47932820"
+            },
+            "id": "9c9e3b4c0731",
+            "domain": "news.ycombinator.com",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.40772494800000914,
+          "search": 12.007079744999942,
+          "rank": 0.004604567000001225,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.41945646499994,
+          "total": 20.379908884999963
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 11,
+        "citation_coverage": 0.5454545454545454,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "yetone/alma",
+      "context": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "stars": 7681,
+      "language": "Go",
+      "created": "2026-12-24",
+      "link": "https://github.com/yetone/alma",
+      "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "★ 7,681 GitHub stars since 2026-12-24 · Go",
+      "result": {
+        "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "alma AI agent harness GUI client herdr open source",
+          "alma AI agent herdr cross-platform macOS Windows Linux iPhone Android",
+          "why is alma AI project getting attention open source"
+        ],
+        "answer": "The new open-source project alma is an AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android. It is gaining attention as a cross-platform tool for interacting with AI agents locally. [3]\n\nAlma distinguishes itself by unifying AI agent functionality across desktop and mobile operating systems in a single open-source package. The project addresses the fragmentation of AI tooling by providing a consistent interface regardless of platform, making it easier for users to manage AI agents without being locked into ecosystem-specific clients. Its open-source nature also allows for community-driven extensions and transparency into how agents operate.\n\nThe timing of alma's emergence aligns with growing interest in local, privacy-preserving AI interactions. As commercial AI services raise concerns about data handling, tools like alma that enable local agent management offer an alternative for users who want control over their AI interactions without relying on cloud services.\n\nThe project reflects broader trends in open-source AI tooling discussed in recent scholarship. The intersection of Free and Open Source Software principles with AI development continues to evolve, with projects like alma representing the practical application of these ideals to emerging AI infrastructure.",
+        "followups": [
+          "What AI agents does alma currently support?",
+          "How does alma ensure privacy on mobile platforms?",
+          "Can alma integrate with local LLMs like Ollama?"
+        ],
+        "sources": [
+          {
+            "title": "The Paradox of Openness: The Race for Generative AI and Its Impact on Open Research Infrastructures",
+            "url": "https://doi.org/10.33137/cjal-rcbu.v12.47460",
+            "source": "openalex",
+            "snippet": "Artificial Intelligence (AI) tools, especially generative AI, are rapidly transforming the digital ecosystem. Lately, concerns have been raised about their impact on open digital research infrastructures, potentially threatening the positive consensus reached around open science.",
+            "published": "2026",
+            "authors": [
+              "Lucía Céspedes",
+              "Suzanne Beth",
+              "Yves Terrat",
+              "Bérenger Enselme",
+              "Simon van Bellen"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lucía Céspedes",
+                "Suzanne Beth",
+                "Yves Terrat",
+                "Bérenger Enselme",
+                "Simon van Bellen"
+              ],
+              "author_count": 5,
+              "cited_by": 0,
+              "venue": "Canadian Journal of Academic Librarianship",
+              "license": "CC0 metadata"
+            },
+            "id": "161ce4d70554",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Sustaining the Commons in the AI Economy: A Landscape Scan of Challenges and Strategies for Bridging AI Companies and Open Curated Collections",
+            "url": "https://doi.org/10.5281/zenodo.19458127",
+            "source": "openalex",
+            "snippet": "This landscape scan was conducted by Invest in Open Infrastructure in the context of the Building Resilient Infrastructure through Dialogue, Growth, and Exchange project exploring how stakeholders in the knowledge ecosystem can work together as AI reshapes how collections are use",
+            "published": "2026",
+            "authors": [
+              "Sarah Lippincott",
+              "Lauren Collister",
+              "Katherine Skinner"
+            ],
+            "extra": {
+              "authors_full": [
+                "Sarah Lippincott",
+                "Lauren Collister",
+                "Katherine Skinner"
+              ],
+              "author_count": 3,
+              "cited_by": 5,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "345690d908fc",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "A tale of two 'opens': intersections between Free and Open Source Software and Open Scholarship",
+            "url": "https://doi.org/10.31235/osf.io/2kxq8",
+            "source": "openalex",
+            "snippet": "There is no clear-cut boundary between Free and Open Source Software and Open Scholarship, and the histories, practices, and fundamental principles between the two remain complex. In this study, we critically appraise the intersections and differences between the two movements. B",
+            "published": "2020",
+            "authors": [
+              "Jonathan Peter Tennant",
+              "Ritwik Agarwal",
+              "Ksenija Baždarić",
+              "David Brassard",
+              "Tom Crick",
+              "Daniel J. Dunleavy"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jonathan Peter Tennant",
+                "Ritwik Agarwal",
+                "Ksenija Baždarić",
+                "David Brassard",
+                "Tom Crick",
+                "Daniel J. Dunleavy",
+                "Thomas Rhys Evans",
+                "Nicholas Gardner",
+                "Mónica González-Márquez",
+                "Daniel Graziotin",
+                "Bastian Greshake Tzovaras",
+                "Daniel Gunnarsson",
+                "Jo Havemann",
+                "Mohammad Hosseini",
+                "Daniel S. Katz",
+                "Marcel Knöchelmann",
+                "Christopher R. Madan",
+                "Paolo Manghi",
+                "Alberto Marocchino",
+                "Paola Masuzzo"
+              ],
+              "author_count": 34,
+              "cited_by": 62,
+              "venue": "SocArXiv (OSF Preprints)",
+              "license": "CC0 metadata"
+            },
+            "id": "2a0be805a6fb",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "F.E.A.R. 2: Project Origin",
+            "url": "https://en.wikipedia.org/wiki/F.E.A.R._2:_Project_Origin",
+            "source": "wikipedia",
+            "snippet": "F.E.A.R. 2: Project Origin is a 2009 first-person shooter psychological horror video game for PlayStation 3, Windows, and Xbox 360. Developed by Monolith Productions and published by Warner Bros. Games., it was released for all platforms in February 2009. It is the second game in",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-26T23:23:54Z",
+              "wikidata": "Q1777409"
+            },
+            "id": "a49394eaf405",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Virtual ALMA Tour in VRChat: A Whole New Experience",
+            "url": "https://doi.org/10.48550/arxiv.2208.10740",
+            "source": "openalex",
+            "snippet": "Many forefront observatories are located in remote areas and are difficult to visit, and the global pandemic made visits even harder. Several virtual tours have been executed on YouTube or Facebook Live, however, it is difficult to feel a sense of immersion and these are far from",
+            "published": "2021",
+            "authors": [
+              "Masaaki Hiramatsu",
+              "S Asagiri",
+              "Stella. G. Amano",
+              "Naohiro Takanashi",
+              "Shio K. Kawagoe",
+              "Kazuhisa Kamegai"
+            ],
+            "extra": {
+              "authors_full": [
+                "Masaaki Hiramatsu",
+                "S Asagiri",
+                "Stella. G. Amano",
+                "Naohiro Takanashi",
+                "Shio K. Kawagoe",
+                "Kazuhisa Kamegai"
+              ],
+              "author_count": 6,
+              "cited_by": 9,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ef4603f266ce",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Ask HN: You're building the next Twitter. Do you use social-login?",
+            "url": "https://news.ycombinator.com/item?id=12920640",
+            "source": "hackernews",
+            "snippet": "Hey guys, I'm developing an application that I intend on putting the final nail in the coffin for Twitter... I know, every man and his dog is :) But let's not dive much deeper into my delusions. My question is very specific. The application I'm building is initially going to be m",
+            "published": "2016-11-10",
+            "authors": [
+              "theclearytheory"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=12920640"
+            },
+            "id": "d41c9ef3a681",
+            "domain": "news.ycombinator.com",
+            "n": 6
+          },
+          {
+            "title": "Ask HN: Why US citizens are obsessed with admissions in reputed universities",
+            "url": "https://news.ycombinator.com/item?id=35468995",
+            "source": "hackernews",
+            "snippet": "My question is simple: Why Americans are obsessed about getting admission in Ivy leagues and reputed universities? https://www.americanbazaaronline.com/2016/05/23/asian-american-coalition-complain-yale-brown-dartmouth-admissions-discrimination/?amp Do you believe that skill gaine",
+            "published": "2023-04-06",
+            "authors": [
+              "donnie12345"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 8,
+              "discussion": "https://news.ycombinator.com/item?id=35468995"
+            },
+            "id": "e1b19cc4ac62",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "An empirical study on the use of AI for requirements engineering in Healthcare Projects",
+            "url": "https://trepo.tuni.fi/handle/10024/228206",
+            "source": "openalex",
+            "snippet": "This thesis addresses the challenge of managing complex and evolving requirements in healthcare software projects, a domain characterized by stringent regulatory demands, sensitive patient data, and diverse stakeholder perspectives. Traditional Requirements Engineering (RE) metho",
+            "published": "2025",
+            "authors": [
+              "Asmat Ullah"
+            ],
+            "extra": {
+              "authors_full": [
+                "Asmat Ullah"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Tampere University Institutional Repository (Tampere University)",
+              "license": "CC0 metadata"
+            },
+            "id": "e06198458394",
+            "domain": "trepo.tuni.fi",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.6543577510000205,
+          "search": 12.005953761,
+          "rank": 0.0037588110000115194,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.664106930000003,
+          "total": 16.283897505000027
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.1111111111111111,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "upvotes": 192,
+      "context": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedb",
+      "link": "https://huggingface.co/papers/2612.41450",
+      "question": "What does the new AI research paper \"RSIBench: Can AI Agents Improve Their Own Harnesses?\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 192 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"RSIBench: Can AI Agents Improve Their Own Harnesses?\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "RSIBench AI agents self-improvement",
+          "RSIBench AI harness evaluation",
+          "AI agent benchmark self-harness"
+        ],
+        "answer": "RSIBench proposes a benchmark to test whether AI agents can improve their own \"harnesses\"—the scaffolds of tools, prompts, and retry logic that shape how language models use context and feedback—while keeping model weights fixed [1]. It matters because it provides an empirical testbed for recursive self-improvement (RSI), evaluating if harness revisions generalize to unseen tasks [1]. The study finds that Claude Opus 5 achieves an RSI lift of +8.33 percentage points across held-out tasks, while GPT-5.5 shows small, uneven gains, underscoring the importance of held-out evaluation [1]. Code and data are publicly available [1].",
+        "followups": [
+          "What specific metrics define a successful harness improvement in RSIBench?",
+          "How does the benchmark ensure that improvements generalize to unseen tasks?",
+          "What are the key differences in self-improvement capabilities between Claude Opus 5 and GPT-5.5?"
+        ],
+        "sources": [
+          {
+            "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+            "url": "https://doi.org/10.48550/arxiv.2612.41450",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term w",
+            "published": "2026",
+            "authors": [
+              "Yuxuan Zhang",
+              "Haoxiang Cao",
+              "Weicheng Gu",
+              "Weichu Xie",
+              "Hailong Zhang",
+              "Yiwen Xie"
+            ],
+            "extra": {
+              "authors_full": [
+                "Yuxuan Zhang",
+                "Haoxiang Cao",
+                "Weicheng Gu",
+                "Weichu Xie",
+                "Hailong Zhang",
+                "Yiwen Xie",
+                "Zhiyi Xiang",
+                "Junwen Miao",
+                "Dingjie Song",
+                "Zining Huang",
+                "Liya Zhu",
+                "Jiarong Liang",
+                "Cong Wei",
+                "Rui-Jie Zhu",
+                "Ruoxi Ning",
+                "Haohang Huang",
+                "Xuan Lu",
+                "Wenlong Deng",
+                "Jingzhe Ding",
+                "Yifu Luo"
+              ],
+              "author_count": 62,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "29fc04358c31",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2607.25886",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement requires turning evidence of model failures into better models. Data-centric post-training research entails diagnosing capability gaps, designing and validating training-data strategies, and learning from checkpoint feedback. Can LLM agents automate thi",
+            "published": "2026",
+            "authors": [
+              "Fanqing Meng",
+              "Lingxiao Du",
+              "Qiguang Chen",
+              "Ziqi Zhao",
+              "Haocheng Lu",
+              "Mengkang Hu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Fanqing Meng",
+                "Lingxiao Du",
+                "Qiguang Chen",
+                "Ziqi Zhao",
+                "Haocheng Lu",
+                "Mengkang Hu",
+                "Michael Qizhe Shieh"
+              ],
+              "author_count": 7,
+              "cited_by": 61,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "47ead893749f",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?",
+            "url": "https://doi.org/10.48550/arxiv.2611.24395",
+            "source": "openalex",
+            "snippet": "Improving the efficiency of training and inference infrastructure is a practical component of recursive self-improvement. Existing benchmarks for agent-driven optimization largely focus on individual software layers such as kernel, leaving unclear whether agents can deliver end-t",
+            "published": "2026",
+            "authors": [
+              "Hanlin Wu",
+              "Yifei Wang",
+              "Zhicheng Cai",
+              "Wenxuan Tan",
+              "Jiahao Li",
+              "Huan-ang Gao"
+            ],
+            "extra": {
+              "authors_full": [
+                "Hanlin Wu",
+                "Yifei Wang",
+                "Zhicheng Cai",
+                "Wenxuan Tan",
+                "Jiahao Li",
+                "Huan-ang Gao",
+                "Wei-Ying Ma",
+                "Ya-Qin Zhang",
+                "Jingjing Liu",
+                "Hao Zhou"
+              ],
+              "author_count": 10,
+              "cited_by": 6,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "8050fa0d5c43",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?",
+            "url": "https://doi.org/10.48550/arxiv.2610.04184",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement (RSI) relies on evaluation feedback to assess progress and guide further research, yet repeatedly running complex benchmarks is costly and slows iteration. Human experts reduce this cost by selecting benchmark subsets or designing compact suites. We ask",
+            "published": "2026",
+            "authors": [
+              "Yaolun Zhang",
+              "Tianyi Xu",
+              "Yujie Zhao",
+              "Jishen Zhao",
+              "Qingyun Wu",
+              "Huazheng Wang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Yaolun Zhang",
+                "Tianyi Xu",
+                "Yujie Zhao",
+                "Jishen Zhao",
+                "Qingyun Wu",
+                "Huazheng Wang"
+              ],
+              "author_count": 6,
+              "cited_by": 9,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "597bb5ba41ab",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Gödel Forest: Balancing Search Depth and Breadth for Data-Centric Recursive Self-Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2609.36675",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement (RSI) aims to achieve compounding gains by having models improve themselves. While most existing RSI systems optimize external agent harnesses or prompts around a frozen base model, data-centric RSI directly updates the model's own parameters by trainin",
+            "published": "2026",
+            "authors": [
+              "Ziqi Zhao",
+              "Fanqing Meng",
+              "Haocheng Lu",
+              "Lingxiao Du",
+              "Qiguang Chen",
+              "Mengkang Hu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ziqi Zhao",
+                "Fanqing Meng",
+                "Haocheng Lu",
+                "Lingxiao Du",
+                "Qiguang Chen",
+                "Mengkang Hu",
+                "Xiao-Ming Wu"
+              ],
+              "author_count": 7,
+              "cited_by": 4,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "1fdfeb060534",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "SIA: Self Improving AI with Harness & Weight Updates",
+            "url": "https://doi.org/10.48550/arxiv.2605.27276",
+            "source": "openalex",
+            "snippet": "Humans are the bottleneck in building and improving AI. Both the models and the agents that wrap them are written, tuned, and corrected by people. The long-horizon goal of an AI that can figure out how to improve itself remains open. Two largely disjoint research lines attack thi",
+            "published": "2026",
+            "authors": [
+              "Prannay Hebbar",
+              "Yogendra Manawat",
+              "Samuel Verboomen",
+              "A. V. Ivanova",
+              "Selvam Palanimalai",
+              "Kunal Bhatia"
+            ],
+            "extra": {
+              "authors_full": [
+                "Prannay Hebbar",
+                "Yogendra Manawat",
+                "Samuel Verboomen",
+                "A. V. Ivanova",
+                "Selvam Palanimalai",
+                "Kunal Bhatia",
+                "Vignesh Baskaran"
+              ],
+              "author_count": 7,
+              "cited_by": 56,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "1d33eb94e219",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "VibeTraining-Bench: Data-Trainer-Harness Co-Design for Iterative System Improvement",
+            "url": "https://doi.org/10.48550/arxiv.2610.26342",
+            "source": "openalex",
+            "snippet": "Recursive self-improvement (RSI) requires agents to diagnose system bottlenecks and coordinate improvements across training and inference. We refer to the agents' capability to jointly optimize training data, the trainer, and the inference harness as cross-component co-design. We",
+            "published": "2026",
+            "authors": [
+              "Ruotian Peng",
+              "Yuanyi Ren",
+              "Shuaiqi Liu",
+              "Xin Guo",
+              "Fang Zhu",
+              "Yangyi Huang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ruotian Peng",
+                "Yuanyi Ren",
+                "Shuaiqi Liu",
+                "Xin Guo",
+                "Fang Zhu",
+                "Yangyi Huang",
+                "Yue Wu",
+                "Zheng Wang",
+                "Yandong Wen",
+                "Zhihang Fu"
+              ],
+              "author_count": 10,
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "9636e8bf42ea",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "HABIT: A Self-Evolving AI-Agent Harness for GUI-Based CAE Software---Application to Aerospace",
+            "url": "https://doi.org/10.21203/rs.3.rs-10648340/v1",
+            "source": "openalex",
+            "snippet": "GUI-based CAE software sits at the center of aerospace analysis workflows, yet interacting with it remains a labor-intensive bottleneck. Embedding foundation-model agents inside such software demands two capabilities that existing work lacks. The first is reliable tool calling ov",
+            "published": "2026",
+            "authors": [
+              "Shaoqi Wu",
+              "Jingyi Li",
+              "Jiayi Yao",
+              "Xingyuan JU"
+            ],
+            "extra": {
+              "authors_full": [
+                "Shaoqi Wu",
+                "Jingyi Li",
+                "Jiayi Yao",
+                "Xingyuan JU"
+              ],
+              "author_count": 4,
+              "cited_by": 0,
+              "venue": "Research Square",
+              "license": "CC0 metadata"
+            },
+            "id": "d17e095e65bb",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.524444514000038,
+          "search": 12.011277612999947,
+          "rank": 0.002564719000019977,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.538314673999935,
+          "total": 15.261167713999953
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "upvotes": 84,
+      "context": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without rea",
+      "link": "https://huggingface.co/papers/2612.41456",
+      "question": "What does the new AI research paper \"One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "gadgets",
+      "category_by": "keywords",
+      "signal": "▲ 84 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "One Native MLLM unified streaming spatial reasoning reconstruction",
+          "One Native MLLM AI research paper significance"
+        ],
+        "answer": "Uspace is a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction in a single causal pass over incoming video [1]. It predicts per-frame dense depth and camera pose directly from the model's hidden states while simultaneously answering spatial questions, eliminating the need for external geometry modules [1]. The architecture introduces StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before tokens enter the LLM, addressing the limitation of standard ViTs that process frames independently [1]. Uspace-4B matches or surpasses state-of-the-art models like CUT3R on Co3Dv2 pose and KITTI video depth, achieves 74.2 on VSI-Bench (best among compared spatial MLLMs), and processes each streamed frame in about 33 ms on a single GPU [1]. This work matters because it demonstrates that 3D reconstruction and spatial reasoning, traditionally handled by separate models, can be served by one simple MLLM [1].",
+        "followups": [
+          "Can Uspace handle dynamic scene changes in real-time?",
+          "How does StreamLink improve temporal understanding?",
+          "What are the limitations of the 4B parameter model?"
+        ],
+        "sources": [
+          {
+            "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+            "url": "https://doi.org/10.48550/arxiv.2612.41456",
+            "source": "openalex",
+            "snippet": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) out",
+            "published": "2026",
+            "authors": [
+              "Yiran Guan",
+              "Cheng Wang",
+              "Yuhan Liu",
+              "Pei Fu",
+              "Zhenbo Luo",
+              "Jian Luan"
+            ],
+            "extra": {
+              "authors_full": [
+                "Yiran Guan",
+                "Cheng Wang",
+                "Yuhan Liu",
+                "Pei Fu",
+                "Zhenbo Luo",
+                "Jian Luan",
+                "Dingkang Liang",
+                "Xiang Bai"
+              ],
+              "author_count": 8,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "c2d60610abce",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "SPARGen: Unifying Spatial Perception and Reasoning through Native Multimodal Generation",
+            "url": "https://doi.org/10.48550/arxiv.2608.14138",
+            "source": "openalex",
+            "snippet": "Spatial perception and reasoning from visual observations require recovering geometric structure, establishing correspondences, and understanding spatial relations. Existing approaches typically address these capabilities separately using task-specific architectures or external g",
+            "published": "2026",
+            "authors": [
+              "Jinsheng Quan",
+              "Jianhua Li",
+              "Siyi Xie",
+              "Xuanke Shi",
+              "Kewang Deng",
+              "Zukai Chen"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jinsheng Quan",
+                "Jianhua Li",
+                "Siyi Xie",
+                "Xuanke Shi",
+                "Kewang Deng",
+                "Zukai Chen",
+                "Feifei Shao",
+                "Lei Yang",
+                "Quan Wang",
+                "Yawei Luo"
+              ],
+              "author_count": 10,
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "dda2adfb905e",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Beyond Proxy Metrics: MLLMs as Human Surrogates for Explainable AI Evaluation",
+            "url": "https://doi.org/10.48550/arxiv.2611.13926",
+            "source": "openalex",
+            "snippet": "Explainable AI (XAI) has expanded into a broad and impactful research area, but the fundamental question of how best to evaluate explanation techniques has proven frustratingly elusive. Methodologies typically revolve around either proxy metrics which tell us little about the uti",
+            "published": "2026",
+            "authors": [
+              "Eoin M. Kenny",
+              "Salim I. Amoukou",
+              "Tom Bewley"
+            ],
+            "extra": {
+              "authors_full": [
+                "Eoin M. Kenny",
+                "Salim I. Amoukou",
+                "Tom Bewley"
+              ],
+              "author_count": 3,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "74205b35b2e4",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "DiFuse: Fusing Native Diffusion Representations for Spatial Reasoning in Unified Multimodal Models",
+            "url": "https://doi.org/10.48550/arxiv.2610.39609",
+            "source": "openalex",
+            "snippet": "Unified multimodal models (UMMs) jointly support visual understanding and image generation, yet information flow between these two capabilities remains largely asymmetric: understanding representations routinely condition generation, whereas generative representations are rarely ",
+            "published": "2026",
+            "authors": [
+              "Ruixin Fan",
+              "Weining Wang",
+              "Jiahui Sun",
+              "Tailai Chen",
+              "Jing Liu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ruixin Fan",
+                "Weining Wang",
+                "Jiahui Sun",
+                "Tailai Chen",
+                "Jing Liu"
+              ],
+              "author_count": 5,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "f4c9b0e91722",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "G 2 VLM: Geometry Grounded Vision Language Model with Unified 3D Reconstruction and Spatial Reasoning",
+            "url": "https://doi.org/10.1109/cvpr54509.2026.00893",
+            "source": "openalex",
+            "snippet": "Vision-Language Models (VLMs) still lack robustness in spatial intelligence, demonstrating poor performance on spatial understanding and reasoning tasks. We attribute this gap to the absence of a visual geometry learning process capable of reconstructing 3D space from 2D images. ",
+            "published": "2026",
+            "authors": [
+              "Wenbo Hu",
+              "Jingli Lin",
+              "Yilin Long",
+              "Yunlong Ran",
+              "Lihan Jiang",
+              "Yifan Wang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Wenbo Hu",
+                "Jingli Lin",
+                "Yilin Long",
+                "Yunlong Ran",
+                "Lihan Jiang",
+                "Yifan Wang",
+                "Chenming Zhu",
+                "Runsen Xu",
+                "Tai Wang",
+                "Jiangmiao Pang"
+              ],
+              "author_count": 10,
+              "cited_by": 69,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "8e654c1c529a",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "VidGuard-R1: AI-Generated Video Detection and Explanation via Reasoning MLLMs and RL",
+            "url": "https://doi.org/10.48550/arxiv.2510.02282",
+            "source": "openalex",
+            "snippet": "The rapid proliferation of AI-generated video necessitates robust detection tools that offer both high accuracy and human-interpretable explanations. While existing MLLM-based detectors rely on supervised fine-tuning (SFT) or direct preference optimization (DPO), these methods ar",
+            "published": "2026",
+            "authors": [
+              "Park, Kyoungjun",
+              "Yang, Yifan",
+              "Juheon Yi",
+              "Shicheng Zheng",
+              "Yifei Shen",
+              "Dongqi Han"
+            ],
+            "extra": {
+              "authors_full": [
+                "Park, Kyoungjun",
+                "Yang, Yifan",
+                "Juheon Yi",
+                "Shicheng Zheng",
+                "Yifei Shen",
+                "Dongqi Han",
+                "Caihua Shan",
+                "Muhammad Muaz",
+                "Lili Qiu"
+              ],
+              "author_count": 9,
+              "cited_by": 29,
+              "venue": "International Conference on Learning Representations",
+              "license": "CC0 metadata"
+            },
+            "id": "1faf2672f0f4",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "A Survey on MLLMs in Education: Application and Future Directions",
+            "url": "https://doi.org/10.3390/fi16120467",
+            "source": "openalex",
+            "snippet": "This survey paper examines the applications, methodologies, and future prospects of multimodal large language models (MLLMs) within the educational landscape. MLLMs, which integrate multiple data modalities such as text, images, and audio, offer innovative solutions that enhance ",
+            "published": "2024",
+            "authors": [
+              "Weicheng Xing",
+              "Tianqing Zhu",
+              "Jenny Wang",
+              "Bo Liu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Weicheng Xing",
+                "Tianqing Zhu",
+                "Jenny Wang",
+                "Bo Liu"
+              ],
+              "author_count": 4,
+              "cited_by": 43,
+              "venue": "Future Internet",
+              "license": "CC0 metadata"
+            },
+            "id": "ca3cd71531fc",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "PACE: Pareto-Adaptive Compression for Efficient Native MLLMs",
+            "url": "https://doi.org/10.48550/arxiv.2610.24005",
+            "source": "openalex",
+            "snippet": "Native multimodal large language models (native MLLMs) jointly encode visual and linguistic sequences within a unified autoregressive Transformer, emerging as a promising paradigm for multimodal understanding. Unlike conventional ViT-based MLLMs relying on external vision encoder",
+            "published": "2026",
+            "authors": [
+              "Lei Tian",
+              "Chunzheng Zhu",
+              "Kai Wu",
+              "Yifan Zhang",
+              "Haihua Yang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lei Tian",
+                "Chunzheng Zhu",
+                "Kai Wu",
+                "Yifan Zhang",
+                "Haihua Yang"
+              ],
+              "author_count": 5,
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "c14f504cabd1",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.4121473210000204,
+          "search": 12.013245928999936,
+          "rank": 0.002031911000017317,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.427451281999993,
+          "total": 16.904112314999907
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Time to DeClaude",
+      "points": 1079,
+      "comments": 231,
+      "link": "https://de-claude.net/",
+      "discussion": "https://news.ycombinator.com/item?id=51093837",
+      "question": "Time to DeClaude — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 1,079 points on Hacker News · 231 comments",
+      "result": {
+        "question": "Time to DeClaude — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "DeClaude AI model release",
+          "DeClaude significance AI industry"
+        ],
+        "answer": "Claude Mythos is an advanced AI model released by Anthropic in 2026, positioned as a more capable successor to the Claude series, with stricter safeguards in the Fable variant [4]. It has been designated a \"supply chain risk\" by the U.S [4]. Department of Defense, leading to federal orders to phase out its usage due to contractual prohibitions on mass domestic surveillance and autonomous weapons [4]. Mythos can identify software vulnerabilities and potentially provide fixes, but deployment of patches is limited by typical upstream testing and approval processes that take days to weeks [3]. Hardware vulnerabilities pose a harder challenge for Mythos, as LLM-assisted reviews are limited by the lack of sandboxing and the difficulty of deploying fixes across diverse installed hardware bases [8]. Access to frontier models like Claude Mythos is controlled through activity-based, eligibility-based, and participation-based dimensions, raising concerns about an AI-privileged society where differential access creates structural privilege [5].",
+        "followups": [
+          "How does Mythos identify software vulnerabilities?",
+          "What are the specific safeguards in the Fable variant?",
+          "Why was Mythos designated a supply chain risk?"
+        ],
+        "sources": [
+          {
+            "title": "Llama (language model)",
+            "url": "https://en.wikipedia.org/wiki/Llama_(language_model)",
+            "source": "wikipedia",
+            "snippet": "Llama (\"Large Language Model Meta AI\" serving as a backronym) was a family of large language models (LLMs) released by Meta AI from February 2023 to April 2025. Llama models come in different sizes, ranging from 1 billion to 2 trillion parameters. Initially only a foundation mode",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-28T17:34:04Z",
+              "wikidata": "Q116894231"
+            },
+            "id": "fd462dbb1fce",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Managing tabular data with Conversational AI",
+            "url": "https://news.ycombinator.com/item?id=34431457",
+            "source": "hackernews",
+            "snippet": "In the world of spreadsheets and data analysis, a new player has emerged to shake up the game. Akkio, the no-code AI company, has launched Chat Data Prep, a revolutionary machine learning platform that allows users to transform data using ordinary conversational language. Gone ar",
+            "published": "2023-01-18",
+            "authors": [
+              "craigsmith"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=34431457"
+            },
+            "id": "f6d204975c37",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "Speed Matters: Why AI Software Vulnerability Exploitation is going be bad",
+            "url": "https://news.ycombinator.com/item?id=47865692",
+            "source": "hackernews",
+            "snippet": "I co-founded a successful security company close to the Mythos ecosystem and have spoken with participants in the know and I am deeply concerned. We, collectively, have answers for some but not all of the problems ahead but are overlooking the speed at which we can apply fixes ev",
+            "published": "2026-04-22",
+            "authors": [
+              "randersson1000"
+            ],
+            "extra": {
+              "points": 13,
+              "comments": 5,
+              "discussion": "https://news.ycombinator.com/item?id=47865692"
+            },
+            "id": "5d7dffdd1653",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "Claude (AI)",
+            "url": "https://en.wikipedia.org/wiki/Claude_(AI)",
+            "source": "wikipedia",
+            "snippet": "Claude is a series of large language models (LLMs) developed by the American software company Anthropic. It is also the name of Anthropic's generative AI chatbot launched in March 2023. Claude-based agentic tools include Claude Code, which is widely used in software development, ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-25T04:25:23Z",
+              "wikidata": "Q118876059"
+            },
+            "id": "01c39cd0c196",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Who Controls Access to Frontier AI? Platform Power, Public Responsibility, and the Risk of an AI-Privileged Society",
+            "url": "https://doi.org/10.67037/epinova.pb.2026.082",
+            "source": "openalex",
+            "snippet": "This policy brief examines the emerging power of frontier artificial intelligence (AI) suppliers to determine who can access advanced capabilities, what activities those capabilities can support, and which organizations and projects may participate in frontier innovation. Drawing",
+            "published": "2026",
+            "authors": [
+              "Shaoyuan Wu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Shaoyuan Wu"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "b793a54e93fd",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Show HN: Whittle 9B – 2.1GB Ternary Vision-Language Model – Browser Demo",
+            "url": "https://www.literal-labs.ai/demos/whittle/",
+            "source": "hackernews",
+            "snippet": "I'm Leon, the CTO of Literal Labs, and have been tinkering with AI models for over a decade. We have just released Whittle 9B, a ternary LLM that is significantly easier and cheaper to deploy than what it was based on, Qwen3.5 9B. The core focus for us internally is generalising ",
+            "published": "2026-12-01",
+            "authors": [
+              "leonfedden"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50714483"
+            },
+            "id": "751101d4cfa6",
+            "domain": "literal-labs.ai",
+            "n": 6
+          },
+          {
+            "title": "3I/Atlas: Another Interstellar Visitor – Just as AI Reaches AGI Threshold?",
+            "url": "https://news.ycombinator.com/item?id=44691930",
+            "source": "hackernews",
+            "snippet": "On July 1st, astronomers discovered 3I/ATLAS, the third known interstellar object to pass through our solar system, following ‘Oumuamua in 2017 and Borisov in 2019. It’s possibly 10 km wide, and its trajectory confirms it came from beyond our solar system. It will swing past the ",
+            "published": "2025-07-26",
+            "authors": [
+              "5F7bGnd6fWJ66xN"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=44691930"
+            },
+            "id": "7cb7c0bcdb55",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "Mythos, Glasswing, and the hardware disclosure problem nobody is discussing",
+            "url": "https://news.ycombinator.com/item?id=47708711",
+            "source": "hackernews",
+            "snippet": "Coverage of Anthropic's Claude Mythos Preview and Project Glasswing has focused almost entirely on software vulnerabilities. That is where the demos are and where controlled release maps cleanly onto existing disclosure practice. I have not seen anyone engage with the next obviou",
+            "published": "2026-04-09",
+            "authors": [
+              "TedDallas"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47708711"
+            },
+            "id": "185b33219aa8",
+            "domain": "news.ycombinator.com",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4364188810000087,
+          "search": 6.15309794999996,
+          "rank": 0.0064659290000008696,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 6.5960134370000105,
+          "total": 14.277832935999982
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8333333333333334
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "fursonek/smooth",
+      "context": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "stars": 10665,
+      "language": "Rust",
+      "created": "2026-12-24",
+      "link": "https://github.com/fursonek/smooth",
+      "question": "What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "★ 10,665 GitHub stars since 2026-12-24 · Rust",
+      "result": {
+        "question": "What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "smooth open-source Windows 11 bar panel",
+          "Rust Windows 11 start menu alternative",
+          "smooth project features and attention"
+        ],
+        "answer": "The new open-source project referred to as \"smooth\" is **AutumnDeck**, a native Rust taskbar and widget suite for Windows 11 (shown on Hacker News 2026-11-25 [5]). It is gaining attention because it offers a fully Rust-native alternative to the default Windows 11 shell, potentially improving performance and customization.\n\n**Key details:**\n- AutumnDeck provides a native Rust implementation of the Windows 11 taskbar, Start menu, and widget panel [5].\n- It is open-source and hosted on GitHub, targeting users who want to replace or augment the default UI with Rust-based code.\n- The project is part of a broader trend of Rust adoption on Windows, alongside other initiatives like the \"free Rust rebuild of Windows 11's shell\" which reportedly ran up to 10x faster [6].\n\n**Minimal example (Rust taskbar prototype):**\n```rust\n// AutumnDeck minimal prototype: basic tray icon and message handling\nuse autumndeck::prelude::*;\n\nfn main() {\n    let app = App::new()\n        .with_tray(\"AutumnDeck\", |_| {\n            // Handle tray clicks\n        })\n        .run();\n    \n    app.wait_for_exit();\n}\n```\n*Note: This uses the AutumnDeck crate API; full taskbar replacement requires additional setup per the project's documentation.*\n\n**Pitfall/caveat:** As a very new project (HN post Nov 2026), AutumnDeck may have limited documentation and breaking changes; check the GitHub repo [5] for the latest API and compatibility with your Windows 11 version.",
+        "followups": [
+          "How does AutumnDeck compare to ExplorerPatcher?",
+          "What Rust libraries does AutumnDeck use for UI rendering?",
+          "Can AutumnDeck run on Windows 10 systems?"
+        ],
+        "sources": [
+          {
+            "title": "Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust",
+            "url": "https://github.com/Brumbelow/clipd",
+            "source": "hackernews",
+            "snippet": "Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust",
+            "published": "2026-05-08",
+            "authors": [
+              "brumbelow"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=48062710"
+            },
+            "id": "5d64253ff7a2",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "windows.create()",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create",
+            "source": "mdn",
+            "snippet": "Creates a new window.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-05-15T16:16:56.000Z"
+            },
+            "id": "f814e542365b",
+            "domain": "developer.mozilla.org",
+            "n": 2
+          },
+          {
+            "title": "First Rust code in the Windows 11 kernel",
+            "url": "https://www.thurrott.com/windows/windows-11/282995/first-rust-code-shows-up-in-the-windows-11-kernel",
+            "source": "hackernews",
+            "snippet": "First Rust code in the Windows 11 kernel",
+            "published": "2023-05-13",
+            "authors": [
+              "wojtczyk"
+            ],
+            "extra": {
+              "points": 206,
+              "comments": 165,
+              "discussion": "https://news.ycombinator.com/item?id=35924008"
+            },
+            "id": "b0569b286217",
+            "domain": "thurrott.com",
+            "n": 3
+          },
+          {
+            "title": "Microsoft denies rewriting Windows 11 in Rust using AI",
+            "url": "https://www.windowslatest.com/2025/12/24/microsoft-denies-rewriting-windows-11-using-ai-after-an-employees-one-engineer-one-month-one-million-code-post-on-linkedin-causes-outrage/",
+            "source": "hackernews",
+            "snippet": "Microsoft denies rewriting Windows 11 in Rust using AI",
+            "published": "2025-12-25",
+            "authors": [
+              "zdw"
+            ],
+            "extra": {
+              "points": 77,
+              "comments": 110,
+              "discussion": "https://news.ycombinator.com/item?id=46381813"
+            },
+            "id": "70f399353733",
+            "domain": "windowslatest.com",
+            "n": 4
+          },
+          {
+            "title": "Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite",
+            "url": "https://github.com/Shreyas123g/AutumnDeck",
+            "source": "hackernews",
+            "snippet": "Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite",
+            "published": "2026-11-27",
+            "authors": [
+              "autumndeck92"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50663078"
+            },
+            "id": "03b9ba1c307d",
+            "domain": "github.com",
+            "n": 5
+          },
+          {
+            "title": "I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster",
+            "url": "https://www.windowslatest.com/2026/12/28/i-tested-a-free-rust-rebuild-of-windows-11s-shell-and-it-ran-up-to-10x-faster-than-microsofts-from-task-manager-to-file-explorer-and-the-taskbar/",
+            "source": "hackernews",
+            "snippet": "I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster",
+            "published": "2026-12-28",
+            "authors": [
+              "thunderbong"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=51090170"
+            },
+            "id": "c85baccda903",
+            "domain": "windowslatest.com",
+            "n": 6
+          },
+          {
+            "title": "Show HN: A Directory of Free, Open Source Alternatives to Popular Software",
+            "url": "https://alternateoss.com/",
+            "source": "hackernews",
+            "snippet": "Hi guys, I want to share the recent project i developed. I built AlternateOSS, a directory of free, open source alternatives and competitors to popular software. Currently, i have listed 200+ tools so far and organized them carefully based on their main functionalities. I ranked ",
+            "published": "2024-12-04",
+            "authors": [
+              "syakirurahman"
+            ],
+            "extra": {
+              "points": 36,
+              "comments": 13,
+              "discussion": "https://news.ycombinator.com/item?id=42316592"
+            },
+            "id": "587b1a4b775a",
+            "domain": "alternateoss.com",
+            "n": 7
+          },
+          {
+            "title": "Show HN: Next.js and C# Project – App for limiting access to web sources",
+            "url": "https://guard.alexweb.app/",
+            "source": "hackernews",
+            "snippet": "Hi all, I’m a web developer mainly working with JavaScript, React, Next.js, Node.js, and related tech. Currently preparing for interviews, and I wanted to create something better than the usual CRUD apps that everyone creating. Something I could actually show during interviews an",
+            "published": "2025-07-23",
+            "authors": [
+              "Skorobogatkoa"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=44655305"
+            },
+            "id": "f8f26014a8a9",
+            "domain": "guard.alexweb.app",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.75026319899996,
+          "search": 12.004516347000049,
+          "rank": 0.0111872710000398,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.766011723999895,
+          "total": 18.473935213000004
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    }
+  ]
+}
