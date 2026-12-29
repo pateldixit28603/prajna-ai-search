@@ -854,7 +854,7 @@ export type HeldPaper = {
 export type HeldUpResult = {
   mode: "nvidia" | "partial" | "lexical" | "none"; model: string | null; rerank: string | null; question: string; papers: HeldPaper[];
   summary: { retracted: number; questioned: number; holding: number; cited: number; early: number; papers: number; later_read: number;
-    citing_works: number; preprints: number; verdict: "retracted" | "questioned" | "holding" | "early" | "mixed" | "none" };
+    citing_works: number; preprints: number; rate_limited?: boolean; verdict: "retracted" | "questioned" | "holding" | "early" | "mixed" | "none" };
   checked_at: string; warnings: string[]; seconds: number; cached?: boolean;
 };
 

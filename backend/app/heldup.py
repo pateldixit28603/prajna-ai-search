@@ -311,17 +311,25 @@ class HeldUpService:
         if hit and time.time() - hit[0] < CACHE_TTL:
             return hit[1]
         found: list[dict] = []
-        try:
-            if k["openalex"]:
-                found.append(await self._get(f"/{k['openalex']}", select=WORK_FIELDS))
-            elif k["doi"]:
-                found.append(await self._get(f"/doi:{quote(k['doi'], safe='/.:')}", select=WORK_FIELDS))
-        except httpx.HTTPStatusError as e:
-            if e.response.status_code != 404:
-                raise
-        if k["title"] and len(k["title"].split()) >= 3 and (k["arxiv"] or not found):
+        titled = bool(k["title"]) and len(k["title"].split()) >= 3
+
+        async def by_title():
             data = await self._get(search=k["title"][:200], **{"per-page": "5", "select": WORK_FIELDS})
-            found += [w for w in data.get("results") or [] if same_title(w.get("title") or "", k["title"])]
+            return [w for w in data.get("results") or [] if same_title(w.get("title") or "", k["title"])]
+
+        if k["arxiv"] and titled:            # one search finds the preprint and its published version (fewer calls)
+            found = await by_title()
+        if not found:
+            try:
+                if k["openalex"]:
+                    found.append(await self._get(f"/{k['openalex']}", select=WORK_FIELDS))
+                elif k["doi"]:
+                    found.append(await self._get(f"/doi:{quote(k['doi'], safe='/.:')}", select=WORK_FIELDS))
+            except httpx.HTTPStatusError as e:
+                if e.response.status_code != 404:
+                    raise
+        if titled and not found and not k["arxiv"]:
+            found = await by_title()
         found = [w for w in found if w and w.get("id")]
         if not found:
             return None
@@ -501,9 +509,10 @@ class HeldUpService:
         papers.sort(key=lambda p: pick.index(p["n"]) if p["n"] in pick else 99)
         if not acad:
             warnings.append("This answer cites no research paper, so there is no later research to check")
+        limited = not any(p.get("ok") for p in papers) and any("HTTP 429" in w for w in warnings)
         mode = ("nvidia" if judged_any and rr_mode == "nvidia" else "partial" if judged_any or rr_mode == "nvidia"
                 else "lexical") if jobs else "none"
         return {"mode": mode, "model": model, "rerank": engine.s.rerank_model if rr_mode == "nvidia" else None,
-                "question": turn.get("question", ""), "papers": papers, "summary": summarize(papers),
+                "question": turn.get("question", ""), "papers": papers, "summary": summarize(papers) | {"rate_limited": limited},
                 "checked_at": now.isoformat().replace("+00:00", "Z"), "warnings": warnings,
                 "seconds": round(time.time() - t0, 2)}

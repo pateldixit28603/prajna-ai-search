@@ -63,7 +63,7 @@ def openalex(retracted_notice=False, fail_citing=False):
             return httpx.Response(404, json={"error": "not found"})
         f = p.get("filter", "")
         if not f:                                                            # title search
-            return httpx.Response(200, json={"results": [PUBLISHED, OTHER]})
+            return httpx.Response(200, json={"results": [PUBLISHED, PREPRINT, OTHER]})
         if fail_citing:
             return httpx.Response(503)
         assert f.startswith("cites:W2|W1")
@@ -211,6 +211,7 @@ def test_service_reads_later_research():
     assert p["stances"]["builds"] == 1 and p["stances"]["questions"] == 1 and p["verdict"] == "holding"
     assert out["summary"]["verdict"] == "holding" and out["summary"]["papers"] == 1
     assert len([s for s in seen if s[1].get("filter", "").startswith("cites:")]) == 4
+    assert not any(path.startswith("/works/doi:") for path, _ in seen)                     # the title search found both records
 
 
 def test_service_retraction_notice_and_without_nvidia():
@@ -240,8 +241,13 @@ def test_service_failures_and_no_papers():
     def boom(req):
         return httpx.Response(503)
     out = asyncio.run(HeldUpService(httpx.AsyncClient(transport=httpx.MockTransport(boom)), "test").check(_engine(None), _turn()))
-    assert out["papers"][0]["ok"] is False and out["summary"]["verdict"] == "none"
+    assert out["papers"][0]["ok"] is False and out["summary"]["verdict"] == "none" and not out["summary"]["rate_limited"]
     assert any("Could not find [1]" in w for w in out["warnings"])
+
+    def busy(req):
+        return httpx.Response(429, headers={"Retry-After": "0"})
+    out = asyncio.run(HeldUpService(httpx.AsyncClient(transport=httpx.MockTransport(busy)), "test").check(_engine(None), _turn()))
+    assert out["summary"]["rate_limited"] is True and any("HTTP 429" in w for w in out["warnings"])
 
     t = _turn()
     t["sources"] = t["sources"][1:]

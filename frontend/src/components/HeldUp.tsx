@@ -46,7 +46,7 @@ function headline(r: HeldUpResult) {
     case "holding": return { tone: "text-nv", icon: ShieldCheck, text: `${of} behind this answer ${s.papers === 1 ? "is" : "are"} holding up in later research` };
     case "early": return { tone: "text-muted", icon: Hourglass, text: "Too early to tell: little follow-up research so far" };
     case "mixed": return { tone: "text-text", icon: BookCheck, text: `${of} behind this answer: no retraction, mixed follow-up` };
-    default: return { tone: "text-muted", icon: FlaskConical, text: r.papers.length ? "The papers could not be found in OpenAlex" : "This answer cites no research paper" };
+    default: return { tone: "text-muted", icon: FlaskConical, text: s.rate_limited ? "OpenAlex is limiting requests right now: try again in a minute" : r.papers.length ? "The papers could not be found in OpenAlex" : "This answer cites no research paper" };
   }
 }
 
