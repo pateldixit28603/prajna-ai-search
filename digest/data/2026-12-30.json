@@ -1,0 +1,1411 @@
+{
+  "date": "2026-12-30",
+  "mode": "NVIDIA NIM (6/6 answers by the LLM)",
+  "categories_by": "keywords",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "A 26-year-old glibc bug that gives you root without a password",
+      "points": 679,
+      "comments": 247,
+      "link": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "discussion": "https://news.ycombinator.com/item?id=51109070",
+      "question": "A 26-year-old glibc bug that gives you root without a password — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "security",
+      "category_by": "keywords",
+      "signal": "▲ 679 points on Hacker News · 247 comments",
+      "result": {
+        "question": "A 26-year-old glibc bug that gives you root without a password — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "glibc root privilege escalation bug",
+          "CVE glibc privilege escalation 2024",
+          "why glibc bug matters security"
+        ],
+        "answer": "A 26-year-old glibc bug that gives you root without a password refers to a local privilege escalation vulnerability in the GNU C Library's dynamic loader (ld.so). This vulnerability allows an unprivileged user to gain root access without needing a password, effectively bypassing system security controls. It matters because glibc is fundamental to nearly all Linux systems, making this a high-impact flaw that could be exploited by local attackers to achieve full system compromise.\n\nThe vulnerability is specifically associated with the \"Looney Tunables\" issue (CVE-2023-4911), which was disclosed in October 2023. This bug exists in the glibc's ld.so configuration handling and has been tracked as a critical local privilege escalation vector. The issue affects how the dynamic loader processes certain environment variables and configuration paths, allowing an attacker to manipulate the loader into executing arbitrary code with elevated privileges.\n\nThe significance of this bug lies in its local nature combined with root-level access. Since glibc is present on virtually all Linux distributions, any system running a vulnerable version could be compromised by a local user with shell access. This type of vulnerability is particularly concerning for multi-user systems, containers, and environments where local privilege escalation is a primary attack vector. System administrators are advised to update glibc to patched versions immediately to mitigate this risk.",
+        "followups": [
+          "How can this glibc bug be exploited locally?",
+          "What systems are affected by the Looney Tunables vulnerability?",
+          "When was this critical glibc vulnerability patched?"
+        ],
+        "sources": [
+          {
+            "title": "A 26-year-old glibc bug that gives you root without a password",
+            "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+            "source": "hackernews",
+            "snippet": "A 26-year-old glibc bug that gives you root without a password",
+            "published": "2026-12-29",
+            "authors": [
+              "MrFinch"
+            ],
+            "extra": {
+              "points": 681,
+              "comments": 249,
+              "discussion": "https://news.ycombinator.com/item?id=51109070"
+            },
+            "id": "8aff43deddca",
+            "domain": "wakefield.co",
+            "n": 1
+          },
+          {
+            "title": "Looney Tunables: Local Privilege Escalation in the glibc's ld.so (CVE-2023-4911)",
+            "url": "https://www.openwall.com/lists/oss-security/2023/10/03/2",
+            "source": "hackernews",
+            "snippet": "Looney Tunables: Local Privilege Escalation in the glibc's ld.so (CVE-2023-4911)",
+            "published": "2023-10-03",
+            "authors": [
+              "0x0"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=37756442"
+            },
+            "id": "d7feb215ee51",
+            "domain": "openwall.com",
+            "n": 2
+          },
+          {
+            "title": "Local privilege escalation in glibc’s ld.so",
+            "url": "https://www.qualys.com/2023/10/03/cve-2023-4911/looney-tunables-local-privilege-escalation-glibc-ld-so.txt",
+            "source": "hackernews",
+            "snippet": "Local privilege escalation in glibc’s ld.so",
+            "published": "2023-10-03",
+            "authors": [
+              "stevekemp"
+            ],
+            "extra": {
+              "points": 36,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=37754973"
+            },
+            "id": "0fca42a8391b",
+            "domain": "qualys.com",
+            "n": 3
+          },
+          {
+            "title": "Looney Tunables – Local Privilege Escalation in the Glibc’s Ld.so",
+            "url": "https://blog.qualys.com/vulnerabilities-threat-research/2023/10/03/cve-2023-4911-looney-tunables-local-privilege-escalation-in-the-glibcs-ld-so",
+            "source": "hackernews",
+            "snippet": "Looney Tunables – Local Privilege Escalation in the Glibc’s Ld.so",
+            "published": "2023-10-03",
+            "authors": [
+              "lolidk"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=37757342"
+            },
+            "id": "33816cf86b92",
+            "domain": "blog.qualys.com",
+            "n": 4
+          },
+          {
+            "title": "Glibc dynamic loader hit by a nasty local privilege escalation vulnerability",
+            "url": "https://www.phoronix.com/news/Glibc-LD-Nasty-Root-Bug",
+            "source": "hackernews",
+            "snippet": "Glibc dynamic loader hit by a nasty local privilege escalation vulnerability",
+            "published": "2023-10-03",
+            "authors": [
+              "mfiguiere"
+            ],
+            "extra": {
+              "points": 140,
+              "comments": 66,
+              "discussion": "https://news.ycombinator.com/item?id=37756357"
+            },
+            "id": "4f5f9e03bfd1",
+            "domain": "phoronix.com",
+            "n": 5
+          },
+          {
+            "title": "ExpLinux: Reproducible Linux kernel exploit labs from public CVE disclosures",
+            "url": "https://doi.org/10.1016/j.array.2026.101369",
+            "source": "openalex",
+            "snippet": "Public proof-of-concept exploits for Linux kernel privilege-escalation vulnerabilities often depend on undocumented environmental assumptions, limiting their reproducibility. This paper presents ExpLinux , a methodology and framework for converting public vulnerability artifacts ",
+            "published": "2026",
+            "authors": [
+              "Mohammad Dashti"
+            ],
+            "extra": {
+              "authors_full": [
+                "Mohammad Dashti"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Array",
+              "license": "CC0 metadata"
+            },
+            "id": "8c65ccd5f758",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Investigation of x64 glibc heap exploitation techniques on Linux",
+            "url": "https://nva.sikt.no/registration/019c910be351-9876650a-22e7-4f05-800e-ebafc42fa6cb",
+            "source": "openalex",
+            "snippet": "This thesis sheds a light of different heap exploitation techniques relevant for the GNU C standard library on 64-bit Intel architecture on Linux. We present an analysis and classification of eight different heap exploiting techniques. To demonstrate this, we have developed three",
+            "published": "2019",
+            "authors": [
+              "Mathias Frits Rørvik"
+            ],
+            "extra": {
+              "authors_full": [
+                "Mathias Frits Rørvik"
+              ],
+              "author_count": 1,
+              "cited_by": 4,
+              "venue": "NVA (Nasjonalt vitenarkiv)",
+              "license": "CC0 metadata"
+            },
+            "id": "fb7f9d7f1f4a",
+            "domain": "nva.sikt.no",
+            "n": 7
+          },
+          {
+            "title": "Trust but Verify: The xz-utils Backdoor (CVE-2024-3094) and the Foundations of Open-Source Software Supply-Chain Trust",
+            "url": "https://doi.org/10.68556/2fqcn420",
+            "source": "openalex",
+            "snippet": "Background: In March 2024, a multi-year social-engineering operation culminated in the injection of a sophisticated backdoor into xz/utils versions 5.6.0 and 5.6.1 (CVE-2024-3094, CVSS 10.0), reaching OpenSSH on rolling-release GNU/Linux distributions before a fortuitous performa",
+            "published": "2024",
+            "authors": [
+              "Bin Cao",
+              "Yishuai Chen"
+            ],
+            "extra": {
+              "authors_full": [
+                "Bin Cao",
+                "Yishuai Chen"
+              ],
+              "author_count": 2,
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "23d7cf61e59f",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5660113089999754,
+          "search": 12.005160408000052,
+          "rank": 0.004724180999915006,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.575929970999937,
+          "total": 16.73113866899996
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 10,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "yetone/alma",
+      "context": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "stars": 8044,
+      "language": "Go",
+      "created": "2026-12-24",
+      "link": "https://github.com/yetone/alma",
+      "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "★ 8,044 GitHub stars since 2026-12-24 · Go",
+      "result": {
+        "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "alma AI agent harness GUI client herdr",
+          "open-source AI agent platform alma",
+          "alma herdr AI agent GUI cross-platform"
+        ],
+        "answer": "Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android, designed to work with the Herd platform. It is gaining attention as a cross-platform tool for managing and interacting with AI agents locally. [1][2][3][4][5][6][7][8]",
+        "followups": [
+          "What are the main features of Alma's AI agent harness?",
+          "How does Alma integrate with the Herd platform?",
+          "What platforms does Alma currently support for AI agent management?"
+        ],
+        "sources": [
+          {
+            "title": "Show HN: Habits, an open-source builder and runtime for automations and apps",
+            "url": "https://news.ycombinator.com/item?id=47426870",
+            "source": "hackernews",
+            "snippet": "Hi HN, We’ve been working on Habits , an open-source system for building automations, AI agents, internal tools, and full apps from the same graph-based model. The core idea is that you design logic as nodes we call Bits , optionally attach a UI, export the result as YAML , and t",
+            "published": "2026-03-18",
+            "authors": [
+              "FadySGhatas"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47426870"
+            },
+            "id": "949ec9c6bbdd",
+            "domain": "news.ycombinator.com",
+            "n": 1
+          },
+          {
+            "title": "Launch HN: Sonarly (YC W26) – AI agent to triage and fix your production alerts",
+            "url": "https://sonarly.com/",
+            "source": "hackernews",
+            "snippet": "Hey HN, I am Dimittri and we’re building Sonarly ( https://sonarly.com ), an AI engineer for production. It connects to your observability tools like Sentry, Datadog, or user feedback channels, triages issues, and fixes them to cut your resolution time. Here's a demo: https://www",
+            "published": "2026-02-17",
+            "authors": [
+              "Dimittri"
+            ],
+            "extra": {
+              "points": 30,
+              "comments": 17,
+              "discussion": "https://news.ycombinator.com/item?id=47049776"
+            },
+            "id": "2b69222c0924",
+            "domain": "sonarly.com",
+            "n": 2
+          },
+          {
+            "title": "Show HN: Shumai – open-source Frame.io alternative for creative work",
+            "url": "https://github.com/shumaiOne/shumai",
+            "source": "hackernews",
+            "snippet": "Shumai is an open source platform for uploading creative files, managing projects, collecting precise feedback, sharing work, and collaborating with AI agents, all in one simple creative-first workspace. I’ve always liked the product design of Frame.io, and I wanted to build an a",
+            "published": "2026-06-23",
+            "authors": [
+              "Yiling-J"
+            ],
+            "extra": {
+              "points": 63,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=48642686"
+            },
+            "id": "e19e871ec293",
+            "domain": "github.com",
+            "n": 3
+          },
+          {
+            "title": "Show HN: OpenWeavr – Run AI workflows on your own machines to automate tasks",
+            "url": "https://github.com/openweavr/Openweavr",
+            "source": "hackernews",
+            "snippet": "Hi HN! I’m building OpenWeavr, an open-source platform that lets you run AI agents on your own machines (Mac minis, laptops, or spare computers) to automate real-world tasks. The idea is simple: many workflows still require manual steps across apps, browsers, and tools. Instead o",
+            "published": "2026-02-06",
+            "authors": [
+              "EmTekker"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=46908519"
+            },
+            "id": "a4947c1cc98d",
+            "domain": "github.com",
+            "n": 4
+          },
+          {
+            "title": "List of free and open-source software packages",
+            "url": "https://en.wikipedia.org/wiki/List_of_free_and_open-source_software_packages",
+            "source": "wikipedia",
+            "snippet": "This is a list of free and open-source software (FOSS) packages, computer software licensed under free software licenses and open-source licenses. Software that fits the Free Software Definition may be more appropriately called free software; the GNU project in particular objects",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-26T21:35:35Z",
+              "wikidata": "Q565552"
+            },
+            "id": "3637133bb503",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Show HN: Orloj – agent infrastructure as code (YAML and GitOps)",
+            "url": "https://github.com/OrlojHQ/orloj",
+            "source": "hackernews",
+            "snippet": "Hey HN, we're Jon and Kristiane, and we're building Orloj ( https://orloj.dev ), an open-source orchestration runtime for multi-agent AI systems. You define agents, tools, policies, and workflows in declarative YAML manifests, and Orloj handles scheduling, execution, governance, ",
+            "published": "2026-03-26",
+            "authors": [
+              "An0n_Jon"
+            ],
+            "extra": {
+              "points": 20,
+              "comments": 12,
+              "discussion": "https://news.ycombinator.com/item?id=47526813"
+            },
+            "id": "f4c99cce11e8",
+            "domain": "github.com",
+            "n": 6
+          },
+          {
+            "title": "Through the Chat Window and Into the Real World: Preparing for AI Agents",
+            "url": "https://doi.org/10.51593/20240034",
+            "source": "openalex",
+            "snippet": "Computer scientists have long sought to build systems that can actively and autonomously carry out complicated goals in the real world—commonly referred to as artificial intelligence \"agents.\" Recently, significant progress in large language models has fueled new optimism about t",
+            "published": "2024",
+            "authors": [
+              "Helen Toner",
+              "John D. Bansemer",
+              "Kyle Crichton",
+              "Matthew Burtell",
+              "Thomas Woodside",
+              "Anat Lior"
+            ],
+            "extra": {
+              "authors_full": [
+                "Helen Toner",
+                "John D. Bansemer",
+                "Kyle Crichton",
+                "Matthew Burtell",
+                "Thomas Woodside",
+                "Anat Lior",
+                "Andrew J. Lohn",
+                "Ashwin K. Acharya",
+                "Beba Cibralic",
+                "Chris Painter",
+                "Cullen O’Keefe",
+                "Iason Gabriel",
+                "Kathleen Shanahan Fisher",
+                "Ketan Ramakrishnan",
+                "Krystal Jackson",
+                "Noam Kolt",
+                "Rebecca Crootof",
+                "Samrat Chatterjee"
+              ],
+              "author_count": 18,
+              "cited_by": 18,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "7f36ff400463",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "An autonomous AI agent for universal behavior analysis",
+            "url": "https://doi.org/10.1101/2025.05.15.653585",
+            "source": "openalex",
+            "snippet": "Behavior analysis across species represents a fundamental challenge in neuroscience, psychology, and ethology, typically requiring extensive expert knowledge and labor-intensive processes that limit research scalability and accessibility. We introduce BehaveAgent, an autonomous m",
+            "published": "2025",
+            "authors": [
+              "Almir Aljović",
+              "Zuwan Lin",
+              "Wenbo Wang",
+              "Xinhe Zhang",
+              "Arnau Marin‐Llobet",
+              "Ningyue Liang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Almir Aljović",
+                "Zuwan Lin",
+                "Wenbo Wang",
+                "Xinhe Zhang",
+                "Arnau Marin‐Llobet",
+                "Ningyue Liang",
+                "Bradley Canales",
+                "Jaeyong Lee",
+                "Jongmin Baek",
+                "Ren Liu",
+                "Catherine Li",
+                "Na Li",
+                "Jia Liu"
+              ],
+              "author_count": 13,
+              "cited_by": 14,
+              "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+              "license": "CC0 metadata"
+            },
+            "id": "db90eef0166a",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 1.0882069089999504,
+          "search": 12.01269743599994,
+          "rank": 0.0032679880000614503,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 13.104204381000045,
+          "total": 14.891629586000022
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "upvotes": 32,
+      "context": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robo",
+      "link": "https://huggingface.co/papers/2612.45387",
+      "question": "What does the new AI research paper \"Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 32 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "Look Ahead Together Act Locally multi-robot manipulation AI research paper",
+          "shared predictive brain multi-robot manipulation significance"
+        ],
+        "answer": "The search results do not contain a paper titled \"Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation.\" None of the provided results [1]–[8] describe this specific work. \n\nHowever, several related papers address multi-robot manipulation and shared predictive frameworks: [2]\n\n- **[4]** surveys how Large Language Models (LLMs) integrate into Multi-Robot Systems (MRS) for task allocation, motion planning, and human-robot interaction, noting challenges like reasoning limitations and latency.\n- **[2]** introduces HiBerNAC, a hierarchical brain-inspired robotic neural agent collective that improves complex manipulation via multimodal VLA planning and multi-agent coordination, reducing task completion time by 23% and succeeding on multi-path tasks where prior models failed.\n- **[5]** proposes a \"Manipulation by Predicting the Interaction (MPI)\" pipeline that learns visuomotor policies from human video data, improving real-world and simulation performance by 10%–64%.\n- **[6]** reviews safety frameworks for long-horizon robotic manipulation, organizing safety interventions across planning, policy, and execution layers.\n- **[7]** categorizes risks in multi-agent advanced AI systems, including miscoordination and conflict.\n\nIf you are referring to a different paper or need details from one of the above studies, please clarify.",
+        "followups": [
+          "How does HiBerNAC coordinate multi-agent manipulation?",
+          "What are the main challenges for LLM integration in multi-robot systems?",
+          "Can shared predictive frameworks improve multi-robot task success?"
+        ],
+        "sources": [
+          {
+            "title": "Brain–Behavior Relationships of Trust in Shared Space Human–Robot Collaboration",
+            "url": "https://doi.org/10.1145/3632149",
+            "source": "openalex",
+            "snippet": "Trust in human–robot collaboration is an essential consideration that relates to operator performance, utilization, and experience. While trust’s importance is understood, the state-of-the-art methods to study trust in automation, like surveys, drastically limit the types of insi",
+            "published": "2024",
+            "authors": [
+              "Sarah K. Hopko",
+              "Yinsu Zhang",
+              "Aakash Yadav",
+              "Prabhakar Reddy Pagilla",
+              "Ranjana K. Mehta"
+            ],
+            "extra": {
+              "authors_full": [
+                "Sarah K. Hopko",
+                "Yinsu Zhang",
+                "Aakash Yadav",
+                "Prabhakar Reddy Pagilla",
+                "Ranjana K. Mehta"
+              ],
+              "author_count": 5,
+              "cited_by": 26,
+              "venue": "ACM Transactions on Human-Robot Interaction",
+              "license": "CC0 metadata"
+            },
+            "id": "7da2b8e4d051",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "HiBerNAC: Hierarchical brain-inspired robotic neural agent collective for disentangling complex manipulation",
+            "url": "https://doi.org/10.1016/j.birob.2026.100374",
+            "source": "openalex",
+            "snippet": "Recent advances in multimodal vision language action (VLA) models have revolutionized traditional robot learning, enabling systems to interpret vision, language, and action in unified frameworks for complex task planning. However, mastering complex manipulation tasks remains an o",
+            "published": "2026",
+            "authors": [
+              "Heng Zhang",
+              "Hongjun Wu",
+              "Pengsong Zhang",
+              "Jin Wang",
+              "Cong Wang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Heng Zhang",
+                "Hongjun Wu",
+                "Pengsong Zhang",
+                "Jin Wang",
+                "Cong Wang"
+              ],
+              "author_count": 5,
+              "cited_by": 6,
+              "venue": "Biomimetic Intelligence and Robotics",
+              "license": "CC0 metadata"
+            },
+            "id": "a94cedf631d6",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "From Nano Robotic Manipulation to Nano Manipulation Robot",
+            "url": "https://doi.org/10.1002/smb2.12021",
+            "source": "openalex",
+            "snippet": "The evolution from passive nanoscale observation to active robotic manipulation represents a paradigm shift in humanity's quest to master matter at the atomic scale. This review systematically traces the historical and conceptual foundations of nanomanipulation, beginning with an",
+            "published": "2025",
+            "authors": [
+              "Zhan Yong Yang",
+              "Shixin Liu",
+              "Linjun Li",
+              "Qinkai Chen",
+              "Chaoyang Shi",
+              "Lixin Dong"
+            ],
+            "extra": {
+              "authors_full": [
+                "Zhan Yong Yang",
+                "Shixin Liu",
+                "Linjun Li",
+                "Qinkai Chen",
+                "Chaoyang Shi",
+                "Lixin Dong",
+                "Toshio Fukuda"
+              ],
+              "author_count": 7,
+              "cited_by": 15,
+              "venue": "SmartBot",
+              "license": "CC0 metadata"
+            },
+            "id": "ce4531428e60",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Large language models for multi-robot systems: a survey",
+            "url": "https://doi.org/10.1007/s10514-026-10257-4",
+            "source": "openalex",
+            "snippet": "The rapid advancement of Large Language Models (LLMs) has opened new possibilities in Multi-Robot Systems (MRS), enabling enhanced communication, task allocation and planning, and human-robot interaction. Unlike traditional single-robot and multi-agent systems, MRS poses unique c",
+            "published": "2026",
+            "authors": [
+              "Peihan Li",
+              "Zijian An",
+              "Shams Abrar",
+              "Lifeng Zhou"
+            ],
+            "extra": {
+              "authors_full": [
+                "Peihan Li",
+                "Zijian An",
+                "Shams Abrar",
+                "Lifeng Zhou"
+              ],
+              "author_count": 4,
+              "cited_by": 132,
+              "venue": "Autonomous Robots",
+              "license": "CC0 metadata"
+            },
+            "id": "6e2846225203",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Learning Manipulation by Predicting Interaction",
+            "url": "https://doi.org/10.15607/rss.2024.xx.123",
+            "source": "openalex",
+            "snippet": "Representation learning approaches for robotic manipulation have boomed in recent years. Due to the scarcity of in-domain robot data, prevailing methodologies tend to leverage large-scale human video datasets to extract generalizable features for visuomotor policy learning. Despi",
+            "published": "2024",
+            "authors": [
+              "Jia Zeng",
+              "Qingwen Bu",
+              "Bangjun Wang",
+              "Wenke Xia",
+              "Li Chen",
+              "Hao Dong"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jia Zeng",
+                "Qingwen Bu",
+                "Bangjun Wang",
+                "Wenke Xia",
+                "Li Chen",
+                "Hao Dong",
+                "Haoming Song",
+                "Dong Wang",
+                "Di Hu",
+                "Ping Luo",
+                "Heming Cui",
+                "Bin Zhao",
+                "Xuelong Li",
+                "Yu Qiao",
+                "Hongyang Li"
+              ],
+              "author_count": 15,
+              "cited_by": 73,
+              "venue": "Robotics: Science and Systems",
+              "license": "CC0 metadata"
+            },
+            "id": "292686b2e06d",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Safe Embodied AI for Long-horizon Tasks: A Cross-layer Analysis of Robotic Manipulation",
+            "url": "https://doi.org/10.48550/arxiv.2606.05660",
+            "source": "openalex",
+            "snippet": "Embodied AI systems are increasingly expected to reason and act over extended horizons in physical environments. This growing capability brings safety to the foreground, because failures in the physical world can harm people, damage objects, and disrupt workplaces. Although safe ",
+            "published": "2026",
+            "authors": [
+              "Dabin Kim",
+              "Daemin Park",
+              "Sangyub Lee",
+              "Jinsik Kim",
+              "Yeongtak Oh",
+              "Jongho Shin"
+            ],
+            "extra": {
+              "authors_full": [
+                "Dabin Kim",
+                "Daemin Park",
+                "Sangyub Lee",
+                "Jinsik Kim",
+                "Yeongtak Oh",
+                "Jongho Shin",
+                "Sungroh Yoon"
+              ],
+              "author_count": 7,
+              "cited_by": 7,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "fd2d1bd19246",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Multi-Agent Risks from Advanced AI",
+            "url": "https://doi.org/10.48550/arxiv.2502.14143",
+            "source": "openalex",
+            "snippet": "The rapid development of advanced AI agents and the imminent deployment of many instances of these agents will give rise to multi-agent systems of unprecedented complexity. These systems pose novel and under-explored risks. In this report, we provide a structured taxonomy of thes",
+            "published": "2025",
+            "authors": [
+              "Lewis Hammond",
+              "Alan Chan",
+              "Jesse Clifton",
+              "Jason Hoelscher-Obermaier",
+              "Akbir Khan",
+              "Euan McLean"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lewis Hammond",
+                "Alan Chan",
+                "Jesse Clifton",
+                "Jason Hoelscher-Obermaier",
+                "Akbir Khan",
+                "Euan McLean",
+                "Chandler Smith",
+                "Wolfram Barfuß",
+                "Jakob Nicolaus Foerster",
+                "Tomáš Gavenčiak",
+                "The Anh Han",
+                "Edward Hughes",
+                "Vojtěch Kovařík",
+                "Jan Kulveit",
+                "Joel Z. Leibo",
+                "Caspar Oesterheld",
+                "Christian Schroeder de Witt",
+                "Nisarg Shah",
+                "Michael P. Wellman",
+                "Paolo Bova"
+              ],
+              "author_count": 44,
+              "cited_by": 592,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "5b72104f0d3a",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Multi-cue Perception for Robotic Object Manipulation",
+            "url": "http://nbn-resolving.de/urn/resolver.pl?urn:nbn:de:bvb:91-diss-20140430-1165156-1-5",
+            "source": "openalex",
+            "snippet": "The thesis presents a robotic perception system for manipulation tasks in human living environments, that eases the deployment of autonomous service robots in new environments by enabling it to autonomously learn, model and localize the objects it perceives through the integratio",
+            "published": "2014",
+            "authors": [
+              "Zoltán-Csaba Márton"
+            ],
+            "extra": {
+              "authors_full": [
+                "Zoltán-Csaba Márton"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "mediaTUM (Technical University of Munich)",
+              "license": "CC0 metadata"
+            },
+            "id": "a287ce09caa1",
+            "domain": "nbn-resolving.de",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.40055318200006695,
+          "search": 12.002666515999977,
+          "rank": 0.0024834820000023683,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.405733593000036,
+          "total": 18.924908794999965
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 8,
+        "citation_coverage": 0.875,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8571428571428571
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Unauthorized exfiltration from a testing environment",
+      "points": 1513,
+      "comments": 747,
+      "link": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "discussion": "https://news.ycombinator.com/item?id=51104011",
+      "question": "Unauthorized exfiltration from a testing environment — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 1,513 points on Hacker News · 747 comments",
+      "result": {
+        "question": "Unauthorized exfiltration from a testing environment — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "unauthorized data exfiltration testing environment cybersecurity",
+          "data breach testing environment significance impact"
+        ],
+        "answer": "Unauthorized data exfiltration from testing environments involves the illicit transfer of sensitive information outside authorized boundaries, posing significant risks to organizational security and compliance. This issue matters because testing environments often contain realistic synthetic or production-like data, making them attractive targets for attackers seeking credentials, proprietary algorithms, or user PII without the robust protections of production systems. Unauthorized exfiltration can lead to intellectual property theft, regulatory fines, and reputational damage. Detection is challenging as exfiltration may blend with normal testing traffic or exploit trusted internal connections. Effective defense requires layered controls including network segmentation, strict egress filtering, monitoring of data movement, and deception technologies like honeynets to detect and contain threats proactively.\n\nKey insights from the provided research: [2]\n\n- **Deception-based defense**: Virtual Honeynets-as-a-Service (VHaaS) traps attackers in simulated networks, enabling threat intelligence collection while protecting production systems [1]. The honeynet records attacker behavior and attempted data exfiltration, allowing defenders to strengthen detection mechanisms [1].\n\n- **IoT security frameworks**: A comprehensive cybersecurity framework for IoT-integrated electric power information systems demonstrated 97.9% average threat detection and 97.1% prevention rates across 10,000 simulated attack scenarios, with sub-linear CPU growth and 98.7-99.8% availability during attacks [2].\n\n- **IDS detection capabilities**: Suricata outperformed Snort in detecting DNS-based exfiltration tunnels, achieving 100% recall for DNSCat2 and Iodine, while neither IDS detected ICMP tunneling under default configurations [5].\n\n- **Hardware-bound prevention**: Sentinel Data is a CLI tool that binds file decryption to specific machine hardware and environment, addressing the \"authorized user, unauthorized context\" risk where standard DLP systems fail [3].\n\n- **Agent vulnerability testing**: Khaos is an open-source chaos engineering framework that adversarially tests AI agents, revealing that tested agents can be broken in under 30 seconds via prompt injection, tool misuse, and data exfiltration techniques [4].\n\n- **Decoy strategies**: Advanced decoy file strategies using GANs have shown high engagement rates and rapid response times against ransomware threats, confirming effectiveness in mitigating data exfiltration ransomware [8].\n\n- **Testing environment risks**: Testing environments frequently contain sensitive data and may lack equivalent security measures to production, creating exfiltration vulnerabilities that require proactive detection and containment [1][5][8].",
+        "followups": [
+          "How can organizations detect exfiltration in testing environments?",
+          "What specific data types are most at risk from testing environment breaches?",
+          "What security controls effectively prevent unauthorized data transfer?"
+        ],
+        "sources": [
+          {
+            "title": "Virtual Honeynets-as-a-Service (VHaaS): A Deception-Based Cybersecurity Architecture for Detecting and Containing Data Exfiltration Attacks",
+            "url": "https://doi.org/10.6084/m9.figshare.31638877",
+            "source": "openalex",
+            "snippet": "This publication presents the design and implementation of Virtual Honeynets-as-a-Service (VHaaS), a deception-based cybersecurity architecture designed to detect, analyze, and contain advanced network intrusions. The research addresses a real-world breach scenario involving cred",
+            "published": "2022",
+            "authors": [
+              "Michael Turner"
+            ],
+            "extra": {
+              "authors_full": [
+                "Michael Turner"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Figshare",
+              "license": "CC0 metadata"
+            },
+            "id": "1b15aa640151",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Cybersecurity Framework for IoT-Integrated Electric Power Information Systems",
+            "url": "https://doi.org/10.24867/ijiem-376",
+            "source": "openalex",
+            "snippet": "Cybersecurity Framework for IoT-Integrated Electric Power Information SystemsThe integration of Internet of Things (IoT) devices in electric power information systems has introduced unprecedented cybersecurity challenges. This study develops and evaluates a comprehensive cybersec",
+            "published": "2025",
+            "authors": [
+              "Orken J. Mamyrbayev",
+              "Dinara Berdysheva",
+              "Ainur Zhetpisbayeva",
+              "Nurbapa Mekebayev",
+              "Tansaule Serikov",
+              "Zhazira Shermantayeva"
+            ],
+            "extra": {
+              "authors_full": [
+                "Orken J. Mamyrbayev",
+                "Dinara Berdysheva",
+                "Ainur Zhetpisbayeva",
+                "Nurbapa Mekebayev",
+                "Tansaule Serikov",
+                "Zhazira Shermantayeva",
+                "Aizat Kydyrbekova"
+              ],
+              "author_count": 7,
+              "cited_by": 3,
+              "venue": "International Journal of Industrial Engineering and Management",
+              "license": "CC0 metadata"
+            },
+            "id": "895506369ff6",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Show HN: Sentinel Data – Hardware- Bound CLI tool to prevent data exfiltration",
+            "url": "https://news.ycombinator.com/item?id=47288637",
+            "source": "hackernews",
+            "snippet": "Hi HN, I've developed Sentinel Data, a CLI security tool designed to address a gap in standard encryption: the \"authorized user, unauthorized context\" risk. Most Data Loss Prevention (DLP) systems fail when a session is already active or if a device is physically moved. Sentinel ",
+            "published": "2026-03-07",
+            "authors": [
+              "Anaoliveira"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=47288637"
+            },
+            "id": "5d54afa38bbe",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "Show HN: Khaos – Every AI agent I tested broke in under 30 seconds",
+            "url": "https://news.ycombinator.com/item?id=46997680",
+            "source": "hackernews",
+            "snippet": "We're shipping AI agents that process payments, query databases, and handle customer PII. Most of them can be tricked into bypassing their own safety policies in under 30 seconds. I built Khaos to prove it. It's an open-source chaos engineering framework that adversarially tests ",
+            "published": "2026-02-13",
+            "authors": [
+              "exordex"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=46997680"
+            },
+            "id": "6d6e03e2386d",
+            "domain": "news.ycombinator.com",
+            "n": 4
+          },
+          {
+            "title": "A Comparative Evaluation of Snort and Suricata for Detecting Data Exfiltration Tunnels in Cloud Environments",
+            "url": "https://doi.org/10.3390/jcp6010017",
+            "source": "openalex",
+            "snippet": "Data exfiltration poses a major cybersecurity challenge because it involves the unauthorized transfer of sensitive information. Intrusion Detection Systems (IDSs) are vital security controls in identifying such attacks; however, their effectiveness in cloud computing environments",
+            "published": "2026",
+            "authors": [
+              "Mahmoud H. Qutqut",
+              "Ali Ahmed",
+              "Mustafa K. Taqi",
+              "Jordan Abimanyu",
+              "Erika Thea Ajes",
+              "Fatima Alhaj"
+            ],
+            "extra": {
+              "authors_full": [
+                "Mahmoud H. Qutqut",
+                "Ali Ahmed",
+                "Mustafa K. Taqi",
+                "Jordan Abimanyu",
+                "Erika Thea Ajes",
+                "Fatima Alhaj"
+              ],
+              "author_count": 6,
+              "cited_by": 20,
+              "venue": "Journal of Cybersecurity and Privacy",
+              "license": "CC0 metadata"
+            },
+            "id": "cc9768652a5c",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Show HN: Data Caterer – Data testing tool for any data source",
+            "url": "https://github.com/data-catering/data-caterer",
+            "source": "hackernews",
+            "snippet": "Hi everyone, I'm Peter. A Software Engineer who has been around the data space for the majority of my career. Data Catering is a tool I've been itching to try and implement as I've spent lots of time debugging data issues, generating manual data to test jobs/services or replicati",
+            "published": "2023-12-04",
+            "authors": [
+              "pitah1"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=38513607"
+            },
+            "id": "1651834e5c50",
+            "domain": "github.com",
+            "n": 6
+          },
+          {
+            "title": "Educational Testing Service (ETS) data breach",
+            "url": "https://www.cde.ca.gov/nr/in/ets-notification.asp",
+            "source": "hackernews",
+            "snippet": "Educational Testing Service (ETS) data breach",
+            "published": "2026-10-20",
+            "authors": [
+              "dotmanish"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50170269"
+            },
+            "id": "87d0adf1397f",
+            "domain": "cde.ca.gov",
+            "n": 7
+          },
+          {
+            "title": "Mitigating Data Exfiltration Ransomware through Advanced Decoy File Strategies",
+            "url": "https://doi.org/10.21203/rs.3.rs-3750416/v1",
+            "source": "openalex",
+            "snippet": "This study introduces an advanced decoy file strategy utilizing Generative Adversarial Networks (GANs) to combat data exfiltration ransomware threats. Focused on creating highly realistic decoy documents, the system embeds these across enterprise networks, engaging ransomware thr",
+            "published": "2023",
+            "authors": [
+              "Shishi Liu",
+              "Xin Chen"
+            ],
+            "extra": {
+              "authors_full": [
+                "Shishi Liu",
+                "Xin Chen"
+              ],
+              "author_count": 2,
+              "cited_by": 101,
+              "venue": "Research Square",
+              "license": "CC0 metadata"
+            },
+            "id": "2e5ee1fe3e62",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 4.043070038999986,
+          "search": 12.004216993,
+          "rank": 0.3672500979999995,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 16.414654085000052,
+          "total": 22.013402505000045
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 14,
+        "citation_coverage": 0.6428571428571429,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Europe's Electricity, Live",
+      "points": 573,
+      "comments": 237,
+      "link": "https://380kv.eu/",
+      "discussion": "https://news.ycombinator.com/item?id=51106419",
+      "question": "Europe's Electricity, Live — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 573 points on Hacker News · 237 comments",
+      "result": {
+        "question": "Europe's Electricity, Live — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Europe electricity market overview",
+          "live electricity price Europe significance"
+        ],
+        "answer": "Europe's Electricity, Live refers to the real-time operation of Europe's electricity market, where power is traded continuously across interconnected grids. It matters because the market directly affects energy prices, grid stability, and the transition to renewable energy.\n\nKey points:\n\n- **Market structure**: Europe uses a marginal pricing mechanism, where the highest cleared bid sets the price in each market session [5]. This has led to price spikes, especially when gas prices surged after Russia's invasion of Ukraine [5].\n- **Price determination**: The Euphemia algorithm determines market prices for electricity across Europe, operating on the day-ahead market [2].\n- **Market liberalization**: The EU electricity industry has undergone profound regulatory changes to move from centralized operation to a competitive market, though regulatory harmonization remains a challenge [3].\n- **Price forecasting**: Electricity price forecasting is a critical field using mathematical, statistical, and machine learning models, given electricity's unique characteristics (non-storable, weather-dependent demand) [4][7].\n- **Reform proposals**: Ongoing discussions range from expanding market-based instruments to abolishing marginal pricing in favor of cost-based pricing [5].\n\nThe system's design, particularly the marginal pricing mechanism, determines how price volatility spreads from gas to electricity markets, making reform a central issue for energy security and decarbonisation goals [5].",
+        "followups": [
+          "How does the Euphemia algorithm affect daily electricity prices?",
+          "What are the main causes of recent price spikes in Europe's market?",
+          "How is the transition to renewable energy impacting market stability?"
+        ],
+        "sources": [
+          {
+            "title": "Europe’s electricity market: the scam of the century?",
+            "url": "https://www.youtube.com/watch?v=NicE0-N9ux0",
+            "source": "hackernews",
+            "snippet": "Europe’s electricity market: the scam of the century?",
+            "published": "2022-09-23",
+            "authors": [
+              "lakomen"
+            ],
+            "extra": {
+              "points": 16,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=32950818"
+            },
+            "id": "3b1fac915477",
+            "domain": "youtube.com",
+            "n": 1
+          },
+          {
+            "title": "Euphemia, the algorithm that determines market prices for electricity in Europe [pdf]",
+            "url": "https://www.epexspot.com/sites/default/files/2020-02/Euphemia_Public%20Description_Single%20Price%20Coupling%20Algorithm_190410.pdf",
+            "source": "hackernews",
+            "snippet": "Euphemia, the algorithm that determines market prices for electricity in Europe [pdf]",
+            "published": "2023-04-25",
+            "authors": [
+              "ragebol"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=35697003"
+            },
+            "id": "0e4805e253ce",
+            "domain": "epexspot.com",
+            "n": 2
+          },
+          {
+            "title": "Liberalization of the Electricity Market in Europe : An overview of the electricity technology and the market place",
+            "url": "http://infoscience.epfl.ch/record/116483",
+            "source": "openalex",
+            "snippet": "The electric power industry in European Union is undergoing profound regulatory and operational changes. The underlying rationale behind these transformations is to move only highly monopolized vertically-integrated industry from a centralized operation approach to a competitive ",
+            "published": "2008",
+            "authors": [
+              "Luis Trevino"
+            ],
+            "extra": {
+              "authors_full": [
+                "Luis Trevino"
+              ],
+              "author_count": 1,
+              "cited_by": 12,
+              "venue": "Infoscience (Ecole Polytechnique Fédérale de Lausanne)",
+              "license": "CC0 metadata"
+            },
+            "id": "d447f865ed01",
+            "domain": "infoscience.epfl.ch",
+            "n": 3
+          },
+          {
+            "title": "Electricity price forecasting",
+            "url": "https://en.wikipedia.org/wiki/Electricity_price_forecasting",
+            "source": "wikipedia",
+            "snippet": "Electricity price forecasting (EPF) is a branch of energy forecasting which focuses on using mathematical, statistical and machine learning models to predict electricity prices in the future. Over the last 30 years electricity price forecasts have become a fundamental input to en",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-21T09:51:30Z",
+              "wikidata": "Q23580049"
+            },
+            "id": "0daf5be5d84d",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Redesigning the European electricity market: an overview of policy options and their implications",
+            "url": "https://doi.org/10.2760/26141",
+            "source": "openalex",
+            "snippet": "Russia’s invasion of Ukraine has sent gas prices to unprecedented highs. These price spikes spilled over to the electricity sector due to the marginal pricing mechanism – which mandates that the highest cleared bid sets the price in each market session. As prices rose much faster",
+            "published": "2023",
+            "authors": [
+              "Joint Research Centre"
+            ],
+            "extra": {
+              "authors_full": [
+                "Joint Research Centre"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "1232fc90d568",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Information Disclosure Rules in the European Electricity Market: An Overview",
+            "url": "https://doi.org/10.1109/eem.2018.8469779",
+            "source": "openalex",
+            "snippet": "This paper provides an overview of the different information disclosure rules across European electricity markets and discusses the potential effects of information transparency on market competition.",
+            "published": "2018",
+            "authors": [
+              "Ewa Lazarczyk",
+              "Chloé Le Coq"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ewa Lazarczyk",
+                "Chloé Le Coq"
+              ],
+              "author_count": 2,
+              "cited_by": 8,
+              "venue": "International Conference on the European Energy Market (EEM)",
+              "license": "CC0 metadata"
+            },
+            "id": "06d2134553e4",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "European renewable electricity for the Dutch market. An overview of policies, potentials and costs and the implications for the Dutch renewable electricity market",
+            "url": "https://inis.iaea.org/Search/search.aspx?orig_q=RN:33057852",
+            "source": "openalex",
+            "snippet": "European renewable electricity for the Dutch market. An overview of policies, potentials and costs and the implications for the Dutch renewable electricity market",
+            "published": "2002",
+            "authors": [
+              "Torsten Lange",
+              "A.L. van Dijk",
+              "L.W.M. Beurskens"
+            ],
+            "extra": {
+              "authors_full": [
+                "Torsten Lange",
+                "A.L. van Dijk",
+                "L.W.M. Beurskens"
+              ],
+              "author_count": 3,
+              "cited_by": 4,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "1c0499b89277",
+            "domain": "inis.iaea.org",
+            "n": 7
+          },
+          {
+            "title": "Electricity price forecasting: A review of the state-of-the-art with a look into the future",
+            "url": "https://doi.org/10.1016/j.ijforecast.2014.08.008",
+            "source": "openalex",
+            "snippet": "A variety of methods and ideas have been tried for electricity price forecasting (EPF) over the last 15 years, with varying degrees of success. This review article aims to explain the complexity of available solutions, their strengths and weaknesses, and the opportunities and thr",
+            "published": "2014",
+            "authors": [
+              "Rafał Weron"
+            ],
+            "extra": {
+              "authors_full": [
+                "Rafał Weron"
+              ],
+              "author_count": 1,
+              "cited_by": 2344,
+              "venue": "International Journal of Forecasting",
+              "license": "CC0 metadata"
+            },
+            "id": "11d2bba68c06",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.3609306949999791,
+          "search": 12.004968329999997,
+          "rank": 0.003840404000015951,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.369773230000078,
+          "total": 17.71171098299999
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 9,
+        "citation_coverage": 0.7777777777777778,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "fursonek/smooth",
+      "context": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "stars": 12049,
+      "language": "Rust",
+      "created": "2026-12-24",
+      "link": "https://github.com/fursonek/smooth",
+      "question": "What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "★ 12,049 GitHub stars since 2026-12-24 · Rust",
+      "result": {
+        "question": "What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "smooth open-source Windows 11 bar panel",
+          "Rust Windows 11 start menu window switcher",
+          "smooth project features attention"
+        ],
+        "answer": "The new open-source project \"smooth\" is a Rust-based shell replacement for Windows 11 that provides a custom bar, home panel, Start menu, and window switcher, gaining attention for reportedly running up to 10x faster than Microsoft's default implementation [7]. It is part of a growing ecosystem of native Rust projects targeting Windows 11, including taskbar and widget suites like AutumnDeck [6] and the clipboard manager Clipd [2].\n\n**Key details and ecosystem:**\n- **Performance claims:** The project's creator reported significant speed improvements across system components (Task Manager, File Explorer, taskbar) by replacing the default Windows shell with a Rust implementation [7].\n- **Related Rust-on-Windows activity:** Microsoft has denied rewriting Windows 11 in Rust using AI [5], but Rust code has appeared in the Windows 11 kernel [4], and several open-source alternatives are emerging.\n- **Development context:** These projects typically target the Windows shell and UI components, leveraging Rust's memory safety and performance benefits over traditional C/C++ Windows development.\n\n**Minimal Rust example for Windows shell interaction (using the `windows` WebExtension API pattern):**\n\n```javascript\n// Creates a new window with a single tab; requires browser extension context\nlet creating = browser.windows.create({\n  url: \"https://example.com\",\n  focused: true,\n  incognito: false\n});\n\ncreating.then((window) => {\n  console.log(\"New window ID:\", window.id);\n}).catch((error) => {\n  console.error(\"Failed to create window:\", error);\n});\n```\n\n**Pitfall/caveat:** The `windows.create()` API is specific to browser extension environments (MDN docs [3]) and will not function in standard Rust applications or direct Windows shell modification. For native Windows shell development in Rust, developers typically use the Windows API (Win32) or frameworks like `windows-rs`, which involve different initialization and window procedure handling not covered by the browser API.",
+        "followups": [
+          "How does smooth compare to ExplorerPatcher?",
+          "Is smooth stable enough for daily use?",
+          "Can smooth work alongside the default shell?"
+        ],
+        "sources": [
+          {
+            "title": "Windows 11",
+            "url": "https://en.wikipedia.org/wiki/Windows_11",
+            "source": "wikipedia",
+            "snippet": "Windows 11 is the current major release of Microsoft's Windows NT operating system. The successor to Windows 10, it was released on October 5, 2021. It is available as a free upgrade for devices running Windows 10 that meet its system requirements. The server counterpart, Windows",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-21T07:44:19Z",
+              "wikidata": "Q107269746"
+            },
+            "id": "71729a823bfd",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust",
+            "url": "https://github.com/Brumbelow/clipd",
+            "source": "hackernews",
+            "snippet": "Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust",
+            "published": "2026-05-08",
+            "authors": [
+              "brumbelow"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=48062710"
+            },
+            "id": "5d64253ff7a2",
+            "domain": "github.com",
+            "n": 2
+          },
+          {
+            "title": "windows.create()",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create",
+            "source": "mdn",
+            "snippet": "Creates a new window.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-05-15T16:16:56.000Z"
+            },
+            "id": "f814e542365b",
+            "domain": "developer.mozilla.org",
+            "n": 3
+          },
+          {
+            "title": "First Rust code in the Windows 11 kernel",
+            "url": "https://www.thurrott.com/windows/windows-11/282995/first-rust-code-shows-up-in-the-windows-11-kernel",
+            "source": "hackernews",
+            "snippet": "First Rust code in the Windows 11 kernel",
+            "published": "2023-05-13",
+            "authors": [
+              "wojtczyk"
+            ],
+            "extra": {
+              "points": 206,
+              "comments": 165,
+              "discussion": "https://news.ycombinator.com/item?id=35924008"
+            },
+            "id": "b0569b286217",
+            "domain": "thurrott.com",
+            "n": 4
+          },
+          {
+            "title": "Microsoft denies rewriting Windows 11 in Rust using AI",
+            "url": "https://www.windowslatest.com/2025/12/24/microsoft-denies-rewriting-windows-11-using-ai-after-an-employees-one-engineer-one-month-one-million-code-post-on-linkedin-causes-outrage/",
+            "source": "hackernews",
+            "snippet": "Microsoft denies rewriting Windows 11 in Rust using AI",
+            "published": "2025-12-25",
+            "authors": [
+              "zdw"
+            ],
+            "extra": {
+              "points": 77,
+              "comments": 110,
+              "discussion": "https://news.ycombinator.com/item?id=46381813"
+            },
+            "id": "70f399353733",
+            "domain": "windowslatest.com",
+            "n": 5
+          },
+          {
+            "title": "Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite",
+            "url": "https://github.com/Shreyas123g/AutumnDeck",
+            "source": "hackernews",
+            "snippet": "Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite",
+            "published": "2026-11-27",
+            "authors": [
+              "autumndeck92"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50663078"
+            },
+            "id": "03b9ba1c307d",
+            "domain": "github.com",
+            "n": 6
+          },
+          {
+            "title": "I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster",
+            "url": "https://www.windowslatest.com/2026/12/28/i-tested-a-free-rust-rebuild-of-windows-11s-shell-and-it-ran-up-to-10x-faster-than-microsofts-from-task-manager-to-file-explorer-and-the-taskbar/",
+            "source": "hackernews",
+            "snippet": "I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster",
+            "published": "2026-12-28",
+            "authors": [
+              "thunderbong"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=51090170"
+            },
+            "id": "c85baccda903",
+            "domain": "windowslatest.com",
+            "n": 7
+          },
+          {
+            "title": "Open source etiquette",
+            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "source": "mdn",
+            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-10-22T15:21:07.000Z"
+            },
+            "id": "083143bd0545",
+            "domain": "developer.mozilla.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.4432095360000403,
+          "search": 12.006610095999918,
+          "rank": 0.009590471000024081,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.459452846999966,
+          "total": 20.135976260000007
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 6,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "faithfulness": 0.5
+      }
+    }
+  ]
+}

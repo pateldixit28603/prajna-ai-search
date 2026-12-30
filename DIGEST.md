@@ -1,95 +1,122 @@
-# Prajna Daily — 2026-12-29
+# Prajna Daily — 2026-12-30
 
 _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wikipedia), grouped by category and answered automatically with citations. Mode: **NVIDIA NIM (6/6 answers by the LLM)**. Updated daily by GitHub Actions — [archive](digest/data/)._
+
+## Security
+
+### A 26-year-old glibc bug that gives you root without a password — what is this about and why does it matter?
+
+<sub>▲ 679 points on Hacker News · 247 comments</sub>
+
+A 26-year-old glibc bug that gives you root without a password refers to a local privilege escalation vulnerability in the GNU C Library's dynamic loader (ld.so). This vulnerability allows an unprivileged user to gain root access without needing a password, effectively bypassing system security controls. It matters because glibc is fundamental to nearly all Linux systems, making this a high-impact flaw that could be exploited by local attackers to achieve full system compromise.
+
+The vulnerability is specifically associated with the "Looney Tunables" issue (CVE-2023-4911), which was disclosed in October 2023. This bug exists in the glibc's ld.so configuration handling and has been tracked as a critical local privilege escalation vector. The issue affects how the dynamic loader processes certain environment variables and configuration paths, allowing an attacker to manipulate the loader into executing arbitrary code with elevated privileges.
+
+The significance of this bug lies in its local nature combined with root-level access. Since glibc is present on virtually all Linux distributions, any system running a vulnerable version could be compromised by a local user with shell access. This type of vulnerability is particularly concerning for multi-user systems, containers, and environments where local privilege escalation is a primary attack vector. System administrators are advised to update glibc to patched versions immediately to mitigate this risk.
+
+<sub>Sources: [1] [A 26-year-old glibc bug that gives you root without a password](https://wakefield.co/research/glibc-local-privilege-escalation) · [2] [Looney Tunables: Local Privilege Escalation in the glibc's ld.so (CVE-2023-4911)](https://www.openwall.com/lists/oss-security/2023/10/03/2) · [3] [Local privilege escalation in glibc’s ld.so](https://www.qualys.com/2023/10/03/cve-2023-4911/looney-tunables-local-privilege-escalation-glibc-ld-so.txt) · [4] [Looney Tunables – Local Privilege Escalation in the Glibc’s Ld.so](https://blog.qualys.com/vulnerabilities-threat-research/2023/10/03/cve-2023-4911-looney-tunables-local-privilege-escalation-in-the-glibcs-ld-so) · [5] [Glibc dynamic loader hit by a nasty local privilege escalation vulnerability](https://www.phoronix.com/news/Glibc-LD-Nasty-Root-Bug) · [6] [ExpLinux: Reproducible Linux kernel exploit labs from public CVE disclosures](https://doi.org/10.1016/j.array.2026.101369) · [7] [Investigation of x64 glibc heap exploitation techniques on Linux](https://nva.sikt.no/registration/019c910be351-9876650a-22e7-4f05-800e-ebafc42fa6cb) · [8] [Trust but Verify: The xz-utils Backdoor (CVE-2024-3094) and the Foundations of Open-Source Software Supply-Chain Trust](https://doi.org/10.68556/2fqcn420)</sub>
 
 ## AI & ML
 
 ### What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?
 
-<sub>★ 8,022 GitHub stars since 2026-12-24 · Go</sub>
+<sub>★ 8,044 GitHub stars since 2026-12-24 · Go</sub>
 
-Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android. It is gaining attention as a cross-platform tool for managing AI agents, though the provided search results do not describe its specific features, architecture, or the reasons for its recent popularity.
+Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android, designed to work with the Herd platform. It is gaining attention as a cross-platform tool for managing and interacting with AI agents locally. [1][2][3][4][5][6][7][8]
 
-<sub>Sources: [1] [Agyn: An Open-Source Platform for AI Agents with Scalable On-Demand Execution, Agent Definition as a Code, and Zero-Trust Access](https://arxiv.org/abs/2605.27575v2) · [2] [FinRobot: An Open-Source AI Agent Platform for Financial Applications using Large Language Models](https://arxiv.org/abs/2405.14767v2) · [3] [AgenticMobility: An Open-Source Platform for Multi-AI-Agent Mobility Dynamics](https://arxiv.org/abs/2611.01918v1) · [4] [Synergy: A Next-Generation General-Purpose Agent for Open Agentic Web](https://arxiv.org/abs/2603.28428v1) · [5] [OpenMarkX: An Extensible Platform for Watermarking Open-Source Model and Agent Outputs](https://arxiv.org/abs/2510.23891v2) · [6] [MuFlex: A Scalable, Physics-based Platform for Multi-Building Flexibility Analysis and Coordination](https://arxiv.org/abs/2508.13532v3) · [7] [Kansas Farmer and Mail & Breeze, v. 59, no. 2 (January 8, 1921)](http://hdl.handle.net/2097/30132)</sub>
+<sub>Sources: [1] [Show HN: Habits, an open-source builder and runtime for automations and apps](https://news.ycombinator.com/item?id=47426870) · [2] [Launch HN: Sonarly (YC W26) – AI agent to triage and fix your production alerts](https://sonarly.com/) · [3] [Show HN: Shumai – open-source Frame.io alternative for creative work](https://github.com/shumaiOne/shumai) · [4] [Show HN: OpenWeavr – Run AI workflows on your own machines to automate tasks](https://github.com/openweavr/Openweavr) · [5] [List of free and open-source software packages](https://en.wikipedia.org/wiki/List_of_free_and_open-source_software_packages) · [6] [Show HN: Orloj – agent infrastructure as code (YAML and GitOps)](https://github.com/OrlojHQ/orloj) · [7] [Through the Chat Window and Into the Real World: Preparing for AI Agents](https://doi.org/10.51593/20240034) · [8] [An autonomous AI agent for universal behavior analysis](https://doi.org/10.1101/2025.05.15.653585)</sub>
 
 ### What does the new AI research paper "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation" propose, and why does it matter?
 
-<sub>▲ 29 upvotes on Hugging Face Daily Papers</sub>
+<sub>▲ 32 upvotes on Hugging Face Daily Papers</sub>
 
-The paper proposes a multi-robot manipulation framework called "Look Ahead Together, Act Locally" that separates coordination from control through a shared predictive Brain and individual Action Experts [1]. The Brain learns a shared prediction of the collaborative future from all robots' observations and language instructions, then guides independently adapted single-robot policies to enable coordinated action while preserving modularity [1]. This approach matters because it achieves high success rates (86.8% on RoboFactory, 73.5% on bimanual RoboTwin 2.0 tasks) while outperforming both decentralized and centralized baselines, and its modular design allows individual experts to be replaced without retraining the Brain or other controllers [1].
+The search results do not contain a paper titled "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation." None of the provided results [1]–[8] describe this specific work. 
 
-<sub>Sources: [1] [Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation](https://arxiv.org/abs/2612.45387v1) · [2] [The brain-AI convergence: Predictive and generative world models for general-purpose computation](https://arxiv.org/abs/2512.02419v1) · [3] [A multi-user multi-robot multi-goal multi-device human-robot interaction manipulation benchmark](https://doi.org/10.3389/frobt.2025.1528754) · [4] [Remote-brained robots](http://ijcai.org/Proceedings/97-2/Papers/118.pdf) · [5] [Large language models for multi-robot systems: a survey](https://doi.org/10.1007/s10514-026-10257-4) · [6] [An Augmented Reality Brain-Robot Interface for Generalist Robot Arm Manipulation](https://doi.org/10.1109/ro-man72286.2026.11714645) · [7] [Robot Trajectron: Trajectory Prediction-based Shared Control for Robot Manipulation](https://doi.org/10.1109/icra57147.2024.10611507) · [8] [From Nano Robotic Manipulation to Nano Manipulation Robot](https://doi.org/10.1002/smb2.12021)</sub>
+However, several related papers address multi-robot manipulation and shared predictive frameworks: [2]
 
-## Big Tech & Startups
+- **[4]** surveys how Large Language Models (LLMs) integrate into Multi-Robot Systems (MRS) for task allocation, motion planning, and human-robot interaction, noting challenges like reasoning limitations and latency.
+- **[2]** introduces HiBerNAC, a hierarchical brain-inspired robotic neural agent collective that improves complex manipulation via multimodal VLA planning and multi-agent coordination, reducing task completion time by 23% and succeeding on multi-path tasks where prior models failed.
+- **[5]** proposes a "Manipulation by Predicting the Interaction (MPI)" pipeline that learns visuomotor policies from human video data, improving real-world and simulation performance by 10%–64%.
+- **[6]** reviews safety frameworks for long-horizon robotic manipulation, organizing safety interventions across planning, policy, and execution layers.
+- **[7]** categorizes risks in multi-agent advanced AI systems, including miscoordination and conflict.
 
-### Google says attacker copied Gemini 4 Hydrogen and Carbon code — what is this about and why does it matter?
+If you are referring to a different paper or need details from one of the above studies, please clarify.
 
-<sub>▲ 1,024 points on Hacker News · 561 comments</sub>
-
-Google's blog post on December 29, 2026, reported that an attacker copied code from Gemini 4 Hydrogen and Carbon models [1]. The post describes this as "unauthorized exfiltration testing," suggesting the attacker extracted code from Google's Gemini models for testing purposes. This matters because it reveals vulnerabilities in Google's AI code security and raises concerns about intellectual property protection for large language models [4].
-
-The incident connects to broader AI security issues [2]. As noted in result [2], Socratic-AI research documents that "erratic and dangerous behaviors of modern AI systems are...predictable consequences of a business model that prioritizes market dominance over user safety," with Google's AI architecture described as "a defense mechanism to protect its core asset." The reported $20 billion incentive to maintain default search provider status suggests commercial pressures may compromise security.
-
-From a code generation perspective, result [4] explains that AI-generated code "may contain vulnerabilities such as SQL injection, cross-site scripting, insecure authentication, hardcoded credentials, insecure cryptographic implementations, and improper input validation." The Gemini models' code capabilities are further detailed in result [3], which shows Gemini 4 models (including Hydrogen and Carbon) "formed the full empirical cost-accuracy frontier" in medical benchmarks and "sustained deep multi-turn tool use."
-
-The code exfiltration also relates to provenance concerns raised in result [6], where "28% of links from Google Gemini are relevant," indicating LLMs "suffer from serious 'provenance debt.'" This incident highlights the tension between AI capability advancement and security governance, especially when Google's "diversity injection" mechanism (result [6]) faced backlash for "distorted historical depictions" and "$90 billion market value loss."
-
-The event underscores the need for robust security measures in AI development, as Cloud Patch Intelligence (result [8]) demonstrates the growing use of Gemini models for security applications, making code protection increasingly critical.
-
-<sub>Sources: [1] [Google says attacker copied Gemini 4 Hydrogen and Carbon code](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [2] [NicholAI91/Socratic-AI: Socratic-AI](https://doi.org/10.5281/zenodo.24648408) · [3] [Capabilities of Gemini 4 in Medicine](https://arxiv.org/abs/2612.38225v1) · [4] [Security Risks of AI-Generated Code in Modern Software Development](https://doi.org/10.70670/sra.v4i1.2598) · [5] [Gemini Embedding: Generalizable Embeddings from Gemini](https://arxiv.org/abs/2503.07891v1) · [6] [Google’s Gemini Image Generation: AI Bias and the Rewriting of History](https://doi.org/10.17705/1cais.05945) · [7] [Do LLMs Provide Links to Code Similar to what they Generate? A Study with Gemini and Bing CoPilot](https://arxiv.org/abs/2501.12134v1) · [8] [Cloud Patch Intelligence: An Autonomous AI Agent for Cloud Misconfiguration Detection and Automated Remediation via GitHub Pull Requests](https://doi.org/10.5281/zenodo.19734492)</sub>
+<sub>Sources: [1] [Brain–Behavior Relationships of Trust in Shared Space Human–Robot Collaboration](https://doi.org/10.1145/3632149) · [2] [HiBerNAC: Hierarchical brain-inspired robotic neural agent collective for disentangling complex manipulation](https://doi.org/10.1016/j.birob.2026.100374) · [3] [From Nano Robotic Manipulation to Nano Manipulation Robot](https://doi.org/10.1002/smb2.12021) · [4] [Large language models for multi-robot systems: a survey](https://doi.org/10.1007/s10514-026-10257-4) · [5] [Learning Manipulation by Predicting Interaction](https://doi.org/10.15607/rss.2024.xx.123) · [6] [Safe Embodied AI for Long-horizon Tasks: A Cross-layer Analysis of Robotic Manipulation](https://doi.org/10.48550/arxiv.2606.05660) · [7] [Multi-Agent Risks from Advanced AI](https://doi.org/10.48550/arxiv.2502.14143) · [8] [Multi-cue Perception for Robotic Object Manipulation](http://nbn-resolving.de/urn/resolver.pl?urn:nbn:de:bvb:91-diss-20140430-1165156-1-5)</sub>
 
 ## Software & Dev Tools
 
-### Removing a fraud prevention test from Claude — what is this about and why does it matter?
+### Unauthorized exfiltration from a testing environment — what is this about and why does it matter?
 
-<sub>▲ 1,049 points on Hacker News · 730 comments</sub>
+<sub>▲ 1,513 points on Hacker News · 747 comments</sub>
 
-Removing a fraud prevention test from Claude refers to a recent change in the AI assistant where a specific fraud-detection mechanism was disabled or stripped out. This matters because fraud prevention tests are designed to stop malicious users from exploiting AI systems—for example, by tricking them into generating scams, phishing content, or other harmful outputs. Without such a test, Claude may be more vulnerable to prompt injection, fraud, or abuse, especially from users attempting to bypass safety guardrails.
+Unauthorized data exfiltration from testing environments involves the illicit transfer of sensitive information outside authorized boundaries, posing significant risks to organizational security and compliance. This issue matters because testing environments often contain realistic synthetic or production-like data, making them attractive targets for attackers seeking credentials, proprietary algorithms, or user PII without the robust protections of production systems. Unauthorized exfiltration can lead to intellectual property theft, regulatory fines, and reputational damage. Detection is challenging as exfiltration may blend with normal testing traffic or exploit trusted internal connections. Effective defense requires layered controls including network segmentation, strict egress filtering, monitoring of data movement, and deception technologies like honeynets to detect and contain threats proactively.
 
-The change was discussed on Hacker News, where the story garnered 1050 points and 730 comments, indicating significant community interest and concern. Some commenters likely debated the trade-offs between openness and security, while others may have questioned whether the removal was intentional, accidental, or part of a broader update.
+Key insights from the provided research: [2]
 
-For a deeper technical look at how AI fraud detection works across industries, see the OpenAlex papers on AI-powered fraud detection in online banking [2], telecom fraud prevention using AI modeling [3], AI at the Radio Access Network [4], and fraud testing frameworks in insurance [7]. These sources show that fraud prevention is a multi-layered challenge involving machine learning, real-time anomaly detection, and adaptive security measures [4].
+- **Deception-based defense**: Virtual Honeynets-as-a-Service (VHaaS) traps attackers in simulated networks, enabling threat intelligence collection while protecting production systems [1]. The honeynet records attacker behavior and attempted data exfiltration, allowing defenders to strengthen detection mechanisms [1].
 
-<sub>Sources: [1] [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) · [2] [AI-Powered Fraud Detection and Prevention Mechanisms in Online Banking](https://thesciencebrigade.com/jst/article/view/354) · [3] [Research and Reflections on Telecom Fraud Prevention Technologies Using AI-Based Modeling Approaches](https://doi.org/10.1145/3800227.3800342) · [4] [AI-Based Fraud Detection and Prevention at the Radio Access Network: Architectures and Mechanisms for Financial Wireless Service](https://doi.org/10.63282/3050-9262.ijaidsml-v4i4p115) · [5] [Show HN: Xmloxide – an agent-made Rust replacement for libxml2](https://github.com/jonwiggins/xmloxide) · [6] [ENISA technical advisory on secure update mechanisms. November 2026](https://doi.org/10.2824/9223658) · [7] [From Detection to Prevention: The Evolution of Fraud Testing Frameworks in Insurance Through AI](https://doi.org/10.51219/jaimld/chandra-shekhar-pareek/401) · [8] [Show HN: VoiceGremlin, a SaaS tool for automated tests against AI phone agents](https://voicegremlin.com/)</sub>
+- **IoT security frameworks**: A comprehensive cybersecurity framework for IoT-integrated electric power information systems demonstrated 97.9% average threat detection and 97.1% prevention rates across 10,000 simulated attack scenarios, with sub-linear CPU growth and 98.7-99.8% availability during attacks [2].
 
-### OpenRouter for Uncensored Models — what is this about and why does it matter?
+- **IDS detection capabilities**: Suricata outperformed Snort in detecting DNS-based exfiltration tunnels, achieving 100% recall for DNSCat2 and Iodine, while neither IDS detected ICMP tunneling under default configurations [5].
 
-<sub>▲ 648 points on Hacker News · 216 comments</sub>
+- **Hardware-bound prevention**: Sentinel Data is a CLI tool that binds file decryption to specific machine hardware and environment, addressing the "authorized user, unauthorized context" risk where standard DLP systems fail [3].
 
-OpenRouter for Uncensored Models refers to the integration of uncensored open-source large language models into the OpenRouter platform, which functions as an AI inference provider across a wide variety of LLMs [3]. This matters because it enables users to access and route uncensored models for various applications, including creative roleplay and coding assistance, while also facilitating the study of real-world LLM usage at scale [3]. The integration supports the deployment and analysis of these models in practical settings, though it also raises concerns about safety and governance given the nature of the models involved [2][5].
+- **Agent vulnerability testing**: Khaos is an open-source chaos engineering framework that adversarially tests AI agents, revealing that tested agents can be broken in under 30 seconds via prompt injection, tool misuse, and data exfiltration techniques [4].
 
-<sub>Sources: [1] [OpenRouter for Uncensored Models](https://openuncensored.com) · [2] [Characterizing the Ecosystem of Open-Source Uncensored Large Language Models: Supply Chain, Governance, and Risks](https://doi.org/10.1145/3777912.3839799) · [3] [State of AI: An Empirical 100 Trillion Token Study with OpenRouter](https://doi.org/10.48550/arxiv.2601.10088) · [4] [Phantom Abliteration Transfer: Harmless Text from Uncensored Models Removes Refusal in Other Models](https://doi.org/10.48550/arxiv.2612.39070) · [5] [Uncensored AI in the Wild: Tracking Publicly Available and Locally Deployable LLMs](https://doi.org/10.3390/fi17100477) · [6] [Show HN: Cross-platform governed memory for a fleet of agents](https://github.com/oren198/Strata) · [7] [Architecture of AI-Assisted Interactive Simulators for Teaching Prompt Engineering: Design Methodology and Implementation Experience](https://doi.org/10.21686/1818-4243-2026-1-23-36) · [8] [Архитектура AI-ассистированных интерактивных тренажеров для обучения промпт-инжинирингу: методология проектирования и опыт внедрения](https://cyberleninka.ru/article/n/arhitektura-ai-assistirovannyh-interaktivnyh-trenazherov-dlya-obucheniya-prompt-inzhiniringu-metodologiya-proektirovaniya-i-opyt)</sub>
+- **Decoy strategies**: Advanced decoy file strategies using GANs have shown high engagement rates and rapid response times against ransomware threats, confirming effectiveness in mitigating data exfiltration ransomware [8].
+
+- **Testing environment risks**: Testing environments frequently contain sensitive data and may lack equivalent security measures to production, creating exfiltration vulnerabilities that require proactive detection and containment [1][5][8].
+
+<sub>Sources: [1] [Virtual Honeynets-as-a-Service (VHaaS): A Deception-Based Cybersecurity Architecture for Detecting and Containing Data Exfiltration Attacks](https://doi.org/10.6084/m9.figshare.31638877) · [2] [Cybersecurity Framework for IoT-Integrated Electric Power Information Systems](https://doi.org/10.24867/ijiem-376) · [3] [Show HN: Sentinel Data – Hardware- Bound CLI tool to prevent data exfiltration](https://news.ycombinator.com/item?id=47288637) · [4] [Show HN: Khaos – Every AI agent I tested broke in under 30 seconds](https://news.ycombinator.com/item?id=46997680) · [5] [A Comparative Evaluation of Snort and Suricata for Detecting Data Exfiltration Tunnels in Cloud Environments](https://doi.org/10.3390/jcp6010017) · [6] [Show HN: Data Caterer – Data testing tool for any data source](https://github.com/data-catering/data-caterer) · [7] [Educational Testing Service (ETS) data breach](https://www.cde.ca.gov/nr/in/ets-notification.asp) · [8] [Mitigating Data Exfiltration Ransomware through Advanced Decoy File Strategies](https://doi.org/10.21203/rs.3.rs-3750416/v1)</sub>
+
+### Europe's Electricity, Live — what is this about and why does it matter?
+
+<sub>▲ 573 points on Hacker News · 237 comments</sub>
+
+Europe's Electricity, Live refers to the real-time operation of Europe's electricity market, where power is traded continuously across interconnected grids. It matters because the market directly affects energy prices, grid stability, and the transition to renewable energy.
+
+Key points:
+
+- **Market structure**: Europe uses a marginal pricing mechanism, where the highest cleared bid sets the price in each market session [5]. This has led to price spikes, especially when gas prices surged after Russia's invasion of Ukraine [5].
+- **Price determination**: The Euphemia algorithm determines market prices for electricity across Europe, operating on the day-ahead market [2].
+- **Market liberalization**: The EU electricity industry has undergone profound regulatory changes to move from centralized operation to a competitive market, though regulatory harmonization remains a challenge [3].
+- **Price forecasting**: Electricity price forecasting is a critical field using mathematical, statistical, and machine learning models, given electricity's unique characteristics (non-storable, weather-dependent demand) [4][7].
+- **Reform proposals**: Ongoing discussions range from expanding market-based instruments to abolishing marginal pricing in favor of cost-based pricing [5].
+
+The system's design, particularly the marginal pricing mechanism, determines how price volatility spreads from gas to electricity markets, making reform a central issue for energy security and decarbonisation goals [5].
+
+<sub>Sources: [1] [Europe’s electricity market: the scam of the century?](https://www.youtube.com/watch?v=NicE0-N9ux0) · [2] [Euphemia, the algorithm that determines market prices for electricity in Europe [pdf]](https://www.epexspot.com/sites/default/files/2020-02/Euphemia_Public%20Description_Single%20Price%20Coupling%20Algorithm_190410.pdf) · [3] [Liberalization of the Electricity Market in Europe : An overview of the electricity technology and the market place](http://infoscience.epfl.ch/record/116483) · [4] [Electricity price forecasting](https://en.wikipedia.org/wiki/Electricity_price_forecasting) · [5] [Redesigning the European electricity market: an overview of policy options and their implications](https://doi.org/10.2760/26141) · [6] [Information Disclosure Rules in the European Electricity Market: An Overview](https://doi.org/10.1109/eem.2018.8469779) · [7] [European renewable electricity for the Dutch market. An overview of policies, potentials and costs and the implications for the Dutch renewable electricity market](https://inis.iaea.org/Search/search.aspx?orig_q=RN:33057852) · [8] [Electricity price forecasting: A review of the state-of-the-art with a look into the future](https://doi.org/10.1016/j.ijforecast.2014.08.008)</sub>
 
 ### What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?
 
-<sub>★ 11,859 GitHub stars since 2026-12-24 · Rust</sub>
+<sub>★ 12,049 GitHub stars since 2026-12-24 · Rust</sub>
 
-The `windows.create()` API in the WebExtensions framework allows creating new browser windows with configurable properties such as size, position, tab loading, and privacy mode [1]. It is an asynchronous function that returns a Promise and accepts an optional `createData` object to control window behavior [1][7].
+The new open-source project "smooth" is a Rust-based shell replacement for Windows 11 that provides a custom bar, home panel, Start menu, and window switcher, gaining attention for reportedly running up to 10x faster than Microsoft's default implementation [7]. It is part of a growing ecosystem of native Rust projects targeting Windows 11, including taskbar and widget suites like AutumnDeck [6] and the clipboard manager Clipd [2].
 
-```python
-# Minimal example using the WebExtensions API (browser context)
-# This script creates a new window with a single tab pointing to example.com
+**Key details and ecosystem:**
+- **Performance claims:** The project's creator reported significant speed improvements across system components (Task Manager, File Explorer, taskbar) by replacing the default Windows shell with a Rust implementation [7].
+- **Related Rust-on-Windows activity:** Microsoft has denied rewriting Windows 11 in Rust using AI [5], but Rust code has appeared in the Windows 11 kernel [4], and several open-source alternatives are emerging.
+- **Development context:** These projects typically target the Windows shell and UI components, leveraging Rust's memory safety and performance benefits over traditional C/C++ Windows development.
 
-import asyncio
+**Minimal Rust example for Windows shell interaction (using the `windows` WebExtension API pattern):**
 
-async def create_window():
-    # Note: This runs within a WebExtension context where `browser` is available
-    creating = await browser.windows.create({
-        'url': 'https://example.com',
-        'type': 'popup',  # Creates a panel-style window without normal UI
-        'focused': True,
-        'incognito': False
-    })
-    print(f"Created window ID: {creating.windowId}")
-    return creating
+```javascript
+// Creates a new window with a single tab; requires browser extension context
+let creating = browser.windows.create({
+  url: "https://example.com",
+  focused: true,
+  incognito: false
+});
 
-# Run the async function
-if __name__ == "__main__":
-    result = asyncio.run(create_window())
-    print(f"Result: {result}")
+creating.then((window) => {
+  console.log("New window ID:", window.id);
+}).catch((error) => {
+  console.error("Failed to create window:", error);
+});
 ```
 
-**Pitfall/Caveat:** The `left` and `top` positioning parameters are ignored for panel or popup window types in Firefox 108 or earlier; use `windows.update()` afterward to position such windows [1].
+**Pitfall/caveat:** The `windows.create()` API is specific to browser extension environments (MDN docs [3]) and will not function in standard Rust applications or direct Windows shell modification. For native Windows shell development in Rust, developers typically use the Windows API (Win32) or frameworks like `windows-rs`, which involve different initialization and window procedure handling not covered by the browser API.
 
-<sub>Sources: [1] [windows.create()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create) · [2] [Open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette) · [3] [Compiling from Rust to WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Rust_to_Wasm) · [4] [Unicode in Microsoft Windows](https://en.wikipedia.org/wiki/Unicode_in_Microsoft_Windows) · [5] [windows.get()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/get) · [6] [Firefox 11 release notes for developers](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/11) · [7] [windows](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows) · [8] [MorphAny3D: Unleashing the Power of Structured Latent in 3D Morphing](https://arxiv.org/abs/2601.00204v3)</sub>
+<sub>Sources: [1] [Windows 11](https://en.wikipedia.org/wiki/Windows_11) · [2] [Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust](https://github.com/Brumbelow/clipd) · [3] [windows.create()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create) · [4] [First Rust code in the Windows 11 kernel](https://www.thurrott.com/windows/windows-11/282995/first-rust-code-shows-up-in-the-windows-11-kernel) · [5] [Microsoft denies rewriting Windows 11 in Rust using AI](https://www.windowslatest.com/2025/12/24/microsoft-denies-rewriting-windows-11-using-ai-after-an-employees-one-engineer-one-month-one-million-code-post-on-linkedin-causes-outrage/) · [6] [Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite](https://github.com/Shreyas123g/AutumnDeck) · [7] [I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster](https://www.windowslatest.com/2026/12/28/i-tested-a-free-rust-rebuild-of-windows-11s-shell-and-it-ran-up-to-10x-faster-than-microsofts-from-task-manager-to-file-explorer-and-the-taskbar/) · [8] [Open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette)</sub>
 
