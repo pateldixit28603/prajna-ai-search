@@ -215,7 +215,9 @@ def news_days(sp: dict) -> list[date]:
 # ------------------------------------------------------------------------------------------ the model's one line
 SYSTEM = """You explain why many people suddenly read a Wikipedia article on certain days, ONLY from the numbered
 news items and edit notes given for each spike (each comes from Wikipedia's own record of that day). Do not use what
-you know. If no item plausibly explains a spike, give an empty "why" for it. Plain English, max 24 words per line.
+you know. Edit notes only say what editors changed; use them only together with a news item. If no news item
+plausibly explains a spike, give an empty "why" for it. One full, neutral sentence per spike in plain English, max 24
+words, stating what happened (not "readers were interested").
 Return ONLY compact JSON: {"spikes": [{"id": 1, "why": "...", "items": [2, 3]}]}; "items" are the numbers of the
 items each line uses."""
 
@@ -230,8 +232,9 @@ def _json_from(text: str) -> dict:
         return {}
 
 
-def clean_whys(raw, evidence: dict[int, dict[int, str]]) -> dict[int, dict]:
-    """Keep a line only if it cites real items of its own spike and adds no number those items don't have."""
+def clean_whys(raw, evidence: dict[int, dict[int, str]], news_ids: dict[int, set[int]] | None = None) -> dict[int, dict]:
+    """Keep a line only if it cites real items of its own spike, at least one of them a news item (an edit note alone
+    says what editors did, not why people read), and adds no number those items don't have."""
     out: dict[int, dict] = {}
     for r in (raw or {}).get("spikes") or [] if isinstance(raw, dict) else []:
         if not isinstance(r, dict):
@@ -251,6 +254,8 @@ def clean_whys(raw, evidence: dict[int, dict[int, str]]) -> dict[int, dict]:
             if x in ev and x not in ids:
                 ids.append(x)
         if not why or not ids or len(why.split()) > 40 or sid in out:
+            continue
+        if news_ids is not None and not set(ids) & news_ids.get(sid, set()):
             continue
         if missing_numbers(why, [ev[i] for i in ids] + [ev.get(0, "")]):
             continue
@@ -366,6 +371,7 @@ class InterestService:
     async def _whys(self, engine, title: str, spikes_: list[dict], warnings: list[str]) -> tuple[dict, str | None]:
         nv, s = getattr(engine, "nv", None), engine.s
         evidence: dict[int, dict[int, str]] = {}
+        news_ids: dict[int, set[int]] = {}
         blocks = []
         for k, sp in enumerate(spikes_, 1):
             ev: dict[int, str] = {0: f"{sp['date']} {sp['start']}"}
@@ -374,12 +380,13 @@ class InterestService:
             for it in sp["news"]:
                 j += 1
                 ev[j] = it["text"]
+                news_ids.setdefault(k, set()).add(j)
                 lines.append(f"{j}. [news, {it['date']}] {it['text'][:300]}")
             for note in (sp.get("edits") or {}).get("notes") or []:
                 j += 1
                 ev[j] = note
                 lines.append(f"{j}. [edit note] {note}")
-            if lines:
+            if sp["news"]:
                 evidence[k] = ev
                 blocks.append(f"SPIKE {k}: {sp['views']:,} readers on {sp['date']} ({sp['ratio']}x a usual day), "
                               f"burst from {sp['start']}\n" + "\n".join(lines))
@@ -393,7 +400,7 @@ class InterestService:
             except Exception as e:
                 log.warning("interest why failed on %s: %r", m, e)
                 continue
-            return clean_whys(_json_from(raw), evidence), served_by(nv, m)
+            return clean_whys(_json_from(raw), evidence, news_ids), served_by(nv, m)
         warnings.append(f"NVIDIA could not sum up the news for {title}: the news items are listed as they are")
         return {}, None
 
