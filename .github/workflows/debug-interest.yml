@@ -1,0 +1,22 @@
+name: Debug interest (temporary)
+on:
+  push:
+    branches: [claude-debug-interest]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="PrajnaBot/1.0 (https://github.com/pateldixit28603/prajna-ai-search)"
+          curl -s -A "$UA" "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Nvidia/daily/20260929/20261228" | head -c 600; echo
+          curl -s -A "$UA" "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Nvidia/daily/20260929/20261228" | python3 -c "import json,sys; d=json.load(sys.stdin)['items']; print(len(d), d[-1]); print([x['views'] for x in d])"
+          curl -s -A "$UA" "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Nvidia/monthly/2016010100/2026120100" | python3 -c "import json,sys; d=json.load(sys.stdin)['items']; print(len(d), d[0], d[-1])"
+          curl -s -A "$UA" "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content&rvslots=main&titles=Portal:Current_events/2026_December_3|Portal:Current_events/2026_November_20" | python3 -c "
+          import json,sys; d=json.load(sys.stdin)
+          for p in d['query']['pages']:
+              print('=====', p['title'], p.get('missing'))
+              c=p.get('revisions',[{}])[0].get('slots',{}).get('main',{}).get('content','')
+              print(c[:3500])
+          "
