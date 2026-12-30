@@ -114,6 +114,9 @@ def test_summarize():
     assert s["verdict"] == "surging" and s["lead"] == 2
     s = summarize([pg(1, "steady", [{"date": "x"}], 900)])
     assert s["verdict"] == "spiked" and s["spikes"] == 1
+    s = summarize([pg(1, "steady", [{"ratio": 60}], 900), pg(2, "rising", [], 100)])
+    assert s["verdict"] == "spiked"                                   # a 60x burst beats a mild rise
+    assert summarize([pg(1, "steady", [{"ratio": 3}], 900), pg(2, "rising", [], 100)])["verdict"] == "rising"
 
 
 # ------------------------------------------------------------------------------------------ the service, mocked APIs

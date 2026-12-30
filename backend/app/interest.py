@@ -271,8 +271,9 @@ def summarize(pages: list[dict]) -> dict:
     rank = {"surging": 4, "rising": 3, "steady": 2, "cooling": 1, "unknown": 0}
     lead = max(ok, key=lambda p: (rank[p["trend"]["verdict"]] >= 3, rank[p["trend"]["verdict"]], p["views_90d"]))
     verdict = lead["trend"]["verdict"]
-    if verdict not in ("surging", "rising") and any(p["spikes"] for p in ok):
-        verdict = "spiked"
+    big = any(sp.get("ratio", 0) >= 10 for p in ok for sp in p["spikes"])
+    if (verdict not in ("surging", "rising") and any(p["spikes"] for p in ok)) or (verdict == "rising" and big):
+        verdict = "spiked"                       # a 10x burst says more than a mild rise this week
     return {"verdict": verdict, "pages": len(ok), "lead": lead["n"], "views_90d": sum(p["views_90d"] for p in ok),
             "spikes": sum(len(p["spikes"]) for p in ok)}
 
