@@ -837,6 +837,40 @@ export async function getEditWatch(body: { turn_id: number; thread_id: string; r
   return r.json();
 }
 
+export type InterestTrend = "surging" | "rising" | "steady" | "cooling" | "unknown";
+export type InterestNews = {
+  date: string; category: string; text: string; topics: string[]; sources: { url: string; name: string }[];
+  match: "links" | "topic" | "names"; score?: number;
+};
+export type InterestSpike = {
+  date: string; start: string; end: string; views: number; ratio: number; days: number; burst_views: number; ongoing: boolean;
+  news: InterestNews[]; news_total: number; why: string; why_items: number[];
+  edits: { count: number; truncated: boolean; notes: string[]; url: string } | null;
+  portal_urls: { date: string; url: string }[];
+};
+export type InterestPage = {
+  n: number; ok: boolean; title: string; url: string; lang?: string;
+  daily?: { date: string; views: number }[]; views_90d?: number; per_day?: number; usual?: number; level?: number;
+  trend?: { verdict: InterestTrend; ratio: number | null; week: number | null; usual: number | null };
+  spikes?: InterestSpike[]; months?: { month: string; views: number }[]; peak_month?: { month: string; views: number } | null;
+  year?: number | null; prev_year?: number | null; yoy?: number | null; pageviews_url?: string;
+};
+export type InterestResult = {
+  mode: "nvidia" | "records"; model: string | null; rerank: string | null; question: string; days: number;
+  pages: InterestPage[];
+  summary: { verdict: InterestTrend | "spiked" | "none"; pages: number; lead: number | null; views_90d: number; spikes: number };
+  news_found: boolean; checked_at: string; warnings: string[]; seconds: number; cached?: boolean;
+};
+
+/** Interest: how many people read the Wikipedia articles behind this answer, the spikes, and what happened on those days. */
+export async function getInterest(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<InterestResult> {
+  const r = await fetch(`${BASE}/api/interest`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type HeldStance = "confirms" | "builds" | "questions" | "mentions" | "unjudged";
 export type HeldVerdict = "retracted" | "questioned" | "holding" | "cited" | "early";
 export type HeldLater = {

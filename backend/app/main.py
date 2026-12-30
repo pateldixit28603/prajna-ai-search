@@ -43,6 +43,7 @@ from .quiz import quiz as run_quiz
 from .citecheck import citecheck as run_citecheck
 from .origins import OriginsService
 from .editwatch import EditWatchService
+from .interest import InterestService
 from .heldup import HeldUpService
 from .coverage import coverage as run_coverage
 from .easyread import LEVELS as EASY_LEVELS, easyread as run_easyread
@@ -122,6 +123,8 @@ async def lifespan(app: FastAPI):
         app.state.origins = OriginsService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "editwatch", None):
         app.state.editwatch = EditWatchService(http, settings.user_agent, settings.http_timeout)
+    if not getattr(app.state, "interest", None):
+        app.state.interest = InterestService(http, settings.user_agent, settings.http_timeout)
     if not getattr(app.state, "heldup", None):
         app.state.heldup = HeldUpService(http, settings.user_agent, settings.contact_email, settings.http_timeout,
                                          api_key=settings.openalex_api_key)
@@ -308,7 +311,7 @@ async def health(request: Request):
         "model_status": _model_status(request),
         "local_index": local.stats() if local else None,
         "focus_modes": {k: v["label"] for k, v in FOCUS_MODES.items()},
-        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "cite", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "origins", "editwatch", "heldup", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
+        "features": ["answers", "evidence", "research", "images", "translate", "factcheck", "textcheck", "quotecheck", "cite", "glassbox", "compare", "timeline", "agreement", "build", "codecheck", "facts", "perspectives", "debate", "infographic", "quiz", "mindmap", "places", "glossary", "connections", "citecheck", "origins", "editwatch", "interest", "heldup", "coverage", "easyread", "secondopinion", "sourcemix", "asksources", "updatecheck", "trends", "share", "scorecard", "freshness", "voice"] + (["neural_voice"] if settings.nvidia_api_key else []),
         "voice": {"neural": bool(settings.nvidia_api_key), "model": TTS_MODEL if settings.nvidia_api_key else None,
                   "languages": sorted(TTS_VOICES)},
         "image_models": (["google/" + m for m in settings.gemini_image_models] if settings.gemini_api_key else []) + settings.image_models,
@@ -919,6 +922,32 @@ async def editwatch_route(req: FactsRequest, request: Request):
         raise HTTPException(502, f"Edit watch failed: {type(e).__name__}. Try again in a moment.")
     if out["mode"] != "lexical" and not out["warnings"]:     # an hour, then the history is read again
         store.save_meta(turn["id"], "editwatch", out | {"_at": time.time()})
+    return out | {"cached": False}
+
+
+@app.post("/api/interest")
+async def interest_route(req: FactsRequest, request: Request):
+    """Interest: how many people read the Wikipedia articles behind this answer, day by day and month by month, the
+    spikes, and what happened on those days (Wikimedia Pageviews + Wikipedia's Current events + NVIDIA Rerank 8B +
+    Nemotron, cached for 6 hours)."""
+    store: ThreadStore = request.app.state.store
+    turn = store.get_turn(req.turn_id)
+    if not turn or turn["thread_id"] != req.thread_id or (turn["meta"] or {}).get("kind") in ("image", "chat"):
+        raise HTTPException(404, "Answer not found. Ask the question again to see its readership.")
+    cached = turn["meta"].get("interest")
+    if cached and not req.refresh and time.time() - cached.get("_at", 0) < 6 * 3600:
+        return {k: v for k, v in cached.items() if k != "_at"} | {"cached": True}
+    client_ip = request.client.host if request.client else "anon"
+    if not limiter.allow(client_ip):
+        raise HTTPException(429, "Too many requests — slow down a little.")
+    try:
+        out = await request.app.state.interest.interest(request.app.state.engine, turn)
+    except Exception as e:
+        log.exception("interest failed")
+        raise HTTPException(502, f"Interest failed: {type(e).__name__}. Try again in a moment.")
+    if out["summary"]["pages"] and not any(w.startswith("Could not") or "could not" in w for w in out["warnings"]):
+        # pageviews update once a day; a result missing an article or the news is read again next time
+        store.save_meta(turn["id"], "interest", out | {"_at": time.time()})
     return out | {"cached": False}
 
 
