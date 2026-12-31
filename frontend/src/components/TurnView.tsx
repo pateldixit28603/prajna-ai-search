@@ -1,4 +1,4 @@
-import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes, FileSearch, CalendarClock, ScrollText, FilePenLine, FlaskConical, Activity } from "lucide-react";
+import { AlertTriangle, BadgeCheck, BookA, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes, FileSearch, CalendarClock, ScrollText, FilePenLine, FlaskConical, Activity, Images } from "lucide-react";
 import { useRef, useState } from "react";
 import { isPaper, splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
@@ -8,6 +8,7 @@ import CiteCheck from "./CiteCheck";
 import Origins from "./Origins";
 import EditWatch from "./EditWatch";
 import Interest from "./Interest";
+import Pictures from "./Pictures";
 import HeldUp from "./HeldUp";
 import Coverage from "./Coverage";
 import EasyRead from "./EasyRead";
@@ -114,7 +115,7 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "easyread" | "sources" | "citations" | "origins" | "edits" | "interest" | "heldup" | "coverage" | "second" | "updates" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "trends" | "research" | "glassbox";
+type Tab = "answer" | "easyread" | "sources" | "citations" | "origins" | "edits" | "interest" | "pictures" | "heldup" | "coverage" | "second" | "updates" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "trends" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "easyread", label: "Easy read", icon: BookA },
@@ -123,6 +124,7 @@ const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "origins", label: "Originals", icon: ScrollText },
   { id: "edits", label: "Edit watch", icon: FilePenLine },
   { id: "interest", label: "Interest", icon: Activity },
+  { id: "pictures", label: "Pictures", icon: Images },
   { id: "heldup", label: "Held up?", icon: FlaskConical },
   { id: "coverage", label: "Coverage", icon: ListChecks },
   { id: "second", label: "Second opinion", icon: Users },
@@ -193,6 +195,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               : t === "origins" ? "Go one step further back than Wikipedia: the news articles, books and papers Wikipedia itself cites for each sentence"
               : t === "edits" ? "Was the Wikipedia text behind this answer edited in the last 30 days, or is the article being fought over? From Wikipedia's own edit history (NVIDIA Rerank 8B + Nemotron)"
               : t === "interest" ? "How many people are reading about this right now, the days it spiked and what was in the news then (Wikimedia Pageviews + Wikipedia Current events + NVIDIA Rerank 8B + Nemotron)"
+              : t === "pictures" ? "Free pictures you can reuse: photos, maps and diagrams from Wikimedia Commons with their author, licence and a ready credit line (NVIDIA Rerank 8B + Nemotron)"
               : t === "heldup" ? "Has the research behind this answer held up? Retractions, preprints, and what later papers citing it say (OpenAlex + NVIDIA Rerank 8B + Nemotron)"
               : t === "coverage" ? "What a complete answer to this question needs, and which parts the answer and its sources really cover (NVIDIA Nemotron + Rerank 8B)"
               : t === "second" ? "A second, independent NVIDIA model answers from the same sources without seeing this answer: see where the two agree and differ"
@@ -229,6 +232,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         <EditWatch turn={turn} threadId={threadId} />
       ) : tab === "interest" ? (
         <Interest turn={turn} threadId={threadId} />
+      ) : tab === "pictures" ? (
+        <Pictures turn={turn} threadId={threadId} />
       ) : tab === "heldup" ? (
         <HeldUp turn={turn} threadId={threadId} />
       ) : tab === "coverage" ? (
@@ -336,6 +341,13 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                   className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
                   title="How many people are reading about this right now, and what happened on the days it spiked?">
                   <Activity size={13} /> Why the buzz?
+                </button>
+              )}
+              {turn.answer && !chat && turn.turnId != null && (
+                <button onClick={() => { setTab("pictures"); top.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                  className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
+                  title="Freely licensed pictures for this answer, with their author, licence and a ready credit line">
+                  <Images size={13} /> Free pictures
                 </button>
               )}
               {turn.answer && !chat && turn.turnId != null && turn.sources.some(isPaper) && (

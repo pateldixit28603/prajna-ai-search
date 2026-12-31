@@ -871,6 +871,33 @@ export async function getInterest(body: { turn_id: number; thread_id: string; re
   return r.json();
 }
 
+export type PictureLicence = "public" | "by" | "by-sa" | "other";
+export type Picture = {
+  id: number; title: string; name: string; description: string; thumb: string; thumb_w?: number | null; thumb_h?: number | null;
+  url: string; page: string; width: number; height: number; mime: string; kind: "photo" | "diagram" | "other";
+  artist: string; source_note: string; license: string; license_url: string | null; license_kind: PictureLicence;
+  attribution: boolean; restrictions: string; date: string;
+  from: { n: number; title: string; url: string } | null; lead: boolean; score: number; rerank?: number;
+  fit: number | null; sentence: { i: number; text: string; cites: number[] } | null; credit_text: string; credit_html: string;
+};
+export type PicturesResult = {
+  mode: "nvidia" | "words"; model: string | null; rerank: string | null; question: string; search: string;
+  pictures: Picture[];
+  articles: { n: number; title: string; url: string; ok: boolean; files: number; kept: number }[];
+  summary: { pictures: number; found: number; unrelated: number; public: number; by: number; by_sa: number; other: number;
+    photos: number; diagrams: number; illustrating: number; non_free_skipped: number };
+  checked_at: string; warnings: string[]; seconds: number; cached?: boolean;
+};
+
+/** Free pictures: freely licensed images for this answer from Wikimedia Commons, each with its credit line. */
+export async function getPictures(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<PicturesResult> {
+  const r = await fetch(`${BASE}/api/pictures`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type HeldStance = "confirms" | "builds" | "questions" | "mentions" | "unjudged";
 export type HeldVerdict = "retracted" | "questioned" | "holding" | "cited" | "early";
 export type HeldLater = {
