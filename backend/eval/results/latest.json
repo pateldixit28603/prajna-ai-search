@@ -1,17 +1,17 @@
 {
   "summary": {
-    "date": "2026-12-30 18:40 UTC",
+    "date": "2026-12-31 01:08 UTC",
     "questions": 24,
     "errors": 0,
     "mode": "NVIDIA NIM (24/24 answers by the LLM)",
     "answer_accuracy": 1.0,
-    "retrieval_recall": 0.9166666666666666,
-    "citation_coverage": 0.8963203463203463,
+    "retrieval_recall": 0.9583333333333334,
+    "citation_coverage": 0.9347999222999223,
     "citation_validity": 1.0,
-    "faithfulness": 0.8071083505866115,
-    "avg_sources": 7.75,
-    "latency_p50": 5.534561561000146,
-    "latency_p95": 10.956852846999936
+    "faithfulness": 0.7656498015873016,
+    "avg_sources": 7.666666666666667,
+    "latency_p50": 5.964858043500044,
+    "latency_p95": 22.287576901999955
   },
   "rows": [
     {
@@ -21,7 +21,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 6,
-      "latency": 10.956852846999936,
+      "latency": 9.24189732299999,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -38,12 +38,12 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 3.913842145000217,
+      "latency": 3.932087076000016,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 5,
+      "sentences": 2,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -55,9 +55,9 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 6.57507459899989,
+      "latency": 15.799796778999962,
       "warnings": [
-        "arxiv: HTTP 429"
+        "arxiv: timeout"
       ],
       "nvidia": true,
       "dense": false,
@@ -65,7 +65,7 @@
       "sentences": 5,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "faithfulness": 0.8
     },
     {
       "id": "rag",
@@ -74,17 +74,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 5.63208301800023,
-      "warnings": [
-        "arxiv: HTTP 429"
-      ],
+      "latency": 6.048212289000048,
+      "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 6,
+      "sentences": 5,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "faithfulness": 0.8
     },
     {
       "id": "bm25",
@@ -93,7 +91,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 6,
-      "latency": 8.234169528000166,
+      "latency": 5.88150379800004,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -110,7 +108,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 2.9644486960000904,
+      "latency": 6.128638324999997,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -127,13 +125,13 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 9.2791903680004,
+      "latency": 3.132412261000013,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 5,
-      "citation_coverage": 1.0,
+      "sentences": 6,
+      "citation_coverage": 0.8333333333333334,
       "citation_validity": 1.0,
       "faithfulness": 1.0
     },
@@ -144,7 +142,7 @@
       "answer_hit": true,
       "source_hit": false,
       "n_sources": 6,
-      "latency": 1.6042211079998197,
+      "latency": 4.17936930999997,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -161,7 +159,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 4.539264258999992,
+      "latency": 2.008905921000064,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -177,13 +175,13 @@
       "question": "When did Chandrayaan-3 land on the Moon?",
       "answer_hit": true,
       "source_hit": true,
-      "n_sources": 8,
-      "latency": 2.3233766710000054,
+      "n_sources": 6,
+      "latency": 3.866404031000002,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 1,
+      "sentences": 5,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -195,24 +193,24 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 7.740491477999967,
+      "latency": 10.515309968999986,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 10,
-      "citation_coverage": 0.4,
+      "sentences": 11,
+      "citation_coverage": 0.6363636363636364,
       "citation_validity": 1.0,
-      "faithfulness": 0.0
+      "faithfulness": 0.5714285714285714
     },
     {
       "id": "hindi-gandhi",
       "focus": "wiki",
       "question": "महात्मा गांधी का जन्म कब हुआ था?",
       "answer_hit": true,
-      "source_hit": false,
+      "source_hit": true,
       "n_sources": 8,
-      "latency": 7.0126830359999985,
+      "latency": 5.138984155000003,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -220,7 +218,7 @@
       "sentences": 1,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "faithfulness": 0.0
     },
     {
       "id": "llm-hallucination",
@@ -229,14 +227,14 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 4.629603400000178,
+      "latency": 16.73677603100009,
       "warnings": [
-        "arxiv: HTTP 429"
+        "arxiv: timeout"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 4,
+      "sentences": 5,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
       "faithfulness": 1.0
@@ -248,15 +246,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 10.629647006999676,
+      "latency": 39.170798990000094,
       "warnings": [
-        "arxiv: HTTP 429"
+        "arxiv: timeout"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 14,
-      "citation_coverage": 1.0,
+      "sentences": 11,
+      "citation_coverage": 0.9090909090909091,
       "citation_validity": 1.0,
       "faithfulness": 1.0
     },
@@ -267,17 +265,17 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 5.4370401040000615,
+      "latency": 19.33423265900001,
       "warnings": [
-        "arxiv: HTTP 429"
+        "arxiv: timeout"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 5,
+      "sentences": 10,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "faithfulness": 0.9
     },
     {
       "id": "dense-retrieval",
@@ -286,17 +284,17 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 8.88551855600008,
+      "latency": 22.287576901999955,
       "warnings": [
-        "arxiv: HTTP 429"
+        "arxiv: timeout"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 4,
+      "sentences": 16,
       "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 1.0
+      "faithfulness": 0.9375
     },
     {
       "id": "hn-rust",
@@ -305,17 +303,17 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 6.663049756999953,
+      "latency": 18.633363376000034,
       "warnings": [
-        "arxiv: HTTP 429"
+        "arxiv: timeout"
       ],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 11,
-      "citation_coverage": 0.8181818181818182,
+      "sentences": 6,
+      "citation_coverage": 1.0,
       "citation_validity": 1.0,
-      "faithfulness": 0.4444444444444444
+      "faithfulness": 0.5
     },
     {
       "id": "hn-local-llm",
@@ -324,10 +322,44 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 4.45360043699975,
+      "latency": 21.338693474000138,
       "warnings": [
-        "arxiv: HTTP 429"
+        "arxiv: timeout"
       ],
+      "nvidia": true,
+      "dense": false,
+      "rerank": false,
+      "sentences": 13,
+      "citation_coverage": 0.9230769230769231,
+      "citation_validity": 1.0,
+      "faithfulness": 0.6666666666666666
+    },
+    {
+      "id": "tcp-udp",
+      "focus": "wiki",
+      "question": "What is the difference between TCP and UDP?",
+      "answer_hit": true,
+      "source_hit": true,
+      "n_sources": 8,
+      "latency": 9.434754436000048,
+      "warnings": [],
+      "nvidia": true,
+      "dense": false,
+      "rerank": false,
+      "sentences": 15,
+      "citation_coverage": 0.3333333333333333,
+      "citation_validity": 1.0,
+      "faithfulness": 0.2
+    },
+    {
+      "id": "inflation",
+      "focus": "wiki",
+      "question": "What causes inflation?",
+      "answer_hit": true,
+      "source_hit": true,
+      "n_sources": 8,
+      "latency": 5.450341109999954,
+      "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
@@ -337,47 +369,13 @@
       "faithfulness": 1.0
     },
     {
-      "id": "tcp-udp",
-      "focus": "wiki",
-      "question": "What is the difference between TCP and UDP?",
-      "answer_hit": true,
-      "source_hit": true,
-      "n_sources": 8,
-      "latency": 5.16682119699999,
-      "warnings": [],
-      "nvidia": true,
-      "dense": false,
-      "rerank": false,
-      "sentences": 11,
-      "citation_coverage": 0.6363636363636364,
-      "citation_validity": 1.0,
-      "faithfulness": 0.2857142857142857
-    },
-    {
-      "id": "inflation",
-      "focus": "wiki",
-      "question": "What causes inflation?",
-      "answer_hit": true,
-      "source_hit": true,
-      "n_sources": 8,
-      "latency": 12.133321103000071,
-      "warnings": [],
-      "nvidia": true,
-      "dense": false,
-      "rerank": false,
-      "sentences": 7,
-      "citation_coverage": 0.8571428571428571,
-      "citation_validity": 1.0,
-      "faithfulness": 0.8333333333333334
-    },
-    {
       "id": "ru-nvidia",
       "focus": "wiki",
       "question": "Когда была основана компания Nvidia?",
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 2.2716396579999127,
+      "latency": 5.289272451999977,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -394,7 +392,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 5.3874252119999255,
+      "latency": 1.7735779889999321,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -411,7 +409,7 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 6.533502191000025,
+      "latency": 4.293661175999887,
       "warnings": [],
       "nvidia": true,
       "dense": false,
@@ -428,15 +426,15 @@
       "answer_hit": true,
       "source_hit": true,
       "n_sources": 8,
-      "latency": 1.966041142999984,
+      "latency": 1.9856414719999975,
       "warnings": [],
       "nvidia": true,
       "dense": false,
       "rerank": false,
-      "sentences": 0,
-      "citation_coverage": 0.0,
-      "citation_validity": null,
-      "faithfulness": null
+      "sentences": 1,
+      "citation_coverage": 1.0,
+      "citation_validity": 1.0,
+      "faithfulness": 1.0
     }
   ]
 }

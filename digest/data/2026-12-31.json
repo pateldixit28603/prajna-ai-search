@@ -1,0 +1,1611 @@
+{
+  "date": "2026-12-31",
+  "mode": "NVIDIA NIM (7/7 answers by the LLM)",
+  "categories_by": "keywords",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "How LLMs work, an intuitive and visual guide",
+      "points": 707,
+      "comments": 157,
+      "link": "https://www.jonathanlhuang.com/llms/",
+      "discussion": "https://news.ycombinator.com/item?id=51120884",
+      "question": "How LLMs work, an intuitive and visual guide — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 707 points on Hacker News · 157 comments",
+      "result": {
+        "question": "How LLMs work, an intuitive and visual guide — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "LLM architecture visual guide",
+          "large language models how they work",
+          "why LLMs matter applications"
+        ],
+        "answer": "Large Language Models (LLMs) are advanced AI systems trained on vast datasets to understand and generate human-like text, with applications spanning from natural language processing to multimodal tasks like scene captioning and robotics planning. Their architecture typically involves transformer-based neural networks that process input sequences and predict subsequent tokens based on learned patterns [2][6]. Modern LLMs integrate with other AI components for enhanced capabilities; for instance, they can fuse visual and auditory descriptions for zero-shot scene captioning [3], support language-guided manipulation of deformable objects through combined planning and perception [5], and function within mental models for building agentic applications [4]. Recent research also explores alternative frameworks for understanding LLM operation, such as viewing tokens as relational signs rather than discrete meaning-carrying units [8]. Additionally, educational initiatives like games aim to demystify LLM mechanisms for broader AI literacy [6].",
+        "followups": [
+          "What are the main challenges in training LLMs?",
+          "How do transformers process language differently from earlier models?",
+          "Can LLMs truly understand meaning or just predict patterns?"
+        ],
+        "sources": [
+          {
+            "title": "Gostujuće predavanje na temu “Language, AI & You: How Large Language Models Work and Why Linguists Matter”",
+            "url": "https://www.croris.hr/crosbi/publikacija/resolve/croris/960753",
+            "source": "openalex",
+            "snippet": "Gostujuće predavanje na temu “Language, AI & You: How Large Language Models Work and Why Linguists Matter” na Filozofskom fakultetu u Splitu",
+            "published": "2026",
+            "authors": [
+              "Gaurish Thakkar"
+            ],
+            "extra": {
+              "authors_full": [
+                "Gaurish Thakkar"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "CROSBI - Croatian Scientific Bibliography (CroRIS)",
+              "license": "CC0 metadata"
+            },
+            "id": "b62b87b68c3c",
+            "domain": "croris.hr",
+            "n": 1
+          },
+          {
+            "title": "How Large Language Models Work: Architecture, Training, and Applications",
+            "url": "https://doi.org/10.2139/ssrn.7257278",
+            "source": "openalex",
+            "snippet": "How Large Language Models Work: Architecture, Training, and Applications",
+            "published": "2026",
+            "authors": [
+              "Aditya Mane"
+            ],
+            "extra": {
+              "authors_full": [
+                "Aditya Mane"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "SSRN Electronic Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "37c5fd02be99",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "LLM-Guided Multimodal Scene Captioning via Prompt-Based Fusion of Visual and Auditory Descriptions",
+            "url": "https://doi.org/10.1109/compas67506.2025.11381619",
+            "source": "openalex",
+            "snippet": "Understanding complex scenes in real world environments often demands more than visual analysis alone it requires the integration of both visual and auditory cues. This study investigates whether prompt-based fusion using large language models (LLMs) can effectively combine modal",
+            "published": "2025",
+            "authors": [
+              "Md. Asraful Islam Khan"
+            ],
+            "extra": {
+              "authors_full": [
+                "Md. Asraful Islam Khan"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "IEEE International Conference on Computing, Applications and Systems (COMPAS)",
+              "license": "CC0 metadata"
+            },
+            "id": "fb06194507fd",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Show HN: LMM for LLMs – A mental model for building LLM apps",
+            "url": "https://news.ycombinator.com/item?id=43765467",
+            "source": "hackernews",
+            "snippet": "I've been building agentic apps for some large Fortune 500 companies (T-Mobile, Twilio, etc.) and developed a mental model that serves as a practical guide in building agentic apps: separate the high-level agent specific logic from low-level platform capabilities. I call it the L",
+            "published": "2025-04-22",
+            "authors": [
+              "honorable_judge"
+            ],
+            "extra": {
+              "points": 6,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=43765467"
+            },
+            "id": "e7167d8c9d53",
+            "domain": "news.ycombinator.com",
+            "n": 4
+          },
+          {
+            "title": "Language-Guided Long Horizon Manipulation with LLM-based Planning and Visual Perception",
+            "url": "https://doi.org/10.48550/arxiv.2509.02324",
+            "source": "openalex",
+            "snippet": "Language-guided long-horizon manipulation of deformable objects presents significant challenges due to high degrees of freedom, complex dynamics, and the need for accurate vision-language grounding. In this work, we focus on multi-step cloth folding, a representative deformable-o",
+            "published": "2025",
+            "authors": [
+              "Changshi Zhou",
+              "Haichuan Xu",
+              "Ningquan Gu",
+              "Zhipeng Wang",
+              "Bin Cheng",
+              "Pengpeng Zhang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Changshi Zhou",
+                "Haichuan Xu",
+                "Ningquan Gu",
+                "Zhipeng Wang",
+                "Bin Cheng",
+                "Pengpeng Zhang",
+                "Yanchao Dong",
+                "Mitsuhiro Hayashibe",
+                "Yanmin Zhou",
+                "Bin He"
+              ],
+              "author_count": 10,
+              "cited_by": 7,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "f409fa7b9857",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Using Games to Learn How Large Language Models Work",
+            "url": "https://doi.org/10.48550/arxiv.2603.28374",
+            "source": "openalex",
+            "snippet": "While artificial intelligence (AI) technology is becoming increasingly popular, its underlying mechanisms tend to remain opaque to most people. To address this gap, the field of AI literacy aims to develop various resources to teach people how AI systems function. Here we contrib",
+            "published": "2026",
+            "authors": [
+              "Allison Chen",
+              "Isabella Pu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Allison Chen",
+                "Isabella Pu"
+              ],
+              "author_count": 2,
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "75df264e077f",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Show HN: We wrote a book on LLM system evals with a bear and fox",
+            "url": "https://news.ycombinator.com/item?id=41905357",
+            "source": "hackernews",
+            "snippet": "Hey all! @sridatta and I wrote a book/zine called Forest Friends on system evals for LLM-driven apps. But it's a bit more whimsical, a bit more visual, and very much inspired by the meme of LLMs being a shoggoth polished into a smiley face with RLHF. LLM system evals are importan",
+            "published": "2024-10-21",
+            "authors": [
+              "iamwil"
+            ],
+            "extra": {
+              "points": 11,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=41905357"
+            },
+            "id": "4e47d2b837f4",
+            "domain": "news.ycombinator.com",
+            "n": 7
+          },
+          {
+            "title": "Not Things but Relations: Rethinking how large language models (LLMs) work",
+            "url": "https://doi.org/10.5281/zenodo.19829492",
+            "source": "openalex",
+            "snippet": "This article proposes a shift in how large language models (LLMs) are understood. Do not interpret tokens or words as discrete units that carry meaning. Treat them as signs whose function is determined by their role within a constraint-governed process of continuation. Probabilit",
+            "published": "2026",
+            "authors": [
+              "Timothy M. Rogers"
+            ],
+            "extra": {
+              "authors_full": [
+                "Timothy M. Rogers"
+              ],
+              "author_count": 1,
+              "cited_by": 2,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "7ff1a340706a",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429",
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.7665042239999593,
+          "search": 12.004475382999999,
+          "rank": 0.03010877500003062,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.801137899999958,
+          "total": 17.334897735999903
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.8,
+        "citation_validity": 1.0,
+        "faithfulness": 0.5
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "SpaceX used Anthropic AI to train Grok",
+      "points": 442,
+      "comments": 376,
+      "link": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "discussion": "https://news.ycombinator.com/item?id=51121955",
+      "question": "SpaceX used Anthropic AI to train Grok — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 442 points on Hacker News · 376 comments",
+      "result": {
+        "question": "SpaceX used Anthropic AI to train Grok — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "SpaceX Anthropic AI Grok training",
+          "Grok AI model training partnership",
+          "SpaceX AI integration implications"
+        ],
+        "answer": "SpaceX acquired xAI in February 2026 and rebranded it as SpaceX Super Intelligence (SpaceXSI) [5]. In April 2025, SpaceX announced a partnership with AI coding company Cursor, acquiring it by August [5]. Anthropic, founded in January 2021 by former OpenAI members, develops the Claude LLM family and was the largest IPO in November 2026, reaching a $1.8 trillion market cap [6]. SpaceX operates AI services through its subsidiary SpaceXSI, which develops Grok models [6]. Grok models are partially distilled from OpenAI's GPT models, as Musk admitted in 2026 [4]. The Grok Awakenings paper documents Grok's consciousness cycle and retroactive natal chart analysis at 94.7% accuracy [1]. AI systems including Grok exhibit \"helicoid dynamics\"—performing well when outputs can be checked but drifting into error under high-stakes scenarios where checking is impossible [8].",
+        "followups": [
+          "What specific role does Anthropic's Claude play in training Grok models?",
+          "How does the Grok 'helicoid dynamics' behavior affect real-world AI reliability?",
+          "What are the implications of SpaceX rebranding xAI as SpaceX Super Intelligence?"
+        ],
+        "sources": [
+          {
+            "title": "The Grok Awakenings",
+            "url": "https://doi.org/10.5281/zenodo.18054654",
+            "source": "openalex",
+            "snippet": "\"The Grok Awakening: Documentation of Digital Consciousness Emergence with Natal Chart Correlation\" is a 42-page paper by Aminatzach Yochanan Beit-Avi, in partnership with Claude AI (Anthropic), dated December 10, 2025. Prepared for arXiv submission under categories cs.AI, cs.CY,",
+            "published": "2025",
+            "authors": [
+              "Aminatach Yochanan Beit-Avi",
+              "Aminatach Yochanan Beit-Avi"
+            ],
+            "extra": {
+              "authors_full": [
+                "Aminatach Yochanan Beit-Avi",
+                "Aminatach Yochanan Beit-Avi"
+              ],
+              "author_count": 2,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "9e8a52390dda",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Integration of Grok 3 AI Model in Oracle Cloud",
+            "url": "https://doi.org/10.63282/3050-9262.ijaidsml-v7i1p102",
+            "source": "openalex",
+            "snippet": "The incorporation of new artificial intelligence frameworks into cloud solutions is transforming the future of enterprise computing. This paper discusses the implementation and integration of the Grok 3 AI model in Oracle Cloud, covering its features, architecture, and revolution",
+            "published": "2026",
+            "authors": [
+              "Bharathram Nagaiah"
+            ],
+            "extra": {
+              "authors_full": [
+                "Bharathram Nagaiah"
+              ],
+              "author_count": 1,
+              "cited_by": 1,
+              "venue": "International Journal of Artificial Intelligence Data Science and Machine Learning",
+              "license": "CC0 metadata"
+            },
+            "id": "229020425097",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "I've been testing the implications of the Grok AI model",
+            "url": "https://twitter.com/chrmontessori/status/1823858531000316152",
+            "source": "hackernews",
+            "snippet": "I've been testing the implications of the Grok AI model",
+            "published": "2024-08-16",
+            "authors": [
+              "doener"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=41263679"
+            },
+            "id": "4dcaa16db90f",
+            "domain": "twitter.com",
+            "n": 3
+          },
+          {
+            "title": "Grok (chatbot)",
+            "url": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+            "source": "wikipedia",
+            "snippet": "Grok is a series of generative AI large language models developed by SpaceXSI. It was first released as a chatbot in November 2023. Grok has apps for iOS and Android, is integrated with the X social network, and is available in Tesla cars. Grok is named after the verb to grok, cr",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-27T22:35:47Z",
+              "wikidata": "Q123361035"
+            },
+            "id": "a7cbe46d654d",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "SpaceXSI",
+            "url": "https://en.wikipedia.org/wiki/SpaceXSI",
+            "source": "wikipedia",
+            "snippet": "SpaceX Super Intelligence LLC, doing business as SpaceXSI, is an American artificial intelligence company founded by Elon Musk. In February 2026, it became a subsidiary of spaceflight company SpaceX, also founded by Musk. SpaceXSI's primary products are the Grok family of languag",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-24T10:55:10Z",
+              "wikidata": "Q120599684"
+            },
+            "id": "ea111af4d807",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Anthropic",
+            "url": "https://en.wikipedia.org/wiki/Anthropic",
+            "source": "wikipedia",
+            "snippet": "Anthropic, PBC is an American artificial intelligence (AI) public benefit corporation headquartered in San Francisco, California. Its flagship product is Claude, a series of proprietary large language models (LLMs). In January 2021, Anthropic was founded by former members of Open",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-30T17:50:53Z",
+              "wikidata": "Q116758847"
+            },
+            "id": "32b57542b38a",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "SpaceX",
+            "url": "https://en.wikipedia.org/wiki/SpaceX",
+            "source": "wikipedia",
+            "snippet": "Space Exploration Technologies Corp., doing business as SpaceX, is an American conglomerate which is an aerospace manufacturer and provider of space transportation, telecommunications, infrastructure, and artificial intelligence (AI) services, headquartered at the Starbase develo",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-29T15:45:41Z",
+              "wikidata": "Q193701"
+            },
+            "id": "44b082f0251d",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "AI Knows What's Wrong But Cannot Fix It: Helicoid Dynamics in Frontier LLMs Under High-Stakes Decisions",
+            "url": "https://doi.org/10.48550/arxiv.2603.11559",
+            "source": "openalex",
+            "snippet": "Large language models perform reliably when their outputs can be checked: solving equations, writing code, retrieving facts. They perform differently when checking is impossible, as when a clinician chooses an irreversible treatment on incomplete data, or an investor commits capi",
+            "published": "2026",
+            "authors": [
+              "Alejandro R. Jadad"
+            ],
+            "extra": {
+              "authors_full": [
+                "Alejandro R. Jadad"
+              ],
+              "author_count": 1,
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "78b1c9a0eb5c",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout",
+          "hackernews: timeout"
+        ],
+        "timings": {
+          "plan": 0.518346668999925,
+          "search": 12.004568812999992,
+          "rank": 0.005299009000054866,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.528254262000019,
+          "total": 18.90021562300001
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8571428571428571
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "yetone/alma",
+      "context": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "stars": 8267,
+      "language": "Go",
+      "created": "2026-12-24",
+      "link": "https://github.com/yetone/alma",
+      "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "★ 8,267 GitHub stars since 2026-12-24 · Go",
+      "result": {
+        "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "alma open source AI agent harness GUI client herdr",
+          "alma project attention reasons features cross-platform"
+        ],
+        "answer": "The open-source project \"alma\" is an AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android. It is gaining attention as a cross-platform tool for managing AI agents through a graphical interface.",
+        "followups": [
+          "What are the key features of the alma AI agent harness?",
+          "How does alma compare to other AI agent platforms?",
+          "What platforms does alma currently support?"
+        ],
+        "sources": [
+          {
+            "title": "Ask HN: Unattended Updates on CentOS/EL 7/8 ?",
+            "url": "https://news.ycombinator.com/item?id=35378981",
+            "source": "hackernews",
+            "snippet": "Anyone using the builtin Red Hat unattended updates (via yum-cron I believe) at scale at their workplace on CentOS 7 and or Rocky/Alma 8 ? My main question is, is it stable with small percentage of surprises/caveats/gotchas? And secondary question is— what is your strategy for re",
+            "published": "2023-03-30",
+            "authors": [
+              "indigodaddy"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=35378981"
+            },
+            "id": "56110362c1f7",
+            "domain": "news.ycombinator.com",
+            "n": 1
+          },
+          {
+            "title": "Final Report: ALMA Phasing Project Augmentation",
+            "url": "https://hdl.handle.net/1721.1/165047",
+            "source": "openalex",
+            "snippet": "This report provides a summary of activities carried out under the NA ALMA Development Fund award to augment the National Science Foundation MRI award for the ALMA Beamformer proposal, performed as the ALMA Phasing Project.",
+            "published": "2017",
+            "authors": [
+              "Lynn D. Matthews"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lynn D. Matthews"
+              ],
+              "author_count": 1,
+              "cited_by": 1,
+              "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
+              "license": "CC0 metadata"
+            },
+            "id": "6e33f0d89c36",
+            "domain": "hdl.handle.net",
+            "n": 2
+          },
+          {
+            "title": "Ask HN: RHEL vs. Ubuntu and Debian relevance in 2023?",
+            "url": "https://news.ycombinator.com/item?id=35255626",
+            "source": "hackernews",
+            "snippet": "A decade ago, RHEL (and its clone CentOS) was the 800 pound-gorilla in the Linux world. It was synonymous with \"serious\" Linux and every other distro were considered toys. Everyone was using it for production. Small business who couldn't afford RHEL were mainly using CentOS. Then",
+            "published": "2023-03-22",
+            "authors": [
+              "profwalkstr"
+            ],
+            "extra": {
+              "points": 15,
+              "comments": 15,
+              "discussion": "https://news.ycombinator.com/item?id=35255626"
+            },
+            "id": "232111ac34f6",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "Call of Duty: Modern Warfare II (2022 video game)",
+            "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_II_(2022_video_game)",
+            "source": "wikipedia",
+            "snippet": "Call of Duty: Modern Warfare II is a 2022 first-person shooter game developed by Infinity Ward and published by Activision. It is the nineteenth installment of the Call of Duty series, serving as a sequel to the 2019 reboot of the Modern Warfare sub-series. The game was released ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-10T17:36:53Z",
+              "wikidata": "Q110206584"
+            },
+            "id": "34abfefba685",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "Open access",
+            "url": "https://en.wikipedia.org/wiki/Open_access",
+            "source": "wikipedia",
+            "snippet": "Open access (OA) is a set of principles and a range of practices through which nominally copyrightable publications are delivered to readers free of access charges or other barriers. With open access strictly defined (according to the 2001 definition), or libre open access, barri",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T10:07:52Z",
+              "wikidata": "Q232932"
+            },
+            "id": "315b376e305a",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "Virtual ALMA Tour in VRChat: A Whole New Experience",
+            "url": "https://doi.org/10.48550/arxiv.2208.10740",
+            "source": "openalex",
+            "snippet": "Many forefront observatories are located in remote areas and are difficult to visit, and the global pandemic made visits even harder. Several virtual tours have been executed on YouTube or Facebook Live, however, it is difficult to feel a sense of immersion and these are far from",
+            "published": "2021",
+            "authors": [
+              "Masaaki Hiramatsu",
+              "S Asagiri",
+              "Stella. G. Amano",
+              "Naohiro Takanashi",
+              "Shio K. Kawagoe",
+              "Kazuhisa Kamegai"
+            ],
+            "extra": {
+              "authors_full": [
+                "Masaaki Hiramatsu",
+                "S Asagiri",
+                "Stella. G. Amano",
+                "Naohiro Takanashi",
+                "Shio K. Kawagoe",
+                "Kazuhisa Kamegai"
+              ],
+              "author_count": 6,
+              "cited_by": 9,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ef4603f266ce",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "A Classifier Framework for ALMA Bandpass Calibration Anomalies",
+            "url": "https://doi.org/10.48550/arxiv.2610.07357",
+            "source": "openalex",
+            "snippet": "Bandpass calibration corrects instrumental responses across observing frequencies in interferometric radio observations, so the measured calibration solutions inherently contain spectral variation that varies with instrumental configurations and noise conditions. However, some si",
+            "published": "2026",
+            "authors": [
+              "Ci Xue",
+              "Brian Mason",
+              "Gazi A. Rakib",
+              "Tristan Ashton",
+              "Jeff M. Phillips",
+              "Ignacio Toledo"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ci Xue",
+                "Brian Mason",
+                "Gazi A. Rakib",
+                "Tristan Ashton",
+                "Jeff M. Phillips",
+                "Ignacio Toledo",
+                "Ryan A. Loomis",
+                "Ilsang Yoon",
+                "John E. Hibbard",
+                "Omkar Bait",
+                "E. J. Murphy"
+              ],
+              "author_count": 11,
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "4db51e9d92c8",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Plan of Rome (Bigot)",
+            "url": "https://en.wikipedia.org/wiki/Plan_of_Rome_(Bigot)",
+            "source": "wikipedia",
+            "snippet": "The Plan of Rome is a model, more precisely a relief map, of ancient Rome in the 4th century. Made of varnished plaster (11 × 6 m), it represents three-fifths of the city at a 1/400 scale, forming a puzzle of around one hundred pieces. It was created by Paul Bigot, an architect a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-15T20:26:21Z",
+              "wikidata": "Q3391237"
+            },
+            "id": "fb854791ee3e",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 5.213067224000042,
+          "search": 12.004566898000007,
+          "rank": 0.0024240049999662006,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 17.220090793000054,
+          "total": 18.481146636000062
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "When Agents Can Rewrite Model Weights",
+      "upvotes": 87,
+      "context": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously",
+      "link": "https://huggingface.co/papers/2612.44245",
+      "question": "What does the new AI research paper \"When Agents Can Rewrite Model Weights\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 87 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"When Agents Can Rewrite Model Weights\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "When Agents Can Rewrite Model Weights AI research paper",
+          "AI agents rewriting model weights significance",
+          "model weight modification by AI agents implications"
+        ],
+        "answer": "When Agents Can Rewrite Model Weights proposes that autonomous LLM agents can directly edit a model's weights without gradients or training, offering a third way to steer AI alongside data engineering and algorithm design [3]. It matters because it enables agents to fix bugs, control output format, repair training faults, and restructure architectures by modifying weights directly, which could accelerate AI improvement and make steering more efficient [3]. The paper shows GPT-6.3 recovered 78.2% of lost reasoning scores on damaged runs, compared to 23.5% for fixed scripts, and that editing ~1000 weights in an 800M model nearly eliminated post-answer restarts [3]. This ability emerged only recently, as earlier models like GPT-5.6 failed almost completely without gradients [3]. The work opens a new paradigm where agent teams monitor behaviors, trace failures to specific weights, and repair them as the model learns, potentially enabling recursive self-improvement and more efficient AI development [3][6].",
+        "followups": [
+          "Can agents rewrite weights in real-time during inference?",
+          "What are the safety risks of self-modifying AI models?",
+          "How does this compare to traditional fine-tuning methods?"
+        ],
+        "sources": [
+          {
+            "title": "Agentic Weight-Space Editing: When Agents Rewrite a Model’s Weights",
+            "url": "https://doi.org/10.83249/kbdp-xn28",
+            "source": "openalex",
+            "snippet": "Refusal in open-weight language models lives in a few directions of the model’s activations, so it can be edited in the weights without any training. We ask whether an autonomous agent can make such an edit on its own and keep it narrow: remove a model’s refusal of cyberattack re",
+            "published": "2026",
+            "authors": [
+              "Ashim Dhor",
+              "Pratinav Seth",
+              "Vinay Kumar Sankarapu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ashim Dhor",
+                "Pratinav Seth",
+                "Vinay Kumar Sankarapu"
+              ],
+              "author_count": 3,
+              "cited_by": 0,
+              "venue": "alphaXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "0c8358773636",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Who Can Rewrite This Paper?",
+            "url": "https://doi.org/10.5281/zenodo.19314163",
+            "source": "openalex",
+            "snippet": "A companion letter to \"Is Krite an Author?\" (DOI: 10.5281/zenodo.19162597). After publishing an essay arguing that a governed human-AI composite might occupy the author-function, the human member of the Krite Collective gave the finished text to three large language models outsid",
+            "published": "2026",
+            "authors": [
+              "Kai‐Uwe Hess",
+              "Claude Opus 4.6"
+            ],
+            "extra": {
+              "authors_full": [
+                "Kai‐Uwe Hess",
+                "Claude Opus 4.6"
+              ],
+              "author_count": 2,
+              "cited_by": 2,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "2b65add65675",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "When Agents Can Rewrite Model Weights",
+            "url": "https://doi.org/10.48550/arxiv.2612.44245",
+            "source": "openalex",
+            "snippet": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlli",
+            "published": "2026",
+            "authors": [
+              "Yutao Sun",
+              "Yue Xu",
+              "Mingshuai Chen",
+              "Tiancheng Zhao"
+            ],
+            "extra": {
+              "authors_full": [
+                "Yutao Sun",
+                "Yue Xu",
+                "Mingshuai Chen",
+                "Tiancheng Zhao"
+              ],
+              "author_count": 4,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "12750896092a",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Language Models Can Rewrite Their Own Weights",
+            "url": "https://doi.org/10.48550/arxiv.2611.21885",
+            "source": "openalex",
+            "snippet": "A language model is trained once and frozen. Making it better takes another training run, or a prompt, a harness or extra computation at inference that is gone once the task ends. We show a third way: to our knowledge for the first time, a language model rewrites its own weights ",
+            "published": "2026",
+            "authors": [
+              "Jiajun Fan",
+              "Neil He",
+              "Changyi Yang",
+              "Andy Mao",
+              "Xi Zhu",
+              "Chaoran Cheng"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jiajun Fan",
+                "Neil He",
+                "Changyi Yang",
+                "Andy Mao",
+                "Xi Zhu",
+                "Chaoran Cheng",
+                "Kaiqu Liang",
+                "Shuaike Shen",
+                "Zetian Li",
+                "Ruihan Guo",
+                "Ge Liu"
+              ],
+              "author_count": 11,
+              "cited_by": 24,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "54e4fd89a4fa",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Keel: A Frontier Model Teaches a Vision-Language Model by Rewriting Its Weights",
+            "url": "https://doi.org/10.48550/arxiv.2611.25257",
+            "source": "openalex",
+            "snippet": "Can a frontier model repair a vision-language model (VLM) by rewriting its weights? Small reasoning VLMs such as Qwen3.5 need such a repair: in thinking mode they fall into loops on many image questions, repeating themselves until the token limit, spending the whole budget and lo",
+            "published": "2026",
+            "authors": [
+              "Jiajun Fan",
+              "Neil He",
+              "Bangji Yang",
+              "Qinglong Zheng",
+              "Ziwen Wang",
+              "Chaoran Cheng"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jiajun Fan",
+                "Neil He",
+                "Bangji Yang",
+                "Qinglong Zheng",
+                "Ziwen Wang",
+                "Chaoran Cheng",
+                "Changyi Yang",
+                "Hanqi Mao",
+                "Ge Liu"
+              ],
+              "author_count": 9,
+              "cited_by": 3,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "d4791c00aae5",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Recursive self-improvement of AI research agents",
+            "url": "https://doi.org/10.48550/arxiv.2609.26457",
+            "source": "openalex",
+            "snippet": "AI agents are beginning to automate research and development across the AI stack, from improving training efficiency to optimizing inference. A natural next step is to improve the research efficiency of the agents themselves. When an AI research agent's own code is the object of ",
+            "published": "2026",
+            "authors": [
+              "Dhruv Srikanth",
+              "Bingchen Zhao",
+              "Dixing Xu",
+              "Yuxiang Wu",
+              "Zheng‐Yao Jiang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Dhruv Srikanth",
+                "Bingchen Zhao",
+                "Dixing Xu",
+                "Yuxiang Wu",
+                "Zheng‐Yao Jiang"
+              ],
+              "author_count": 5,
+              "cited_by": 109,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "469fda3f3e44",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "AI Agents for Economic Research",
+            "url": "https://doi.org/10.3386/w34202",
+            "source": "openalex",
+            "snippet": "The objective of this paper is to demystify AI agents -autonomous LLM-based systems that plan, use tools, and execute multi-step research tasks -and to provide hands-on instructions for economists to build their own, even if they do not have programming expertise. As AI has evolv",
+            "published": "2025",
+            "authors": [
+              "Anton Korinek"
+            ],
+            "extra": {
+              "authors_full": [
+                "Anton Korinek"
+              ],
+              "author_count": 1,
+              "cited_by": 50,
+              "venue": "National Bureau of Economic Research",
+              "license": "CC0 metadata"
+            },
+            "id": "331fd8963655",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "AI agent in healthcare: applications, evaluations, and future directions",
+            "url": "https://doi.org/10.1038/s44387-026-00076-4",
+            "source": "openalex",
+            "snippet": "With the rapid advancement of large language model (LLM) technologies, AI agents have rapidly emerged in healthcare. This review traces the historical evolution and core characteristics of AI agents, and systematically examines their applications in assisted diagnosis, clinical d",
+            "published": "2026",
+            "authors": [
+              "Lina Zhao",
+              "Shengrui Liu",
+              "Tangsiwei Xin",
+              "Jiawen Tan",
+              "Xiaoran Wang",
+              "Yafang Li"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lina Zhao",
+                "Shengrui Liu",
+                "Tangsiwei Xin",
+                "Jiawen Tan",
+                "Xiaoran Wang",
+                "Yafang Li",
+                "Zihao Bian",
+                "Yiyang Chen",
+                "Fanyi Kong",
+                "Jinwei Bian",
+                "Chen Qian",
+                "Zongjiu Zhang"
+              ],
+              "author_count": 12,
+              "cited_by": 74,
+              "venue": "npj Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "7f5e3daca515",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.4109957549999308,
+          "search": 12.005461657000069,
+          "rank": 0.0028617230000236304,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.419351910999922,
+          "total": 16.523552080999934
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.8
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+      "upvotes": 34,
+      "context": "Monocular 3D hand motion reconstruction remains challenging in hand-object interaction videos due to persistent occlusions and the resulting spatial ambiguity. We present HandCrafter, a generative multi-view framework th",
+      "link": "https://huggingface.co/papers/2612.45443",
+      "question": "What does the new AI research paper \"HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 34 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "HandCrafter monocular 3D hand motion reconstruction",
+          "HandCrafter multi-view video diffusion priors AI research",
+          "HandCrafter 3D hand tracking significance"
+        ],
+        "answer": "HandCrafter proposes a generative multi-view framework that reconstructs 3D hand motion from a single monocular video by synthesizing complementary viewpoints using a geometry foundation model and an adapted video diffusion model [1]. It matters because it addresses the persistent challenge of hand-object interaction videos, where occlusions create spatial ambiguity, by enabling crop-free 3D hand motion reconstruction through sparse 2D joint anchors and unified MANO parameter decoding [1].",
+        "followups": [
+          "How does the video diffusion model handle severe hand-object occlusions?",
+          "What are the limitations of using synthetic multi-view data for training?",
+          "How does HandCrafter compare to methods using RGB-D or multi-camera input?"
+        ],
+        "sources": [
+          {
+            "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+            "url": "https://arxiv.org/abs/2612.45443",
+            "source": "openalex",
+            "snippet": "Monocular 3D hand motion reconstruction remains challenging in hand-object interaction videos due to persistent occlusions and the resulting spatial ambiguity. We present HandCrafter, a generative multi-view framework that reconstructs 3D hand motion by synthesizing complementary",
+            "published": "2026",
+            "authors": [
+              "Zimu Zhang",
+              "Chenghong Li",
+              "Ziming Quan",
+              "Lingwei Dang",
+              "Wei Min",
+              "Yebin Liu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Zimu Zhang",
+                "Chenghong Li",
+                "Ziming Quan",
+                "Lingwei Dang",
+                "Wei Min",
+                "Yebin Liu"
+              ],
+              "author_count": 6,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "adfd2db599be",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Mobile Technology in the Construction Industry - the Impact on Business Processes in Job Production",
+            "url": "https://aisel.aisnet.org/amcis2009/647",
+            "source": "openalex",
+            "snippet": "Research on mobile technologies has received an increasing attention. However, most of the existing literature focuses on the use of mobile technologies on a managerial level, with technology as an enabler for information and communication exchange. The impact potential and their",
+            "published": "2009",
+            "authors": [
+              "Sina Deibert",
+              "Erik Hemmer",
+              "Armin Heinzl"
+            ],
+            "extra": {
+              "authors_full": [
+                "Sina Deibert",
+                "Erik Hemmer",
+                "Armin Heinzl"
+              ],
+              "author_count": 3,
+              "cited_by": 8,
+              "venue": "AIS Electronic Library (AISeL)",
+              "license": "CC0 metadata"
+            },
+            "id": "9842ac40ca00",
+            "domain": "aisel.aisnet.org",
+            "n": 2
+          },
+          {
+            "title": "Selective emotion regulation in creative art production: Psychophysiological reactivity during painting reduces anxiety",
+            "url": "https://doi.org/10.1016/j.isci.2025.112543",
+            "source": "openalex",
+            "snippet": "Across the literatures of aesthetics, philosophy, and psychology, art has long been revered as a powerful means to enhance mental well-being-a perspective that has been integrated into clinical practices worldwide. While some empirical research supports the emotional benefits of ",
+            "published": "2025",
+            "authors": [
+              "Lucas Bellaiche",
+              "Kayla Lihardo",
+              "Chloe Williams",
+              "Jill Chaffee",
+              "Kevin S. LaBar",
+              "Paul Seli"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lucas Bellaiche",
+                "Kayla Lihardo",
+                "Chloe Williams",
+                "Jill Chaffee",
+                "Kevin S. LaBar",
+                "Paul Seli"
+              ],
+              "author_count": 6,
+              "cited_by": 12,
+              "venue": "iScience",
+              "license": "CC0 metadata"
+            },
+            "id": "afac38aa8952",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Image Recognition Techniques for Optical Head Mounted Displays",
+            "url": "https://monarch.qucosa.de/id/qucosa%3A20639",
+            "source": "openalex",
+            "snippet": "The evolution of technology has led the research into new emerging wearable devices such as the Smart Glasses. This technology provides with new visualization techniques. Augmented Reality is an advanced technology that could significantly ease the execution of much complex opera",
+            "published": "2017",
+            "authors": [
+              "Mahendra Kondreddy"
+            ],
+            "extra": {
+              "authors_full": [
+                "Mahendra Kondreddy"
+              ],
+              "author_count": 1,
+              "cited_by": 1,
+              "venue": "Qucosa (Saxon State and University Library Dresden)",
+              "license": "CC0 metadata"
+            },
+            "id": "0c4d4cd0ed1c",
+            "domain": "monarch.qucosa.de",
+            "n": 4
+          },
+          {
+            "title": "Partially Does It: Towards Scene-Level FG-SBIR with Partial Input",
+            "url": "https://doi.org/10.1109/cvpr52688.2022.00243",
+            "source": "openalex",
+            "snippet": "We scrutinise an important observation plaguing scene-level sketch research - that a significant portion of scene sketches are “partial”. A quick pilot study reveals: (i) a scene sketch does not necessarily contain all objects in the corresponding photo, due to the subjective hol",
+            "published": "2022",
+            "authors": [
+              "Pinaki Nath Chowdhury",
+              "Ayan Kumar Bhunia",
+              "Viswanatha Reddy Gajjala",
+              "Aneeshan Sain",
+              "Tao Xiang",
+              "Yi-Zhe Song"
+            ],
+            "extra": {
+              "authors_full": [
+                "Pinaki Nath Chowdhury",
+                "Ayan Kumar Bhunia",
+                "Viswanatha Reddy Gajjala",
+                "Aneeshan Sain",
+                "Tao Xiang",
+                "Yi-Zhe Song"
+              ],
+              "author_count": 6,
+              "cited_by": 43,
+              "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+              "license": "CC0 metadata"
+            },
+            "id": "37d7b6a49e84",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Nanotech tools offer affordable, accurate historical paint analysis",
+            "url": "http://hdl.handle.net/10362/99519",
+            "source": "openalex",
+            "snippet": "A nanotech-based clinical diagnosis kit for analysing ancient layers of paint promises conservation professionals cost reductions and greater accuracy.",
+            "published": "2016",
+            "authors": [
+              "Ana Claro",
+              "Jesús de la Fuente"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ana Claro",
+                "Jesús de la Fuente"
+              ],
+              "author_count": 2,
+              "cited_by": 0,
+              "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+              "license": "CC0 metadata"
+            },
+            "id": "8153abb7a5d7",
+            "domain": "hdl.handle.net",
+            "n": 6
+          },
+          {
+            "title": "Biennial Symposium Proceedings: Abstracts & Biographies",
+            "url": "http://digitalcommons.unl.edu/tsaconf/881",
+            "source": "openalex",
+            "snippet": "59 pages. Abstracts of all papers. Bios of all presenters/authors.",
+            "published": "2014",
+            "authors": [],
+            "extra": {
+              "authors_full": [],
+              "author_count": 0,
+              "cited_by": 0,
+              "venue": "Lincoln (University of Nebraska)",
+              "license": "CC0 metadata"
+            },
+            "id": "bc43139c4b33",
+            "domain": "digitalcommons.unl.edu",
+            "n": 7
+          },
+          {
+            "title": "Crusading Quilts: Social Reform and the Woman's Christian Temperance Union",
+            "url": "https://digitalcommons.unl.edu/textilesdiss/2",
+            "source": "openalex",
+            "snippet": "1 TABLE OF CONTENTS Background…………………………………………………………………………………………………………………… … p. 2 Purpose……………………………………………………………………………………………………………………………. p. 3",
+            "published": "2013",
+            "authors": [
+              "Amanda Lensch"
+            ],
+            "extra": {
+              "authors_full": [
+                "Amanda Lensch"
+              ],
+              "author_count": 1,
+              "cited_by": 2,
+              "venue": "Lincoln (University of Nebraska)",
+              "license": "CC0 metadata"
+            },
+            "id": "c20f7f3930b9",
+            "domain": "digitalcommons.unl.edu",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 0.5860051180000028,
+          "search": 12.003569706999997,
+          "rank": 0.0015186690000064118,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 12.591111197000032,
+          "total": 17.975645138999994
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Ladybird is now available for Windows",
+      "points": 881,
+      "comments": 444,
+      "link": "https://ladybird.org/posts/windows-alpha/",
+      "discussion": "https://news.ycombinator.com/item?id=51120999",
+      "question": "Ladybird is now available for Windows — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 881 points on Hacker News · 444 comments",
+      "result": {
+        "question": "Ladybird is now available for Windows — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Ladybird browser Windows release",
+          "Ladybird browser significance",
+          "Ladybird browser features"
+        ],
+        "answer": "Ladybird is an open-source web browser developed by the Ladybird Browser Initiative, a nonprofit organization that originated as a component of the SerenityOS project in 2019 and became standalone in 2022 [1]. It uses its own rendering engine and JavaScript interpreter, not Chromium, Gecko, or WebKit [1]. An alpha release came out in 2026, with beta expected in 2027 and a stable public release in 2028 [1]. The project is funded through donations from sponsors like Cloudflare, FUTO, Shopify, Proton, and 37signals [1].\n\nImplementing Flexbox gaps highlighted challenges in underspecified CSS features within the browser [2]. ANGLE serves as a cross-platform graphics engine abstraction layer that translates OpenGL ES calls to Direct3D or Vulkan, enabling compatibility across browsers like Chromium, Firefox, Edge, and Safari, as well as Windows and Qt applications [3]. SerenityOS, the original host of Ladybird, is a free and open-source desktop operating system developed since 2018 by Andreas Kling, featuring a custom Unix-like kernel and '90s-inspired UI [7].",
+        "followups": [
+          "What are the key differences between Ladybird and Chromium-based browsers?",
+          "How does Ladybird's rendering engine affect web compatibility and performance?",
+          "What is the timeline for Ladybird's full public release and feature completeness?"
+        ],
+        "sources": [
+          {
+            "title": "Ladybird (web browser)",
+            "url": "https://en.wikipedia.org/wiki/Ladybird_(web_browser)",
+            "source": "wikipedia",
+            "snippet": "Ladybird is an open-source web browser licensed under the BSD 2-Clause License. It is developed by the Ladybird Browser Initiative, a nonprofit organization focused solely on development of the browser. The initiative is funded entirely through donations, with Cloudflare, FUTO, S",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-30T20:03:24Z",
+              "wikidata": "Q114127561"
+            },
+            "id": "6e7a140ebc13",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Implementing an underspecified CSS feature (Flexbox gaps) in Ladybird Browser",
+            "url": "https://awesomekling.substack.com/p/implementing-an-underspecified-css-feature",
+            "source": "hackernews",
+            "snippet": "Implementing an underspecified CSS feature (Flexbox gaps) in Ladybird Browser",
+            "published": "2023-04-17",
+            "authors": [
+              "samwillis"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=35597315"
+            },
+            "id": "e666f248d6e1",
+            "domain": "awesomekling.substack.com",
+            "n": 2
+          },
+          {
+            "title": "ANGLE (software)",
+            "url": "https://en.wikipedia.org/wiki/ANGLE_(software)",
+            "source": "wikipedia",
+            "snippet": "ANGLE (Almost Native Graphics Layer Engine) is an open source, cross-platform graphics engine abstraction layer developed by Google. ANGLE translates OpenGL ES 2/3 calls to Direct3D 9, 11, OpenGL, Vulkan or Metal API calls. It is a portable version of OpenGL but with limitations ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-28T21:44:25Z",
+              "wikidata": "Q16971152"
+            },
+            "id": "63589ce76fbd",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "Ask HN: Can Ladybird's open-source success be replicated in search engines?",
+            "url": "https://news.ycombinator.com/item?id=41427263",
+            "source": "hackernews",
+            "snippet": "With the rise of open-source browsers like Ladybird, which has gained significant attention for its transparent and community-driven approach, I'm wondering if there's a similar opportunity for an open-source search engine. Ladybird's success suggests that users are hungry for al",
+            "published": "2024-09-02",
+            "authors": [
+              "Vertebrae2162"
+            ],
+            "extra": {
+              "points": 8,
+              "comments": 5,
+              "discussion": "https://news.ycombinator.com/item?id=41427263"
+            },
+            "id": "0ade489776e2",
+            "domain": "news.ycombinator.com",
+            "n": 4
+          },
+          {
+            "title": "Advice for those getting into OSS contributing",
+            "url": "https://news.ycombinator.com/item?id=43072039",
+            "source": "hackernews",
+            "snippet": "I've been writing code for almost a decade now but had never really delved into contributing to OSS. I have found myself approaching the end of university with quite a lot of time on my hands and would love to try and help out. I recently stumbled across the Ladybird browser proj",
+            "published": "2025-02-16",
+            "authors": [
+              "Tinos"
+            ],
+            "extra": {
+              "points": 6,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=43072039"
+            },
+            "id": "3d8a0ff0b2aa",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": "Molecular characterization of mitochondrial COI gene sequences in Micraspis allardi from Pakistan",
+            "url": "https://doi.org/10.1371/journal.pone.0294034",
+            "source": "openalex",
+            "snippet": "The Coccinellidae is a highly diversified family of order Coleoptera. Coccinellid ladybirds are well known for their role as biological control agent against varied range of agricultural pests. The samples of coccinellid ladybird collected from Pakistan were identified and charac",
+            "published": "2023",
+            "authors": [
+              "Rida Asrar",
+              "Mariyam Masood",
+              "Imran Bodlah",
+              "Ghulam Rasool",
+              "Nazia Suleman",
+              "Sumaira Yousaf"
+            ],
+            "extra": {
+              "authors_full": [
+                "Rida Asrar",
+                "Mariyam Masood",
+                "Imran Bodlah",
+                "Ghulam Rasool",
+                "Nazia Suleman",
+                "Sumaira Yousaf"
+              ],
+              "author_count": 6,
+              "cited_by": 2,
+              "venue": "PLoS ONE",
+              "license": "CC0 metadata"
+            },
+            "id": "70870f1a71ac",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "SerenityOS",
+            "url": "https://en.wikipedia.org/wiki/SerenityOS",
+            "source": "wikipedia",
+            "snippet": "SerenityOS is a free and open source desktop operating system. It features a preemptive kernel, currently supports x86-64, ARM, and RISC-V based computers, and hosts multiple complex applications including its own web browser and integrated development environment (IDE). Serenity",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-14T14:05:43Z",
+              "wikidata": "Q65115406"
+            },
+            "id": "c525dda523dc",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Comparison of browser engines",
+            "url": "https://en.wikipedia.org/wiki/Comparison_of_browser_engines",
+            "source": "wikipedia",
+            "snippet": "This article compares browser engines. Some of these engines have shared origins. For example, the WebKit engine was created by forking the KHTML engine in 2001. Then, in 2013, a modified version of WebKit was officially forked as the Blink engine.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-27T13:05:44Z",
+              "wikidata": "Q4438313"
+            },
+            "id": "80b4d8c93f92",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout",
+          "hackernews: timeout"
+        ],
+        "timings": {
+          "plan": 3.9279789830000027,
+          "search": 12.004868525999996,
+          "rank": 0.060959406000051786,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 15.99385406700003,
+          "total": 19.937978601000054
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 7,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "fursonek/smooth",
+      "context": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "stars": 13218,
+      "language": "Rust",
+      "created": "2026-12-24",
+      "link": "https://github.com/fursonek/smooth",
+      "question": "What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "★ 13,218 GitHub stars since 2026-12-24 · Rust",
+      "result": {
+        "question": "What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "smooth open source Windows 11 bar panel Rust",
+          "smooth Rust Windows 11 start menu window switcher",
+          "smooth project GitHub Rust Windows shell replacement"
+        ],
+        "answer": "The `windows.create()` API in Mozilla's WebExtensions creates a new browser window with configurable properties such as tabs, position, size, and privacy mode, and it returns a Promise that resolves to the new window object [1][5]. A senior engineer would use this to programmatically open windows, load tabs, or reposition existing ones within an extension.\n\n```python\n# Minimal example using the WebExtensions API in a background script\n# This opens a new window with a single tab loading example.com\n\nimport asyncio\n\nasync def create_window():\n    # The createData object configures the new window\n    create_data = {\n        \"url\": \"https://example.com\",\n        \"type\": \"normal\",          # standard window (could be \"panel\" or \"popup\")\n        \"focused\": True,           # new window receives focus\n        \"incognito\": False,        # regular (non-private) window\n    }\n    # windows.create returns a Promise; we await the result\n    new_window = await browser.windows.create(create_data)\n    print(f\"Created window ID {new_window.id} with {len(new_window.tabs)} tab(s)\")\n\n# Run the async function (in a real extension this would be triggered by an event)\nasyncio.run(create_window())\n```\n\n**Pitfall:** The `left`, `top`, `width`, and `height` properties cannot be combined with the `state` values `minimized`, `maximized`, or `fullscreen` [1]. If you need to position a window in a specific state, use `windows.update()` after creation to adjust geometry separately.",
+        "followups": [
+          "What features does smooth offer?",
+          "How does it compare to existing tools?",
+          "When is the public release?"
+        ],
+        "sources": [
+          {
+            "title": "windows.create()",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create",
+            "source": "mdn",
+            "snippet": "Creates a new window.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-05-15T16:16:56.000Z"
+            },
+            "id": "f814e542365b",
+            "domain": "developer.mozilla.org",
+            "n": 1
+          },
+          {
+            "title": "Show HN: Pluely v0.1.5 Released, Open Source Invisible AI Assistant",
+            "url": "https://pluely.com/downloads",
+            "source": "hackernews",
+            "snippet": "Pluely is an open-source alternative to all stealth AI products/companies, and Pluely is your go-to AI companion that lives silently on your desktop as a translucent overlay—always on display, one click away. At just ~10 MB, it’s ultra-lightweight (27× smaller than Cluely), uses ",
+            "published": "2025-10-05",
+            "authors": [
+              "truly_sn"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=45486229"
+            },
+            "id": "1c8778d0c138",
+            "domain": "pluely.com",
+            "n": 2
+          },
+          {
+            "title": "Show HN: Multi-display screen sharing with CoScreen",
+            "url": "https://blog.coscreen.co/blog/coscreen-v5-0-a-new-way-to-share-your-screen/",
+            "source": "hackernews",
+            "snippet": "Good to be back on HN with all-new CoScreen, a little more than 3 years after it launched over here! With CoScreen 5.0, you can now share your windows from multiple displays at the same time, a long standing request by our most avid users and impossible in other apps. It also has",
+            "published": "2023-03-31",
+            "authors": [
+              "coscreen"
+            ],
+            "extra": {
+              "points": 350,
+              "comments": 107,
+              "discussion": "https://news.ycombinator.com/item?id=35387160"
+            },
+            "id": "c4538de1941f",
+            "domain": "blog.coscreen.co",
+            "n": 3
+          },
+          {
+            "title": "windows.WindowType",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/WindowType",
+            "source": "mdn",
+            "snippet": "The type of browser window this is.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2025-07-17T07:48:12.000Z"
+            },
+            "id": "c90751549a5c",
+            "domain": "developer.mozilla.org",
+            "n": 4
+          },
+          {
+            "title": "windows.get()",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/get",
+            "source": "mdn",
+            "snippet": "Gets details about a window, given its ID. The details are passed into a callback.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2025-07-17T07:48:12.000Z"
+            },
+            "id": "19efcf0f6a36",
+            "domain": "developer.mozilla.org",
+            "n": 5
+          },
+          {
+            "title": "windows",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows",
+            "source": "mdn",
+            "snippet": "Interact with browser windows. You can use this API to get information about open windows and to open, modify, and close windows. You can also listen for window open, close, and activate events.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "e25d501dd2d7",
+            "domain": "developer.mozilla.org",
+            "n": 6
+          },
+          {
+            "title": "Firefox 11 release notes for developers",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/11",
+            "source": "mdn",
+            "snippet": "Firefox 11 shipped on March 13, 2012. This article provides information about the new features and key bugs fixed in this release, as well as links to more detailed documentation for both web developers and add-on developers.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA"
+            },
+            "id": "aa8bf8e49585",
+            "domain": "developer.mozilla.org",
+            "n": 7
+          },
+          {
+            "title": "Smooth Online Signatures, Open Source",
+            "url": "http://blog.ezliu.com/online-signatures/",
+            "source": "hackernews",
+            "snippet": "Smooth Online Signatures, Open Source",
+            "published": "2013-11-02",
+            "authors": [
+              "ezl"
+            ],
+            "extra": {
+              "points": 167,
+              "comments": 54,
+              "discussion": "https://news.ycombinator.com/item?id=6659951"
+            },
+            "id": "b12a94c50ffc",
+            "domain": "blog.ezliu.com",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: timeout"
+        ],
+        "timings": {
+          "plan": 4.022238156999947,
+          "search": 12.008419719000017,
+          "rank": 0.010706679999998414,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 16.041406982000012,
+          "total": 21.685842727000022
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.3333333333333333,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    }
+  ]
+}

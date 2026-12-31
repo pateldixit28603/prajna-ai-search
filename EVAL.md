@@ -1,43 +1,43 @@
 # Prajna benchmark
 
-_Last run: 2026-12-30 18:40 UTC · mode: **NVIDIA NIM (24/24 answers by the LLM)** · 24 questions · runs automatically every day via GitHub Actions._
+_Last run: 2026-12-31 01:08 UTC · mode: **NVIDIA NIM (24/24 answers by the LLM)** · 24 questions · runs automatically every day via GitHub Actions._
 
 | Metric | Score | What it measures |
 |---|---|---|
 | Answer accuracy | **100%** | expected facts appear in the answer |
-| Retrieval recall | **92%** | expected facts appear in retrieved sources |
-| Citation coverage | **90%** | answer sentences carrying a [n] citation |
+| Retrieval recall | **96%** | expected facts appear in retrieved sources |
+| Citation coverage | **93%** | answer sentences carrying a [n] citation |
 | Citation validity | **100%** | citations that point at a real source |
-| Faithfulness (lexical) | **81%** | cited sentences supported by the cited passages |
-| Latency p50 / p95 | **5.5s / 11.0s** | end-to-end, incl. live API calls |
+| Faithfulness (lexical) | **77%** | cited sentences supported by the cited passages |
+| Latency p50 / p95 | **6.0s / 22.3s** | end-to-end, incl. live API calls |
 
 ## Per question
 
 | id | focus | answer | sources | cites | faithful | sources used | time |
 |---|---|---|---|---|---|---|---|
-| nvidia-founded | wiki | ✅ | ✅ | 100% | 100% | 6 | 11.0s |
+| nvidia-founded | wiki | ✅ | ✅ | 100% | 100% | 6 | 9.2s |
 | cuda | wiki | ✅ | ✅ | 100% | 100% | 8 | 3.9s |
-| transformer-paper | all | ✅ | ✅ | 100% | 100% | 8 | 6.6s |
-| rag | all | ✅ | ✅ | 100% | 100% | 8 | 5.6s |
-| bm25 | wiki | ✅ | ✅ | 80% | 100% | 6 | 8.2s |
-| everest | wiki | ✅ | ✅ | 100% | 100% | 8 | 3.0s |
-| photosynthesis | wiki | ✅ | ✅ | 100% | 100% | 8 | 9.3s |
-| gita-chapters | wiki | ✅ | ❌ | 100% | 100% | 6 | 1.6s |
-| taj-mahal | wiki | ✅ | ✅ | 100% | 100% | 8 | 4.5s |
-| isro-chandrayaan3 | wiki | ✅ | ✅ | 100% | 100% | 8 | 2.3s |
-| hinglish-cuda | wiki | ✅ | ✅ | 40% | 0% | 8 | 7.7s |
-| hindi-gandhi | wiki | ✅ | ❌ | 100% | 100% | 8 | 7.0s |
-| llm-hallucination | academic | ✅ | ✅ | 100% | 100% | 8 | 4.6s |
-| small-lms | academic | ✅ | ✅ | 100% | 100% | 8 | 10.6s |
-| vector-db | all | ✅ | ✅ | 100% | 100% | 8 | 5.4s |
-| dense-retrieval | academic | ✅ | ✅ | 100% | 100% | 8 | 8.9s |
-| hn-rust | tech | ✅ | ✅ | 82% | 44% | 8 | 6.7s |
-| hn-local-llm | tech | ✅ | ✅ | 100% | 100% | 8 | 4.5s |
-| tcp-udp | wiki | ✅ | ✅ | 64% | 29% | 8 | 5.2s |
-| inflation | wiki | ✅ | ✅ | 86% | 83% | 8 | 12.1s |
-| ru-nvidia | wiki | ✅ | ✅ | 100% | 100% | 8 | 2.3s |
-| es-moon | wiki | ✅ | ✅ | 100% | 0% | 8 | 5.4s |
-| zh-nvidia | wiki | ✅ | ✅ | 100% | 0% | 8 | 6.5s |
-| ar-moon | wiki | ✅ | ✅ | 0% | – | 8 | 2.0s |
+| transformer-paper | all | ✅ | ✅ | 100% | 80% | 8 | 15.8s |
+| rag | all | ✅ | ✅ | 100% | 80% | 8 | 6.0s |
+| bm25 | wiki | ✅ | ✅ | 80% | 100% | 6 | 5.9s |
+| everest | wiki | ✅ | ✅ | 100% | 100% | 8 | 6.1s |
+| photosynthesis | wiki | ✅ | ✅ | 83% | 100% | 8 | 3.1s |
+| gita-chapters | wiki | ✅ | ❌ | 100% | 100% | 6 | 4.2s |
+| taj-mahal | wiki | ✅ | ✅ | 100% | 100% | 8 | 2.0s |
+| isro-chandrayaan3 | wiki | ✅ | ✅ | 100% | 100% | 6 | 3.9s |
+| hinglish-cuda | wiki | ✅ | ✅ | 64% | 57% | 8 | 10.5s |
+| hindi-gandhi | wiki | ✅ | ✅ | 100% | 0% | 8 | 5.1s |
+| llm-hallucination | academic | ✅ | ✅ | 100% | 100% | 8 | 16.7s |
+| small-lms | academic | ✅ | ✅ | 91% | 100% | 8 | 39.2s |
+| vector-db | all | ✅ | ✅ | 100% | 90% | 8 | 19.3s |
+| dense-retrieval | academic | ✅ | ✅ | 100% | 94% | 8 | 22.3s |
+| hn-rust | tech | ✅ | ✅ | 100% | 50% | 8 | 18.6s |
+| hn-local-llm | tech | ✅ | ✅ | 92% | 67% | 8 | 21.3s |
+| tcp-udp | wiki | ✅ | ✅ | 33% | 20% | 8 | 9.4s |
+| inflation | wiki | ✅ | ✅ | 100% | 100% | 8 | 5.5s |
+| ru-nvidia | wiki | ✅ | ✅ | 100% | 100% | 8 | 5.3s |
+| es-moon | wiki | ✅ | ✅ | 100% | 0% | 8 | 1.8s |
+| zh-nvidia | wiki | ✅ | ✅ | 100% | 0% | 8 | 4.3s |
+| ar-moon | wiki | ✅ | ✅ | 100% | 100% | 8 | 2.0s |
 
 History: [`backend/eval/results/history.csv`](backend/eval/results/history.csv). Questions: [`backend/eval/questions.jsonl`](backend/eval/questions.jsonl).

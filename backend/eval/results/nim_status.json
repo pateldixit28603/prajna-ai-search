@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30 18:35 UTC",
+  "date": "2026-12-31 01:01 UTC",
   "key_present": true,
   "results": [
     {
@@ -15,12 +15,12 @@
     {
       "check": "embed:nvidia/nemotron-3.5-embed-1b",
       "ok": false,
-      "detail": "NvidiaError: Embed HTTP 502: {\"type\":\"about:blank\",\"title\":\"Bad Gateway\",\"status\":502,\"detail\":\"Upstream request failed.\"}\n"
+      "detail": "ModelUnavailable: Nemotron 3.5 Embed 1B is unavailable at NVIDIA right now (tried again in 10 min)"
     },
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b",
       "ok": false,
-      "detail": "ModelUnavailable: Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 10 min)"
+      "detail": "NvidiaError: Rerank HTTP 502: {\"type\":\"about:blank\",\"title\":\"Bad Gateway\",\"status\":502,\"detail\":\"Upstream request failed.\"}\n"
     },
     {
       "check": "chat:nvidia/nemotron-3-ultra-550b-a55b",
@@ -60,12 +60,12 @@
     {
       "check": "embed:nvidia/nemotron-3.5-embed-1b",
       "ok": false,
-      "detail": "RuntimeError: HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id 'df5396b2-ecdb-45f0-9a79-d1cc9a18d769': DEGRADED function cannot be invoked\"}"
+      "detail": "TimeoutError: "
     },
     {
       "check": "embed:nvidia/nemotron-3.5-embed-8b",
       "ok": false,
-      "detail": "RuntimeError: HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '74e6ba8f-affb-4847-80e5-1d0a79d3b834': DEGRADED function cannot be invoked\"}"
+      "detail": "TimeoutError: "
     },
     {
       "check": "embed:nvidia/nv-embedqa-mistral-7b-v2",
@@ -85,7 +85,7 @@
     {
       "check": "rerank:nvidia/nemotron-3.5-rerank-8b @ https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",
       "ok": false,
-      "detail": "RuntimeError: HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '9bca3841-d7b3-4c2a-8b55-af1bd512986c': DEGRADED function cannot be invoked\"}"
+      "detail": "TimeoutError: "
     },
     {
       "check": "rerank:nvidia/llama-nemotron-rerank-1b-v2 @ https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-nemotron-rerank-1b-v2/reranking",
@@ -110,12 +110,12 @@
     {
       "check": "image:black-forest-labs/flux.2-klein-4b",
       "ok": true,
-      "detail": "HTTP 200 in 1.4s, keys=['artifacts'], finish=CONTENT_FILTERED, 6 KB"
+      "detail": "HTTP 200 in 4.1s, keys=['artifacts'], finish=CONTENT_FILTERED, 6 KB"
     },
     {
       "check": "image:rank",
       "ok": false,
-      "detail": "RuntimeError: no ranker answered. NV-CLIP: ImageError: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '3072 | judges: nemotron-3.5-super-vl-120b-a12b: HTTP 503: {\"error\":{\"message\":\"content safety screening is temporarily unavailable\"}}; nemotron-3-nano-omni-30b-a3b-reasoning: ; gemma-3-12b-it: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3"
+      "detail": "RuntimeError: no ranker answered. NV-CLIP: ImageError: HTTP 502: {\"type\":\"about:blank\",\"title\":\"Bad Gateway\",\"status\":502,\" | judges: nemotron-3.5-super-vl-120b-a12b: HTTP 502: {\"type\":\"about:blank\",\"title\":\"Bad Gateway\",\"status\":502,\"detail\":\"Upstream requ; nemotron-3-nano-omni-30b-a3b-reasoning: HTTP 503: {\"error\":{\"message\":\"content safety screening is temporarily unavailable\"}}; gemma-3-12b-it: HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3"
     },
     {
       "check": "image:google",
@@ -155,7 +155,7 @@
     {
       "check": "cite:references",
       "ok": true,
-      "detail": "status=backed judge=nemotron-3.5-lightning-30b-a3b refs=6 kinds=['encyclopedia', 'article', 'encyclopedia', 'a"
+      "detail": "status=backed judge=nemotron-3.5-lightning-30b-a3b refs=6 kinds=['article', 'article', 'encyclopedia', 'encycl"
     },
     {
       "check": "factcheck:judge",
@@ -170,7 +170,7 @@
     {
       "check": "timeline:events",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b events=3 dated-in-source=3"
+      "detail": "nemotron-3.5-bolt-e4b events=3 dated-in-source=3"
     },
     {
       "check": "agreement:matrix",
@@ -180,17 +180,17 @@
     {
       "check": "quiz:questions",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b questions=5 dropped=0"
+      "detail": "nemotron-3.5-lightning-30b-a3b questions=3 dropped=2"
     },
     {
       "check": "mindmap:branches",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b branches=2 facts=3 dropped=1 rerank=no"
+      "detail": "nemotron-3.5-lightning-30b-a3b branches=3 facts=3 dropped=1 rerank=no"
     },
     {
       "check": "places:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b places=5 (Taj Mahal, Agra, India, Humayun's tomb, Delhi) span=850km"
+      "detail": "nemotron-3.5-lightning-30b-a3b places=4 (Taj Mahal, Agra, Humayun's tomb, Delhi) span=178km"
     },
     {
       "check": "glossary:terms",
@@ -200,7 +200,7 @@
     {
       "check": "connections:graph",
       "ok": false,
-      "detail": "RuntimeError: expected Nvidia-Jensen Huang link, got nodes=['Nvidia', 'Jensen Huang', 'Chris Malachowsky', 'Curtis Priem', 'Santa Clara, California'] links=['Nvidia chief executive officer Jensen Huang', 'Nvidia founder Jensen Huang',"
+      "detail": "RuntimeError: expected Nvidia-Jensen Huang link, got nodes=['Nvidia', 'Jensen Huang', 'Chris Malachowsky', 'Curtis Priem', 'Santa Clara, California'] links=['Nvidia board member Jensen Huang', 'Nvidia founder Jensen Huang', 'Nvidia ow"
     },
     {
       "check": "trends:chart",
@@ -210,7 +210,7 @@
     {
       "check": "citecheck:verdicts",
       "ok": false,
-      "detail": "RuntimeError: reranker not used: ['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): scored by word overlap and numbers only']"
+      "detail": "RuntimeError: reranker not used: ['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 10 min)): scored by word overlap and numbers only']"
     },
     {
       "check": "origins:trace",
@@ -220,47 +220,47 @@
     {
       "check": "coverage:aspects",
       "ok": false,
-      "detail": "RuntimeError: mode=partial warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): matched by shared words only']"
+      "detail": "RuntimeError: mode=partial warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 9 min)): matched by shared words only']"
     },
     {
       "check": "easyread:rewrite",
       "ok": false,
-      "detail": "RuntimeError: mode=partial warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): traced by shared words only'] model=nvidia/nemotron-3.5-lightning-30b-a3b grade 18.0->1"
+      "detail": "RuntimeError: mode=partial warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 9 min)): traced by shared words only'] model=nvidia/nemotron-3.5-lightning-30b-a3b grade 18.0->1"
     },
     {
       "check": "secondopinion:compare",
       "ok": false,
-      "detail": "RuntimeError: mode=partial model=nvidia/nemotron-3-ultra-550b-a55b in 0.5s agree=1 differs=0 only_first=2 only_second=1 scores=[('agree', 0.541, None), ('only_first', 0.0, None), ('only_first', 0.277, None)] warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): matched by shared words only']"
+      "detail": "RuntimeError: mode=partial model=nvidia/nemotron-3-ultra-550b-a55b in 0.8s agree=2 differs=0 only_first=1 only_second=1 scores=[('agree', 0.889, None), ('agree', 1.0, None), ('only_first', 0.277, None)] warnings=['NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 9 min)): matched by shared words only']"
     },
     {
       "check": "sourcemix:voices",
       "ok": false,
-      "detail": "RuntimeError: mode=code voices=3 echoes=0 corroborated=2 single=0 unbacked=0 score=100 closest=[] points=[('corroborated', [0, 1]), ('corroborated', [0, 2])] warnings=['NVIDIA Embed not used (Nemotron 3.5 Embed 1B is unavailable at NVIDIA right now (tried again in 9 min)): echoes found from identical wording only', 'NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 7 min)): points matched on shared words and numbers only']"
+      "detail": "RuntimeError: mode=code voices=3 echoes=0 corroborated=2 single=0 unbacked=0 score=100 closest=[] points=[('corroborated', [0, 1]), ('corroborated', [0, 2])] warnings=['NVIDIA Embed not used (Nemotron 3.5 Embed 1B is unavailable at NVIDIA right now (tried again in 6 min)): echoes found from identical wording only', 'NVIDIA reranker not used (Nemotron 3.5 Rerank 8B is unavailable at NVIDIA right now (tried again in 9 min)): points matched on shared words and numbers only']"
     },
     {
       "check": "build:html",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b score=100 4KB in 16.84s"
+      "detail": "nemotron-3.5-lightning-30b-a3b score=100 3KB in 8.6s"
     },
     {
       "check": "code:review",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 8.04s"
+      "detail": "nemotron-3.5-lightning-30b-a3b pinned=1 dropped=0 confirmed=1 fix parses in 18.27s"
     },
     {
       "check": "code:answer",
       "ok": true,
-      "detail": "1 code block(s), 1 citations, sources=['stackoverflow']"
+      "detail": "2 code block(s), 3 citations, sources=['stackoverflow']"
     },
     {
       "check": "perspectives:map",
       "ok": true,
-      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=5 diffs=3 quotes=10/10"
+      "detail": "nemotron-3.5-lightning-30b-a3b editions=6 common=0 diffs=0 quotes=0/0"
     },
     {
       "check": "debate:run",
       "ok": true,
-      "detail": "Too close to call for=6.5(3 backed) against=5.5(2 backed) 81.6s"
+      "detail": "For has the stronger evidence for=8.5(4 backed) against=4.5(2 backed) 73.4s"
     },
     {
       "check": "tts:magpie",
