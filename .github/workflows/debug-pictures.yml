@@ -29,6 +29,16 @@ jobs:
           async def main():
               async with httpx.AsyncClient(follow_redirects=True) as http:
                   svc = PicturesService(http, s.user_agent, s.http_timeout)
+                  import traceback
+                  try:
+                      r = await svc.article_files("en", "Taj Mahal"); print("direct ok", len(r))
+                  except Exception:
+                      traceback.print_exc()
+                  try:
+                      r = await svc.commons_search("Nvidia"); print("search ok", len(r))
+                  except Exception:
+                      traceback.print_exc()
+                  svc.cache.clear()
                   for q, a, arts in cases:
                       turn = {"question": q, "answer": a, "sources": [{"n": i + 1, "title": t, "url": f"https://en.wikipedia.org/wiki/{t.replace(' ', '_')}", "domain": "en.wikipedia.org", "source": "wikipedia"} for i, t in enumerate(arts)]}
                       out = await svc.pictures(eng, turn)

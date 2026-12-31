@@ -65,7 +65,9 @@ FLAG_ONLY = re.compile(r"^(?:file:)?flag[\s_]of[\s_]", re.I)
 # ------------------------------------------------------------------------------------------ records (pure)
 def strip_html(text: str | None) -> str:
     """Commons metadata comes as HTML snippets: plain text, one line."""
-    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text or "", flags=re.S | re.I)
+    if not isinstance(text, str):
+        text = "" if text is None else str(text)
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
     t = re.sub(r"<br\s*/?>|</p>|</div>|</li>", " ", t, flags=re.I)
     t = html.unescape(re.sub(r"<[^>]+>", "", t))
     return re.sub(r"\s+", " ", t).strip()
