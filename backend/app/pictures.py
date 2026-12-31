@@ -43,7 +43,7 @@ log = logging.getLogger("prajna.pictures")
 
 MAX_PAGES = 3
 MAX_PICTURES = 24
-MAX_JUDGED = 18
+MAX_JUDGED = 24
 THUMB = 640
 MIN_W, MIN_H = 300, 200
 CACHE_TTL = 3600
@@ -158,7 +158,10 @@ def parse_files(data: dict) -> list[dict]:
         lic = strip_html(meta.get("LicenseShortName")) or strip_html(meta.get("UsageTerms"))
         name = strip_html(meta.get("ObjectName")) or file_name(title)
         artist = strip_html(meta.get("Artist"))
-        artist = re.sub(r"\s*\(talk\)\s*", " ", artist).strip()[:140]
+        artist = re.sub(r"\s*\(talk\)\s*", " ", artist).strip()
+        if len(artist) > 70 and (cut := re.search(r"[.;](?:\s|$)", artist[12:])):
+            artist = artist[:12 + cut.start()]           # "Produced by me, D. Castor. The pictures I submit..." -> first sentence
+        artist = artist[:140]
         date = strip_html(meta.get("DateTimeOriginal"))[:40]
         rec = {
             "title": title, "name": name[:160], "description": strip_html(meta.get("ImageDescription"))[:400],

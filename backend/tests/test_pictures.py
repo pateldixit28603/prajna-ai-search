@@ -219,3 +219,11 @@ def test_route_caches_and_checks_thread(tmp_path):
             assert c.post("/api/pictures", json={"turn_id": turn_id, "thread_id": "other"}).status_code == 404
     finally:
         app.state.pictures = None
+
+
+def test_odd_records_do_not_break():
+    data = {"query": {"pages": [_info("File:Odd.jpg", ImageDescription=12345, Copyrighted=True, ObjectName=None,
+                                      Artist="This image was produced by me, David Castor (user:dcastor). The pictures I submit are released.")]}}
+    [r] = parse_files(data)
+    assert r["description"] == "12345" and r["name"] == "Odd"
+    assert r["artist"] == "This image was produced by me, David Castor (user:dcastor)"
