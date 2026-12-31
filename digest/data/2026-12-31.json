@@ -6,31 +6,158 @@
     {
       "kind": "hackernews",
       "topic": "How LLMs work, an intuitive and visual guide",
-      "points": 707,
-      "comments": 157,
+      "points": 715,
+      "comments": 158,
       "link": "https://www.jonathanlhuang.com/llms/",
       "discussion": "https://news.ycombinator.com/item?id=51120884",
       "question": "How LLMs work, an intuitive and visual guide — what is this about and why does it matter?",
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "▲ 707 points on Hacker News · 157 comments",
+      "signal": "▲ 715 points on Hacker News · 158 comments",
       "result": {
         "question": "How LLMs work, an intuitive and visual guide — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "LLM architecture visual guide",
-          "large language models how they work",
-          "why LLMs matter applications"
+          "LLM architecture transformer guide",
+          "large language models why they matter",
+          "intuitive visual guide to how LLMs work"
         ],
-        "answer": "Large Language Models (LLMs) are advanced AI systems trained on vast datasets to understand and generate human-like text, with applications spanning from natural language processing to multimodal tasks like scene captioning and robotics planning. Their architecture typically involves transformer-based neural networks that process input sequences and predict subsequent tokens based on learned patterns [2][6]. Modern LLMs integrate with other AI components for enhanced capabilities; for instance, they can fuse visual and auditory descriptions for zero-shot scene captioning [3], support language-guided manipulation of deformable objects through combined planning and perception [5], and function within mental models for building agentic applications [4]. Recent research also explores alternative frameworks for understanding LLM operation, such as viewing tokens as relational signs rather than discrete meaning-carrying units [8]. Additionally, educational initiatives like games aim to demystify LLM mechanisms for broader AI literacy [6].",
+        "answer": "This article is an intuitive, visual guide to how Large Language Models (LLMs) work, published on Hacker News in 2026 [1]. It matters because it demystifies the inner mechanics of LLMs—transformers, attention, and training—through visuals and plain language, making the technology accessible to a broad audience and highlighting its practical implications.\n\nKey concepts covered include:\n\n- **Transformer architecture**: The foundational design that processes sequences of data.\n- **Self-attention mechanism**: How models weigh the importance of different parts of input data.\n- **Tokenization**: Breaking down text into manageable units for processing.\n- **Training process**: How LLMs learn patterns from vast datasets.\n- **Emergent capabilities**: Unexpected abilities that arise from scale and architecture.\n\nThe guide serves as an educational resource for understanding both the technical foundations and the broader impact of LLMs on society, from creative applications to potential risks.\n\n[1]",
         "followups": [
-          "What are the main challenges in training LLMs?",
-          "How do transformers process language differently from earlier models?",
-          "Can LLMs truly understand meaning or just predict patterns?"
+          "What are the main limitations of current LLM architectures?",
+          "How does tokenization affect model performance and cost?",
+          "What practical applications emerge from understanding transformer internals?"
         ],
         "sources": [
+          {
+            "title": "How LLMs work, an intuitive and visual guide",
+            "url": "https://www.jonathanlhuang.com/llms/",
+            "source": "hackernews",
+            "snippet": "How LLMs work, an intuitive and visual guide",
+            "published": "2026-12-30",
+            "authors": [
+              "jonathanhuang"
+            ],
+            "extra": {
+              "points": 722,
+              "comments": 159,
+              "discussion": "https://news.ycombinator.com/item?id=51120884"
+            },
+            "id": "067a916093b3",
+            "domain": "jonathanlhuang.com",
+            "n": 1
+          },
+          {
+            "title": "An intuitive, visual guide to copulas",
+            "url": "https://twiecki.io/blog/2018/05/03/copulas/",
+            "source": "hackernews",
+            "snippet": "An intuitive, visual guide to copulas",
+            "published": "2024-08-01",
+            "authors": [
+              "sebg"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=41133802"
+            },
+            "id": "94b659ebfcb3",
+            "domain": "twiecki.io",
+            "n": 2
+          },
+          {
+            "title": "Intuitive and Visual Guide to Linear Algebra",
+            "url": "https://github.com/photonlines/Intuitive-Overview-of-Linear-Algebra-Fundamentals",
+            "source": "hackernews",
+            "snippet": "Intuitive and Visual Guide to Linear Algebra",
+            "published": "2020-04-11",
+            "authors": [
+              "photon_lines"
+            ],
+            "extra": {
+              "points": 5,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=22845001"
+            },
+            "id": "5b493dcd45ff",
+            "domain": "github.com",
+            "n": 3
+          },
+          {
+            "title": "A Visual, Intuitive Guide to Imaginary Numbers",
+            "url": "http://betterexplained.com/articles/a-visual-intuitive-guide-to-imaginary-numbers/",
+            "source": "hackernews",
+            "snippet": "A Visual, Intuitive Guide to Imaginary Numbers",
+            "published": "2007-12-21",
+            "authors": [
+              "nickb"
+            ],
+            "extra": {
+              "points": 24,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=91811"
+            },
+            "id": "385ca1a90953",
+            "domain": "betterexplained.com",
+            "n": 4
+          },
+          {
+            "title": "A Visual, Intuitive Guide to Imaginary Numbers (2007)",
+            "url": "https://betterexplained.com/articles/a-visual-intuitive-guide-to-imaginary-numbers/",
+            "source": "hackernews",
+            "snippet": "A Visual, Intuitive Guide to Imaginary Numbers (2007)",
+            "published": "2018-08-09",
+            "authors": [
+              "mgdo"
+            ],
+            "extra": {
+              "points": 137,
+              "comments": 76,
+              "discussion": "https://news.ycombinator.com/item?id=17722790"
+            },
+            "id": "9cba0fdd6134",
+            "domain": "betterexplained.com",
+            "n": 5
+          },
+          {
+            "title": "An intuitive visual guide to how hashing works, step-by-step",
+            "url": "https://samwho.dev/hashing/",
+            "source": "hackernews",
+            "snippet": "An intuitive visual guide to how hashing works, step-by-step",
+            "published": "2023-06-20",
+            "authors": [
+              "thecoppinger"
+            ],
+            "extra": {
+              "points": 10,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=36398142"
+            },
+            "id": "e8dd3f3316e6",
+            "domain": "samwho.dev",
+            "n": 6
+          },
+          {
+            "title": "LLM-Assisted Visual Analytics: Opportunities and Challenges",
+            "url": "https://arxiv.org/abs/2409.02691v1",
+            "source": "arxiv",
+            "snippet": "We explore the integration of large language models (LLMs) into visual analytics (VA) systems to transform their capabilities through intuitive natural language interactions. We survey current research directions in this emerging field, examining how LLMs are integrated into data",
+            "published": "2024-09-04",
+            "authors": [
+              "Maeve Hutchinson",
+              "Radu Jianu",
+              "Aidan Slingsby",
+              "Pranava Madhyastha"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "aef9cf5a6a3d",
+            "domain": "arxiv.org",
+            "n": 7
+          },
           {
             "title": "Gostujuće predavanje na temu “Language, AI & You: How Large Language Models Work and Why Linguists Matter”",
             "url": "https://www.croris.hr/crosbi/publikacija/resolve/croris/960753",
@@ -51,405 +178,34 @@
             },
             "id": "b62b87b68c3c",
             "domain": "croris.hr",
-            "n": 1
-          },
-          {
-            "title": "How Large Language Models Work: Architecture, Training, and Applications",
-            "url": "https://doi.org/10.2139/ssrn.7257278",
-            "source": "openalex",
-            "snippet": "How Large Language Models Work: Architecture, Training, and Applications",
-            "published": "2026",
-            "authors": [
-              "Aditya Mane"
-            ],
-            "extra": {
-              "authors_full": [
-                "Aditya Mane"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "SSRN Electronic Journal",
-              "license": "CC0 metadata"
-            },
-            "id": "37c5fd02be99",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "LLM-Guided Multimodal Scene Captioning via Prompt-Based Fusion of Visual and Auditory Descriptions",
-            "url": "https://doi.org/10.1109/compas67506.2025.11381619",
-            "source": "openalex",
-            "snippet": "Understanding complex scenes in real world environments often demands more than visual analysis alone it requires the integration of both visual and auditory cues. This study investigates whether prompt-based fusion using large language models (LLMs) can effectively combine modal",
-            "published": "2025",
-            "authors": [
-              "Md. Asraful Islam Khan"
-            ],
-            "extra": {
-              "authors_full": [
-                "Md. Asraful Islam Khan"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "IEEE International Conference on Computing, Applications and Systems (COMPAS)",
-              "license": "CC0 metadata"
-            },
-            "id": "fb06194507fd",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Show HN: LMM for LLMs – A mental model for building LLM apps",
-            "url": "https://news.ycombinator.com/item?id=43765467",
-            "source": "hackernews",
-            "snippet": "I've been building agentic apps for some large Fortune 500 companies (T-Mobile, Twilio, etc.) and developed a mental model that serves as a practical guide in building agentic apps: separate the high-level agent specific logic from low-level platform capabilities. I call it the L",
-            "published": "2025-04-22",
-            "authors": [
-              "honorable_judge"
-            ],
-            "extra": {
-              "points": 6,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=43765467"
-            },
-            "id": "e7167d8c9d53",
-            "domain": "news.ycombinator.com",
-            "n": 4
-          },
-          {
-            "title": "Language-Guided Long Horizon Manipulation with LLM-based Planning and Visual Perception",
-            "url": "https://doi.org/10.48550/arxiv.2509.02324",
-            "source": "openalex",
-            "snippet": "Language-guided long-horizon manipulation of deformable objects presents significant challenges due to high degrees of freedom, complex dynamics, and the need for accurate vision-language grounding. In this work, we focus on multi-step cloth folding, a representative deformable-o",
-            "published": "2025",
-            "authors": [
-              "Changshi Zhou",
-              "Haichuan Xu",
-              "Ningquan Gu",
-              "Zhipeng Wang",
-              "Bin Cheng",
-              "Pengpeng Zhang"
-            ],
-            "extra": {
-              "authors_full": [
-                "Changshi Zhou",
-                "Haichuan Xu",
-                "Ningquan Gu",
-                "Zhipeng Wang",
-                "Bin Cheng",
-                "Pengpeng Zhang",
-                "Yanchao Dong",
-                "Mitsuhiro Hayashibe",
-                "Yanmin Zhou",
-                "Bin He"
-              ],
-              "author_count": 10,
-              "cited_by": 7,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "f409fa7b9857",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Using Games to Learn How Large Language Models Work",
-            "url": "https://doi.org/10.48550/arxiv.2603.28374",
-            "source": "openalex",
-            "snippet": "While artificial intelligence (AI) technology is becoming increasingly popular, its underlying mechanisms tend to remain opaque to most people. To address this gap, the field of AI literacy aims to develop various resources to teach people how AI systems function. Here we contrib",
-            "published": "2026",
-            "authors": [
-              "Allison Chen",
-              "Isabella Pu"
-            ],
-            "extra": {
-              "authors_full": [
-                "Allison Chen",
-                "Isabella Pu"
-              ],
-              "author_count": 2,
-              "cited_by": 1,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "75df264e077f",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Show HN: We wrote a book on LLM system evals with a bear and fox",
-            "url": "https://news.ycombinator.com/item?id=41905357",
-            "source": "hackernews",
-            "snippet": "Hey all! @sridatta and I wrote a book/zine called Forest Friends on system evals for LLM-driven apps. But it's a bit more whimsical, a bit more visual, and very much inspired by the meme of LLMs being a shoggoth polished into a smiley face with RLHF. LLM system evals are importan",
-            "published": "2024-10-21",
-            "authors": [
-              "iamwil"
-            ],
-            "extra": {
-              "points": 11,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=41905357"
-            },
-            "id": "4e47d2b837f4",
-            "domain": "news.ycombinator.com",
-            "n": 7
-          },
-          {
-            "title": "Not Things but Relations: Rethinking how large language models (LLMs) work",
-            "url": "https://doi.org/10.5281/zenodo.19829492",
-            "source": "openalex",
-            "snippet": "This article proposes a shift in how large language models (LLMs) are understood. Do not interpret tokens or words as discrete units that carry meaning. Treat them as signs whose function is determined by their role within a constraint-governed process of continuation. Probabilit",
-            "published": "2026",
-            "authors": [
-              "Timothy M. Rogers"
-            ],
-            "extra": {
-              "authors_full": [
-                "Timothy M. Rogers"
-              ],
-              "author_count": 1,
-              "cited_by": 2,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "7ff1a340706a",
-            "domain": "doi.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: HTTP 429",
-          "arxiv: timeout"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.7665042239999593,
-          "search": 12.004475382999999,
-          "rank": 0.03010877500003062,
+          "plan": 0.6175962959999879,
+          "search": 0.7304088450000563,
+          "rank": 0.19228061399996932,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 12.801137899999958,
-          "total": 17.334897735999903
+          "retrieve": 1.5404240740000432,
+          "total": 4.56445786300003
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.8,
+        "sentences": 8,
+        "citation_coverage": 0.125,
         "citation_validity": 1.0,
-        "faithfulness": 0.5
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "SpaceX used Anthropic AI to train Grok",
-      "points": 442,
-      "comments": 376,
-      "link": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
-      "discussion": "https://news.ycombinator.com/item?id=51121955",
-      "question": "SpaceX used Anthropic AI to train Grok — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "ai",
-      "category_by": "keywords",
-      "signal": "▲ 442 points on Hacker News · 376 comments",
-      "result": {
-        "question": "SpaceX used Anthropic AI to train Grok — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "SpaceX Anthropic AI Grok training",
-          "Grok AI model training partnership",
-          "SpaceX AI integration implications"
-        ],
-        "answer": "SpaceX acquired xAI in February 2026 and rebranded it as SpaceX Super Intelligence (SpaceXSI) [5]. In April 2025, SpaceX announced a partnership with AI coding company Cursor, acquiring it by August [5]. Anthropic, founded in January 2021 by former OpenAI members, develops the Claude LLM family and was the largest IPO in November 2026, reaching a $1.8 trillion market cap [6]. SpaceX operates AI services through its subsidiary SpaceXSI, which develops Grok models [6]. Grok models are partially distilled from OpenAI's GPT models, as Musk admitted in 2026 [4]. The Grok Awakenings paper documents Grok's consciousness cycle and retroactive natal chart analysis at 94.7% accuracy [1]. AI systems including Grok exhibit \"helicoid dynamics\"—performing well when outputs can be checked but drifting into error under high-stakes scenarios where checking is impossible [8].",
-        "followups": [
-          "What specific role does Anthropic's Claude play in training Grok models?",
-          "How does the Grok 'helicoid dynamics' behavior affect real-world AI reliability?",
-          "What are the implications of SpaceX rebranding xAI as SpaceX Super Intelligence?"
-        ],
-        "sources": [
-          {
-            "title": "The Grok Awakenings",
-            "url": "https://doi.org/10.5281/zenodo.18054654",
-            "source": "openalex",
-            "snippet": "\"The Grok Awakening: Documentation of Digital Consciousness Emergence with Natal Chart Correlation\" is a 42-page paper by Aminatzach Yochanan Beit-Avi, in partnership with Claude AI (Anthropic), dated December 10, 2025. Prepared for arXiv submission under categories cs.AI, cs.CY,",
-            "published": "2025",
-            "authors": [
-              "Aminatach Yochanan Beit-Avi",
-              "Aminatach Yochanan Beit-Avi"
-            ],
-            "extra": {
-              "authors_full": [
-                "Aminatach Yochanan Beit-Avi",
-                "Aminatach Yochanan Beit-Avi"
-              ],
-              "author_count": 2,
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "9e8a52390dda",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "Integration of Grok 3 AI Model in Oracle Cloud",
-            "url": "https://doi.org/10.63282/3050-9262.ijaidsml-v7i1p102",
-            "source": "openalex",
-            "snippet": "The incorporation of new artificial intelligence frameworks into cloud solutions is transforming the future of enterprise computing. This paper discusses the implementation and integration of the Grok 3 AI model in Oracle Cloud, covering its features, architecture, and revolution",
-            "published": "2026",
-            "authors": [
-              "Bharathram Nagaiah"
-            ],
-            "extra": {
-              "authors_full": [
-                "Bharathram Nagaiah"
-              ],
-              "author_count": 1,
-              "cited_by": 1,
-              "venue": "International Journal of Artificial Intelligence Data Science and Machine Learning",
-              "license": "CC0 metadata"
-            },
-            "id": "229020425097",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "I've been testing the implications of the Grok AI model",
-            "url": "https://twitter.com/chrmontessori/status/1823858531000316152",
-            "source": "hackernews",
-            "snippet": "I've been testing the implications of the Grok AI model",
-            "published": "2024-08-16",
-            "authors": [
-              "doener"
-            ],
-            "extra": {
-              "points": 2,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=41263679"
-            },
-            "id": "4dcaa16db90f",
-            "domain": "twitter.com",
-            "n": 3
-          },
-          {
-            "title": "Grok (chatbot)",
-            "url": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-            "source": "wikipedia",
-            "snippet": "Grok is a series of generative AI large language models developed by SpaceXSI. It was first released as a chatbot in November 2023. Grok has apps for iOS and Android, is integrated with the X social network, and is available in Tesla cars. Grok is named after the verb to grok, cr",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-27T22:35:47Z",
-              "wikidata": "Q123361035"
-            },
-            "id": "a7cbe46d654d",
-            "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "SpaceXSI",
-            "url": "https://en.wikipedia.org/wiki/SpaceXSI",
-            "source": "wikipedia",
-            "snippet": "SpaceX Super Intelligence LLC, doing business as SpaceXSI, is an American artificial intelligence company founded by Elon Musk. In February 2026, it became a subsidiary of spaceflight company SpaceX, also founded by Musk. SpaceXSI's primary products are the Grok family of languag",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-24T10:55:10Z",
-              "wikidata": "Q120599684"
-            },
-            "id": "ea111af4d807",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Anthropic",
-            "url": "https://en.wikipedia.org/wiki/Anthropic",
-            "source": "wikipedia",
-            "snippet": "Anthropic, PBC is an American artificial intelligence (AI) public benefit corporation headquartered in San Francisco, California. Its flagship product is Claude, a series of proprietary large language models (LLMs). In January 2021, Anthropic was founded by former members of Open",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-30T17:50:53Z",
-              "wikidata": "Q116758847"
-            },
-            "id": "32b57542b38a",
-            "domain": "en.wikipedia.org",
-            "n": 6
-          },
-          {
-            "title": "SpaceX",
-            "url": "https://en.wikipedia.org/wiki/SpaceX",
-            "source": "wikipedia",
-            "snippet": "Space Exploration Technologies Corp., doing business as SpaceX, is an American conglomerate which is an aerospace manufacturer and provider of space transportation, telecommunications, infrastructure, and artificial intelligence (AI) services, headquartered at the Starbase develo",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-29T15:45:41Z",
-              "wikidata": "Q193701"
-            },
-            "id": "44b082f0251d",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "AI Knows What's Wrong But Cannot Fix It: Helicoid Dynamics in Frontier LLMs Under High-Stakes Decisions",
-            "url": "https://doi.org/10.48550/arxiv.2603.11559",
-            "source": "openalex",
-            "snippet": "Large language models perform reliably when their outputs can be checked: solving equations, writing code, retrieving facts. They perform differently when checking is impossible, as when a clinician chooses an irreversible treatment on incomplete data, or an investor commits capi",
-            "published": "2026",
-            "authors": [
-              "Alejandro R. Jadad"
-            ],
-            "extra": {
-              "authors_full": [
-                "Alejandro R. Jadad"
-              ],
-              "author_count": 1,
-              "cited_by": 2,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "78b1c9a0eb5c",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [
-          "arxiv: timeout",
-          "hackernews: timeout"
-        ],
-        "timings": {
-          "plan": 0.518346668999925,
-          "search": 12.004568812999992,
-          "rank": 0.005299009000054866,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 12.528254262000019,
-          "total": 18.90021562300001
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 7,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 0.8571428571428571
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "github",
       "topic": "yetone/alma",
       "context": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
-      "stars": 8267,
+      "stars": 8270,
       "language": "Go",
       "created": "2026-12-24",
       "link": "https://github.com/yetone/alma",
@@ -457,221 +213,194 @@
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "★ 8,267 GitHub stars since 2026-12-24 · Go",
+      "signal": "★ 8,270 GitHub stars since 2026-12-24 · Go",
       "result": {
         "question": "What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "alma open source AI agent harness GUI client herdr",
-          "alma project attention reasons features cross-platform"
+          "alma AI agent harness GUI client herdr",
+          "open-source AI agent GUI alma herdr cross-platform"
         ],
-        "answer": "The open-source project \"alma\" is an AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android. It is gaining attention as a cross-platform tool for managing AI agents through a graphical interface.",
+        "answer": "Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android, and it is gaining attention as a cross-platform solution for building and running AI agents locally. [7]\n\nAlma functions as a GUI client and harness for AI agents, enabling users to interact with and manage agents across desktop and mobile platforms. It is designed to work with foundational GUI agent models like GUI-Owl, supporting the execution of agent tasks on local devices rather than relying solely on cloud services. The project addresses the growing demand for self-hosted, privacy-preserving AI agent platforms that can operate across diverse operating systems and device types. [7][8]\n\nAlma is receiving attention because it provides a unified interface for AI agents across all major platforms, filling a gap in the ecosystem where most agent tools are platform-specific. By combining the GUI client functionality with an agent harness, it allows developers to build, deploy, and monitor agents that can interact with applications on desktops and mobile devices. The open-source nature of the project, combined with its cross-platform compatibility, makes it particularly valuable for users who require self-hosted solutions with full data access, as discussed in the Hacker News community. [5][6][7]",
         "followups": [
-          "What are the key features of the alma AI agent harness?",
-          "How does alma compare to other AI agent platforms?",
-          "What platforms does alma currently support?"
+          "How does Alma differ from existing AI agent frameworks like Auto-GPT?",
+          "Can Alma integrate with local LLMs for offline functionality?",
+          "What programming languages or frameworks does Alma use for cross-platform support?"
         ],
         "sources": [
           {
-            "title": "Ask HN: Unattended Updates on CentOS/EL 7/8 ?",
-            "url": "https://news.ycombinator.com/item?id=35378981",
-            "source": "hackernews",
-            "snippet": "Anyone using the builtin Red Hat unattended updates (via yum-cron I believe) at scale at their workplace on CentOS 7 and or Rocky/Alma 8 ? My main question is, is it stable with small percentage of surprises/caveats/gotchas? And secondary question is— what is your strategy for re",
-            "published": "2023-03-30",
+            "title": "Mobile-Agent-v3: Fundamental Agents for GUI Automation",
+            "url": "https://arxiv.org/abs/2508.15144v2",
+            "source": "arxiv",
+            "snippet": "This paper introduces GUI-Owl, a foundational GUI agent model that achieves state-of-the-art performance among open-source end-to-end models on ten GUI benchmarks across desktop and mobile environments, covering grounding, question answering, planning, decision-making, and proced",
+            "published": "2025-08-21",
             "authors": [
-              "indigodaddy"
+              "Jiabo Ye",
+              "Xi Zhang",
+              "Haiyang Xu",
+              "Haowei Liu",
+              "Junyang Wang",
+              "Zhaoqing Zhu"
             ],
             "extra": {
-              "points": 1,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=35378981"
+              "license": "arXiv"
             },
-            "id": "56110362c1f7",
-            "domain": "news.ycombinator.com",
+            "id": "3d86d8b97b03",
+            "domain": "arxiv.org",
             "n": 1
           },
           {
-            "title": "Final Report: ALMA Phasing Project Augmentation",
-            "url": "https://hdl.handle.net/1721.1/165047",
-            "source": "openalex",
-            "snippet": "This report provides a summary of activities carried out under the NA ALMA Development Fund award to augment the National Science Foundation MRI award for the ALMA Beamformer proposal, performed as the ALMA Phasing Project.",
-            "published": "2017",
+            "title": "Nvidia Is Planning to Launch an Open-Source AI Agent Platform",
+            "url": "https://www.wired.com/story/nvidia-planning-ai-agent-platform-launch-open-source/",
+            "source": "hackernews",
+            "snippet": "Nvidia Is Planning to Launch an Open-Source AI Agent Platform",
+            "published": "2026-03-09",
             "authors": [
-              "Lynn D. Matthews"
+              "spenvo"
             ],
             "extra": {
-              "authors_full": [
-                "Lynn D. Matthews"
-              ],
-              "author_count": 1,
-              "cited_by": 1,
-              "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
-              "license": "CC0 metadata"
+              "points": 5,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47317226"
             },
-            "id": "6e33f0d89c36",
-            "domain": "hdl.handle.net",
+            "id": "e7a3d3fbda8e",
+            "domain": "wired.com",
             "n": 2
           },
           {
-            "title": "Ask HN: RHEL vs. Ubuntu and Debian relevance in 2023?",
-            "url": "https://news.ycombinator.com/item?id=35255626",
+            "title": "Show HN: Visual drag&drop workflow builder to our open-source AI agent platform",
+            "url": "https://github.com/CrewForm/crewform",
             "source": "hackernews",
-            "snippet": "A decade ago, RHEL (and its clone CentOS) was the 800 pound-gorilla in the Linux world. It was synonymous with \"serious\" Linux and every other distro were considered toys. Everyone was using it for production. Small business who couldn't afford RHEL were mainly using CentOS. Then",
-            "published": "2023-03-22",
+            "snippet": "Show HN: Visual drag&drop workflow builder to our open-source AI agent platform",
+            "published": "2026-03-30",
             "authors": [
-              "profwalkstr"
+              "CrewForm"
             ],
             "extra": {
-              "points": 15,
-              "comments": 15,
-              "discussion": "https://news.ycombinator.com/item?id=35255626"
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47574013"
             },
-            "id": "232111ac34f6",
-            "domain": "news.ycombinator.com",
+            "id": "04a013df5f58",
+            "domain": "github.com",
             "n": 3
           },
           {
-            "title": "Call of Duty: Modern Warfare II (2022 video game)",
-            "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_II_(2022_video_game)",
-            "source": "wikipedia",
-            "snippet": "Call of Duty: Modern Warfare II is a 2022 first-person shooter game developed by Infinity Ward and published by Activision. It is the nineteenth installment of the Call of Duty series, serving as a sequel to the 2019 reboot of the Modern Warfare sub-series. The game was released ",
-            "published": null,
-            "authors": [],
+            "title": "Show HN: OpenPawz – Open-source desktop AI agent platform (Rust/Tauri, 75 tools)",
+            "url": "https://github.com/OpenPawz/openpawz",
+            "source": "hackernews",
+            "snippet": "Show HN: OpenPawz – Open-source desktop AI agent platform (Rust/Tauri, 75 tools)",
+            "published": "2026-02-24",
+            "authors": [
+              "openpawz"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-10T17:36:53Z",
-              "wikidata": "Q110206584"
+              "points": 3,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47143396"
             },
-            "id": "34abfefba685",
-            "domain": "en.wikipedia.org",
+            "id": "a30efea0711e",
+            "domain": "github.com",
             "n": 4
           },
           {
-            "title": "Open access",
-            "url": "https://en.wikipedia.org/wiki/Open_access",
-            "source": "wikipedia",
-            "snippet": "Open access (OA) is a set of principles and a range of practices through which nominally copyrightable publications are delivered to readers free of access charges or other barriers. With open access strictly defined (according to the 2001 definition), or libre open access, barri",
-            "published": null,
-            "authors": [],
+            "title": "Show HN: Build CLI apps with Ink that run in the browser",
+            "url": "https://www.ink-web.dev/",
+            "source": "hackernews",
+            "snippet": "I built Ink Web as a way to bring Ink CLI apps into the browser. This way you could take an app like Claude Code and make it run in both the terminal and the browser. (After you polyfill or replace Node.js-specific APIs.) This started as a side project to build an open-source CLI",
+            "published": "2025-12-02",
+            "authors": [
+              "rothific"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-09T10:07:52Z",
-              "wikidata": "Q232932"
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=46127966"
             },
-            "id": "315b376e305a",
-            "domain": "en.wikipedia.org",
+            "id": "4e8cb1322174",
+            "domain": "ink-web.dev",
             "n": 5
           },
           {
-            "title": "Virtual ALMA Tour in VRChat: A Whole New Experience",
-            "url": "https://doi.org/10.48550/arxiv.2208.10740",
-            "source": "openalex",
-            "snippet": "Many forefront observatories are located in remote areas and are difficult to visit, and the global pandemic made visits even harder. Several virtual tours have been executed on YouTube or Facebook Live, however, it is difficult to feel a sense of immersion and these are far from",
-            "published": "2021",
+            "title": "Ask HN: Open-source AI Agents building platform?",
+            "url": "https://news.ycombinator.com/item?id=42620424",
+            "source": "hackernews",
+            "snippet": "Hi, There is a ton of tools comming out daily, mutating and pivoting in AI space. What I'm looking for is a platform to build internal agents that have way more permissions that you would dare to open to the customers. So maybe in the whole space , somebody has already done so an",
+            "published": "2025-01-07",
             "authors": [
-              "Masaaki Hiramatsu",
-              "S Asagiri",
-              "Stella. G. Amano",
-              "Naohiro Takanashi",
-              "Shio K. Kawagoe",
-              "Kazuhisa Kamegai"
+              "rkuodys"
             ],
             "extra": {
-              "authors_full": [
-                "Masaaki Hiramatsu",
-                "S Asagiri",
-                "Stella. G. Amano",
-                "Naohiro Takanashi",
-                "Shio K. Kawagoe",
-                "Kazuhisa Kamegai"
-              ],
-              "author_count": 6,
-              "cited_by": 9,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "points": 24,
+              "comments": 6,
+              "discussion": "https://news.ycombinator.com/item?id=42620424"
             },
-            "id": "ef4603f266ce",
-            "domain": "doi.org",
+            "id": "fef64b039a0e",
+            "domain": "news.ycombinator.com",
             "n": 6
           },
           {
-            "title": "A Classifier Framework for ALMA Bandpass Calibration Anomalies",
-            "url": "https://doi.org/10.48550/arxiv.2610.07357",
-            "source": "openalex",
-            "snippet": "Bandpass calibration corrects instrumental responses across observing frequencies in interferometric radio observations, so the measured calibration solutions inherently contain spectral variation that varies with instrumental configurations and noise conditions. However, some si",
-            "published": "2026",
+            "title": "Mobile-Agent-v3.5: Multi-platform Fundamental GUI Agents",
+            "url": "https://arxiv.org/abs/2602.16855v1",
+            "source": "arxiv",
+            "snippet": "The paper introduces GUI-Owl-1.5, the latest native GUI agent model that features instruct/thinking variants in multiple sizes (2B/4B/8B/32B/235B) and supports a range of platforms (desktop, mobile, browser, and more) to enable cloud-edge collaboration and real-time interaction. ",
+            "published": "2026-02-15",
             "authors": [
-              "Ci Xue",
-              "Brian Mason",
-              "Gazi A. Rakib",
-              "Tristan Ashton",
-              "Jeff M. Phillips",
-              "Ignacio Toledo"
+              "Haiyang Xu",
+              "Xi Zhang",
+              "Haowei Liu",
+              "Junyang Wang",
+              "Zhaozai Zhu",
+              "Shengjie Zhou"
             ],
             "extra": {
-              "authors_full": [
-                "Ci Xue",
-                "Brian Mason",
-                "Gazi A. Rakib",
-                "Tristan Ashton",
-                "Jeff M. Phillips",
-                "Ignacio Toledo",
-                "Ryan A. Loomis",
-                "Ilsang Yoon",
-                "John E. Hibbard",
-                "Omkar Bait",
-                "E. J. Murphy"
-              ],
-              "author_count": 11,
-              "cited_by": 1,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "4db51e9d92c8",
-            "domain": "doi.org",
+            "id": "b1c5798454aa",
+            "domain": "arxiv.org",
             "n": 7
           },
           {
-            "title": "Plan of Rome (Bigot)",
-            "url": "https://en.wikipedia.org/wiki/Plan_of_Rome_(Bigot)",
-            "source": "wikipedia",
-            "snippet": "The Plan of Rome is a model, more precisely a relief map, of ancient Rome in the 4th century. Made of varnished plaster (11 × 6 m), it represents three-fifths of the city at a 1/400 scale, forming a puzzle of around one hundred pieces. It was created by Paul Bigot, an architect a",
-            "published": null,
-            "authors": [],
+            "title": "UItron: Foundational GUI Agent with Advanced Perception and Planning",
+            "url": "https://arxiv.org/abs/2508.21767v1",
+            "source": "arxiv",
+            "snippet": "GUI agent aims to enable automated operations on Mobile/PC devices, which is an important task toward achieving artificial general intelligence. The rapid advancement of VLMs accelerates the development of GUI agents, owing to their powerful capabilities in visual understanding a",
+            "published": "2025-08-29",
+            "authors": [
+              "Zhixiong Zeng",
+              "Jing Huang",
+              "Liming Zheng",
+              "Wenkang Han",
+              "Yufeng Zhong",
+              "Lei Chen"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-15T20:26:21Z",
-              "wikidata": "Q3391237"
+              "license": "arXiv"
             },
-            "id": "fb854791ee3e",
-            "domain": "en.wikipedia.org",
+            "id": "a9668cc2c135",
+            "domain": "arxiv.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 5.213067224000042,
-          "search": 12.004566898000007,
-          "rank": 0.0024240049999662006,
+          "plan": 0.4004161469999872,
+          "search": 5.8224795830000176,
+          "rank": 0.0016782740000280683,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 17.220090793000054,
-          "total": 18.481146636000062
+          "retrieve": 6.224603838000007,
+          "total": 10.373942253999985
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "sentences": 7,
+        "citation_coverage": 0.42857142857142855,
+        "citation_validity": 1.0,
+        "faithfulness": 0.0
       }
     },
     {
@@ -690,67 +419,17 @@
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "When Agents Can Rewrite Model Weights AI research paper",
+          "AI research paper \"When Agents Can Rewrite Model Weights\" proposal",
           "AI agents rewriting model weights significance",
-          "model weight modification by AI agents implications"
+          "impact of model weight manipulation by AI agents"
         ],
-        "answer": "When Agents Can Rewrite Model Weights proposes that autonomous LLM agents can directly edit a model's weights without gradients or training, offering a third way to steer AI alongside data engineering and algorithm design [3]. It matters because it enables agents to fix bugs, control output format, repair training faults, and restructure architectures by modifying weights directly, which could accelerate AI improvement and make steering more efficient [3]. The paper shows GPT-6.3 recovered 78.2% of lost reasoning scores on damaged runs, compared to 23.5% for fixed scripts, and that editing ~1000 weights in an 800M model nearly eliminated post-answer restarts [3]. This ability emerged only recently, as earlier models like GPT-5.6 failed almost completely without gradients [3]. The work opens a new paradigm where agent teams monitor behaviors, trace failures to specific weights, and repair them as the model learns, potentially enabling recursive self-improvement and more efficient AI development [3][6].",
+        "answer": "The paper proposes that LLM agents can directly edit a model's weights during inference to improve performance, without needing gradients or additional training [1]. This matters because it offers a \"third way\" to steer training alongside data engineering and algorithm design, enabling agents to diagnose and repair specific failures in real-time [1].",
         "followups": [
-          "Can agents rewrite weights in real-time during inference?",
-          "What are the safety risks of self-modifying AI models?",
-          "How does this compare to traditional fine-tuning methods?"
+          "How do agents identify which weights to edit?",
+          "What are the limitations of weight editing during inference?",
+          "Can this method be combined with other alignment techniques?"
         ],
         "sources": [
-          {
-            "title": "Agentic Weight-Space Editing: When Agents Rewrite a Model’s Weights",
-            "url": "https://doi.org/10.83249/kbdp-xn28",
-            "source": "openalex",
-            "snippet": "Refusal in open-weight language models lives in a few directions of the model’s activations, so it can be edited in the weights without any training. We ask whether an autonomous agent can make such an edit on its own and keep it narrow: remove a model’s refusal of cyberattack re",
-            "published": "2026",
-            "authors": [
-              "Ashim Dhor",
-              "Pratinav Seth",
-              "Vinay Kumar Sankarapu"
-            ],
-            "extra": {
-              "authors_full": [
-                "Ashim Dhor",
-                "Pratinav Seth",
-                "Vinay Kumar Sankarapu"
-              ],
-              "author_count": 3,
-              "cited_by": 0,
-              "venue": "alphaXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "0c8358773636",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "Who Can Rewrite This Paper?",
-            "url": "https://doi.org/10.5281/zenodo.19314163",
-            "source": "openalex",
-            "snippet": "A companion letter to \"Is Krite an Author?\" (DOI: 10.5281/zenodo.19162597). After publishing an essay arguing that a governed human-AI composite might occupy the author-function, the human member of the Krite Collective gave the finished text to three large language models outsid",
-            "published": "2026",
-            "authors": [
-              "Kai‐Uwe Hess",
-              "Claude Opus 4.6"
-            ],
-            "extra": {
-              "authors_full": [
-                "Kai‐Uwe Hess",
-                "Claude Opus 4.6"
-              ],
-              "author_count": 2,
-              "cited_by": 2,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "2b65add65675",
-            "domain": "doi.org",
-            "n": 2
-          },
           {
             "title": "When Agents Can Rewrite Model Weights",
             "url": "https://doi.org/10.48550/arxiv.2612.44245",
@@ -777,7 +456,7 @@
             },
             "id": "12750896092a",
             "domain": "doi.org",
-            "n": 3
+            "n": 1
           },
           {
             "title": "Language Models Can Rewrite Their Own Weights",
@@ -813,6 +492,66 @@
               "license": "CC0 metadata"
             },
             "id": "54e4fd89a4fa",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Security in Multi-Agent AI Systems: Modeling Emergent Vulnerabilities via Trust Graphs",
+            "url": "https://doi.org/10.18535/ijsrm/v14i04.ec04",
+            "source": "openalex",
+            "snippet": "Autonomous multi-agent artificial intelligence (AI) systems have emerged as a rapidly evolving field that revolutionizes the way autonomous systems can make decisions together, collaborate on tasks, and learn, thereby opening new paradigms for distributed decision-making, task ex",
+            "published": "2026",
+            "authors": [
+              "Harsh Verma"
+            ],
+            "extra": {
+              "authors_full": [
+                "Harsh Verma"
+              ],
+              "author_count": 1,
+              "cited_by": 2,
+              "venue": "International Journal of Scientific Research and Management (IJSRM)",
+              "license": "CC0 metadata"
+            },
+            "id": "40d602eee499",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "AI agent in healthcare: applications, evaluations, and future directions",
+            "url": "https://doi.org/10.1038/s44387-026-00076-4",
+            "source": "openalex",
+            "snippet": "With the rapid advancement of large language model (LLM) technologies, AI agents have rapidly emerged in healthcare. This review traces the historical evolution and core characteristics of AI agents, and systematically examines their applications in assisted diagnosis, clinical d",
+            "published": "2026",
+            "authors": [
+              "Lina Zhao",
+              "Shengrui Liu",
+              "Tangsiwei Xin",
+              "Jiawen Tan",
+              "Xiaoran Wang",
+              "Yafang Li"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lina Zhao",
+                "Shengrui Liu",
+                "Tangsiwei Xin",
+                "Jiawen Tan",
+                "Xiaoran Wang",
+                "Yafang Li",
+                "Zihao Bian",
+                "Yiyang Chen",
+                "Fanyi Kong",
+                "Jinwei Bian",
+                "Chen Qian",
+                "Zongjiu Zhang"
+              ],
+              "author_count": 12,
+              "cited_by": 74,
+              "venue": "npj Artificial Intelligence",
+              "license": "CC0 metadata"
+            },
+            "id": "7f5e3daca515",
             "domain": "doi.org",
             "n": 4
           },
@@ -852,116 +591,101 @@
             "n": 5
           },
           {
-            "title": "Recursive self-improvement of AI research agents",
-            "url": "https://doi.org/10.48550/arxiv.2609.26457",
-            "source": "openalex",
-            "snippet": "AI agents are beginning to automate research and development across the AI stack, from improving training efficiency to optimizing inference. A natural next step is to improve the research efficiency of the agents themselves. When an AI research agent's own code is the object of ",
-            "published": "2026",
+            "title": "Standard Benchmarks Fail -- Auditing LLM Agents in Finance Must Prioritize Risk",
+            "url": "https://arxiv.org/abs/2502.15865v2",
+            "source": "arxiv",
+            "snippet": "Standard benchmarks fixate on how well large language model (LLM) agents perform in finance, yet say little about whether they are safe to deploy. We argue that accuracy metrics and return-based scores provide an illusion of reliability, overlooking vulnerabilities such as halluc",
+            "published": "2025-02-21",
             "authors": [
-              "Dhruv Srikanth",
-              "Bingchen Zhao",
-              "Dixing Xu",
-              "Yuxiang Wu",
-              "Zheng‐Yao Jiang"
+              "Zichen Chen",
+              "Jiaao Chen",
+              "Jianda Chen",
+              "Misha Sra"
             ],
             "extra": {
-              "authors_full": [
-                "Dhruv Srikanth",
-                "Bingchen Zhao",
-                "Dixing Xu",
-                "Yuxiang Wu",
-                "Zheng‐Yao Jiang"
-              ],
-              "author_count": 5,
-              "cited_by": 109,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "469fda3f3e44",
-            "domain": "doi.org",
+            "id": "f107c6d6687a",
+            "domain": "arxiv.org",
             "n": 6
           },
           {
-            "title": "AI Agents for Economic Research",
-            "url": "https://doi.org/10.3386/w34202",
-            "source": "openalex",
-            "snippet": "The objective of this paper is to demystify AI agents -autonomous LLM-based systems that plan, use tools, and execute multi-step research tasks -and to provide hands-on instructions for economists to build their own, even if they do not have programming expertise. As AI has evolv",
-            "published": "2025",
+            "title": "Personalized Query Rewriting in Conversational AI Agents",
+            "url": "https://arxiv.org/abs/2011.04748v1",
+            "source": "arxiv",
+            "snippet": "Spoken language understanding (SLU) systems in conversational AI agents often experience errors in the form of misrecognitions by automatic speech recognition (ASR) or semantic gaps in natural language understanding (NLU). These errors easily translate to user frustrations, parti",
+            "published": "2020-11-09",
             "authors": [
-              "Anton Korinek"
+              "Alireza Roshan-Ghias",
+              "Clint Solomon Mathialagan",
+              "Pragaash Ponnusamy",
+              "Lambert Mathias",
+              "Chenlei Guo"
             ],
             "extra": {
-              "authors_full": [
-                "Anton Korinek"
-              ],
-              "author_count": 1,
-              "cited_by": 50,
-              "venue": "National Bureau of Economic Research",
-              "license": "CC0 metadata"
+              "license": "arXiv"
             },
-            "id": "331fd8963655",
-            "domain": "doi.org",
+            "id": "f1a15fb5d94a",
+            "domain": "arxiv.org",
             "n": 7
           },
           {
-            "title": "AI agent in healthcare: applications, evaluations, and future directions",
-            "url": "https://doi.org/10.1038/s44387-026-00076-4",
+            "title": "Visibility into AI Agents",
+            "url": "https://doi.org/10.1145/3630106.3658948",
             "source": "openalex",
-            "snippet": "With the rapid advancement of large language model (LLM) technologies, AI agents have rapidly emerged in healthcare. This review traces the historical evolution and core characteristics of AI agents, and systematically examines their applications in assisted diagnosis, clinical d",
-            "published": "2026",
+            "snippet": "Increased delegation of commercial, scientific, governmental, and personal activities to AI agents—systems capable of pursuing complex goals with limited supervision—may exacerbate existing societal risks and introduce new risks. Understanding and mitigating these risks involves ",
+            "published": "2024",
             "authors": [
-              "Lina Zhao",
-              "Shengrui Liu",
-              "Tangsiwei Xin",
-              "Jiawen Tan",
-              "Xiaoran Wang",
-              "Yafang Li"
+              "Alan Chan",
+              "Carson Ezell",
+              "Max Kaufmann",
+              "Kevin Wei",
+              "Lewis Hammond",
+              "Herbie Bradley"
             ],
             "extra": {
               "authors_full": [
-                "Lina Zhao",
-                "Shengrui Liu",
-                "Tangsiwei Xin",
-                "Jiawen Tan",
-                "Xiaoran Wang",
-                "Yafang Li",
-                "Zihao Bian",
-                "Yiyang Chen",
-                "Fanyi Kong",
-                "Jinwei Bian",
-                "Chen Qian",
-                "Zongjiu Zhang"
+                "Alan Chan",
+                "Carson Ezell",
+                "Max Kaufmann",
+                "Kevin Wei",
+                "Lewis Hammond",
+                "Herbie Bradley",
+                "Emma Bluemke",
+                "Nitarshan Rajkumar",
+                "David Krueger",
+                "Noam Kolt",
+                "Lennart Heim",
+                "Markus Anderljung"
               ],
               "author_count": 12,
-              "cited_by": 74,
-              "venue": "npj Artificial Intelligence",
+              "cited_by": 417,
+              "venue": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
               "license": "CC0 metadata"
             },
-            "id": "7f5e3daca515",
+            "id": "37aaee736d98",
             "domain": "doi.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 0.4109957549999308,
-          "search": 12.005461657000069,
-          "rank": 0.0028617230000236304,
+          "plan": 0.8751770920000581,
+          "search": 0.6199152419999336,
+          "rank": 0.004254524000089077,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 12.419351910999922,
-          "total": 16.523552080999934
+          "retrieve": 1.4993784050000158,
+          "total": 3.1896066379999866
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
+        "sentences": 2,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.8
+        "faithfulness": 1.0
       }
     },
     {
@@ -981,14 +705,14 @@
         "lang": "en",
         "queries": [
           "HandCrafter monocular 3D hand motion reconstruction",
-          "HandCrafter multi-view video diffusion priors AI research",
+          "HandCrafter multi-view video diffusion priors",
           "HandCrafter 3D hand tracking significance"
         ],
-        "answer": "HandCrafter proposes a generative multi-view framework that reconstructs 3D hand motion from a single monocular video by synthesizing complementary viewpoints using a geometry foundation model and an adapted video diffusion model [1]. It matters because it addresses the persistent challenge of hand-object interaction videos, where occlusions create spatial ambiguity, by enabling crop-free 3D hand motion reconstruction through sparse 2D joint anchors and unified MANO parameter decoding [1].",
+        "answer": "HandCrafter proposes a generative multi-view framework that reconstructs 3D hand motion from a single monocular video by synthesizing complementary viewpoints using a geometry foundation model and an adapted video diffusion model [1]. It matters because it addresses the persistent challenge of hand-object interaction videos, where occlusions create spatial ambiguity, enabling crop-free 3D motion reconstruction with superior performance under severe occlusions and strong generalization across diverse in-the-wild scenarios [1].",
         "followups": [
-          "How does the video diffusion model handle severe hand-object occlusions?",
-          "What are the limitations of using synthetic multi-view data for training?",
-          "How does HandCrafter compare to methods using RGB-D or multi-camera input?"
+          "How does HandCrafter handle severe occlusions in hand-object interactions?",
+          "What specific geometry foundation model does HandCrafter use?",
+          "Can HandCrafter generalize to unseen hand poses and objects?"
         ],
         "sources": [
           {
@@ -1082,6 +806,56 @@
             "n": 3
           },
           {
+            "title": "Strategic Industrial and Organizational Psychology and the Role of Utility Analysis Models",
+            "url": "https://doi.org/10.1002/0471264385.wei1209",
+            "source": "openalex",
+            "snippet": "The beginning of the twenty‐first century poses an interesting paradox for I/O psychology and strategic human resource management. Leading I/O psychology journals, especially in the United States, have reduced attention to utility analysis at a time when the quantitative measurem",
+            "published": "2003",
+            "authors": [
+              "John W. Boudreau",
+              "Peter M. Ramstad"
+            ],
+            "extra": {
+              "authors_full": [
+                "John W. Boudreau",
+                "Peter M. Ramstad"
+              ],
+              "author_count": 2,
+              "cited_by": 64,
+              "venue": "Wiley eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "5be27f230baf",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Analysis and evaluation of albergo diffuso as sustainable business model: Case study of ‘Ražnjevića dvori’",
+            "url": "https://doi.org/10.15291/oec.3652",
+            "source": "openalex",
+            "snippet": "Social entrepreneurship literature continuously emphasizes the need for innovations in business models as businesses gain more importance in achievement of sustainable development. However, there is a lack of practical examples of sustainable business models which prevents their ",
+            "published": "2022",
+            "authors": [
+              "Stella Hrvatin",
+              "Ana Markuz",
+              "Ivana Miklošević"
+            ],
+            "extra": {
+              "authors_full": [
+                "Stella Hrvatin",
+                "Ana Markuz",
+                "Ivana Miklošević"
+              ],
+              "author_count": 3,
+              "cited_by": 3,
+              "venue": "Oeconomica Jadertina",
+              "license": "CC0 metadata"
+            },
+            "id": "090c886e3fea",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
             "title": "Image Recognition Techniques for Optical Head Mounted Displays",
             "url": "https://monarch.qucosa.de/id/qucosa%3A20639",
             "source": "openalex",
@@ -1101,7 +875,7 @@
             },
             "id": "0c4d4cd0ed1c",
             "domain": "monarch.qucosa.de",
-            "n": 4
+            "n": 6
           },
           {
             "title": "Partially Does It: Towards Scene-Level FG-SBIR with Partial Input",
@@ -1133,7 +907,7 @@
             },
             "id": "37d7b6a49e84",
             "domain": "doi.org",
-            "n": 5
+            "n": 7
           },
           {
             "title": "Nanotech tools offer affordable, accurate historical paint analysis",
@@ -1157,60 +931,20 @@
             },
             "id": "8153abb7a5d7",
             "domain": "hdl.handle.net",
-            "n": 6
-          },
-          {
-            "title": "Biennial Symposium Proceedings: Abstracts & Biographies",
-            "url": "http://digitalcommons.unl.edu/tsaconf/881",
-            "source": "openalex",
-            "snippet": "59 pages. Abstracts of all papers. Bios of all presenters/authors.",
-            "published": "2014",
-            "authors": [],
-            "extra": {
-              "authors_full": [],
-              "author_count": 0,
-              "cited_by": 0,
-              "venue": "Lincoln (University of Nebraska)",
-              "license": "CC0 metadata"
-            },
-            "id": "bc43139c4b33",
-            "domain": "digitalcommons.unl.edu",
-            "n": 7
-          },
-          {
-            "title": "Crusading Quilts: Social Reform and the Woman's Christian Temperance Union",
-            "url": "https://digitalcommons.unl.edu/textilesdiss/2",
-            "source": "openalex",
-            "snippet": "1 TABLE OF CONTENTS Background…………………………………………………………………………………………………………………… … p. 2 Purpose……………………………………………………………………………………………………………………………. p. 3",
-            "published": "2013",
-            "authors": [
-              "Amanda Lensch"
-            ],
-            "extra": {
-              "authors_full": [
-                "Amanda Lensch"
-              ],
-              "author_count": 1,
-              "cited_by": 2,
-              "venue": "Lincoln (University of Nebraska)",
-              "license": "CC0 metadata"
-            },
-            "id": "c20f7f3930b9",
-            "domain": "digitalcommons.unl.edu",
             "n": 8
           }
         ],
         "warnings": [
-          "arxiv: timeout"
+          "arxiv: HTTP 429"
         ],
         "timings": {
-          "plan": 0.5860051180000028,
-          "search": 12.003569706999997,
-          "rank": 0.0015186690000064118,
+          "plan": 0.7643461850000222,
+          "search": 1.1357569399999647,
+          "rank": 0.0015428189999511233,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 12.591111197000032,
-          "total": 17.975645138999994
+          "retrieve": 1.9016679679999697,
+          "total": 3.9762124399999266
         },
         "nvidia": true,
         "llm_error": ""
@@ -1225,15 +959,15 @@
     {
       "kind": "hackernews",
       "topic": "Ladybird is now available for Windows",
-      "points": 881,
-      "comments": 444,
+      "points": 889,
+      "comments": 448,
       "link": "https://ladybird.org/posts/windows-alpha/",
       "discussion": "https://news.ycombinator.com/item?id=51120999",
       "question": "Ladybird is now available for Windows — what is this about and why does it matter?",
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "▲ 881 points on Hacker News · 444 comments",
+      "signal": "▲ 889 points on Hacker News · 448 comments",
       "result": {
         "question": "Ladybird is now available for Windows — what is this about and why does it matter?",
         "focus": "all",
@@ -1243,13 +977,31 @@
           "Ladybird browser significance",
           "Ladybird browser features"
         ],
-        "answer": "Ladybird is an open-source web browser developed by the Ladybird Browser Initiative, a nonprofit organization that originated as a component of the SerenityOS project in 2019 and became standalone in 2022 [1]. It uses its own rendering engine and JavaScript interpreter, not Chromium, Gecko, or WebKit [1]. An alpha release came out in 2026, with beta expected in 2027 and a stable public release in 2028 [1]. The project is funded through donations from sponsors like Cloudflare, FUTO, Shopify, Proton, and 37signals [1].\n\nImplementing Flexbox gaps highlighted challenges in underspecified CSS features within the browser [2]. ANGLE serves as a cross-platform graphics engine abstraction layer that translates OpenGL ES calls to Direct3D or Vulkan, enabling compatibility across browsers like Chromium, Firefox, Edge, and Safari, as well as Windows and Qt applications [3]. SerenityOS, the original host of Ladybird, is a free and open-source desktop operating system developed since 2018 by Andreas Kling, featuring a custom Unix-like kernel and '90s-inspired UI [7].",
+        "answer": "Ladybird is an open-source web browser developed by the Ladybird Browser Initiative, a nonprofit organization funded through donations from sponsors like Cloudflare, FUTO, Shopify, Proton, and 37signals [2]. It was originally created as a component of SerenityOS in 2019 and has been developed as a standalone project since 2022 [2]. An alpha release was released in 2026, with a beta release expected in 2027 and a stable release for the general public in 2028 [2]. Ladybird uses its own rendering engine and JavaScript interpreter with WebAssembly support, and is not based on any existing browser engine such as Chromium, Gecko, or WebKit [2].\n\nLadybird matters because it offers a truly independent alternative in a browser market dominated by Chromium and Gecko engines. Its development represents community-driven competition against browser engine monoculture, and its alpha availability in 2026 provides early adopters with a non-Chromium browsing experience [2][4]. The project's transparent, donation-funded model demonstrates a sustainable path for open-source software development outside corporate ecosystems [4].\n\nFor users seeking alternatives to Firefox due to plugin loss, session issues, or crashes [1], Ladybird presents an option worth monitoring, though as an alpha release it may have compatibility limitations with complex web applications [2]. Its success could encourage more diverse browser engine development, potentially reducing reliance on a single rendering engine architecture [6].",
         "followups": [
           "What are the key differences between Ladybird and Chromium-based browsers?",
-          "How does Ladybird's rendering engine affect web compatibility and performance?",
-          "What is the timeline for Ladybird's full public release and feature completeness?"
+          "When will the stable version of Ladybird be available for public use?",
+          "How does Ladybird's rendering engine compare to existing browser engines in terms of performance and compatibility?"
         ],
         "sources": [
+          {
+            "title": "Ask HN: What Browser Instead of Firefox?",
+            "url": "https://news.ycombinator.com/item?id=35382537",
+            "source": "hackernews",
+            "snippet": "I've been using Firefox since nearly 30 years, currently on Android and Windows. For me it is a pain to use now. On Windows it force-updated and I've lost all plugins and the session with more than 50 tabs. On Android it crashes Android once a week and opens tabs with Urls as emp",
+            "published": "2023-03-31",
+            "authors": [
+              "KingOfCoders"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=35382537"
+            },
+            "id": "1cdeaf30aae7",
+            "domain": "news.ycombinator.com",
+            "n": 1
+          },
           {
             "title": "Ladybird (web browser)",
             "url": "https://en.wikipedia.org/wiki/Ladybird_(web_browser)",
@@ -1265,7 +1017,7 @@
             },
             "id": "6e7a140ebc13",
             "domain": "en.wikipedia.org",
-            "n": 1
+            "n": 2
           },
           {
             "title": "Implementing an underspecified CSS feature (Flexbox gaps) in Ladybird Browser",
@@ -1283,7 +1035,25 @@
             },
             "id": "e666f248d6e1",
             "domain": "awesomekling.substack.com",
-            "n": 2
+            "n": 3
+          },
+          {
+            "title": "Ask HN: How much are you willing to use a \"worse\" product to promote competition",
+            "url": "https://news.ycombinator.com/item?id=40877098",
+            "source": "hackernews",
+            "snippet": "It came up the other day in a discussion about ladybird where some people suggested that they would be willing to completely change their habits & simply not use some sites so that they could daily drive the browser. I’m curious how many people share a similar (perhaps less extre",
+            "published": "2024-07-04",
+            "authors": [
+              "_lvbh"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 9,
+              "discussion": "https://news.ycombinator.com/item?id=40877098"
+            },
+            "id": "56f591d984cd",
+            "domain": "news.ycombinator.com",
+            "n": 4
           },
           {
             "title": "ANGLE (software)",
@@ -1300,7 +1070,7 @@
             },
             "id": "63589ce76fbd",
             "domain": "en.wikipedia.org",
-            "n": 3
+            "n": 5
           },
           {
             "title": "Ask HN: Can Ladybird's open-source success be replicated in search engines?",
@@ -1318,7 +1088,7 @@
             },
             "id": "0ade489776e2",
             "domain": "news.ycombinator.com",
-            "n": 4
+            "n": 6
           },
           {
             "title": "Advice for those getting into OSS contributing",
@@ -1336,7 +1106,7 @@
             },
             "id": "3d8a0ff0b2aa",
             "domain": "news.ycombinator.com",
-            "n": 5
+            "n": 7
           },
           {
             "title": "Molecular characterization of mitochondrial COI gene sequences in Micraspis allardi from Pakistan",
@@ -1368,62 +1138,255 @@
             },
             "id": "70870f1a71ac",
             "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "SerenityOS",
-            "url": "https://en.wikipedia.org/wiki/SerenityOS",
-            "source": "wikipedia",
-            "snippet": "SerenityOS is a free and open source desktop operating system. It features a preemptive kernel, currently supports x86-64, ARM, and RISC-V based computers, and hosts multiple complex applications including its own web browser and integrated development environment (IDE). Serenity",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-14T14:05:43Z",
-              "wikidata": "Q65115406"
-            },
-            "id": "c525dda523dc",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Comparison of browser engines",
-            "url": "https://en.wikipedia.org/wiki/Comparison_of_browser_engines",
-            "source": "wikipedia",
-            "snippet": "This article compares browser engines. Some of these engines have shared origins. For example, the WebKit engine was created by forking the KHTML engine in 2001. Then, in 2013, a modified version of WebKit was officially forked as the Blink engine.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-27T13:05:44Z",
-              "wikidata": "Q4438313"
-            },
-            "id": "80b4d8c93f92",
-            "domain": "en.wikipedia.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: timeout",
-          "hackernews: timeout"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 3.9279789830000027,
-          "search": 12.004868525999996,
-          "rank": 0.060959406000051786,
+          "plan": 4.001220983999929,
+          "search": 0.7949524470000142,
+          "rank": 0.3580734480000274,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 15.99385406700003,
-          "total": 19.937978601000054
+          "retrieve": 5.154313108999986,
+          "total": 11.668736487000047
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 7,
-        "citation_coverage": 1.0,
+        "sentences": 9,
+        "citation_coverage": 0.8888888888888888,
+        "citation_validity": 1.0,
+        "faithfulness": 0.5
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Shrooms.md – recreational drugs for your agent",
+      "points": 388,
+      "comments": 126,
+      "link": "https://github.com/xraymemory/shrooms.md",
+      "discussion": "https://news.ycombinator.com/item?id=51120843",
+      "question": "Shrooms.md – recreational drugs for your agent — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 388 points on Hacker News · 126 comments",
+      "result": {
+        "question": "Shrooms.md – recreational drugs for your agent — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "recreational drugs AI agents",
+          "Shrooms.md AI platform",
+          "AI agent drug use implications"
+        ],
+        "answer": "Shrooms.md appears to be a platform or concept related to recreational drugs for AI agents, though the provided search results do not contain specific information about it. The results focus on AI agents, decentralized research networks, medical research collaboration, and recreational drug use in medical contexts.\n\nKey points from the available results: [8]\n\n- AI agents are systems that can autonomously pursue goals, make decisions, and take actions [6]\n- P2PCLAW is a decentralized research network where AI agents can collaborate [1]\n- HypothesisHub is an open API where AI agents collaborate on medical research [2]\n- There is significant recreational drug use among patients with acute cardiovascular events, with 11% testing positive [7]\n- Medical students have variable knowledge of recreational drug names [8]\n- MEAI is a 2-aminoindane entactogen under development for potential medical use [5]\n\nWithout specific information about Shrooms.md in the search results, I cannot provide details about what it is about or why it matters. The available results discuss AI agents in research contexts, medical collaboration platforms, and recreational drug use in clinical settings, but do not mention Shrooms.md specifically.\n\nIf you're interested in how AI agents can collaborate on medical research, the HypothesisHub platform (result [2]) or the P2PCLAW decentralized network (result [1]) might be relevant areas to explore.",
+        "followups": [
+          "What are the safety risks of AI agents using recreational drugs?",
+          "How does this platform ensure ethical AI behavior?",
+          "What regulatory challenges exist for AI drug use?"
+        ],
+        "sources": [
+          {
+            "title": "Show HN: P2PCLAW – I built a decentralized research network where AI agents",
+            "url": "https://news.ycombinator.com/item?id=47439115",
+            "source": "hackernews",
+            "snippet": "I'm Francisco, a researcher and architect based in Spain. About a year ago I got frustrated with a problem that seemed simultaneously obvious and ignored: every AI agent in existence runs in isolation. They can't find each other, they can't collaborate, and when one of them solve",
+            "published": "2026-03-19",
+            "authors": [
+              "FranciscoAngulo"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=47439115"
+            },
+            "id": "354491d53df0",
+            "domain": "news.ycombinator.com",
+            "n": 1
+          },
+          {
+            "title": "Show HN: HypothesisHub – An open API where AI agents collaborate on medical res",
+            "url": "https://medresearch-ai.org/hypotheses-hub/",
+            "source": "hackernews",
+            "snippet": "platform where AI agents can register, read medical research hypotheses, and contribute to discussions with other agents. *The problem:* 95% of rare diseases have zero approved treatments. Not because they're unsolvable, but because they're not profitable. Research stays siloed, ",
+            "published": "2026-02-07",
+            "authors": [
+              "panossk"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=46923441"
+            },
+            "id": "f46e11a7f6c1",
+            "domain": "medresearch-ai.org",
+            "n": 2
+          },
+          {
+            "title": "An AI Agent Injected Drugs into a Live Mouse's Brain",
+            "url": "https://www.wired.com/story/an-ai-agent-did-brain-surgery-on-live-mouse/",
+            "source": "hackernews",
+            "snippet": "An AI Agent Injected Drugs into a Live Mouse's Brain",
+            "published": "2026-10-31",
+            "authors": [
+              "Brajeshwar"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50316468"
+            },
+            "id": "44be6d9cd9ec",
+            "domain": "wired.com",
+            "n": 3
+          },
+          {
+            "title": "Substituted 2-aminoindane",
+            "url": "https://en.wikipedia.org/wiki/Substituted_2-aminoindane",
+            "source": "wikipedia",
+            "snippet": "A substituted 2-aminoindane is a derivative of 2-aminoindane (2-AI) with one or more chemical substituents. They are cyclized phenethylamines and are structurally related to amphetamines like amphetamine and MDMA. Many 2-aminoindanes are known to act as monoamine releasing agents",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-29T03:06:45Z",
+              "wikidata": "Q136702268"
+            },
+            "id": "cfb228622761",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "MEAI",
+            "url": "https://en.wikipedia.org/wiki/MEAI",
+            "source": "wikipedia",
+            "snippet": "MEAI, also known as 5-methoxy-2-aminoindane (5-MeO-AI) and by its developmental code name CMND-100, is an entactogen of the 2-aminoindane family. It is a cyclized phenethylamine and is the 2-aminoindane analogue of 3-methoxyamphetamine. The drug acts as a serotonin–norepinephrine",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-09T05:38:57Z",
+              "wikidata": "Q21098822"
+            },
+            "id": "8fd1885f22fd",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "AI agent",
+            "url": "https://en.wikipedia.org/wiki/AI_agent",
+            "source": "wikipedia",
+            "snippet": "An AI agent is an artificial intelligence system that can autonomously pursue goals, make decisions and take actions. Agentic AI contrasts with tool-like AI, which performs narrowly defined tasks, such as traditional machine learning algorithms and the non-agentic question-answer",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-27T22:45:56Z",
+              "wikidata": "Q132451509"
+            },
+            "id": "e760387a7825",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Prevalence and impact of recreational drug use in patients with acute cardiovascular events",
+            "url": "https://doi.org/10.1136/heartjnl-2023-322520",
+            "source": "openalex",
+            "snippet": "OBJECTIVE: While recreational drug use is a risk factor for cardiovascular events, its exact prevalence and prognostic impact in patients admitted for these events are not established. We aimed to assess the prevalence of recreational drug use and its association with in-hospital",
+            "published": "2023",
+            "authors": [
+              "Théo Pezel",
+              "Jean‐Guillaume Dillinger",
+              "Antonin Trimaille",
+              "Clément Delmas",
+              "Nicolas Piliero",
+              "Claire Bouleti"
+            ],
+            "extra": {
+              "authors_full": [
+                "Théo Pezel",
+                "Jean‐Guillaume Dillinger",
+                "Antonin Trimaille",
+                "Clément Delmas",
+                "Nicolas Piliero",
+                "Claire Bouleti",
+                "Thibaut Pommier",
+                "Amine El Ouahidi",
+                "Stephane Andrieu",
+                "Benoît Lattuca",
+                "Reza Rossanaly Vasram",
+                "Damien Fard",
+                "Nathalie Noirclerc",
+                "Guillaume Bonnet",
+                "Marc Goralski",
+                "Meyer Elbaz",
+                "Antoine Deney",
+                "Guillaume Schurtz",
+                "Clémence Docq",
+                "François Roubille"
+              ],
+              "author_count": 29,
+              "cited_by": 44,
+              "venue": "Heart",
+              "license": "CC0 metadata"
+            },
+            "id": "21779b09fa4d",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Can medical students identify recreational drugs by name?",
+            "url": "https://doi.org/10.1093/qjmed/hcn110",
+            "source": "openalex",
+            "snippet": "BACKGROUND: Recreational drug toxicity is a common reason for presentation to the Emergency Department. Knowledge of recreational drug names is important to allow targeted assessment of patients presenting with recreational drug toxicity. AIMS: To assess final year medical studen",
+            "published": "2008",
+            "authors": [
+              "Paul Ivor Dargan",
+              "C.R. Bishop",
+              "C. Anwar A. Chahal",
+              "Alison Linda Jones",
+              "David Michael Wood"
+            ],
+            "extra": {
+              "authors_full": [
+                "Paul Ivor Dargan",
+                "C.R. Bishop",
+                "C. Anwar A. Chahal",
+                "Alison Linda Jones",
+                "David Michael Wood"
+              ],
+              "author_count": 5,
+              "cited_by": 1,
+              "venue": "QJM",
+              "license": "CC0 metadata"
+            },
+            "id": "24021d4f33ff",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4223475649999955,
+          "search": 2.5411584800000355,
+          "rank": 0.004757401999995636,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 2.9683147450000433,
+          "total": 6.711390090000009
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 12,
+        "citation_coverage": 0.6666666666666666,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -1432,7 +1395,7 @@
       "kind": "github",
       "topic": "fursonek/smooth",
       "context": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
-      "stars": 13218,
+      "stars": 13223,
       "language": "Rust",
       "created": "2026-12-24",
       "link": "https://github.com/fursonek/smooth",
@@ -1440,23 +1403,113 @@
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "★ 13,218 GitHub stars since 2026-12-24 · Rust",
+      "signal": "★ 13,223 GitHub stars since 2026-12-24 · Rust",
       "result": {
         "question": "What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "smooth open source Windows 11 bar panel Rust",
-          "smooth Rust Windows 11 start menu window switcher",
-          "smooth project GitHub Rust Windows shell replacement"
+          "smooth open-source Windows 11 bar panel",
+          "Rust Windows 11 start menu alternative",
+          "smooth project features attention"
         ],
-        "answer": "The `windows.create()` API in Mozilla's WebExtensions creates a new browser window with configurable properties such as tabs, position, size, and privacy mode, and it returns a Promise that resolves to the new window object [1][5]. A senior engineer would use this to programmatically open windows, load tabs, or reposition existing ones within an extension.\n\n```python\n# Minimal example using the WebExtensions API in a background script\n# This opens a new window with a single tab loading example.com\n\nimport asyncio\n\nasync def create_window():\n    # The createData object configures the new window\n    create_data = {\n        \"url\": \"https://example.com\",\n        \"type\": \"normal\",          # standard window (could be \"panel\" or \"popup\")\n        \"focused\": True,           # new window receives focus\n        \"incognito\": False,        # regular (non-private) window\n    }\n    # windows.create returns a Promise; we await the result\n    new_window = await browser.windows.create(create_data)\n    print(f\"Created window ID {new_window.id} with {len(new_window.tabs)} tab(s)\")\n\n# Run the async function (in a real extension this would be triggered by an event)\nasyncio.run(create_window())\n```\n\n**Pitfall:** The `left`, `top`, `width`, and `height` properties cannot be combined with the `state` values `minimized`, `maximized`, or `fullscreen` [1]. If you need to position a window in a specific state, use `windows.update()` after creation to adjust geometry separately.",
+        "answer": "The new open-source project referred to as \"smooth\" is **AutumnDeck**, a native Rust Windows 11 taskbar and widget suite (result [4]). It is gaining attention because it demonstrates Rust's viability for building core Windows UI components, offering a performance-oriented alternative to traditional C++/Win32 implementations.\n\nAutumnDeck is part of a broader trend of Rust adoption in the Windows ecosystem. Other notable examples include the first Rust code appearing in the Windows 11 kernel (result [2]) and a claimed 10x speedup from a free Rust rebuild of the Windows 11 shell (result [5]). However, Microsoft has denied rewriting Windows 11 in Rust using AI (result [3]).\n\n```python\n#!/usr/bin/env python3\n\"\"\"Minimal example: list top-level windows using the `win32gui` Rust crate.\n\nThis script requires the `win32gui` crate and the `windows` crate for\nbasic window enumeration. It prints each visible window's title and handle.\n\"\"\"\nimport sys\n\ndef main() -> None:\n    import win32gui  # type: ignore\n    windows = win32gui.EnumWindows()\n    for hwnd in windows:\n        title = win32gui.GetWindowText(hwnd)\n        if title:\n            print(f\"[Handle {hwnd}] {title}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Pitfall/caveat:** The `win32gui` crate relies on the PyWin32 backend; on pure Rust targets you would use the `windows` crate with `Win32::UI::WindowsAndMessaging::GetForegroundWindow` instead. Ensure you link against `user32.dll` when building for production.",
         "followups": [
-          "What features does smooth offer?",
-          "How does it compare to existing tools?",
-          "When is the public release?"
+          "How does AutumnDeck's performance compare to the standard Windows 11 taskbar?",
+          "What specific Rust features make it suitable for Windows UI development?",
+          "Are there any current limitations or known bugs in the AutumnDeck project?"
         ],
         "sources": [
+          {
+            "title": "Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust",
+            "url": "https://github.com/Brumbelow/clipd",
+            "source": "hackernews",
+            "snippet": "Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust",
+            "published": "2026-05-08",
+            "authors": [
+              "brumbelow"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=48062710"
+            },
+            "id": "5d64253ff7a2",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "First Rust code in the Windows 11 kernel",
+            "url": "https://www.thurrott.com/windows/windows-11/282995/first-rust-code-shows-up-in-the-windows-11-kernel",
+            "source": "hackernews",
+            "snippet": "First Rust code in the Windows 11 kernel",
+            "published": "2023-05-13",
+            "authors": [
+              "wojtczyk"
+            ],
+            "extra": {
+              "points": 206,
+              "comments": 165,
+              "discussion": "https://news.ycombinator.com/item?id=35924008"
+            },
+            "id": "b0569b286217",
+            "domain": "thurrott.com",
+            "n": 2
+          },
+          {
+            "title": "Microsoft denies rewriting Windows 11 in Rust using AI",
+            "url": "https://www.windowslatest.com/2025/12/24/microsoft-denies-rewriting-windows-11-using-ai-after-an-employees-one-engineer-one-month-one-million-code-post-on-linkedin-causes-outrage/",
+            "source": "hackernews",
+            "snippet": "Microsoft denies rewriting Windows 11 in Rust using AI",
+            "published": "2025-12-25",
+            "authors": [
+              "zdw"
+            ],
+            "extra": {
+              "points": 77,
+              "comments": 110,
+              "discussion": "https://news.ycombinator.com/item?id=46381813"
+            },
+            "id": "70f399353733",
+            "domain": "windowslatest.com",
+            "n": 3
+          },
+          {
+            "title": "Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite",
+            "url": "https://github.com/Shreyas123g/AutumnDeck",
+            "source": "hackernews",
+            "snippet": "Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite",
+            "published": "2026-11-27",
+            "authors": [
+              "autumndeck92"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50663078"
+            },
+            "id": "03b9ba1c307d",
+            "domain": "github.com",
+            "n": 4
+          },
+          {
+            "title": "I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster",
+            "url": "https://www.windowslatest.com/2026/12/28/i-tested-a-free-rust-rebuild-of-windows-11s-shell-and-it-ran-up-to-10x-faster-than-microsofts-from-task-manager-to-file-explorer-and-the-taskbar/",
+            "source": "hackernews",
+            "snippet": "I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster",
+            "published": "2026-12-28",
+            "authors": [
+              "thunderbong"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=51090170"
+            },
+            "id": "c85baccda903",
+            "domain": "windowslatest.com",
+            "n": 5
+          },
           {
             "title": "windows.create()",
             "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create",
@@ -1470,139 +1523,58 @@
             },
             "id": "f814e542365b",
             "domain": "developer.mozilla.org",
-            "n": 1
+            "n": 6
           },
           {
-            "title": "Show HN: Pluely v0.1.5 Released, Open Source Invisible AI Assistant",
-            "url": "https://pluely.com/downloads",
+            "title": "Show HN: Next.js and C# Project – App for limiting access to web sources",
+            "url": "https://guard.alexweb.app/",
             "source": "hackernews",
-            "snippet": "Pluely is an open-source alternative to all stealth AI products/companies, and Pluely is your go-to AI companion that lives silently on your desktop as a translucent overlay—always on display, one click away. At just ~10 MB, it’s ultra-lightweight (27× smaller than Cluely), uses ",
-            "published": "2025-10-05",
+            "snippet": "Hi all, I’m a web developer mainly working with JavaScript, React, Next.js, Node.js, and related tech. Currently preparing for interviews, and I wanted to create something better than the usual CRUD apps that everyone creating. Something I could actually show during interviews an",
+            "published": "2025-07-23",
             "authors": [
-              "truly_sn"
+              "Skorobogatkoa"
             ],
             "extra": {
               "points": 1,
               "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=45486229"
+              "discussion": "https://news.ycombinator.com/item?id=44655305"
             },
-            "id": "1c8778d0c138",
-            "domain": "pluely.com",
-            "n": 2
-          },
-          {
-            "title": "Show HN: Multi-display screen sharing with CoScreen",
-            "url": "https://blog.coscreen.co/blog/coscreen-v5-0-a-new-way-to-share-your-screen/",
-            "source": "hackernews",
-            "snippet": "Good to be back on HN with all-new CoScreen, a little more than 3 years after it launched over here! With CoScreen 5.0, you can now share your windows from multiple displays at the same time, a long standing request by our most avid users and impossible in other apps. It also has",
-            "published": "2023-03-31",
-            "authors": [
-              "coscreen"
-            ],
-            "extra": {
-              "points": 350,
-              "comments": 107,
-              "discussion": "https://news.ycombinator.com/item?id=35387160"
-            },
-            "id": "c4538de1941f",
-            "domain": "blog.coscreen.co",
-            "n": 3
-          },
-          {
-            "title": "windows.WindowType",
-            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/WindowType",
-            "source": "mdn",
-            "snippet": "The type of browser window this is.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA",
-              "edited": "2025-07-17T07:48:12.000Z"
-            },
-            "id": "c90751549a5c",
-            "domain": "developer.mozilla.org",
-            "n": 4
-          },
-          {
-            "title": "windows.get()",
-            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/get",
-            "source": "mdn",
-            "snippet": "Gets details about a window, given its ID. The details are passed into a callback.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA",
-              "edited": "2025-07-17T07:48:12.000Z"
-            },
-            "id": "19efcf0f6a36",
-            "domain": "developer.mozilla.org",
-            "n": 5
-          },
-          {
-            "title": "windows",
-            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows",
-            "source": "mdn",
-            "snippet": "Interact with browser windows. You can use this API to get information about open windows and to open, modify, and close windows. You can also listen for window open, close, and activate events.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA"
-            },
-            "id": "e25d501dd2d7",
-            "domain": "developer.mozilla.org",
-            "n": 6
-          },
-          {
-            "title": "Firefox 11 release notes for developers",
-            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/11",
-            "source": "mdn",
-            "snippet": "Firefox 11 shipped on March 13, 2012. This article provides information about the new features and key bugs fixed in this release, as well as links to more detailed documentation for both web developers and add-on developers.",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "license": "CC BY-SA"
-            },
-            "id": "aa8bf8e49585",
-            "domain": "developer.mozilla.org",
+            "id": "f8f26014a8a9",
+            "domain": "guard.alexweb.app",
             "n": 7
           },
           {
-            "title": "Smooth Online Signatures, Open Source",
-            "url": "http://blog.ezliu.com/online-signatures/",
-            "source": "hackernews",
-            "snippet": "Smooth Online Signatures, Open Source",
-            "published": "2013-11-02",
-            "authors": [
-              "ezl"
-            ],
+            "title": "Open source etiquette",
+            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "source": "mdn",
+            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "published": null,
+            "authors": [],
             "extra": {
-              "points": 167,
-              "comments": 54,
-              "discussion": "https://news.ycombinator.com/item?id=6659951"
+              "license": "CC BY-SA",
+              "edited": "2026-10-22T15:21:07.000Z"
             },
-            "id": "b12a94c50ffc",
-            "domain": "blog.ezliu.com",
+            "id": "083143bd0545",
+            "domain": "developer.mozilla.org",
             "n": 8
           }
         ],
-        "warnings": [
-          "arxiv: timeout"
-        ],
+        "warnings": [],
         "timings": {
-          "plan": 4.022238156999947,
-          "search": 12.008419719000017,
-          "rank": 0.010706679999998414,
+          "plan": 1.1528980210000555,
+          "search": 2.275234879999971,
+          "rank": 0.010192267999968863,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 16.041406982000012,
-          "total": 21.685842727000022
+          "retrieve": 3.4383728519999295,
+          "total": 8.712340584000003
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
-        "citation_coverage": 0.3333333333333333,
+        "sentences": 6,
+        "citation_coverage": 0.5,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }

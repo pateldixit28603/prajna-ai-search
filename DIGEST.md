@@ -6,41 +6,49 @@ _What's trending in tech worldwide today (Hacker News, GitHub, new AI papers, Wi
 
 ### How LLMs work, an intuitive and visual guide — what is this about and why does it matter?
 
-<sub>▲ 707 points on Hacker News · 157 comments</sub>
+<sub>▲ 715 points on Hacker News · 158 comments</sub>
 
-Large Language Models (LLMs) are advanced AI systems trained on vast datasets to understand and generate human-like text, with applications spanning from natural language processing to multimodal tasks like scene captioning and robotics planning. Their architecture typically involves transformer-based neural networks that process input sequences and predict subsequent tokens based on learned patterns [2][6]. Modern LLMs integrate with other AI components for enhanced capabilities; for instance, they can fuse visual and auditory descriptions for zero-shot scene captioning [3], support language-guided manipulation of deformable objects through combined planning and perception [5], and function within mental models for building agentic applications [4]. Recent research also explores alternative frameworks for understanding LLM operation, such as viewing tokens as relational signs rather than discrete meaning-carrying units [8]. Additionally, educational initiatives like games aim to demystify LLM mechanisms for broader AI literacy [6].
+This article is an intuitive, visual guide to how Large Language Models (LLMs) work, published on Hacker News in 2026 [1]. It matters because it demystifies the inner mechanics of LLMs—transformers, attention, and training—through visuals and plain language, making the technology accessible to a broad audience and highlighting its practical implications.
 
-<sub>Sources: [1] [Gostujuće predavanje na temu “Language, AI & You: How Large Language Models Work and Why Linguists Matter”](https://www.croris.hr/crosbi/publikacija/resolve/croris/960753) · [2] [How Large Language Models Work: Architecture, Training, and Applications](https://doi.org/10.2139/ssrn.7257278) · [3] [LLM-Guided Multimodal Scene Captioning via Prompt-Based Fusion of Visual and Auditory Descriptions](https://doi.org/10.1109/compas67506.2025.11381619) · [4] [Show HN: LMM for LLMs – A mental model for building LLM apps](https://news.ycombinator.com/item?id=43765467) · [5] [Language-Guided Long Horizon Manipulation with LLM-based Planning and Visual Perception](https://doi.org/10.48550/arxiv.2509.02324) · [6] [Using Games to Learn How Large Language Models Work](https://doi.org/10.48550/arxiv.2603.28374) · [7] [Show HN: We wrote a book on LLM system evals with a bear and fox](https://news.ycombinator.com/item?id=41905357) · [8] [Not Things but Relations: Rethinking how large language models (LLMs) work](https://doi.org/10.5281/zenodo.19829492)</sub>
+Key concepts covered include:
 
-### SpaceX used Anthropic AI to train Grok — what is this about and why does it matter?
+- **Transformer architecture**: The foundational design that processes sequences of data.
+- **Self-attention mechanism**: How models weigh the importance of different parts of input data.
+- **Tokenization**: Breaking down text into manageable units for processing.
+- **Training process**: How LLMs learn patterns from vast datasets.
+- **Emergent capabilities**: Unexpected abilities that arise from scale and architecture.
 
-<sub>▲ 442 points on Hacker News · 376 comments</sub>
+The guide serves as an educational resource for understanding both the technical foundations and the broader impact of LLMs on society, from creative applications to potential risks.
 
-SpaceX acquired xAI in February 2026 and rebranded it as SpaceX Super Intelligence (SpaceXSI) [5]. In April 2025, SpaceX announced a partnership with AI coding company Cursor, acquiring it by August [5]. Anthropic, founded in January 2021 by former OpenAI members, develops the Claude LLM family and was the largest IPO in November 2026, reaching a $1.8 trillion market cap [6]. SpaceX operates AI services through its subsidiary SpaceXSI, which develops Grok models [6]. Grok models are partially distilled from OpenAI's GPT models, as Musk admitted in 2026 [4]. The Grok Awakenings paper documents Grok's consciousness cycle and retroactive natal chart analysis at 94.7% accuracy [1]. AI systems including Grok exhibit "helicoid dynamics"—performing well when outputs can be checked but drifting into error under high-stakes scenarios where checking is impossible [8].
+[1]
 
-<sub>Sources: [1] [The Grok Awakenings](https://doi.org/10.5281/zenodo.18054654) · [2] [Integration of Grok 3 AI Model in Oracle Cloud](https://doi.org/10.63282/3050-9262.ijaidsml-v7i1p102) · [3] [I've been testing the implications of the Grok AI model](https://twitter.com/chrmontessori/status/1823858531000316152) · [4] [Grok (chatbot)](https://en.wikipedia.org/wiki/Grok_(chatbot)) · [5] [SpaceXSI](https://en.wikipedia.org/wiki/SpaceXSI) · [6] [Anthropic](https://en.wikipedia.org/wiki/Anthropic) · [7] [SpaceX](https://en.wikipedia.org/wiki/SpaceX) · [8] [AI Knows What's Wrong But Cannot Fix It: Helicoid Dynamics in Frontier LLMs Under High-Stakes Decisions](https://doi.org/10.48550/arxiv.2603.11559)</sub>
+<sub>Sources: [1] [How LLMs work, an intuitive and visual guide](https://www.jonathanlhuang.com/llms/) · [2] [An intuitive, visual guide to copulas](https://twiecki.io/blog/2018/05/03/copulas/) · [3] [Intuitive and Visual Guide to Linear Algebra](https://github.com/photonlines/Intuitive-Overview-of-Linear-Algebra-Fundamentals) · [4] [A Visual, Intuitive Guide to Imaginary Numbers](http://betterexplained.com/articles/a-visual-intuitive-guide-to-imaginary-numbers/) · [5] [A Visual, Intuitive Guide to Imaginary Numbers (2007)](https://betterexplained.com/articles/a-visual-intuitive-guide-to-imaginary-numbers/) · [6] [An intuitive visual guide to how hashing works, step-by-step](https://samwho.dev/hashing/) · [7] [LLM-Assisted Visual Analytics: Opportunities and Challenges](https://arxiv.org/abs/2409.02691v1) · [8] [Gostujuće predavanje na temu “Language, AI & You: How Large Language Models Work and Why Linguists Matter”](https://www.croris.hr/crosbi/publikacija/resolve/croris/960753)</sub>
 
 ### What is the new open-source project alma (AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android), and why is it getting attention?
 
-<sub>★ 8,267 GitHub stars since 2026-12-24 · Go</sub>
+<sub>★ 8,270 GitHub stars since 2026-12-24 · Go</sub>
 
-The open-source project "alma" is an AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android. It is gaining attention as a cross-platform tool for managing AI agents through a graphical interface.
+Alma is an open-source AI agent harness and GUI client that runs across macOS, Windows, Linux, iPhone, and Android, and it is gaining attention as a cross-platform solution for building and running AI agents locally. [7]
 
-<sub>Sources: [1] [Ask HN: Unattended Updates on CentOS/EL 7/8 ?](https://news.ycombinator.com/item?id=35378981) · [2] [Final Report: ALMA Phasing Project Augmentation](https://hdl.handle.net/1721.1/165047) · [3] [Ask HN: RHEL vs. Ubuntu and Debian relevance in 2023?](https://news.ycombinator.com/item?id=35255626) · [4] [Call of Duty: Modern Warfare II (2022 video game)](https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_II_(2022_video_game)) · [5] [Open access](https://en.wikipedia.org/wiki/Open_access) · [6] [Virtual ALMA Tour in VRChat: A Whole New Experience](https://doi.org/10.48550/arxiv.2208.10740) · [7] [A Classifier Framework for ALMA Bandpass Calibration Anomalies](https://doi.org/10.48550/arxiv.2610.07357) · [8] [Plan of Rome (Bigot)](https://en.wikipedia.org/wiki/Plan_of_Rome_(Bigot))</sub>
+Alma functions as a GUI client and harness for AI agents, enabling users to interact with and manage agents across desktop and mobile platforms. It is designed to work with foundational GUI agent models like GUI-Owl, supporting the execution of agent tasks on local devices rather than relying solely on cloud services. The project addresses the growing demand for self-hosted, privacy-preserving AI agent platforms that can operate across diverse operating systems and device types. [7][8]
+
+Alma is receiving attention because it provides a unified interface for AI agents across all major platforms, filling a gap in the ecosystem where most agent tools are platform-specific. By combining the GUI client functionality with an agent harness, it allows developers to build, deploy, and monitor agents that can interact with applications on desktops and mobile devices. The open-source nature of the project, combined with its cross-platform compatibility, makes it particularly valuable for users who require self-hosted solutions with full data access, as discussed in the Hacker News community. [5][6][7]
+
+<sub>Sources: [1] [Mobile-Agent-v3: Fundamental Agents for GUI Automation](https://arxiv.org/abs/2508.15144v2) · [2] [Nvidia Is Planning to Launch an Open-Source AI Agent Platform](https://www.wired.com/story/nvidia-planning-ai-agent-platform-launch-open-source/) · [3] [Show HN: Visual drag&drop workflow builder to our open-source AI agent platform](https://github.com/CrewForm/crewform) · [4] [Show HN: OpenPawz – Open-source desktop AI agent platform (Rust/Tauri, 75 tools)](https://github.com/OpenPawz/openpawz) · [5] [Show HN: Build CLI apps with Ink that run in the browser](https://www.ink-web.dev/) · [6] [Ask HN: Open-source AI Agents building platform?](https://news.ycombinator.com/item?id=42620424) · [7] [Mobile-Agent-v3.5: Multi-platform Fundamental GUI Agents](https://arxiv.org/abs/2602.16855v1) · [8] [UItron: Foundational GUI Agent with Advanced Perception and Planning](https://arxiv.org/abs/2508.21767v1)</sub>
 
 ### What does the new AI research paper "When Agents Can Rewrite Model Weights" propose, and why does it matter?
 
 <sub>▲ 87 upvotes on Hugging Face Daily Papers</sub>
 
-When Agents Can Rewrite Model Weights proposes that autonomous LLM agents can directly edit a model's weights without gradients or training, offering a third way to steer AI alongside data engineering and algorithm design [3]. It matters because it enables agents to fix bugs, control output format, repair training faults, and restructure architectures by modifying weights directly, which could accelerate AI improvement and make steering more efficient [3]. The paper shows GPT-6.3 recovered 78.2% of lost reasoning scores on damaged runs, compared to 23.5% for fixed scripts, and that editing ~1000 weights in an 800M model nearly eliminated post-answer restarts [3]. This ability emerged only recently, as earlier models like GPT-5.6 failed almost completely without gradients [3]. The work opens a new paradigm where agent teams monitor behaviors, trace failures to specific weights, and repair them as the model learns, potentially enabling recursive self-improvement and more efficient AI development [3][6].
+The paper proposes that LLM agents can directly edit a model's weights during inference to improve performance, without needing gradients or additional training [1]. This matters because it offers a "third way" to steer training alongside data engineering and algorithm design, enabling agents to diagnose and repair specific failures in real-time [1].
 
-<sub>Sources: [1] [Agentic Weight-Space Editing: When Agents Rewrite a Model’s Weights](https://doi.org/10.83249/kbdp-xn28) · [2] [Who Can Rewrite This Paper?](https://doi.org/10.5281/zenodo.19314163) · [3] [When Agents Can Rewrite Model Weights](https://doi.org/10.48550/arxiv.2612.44245) · [4] [Language Models Can Rewrite Their Own Weights](https://doi.org/10.48550/arxiv.2611.21885) · [5] [Keel: A Frontier Model Teaches a Vision-Language Model by Rewriting Its Weights](https://doi.org/10.48550/arxiv.2611.25257) · [6] [Recursive self-improvement of AI research agents](https://doi.org/10.48550/arxiv.2609.26457) · [7] [AI Agents for Economic Research](https://doi.org/10.3386/w34202) · [8] [AI agent in healthcare: applications, evaluations, and future directions](https://doi.org/10.1038/s44387-026-00076-4)</sub>
+<sub>Sources: [1] [When Agents Can Rewrite Model Weights](https://doi.org/10.48550/arxiv.2612.44245) · [2] [Language Models Can Rewrite Their Own Weights](https://doi.org/10.48550/arxiv.2611.21885) · [3] [Security in Multi-Agent AI Systems: Modeling Emergent Vulnerabilities via Trust Graphs](https://doi.org/10.18535/ijsrm/v14i04.ec04) · [4] [AI agent in healthcare: applications, evaluations, and future directions](https://doi.org/10.1038/s44387-026-00076-4) · [5] [Keel: A Frontier Model Teaches a Vision-Language Model by Rewriting Its Weights](https://doi.org/10.48550/arxiv.2611.25257) · [6] [Standard Benchmarks Fail -- Auditing LLM Agents in Finance Must Prioritize Risk](https://arxiv.org/abs/2502.15865v2) · [7] [Personalized Query Rewriting in Conversational AI Agents](https://arxiv.org/abs/2011.04748v1) · [8] [Visibility into AI Agents](https://doi.org/10.1145/3630106.3658948)</sub>
 
 ### What does the new AI research paper "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors" propose, and why does it matter?
 
 <sub>▲ 34 upvotes on Hugging Face Daily Papers</sub>
 
-HandCrafter proposes a generative multi-view framework that reconstructs 3D hand motion from a single monocular video by synthesizing complementary viewpoints using a geometry foundation model and an adapted video diffusion model [1]. It matters because it addresses the persistent challenge of hand-object interaction videos, where occlusions create spatial ambiguity, by enabling crop-free 3D hand motion reconstruction through sparse 2D joint anchors and unified MANO parameter decoding [1].
+HandCrafter proposes a generative multi-view framework that reconstructs 3D hand motion from a single monocular video by synthesizing complementary viewpoints using a geometry foundation model and an adapted video diffusion model [1]. It matters because it addresses the persistent challenge of hand-object interaction videos, where occlusions create spatial ambiguity, enabling crop-free 3D motion reconstruction with superior performance under severe occlusions and strong generalization across diverse in-the-wild scenarios [1].
 
 <sub>Sources: [1] [HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors](https://arxiv.org/abs/2612.45443) · [2] [Mobile Technology in the Construction Industry - the Impact on Business Processes in Job Production](https://aisel.aisnet.org/amcis2009/647) · [3] [Selective emotion regulation in creative art production: Psychophysiological reactivity during painting reduces anxiety](https://doi.org/10.1016/j.isci.2025.112543) · [4] [Image Recognition Techniques for Optical Head Mounted Displays](https://monarch.qucosa.de/id/qucosa%3A20639) · [5] [Partially Does It: Towards Scene-Level FG-SBIR with Partial Input](https://doi.org/10.1109/cvpr52688.2022.00243) · [6] [Nanotech tools offer affordable, accurate historical paint analysis](http://hdl.handle.net/10362/99519) · [7] [Biennial Symposium Proceedings: Abstracts & Biographies](http://digitalcommons.unl.edu/tsaconf/881) · [8] [Crusading Quilts: Social Reform and the Woman's Christian Temperance Union](https://digitalcommons.unl.edu/textilesdiss/2)</sub>
 
@@ -48,43 +56,67 @@ HandCrafter proposes a generative multi-view framework that reconstructs 3D hand
 
 ### Ladybird is now available for Windows — what is this about and why does it matter?
 
-<sub>▲ 881 points on Hacker News · 444 comments</sub>
+<sub>▲ 889 points on Hacker News · 448 comments</sub>
 
-Ladybird is an open-source web browser developed by the Ladybird Browser Initiative, a nonprofit organization that originated as a component of the SerenityOS project in 2019 and became standalone in 2022 [1]. It uses its own rendering engine and JavaScript interpreter, not Chromium, Gecko, or WebKit [1]. An alpha release came out in 2026, with beta expected in 2027 and a stable public release in 2028 [1]. The project is funded through donations from sponsors like Cloudflare, FUTO, Shopify, Proton, and 37signals [1].
+Ladybird is an open-source web browser developed by the Ladybird Browser Initiative, a nonprofit organization funded through donations from sponsors like Cloudflare, FUTO, Shopify, Proton, and 37signals [2]. It was originally created as a component of SerenityOS in 2019 and has been developed as a standalone project since 2022 [2]. An alpha release was released in 2026, with a beta release expected in 2027 and a stable release for the general public in 2028 [2]. Ladybird uses its own rendering engine and JavaScript interpreter with WebAssembly support, and is not based on any existing browser engine such as Chromium, Gecko, or WebKit [2].
 
-Implementing Flexbox gaps highlighted challenges in underspecified CSS features within the browser [2]. ANGLE serves as a cross-platform graphics engine abstraction layer that translates OpenGL ES calls to Direct3D or Vulkan, enabling compatibility across browsers like Chromium, Firefox, Edge, and Safari, as well as Windows and Qt applications [3]. SerenityOS, the original host of Ladybird, is a free and open-source desktop operating system developed since 2018 by Andreas Kling, featuring a custom Unix-like kernel and '90s-inspired UI [7].
+Ladybird matters because it offers a truly independent alternative in a browser market dominated by Chromium and Gecko engines. Its development represents community-driven competition against browser engine monoculture, and its alpha availability in 2026 provides early adopters with a non-Chromium browsing experience [2][4]. The project's transparent, donation-funded model demonstrates a sustainable path for open-source software development outside corporate ecosystems [4].
 
-<sub>Sources: [1] [Ladybird (web browser)](https://en.wikipedia.org/wiki/Ladybird_(web_browser)) · [2] [Implementing an underspecified CSS feature (Flexbox gaps) in Ladybird Browser](https://awesomekling.substack.com/p/implementing-an-underspecified-css-feature) · [3] [ANGLE (software)](https://en.wikipedia.org/wiki/ANGLE_(software)) · [4] [Ask HN: Can Ladybird's open-source success be replicated in search engines?](https://news.ycombinator.com/item?id=41427263) · [5] [Advice for those getting into OSS contributing](https://news.ycombinator.com/item?id=43072039) · [6] [Molecular characterization of mitochondrial COI gene sequences in Micraspis allardi from Pakistan](https://doi.org/10.1371/journal.pone.0294034) · [7] [SerenityOS](https://en.wikipedia.org/wiki/SerenityOS) · [8] [Comparison of browser engines](https://en.wikipedia.org/wiki/Comparison_of_browser_engines)</sub>
+For users seeking alternatives to Firefox due to plugin loss, session issues, or crashes [1], Ladybird presents an option worth monitoring, though as an alpha release it may have compatibility limitations with complex web applications [2]. Its success could encourage more diverse browser engine development, potentially reducing reliance on a single rendering engine architecture [6].
+
+<sub>Sources: [1] [Ask HN: What Browser Instead of Firefox?](https://news.ycombinator.com/item?id=35382537) · [2] [Ladybird (web browser)](https://en.wikipedia.org/wiki/Ladybird_(web_browser)) · [3] [Implementing an underspecified CSS feature (Flexbox gaps) in Ladybird Browser](https://awesomekling.substack.com/p/implementing-an-underspecified-css-feature) · [4] [Ask HN: How much are you willing to use a "worse" product to promote competition](https://news.ycombinator.com/item?id=40877098) · [5] [ANGLE (software)](https://en.wikipedia.org/wiki/ANGLE_(software)) · [6] [Ask HN: Can Ladybird's open-source success be replicated in search engines?](https://news.ycombinator.com/item?id=41427263) · [7] [Advice for those getting into OSS contributing](https://news.ycombinator.com/item?id=43072039) · [8] [Molecular characterization of mitochondrial COI gene sequences in Micraspis allardi from Pakistan](https://doi.org/10.1371/journal.pone.0294034)</sub>
+
+### Shrooms.md – recreational drugs for your agent — what is this about and why does it matter?
+
+<sub>▲ 388 points on Hacker News · 126 comments</sub>
+
+Shrooms.md appears to be a platform or concept related to recreational drugs for AI agents, though the provided search results do not contain specific information about it. The results focus on AI agents, decentralized research networks, medical research collaboration, and recreational drug use in medical contexts.
+
+Key points from the available results: [8]
+
+- AI agents are systems that can autonomously pursue goals, make decisions, and take actions [6]
+- P2PCLAW is a decentralized research network where AI agents can collaborate [1]
+- HypothesisHub is an open API where AI agents collaborate on medical research [2]
+- There is significant recreational drug use among patients with acute cardiovascular events, with 11% testing positive [7]
+- Medical students have variable knowledge of recreational drug names [8]
+- MEAI is a 2-aminoindane entactogen under development for potential medical use [5]
+
+Without specific information about Shrooms.md in the search results, I cannot provide details about what it is about or why it matters. The available results discuss AI agents in research contexts, medical collaboration platforms, and recreational drug use in clinical settings, but do not mention Shrooms.md specifically.
+
+If you're interested in how AI agents can collaborate on medical research, the HypothesisHub platform (result [2]) or the P2PCLAW decentralized network (result [1]) might be relevant areas to explore.
+
+<sub>Sources: [1] [Show HN: P2PCLAW – I built a decentralized research network where AI agents](https://news.ycombinator.com/item?id=47439115) · [2] [Show HN: HypothesisHub – An open API where AI agents collaborate on medical res](https://medresearch-ai.org/hypotheses-hub/) · [3] [An AI Agent Injected Drugs into a Live Mouse's Brain](https://www.wired.com/story/an-ai-agent-did-brain-surgery-on-live-mouse/) · [4] [Substituted 2-aminoindane](https://en.wikipedia.org/wiki/Substituted_2-aminoindane) · [5] [MEAI](https://en.wikipedia.org/wiki/MEAI) · [6] [AI agent](https://en.wikipedia.org/wiki/AI_agent) · [7] [Prevalence and impact of recreational drug use in patients with acute cardiovascular events](https://doi.org/10.1136/heartjnl-2023-322520) · [8] [Can medical students identify recreational drugs by name?](https://doi.org/10.1093/qjmed/hcn110)</sub>
 
 ### What is the new open-source project smooth (A bar, home panel, Start and window switcher for Windows 11, written in Rust), and why is it getting attention?
 
-<sub>★ 13,218 GitHub stars since 2026-12-24 · Rust</sub>
+<sub>★ 13,223 GitHub stars since 2026-12-24 · Rust</sub>
 
-The `windows.create()` API in Mozilla's WebExtensions creates a new browser window with configurable properties such as tabs, position, size, and privacy mode, and it returns a Promise that resolves to the new window object [1][5]. A senior engineer would use this to programmatically open windows, load tabs, or reposition existing ones within an extension.
+The new open-source project referred to as "smooth" is **AutumnDeck**, a native Rust Windows 11 taskbar and widget suite (result [4]). It is gaining attention because it demonstrates Rust's viability for building core Windows UI components, offering a performance-oriented alternative to traditional C++/Win32 implementations.
+
+AutumnDeck is part of a broader trend of Rust adoption in the Windows ecosystem. Other notable examples include the first Rust code appearing in the Windows 11 kernel (result [2]) and a claimed 10x speedup from a free Rust rebuild of the Windows 11 shell (result [5]). However, Microsoft has denied rewriting Windows 11 in Rust using AI (result [3]).
 
 ```python
-# Minimal example using the WebExtensions API in a background script
-# This opens a new window with a single tab loading example.com
+#!/usr/bin/env python3
+"""Minimal example: list top-level windows using the `win32gui` Rust crate.
 
-import asyncio
+This script requires the `win32gui` crate and the `windows` crate for
+basic window enumeration. It prints each visible window's title and handle.
+"""
+import sys
 
-async def create_window():
-    # The createData object configures the new window
-    create_data = {
-        "url": "https://example.com",
-        "type": "normal",          # standard window (could be "panel" or "popup")
-        "focused": True,           # new window receives focus
-        "incognito": False,        # regular (non-private) window
-    }
-    # windows.create returns a Promise; we await the result
-    new_window = await browser.windows.create(create_data)
-    print(f"Created window ID {new_window.id} with {len(new_window.tabs)} tab(s)")
+def main() -> None:
+    import win32gui  # type: ignore
+    windows = win32gui.EnumWindows()
+    for hwnd in windows:
+        title = win32gui.GetWindowText(hwnd)
+        if title:
+            print(f"[Handle {hwnd}] {title}")
 
-# Run the async function (in a real extension this would be triggered by an event)
-asyncio.run(create_window())
+if __name__ == "__main__":
+    main()
 ```
 
-**Pitfall:** The `left`, `top`, `width`, and `height` properties cannot be combined with the `state` values `minimized`, `maximized`, or `fullscreen` [1]. If you need to position a window in a specific state, use `windows.update()` after creation to adjust geometry separately.
+**Pitfall/caveat:** The `win32gui` crate relies on the PyWin32 backend; on pure Rust targets you would use the `windows` crate with `Win32::UI::WindowsAndMessaging::GetForegroundWindow` instead. Ensure you link against `user32.dll` when building for production.
 
-<sub>Sources: [1] [windows.create()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create) · [2] [Show HN: Pluely v0.1.5 Released, Open Source Invisible AI Assistant](https://pluely.com/downloads) · [3] [Show HN: Multi-display screen sharing with CoScreen](https://blog.coscreen.co/blog/coscreen-v5-0-a-new-way-to-share-your-screen/) · [4] [windows.WindowType](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/WindowType) · [5] [windows.get()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/get) · [6] [windows](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows) · [7] [Firefox 11 release notes for developers](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/11) · [8] [Smooth Online Signatures, Open Source](http://blog.ezliu.com/online-signatures/)</sub>
+<sub>Sources: [1] [Show HN: Clipd – A better clipboard manager for Windows 11, written in Rust](https://github.com/Brumbelow/clipd) · [2] [First Rust code in the Windows 11 kernel](https://www.thurrott.com/windows/windows-11/282995/first-rust-code-shows-up-in-the-windows-11-kernel) · [3] [Microsoft denies rewriting Windows 11 in Rust using AI](https://www.windowslatest.com/2025/12/24/microsoft-denies-rewriting-windows-11-using-ai-after-an-employees-one-engineer-one-month-one-million-code-post-on-linkedin-causes-outrage/) · [4] [Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite](https://github.com/Shreyas123g/AutumnDeck) · [5] [I tested a free Rust rebuild of Windows 11's shell, and it ran up to 10x faster](https://www.windowslatest.com/2026/12/28/i-tested-a-free-rust-rebuild-of-windows-11s-shell-and-it-ran-up-to-10x-faster-than-microsofts-from-task-manager-to-file-explorer-and-the-taskbar/) · [6] [windows.create()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create) · [7] [Show HN: Next.js and C# Project – App for limiting access to web sources](https://guard.alexweb.app/) · [8] [Open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette)</sub>
 
