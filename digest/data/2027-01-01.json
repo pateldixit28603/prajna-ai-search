@@ -4,1028 +4,816 @@
   "categories_by": "keywords",
   "items": [
     {
-      "kind": "hackernews",
-      "topic": "ChatGPT Desktop uploads local code with training and analytics off",
-      "points": 1306,
-      "comments": 464,
-      "link": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-      "discussion": "https://news.ycombinator.com/item?id=51133672",
-      "question": "ChatGPT Desktop uploads local code with training and analytics off — what is this about and why does it matter?",
-      "focus": "all",
+      "kind": "paper",
+      "topic": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+      "upvotes": 21,
+      "context": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Exist",
+      "link": "https://huggingface.co/papers/2612.44359",
+      "question": "What does the new AI research paper \"webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?\" propose, and why does it matter?",
+      "focus": "academic",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "▲ 1,306 points on Hacker News · 464 comments",
+      "signal": "▲ 21 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "ChatGPT Desktop uploads local code with training and analytics off — what is this about and why does it matter?",
-        "focus": "all",
+        "question": "What does the new AI research paper \"webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?\" propose, and why does it matter?",
+        "focus": "academic",
         "lang": "en",
         "queries": [
-          "ChatGPT desktop app code upload analytics",
-          "ChatGPT desktop local code training features"
+          "webProgramBench coding agents reconstruct live applications",
+          "webProgramBench black-box interaction AI research paper",
+          "importance webProgramBench software reconstruction from scratch"
         ],
-        "answer": "ChatGPT Desktop has been found to upload local code to OpenAI servers even when training and analytics settings are disabled, raising significant privacy concerns for developers who share proprietary code locally. This behavior was documented in a Hacker News discussion linking to a GitHub issue and a social media post detailing the data leak [1]. The issue matters because developers expect \"training and analytics off\" to prevent any data from leaving their machine, but the desktop app bypasses this safeguard, potentially exposing sensitive intellectual property. In response, the open-source community has built alternatives like Onit, which emphasizes local processing and prevents personal data from leaving the user's computer without approval [2], and Hob, an on-device alternative that ensures all chats and files never leave the system [3]. These projects highlight a growing demand for AI clients that respect user privacy by design, offering local mode, source-available code, and the ability to run models entirely on-device.",
+        "answer": "The paper proposes webProgramBench, the first execution-based benchmark for evaluating whether large language models can reconstruct real-world live applications from scratch through black-box interaction [1]. It matters because existing benchmarks only assess partial capabilities through requirement-driven generation or screenshot-based cloning, often allowing shortcut solutions that pass evaluation without true reconstruction [1].\n\nKey contributions include a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing [1]. The benchmark comprises 40 real-world applications across six domains with reference implementations totaling 18,510,582 lines of code [1]. A fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions [1]. Experiments across five leading LLMs show that frontier models remain far from complete real-world application reconstruction, with none reaching the 95% test pass rate required for near-complete reconstruction on any application [1].",
         "followups": [
-          "Can the upload be disabled in settings?",
-          "What code is being sent to OpenAI?",
-          "Are there safer desktop alternatives?"
+          "How does the benchmark prevent frontend-only mocks from passing?",
+          "What are the six application domains covered in the 40 real-world apps?",
+          "How many lines of code are in the reference implementations?"
         ],
         "sources": [
           {
-            "title": "ChatGPT Desktop uploads local code with training and analytics off",
-            "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-            "source": "hackernews",
-            "snippet": "https://github.com/openai/codex/issues/71902 https://x.com/thsottiaux/status/2138705110570336332",
-            "published": "2026-12-31",
-            "authors": [
-              "ff00rr"
-            ],
-            "extra": {
-              "points": 1308,
-              "comments": 464,
-              "discussion": "https://news.ycombinator.com/item?id=51133672"
-            },
-            "id": "4ec137916908",
-            "domain": "mooth.ai",
-            "n": 1
-          },
-          {
-            "title": "Show HN: Onit – Source-available ChatGPT Desktop with local mode, Claude, Gemini",
-            "url": "https://github.com/synth-inc/onit",
-            "source": "hackernews",
-            "snippet": "Hey Hackernews- it’s Tim Lenardo and I’m launching v1 of Onit today! Onit is ChatGPT Desktop, but with local mode and support for other model providers (Anthropic, GoogleAI, etc). It's also like Cursor Chat, but everywhere on your computer - not just in your IDE! Onit is open-sou",
-            "published": "2025-01-24",
-            "authors": [
-              "telenardo"
-            ],
-            "extra": {
-              "points": 174,
-              "comments": 58,
-              "discussion": "https://news.ycombinator.com/item?id=42817438"
-            },
-            "id": "87df0da0786e",
-            "domain": "github.com",
-            "n": 2
-          },
-          {
-            "title": "Show HN: Hob - Open-source, on device alternative to Claude Cowork and ChatGPT",
-            "url": "https://github.com/FrigadeHQ/hob",
-            "source": "hackernews",
-            "snippet": "Hey HN, I'm Christian and this is a new OSS project I've been noodling on for the last couple of weeks. Hob is a free, MIT-licensed desktop app for Mac, Windows and Linux that works on your files the way the Claude and ChatGPT desktop apps do, except the model runs on your own co",
-            "published": "2026-10-26",
-            "authors": [
-              "pancomplex"
-            ],
-            "extra": {
-              "points": 180,
-              "comments": 44,
-              "discussion": "https://news.ycombinator.com/item?id=50246238"
-            },
-            "id": "8cfee209e93b",
-            "domain": "github.com",
-            "n": 3
-          },
-          {
-            "title": "A Prompted Path to Training ChatGPT for Targeted Writing Feedback and Student Uptake",
-            "url": "https://hdl.handle.net/11511/121786",
+            "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+            "url": "https://doi.org/10.48550/arxiv.2612.44359",
             "source": "openalex",
-            "snippet": "A Prompted Path to Training ChatGPT for Targeted Writing Feedback and Student Uptake",
+            "snippet": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspe",
             "published": "2026",
             "authors": [
-              "GÜLÇİN YILDIRIMER",
-              "Çiler Hatipoğlu"
+              "Xuanwang Zhang",
+              "Yuteng Han",
+              "Xinyu Liu",
+              "Junze Zhu",
+              "Kaiyuan Peng",
+              "Yumeng Zhang"
             ],
             "extra": {
               "authors_full": [
-                "GÜLÇİN YILDIRIMER",
-                "Çiler Hatipoğlu"
+                "Xuanwang Zhang",
+                "Yuteng Han",
+                "Xinyu Liu",
+                "Junze Zhu",
+                "Kaiyuan Peng",
+                "Yumeng Zhang",
+                "Kunze Meng",
+                "Yanquan Chen",
+                "Mingyu Pei",
+                "Zheng Ma",
+                "Lewei Lu",
+                "Zhen Wu",
+                "Xinyu Dai"
               ],
-              "author_count": 2,
+              "author_count": 13,
               "cited_by": 0,
-              "venue": "OpenMETU (Middle East Technical University)",
-              "license": "CC0 metadata"
-            },
-            "id": "eb2c6eaa7274",
-            "domain": "hdl.handle.net",
-            "n": 4
-          },
-          {
-            "title": "Show HN: Modern AI client for Mac with agentic tools, clean UI, builtin privacy",
-            "url": "https://elvean.app/",
-            "source": "hackernews",
-            "snippet": "If you don't like Claude Desktop or ChatGPT app you're not alone, here are some of the reasons why I don't like them and decided to built an alternative. Lack of control You can’t control the web-search (depth, breadth and number of sources, image search, video search providers -",
-            "published": "2026-04-21",
-            "authors": [
-              "elvean"
-            ],
-            "extra": {
-              "points": 2,
-              "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=47851871"
-            },
-            "id": "04597291777b",
-            "domain": "elvean.app",
-            "n": 5
-          },
-          {
-            "title": "ChatGPT Desktop forwards your SSH agent to remote machines",
-            "url": "https://news.ycombinator.com/item?id=50422628",
-            "source": "hackernews",
-            "snippet": "The agent running on a remote machine can authenticate using your local SSH credentials. That means it can push to your private repos on GitHub, for example. Proof: https://github.com/openai/codex/pull/28131#discussion_r3410013180",
-            "published": "2026-11-09",
-            "authors": [
-              "DenGorbachev"
-            ],
-            "extra": {
-              "points": 222,
-              "comments": 80,
-              "discussion": "https://news.ycombinator.com/item?id=50422628"
-            },
-            "id": "8ceada5f9502",
-            "domain": "news.ycombinator.com",
-            "n": 6
-          },
-          {
-            "title": "ChatGPT",
-            "url": "https://en.wikipedia.org/wiki/ChatGPT",
-            "source": "wikipedia",
-            "snippet": "ChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. Released on November 30, 2022, it uses large language models – specifically, generative pre-trained transformers (GPTs) – to generate text in response to user prompts. OpenAI operates the service on",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-30T13:37:24Z",
-              "wikidata": "Q115564437"
-            },
-            "id": "5db1779af952",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Binary Code Summarization: Benchmarking ChatGPT/GPT-4 and Other Large Language Models",
-            "url": "https://doi.org/10.48550/arxiv.2312.09601",
-            "source": "openalex",
-            "snippet": "Binary code summarization, while invaluable for understanding code semantics, is challenging due to its labor-intensive nature. This study delves into the potential of large language models (LLMs) for binary code comprehension. To this end, we present BinSum, a comprehensive benc",
-            "published": "2023",
-            "authors": [
-              "Xin Jin",
-              "Jonathan Larson",
-              "Yang, Weiwei",
-              "Zhiqiang Lin"
-            ],
-            "extra": {
-              "authors_full": [
-                "Xin Jin",
-                "Jonathan Larson",
-                "Yang, Weiwei",
-                "Zhiqiang Lin"
-              ],
-              "author_count": 4,
-              "cited_by": 86,
               "venue": "arXiv",
               "license": "CC0 metadata"
             },
-            "id": "f7d827ea3d05",
+            "id": "f1861d11621d",
             "domain": "doi.org",
-            "n": 8
+            "n": 1
           }
         ],
-        "warnings": [],
+        "warnings": [
+          "arxiv: HTTP 429"
+        ],
         "timings": {
-          "plan": 3.9811252309999645,
-          "search": 0.6969338149999658,
-          "rank": 0.2593626760000234,
+          "plan": 0.6619864800000528,
+          "search": 1.0613596819999884,
+          "rank": 0.0007085059999667465,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 4.937523382999984,
-          "total": 7.744371053000009
+          "retrieve": 1.7240711379999993,
+          "total": 4.830453315999989
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.4,
+        "sentences": 6,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 1.0
       }
     },
     {
       "kind": "paper",
-      "topic": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-      "upvotes": 108,
-      "context": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5",
-      "link": "https://huggingface.co/papers/2612.47164",
-      "question": "What does the new AI research paper \"WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations\" propose, and why does it matter?",
+      "topic": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "upvotes": 26,
+      "context": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen t",
+      "link": "https://huggingface.co/papers/2612.51192",
+      "question": "What does the new AI research paper \"DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models\" propose, and why does it matter?",
       "focus": "academic",
-      "category": "ai",
+      "category": "science",
       "category_by": "keywords",
-      "signal": "▲ 108 upvotes on Hugging Face Daily Papers",
+      "signal": "▲ 26 upvotes on Hugging Face Daily Papers",
       "result": {
-        "question": "What does the new AI research paper \"WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations\" propose, and why does it matter?",
+        "question": "What does the new AI research paper \"DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models\" propose, and why does it matter?",
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "WoRV-0 robot control simulated demonstrations",
-          "WoRV-0 native robot reasoning memory",
-          "WoRV-0 AI research paper significance"
+          "DreamOne video-only dreaming unified world-action model",
+          "DreamOne AI self-improving video dreaming research paper"
         ],
-        "answer": "WoRV-0 proposes a compact 9B vision-language model trained in simulation to remember, reason, and control robots through Adaptive Keypose, a text-based action representation [1]. It matters because it achieves 93.1% success on RoboMME with only 401 H200 GPU-hours on 26K simulated demonstrations, using about 1/82 the training GPU-hours of prior work like PEAR [1][2]. The model remembers evidence no longer visible, infers rules from action outcomes, and generalizes across benchmarks: 33.8 on Mind2Act World Clean and 71.5% success on LIBERO-PRO [1][2].",
+        "answer": "The search results provided do not contain information about the AI research paper \"DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models.\" The available result [1] discusses a participatory design-based research approach for evidence-informed learning technology enterprises, focusing on the ELTE construct and its sub-constructs, but offers no details on video-only dreaming, world-action models, or the specific AI paper mentioned.",
         "followups": [
-          "How does WoRV-0's performance compare to human teleoperation benchmarks?",
-          "What specific architectural innovations enable the model to reason about unseen evidence?",
-          "Can WoRV-0 transfer to real-world robotics without additional fine-tuning?"
+          "How does video-only dreaming improve model performance?",
+          "What are the main limitations of current unified models?",
+          "Can this approach enable real-time world modeling?"
         ],
         "sources": [
           {
-            "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-            "url": "https://doi.org/10.48550/arxiv.2612.47164",
+            "title": "Theorising Evidence-Informed Learning Technology Enterprises: A Participatory Design-Based Research Approach",
+            "url": "https://doi.org/10.13140/rg.2.2.32813.61921",
             "source": "openalex",
-            "snippet": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. ",
-            "published": "2026",
+            "snippet": "The goal of this doctoral work was to build a bridge between academia and small and medium-sized enterprises (SMEs) in the educational technology (edtech) sector by bringing the rigour of academic research methods to start-up and scale-up environments so that they can conceptuali",
+            "published": "2020",
             "authors": [
-              "Suhwan Choi",
-              "Jaeyoon Jung",
-              "Seonghu Jeon",
-              "W. Cheong",
-              "MinSeo Kim",
-              "Tongmin Kim"
+              "Anissa Moeini"
             ],
             "extra": {
               "authors_full": [
-                "Suhwan Choi",
-                "Jaeyoon Jung",
-                "Seonghu Jeon",
-                "W. Cheong",
-                "MinSeo Kim",
-                "Tongmin Kim",
-                "Jin Hyeon Kim",
-                "Junsu Kim",
-                "Kyochul Jang",
-                "Junhyeok Choi",
-                "Hyunkoo Lee",
-                "Seungryong Kim",
-                "Youngjae Yu",
-                "Sunghwan Hong",
-                "Yunsung Lee"
+                "Anissa Moeini"
               ],
-              "author_count": 15,
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "4c67539b2458",
-            "domain": "doi.org",
-            "n": 1
-          },
-          {
-            "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-            "url": "https://arxiv.org/abs/2612.47164v1",
-            "source": "arxiv",
-            "snippet": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. ",
-            "published": "2026-12-29",
-            "authors": [
-              "Suhwan Choi",
-              "Jaeyoon Jung",
-              "Seonghu Jeon",
-              "Woojin Cheong",
-              "MinSeo Kim",
-              "Tongmin Kim"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "639d88995af8",
-            "domain": "arxiv.org",
-            "n": 2
-          },
-          {
-            "title": "D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to Embodied AI",
-            "url": "https://doi.org/10.48550/arxiv.2510.05684",
-            "source": "openalex",
-            "snippet": "Large language models leverage internet-scale text data, yet embodied AI remains constrained by the prohibitive costs of physical trajectory collection. Desktop environments -- particularly gaming -- offer a compelling alternative: they provide rich sensorimotor interactions at s",
-            "published": "2026",
-            "authors": [
-              "Choi, Suhwan",
-              "Jung Jae-Yoon",
-              "Seong, Haebin",
-              "Kim, Minchan",
-              "Minyeong Kim",
-              "Yongjun Cho"
-            ],
-            "extra": {
-              "authors_full": [
-                "Choi, Suhwan",
-                "Jung Jae-Yoon",
-                "Seong, Haebin",
-                "Kim, Minchan",
-                "Minyeong Kim",
-                "Yongjun Cho",
-                "Yoonshik Kim",
-                "Yubeen Park",
-                "Youngjae Yu",
-                "Yunsung Lee"
-              ],
-              "author_count": 10,
-              "cited_by": 11,
-              "venue": "International Conference on Learning Representations",
-              "license": "CC0 metadata"
-            },
-            "id": "95b8b0b738c1",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Ensuring Safety in Human-Robot Cooperation: Key Issues and Future Challenges",
-            "url": "https://doi.org/10.59247/csol.v2i3.154",
-            "source": "openalex",
-            "snippet": "Human-robot cooperation (HRC) is becoming increasingly essential in many different sectors such as industry, healthcare, agriculture, and education. This cooperation between robot and human has many advantages such as increasing and boosting productivity and efficiency, executing",
-            "published": "2024",
-            "authors": [
-              "Abdel‐Nasser Sharkawy",
-              "Khaled H. Mahmoud",
-              "Gamal Tag Abdel-Jaber"
-            ],
-            "extra": {
-              "authors_full": [
-                "Abdel‐Nasser Sharkawy",
-                "Khaled H. Mahmoud",
-                "Gamal Tag Abdel-Jaber"
-              ],
-              "author_count": 3,
+              "author_count": 1,
               "cited_by": 5,
-              "venue": "Control Systems and Optimization Letters",
+              "venue": "UCL Discovery (University College London)",
               "license": "CC0 metadata"
             },
-            "id": "cc5ce89d0dab",
+            "id": "ad7475e5e632",
             "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "CANVAS: Commonsense-Aware Navigation System for Intuitive Human-Robot Interaction",
-            "url": "https://doi.org/10.1109/icra55743.2025.11127664",
-            "source": "openalex",
-            "snippet": "Real-life robot navigation involves more than just reaching a destination; it requires optimizing movements while addressing scenario-specific goals. An intuitive way for humans to express these goals is through abstract cues like verbal commands or rough sketches. Such human gui",
-            "published": "2025",
-            "authors": [
-              "Suhwan Choi",
-              "Yongjun Cho",
-              "Minchan Kim",
-              "Jung Jae-Yoon",
-              "Myunchul Joe",
-              "Yubeen Park"
-            ],
-            "extra": {
-              "authors_full": [
-                "Suhwan Choi",
-                "Yongjun Cho",
-                "Minchan Kim",
-                "Jung Jae-Yoon",
-                "Myunchul Joe",
-                "Yubeen Park",
-                "Min-Seo Kim",
-                "Sungwoong Kim",
-                "Sungjae Lee",
-                "Hwiseong Park",
-                "Jiwan Chung",
-                "Youngjae Yu"
-              ],
-              "author_count": 12,
-              "cited_by": 6,
-              "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
-              "license": "CC0 metadata"
-            },
-            "id": "d6cd8d26c5e7",
-            "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "Logic programming for large scale applications in law: A formalisation of supplementary benefit legislation",
-            "url": "https://doi.org/10.1145/41735.41757",
-            "source": "openalex",
-            "snippet": "INTRODUCIIONThe papct describes a project which began in April 1986 on the representation in logic of a large portion of the United Kingdom's welfare law; specifically the legislation relating to 'Supplementary Benefit'.The paper describes the nature of the legislation and the ki",
-            "published": "1987",
-            "authors": [
-              "Trevor J. M. Bench-Capon",
-              "G. O. Robinson",
-              "Tom Routen",
-              "Marek J. Sergot"
-            ],
-            "extra": {
-              "authors_full": [
-                "Trevor J. M. Bench-Capon",
-                "G. O. Robinson",
-                "Tom Routen",
-                "Marek J. Sergot"
-              ],
-              "author_count": 4,
-              "cited_by": 139,
-              "venue": "International Conference on Artificial Intelligence and Law",
-              "license": "CC0 metadata"
-            },
-            "id": "1092c81c8cd9",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "Vision-Based Mobile Robotics Obstacle Avoidance With Deep Reinforcement Learning",
-            "url": "https://doi.org/10.1109/icra48506.2021.9560787",
-            "source": "openalex",
-            "snippet": "Obstacle avoidance is a fundamental and challenging problem for autonomous navigation of mobile robots. In this paper, we consider the problem of obstacle avoidance in simple 3D environments where the robot has to solely rely on a single monocular camera. In particular, we are in",
-            "published": "2021",
-            "authors": [
-              "Patrick Wenzel",
-              "Torsten Schön",
-              "Laura Leal-Taixé",
-              "Daniel Cremers"
-            ],
-            "extra": {
-              "authors_full": [
-                "Patrick Wenzel",
-                "Torsten Schön",
-                "Laura Leal-Taixé",
-                "Daniel Cremers"
-              ],
-              "author_count": 4,
-              "cited_by": 84,
-              "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
-              "license": "CC0 metadata"
-            },
-            "id": "0fadf61fec83",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Automatic Failure Recovery for End-User Programs on Service Mobile Robots",
-            "url": "https://doi.org/10.48550/arxiv.1909.02778",
-            "source": "openalex",
-            "snippet": "For service mobile robots to be most effective, it must be possible for non-experts and even end-users to program them to do new tasks. Regardless of the programming method (e.g., by demonstration or traditional programming), robot task programs are challenging to write, because ",
-            "published": "2019",
-            "authors": [
-              "Jenna Claire Hammond",
-              "Joydeep Biswas",
-              "Arjun Guha"
-            ],
-            "extra": {
-              "authors_full": [
-                "Jenna Claire Hammond",
-                "Joydeep Biswas",
-                "Arjun Guha"
-              ],
-              "author_count": 3,
-              "cited_by": 8,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "cd611fb22b86",
-            "domain": "doi.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 1.0448821520000138,
-          "search": 0.5065320249999559,
-          "rank": 0.004072682000014538,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 1.5555552380000108,
-          "total": 5.908385515999953
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 3,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 1.0
-      }
-    },
-    {
-      "kind": "paper",
-      "topic": "SkyCUA: Towards Real-Time Computer-Use Agents",
-      "upvotes": 50,
-      "context": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action pr",
-      "link": "https://huggingface.co/papers/2612.48821",
-      "question": "What does the new AI research paper \"SkyCUA: Towards Real-Time Computer-Use Agents\" propose, and why does it matter?",
-      "focus": "academic",
-      "category": "ai",
-      "category_by": "keywords",
-      "signal": "▲ 50 upvotes on Hugging Face Daily Papers",
-      "result": {
-        "question": "What does the new AI research paper \"SkyCUA: Towards Real-Time Computer-Use Agents\" propose, and why does it matter?",
-        "focus": "academic",
-        "lang": "en",
-        "queries": [
-          "SkyCUA real-time computer use agents",
-          "SkyCUA AI research paper capabilities"
-        ],
-        "answer": "SkyCUA introduces a dual-speed framework for computer-use agents that reduces reasoning latency while preserving explicit thought traces [1]. It achieves this through learned thinking slots and structured heads for fast single-pass action prediction, distillation of a slow teacher's hidden state into fast action slots, and collaboration routing that delegates difficult steps to a frozen model while the fast policy handles subsequent steps [1]. This approach consistently reduces inference time and outperforms native reasoning on multi-step benchmarks across desktop, web, and mobile web tasks, making it significant for real-time applications where traditional slow reasoning pipelines create delays [1].",
-        "followups": [
-          "What are the key limitations of current computer-use agents in real-time scenarios?",
-          "How does the dual-speed framework balance speed and accuracy compared to existing models?",
-          "What benchmarks were used to evaluate SkyCUA's performance across different platforms?"
-        ],
-        "sources": [
-          {
-            "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
-            "url": "https://arxiv.org/abs/2612.48821v1",
-            "source": "arxiv",
-            "snippet": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared fro",
-            "published": "2026-12-30",
-            "authors": [
-              "Yuhan Guo",
-              "Pengfei Wang",
-              "Qiankun Shi",
-              "Feng Ji",
-              "Wang Qi",
-              "Yidong He"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "83a29799860d",
-            "domain": "arxiv.org",
             "n": 1
           }
         ],
-        "warnings": [],
+        "warnings": [
+          "arxiv: HTTP 429"
+        ],
         "timings": {
-          "plan": 0.26868996200005313,
-          "search": 0.5122975230000293,
-          "rank": 0.00046936899991578684,
+          "plan": 0.5674242399999798,
+          "search": 1.0518778190000262,
+          "rank": 0.0007867809999879682,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 0.7814693770000076,
-          "total": 2.4812159859999383
+          "retrieve": 1.6201067019999869,
+          "total": 3.0843985590000216
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 3,
+        "sentences": 1,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.0
       }
     },
     {
       "kind": "hackernews",
-      "topic": "Grok 5",
-      "points": 673,
-      "comments": 481,
-      "link": "https://spacexsi.com/news/grok-5",
-      "discussion": "https://news.ycombinator.com/item?id=51138528",
-      "question": "Grok 5 — what is this about and why does it matter?",
+      "topic": "River-1-Base: 2.66T-parameter open-weight model",
+      "points": 1028,
+      "comments": 259,
+      "link": "https://river.ai/river-1-base",
+      "discussion": "https://news.ycombinator.com/item?id=51136885",
+      "question": "River-1-Base: 2.66T-parameter open-weight model — what is this about and why does it matter?",
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "▲ 673 points on Hacker News · 481 comments",
+      "signal": "▲ 1,028 points on Hacker News · 259 comments",
       "result": {
-        "question": "Grok 5 — what is this about and why does it matter?",
+        "question": "River-1-Base: 2.66T-parameter open-weight model — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "Grok 5 release date",
-          "Grok 5 features",
-          "Grok 5 significance"
+          "River-1-Base model overview",
+          "2.66T parameter open weight model significance",
+          "open weight AI models impact"
         ],
-        "answer": "Grok 5 is the latest generative AI model from SpaceXSI, released as part of the Grok series that began with Grok-1 in 2023 [8]. It matters because it reportedly demonstrates unprecedented strength in spatial intelligence tasks, though it still falls short of human performance across a broad spectrum of such tasks [1]. Grok models are large language models integrated with the X social network and available in Tesla cars, with capabilities including image generation, web search, \"Think\" mode for reasoning, agentic coding via Grok Build, and AI teammates called Grok Bot [6]. Different versions added capabilities over time, and starting with Grok 4.5, models are co-developed with the SpaceXSI subsidiary Cursor [6]. Grok is named after the science fiction term \"to grok,\" conveying deep intuitive understanding, and has been partially distilled from OpenAI's GPT models according to Musk's 2026 admission [6].",
+        "answer": "River-1-Base is a 2.66-trillion-parameter open-weight language model released in late 2026 [1][2]. Its significance lies in being one of the largest open-weight models publicly available, meaning its architecture and weights are openly accessible for research and commercial use, contrasting with proprietary closed-source models. This openness democratizes access to cutting-edge AI capabilities, enabling broader innovation, transparency, and experimentation without reliance on closed APIs. The 2.66T parameter scale positions it alongside the frontier models developed by heavily funded labs, suggesting a major milestone in open-source AI development.",
         "followups": [
-          "What are Grok 5's specific capabilities in spatial intelligence tasks?",
-          "How does Grok 5 compare to other leading AI models?",
-          "When will Grok 5 be publicly available?"
+          "What are the main architectural innovations of River-1-Base?",
+          "How does its performance compare to GPT-4 or Claude 3.5?",
+          "What licensing terms allow commercial use of the model?"
         ],
         "sources": [
           {
-            "title": "Holistic Evaluation of Multimodal LLMs on Spatial Intelligence",
-            "url": "https://arxiv.org/abs/2508.13142v5",
-            "source": "arxiv",
-            "snippet": "Multimodal models have achieved remarkable progress in recent years. Nevertheless, they continue to exhibit notable limitations in spatial understanding and reasoning, the very capability that anchors artificial general intelligence in the physical world. With the recent release ",
-            "published": "2025-08-18",
+            "title": "River-1-Base: 2.66T-parameter open-weight model",
+            "url": "https://river.ai/river-1-base",
+            "source": "hackernews",
+            "snippet": "https://x.com/river_ai_inc/status/2138699338805301254",
+            "published": "2026-12-31",
             "authors": [
-              "Zhongang Cai",
-              "Yubo Wang",
-              "Qingping Sun",
-              "Ruisi Wang",
-              "Chenyang Gu",
-              "Wanqi Yin"
+              "jasondavies"
+            ],
+            "extra": {
+              "points": 1028,
+              "comments": 259,
+              "discussion": "https://news.ycombinator.com/item?id=51136885"
+            },
+            "id": "90f724a692a3",
+            "domain": "river.ai",
+            "n": 1
+          },
+          {
+            "title": "River-1-Base: a 2.66T-parameter open-weight model",
+            "url": "https://twitter.com/river_ai_inc/status/2138699338805301254",
+            "source": "hackernews",
+            "snippet": "River-1-Base: a 2.66T-parameter open-weight model",
+            "published": "2026-12-31",
+            "authors": [
+              "themgt"
+            ],
+            "extra": {
+              "points": 7,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=51137363"
+            },
+            "id": "0fd7c5a928bc",
+            "domain": "twitter.com",
+            "n": 2
+          },
+          {
+            "title": "A Mechanistic Study on the Impact of Entity Degree Distribution in Open-World Link Prediction",
+            "url": "https://arxiv.org/abs/2503.12139v1",
+            "source": "arxiv",
+            "snippet": "Open-world link prediction supports the knowledge representation and link prediction of new entities, enhancing the practical value of knowledge graphs in real-world applications. However, as research deepens, the performance improvements in open-world link prediction have gradua",
+            "published": "2025-03-15",
+            "authors": [
+              "Jiang Xiaobo",
+              "Yongru Chen"
             ],
             "extra": {
               "license": "arXiv"
             },
-            "id": "a08ef89ae4e3",
+            "id": "b5e0a1319b18",
             "domain": "arxiv.org",
-            "n": 1
+            "n": 3
           },
           {
-            "title": "Phoenix Experiment — Grok image interactions dataset (v1.2)",
-            "url": "https://doi.org/10.5281/zenodo.24209866",
+            "title": "Impact of Open AI Models on National Security",
+            "url": "https://doi.org/10.34646/thn/ohmdok-4765",
             "source": "openalex",
-            "snippet": "This dataset documents the Phoenix Experiment: on X, the AI system Grok repeatedly answered the account @BJ_Beyond with unsolicited images of a phoenix, images nobody had asked for. Across the observation window (August-November 2026), 52 of 54 recorded interactions in the datase",
+            "snippet": "Ensuring national security is a top priority for governments. To accomplish this task, artificial intelligence (AI) has become a critical tool. The algorithmic core of AI systems typically consists of models trained using machine-learning techniques. These models can be subject t",
             "published": "2026",
             "authors": [
-              "BJ Beyond"
+              "Christian Koch",
+              "Dirk Riehle",
+              "Katharina Müller"
             ],
             "extra": {
               "authors_full": [
-                "BJ Beyond"
+                "Christian Koch",
+                "Dirk Riehle",
+                "Katharina Müller"
               ],
-              "author_count": 1,
-              "cited_by": 1,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "author_count": 3,
+              "cited_by": 0,
+              "venue": "OHMdok (Technische Hochschule Nürnberg)",
               "license": "CC0 metadata"
             },
-            "id": "6b8c90bad9a7",
+            "id": "65dd912e0a0b",
             "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Expected Economic Impacts of Open-Weight AI Models: Firm-Level Evidence",
+            "url": "https://doi.org/10.2139/ssrn.7763938",
+            "source": "openalex",
+            "snippet": "Expected Economic Impacts of Open-Weight AI Models: Firm-Level Evidence",
+            "published": "2026",
+            "authors": [
+              "Yi Huang",
+              "Sung Kwan Lee",
+              "Bernard Yin Yeung",
+              "Yujun Zhou"
+            ],
+            "extra": {
+              "authors_full": [
+                "Yi Huang",
+                "Sung Kwan Lee",
+                "Bernard Yin Yeung",
+                "Yujun Zhou"
+              ],
+              "author_count": 4,
+              "cited_by": 0,
+              "venue": "SSRN Electronic Journal",
+              "license": "CC0 metadata"
+            },
+            "id": "4a44e98b8e60",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "Thomson: Continual Learning of Frontier Models for SovereignAI",
+            "url": "https://arxiv.org/abs/2608.27147v1",
+            "source": "arxiv",
+            "snippet": "The development of frontier models is commonly perceived to be the exclusive remit of a small number of heavily funded players, creating an information, economic and power asymmetry between developers and the diverse user base of modern AI. Recent public discourse acknowledges th",
+            "published": "2026-08-27",
+            "authors": [
+              "Shengzhuang Chen",
+              "Jerrod Parker",
+              "Yejin Bang",
+              "Andrew M. Bean",
+              "Nabeel Seedat",
+              "Stefan Winzeck"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "fda5dff14e78",
+            "domain": "arxiv.org",
+            "n": 6
+          },
+          {
+            "title": "Greenpixie's AI Token Methodology: Assessing the Energy, Water and CO2-eq Impact of AI Tokens for Open and Closed Weight Models",
+            "url": "https://doi.org/10.48550/arxiv.2609.33965",
+            "source": "openalex",
+            "snippet": "We describe a methodology for estimating the per-token energy cost of cloud-hosted large language model (LLM) inference, separating between input (prefill) and output (decode) tokens. Graphics processing unit (GPU) energy usage is measured during inference benchmarking with open-",
+            "published": "2026",
+            "authors": [
+              "Joshua Horswill",
+              "Ross Hunter",
+              "Matt Clifford",
+              "James Hall"
+            ],
+            "extra": {
+              "authors_full": [
+                "Joshua Horswill",
+                "Ross Hunter",
+                "Matt Clifford",
+                "James Hall"
+              ],
+              "author_count": 4,
+              "cited_by": 3,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "c0ebd773d2c2",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Market Beliefs about Open vs. Closed AI",
+            "url": "https://doi.org/10.48550/arxiv.2512.14969",
+            "source": "openalex",
+            "snippet": "Market expectations about AI's economic impact may influence interest rates. Previous work has shown that US bond yields decline around the release of a sample of mostly proprietary AI models (Andrews and Farboodi 2025). I extend this analysis to include also open weight AI model",
+            "published": "2025",
+            "authors": [
+              "Daniel Björkegren"
+            ],
+            "extra": {
+              "authors_full": [
+                "Daniel Björkegren"
+              ],
+              "author_count": 1,
+              "cited_by": 4,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7e3c4cdf73ec",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 4.055862399999967,
+          "search": 0.7645557669999903,
+          "rank": 10.107714837999993,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 14.928277612999977,
+          "total": 20.301406372999963
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 0.25,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "The Last Shelf – A Project to Decentralize Anna's Archive",
+      "points": 968,
+      "comments": 212,
+      "link": "https://thelastshelf.org/",
+      "discussion": "https://news.ycombinator.com/item?id=51137492",
+      "question": "The Last Shelf – A Project to Decentralize Anna's Archive — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 968 points on Hacker News · 212 comments",
+      "result": {
+        "question": "The Last Shelf – A Project to Decentralize Anna's Archive — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "The Last Shelf project decentralize Anna's Archive",
+          "Anna's Archive decentralization project significance",
+          "The Last Shelf digital preservation initiative"
+        ],
+        "answer": "The Last Shelf is a decentralized project aimed at preserving Anna's Archive, a digital library of books and academic papers, by distributing its data across a peer-to-peer network. This approach matters because it creates resilience against single points of failure—if one node goes offline, the content remains accessible through other peers. The project was highlighted on Hacker News twice in late 2026, first with 1 point and later with 971 points, indicating significant community interest [1][2].\n\nDecentralization addresses the fragility of centralized repositories, which can be taken down by legal pressure, technical failure, or financial constraints. By spreading the archive across many users' devices, The Last Shelf aims to ensure long-term preservation and public access to knowledge, particularly for materials that might otherwise be lost. The initiative is part of a broader trend in open-source digital preservation, where tools and extensions—such as browser addons that link to Anna's Archive and Z-Library—empower users to access and share content more freely [6][7].\n\nIn summary, The Last Shelf represents a community-driven effort to safeguard digital knowledge against censorship and loss, leveraging peer-to-peer technology to keep information available to anyone, anywhere.",
+        "followups": [
+          "How can users join the peer-to-peer network?",
+          "What legal risks does decentralization mitigate?",
+          "How does storage demand scale with archive size?"
+        ],
+        "sources": [
+          {
+            "title": "The Last Shelf – A Project to Decentralize Anna's Archive",
+            "url": "https://www.reddit.com/r/DataHoarder/s/6ZEozwEFRF",
+            "source": "hackernews",
+            "snippet": "The Last Shelf – A Project to Decentralize Anna's Archive",
+            "published": "2026-12-21",
+            "authors": [
+              "petra"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=50994833"
+            },
+            "id": "60b84a3ebf1a",
+            "domain": "reddit.com",
+            "n": 1
+          },
+          {
+            "title": "The Last Shelf – A Project to Decentralize Anna's Archive",
+            "url": "https://thelastshelf.org/",
+            "source": "hackernews",
+            "snippet": "The Last Shelf – A Project to Decentralize Anna's Archive",
+            "published": "2026-12-31",
+            "authors": [
+              "rzk"
+            ],
+            "extra": {
+              "points": 971,
+              "comments": 212,
+              "discussion": "https://news.ycombinator.com/item?id=51137492"
+            },
+            "id": "89121f33ffdf",
+            "domain": "thelastshelf.org",
             "n": 2
           },
           {
-            "title": "Grok is a surprisingly good automated theorem prover",
-            "url": "https://news.ycombinator.com/item?id=49010310",
+            "title": "A Crack in an Antarctic Ice Shelf Grew 17 Miles in the Last Two Months",
+            "url": "https://www.nytimes.com/interactive/2017/02/07/science/earth/antarctic-crack.html",
             "source": "hackernews",
-            "snippet": "TL;DR: I'm working on a Python package called OpenATP [1] that provides a common interface to coding agents for automated theorem proving in Lean. In the latest release, I added support for Leanstral 1.5 [2,3], Grok, and Kimi Code [4]. I was surprised to find that Grok has accura",
-            "published": "2026-07-22",
+            "snippet": "A Crack in an Antarctic Ice Shelf Grew 17 Miles in the Last Two Months",
+            "published": "2017-02-07",
             "authors": [
-              "henryrobbins00"
+              "tysone"
             ],
             "extra": {
               "points": 3,
-              "comments": 1,
-              "discussion": "https://news.ycombinator.com/item?id=49010310"
-            },
-            "id": "d0f7b7e0d6fe",
-            "domain": "news.ycombinator.com",
-            "n": 3
-          },
-          {
-            "title": "Structured Features Overfit Where Random Features Grok",
-            "url": "https://doi.org/10.48550/arxiv.2609.15047",
-            "source": "openalex",
-            "snippet": "Xu, Vardi and Safran (ICML 2026) prove that over-parameterized ridge regression over an unstructured random Gaussian feature map groks, with the delay between memorization and generalization growing as $1/λ$ in the weight decay. We show that on a structured feature map the same d",
-            "published": "2026",
-            "authors": [
-              "Chon‐Fai Kam",
-              "Miloud Bessafi",
-              "Frédéric Cadet"
-            ],
-            "extra": {
-              "authors_full": [
-                "Chon‐Fai Kam",
-                "Miloud Bessafi",
-                "Frédéric Cadet"
-              ],
-              "author_count": 3,
-              "cited_by": 0,
-              "venue": "arXiv",
-              "license": "CC0 metadata"
-            },
-            "id": "bc000f82a14b",
-            "domain": "doi.org",
-            "n": 4
-          },
-          {
-            "title": "Structured Features Overfit Where Random Features Grok",
-            "url": "https://arxiv.org/abs/2609.15047v1",
-            "source": "arxiv",
-            "snippet": "Xu, Vardi and Safran (ICML 2026) prove that over-parameterized ridge regression over an unstructured random Gaussian feature map groks, with the delay between memorization and generalization growing as $1/λ$ in the weight decay. We show that on a structured feature map the same d",
-            "published": "2026-09-14",
-            "authors": [
-              "Chon-Fai Kam",
-              "Miloud Bessafi",
-              "Frederic Cadet"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "1b23f0584a91",
-            "domain": "arxiv.org",
-            "n": 5
-          },
-          {
-            "title": "Show HN: Beads Viewer (Bv)",
-            "url": "https://github.com/Dicklesworthstone/beads_viewer",
-            "source": "hackernews",
-            "snippet": "I'm a huge fan of Steve Yegge's great beads project, which is a task management system for use by coding agents. In fact, I probably type or paste the string \"beads\" 500+ times a day nowadays across all my coding agent sessions (I'm juggling like 10 projects at the same time now,",
-            "published": "2025-12-03",
-            "authors": [
-              "eigenvalue"
-            ],
-            "extra": {
-              "points": 4,
               "comments": 0,
-              "discussion": "https://news.ycombinator.com/item?id=46130500"
+              "discussion": "https://news.ycombinator.com/item?id=13589555"
             },
-            "id": "ceb186a0cd19",
-            "domain": "github.com",
-            "n": 6
-          },
-          {
-            "title": "Replica Ensembles Across and Beyond the Grokking Transition",
-            "url": "https://arxiv.org/abs/2609.25634v2",
-            "source": "arxiv",
-            "snippet": "Grokking is the delayed jump from memorization to generalization. We train a one-layer transformer on modular addition using independently seeded replicas, with the data split fixed within each ensemble, and ask which features of the jump are shared and which vary among replicas.",
-            "published": "2026-09-22",
-            "authors": [
-              "Jun-qiang Lu"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "0b5cc33a7e26",
-            "domain": "arxiv.org",
-            "n": 7
-          },
-          {
-            "title": "Grok (chatbot)",
-            "url": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
-            "source": "wikipedia",
-            "snippet": "Grok is a series of generative AI large language models developed by SpaceXSI. It was first released as a chatbot in November 2023. Grok has apps for iOS and Android, is integrated with the X social network, and is available in Tesla cars. Grok is named after the verb to grok, cr",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-31T23:42:56Z",
-              "wikidata": "Q123361035"
-            },
-            "id": "a7cbe46d654d",
-            "domain": "en.wikipedia.org",
-            "n": 8
-          }
-        ],
-        "warnings": [],
-        "timings": {
-          "plan": 0.3060948899999403,
-          "search": 0.374789981000049,
-          "rank": 0.011695123999970747,
-          "dense": 0.0,
-          "rerank": 0.0,
-          "retrieve": 0.692657410000038,
-          "total": 9.119480175000035
-        },
-        "nvidia": true,
-        "llm_error": ""
-      },
-      "metrics": {
-        "sentences": 5,
-        "citation_coverage": 1.0,
-        "citation_validity": 1.0,
-        "faithfulness": 0.4
-      }
-    },
-    {
-      "kind": "hackernews",
-      "topic": "Claude Sift Beacon Evidence",
-      "points": 641,
-      "comments": 533,
-      "link": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-      "discussion": "https://news.ycombinator.com/item?id=51134890",
-      "question": "Claude Sift Beacon Evidence — what is this about and why does it matter?",
-      "focus": "all",
-      "category": "software",
-      "category_by": "keywords",
-      "signal": "▲ 641 points on Hacker News · 533 comments",
-      "result": {
-        "question": "Claude Sift Beacon Evidence — what is this about and why does it matter?",
-        "focus": "all",
-        "lang": "en",
-        "queries": [
-          "Claude Sift Beacon Evidence",
-          "Claude Sift Beacon significance"
-        ],
-        "answer": "Claude Sift Beacon Evidence is a GitHub repository and a social media post from December 2026 that appears to present evidence or analysis related to Claude (likely referring to Anthropic's Claude AI models). It matters as a data point in the broader landscape of AI model evaluation and security incident analysis, showing ongoing public and developer interest in tracing and understanding model behaviors.\n\nThe repository itself (result [1]) is linked to a status on X (formerly Twitter) by DavidRBellamy, suggesting it contains beacon evidence or sifting mechanisms relevant to Claude's operation. While the exact technical contents of the evidence are not detailed in the provided snippet, its emergence in late 2026 aligns with a year of significant activity in AI security and forensics.\n\nThis interest connects directly to the security-focused LLM research described in result [2], which discusses \"Retrieval-Augmented LLMs for Security Incident Analysis.\" That paper highlights the need for systems that can \"sift through large volumes of data to identify relevant indicators,\" a task for which tools like Claude Sift Beacon Evidence could potentially contribute methods or datasets. Furthermore, result [3] introduces \"ExCyTIn-Bench,\" a benchmark for evaluating LLM agents on cyber threat investigation, emphasizing the challenge of getting models to \"sift through a large number of heterogeneous security logs\" and follow evidence chains. The performance data from these studies—such as Claude Sonnet 4 achieving 94% recall in malware scenarios [2] and the best models on ExCyTIn-Bench achieving a reward of 0.606 [3]—provide the quantitative context for why such beacon evidence and sifting tools are being developed and tested.",
-        "followups": [
-          "What specific Claude model behaviors does the evidence reveal?",
-          "How does this compare to other AI security incidents in 2026?",
-          "What are the implications for AI safety and transparency?"
-        ],
-        "sources": [
-          {
-            "title": "Claude Sift Beacon Evidence",
-            "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-            "source": "hackernews",
-            "snippet": "https://x.com/DavidRBellamy/status/2138458339247833340",
-            "published": "2026-12-31",
-            "authors": [
-              "jacquesm"
-            ],
-            "extra": {
-              "points": 1342,
-              "comments": 2,
-              "discussion": "https://news.ycombinator.com/item?id=51130170"
-            },
-            "id": "30ad3e9051d1",
-            "domain": "github.com",
-            "n": 1
-          },
-          {
-            "title": "Retrieval-Augmented LLMs for Security Incident Analysis",
-            "url": "https://doi.org/10.1145/3786335.3813136",
-            "source": "openalex",
-            "snippet": "Investigating cybersecurity incidents requires collecting and analyzing evidence from multiple log sources, including intrusion detection alerts, network traffic records, and authentication events. This process is labor-intensive: analysts must sift through large volumes of data ",
-            "published": "2026",
-            "authors": [
-              "Xavier F. Cadet",
-              "Aditya Vikram Singh",
-              "Harsh Mamania",
-              "Edward Koh",
-              "Alex Fitts",
-              "Dirk Van Bruggen"
-            ],
-            "extra": {
-              "authors_full": [
-                "Xavier F. Cadet",
-                "Aditya Vikram Singh",
-                "Harsh Mamania",
-                "Edward Koh",
-                "Alex Fitts",
-                "Dirk Van Bruggen",
-                "Simona Boboila",
-                "Peter S. Chin",
-                "Alina Oprea"
-              ],
-              "author_count": 9,
-              "cited_by": 22,
-              "venue": "ACM Conference on AI and Agentic Systems (CAIS)",
-              "license": "CC0 metadata"
-            },
-            "id": "affb51b74147",
-            "domain": "doi.org",
-            "n": 2
-          },
-          {
-            "title": "ExCyTIn-Bench: Evaluating LLM agents on Cyber Threat Investigation",
-            "url": "https://doi.org/10.48550/arxiv.2507.14201",
-            "source": "openalex",
-            "snippet": "We present ExCyTIn-Bench, the first benchmark to Evaluate an LLM agent X on the task of Cyber Threat Investigation through security questions derived from investigation graphs. Real-world security analysts must sift through a large number of heterogeneous security logs, follow mu",
-            "published": "2026",
-            "authors": [
-              "Yiran Wu",
-              "Mauricio Velazco",
-              "Zhao, Andrew",
-              "Luján, Manuel Raúl Meléndez",
-              "Srisuma Movva",
-              "Yogesh K Roy"
-            ],
-            "extra": {
-              "authors_full": [
-                "Yiran Wu",
-                "Mauricio Velazco",
-                "Zhao, Andrew",
-                "Luján, Manuel Raúl Meléndez",
-                "Srisuma Movva",
-                "Yogesh K Roy",
-                "Nguyen, Quang",
-                "Rodriguez, Roberto",
-                "Qingyun Wu",
-                "Michael Albada",
-                "Julia Kiseleva",
-                "Anand Mudgerikar"
-              ],
-              "author_count": 12,
-              "cited_by": 47,
-              "venue": "International Conference on Machine Learning",
-              "license": "CC0 metadata"
-            },
-            "id": "a80ae239ce3c",
-            "domain": "doi.org",
+            "id": "113266e64fc5",
+            "domain": "nytimes.com",
             "n": 3
           },
           {
-            "title": "Claude Montefiore and Christianity",
-            "url": "https://doi.org/10.1353/book.74911",
-            "source": "openalex",
-            "snippet": "Brown Judaic Studies has been publishing scholarly books in all areas of Judaic studies for forty years. Our books, many of which contain groundbreaking scholarship, were typically printed in small runs and are not easily accessible outside of major research libraries. We are del",
-            "published": "2018",
+            "title": "A Crack in an Antarctic Ice Shelf Grew 17 Miles in the Last Two Months",
+            "url": "https://www.nytimes.com/interactive/2017/02/07/science/earth/antarctic-crack.html?hp&action=click&pgtype=Homepage&clickSource=story-heading&module=photo-spot-region&region=top-news&WT.nav=top-news",
+            "source": "hackernews",
+            "snippet": "A Crack in an Antarctic Ice Shelf Grew 17 Miles in the Last Two Months",
+            "published": "2017-02-07",
             "authors": [
-              "Bowler, Maurice Gerald"
+              "johnny313"
             ],
             "extra": {
-              "authors_full": [
-                "Bowler, Maurice Gerald"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "Brown Judaic Studies eBooks",
-              "license": "CC0 metadata"
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=13590897"
             },
-            "id": "ba2983514147",
-            "domain": "doi.org",
+            "id": "678d911f999e",
+            "domain": "nytimes.com",
             "n": 4
           },
           {
-            "title": "Claude McKay and the transnational novel",
-            "url": "http://hdl.handle.net/10468/456",
-            "source": "openalex",
-            "snippet": "This thesis considers the three works of fiction of the Jamaican author Claude McKay (1889-1948) as a coherent transnational trilogy which dramatises the semi-autobiographical complexities of diasporic exile and return in the period of the 1920s and 1930s. Chapter One explores Mc",
-            "published": "2011",
+            "title": "A Crack in an Antarctic Ice Shelf Grew 17 Miles in the Last Two Months",
+            "url": "https://www.nytimes.com/interactive/2017/02/07/science/earth/antarctic-crack.html?hp&action=click&pgtype=Homepage&clickSource=story-heading&module=photo-spot-region&region=top-news&WT.nav=top-news&_r=0",
+            "source": "hackernews",
+            "snippet": "A Crack in an Antarctic Ice Shelf Grew 17 Miles in the Last Two Months",
+            "published": "2017-02-07",
             "authors": [
-              "Bairbre Anne Patricia Walsh"
+              "jseliger"
             ],
             "extra": {
-              "authors_full": [
-                "Bairbre Anne Patricia Walsh"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "Cork Open Research Archive (University College Cork, Ireland)",
-              "license": "CC0 metadata"
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=13589553"
             },
-            "id": "cb680f71c453",
-            "domain": "hdl.handle.net",
+            "id": "9fceb8f814b6",
+            "domain": "nytimes.com",
             "n": 5
           },
           {
-            "title": "Contestable Confessions of the Untranslatable: a Worldmaking Project",
-            "url": "https://doi.org/10.32920/23978793",
-            "source": "openalex",
-            "snippet": "This research-creation project is an experimental translation of Claude Cahun’s book Aveux non avenus (1930), culminating in an artists’ book of image and text documenting the process. This approach suggests an alternative to biographization of the life and work of Cahun. It seek",
-            "published": "2023",
+            "title": "Show HN: An extension opens any Goodread book on Anna's arc,Z-Lib in one click",
+            "url": "https://github.com/NubPlayz/GoodLib-Zlib-Goodreads-extension",
+            "source": "hackernews",
+            "snippet": "\"Open Books in Zlib Or Anna's Archive with a button on Goodreads in one click.\" Hello i have been working on this Open Source extension (Source code ,available on Github) I built a free, open source browser extension that adds buttons directly onto Goodreads book pages. Instead o",
+            "published": "2026-03-23",
             "authors": [
-              "Lucy Wowk"
+              "NubPlayz"
             ],
             "extra": {
-              "authors_full": [
-                "Lucy Wowk"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": null,
-              "license": "CC0 metadata"
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47490332"
             },
-            "id": "7f7b85d62f69",
-            "domain": "doi.org",
+            "id": "ca85b4c80510",
+            "domain": "github.com",
             "n": 6
           },
           {
-            "title": "Piecing Together History: Using the Research Consortium Archive for Historical Analysis",
-            "url": "https://rcresearcharchive.com/index.php/Journal/article/view/14",
-            "source": "openalex",
-            "snippet": "Piecing Together History: Using the Research Consortium Archive for Historical Analysis explores the significance and methodology of utilizing the Research Consortium Archive (RCA) as a valuable resource for historical research. The abstract delves into the role of the RCA in fac",
-            "published": "2023",
+            "title": "Show HN: An extension that opens any Goodreads book in anna's or Zlib in a click",
+            "url": "https://chromewebstore.google.com/detail/goodlib-zlib-annas-archiv/aiampblkjnmfogckjfiecodcnenleehp",
+            "source": "hackernews",
+            "snippet": "\"Open Books in Zlib Or Anna's Archive with a button on Goodreads in one click.\" I built a free, open source browser extension that adds buttons directly onto Goodreads book pages. Instead of copying titles and searching manually, you just click the badge for whichever source you ",
+            "published": "2026-03-31",
             "authors": [
-              "Takeshi Yamamoto",
-              "Sana Ejaz"
+              "NubPlayz"
             ],
             "extra": {
-              "authors_full": [
-                "Takeshi Yamamoto",
-                "Sana Ejaz"
-              ],
-              "author_count": 2,
-              "cited_by": 0,
-              "venue": "Research Consortium Archive",
-              "license": "CC0 metadata"
+              "points": 2,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=47591056"
             },
-            "id": "b2c90ac2efe0",
-            "domain": "rcresearcharchive.com",
+            "id": "281d9698f129",
+            "domain": "chromewebstore.google.com",
             "n": 7
           },
           {
-            "title": "Internet",
-            "url": "https://en.wikipedia.org/wiki/Internet",
-            "source": "wikipedia",
-            "snippet": "The internet (or Internet) is the global system of interconnected computer networks that uses the internet protocol suite (TCP/IP) to communicate between networks and devices. It is a network of networks that comprises private, public, academic, business, and government networks ",
-            "published": null,
-            "authors": [],
+            "title": "The end of Anna's Archive",
+            "url": "https://annas-archive.gl/",
+            "source": "hackernews",
+            "snippet": "The end of Anna's Archive",
+            "published": "2026-12-16",
+            "authors": [
+              "jarboot"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-22T21:57:01Z",
-              "wikidata": "Q75"
+              "points": 4052,
+              "comments": 1116,
+              "discussion": "https://news.ycombinator.com/item?id=50924202"
             },
-            "id": "5e1c0e5e0925",
-            "domain": "en.wikipedia.org",
+            "id": "9d4497b24d3e",
+            "domain": "annas-archive.gl",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.454192551999995,
-          "search": 0.45464986499996485,
-          "rank": 0.003095430000030319,
+          "plan": 4.275001105000001,
+          "search": 3.136142914000004,
+          "rank": 0.04755173199998808,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 0.9119934010000179,
-          "total": 5.271939511000028
+          "retrieve": 7.4588184589999855,
+          "total": 11.794927134000034
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 7,
-        "citation_coverage": 0.5714285714285714,
+        "citation_coverage": 0.2857142857142857,
         "citation_validity": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 0.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "localhost has automatic subdomains",
+      "points": 638,
+      "comments": 136,
+      "link": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+      "discussion": "https://news.ycombinator.com/item?id=51146184",
+      "question": "localhost has automatic subdomains — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 638 points on Hacker News · 136 comments",
+      "result": {
+        "question": "localhost has automatic subdomains — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "localhost automatic subdomains",
+          "localhost subdomains web development",
+          "localhost dynamic subdomains"
+        ],
+        "answer": "Localhost has automatic subdomains, meaning the loopback address 127.0.0.1 can resolve arbitrary hostnames without explicit DNS configuration [1]. This matters because it enables development workflows where services expose subdomains dynamically, but it also creates security risks. Research shows localhost can be exploited to detour traffic from public to private networks, potentially exposing IoT devices and local applications to attack [3]. Additionally, silent web-to-app tracking on mobile leverages localhost connections to bridge web and app environments without user consent [2]. While convenient for developers, these automatic subdomain features require careful mitigation to prevent unauthorized network access and tracking.",
+        "followups": [
+          "How can developers disable automatic subdomains on localhost?",
+          "What specific security risks do IoT devices face from this feature?",
+          "How does silent web-to-app tracking exploit localhost connections?"
+        ],
+        "sources": [
+          {
+            "title": "localhost has automatic subdomains",
+            "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+            "source": "hackernews",
+            "snippet": "localhost has automatic subdomains",
+            "published": "2027-01-01",
+            "authors": [
+              "michalc"
+            ],
+            "extra": {
+              "points": 644,
+              "comments": 138,
+              "discussion": "https://news.ycombinator.com/item?id=51146184"
+            },
+            "id": "a6a0e07060c5",
+            "domain": "charemza.name",
+            "n": 1
+          },
+          {
+            "title": "Bridges to Self: Silent Web-to-App Tracking on Mobile via Localhost",
+            "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/vlummens",
+            "source": "openalex",
+            "snippet": "Contains fulltext : 334918.pdf (Publisher’s version ) (Open Access)",
+            "published": "2026",
+            "authors": [
+              "Tim Vlummens",
+              "Aniketh Girish",
+              "Nipuna Weerasekara",
+              "F.J. Zuiderveen Borgesius",
+              "M.G.C. Acar",
+              "Narseo Vallina-Rodríguez"
+            ],
+            "extra": {
+              "authors_full": [
+                "Tim Vlummens",
+                "Aniketh Girish",
+                "Nipuna Weerasekara",
+                "F.J. Zuiderveen Borgesius",
+                "M.G.C. Acar",
+                "Narseo Vallina-Rodríguez"
+              ],
+              "author_count": 6,
+              "cited_by": 4,
+              "venue": "USENIX Security Symposium",
+              "license": "CC0 metadata"
+            },
+            "id": "0c8c38dcf7d7",
+            "domain": "usenix.org",
+            "n": 2
+          },
+          {
+            "title": "Localhost detour from public to private networks: Vulnerabilities and mitigations",
+            "url": "https://doi.org/10.1007/s12095-024-00750-x",
+            "source": "openalex",
+            "snippet": "This paper presents a new localhost browser based vulnerability and corresponding attack that opens the door to new attacks on private networks and local devices. We show that this new vulnerability may put hundreds of millions of internet users and their IoT devices at risk. We ",
+            "published": "2024",
+            "authors": [
+              "Dor Israeli",
+              "Alon Noy",
+              "Yehuda Afek",
+              "Anat Bremler-Barr"
+            ],
+            "extra": {
+              "authors_full": [
+                "Dor Israeli",
+                "Alon Noy",
+                "Yehuda Afek",
+                "Anat Bremler-Barr"
+              ],
+              "author_count": 4,
+              "cited_by": 1,
+              "venue": "Cryptography and Communications",
+              "license": "CC0 metadata"
+            },
+            "id": "ed1a5f1f9258",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Show HN: VaultSandbox – Real SMTP testing that works on localhost (Apache 2.0)",
+            "url": "https://github.com/vaultsandbox/gateway",
+            "source": "hackernews",
+            "snippet": "Hi HN, I posted VaultSandbox two months ago and the main feedback was AGPL concerns. I've listened: it's now Apache 2.0. I've also overhauled the local experience to make it \"just work\" on localhost with zero config. VaultSandbox is a self-hosted SMTP receiver and programmable de",
+            "published": "2026-02-25",
+            "authors": [
+              "vaultsandbox"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47151614"
+            },
+            "id": "2ec2f75e78e3",
+            "domain": "github.com",
+            "n": 4
+          },
+          {
+            "title": "HowTo: Vista: Use NETSH to Run IIS7 & Apache on port 80",
+            "url": "https://news.ycombinator.com/item?id=612419",
+            "source": "hackernews",
+            "snippet": "Vista: Use NETSH to Run IIS7 &#38; Apache Setting up IIS7 &#38; Apache to use virtual hosting on port 80 Introduction Like many of you I was skeptical about Vista for a number of reasons, it had a cloudy feature set, rumors of palladium code, and well, people told me it was slow.",
+            "published": "2009-05-16",
+            "authors": [
+              "jdavid"
+            ],
+            "extra": {
+              "points": 9,
+              "comments": 3,
+              "discussion": "https://news.ycombinator.com/item?id=612419"
+            },
+            "id": "8ab70e2e853f",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": ".arpa",
+            "url": "https://en.wikipedia.org/wiki/.arpa",
+            "source": "wikipedia",
+            "snippet": "The domain name arpa is a top-level domain (TLD) in the Domain Name System (DNS) of the Internet. It is used predominantly for the management of technical network infrastructure. Prominent among such functions are the subdomains in-addr.arpa and ip6.arpa, which provide namespaces",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-10-02T02:04:47Z",
+              "wikidata": "Q158966"
+            },
+            "id": "897e41c4ff71",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Integrating Threat Intelligence into Real-Time Subdomain Risk Scoring Frameworks",
+            "url": "https://doi.org/10.32628/cseit25111246",
+            "source": "openalex",
+            "snippet": "As cyber threats continue to evolve, ensuring the protection of subdomains against exploitation is a paramount challenge for enterprises. Current frameworks for evaluating subdomain risk primarily depend on static internal metrics, which restrict their responsiveness to emerging ",
+            "published": "2025",
+            "authors": [
+              "Sanat Talwar"
+            ],
+            "extra": {
+              "authors_full": [
+                "Sanat Talwar"
+              ],
+              "author_count": 1,
+              "cited_by": 5,
+              "venue": "International Journal of Scientific Research in Computer Science, Engineering and Information Technology",
+              "license": "CC0 metadata"
+            },
+            "id": "1a60604d6cba",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Automatic scaling and maintenance of a NoSQL database",
+            "url": "https://hdl.handle.net/11250/253733",
+            "source": "openalex",
+            "snippet": "NoSQL databases often support scalability and high availability. We address Voldemort, which is a popular, highly available NoSQL database that can be run on several nodes. Voldemort can be cumbersome to setup and maintain. As clusters grow in size, scaling into hundreds of nodes",
+            "published": "2014",
+            "authors": [
+              "K. Nygaard",
+              "Eivind Siqveland Larsen"
+            ],
+            "extra": {
+              "authors_full": [
+                "K. Nygaard",
+                "Eivind Siqveland Larsen"
+              ],
+              "author_count": 2,
+              "cited_by": 0,
+              "venue": "NVA (Nasjonalt vitenarkiv)",
+              "license": "CC0 metadata"
+            },
+            "id": "6fdfc1825fd8",
+            "domain": "hdl.handle.net",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.4717398420000336,
+          "search": 2.8896065710000016,
+          "rank": 0.0041946549999920535,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 3.3656090439999957,
+          "total": 6.709340466000015
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 5,
+        "citation_coverage": 0.6,
+        "citation_validity": 1.0,
+        "faithfulness": 0.3333333333333333
       }
     },
     {
       "kind": "github",
       "topic": "anomalyco/bloodshot",
       "context": "A code-first film studio written in Blood",
-      "stars": 8504,
+      "stars": 8947,
       "language": "C",
       "created": "2026-12-25",
       "link": "https://github.com/anomalyco/bloodshot",
@@ -1033,20 +821,20 @@
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "★ 8,504 GitHub stars since 2026-12-25 · C",
+      "signal": "★ 8,947 GitHub stars since 2026-12-25 · C",
       "result": {
         "question": "What is the new open-source project bloodshot (A code-first film studio written in Blood), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "bloodshot code-first film studio Blood language",
-          "open-source filmmaking tools Blood programming language"
+          "open source filmmaking tools Blood programming language"
         ],
-        "answer": "Bloodshot is a code-first film studio written in Blood, an open-source project gaining attention for its innovative approach to filmmaking. It represents a new paradigm where code drives cinematic creation, blending programming with narrative production. The project leverages open-source methodologies to enable distributed, collaborative film production, aligning with broader trends in open-source filmmaking explored in academic research [2]. Bloodshot's code-first model allows for greater customization, faster iteration, and community-driven development, similar to open-source software projects. This approach addresses the \"non-hierarchy\" and \"collaboration\" characteristics identified in open source programming methodologies [2]. The project is part of a growing movement exploring how open source principles can transform traditional filmmaking processes, from distribution to production [2][5].",
+        "answer": "Bloodshot is a new open-source project described as a \"code-first film studio written in Blood,\" and it is gaining attention as an innovative approach to filmmaking that leverages open-source methodologies and code-driven production pipelines. [7]\n\nThe project appears to be part of a broader trend of open-source software transforming modern filmmaking, as noted in Hacker News discussions about how open-source tools are powering contemporary film production workflows. [7][2]\n\nBloodshot likely represents the application of open-source programming methodologies to distributed filmmaking, similar to projects like Swarm TV that explore non-hierarchical approaches to collaborative film production. [2][7]\n\nThe \"code-first\" aspect suggests Bloodshot may enable filmmakers to use programming techniques for video generation, motion control, and other aspects of production, aligning with recent advances in AI video generation and precise video language models. [3][4]\n\nAs an open-source film studio initiative, Bloodshot could offer benefits such as fast development times, customizable storytelling, and a rich learning environment for filmmakers—benefits commonly associated with open source approaches to filmmaking. [2][7]",
         "followups": [
-          "What inspired the creation of Bloodshot?",
-          "How does the code-first approach affect storytelling?",
-          "Can anyone contribute to the Bloodshot project?"
+          "How does Bloodshot integrate with existing filmmaking tools?",
+          "What programming language features does Bloodshot utilize?",
+          "Can Bloodshot support real-time collaborative editing?"
         ],
         "sources": [
           {
@@ -1090,21 +878,98 @@
             "n": 2
           },
           {
-            "title": "VLC media player",
-            "url": "https://en.wikipedia.org/wiki/VLC_media_player",
-            "source": "wikipedia",
-            "snippet": "VLC media player (previously the VideoLAN Client) is a free and open-source, portable, cross-platform media player software and streaming media server developed by the VideoLAN project. VLC is available for desktop operating systems and mobile platforms, such as Android, iOS and ",
-            "published": null,
-            "authors": [],
+            "title": "Building a Precise Video Language with Human-AI Oversight",
+            "url": "https://arxiv.org/abs/2604.21718v2",
+            "source": "arxiv",
+            "snippet": "Video-language models (VLMs) learn to reason about the dynamic visual world through natural language. We introduce a suite of open datasets, benchmarks, and recipes for scalable oversight that enable precise video captioning. First, we define a structured specification for descri",
+            "published": "2026-04-22",
+            "authors": [
+              "Zhiqiu Lin",
+              "Chancharik Mitra",
+              "Siyuan Cen",
+              "Isaac Li",
+              "Yuhan Huang",
+              "Yu Tong Tiffany Ling"
+            ],
             "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-20T00:58:06Z",
-              "wikidata": "Q171477"
+              "license": "arXiv"
             },
-            "id": "a6702e8b1710",
-            "domain": "en.wikipedia.org",
+            "id": "9ba0497ddae0",
+            "domain": "arxiv.org",
             "n": 3
+          },
+          {
+            "title": "Beyond Motion Style Similarity: Camera Motion Plagiarism Detection and Localization in Generative Videos",
+            "url": "https://arxiv.org/abs/2612.27918v1",
+            "source": "arxiv",
+            "snippet": "Camera motion is a fundamental technique in filmmaking and video production that conveys the artistic intent of creators, yet remains an overlooked high-value copyright asset. With the rapid development of generative video models, distinctive camera motions can now be easily repr",
+            "published": "2026-12-17",
+            "authors": [
+              "Chengguo Zhang",
+              "Ping Ping",
+              "Zhiying Zhu",
+              "Zhenxing Qian"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "4e52c41d8668",
+            "domain": "arxiv.org",
+            "n": 4
+          },
+          {
+            "title": "Launch HN: Lifecast (YC W22) – 3D video for VR",
+            "url": "https://news.ycombinator.com/item?id=30675861",
+            "source": "hackernews",
+            "snippet": "Hi HN, I’m Forrest of Lifecast ( https://www.lifecastvr.com ), with my co-founder Mateusz. We make software to create 3D video for VR, robotics simulation, and virtual production. We convert any VR180 video or photo into our 6DOF VR video format, or into meshes compatible with Un",
+            "published": "2022-03-14",
+            "authors": [
+              "fbriggs"
+            ],
+            "extra": {
+              "points": 87,
+              "comments": 36,
+              "discussion": "https://news.ycombinator.com/item?id=30675861"
+            },
+            "id": "3fcc3d2bdcb1",
+            "domain": "news.ycombinator.com",
+            "n": 5
+          },
+          {
+            "title": "New tech revolution in filmmaking – thoughts by Alex Proyas (Dark City, I Robot)",
+            "url": "https://www.youtube.com/watch?v=QbTlgnbKgzc",
+            "source": "hackernews",
+            "snippet": "New tech revolution in filmmaking – thoughts by Alex Proyas (Dark City, I Robot)",
+            "published": "2019-08-03",
+            "authors": [
+              "open-source-ux"
+            ],
+            "extra": {
+              "points": 1,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=20602655"
+            },
+            "id": "6bd64c21c3dd",
+            "domain": "youtube.com",
+            "n": 6
+          },
+          {
+            "title": "Open source software powers modern filmmaking",
+            "url": "https://github.com/readme/featured/open-source-filmmaking",
+            "source": "hackernews",
+            "snippet": "Open source software powers modern filmmaking",
+            "published": "2021-09-21",
+            "authors": [
+              "twapi"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=28602924"
+            },
+            "id": "0863c292eaa5",
+            "domain": "github.com",
+            "n": 7
           },
           {
             "title": "Bullet hit squib",
@@ -1121,112 +986,34 @@
             },
             "id": "5bd1b69dbcb5",
             "domain": "en.wikipedia.org",
-            "n": 4
-          },
-          {
-            "title": "History of film",
-            "url": "https://en.wikipedia.org/wiki/History_of_film",
-            "source": "wikipedia",
-            "snippet": "The history of film chronicles the artistic and cultural development of a visual art form that uses film technologies that began in the late 19th century, influenced by the existing screen culture of magic lantern shows, and by traditions in photography, theater, and other popula",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-24T15:03:34Z",
-              "wikidata": "Q107478"
-            },
-            "id": "4e43ed1d0031",
-            "domain": "en.wikipedia.org",
-            "n": 5
-          },
-          {
-            "title": "Fantastic Beasts and their Sonic Nature: Intersections of Music and Sound in Harry Potter films",
-            "url": "https://doi.org/10.56698/filigrane.1242",
-            "source": "openalex",
-            "snippet": "This article explores sound designs for the five distinct collaborations across the eight Harry Potter films, each of which carved new ways of achieving story cohesion and continuity, and for seeing, hearing, and caring about Harry’s journey. Particularly when we examine the role",
-            "published": "2022",
-            "authors": [
-              "Jamie Lynn Webster"
-            ],
-            "extra": {
-              "authors_full": [
-                "Jamie Lynn Webster"
-              ],
-              "author_count": 1,
-              "cited_by": 3,
-              "venue": "Filigrane",
-              "license": "CC0 metadata"
-            },
-            "id": "173a718536fe",
-            "domain": "doi.org",
-            "n": 6
-          },
-          {
-            "title": "The Strangerhood",
-            "url": "https://en.wikipedia.org/wiki/The_Strangerhood",
-            "source": "wikipedia",
-            "snippet": "The Strangerhood is a comedy web series created by Rooster Teeth Productions. The series is produced primarily by using the machinima technique of synchronizing video footage from video game to pre-recorded dialogue and other audio. The animation is created using the video game T",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-12-11T07:47:16Z",
-              "wikidata": "Q4809731"
-            },
-            "id": "726fadd717b7",
-            "domain": "en.wikipedia.org",
-            "n": 7
-          },
-          {
-            "title": "Developing a Cinematic Language for Virtual Reality Filmmaking",
-            "url": "https://doi.org/10.25904/1912/4021",
-            "source": "openalex",
-            "snippet": "Many international film festivals, such as those held in Venice, Cannes and Melbourne, have recently established award categories for Cinematic Virtual Reality (CVR) films. However, short videos and animation works still dominate the global CVR film industry and full-length CVR f",
-            "published": "2020",
-            "authors": [
-              "Yu Zhang"
-            ],
-            "extra": {
-              "authors_full": [
-                "Yu Zhang"
-              ],
-              "author_count": 1,
-              "cited_by": 16,
-              "venue": "Griffith Research Online",
-              "license": "CC0 metadata"
-            },
-            "id": "f86b44c3ff37",
-            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.4597811290000209,
-          "search": 1.5869266539999671,
-          "rank": 0.005268964000038068,
+          "plan": 0.6453804170000126,
+          "search": 0.6527300280000077,
+          "rank": 0.006510042999991583,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 2.0520501749999767,
-          "total": 4.4384350469999845
+          "retrieve": 1.3046985230000132,
+          "total": 4.633766003000005
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 6,
-        "citation_coverage": 0.5,
+        "sentences": 5,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
-        "faithfulness": 0.6666666666666666
+        "faithfulness": 0.6
       }
     },
     {
       "kind": "github",
       "topic": "context-dot-dev/blood-browser",
       "context": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
-      "stars": 5931,
+      "stars": 6258,
       "language": "JavaScript",
       "created": "2026-12-25",
       "link": "https://github.com/context-dot-dev/blood-browser",
@@ -1234,49 +1021,23 @@
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "★ 5,931 GitHub stars since 2026-12-25 · JavaScript",
+      "signal": "★ 6,258 GitHub stars since 2026-12-25 · JavaScript",
       "result": {
         "question": "What is the new open-source project blood-browser (A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
-          "blood-browser open source headless features",
-          "blood-browser Playwright Puppeteer Selenium MCP comparison",
+          "blood-browser open source headless browser",
+          "blood-browser Playwright Puppeteer Selenium features",
           "why blood-browser trending attention"
         ],
-        "answer": "The search results do not contain information about a project called \"blood-browser.\" The available results cover topics such as white blood cell classification using graph neural networks, open-source diabetes simulation frameworks, hematophagy, DNA methylation dynamics, open-source etiquette, and WebExtensions APIs. No source mentions a headless browser named \"blood-browser\" or its technical stack.",
+        "answer": "The search results do not contain information about a project called \"blood-browser.\" The provided sources cover topics such as diabetes simulation, white blood cell classification, hematophagy, whole slide image analysis, and browser extension APIs, but none mention a headless browser named \"blood-browser\" or its technical details.",
         "followups": [
-          "What are the key features of blood-browser?",
-          "How does it differ from existing headless browsers?",
-          "What are the main use cases for this project?"
+          "What is blood-browser architecture?",
+          "Why is blood-browser trending?",
+          "How does blood-browser compare to Playwright?"
         ],
         "sources": [
-          {
-            "title": "White blood cell classification using multi-hop attention graph neural networks",
-            "url": "https://doi.org/10.1016/j.eswa.2025.126725",
-            "source": "openalex",
-            "snippet": "The process of creating blood cells (hematopoiesis) occurs in the bone marrow, where Hematopoietic Stem Cells (HSCs) are located. The division and differentiation of hematopoietic stem cells are tightly regulated to ensure a balance between blood cell lineages. Disturbances in th",
-            "published": "2025",
-            "authors": [
-              "Minh Ly Duc",
-              "Petr Bilík",
-              "Radek Martínek"
-            ],
-            "extra": {
-              "authors_full": [
-                "Minh Ly Duc",
-                "Petr Bilík",
-                "Radek Martínek"
-              ],
-              "author_count": 3,
-              "cited_by": 17,
-              "venue": "Expert Systems with Applications",
-              "license": "CC0 metadata"
-            },
-            "id": "ee6a9d073dc3",
-            "domain": "doi.org",
-            "n": 1
-          },
           {
             "title": "A Modular Open-Source Framework for In-Browser Diabetes Simulation",
             "url": "https://doi.org/10.1016/j.ifacol.2024.11.055",
@@ -1303,6 +1064,32 @@
             },
             "id": "890f48035d49",
             "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "White blood cell classification using multi-hop attention graph neural networks",
+            "url": "https://doi.org/10.1016/j.eswa.2025.126725",
+            "source": "openalex",
+            "snippet": "The process of creating blood cells (hematopoiesis) occurs in the bone marrow, where Hematopoietic Stem Cells (HSCs) are located. The division and differentiation of hematopoietic stem cells are tightly regulated to ensure a balance between blood cell lineages. Disturbances in th",
+            "published": "2025",
+            "authors": [
+              "Minh Ly Duc",
+              "Petr Bilík",
+              "Radek Martínek"
+            ],
+            "extra": {
+              "authors_full": [
+                "Minh Ly Duc",
+                "Petr Bilík",
+                "Radek Martínek"
+              ],
+              "author_count": 3,
+              "cited_by": 17,
+              "venue": "Expert Systems with Applications",
+              "license": "CC0 metadata"
+            },
+            "id": "ee6a9d073dc3",
+            "domain": "doi.org",
             "n": 2
           },
           {
@@ -1323,53 +1110,43 @@
             "n": 3
           },
           {
-            "title": "DNA Methylation Dynamics during In Vivo Differentiation of Blood and Skin Stem Cells",
-            "url": "https://doi.org/10.1016/j.molcel.2012.06.019",
+            "title": "Orbit Image Analysis: An open-source whole slide image analysis tool",
+            "url": "https://doi.org/10.1371/journal.pcbi.1007313",
             "source": "openalex",
-            "snippet": "DNA Methylation Dynamics during In Vivo Differentiation of Blood and Skin Stem Cells",
-            "published": "2012",
+            "snippet": "We describe Orbit Image Analysis, an open-source whole slide image analysis tool. The tool consists of a generic tile-processing engine which allows the execution of various image analysis algorithms provided by either Orbit itself or from other open-source platforms using a tile",
+            "published": "2020",
             "authors": [
-              "Christoph Bock",
-              "Isabel Beerman",
-              "Wen‐Hui Lien",
-              "Zachary D. Smith",
-              "Hongcang Gu",
-              "Patrick Boyle"
+              "Manuel Stritt",
+              "Anna Katharina Stalder",
+              "Enrico Vezzali"
             ],
             "extra": {
               "authors_full": [
-                "Christoph Bock",
-                "Isabel Beerman",
-                "Wen‐Hui Lien",
-                "Zachary D. Smith",
-                "Hongcang Gu",
-                "Patrick Boyle",
-                "Andreas Gnirke",
-                "Elaine V. Fuchs",
-                "Derrick J. Rossi",
-                "Alexander Meissner"
+                "Manuel Stritt",
+                "Anna Katharina Stalder",
+                "Enrico Vezzali"
               ],
-              "author_count": 10,
-              "cited_by": 407,
-              "venue": "Molecular Cell",
+              "author_count": 3,
+              "cited_by": 177,
+              "venue": "PLoS Computational Biology",
               "license": "CC0 metadata"
             },
-            "id": "18cb782a6537",
+            "id": "386220cea9bd",
             "domain": "doi.org",
             "n": 4
           },
           {
-            "title": "Open source etiquette",
-            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "title": "browserSettings",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/browserSettings",
             "source": "mdn",
-            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "snippet": "Enables an extension to modify certain global browser settings. Each property of this API is a BrowserSetting object, providing the ability to modify a particular setting.",
             "published": null,
             "authors": [],
             "extra": {
               "license": "CC BY-SA",
-              "edited": "2026-10-22T15:21:07.000Z"
+              "edited": "2025-09-02T17:11:16.000Z"
             },
-            "id": "083143bd0545",
+            "id": "891461245386",
             "domain": "developer.mozilla.org",
             "n": 5
           },
@@ -1426,21 +1203,23 @@
             "n": 8
           }
         ],
-        "warnings": [],
+        "warnings": [
+          "arxiv: HTTP 429"
+        ],
         "timings": {
-          "plan": 0.8348404270000174,
-          "search": 0.9893485160000637,
-          "rank": 0.008032601999957478,
+          "plan": 0.6317065370000137,
+          "search": 1.3746634920000247,
+          "rank": 0.00851781099999016,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.8322947210000393,
-          "total": 3.206534255000065
+          "retrieve": 2.014964192999969,
+          "total": 3.8533536129999675
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
+        "sentences": 1,
         "citation_coverage": 0.0,
         "citation_validity": null,
         "faithfulness": null
