@@ -335,7 +335,9 @@ def parse_article(html: str) -> dict:
                                  "parts": [s["text"] for s in part] if w > 1 else [],
                                  "notes": notes, "flags": flags, "section": para["section"]["title"],
                                  "section_id": para["section"]["id"], "lead": not para["section"]["title"]})
-    return {"passages": passages, "refs": refs, "paragraphs": len(p.paras)}
+    # books of the bibliography and "Further reading" (cite book with an id), footnoted or not: used by Books
+    bib = [_ref(c) for c in p.cites.values() if c.get("kind") == "book"][:80]
+    return {"passages": passages, "refs": refs, "bib": bib, "paragraphs": len(p.paras)}
 
 
 # ------------------------------------------------------------------------------------------ matching

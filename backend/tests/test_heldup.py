@@ -194,7 +194,17 @@ def test_verdicts():
 
 
 # ---------------------------------------------------------------------------------------- the service, on a fake OpenAlex
-def test_service_reads_later_research():
+def test_service_reads_later_research(monkeypatch):
+    import datetime as dt
+
+    import app.heldup as heldup
+
+    class Frozen(dt.datetime):                  # the fixture's citation counts end in 2026
+        @classmethod
+        def now(cls, tz=None):
+            return dt.datetime(2026, 12, 31, 12, tzinfo=tz)
+
+    monkeypatch.setattr(heldup, "datetime", Frozen)
     http, seen = openalex()
     nv = FakeNV()
     out = asyncio.run(HeldUpService(http, "test").check(_engine(nv), _turn()))
