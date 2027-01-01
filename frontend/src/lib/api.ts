@@ -898,6 +898,34 @@ export async function getPictures(body: { turn_id: number; thread_id: string; re
   return r.json();
 }
 
+export type BookAccess = "public" | "borrowable" | "printdisabled" | "no_ebook" | "unknown";
+export type BookLevel = "intro" | "general" | "specialist" | "reference";
+export type BookWiki = { n: number; title: string; url: string; notes: number; pages: string[] };
+export type Book = {
+  id: number; work: string; title: string; subtitle: string; authors: string[]; year: number | null; editions: number;
+  pages: number | null; publisher: string; subjects: string[]; first_sentence: string; languages: string[];
+  access: BookAccess; ia: string; isbn: string; cover: string; want: number; rating: number | null; ratings: number;
+  ol_url: string; source: "wikipedia" | "search"; topic?: string; wiki: BookWiki | null; also: BookWiki[];
+  score: number; rerank?: number; fit: number | null; level: BookLevel | null;
+  links: { read: string; openlibrary: string; library: string }; apa: string;
+};
+export type BooksResult = {
+  mode: "nvidia" | "words"; model: string | null; rerank: string | null; question: string; books: Book[]; topics: string[];
+  articles: { n: number; title: string; url: string }[];
+  summary: { books: number; found: number; unrelated: number; free: number; borrow: number; wiki: number; wiki_notes: number;
+    not_in_library: number; searched: number };
+  checked_at: string; warnings: string[]; seconds: number; cached?: boolean;
+};
+
+/** Books: real books to read next on this answer's topic, with where to read or borrow them free. */
+export async function getBooks(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<BooksResult> {
+  const r = await fetch(`${BASE}/api/books`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type HeldStance = "confirms" | "builds" | "questions" | "mentions" | "unjudged";
 export type HeldVerdict = "retracted" | "questioned" | "holding" | "cited" | "early";
 export type HeldLater = {

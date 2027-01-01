@@ -43,6 +43,7 @@ MAX_TITLE_LOOKUPS = 4
 MAX_TOPICS = 2
 TOPIC_LIMIT = 15
 MAX_BOOKS = 18
+BATCH = 9
 CACHE_TTL = 3600
 CACHE_MAX = 48
 FIELDS = ("key,title,subtitle,author_name,first_publish_year,edition_count,ebook_access,ia,cover_i,subject,isbn,"
@@ -242,7 +243,7 @@ def summarize(books: list[dict]) -> dict:
 SYSTEM = """You help a reader pick books to read next. You get the QUESTION, the start of the ANSWER and numbered
 BOOKS (title, authors, first published, subjects, first sentence). For every book give:
 "fit": 3 = a book about exactly what the question asks, 2 = covers it as a large part of a wider subject,
-1 = only touches it, 0 = not about it (a novel, a different topic, a book that only shares a word).
+1 = only touches it, 0 = not about it (a novel, a different topic, a book that only shares a word, a company\nreport or a low-effort self-published guide) or a book known for promoting a debunked fringe theory.
 "level": "intro" (for beginners or young readers), "general" (for any curious adult), "specialist" (textbook,
 monograph, for students or experts) or "reference" (handbook, dictionary, atlas, collection of papers).
 Judge only from the record; don't guess about a book you don't recognise from it.
@@ -334,11 +335,7 @@ class BooksService:
             b["rerank"] = round(sigmoid(x), 3)
         return True
 
-    async def _judge(self, engine, question: str, answer: str, books: list[dict],
-                     warnings: list[str]) -> tuple[dict[int, dict], str | None]:
-        nv, s = getattr(engine, "nv", None), engine.s
-        if nv is None or not getattr(nv, "enabled", False) or not books:
-            return {}, None
+    async def _judge_batch(self, nv, s, question: str, answer: str, books: list[dict]) -> tuple[dict[int, dict], str | None]:
         lines = [f"{i}. {b['title'][:120]}{': ' + b['subtitle'][:80] if b.get('subtitle') else ''} | "
                  f"{', '.join(b.get('authors') or [])[:80] or 'unknown author'} | {b.get('year') or 'year unknown'} | "
                  f"subjects: {', '.join((b.get('subjects') or [])[:6])[:160] or 'none'}"
@@ -350,15 +347,33 @@ class BooksService:
                  + "\n".join(lines)}]
         for m in dict.fromkeys([s.llm_model, s.llm_fast_model]):
             try:
-                raw = await asyncio.wait_for(nv.chat(msgs, model=m, temperature=0.1, max_tokens=800), 25)
+                raw = await asyncio.wait_for(nv.chat(msgs, model=m, temperature=0.1, max_tokens=700), 25)
             except Exception as e:
                 log.warning("books judge failed on %s: %r", m, e)
                 continue
             got = clean_judgements(_json_from(raw), books)
             if got:
                 return got, served_by(nv, m)
-        warnings.append("NVIDIA could not rate the books: they are ordered by Wikipedia citations and shared words")
         return {}, None
+
+    async def _judge(self, engine, question: str, answer: str, books: list[dict],
+                     warnings: list[str]) -> tuple[dict[int, dict], str | None]:
+        """Rate the books in small batches at once (short JSON each, so a long list is never cut off)."""
+        nv, s = getattr(engine, "nv", None), engine.s
+        if nv is None or not getattr(nv, "enabled", False) or not books:
+            return {}, None
+        starts = list(range(0, len(books), BATCH))
+        res = await asyncio.gather(*(self._judge_batch(nv, s, question, answer, books[i:i + BATCH]) for i in starts))
+        out: dict[int, dict] = {}
+        model = None
+        for i, (got, m) in zip(starts, res):
+            out |= {i + k: v for k, v in got.items()}
+            model = model or m
+        if not model:
+            warnings.append("NVIDIA could not rate the books: they are ordered by Wikipedia citations and shared words")
+        elif len(out) < len(books):
+            warnings.append(f"NVIDIA rated {len(out)} of {len(books)} books; the others are listed after them")
+        return out, model
 
     async def books(self, engine, turn: dict) -> dict:
         t0 = time.time()
@@ -404,7 +419,7 @@ class BooksService:
             if rec:
                 if rec["work"] in seen:
                     continue
-                seen.add(rec["work"])
+                seen |= {rec["work"], f"{title_key(rec['title'])}|{(rec['authors'] or [''])[0].lower()}"}
                 books.append(rec | extra | {"isbn": wb["isbn"] or rec["isbn"], "source": "wikipedia"})
             else:                                    # not in Open Library: still a real reference, from Wikipedia
                 books.append({"work": "", "title": wb["title"], "subtitle": "", "authors": wb["authors"], "year": wb["year"],
@@ -420,9 +435,11 @@ class BooksService:
                 warnings.append(f"Open Library search for “{t}” could not be read ({err_label(r)})")
                 continue
             for d in r:
-                if d["work"] in seen or not topic_match(d, t) or (is_fiction(d) and "fiction" not in question.lower()):
+                same = f"{title_key(d['title'])}|{(d['authors'] or [''])[0].lower()}"
+                if (d["work"] in seen or same in seen or not topic_match(d, t)
+                        or (is_fiction(d) and "fiction" not in question.lower())):
                     continue
-                seen.add(d["work"])
+                seen |= {d["work"], same}
                 books.append(d | {"wiki": None, "also": [], "source": "search", "topic": t})
                 searched += 1
 

@@ -248,3 +248,12 @@ def test_route_caches_and_checks_thread(tmp_path):
             assert c.post("/api/books", json={"turn_id": turn_id, "thread_id": "other"}).status_code == 404
     finally:
         app.state.books = None
+
+
+def test_long_lists_are_rated_in_batches():
+    books = [parse_doc(_doc(f"Nvidia book {i}", f"/works/OL{i}W", subject=["Nvidia"])) | {"wiki": None} for i in range(12)]
+    books[10]["title"] = "The Thinking Machine"
+    nv = FakeNV()
+    got, model = asyncio.run(BooksService(None, "test")._judge(_engine(nv), "Nvidia", "", books, []))
+    assert len(nv.prompts) == 2 and model == "nvidia/nemotron-3.5-lightning-30b-a3b"
+    assert sorted(got) == list(range(12)) and got[10]["fit"] == 3 and got[0]["fit"] == 2
