@@ -906,7 +906,7 @@ export type Book = {
   pages: number | null; publisher: string; subjects: string[]; first_sentence: string; languages: string[];
   access: BookAccess; ia: string; isbn: string; cover: string; want: number; rating: number | null; ratings: number;
   ol_url: string; source: "wikipedia" | "search"; topic?: string; wiki: BookWiki | null; also: BookWiki[];
-  score: number; rerank?: number; fit: number | null; level: BookLevel | null;
+  score: number; rerank?: number; fit: number | null; level: BookLevel | null; unrated?: boolean;
   links: { read: string; openlibrary: string; library: string }; apa: string;
 };
 export type BooksResult = {

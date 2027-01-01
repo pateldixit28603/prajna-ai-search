@@ -257,3 +257,20 @@ def test_long_lists_are_rated_in_batches():
     got, model = asyncio.run(BooksService(None, "test")._judge(_engine(nv), "Nvidia", "", books, []))
     assert len(nv.prompts) == 2 and model == "nvidia/nemotron-3.5-lightning-30b-a3b"
     assert sorted(got) == list(range(12)) and got[10]["fit"] == 3 and got[0]["fit"] == 2
+
+
+def test_skipped_books_are_asked_again_then_kept_aside():
+    class Skipper(FakeNV):
+        async def chat(self, msgs, **kw):
+            self.prompts.append(msgs[1]["content"])
+            lines = [l for l in msgs[1]["content"].split("BOOKS:\n")[1].splitlines() if l.strip()]
+            out = [{"id": int(l.split(".", 1)[0]), "fit": 2, "level": "general"} for l in lines
+                   if "Skip me" not in l and not ("Second try" in l and len(self.prompts) == 1)]
+            return json.dumps({"books": out})
+    books = [parse_doc(_doc(t, f"/works/OL{i}W", subject=["Nvidia"])) | {"wiki": None}
+             for i, t in enumerate(["Nvidia one", "Second try", "Skip me"])]
+    nv, warnings = Skipper(), []
+    got, model = asyncio.run(BooksService(None, "test")._judge(_engine(nv), "Nvidia", "", books, warnings))
+    assert len(nv.prompts) == 2 and "Second try" in nv.prompts[1] and "Nvidia one" not in nv.prompts[1]
+    assert sorted(got) == [0, 1] and any("rated 2 of 3" in w for w in warnings)
+    assert summarize([b | {"fit": got.get(i, {}).get("fit"), "unrated": i not in got} for i, b in enumerate(books)])["books"] == 2

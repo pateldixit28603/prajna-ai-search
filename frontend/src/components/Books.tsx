@@ -171,7 +171,7 @@ export default function Books({ turn, threadId }: { turn: Turn; threadId: string
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, threadId, turn.stage]);
 
-  const related = useMemo(() => (res?.books ?? []).filter((b) => b.fit == null || b.fit > 0), [res]);
+  const related = useMemo(() => (res?.books ?? []).filter((b) => (b.fit == null && !b.unrated) || (b.fit ?? 0) > 0), [res]);
   const pool = showAll ? res?.books ?? [] : related;
   const shown = pool.filter((b) => filter === "all" || (filter === "wiki" ? !!b.wiki
     : filter === "free" ? b.access === "public" || b.access === "borrowable" : b.level === "intro" || b.level === "general"));

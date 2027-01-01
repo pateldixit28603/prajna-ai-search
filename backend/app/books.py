@@ -232,7 +232,7 @@ def clean_judgements(raw: dict, books: list[dict]) -> dict[int, dict]:
 
 
 def summarize(books: list[dict]) -> dict:
-    shown = [b for b in books if b.get("fit") is None or b["fit"] > 0]
+    shown = [b for b in books if (b.get("fit") is None and not b.get("unrated")) or (b.get("fit") or 0) > 0]
     return {"books": len(shown), "found": len(books), "unrelated": len(books) - len(shown),
             "free": sum(b["access"] == "public" for b in shown), "borrow": sum(b["access"] == "borrowable" for b in shown),
             "wiki": sum(bool(b.get("wiki")) for b in shown),
@@ -369,10 +369,14 @@ class BooksService:
         for i, (got, m) in zip(starts, res):
             out |= {i + k: v for k, v in got.items()}
             model = model or m
+        missing = [i for i in range(len(books)) if i not in out]
+        if model and missing:                   # a model sometimes skips a few: ask once more for just those
+            got, _ = await self._judge_batch(nv, s, question, answer, [books[i] for i in missing[:BATCH]])
+            out |= {missing[k]: v for k, v in got.items()}
         if not model:
             warnings.append("NVIDIA could not rate the books: they are ordered by Wikipedia citations and shared words")
         elif len(out) < len(books):
-            warnings.append(f"NVIDIA rated {len(out)} of {len(books)} books; the others are listed after them")
+            warnings.append(f"NVIDIA rated {len(out)} of {len(books)} books; the others are kept under “less related”")
         return out, model
 
     async def books(self, engine, turn: dict) -> dict:
@@ -458,6 +462,7 @@ class BooksService:
             j = judged.get(i)
             b["fit"] = j["fit"] if j else None
             b["level"] = j["level"] if j else None
+            b["unrated"] = bool(model) and not j             # NVIDIA rated the list but not this one
             b["links"] = links(b)
             b["apa"] = apa_book(b)
         books.sort(key=lambda b: (-(b["fit"] if b["fit"] is not None else (1.5 if model is None else -1)),
