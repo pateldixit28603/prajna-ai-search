@@ -19,12 +19,14 @@ so the parser accepts every known shape: artifacts[0].base64, image, data[0].b64
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import logging
 import math
 import random
 import re
 import time
+from urllib.parse import quote
 
 import httpx
 
@@ -260,10 +262,13 @@ class ImageGenerator:
         self.clip_error = ""
         self.plain_judges: set[str] = set()     # vision judges that take no chat_template_kwargs
         self.judge_errors: dict[str, str] = {}  # model -> last error (the daily check lists every one)
+        self.nv_filtering = 0.0                 # when NVIDIA's filter last blocked a picture (0: not since one came through)
+        self.backup_wait = 0.0                  # the free backup asked us to wait until then (monotonic)
 
     @property
     def enabled(self) -> bool:
-        return bool(self.s.nvidia_api_key) or bool(self.s.gemini_api_key) or "localhost" in self.s.image_base_url
+        return (bool(self.s.nvidia_api_key) or bool(self.s.gemini_api_key) or self.s.image_backup
+                or "localhost" in self.s.image_base_url)
 
     @property
     def gemini(self) -> bool:
@@ -301,6 +306,45 @@ class ImageGenerator:
                 continue
             return {"image": f"data:{mime};base64,{b64}", "model": f"google/{model}", "provider": "gemini"}
         return None
+
+    def nvidia_blocking(self) -> bool:
+        """NVIDIA's filter blocked a picture in the last BLOCK_WINDOW with none coming through since."""
+        return bool(self.nv_filtering) and time.monotonic() - self.nv_filtering < BLOCK_WINDOW
+
+    async def _backup(self, prompt: str, aspect: str, seed: int) -> dict:
+        """The free backup painter (Pollinations.ai). Raises ImageError when it can't paint right now."""
+        w, h, _ = ASPECTS.get(aspect, ASPECTS["square"])
+        wait = self.backup_wait - time.monotonic()
+        if wait > 0:
+            raise ImageError(f"The free backup image service allows one picture about every 45 seconds. Please try again "
+                             f"in about {max(1, math.ceil(wait))} seconds.", 429)
+        params = {"width": str(w), "height": str(h), "seed": str(seed % 2_000_000_000), "nologo": "true", "safe": "true"}
+        if self.s.pollinations_model:
+            params["model"] = self.s.pollinations_model
+        headers = {"User-Agent": "Prajna/1.0 (https://github.com/pateldixit28603/prajna-ai-search)"}
+        if self.s.pollinations_api_key:
+            headers["Authorization"] = f"Bearer {self.s.pollinations_api_key}"
+        url = f"{self.s.pollinations_base_url.rstrip('/')}/prompt/{quote(prompt[:1500], safe='')}"
+        try:
+            r = await self._client.get(url, params=params, headers=headers, timeout=httpx.Timeout(90.0, connect=10.0))
+        except httpx.HTTPError as e:
+            raise ImageError(f"The free backup image service did not answer ({type(e).__name__}).", 502)
+        if r.status_code in (402, 429):
+            try:
+                secs = float(r.headers.get("retry-after") or 45)
+            except ValueError:
+                secs = 45.0
+            self.backup_wait = time.monotonic() + min(max(secs, 5.0), 300.0)
+            raise ImageError(f"The free backup image service allows one picture about every 45 seconds. Please try again "
+                             f"in about {max(1, math.ceil(min(max(secs, 5.0), 300.0)))} seconds.", 429)
+        ctype = (r.headers.get("content-type") or "").split(";")[0].strip()
+        if r.status_code != 200 or not ctype.startswith("image/") or len(r.content) < 2000:
+            raise ImageError(f"The free backup image service could not paint this (HTTP {r.status_code}).", 502)
+        self.backup_wait = 0.0 if self.s.pollinations_api_key else time.monotonic() + 15.0
+        b64 = base64.b64encode(r.content).decode()
+        model = self.s.pollinations_model or "pollinations"
+        return {"image": f"data:{ctype};base64,{b64}", "model": f"pollinations/{model}", "provider": "backup",
+                "seed": seed, "aspect": aspect, "width": w, "height": h}
 
     async def enhance(self, nv, idea: str) -> str:
         """Nemotron Bolt rewrites a short idea into a detailed prompt. Falls back to the idea itself."""
@@ -428,7 +472,8 @@ class ImageGenerator:
     async def best_of(self, prompts: list[str], aspect: str = "square", subject: str = "", seed: int | None = None) -> dict:
         """Paint every take in parallel, then let NV-CLIP pick the image closest to the idea.
         Gemini (when configured) paints the first take only: it already follows prompts closely."""
-        if self.gemini or len(prompts) <= 1:
+        if self.gemini or len(prompts) <= 1 or self.nvidia_blocking():
+            # (while NVIDIA blocks everything the free backup paints one picture: it allows one about every 45 s)
             try:
                 out = await self.generate(prompts[0], aspect, seed)
             except ImageError as e:
@@ -483,8 +528,9 @@ class ImageGenerator:
         candidates = self.models() if (self.s.nvidia_api_key or "localhost" in self.s.image_base_url) else []
         live = [m for m in candidates if m not in self.slow]
         if candidates and not live:
-            raise self.outage_error()
+            return await self._or_backup(prompt, aspect, seed, self.outage_error(), gemini_failed)
         timeout = httpx.Timeout(self.s.image_timeout, connect=10.0)
+        filtered = False
         for model in live:
             url = f"{self.s.image_base_url.rstrip('/')}/{model}"
             body = build_body(model, prompt, aspect, seed)
@@ -513,27 +559,56 @@ class ImageGenerator:
                 errors.append(f"{model}: HTTP {r.status_code}")
                 continue
             if r.status_code == 429:
-                raise ImageError("NVIDIA image service is busy (rate limit). Try again in a minute.", 429)
+                return await self._or_backup(prompt, aspect, seed, ImageError(
+                    "NVIDIA image service is busy (rate limit). Try again in a minute.", 429), gemini_failed)
             if r.status_code >= 400:
                 errors.append(f"{model}: HTTP {r.status_code} {r.text[:120]}")
                 continue
             self.slow.discard(model)          # it answered (even a blocked image means the service is up)
             b64, finish = parse_image(r.json())
             if "FILTER" in finish.upper():
-                raise ImageError("NVIDIA's safety filter blocked this image. Try a different prompt.", 400)
+                # since 2026-12-20 FLUX.2 klein answers CONTENT_FILTERED (an all-black picture) for every prompt
+                self.nv_filtering = time.monotonic()
+                errors.append(f"{model}: blocked by NVIDIA's filter")
+                filtered = True
+                continue
             if not b64:
                 errors.append(f"{model}: empty image")
                 continue
             self.blocked.clear()              # an image came through: the filter works normally
+            self.nv_filtering = 0.0
             if gemini_failed:
                 log.warning("gemini image failed, used NVIDIA: %s", errors)
             return {"image": f"data:{mime_of(b64)};base64,{b64}", "model": model, "seed": seed, "provider": "nvidia",
                     "aspect": aspect, "width": w, "height": h,
                     "fallback_from": "gemini" if gemini_failed else None}
         log.warning("image generation failed: %s", errors)
-        if live and all(m in self.slow for m in live):
-            raise self.outage_error()
-        raise ImageError("No image model answered right now. " + "; ".join(errors)[:300], 502)
+        if filtered:
+            err = ImageError("NVIDIA's safety filter blocked this image. Try a different prompt.", 400)
+        elif live and all(m in self.slow for m in live):
+            err = self.outage_error()
+        else:
+            err = ImageError("No image model answered right now. " + "; ".join(errors)[:300], 502)
+        return await self._or_backup(prompt, aspect, seed, err, gemini_failed, filtered)
+
+    async def _or_backup(self, prompt: str, aspect: str, seed: int, err: ImageError, gemini_failed: bool,
+                         filtered: bool = False) -> dict:
+        """NVIDIA (and Gemini) could not paint it: let the free backup paint it, or raise the clearest error."""
+        if not self.s.image_backup:
+            raise err
+        try:
+            out = await self._backup(prompt, aspect, seed)
+        except ImageError as e:
+            log.warning("image backup failed: %s", e)
+            if e.status == 429:
+                raise ImageError(("NVIDIA's image model is blocking every picture right now, so Prajna uses a free backup "
+                                  "service. " if filtered or self.nvidia_blocking() else "") + str(e), 429)
+            raise err
+        self.blocked.clear()
+        return out | {"fallback_from": "gemini" if gemini_failed else "nvidia",
+                      "backup_reason": "filter" if filtered or self.nvidia_blocking() else "down"}
+
+
 
     def blocked_error(self, idea: str, err: ImageError) -> ImageError:
         """One blocked idea: ask for another wording. Two or more different ideas blocked in a row within
@@ -567,7 +642,8 @@ class ImageGenerator:
         """For /api/health: image models NVIDIA isn't answering for, and when they will be tried again."""
         return {"not_answering": {m: {"retry_in_s": self.slow.left(m), "reason": self.slow_reason.get(m, "")}
                                   for m in self.models() if m in self.slow},
-                "blocking_all": self.blocking_all(), "skipped": sorted(self.dead)}
+                "blocking_all": self.blocking_all() or self.nvidia_blocking(), "skipped": sorted(self.dead),
+                "backup": self.s.image_backup, "backup_in_use": self.s.image_backup and self.nvidia_blocking()}
 
     async def _poll(self, r: httpx.Response, headers: dict, deadline: float = 80.0) -> httpx.Response:
         req_id = r.headers.get("NVCF-REQID") or r.headers.get("nvcf-reqid")

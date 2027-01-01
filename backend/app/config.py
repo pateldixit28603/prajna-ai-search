@@ -108,6 +108,13 @@ class Settings:
         "IMAGE_JUDGE_MODELS", "nvidia/nemotron-3.5-super-vl-120b-a12b,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,"
         "google/gemma-3-12b-it").split(",") if m.strip()])
 
+    # Free backup painter when NVIDIA's image model blocks or fails (Pollinations.ai: no key needed, about one
+    # picture every 45 s per server without a key; POLLINATIONS_API_KEY raises the limit). USE_IMAGE_BACKUP=0 turns it off.
+    image_backup: bool = field(default_factory=lambda: _bool("USE_IMAGE_BACKUP", True))
+    pollinations_base_url: str = field(default_factory=lambda: os.getenv("POLLINATIONS_BASE_URL", "https://image.pollinations.ai"))
+    pollinations_api_key: str = field(default_factory=lambda: os.getenv("POLLINATIONS_API_KEY", ""))
+    pollinations_model: str = field(default_factory=lambda: os.getenv("POLLINATIONS_MODEL", ""))
+
     # Google Gemini image models (tried first when GEMINI_API_KEY is set; NVIDIA FLUX is the backup)
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY", ""))
     gemini_base_url: str = field(default_factory=lambda: os.getenv(

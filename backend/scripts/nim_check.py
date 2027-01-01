@@ -101,7 +101,7 @@ async def main() -> None:
             if r.status_code == 200:
                 data = r.json()
                 b64, finish = parse_image(data)
-                ok = bool(b64)
+                ok = bool(b64) and "FILTER" not in finish.upper()   # a filtered answer is an all-black picture
                 if ok:
                     from app.imagegen import mime_of
                     probe_image = f"data:{mime_of(b64)};base64,{b64}"
@@ -113,6 +113,15 @@ async def main() -> None:
         results.append({"check": f"image:{model}", "ok": ok, "detail": info})
         if ok:
             break
+    # The free backup painter Studio uses while NVIDIA blocks or fails (Pollinations.ai, no key needed)
+    if settings.image_backup:
+        t0 = _t.perf_counter()
+        try:
+            out = await asyncio.wait_for(ig._backup("a small green circuit board, studio photo", "square", 7), timeout=95)
+            results.append({"check": "image:backup", "ok": True,
+                            "detail": f"{out['model']} in {_t.perf_counter() - t0:.1f}s, {len(out['image']) // 1365} KB"})
+        except Exception as e:
+            results.append({"check": "image:backup", "ok": False, "detail": f"{type(e).__name__}: {str(e)[:160]}"})
     # Stronger NVIDIA image models that may be offered: probed for the record only (not counted as failures),
     # so a better one can be moved to the front of IMAGE_MODELS once it answers.
     image_candidates: dict[str, str] = {}

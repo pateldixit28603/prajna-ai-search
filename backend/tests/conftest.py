@@ -51,6 +51,7 @@ def make_settings(tmp_path, key=""):
     s.rerank_url = "https://nim.test/v1/ranking"
     s.data_dir = tmp_path
     s.gemini_api_key = ""
+    s.image_backup = False          # tests never call the real free backup image service
     return s
 
 
