@@ -1,0 +1,70 @@
+name: Debug images (temporary)
+on:
+  push:
+    paths: [".github/workflows/debug-images.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q httpx pillow
+      - name: NVIDIA image endpoints
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          python - <<'PY'
+          import asyncio, base64, io, os, time, httpx
+          from PIL import Image
+          K = os.environ["NVIDIA_API_KEY"]
+          H = {"Authorization": f"Bearer {K}", "Accept": "application/json", "Content-Type": "application/json"}
+          B = "https://ai.api.nvidia.com/v1/genai"
+          def stat(b64):
+              try:
+                  im = Image.open(io.BytesIO(base64.b64decode(b64))).convert("L"); ex = im.getextrema()
+                  return f"{im.size} extrema={ex} mean={sum(im.getdata())/ (im.size[0]*im.size[1]):.0f}"
+              except Exception as e:
+                  return f"undecodable {e}"
+          async def one(c, model, body, label=""):
+              t0 = time.time()
+              try:
+                  r = await c.post(f"{B}/{model}", headers=H, json=body, timeout=90)
+                  txt = f"HTTP {r.status_code} {time.time()-t0:.1f}s"
+                  if r.status_code == 200:
+                      d = r.json(); a = (d.get("artifacts") or [{}])[0]
+                      b64 = a.get("base64") or d.get("image") or ""
+                      txt += f" keys={sorted(d)} finish={a.get('finishReason')} seed={a.get('seed')} len={len(b64)} {stat(b64) if b64 else ''}"
+                  else:
+                      txt += " " + r.text[:250].replace("\n", " ")
+              except Exception as e:
+                  txt = f"{type(e).__name__} {time.time()-t0:.1f}s"
+              print(f"{model} {label} {body if not label else ''}: {txt}", flush=True)
+          async def main():
+              async with httpx.AsyncClient() as c:
+                  k = "black-forest-labs/flux.2-klein-4b"
+                  for p in ["a red apple on a wooden table", "a small green circuit board, studio photo", "mountain landscape at sunrise, watercolor"]:
+                      await one(c, k, {"prompt": p, "width": 1024, "height": 1024, "steps": 4})
+                  await one(c, k, {"prompt": "a red apple on a wooden table"})
+                  await one(c, k, {"prompt": "a red apple on a wooden table", "width": 512, "height": 512})
+                  await one(c, k, {"prompt": "a red apple on a wooden table", "width": 1024, "height": 1024, "seed": 0})
+                  await one(c, k, {"prompt": "a red apple on a wooden table", "width": 1024, "height": 1024, "steps": 4, "seed": 42})
+                  await one(c, k, {"prompt": "a red apple on a wooden table", "width": 1024, "height": 1024, "steps": 4, "samples": 1})
+                  for m, body in [
+                      ("black-forest-labs/flux.1-schnell", {"prompt": "a red apple on a wooden table", "width": 1024, "height": 1024, "steps": 4, "cfg_scale": 0, "mode": "base"}),
+                      ("black-forest-labs/flux.1-schnell", {"prompt": "a red apple on a wooden table"}),
+                      ("black-forest-labs/flux.1-dev", {"prompt": "a red apple on a wooden table", "width": 1024, "height": 1024, "steps": 30, "cfg_scale": 3.5, "mode": "base"}),
+                      ("black-forest-labs/flux.1-dev", {"prompt": "a red apple on a wooden table"}),
+                      ("black-forest-labs/flux.1-kontext-dev", {"prompt": "a red apple on a wooden table"}),
+                      ("stabilityai/stable-diffusion-3-medium", {"prompt": "a red apple on a wooden table", "aspect_ratio": "1:1", "cfg_scale": 5, "steps": 30, "seed": 1}),
+                      ("stabilityai/stable-diffusion-3.5-large", {"prompt": "a red apple on a wooden table"}),
+                      ("stabilityai/stable-diffusion-xl", {"text_prompts": [{"text": "a red apple on a wooden table"}], "steps": 25, "seed": 1}),
+                      ("stabilityai/sdxl-turbo", {"text_prompts": [{"text": "a red apple on a wooden table"}], "steps": 2, "seed": 1}),
+                      ("nvidia/consistory", {"subject_prompt": "a red apple", "subject_tokens": ["apple"], "scene_prompt1": "on a wooden table", "scene_prompt2": "in a basket"}),
+                      ("briaai/bria-2.3", {"prompt": "a red apple on a wooden table"}),
+                  ]:
+                      await one(c, m, body)
+                  r = await c.get("https://integrate.api.nvidia.com/v1/models", headers=H, timeout=30)
+                  ids = [m["id"] for m in r.json().get("data", [])]
+                  print("catalog image-ish:", [i for i in ids if any(x in i.lower() for x in ("flux", "diffusion", "sdxl", "image", "bria", "sana", "imagen", "kandinsky", "qwen-image", "hidream"))])
+          asyncio.run(main())
+          PY
