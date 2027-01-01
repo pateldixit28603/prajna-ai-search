@@ -1,0 +1,18 @@
+name: Debug books (temporary)
+on:
+  push:
+    paths: [".github/workflows/debug-books.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open Library shapes
+        run: |
+          UA="Prajna/1.0 (https://github.com/pateldixit28603/prajna-ai-search)"
+          F="key,title,subtitle,author_name,first_publish_year,edition_count,ebook_access,ia,cover_i,subject,isbn,number_of_pages_median,ratings_average,ratings_count,want_to_read_count,language,publisher,first_sentence,public_scan_b,lending_edition_s,has_fulltext"
+          time curl -s -A "$UA" "https://openlibrary.org/search.json?q=photosynthesis&fields=$F&limit=3" | head -c 5000; echo
+          time curl -s -A "$UA" "https://openlibrary.org/search.json?q=history+of+nvidia&fields=$F&limit=3" | head -c 3000; echo
+          time curl -s -A "$UA" "https://openlibrary.org/search.json?q=isbn:9780393866810+OR+isbn:9781324086710&fields=$F&limit=3" | head -c 3000; echo
+          time curl -s -A "$UA" "https://openlibrary.org/api/books?bibkeys=ISBN:9780393866810,ISBN:0451526538&format=json&jscmd=data" | head -c 4000; echo
+          time curl -s -A "$UA" "https://openlibrary.org/works/OL45804W.json" | head -c 1500; echo
+          time curl -s -A "$UA" "https://openlibrary.org/search.json?q=taj+mahal&fields=$F&limit=2&sort=editions" | head -c 2500; echo
