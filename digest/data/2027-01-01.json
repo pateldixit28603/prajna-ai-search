@@ -1,0 +1,1608 @@
+{
+  "date": "2027-01-01",
+  "mode": "NVIDIA NIM (7/7 answers by the LLM)",
+  "categories_by": "keywords",
+  "items": [
+    {
+      "kind": "hackernews",
+      "topic": "ChatGPT Desktop uploads local code with training and analytics off",
+      "points": 1289,
+      "comments": 461,
+      "link": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "discussion": "https://news.ycombinator.com/item?id=51133672",
+      "question": "ChatGPT Desktop uploads local code with training and analytics off — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 1,289 points on Hacker News · 461 comments",
+      "result": {
+        "question": "ChatGPT Desktop uploads local code with training and analytics off — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "ChatGPT Desktop code upload analytics",
+          "ChatGPT Desktop local code training privacy"
+        ],
+        "answer": "ChatGPT Desktop has been reported to upload local code even when training and analytics settings are disabled, raising privacy concerns for developers who share proprietary code locally [1][3]. This behavior matters because it undermines user trust in privacy controls and exposes sensitive code to external servers without explicit consent [3]. Open-source alternatives like Onit aim to address this by offering local processing modes that keep data on the user's device [2][7].",
+        "followups": [
+          "How can users verify if code uploads are occurring?",
+          "What specific data is being transmitted to external servers?",
+          "Are there immediate steps to disable this behavior?"
+        ],
+        "sources": [
+          {
+            "title": "ChatGPT Desktop uploads local code with training and analytics off",
+            "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+            "source": "hackernews",
+            "snippet": "https://github.com/openai/codex/issues/71902 https://x.com/thsottiaux/status/2138705110570336332",
+            "published": "2026-12-31",
+            "authors": [
+              "ff00rr"
+            ],
+            "extra": {
+              "points": 1290,
+              "comments": 461,
+              "discussion": "https://news.ycombinator.com/item?id=51133672"
+            },
+            "id": "4ec137916908",
+            "domain": "mooth.ai",
+            "n": 1
+          },
+          {
+            "title": "Show HN: Onit – Source-available ChatGPT Desktop with local mode, Claude, Gemini",
+            "url": "https://github.com/synth-inc/onit",
+            "source": "hackernews",
+            "snippet": "Hey Hackernews- it’s Tim Lenardo and I’m launching v1 of Onit today! Onit is ChatGPT Desktop, but with local mode and support for other model providers (Anthropic, GoogleAI, etc). It's also like Cursor Chat, but everywhere on your computer - not just in your IDE! Onit is open-sou",
+            "published": "2025-01-24",
+            "authors": [
+              "telenardo"
+            ],
+            "extra": {
+              "points": 174,
+              "comments": 58,
+              "discussion": "https://news.ycombinator.com/item?id=42817438"
+            },
+            "id": "87df0da0786e",
+            "domain": "github.com",
+            "n": 2
+          },
+          {
+            "title": "Permission by Default: Privacy, Consent, and the Expanding Authority of OpenAI's Desktop AI Agents",
+            "url": "https://doi.org/10.5281/zenodo.21925734",
+            "source": "openalex",
+            "snippet": "A critical analysis of OpenAI’s documented desktop-agent permission architecture, including default workspace read/write authority, unrestricted Full Access, Computer Use, application-context ingestion, automated permission review, consumer model-training practices, and the impli",
+            "published": "2026",
+            "authors": [
+              "Brian K Burwell II"
+            ],
+            "extra": {
+              "authors_full": [
+                "Brian K Burwell II"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "86278153238e",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Robustness, Security, Privacy, Explainability, Efficiency, and Usability of Large Language Models for Code",
+            "url": "https://doi.org/10.48550/arxiv.2403.07506",
+            "source": "openalex",
+            "snippet": "Large language models for code (LLM4Code), which demonstrate strong performance (e.g., high accuracy) in processing source code, have significantly transformed software engineering. Many studies separately investigate the non-functional properties of LM4Code, but there is no syst",
+            "published": "2024",
+            "authors": [
+              "Zhou Yang",
+              "Zhensu Sun",
+              "Terry Zhuo Yue",
+              "Premkumar T. Devanbu",
+              "David Lo"
+            ],
+            "extra": {
+              "authors_full": [
+                "Zhou Yang",
+                "Zhensu Sun",
+                "Terry Zhuo Yue",
+                "Premkumar T. Devanbu",
+                "David Lo"
+              ],
+              "author_count": 5,
+              "cited_by": 95,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "7ea9137ec14a",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Binary Code Summarization: Benchmarking ChatGPT/GPT-4 and Other Large Language Models",
+            "url": "https://doi.org/10.48550/arxiv.2312.09601",
+            "source": "openalex",
+            "snippet": "Binary code summarization, while invaluable for understanding code semantics, is challenging due to its labor-intensive nature. This study delves into the potential of large language models (LLMs) for binary code comprehension. To this end, we present BinSum, a comprehensive benc",
+            "published": "2023",
+            "authors": [
+              "Xin Jin",
+              "Jonathan Larson",
+              "Yang, Weiwei",
+              "Zhiqiang Lin"
+            ],
+            "extra": {
+              "authors_full": [
+                "Xin Jin",
+                "Jonathan Larson",
+                "Yang, Weiwei",
+                "Zhiqiang Lin"
+              ],
+              "author_count": 4,
+              "cited_by": 86,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "f7d827ea3d05",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "A Prompted Path to Training ChatGPT for Targeted Writing Feedback and Student Uptake",
+            "url": "https://hdl.handle.net/11511/121786",
+            "source": "openalex",
+            "snippet": "A Prompted Path to Training ChatGPT for Targeted Writing Feedback and Student Uptake",
+            "published": "2026",
+            "authors": [
+              "GÜLÇİN YILDIRIMER",
+              "Çiler Hatipoğlu"
+            ],
+            "extra": {
+              "authors_full": [
+                "GÜLÇİN YILDIRIMER",
+                "Çiler Hatipoğlu"
+              ],
+              "author_count": 2,
+              "cited_by": 0,
+              "venue": "OpenMETU (Middle East Technical University)",
+              "license": "CC0 metadata"
+            },
+            "id": "eb2c6eaa7274",
+            "domain": "hdl.handle.net",
+            "n": 6
+          },
+          {
+            "title": "QuAVA: A privacy-aware architecture for conversational desktop Content Retrieval systems",
+            "url": "https://doi.org/10.1016/j.csl.2026.101950",
+            "source": "openalex",
+            "snippet": "Question Answering (QA) and Content Retrieval (CR) systems have experienced a boost in performance in recent years leveraging state-of-the-art Transformer models to process user expressions and retrieve and extract information requested. Despite the constant language understandin",
+            "published": "2026",
+            "authors": [
+              "Nikolaos Malamas",
+              "Andreas L. Symeonidis",
+              "John B. Theocharis"
+            ],
+            "extra": {
+              "authors_full": [
+                "Nikolaos Malamas",
+                "Andreas L. Symeonidis",
+                "John B. Theocharis"
+              ],
+              "author_count": 3,
+              "cited_by": 2,
+              "venue": "Computer Speech & Language",
+              "license": "CC0 metadata"
+            },
+            "id": "a25591420eec",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "ChatGPT",
+            "url": "https://en.wikipedia.org/wiki/ChatGPT",
+            "source": "wikipedia",
+            "snippet": "ChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. Released on November 30, 2022, it uses large language models – specifically, generative pre-trained transformers (GPTs) – to generate text in response to user prompts. OpenAI operates the service on",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-30T13:37:24Z",
+              "wikidata": "Q115564437"
+            },
+            "id": "5db1779af952",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 3.9167260979999696,
+          "search": 0.5644832250000036,
+          "rank": 10.100776928000016,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 14.582086026000013,
+          "total": 16.922056063000014
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 0.3333333333333333
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "upvotes": 108,
+      "context": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5",
+      "link": "https://huggingface.co/papers/2612.47164",
+      "question": "What does the new AI research paper \"WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 108 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "WoRV-0 robot control memory reasoning simulated demonstrations",
+          "WoRV-0 native robot control architecture significance"
+        ],
+        "answer": "WoRV-0 proposes a compact 9B vision-language model trained in simulation to remember, reason, and control robots through Adaptive Keypose, a text-based action representation [1]. It achieves 93.1% success on RoboMME and 71.5% on LIBERO-PRO after just 401 H200 GPU-hours on 26K simulated demonstrations, using about 1/82 of the training GPU-hours reported for PEAR [1]. Its data engine records expert observations, memories, and decisions throughout each demonstration to supervise all three abilities [1]. This matters because it demonstrates that small, efficiently trained VLMs can match or exceed much larger models on robot control benchmarks while requiring dramatically fewer computational resources.",
+        "followups": [
+          "How does WoRV-0's performance compare to state-of-the-art robot control models?",
+          "What specific architectural innovations enable its efficient training from simulated data?",
+          "Can this approach generalize to real-world robotic tasks beyond benchmark environments?"
+        ],
+        "sources": [
+          {
+            "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+            "url": "https://doi.org/10.48550/arxiv.2612.47164",
+            "source": "openalex",
+            "snippet": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. ",
+            "published": "2026",
+            "authors": [
+              "Suhwan Choi",
+              "Jaeyoon Jung",
+              "Seonghu Jeon",
+              "W. Cheong",
+              "MinSeo Kim",
+              "Tongmin Kim"
+            ],
+            "extra": {
+              "authors_full": [
+                "Suhwan Choi",
+                "Jaeyoon Jung",
+                "Seonghu Jeon",
+                "W. Cheong",
+                "MinSeo Kim",
+                "Tongmin Kim",
+                "Jin Hyeon Kim",
+                "Junsu Kim",
+                "Kyochul Jang",
+                "Junhyeok Choi",
+                "Hyunkoo Lee",
+                "Seungryong Kim",
+                "Youngjae Yu",
+                "Sunghwan Hong",
+                "Yunsung Lee"
+              ],
+              "author_count": 15,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "4c67539b2458",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to Embodied AI",
+            "url": "https://doi.org/10.48550/arxiv.2510.05684",
+            "source": "openalex",
+            "snippet": "Large language models leverage internet-scale text data, yet embodied AI remains constrained by the prohibitive costs of physical trajectory collection. Desktop environments -- particularly gaming -- offer a compelling alternative: they provide rich sensorimotor interactions at s",
+            "published": "2026",
+            "authors": [
+              "Choi, Suhwan",
+              "Jung Jae-Yoon",
+              "Seong, Haebin",
+              "Kim, Minchan",
+              "Minyeong Kim",
+              "Yongjun Cho"
+            ],
+            "extra": {
+              "authors_full": [
+                "Choi, Suhwan",
+                "Jung Jae-Yoon",
+                "Seong, Haebin",
+                "Kim, Minchan",
+                "Minyeong Kim",
+                "Yongjun Cho",
+                "Yoonshik Kim",
+                "Yubeen Park",
+                "Youngjae Yu",
+                "Yunsung Lee"
+              ],
+              "author_count": 10,
+              "cited_by": 11,
+              "venue": "International Conference on Learning Representations",
+              "license": "CC0 metadata"
+            },
+            "id": "95b8b0b738c1",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Uncertainty-Calibrated System-2 MLLM Deliberation and System-1 VLA Control with Selective Abstention for Autonomous Earth Observation",
+            "url": "https://doi.org/10.22541/essoar.15012148/v1",
+            "source": "openalex",
+            "snippet": "Autonomous Earth observation requires reliable aerial navigation under environmental degradation and distribution shift. We propose U-S2A-VLA, an uncertainty-calibrated dual-system framework that combines deliberative planning, reactive control, and selective abstention. Its asyn",
+            "published": "2026",
+            "authors": [
+              "Ziyang Pei",
+              "Yuxun Cen",
+              "Haoran Lian",
+              "Zhenyu Qiao",
+              "Siyuan Ke"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ziyang Pei",
+                "Yuxun Cen",
+                "Haoran Lian",
+                "Zhenyu Qiao",
+                "Siyuan Ke"
+              ],
+              "author_count": 5,
+              "cited_by": 0,
+              "venue": "ESS Open Archive",
+              "license": "CC0 metadata"
+            },
+            "id": "533b1e514c38",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Online Learning for Robot Vision",
+            "url": "https://doi.org/10.3384/lic.diva-110892",
+            "source": "openalex",
+            "snippet": "In tele-operated robotics applications, the primary information channel from the robot to its human operator is a video stream. For autonomous robotic systems however, a much larger selection of sensors is employed, although the most relevant information for the operation of the ",
+            "published": "2014",
+            "authors": [
+              "Kristoffer Öfjäll"
+            ],
+            "extra": {
+              "authors_full": [
+                "Kristoffer Öfjäll"
+              ],
+              "author_count": 1,
+              "cited_by": 3,
+              "venue": "Linköping University Electronic Press eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "5b4a35e5d535",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
+            "url": "https://doi.org/10.48550/arxiv.2612.17541",
+            "source": "openalex",
+            "snippet": "A robot arm that works with an uncontrolled partner, such as another robot or a person, must keep pace with that partner. We ask whether a policy learned from demonstrations can keep pace with a partner whose timing differs from that of its demonstrations. To find out, we introdu",
+            "published": "2026",
+            "authors": [
+              "Hyeongmin Lee",
+              "Seonghu Jeon",
+              "Sunghwan Hong",
+              "Jaeyoon Jung",
+              "Suhwan Choi",
+              "Jin Hyeon Kim"
+            ],
+            "extra": {
+              "authors_full": [
+                "Hyeongmin Lee",
+                "Seonghu Jeon",
+                "Sunghwan Hong",
+                "Jaeyoon Jung",
+                "Suhwan Choi",
+                "Jin Hyeon Kim",
+                "Seungryong Kim",
+                "Yunsung Lee"
+              ],
+              "author_count": 8,
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "ad0449f7c868",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+            "url": "https://doi.org/10.48550/arxiv.2612.27404",
+            "source": "openalex",
+            "snippet": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free e",
+            "published": "2026",
+            "authors": [
+              "Jin Hyeon Kim",
+              "Seonghu Jeon",
+              "Hyunkoo Lee",
+              "Tongmin Kim",
+              "Junsu Kim",
+              "MinSeo Kim"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jin Hyeon Kim",
+                "Seonghu Jeon",
+                "Hyunkoo Lee",
+                "Tongmin Kim",
+                "Junsu Kim",
+                "MinSeo Kim",
+                "Jiwon Kang",
+                "Junhyeok Choi",
+                "Suhwan Choi",
+                "Jaeyoon Jung",
+                "W. Cheong",
+                "Jaeeun Lee",
+                "Kyochul Jang",
+                "Jisang Han",
+                "Hyeongmin Lee",
+                "Yuke Zhu",
+                "Danfei Xu",
+                "Jiajun Wu",
+                "Marc Pollefeys",
+                "Sunghwan Hong"
+              ],
+              "author_count": 23,
+              "cited_by": 1,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "232b1bb64ce0",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "An object recognition and pose estimation library for intelligent industrial automation",
+            "url": "https://doi.org/10.15781/t2gh9b905",
+            "source": "openalex",
+            "snippet": "The nuclear-industrial complex is a field characterized by hazardous environments and stringent worker health regulations. Automation is one of the best ways to improve worker health, but many of the work-intensive tasks in the nuclear industry are difficult to automate using rig",
+            "published": "2016",
+            "authors": [
+              "Adam Allevato"
+            ],
+            "extra": {
+              "authors_full": [
+                "Adam Allevato"
+              ],
+              "author_count": 1,
+              "cited_by": 4,
+              "venue": "Texas ScholarWorks (Texas Digital Library)",
+              "license": "CC0 metadata"
+            },
+            "id": "732253198fb8",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "ELEMENTS OF ENGINEERING FOR NON-MAJORS",
+            "url": "http://hdl.handle.net/10150/284871",
+            "source": "openalex",
+            "snippet": "In the development of the ideas presented herein, in many areas where little or nothing has been written, the author has had to rely on a considerable extent upon his past experience as an engineer and educator. But a major share of credit for many concepts and for the refining o",
+            "published": "1967",
+            "authors": [
+              "Larry Jay Blake"
+            ],
+            "extra": {
+              "authors_full": [
+                "Larry Jay Blake"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "UA Campus Repository (The University of Arizona)",
+              "license": "CC0 metadata"
+            },
+            "id": "4c4f27ab509a",
+            "domain": "hdl.handle.net",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429"
+        ],
+        "timings": {
+          "plan": 0.35677362700005233,
+          "search": 1.197545869999999,
+          "rank": 0.0025749879999921177,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 1.556937825000091,
+          "total": 3.8593118130000903
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 0.75,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "paper",
+      "topic": "SkyCUA: Towards Real-Time Computer-Use Agents",
+      "upvotes": 50,
+      "context": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action pr",
+      "link": "https://huggingface.co/papers/2612.48821",
+      "question": "What does the new AI research paper \"SkyCUA: Towards Real-Time Computer-Use Agents\" propose, and why does it matter?",
+      "focus": "academic",
+      "category": "ai",
+      "category_by": "keywords",
+      "signal": "▲ 50 upvotes on Hugging Face Daily Papers",
+      "result": {
+        "question": "What does the new AI research paper \"SkyCUA: Towards Real-Time Computer-Use Agents\" propose, and why does it matter?",
+        "focus": "academic",
+        "lang": "en",
+        "queries": [
+          "SkyCUA real-time computer use agents",
+          "SkyCUA AI research paper capabilities"
+        ],
+        "answer": "The search results provided do not contain information about the AI research paper \"SkyCUA: Towards Real-Time Computer-Use Agents.\" The available sources cover topics such as Indian defence initiatives, serial killers, unmanned aerial vehicles, prematurely reported obituaries, convicted sportspeople, traffic fatalities, and historical uprisings. No details about SkyCUA's proposals or significance can be derived from these results.",
+        "followups": [
+          "Has SkyCUA been published on arXiv or GitHub?",
+          "How does SkyCUA compare to other computer-use agents?",
+          "What benchmarks does SkyCUA use for evaluation?"
+        ],
+        "sources": [
+          {
+            "title": "Mission Sudarshan Chakra",
+            "url": "https://en.wikipedia.org/wiki/Mission_Sudarshan_Chakra",
+            "source": "wikipedia",
+            "snippet": "Mission Sudarshan Chakra is an Indian defence initiative to develop an interlocked, multi-layered, all-encompassing, AI-enabled networked architecture that combines enhanced monitoring, cyber protection, and physical defense to protect Indian population and infrastructure against",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-26T11:07:02Z",
+              "wikidata": "Q136024512"
+            },
+            "id": "352568bdf983",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "List of serial killers by number of victims",
+            "url": "https://en.wikipedia.org/wiki/List_of_serial_killers_by_number_of_victims",
+            "source": "wikipedia",
+            "snippet": "A serial killer is typically a person who murders three or more people, in two or more separate events over a period of time, for primarily psychological reasons. There are gaps of time between the killings, which may range from a few days to months, or many years. This list show",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-31T07:49:29Z",
+              "wikidata": "Q2086406"
+            },
+            "id": "2573d94cd608",
+            "domain": "en.wikipedia.org",
+            "n": 2
+          },
+          {
+            "title": "Unmanned aerial vehicle",
+            "url": "https://en.wikipedia.org/wiki/Unmanned_aerial_vehicle",
+            "source": "wikipedia",
+            "snippet": "An unmanned aerial vehicle or uncrewed aerial vehicle (UAV), also known as unmanned aircraft system or uncrewed aircraft system (UAS) or, commonly known as an aerial drone or a drone, is an aircraft with no human pilot, crew, or passengers on board, which instead is either autono",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-29T22:07:44Z",
+              "wikidata": "Q484000"
+            },
+            "id": "59e56693a286",
+            "domain": "en.wikipedia.org",
+            "n": 3
+          },
+          {
+            "title": "List of prematurely reported obituaries",
+            "url": "https://en.wikipedia.org/wiki/List_of_prematurely_reported_obituaries",
+            "source": "wikipedia",
+            "snippet": "A prematurely reported obituary is an obituary of someone who was still alive at the time of publication. Examples include that of inventor and philanthropist Alfred Nobel, whose premature obituary condemning him as a \"merchant of death\" for creating military explosives may have ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-31T03:56:40Z",
+              "wikidata": "Q2325485"
+            },
+            "id": "6d334d6adb95",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "List of professional sportspeople convicted of crimes",
+            "url": "https://en.wikipedia.org/wiki/List_of_professional_sportspeople_convicted_of_crimes",
+            "source": "wikipedia",
+            "snippet": "This list includes sportspeople who have been convicted of serious crimes (such as felonies in the United States). It comprises both professionals and those amateurs who have competed at the highest levels.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-21T20:25:01Z",
+              "wikidata": "Q6635032"
+            },
+            "id": "aa183cfda51e",
+            "domain": "en.wikipedia.org",
+            "n": 5
+          },
+          {
+            "title": "List of people who died in traffic collisions",
+            "url": "https://en.wikipedia.org/wiki/List_of_people_who_died_in_traffic_collisions",
+            "source": "wikipedia",
+            "snippet": "This list contains notable people who have been killed in traffic collisions. This list does not include those who were killed competing on closed-road events whether in motorsport or in competitive cycling events. Passengers of a vehicle are indicated in parentheses on the \"mode",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-26T13:52:34Z",
+              "wikidata": "Q4357906"
+            },
+            "id": "f66de409a22f",
+            "domain": "en.wikipedia.org",
+            "n": 6
+          },
+          {
+            "title": "Lam Sơn uprising",
+            "url": "https://en.wikipedia.org/wiki/Lam_S%C6%A1n_uprising",
+            "source": "wikipedia",
+            "snippet": "The Lam Sơn uprising was a rebellion against Ming China led by Vietnamese leader Lê Lợi. The uprising began in early 1418 and ended in late 1427 with the victory of the Lam Sơn rebels, the retreat of the Ming army after the Đông Quan oath, and the establishment of the Later Lê dy",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-09T06:14:15Z",
+              "wikidata": "Q1848807"
+            },
+            "id": "4ee7aa02b3fa",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429",
+          "fallback: searched Wikipedia because the selected sources failed"
+        ],
+        "timings": {
+          "plan": 0.322666981999987,
+          "search": 2.052302452000049,
+          "rank": 0.0012224289999949178,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 2.376222949999942,
+          "total": 7.764828775999945
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Grok 5",
+      "points": 639,
+      "comments": 449,
+      "link": "https://spacexsi.com/news/grok-5",
+      "discussion": "https://news.ycombinator.com/item?id=51138528",
+      "question": "Grok 5 — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 639 points on Hacker News · 449 comments",
+      "result": {
+        "question": "Grok 5 — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Grok 5 release date",
+          "Grok 5 features",
+          "Grok 5 significance"
+        ],
+        "answer": "Grok 5 is the latest generative AI model from SpaceXSI, released as a multimodal large language model that demonstrates unprecedented strength in spatial intelligence tasks, though it still falls short of human performance across a broad spectrum of such tasks [1]. It matters as the most powerful AI model to date, enabling systematic evaluation of state-of-the-art models on spatial reasoning benchmarks and setting a new baseline for multimodal capabilities [1]. Grok 5 added capabilities including image generation, web search, \"Think\" mode to simulate reasoning, agentic coding tool called Grok Build, and AI teammates called Grok Bot [8]. Different versions of Grok have been co-developed with SpaceXSI subsidiary Cursor starting with Grok 4.5, and Musk admitted in 2026 that Grok was partially distilled from OpenAI's GPT models [8].",
+        "followups": [
+          "How does Grok 5 compare to other multimodal models like Gemini or Claude?",
+          "What specific spatial reasoning benchmarks does Grok 5 outperform on?",
+          "Can Grok 5's agentic coding tools be used for commercial projects?"
+        ],
+        "sources": [
+          {
+            "title": "Holistic Evaluation of Multimodal LLMs on Spatial Intelligence",
+            "url": "https://arxiv.org/abs/2508.13142v5",
+            "source": "arxiv",
+            "snippet": "Multimodal models have achieved remarkable progress in recent years. Nevertheless, they continue to exhibit notable limitations in spatial understanding and reasoning, the very capability that anchors artificial general intelligence in the physical world. With the recent release ",
+            "published": "2025-08-18",
+            "authors": [
+              "Zhongang Cai",
+              "Yubo Wang",
+              "Qingping Sun",
+              "Ruisi Wang",
+              "Chenyang Gu",
+              "Wanqi Yin"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "a08ef89ae4e3",
+            "domain": "arxiv.org",
+            "n": 1
+          },
+          {
+            "title": "Phoenix Experiment — Grok image interactions dataset (v1.2)",
+            "url": "https://doi.org/10.5281/zenodo.24209866",
+            "source": "openalex",
+            "snippet": "This dataset documents the Phoenix Experiment: on X, the AI system Grok repeatedly answered the account @BJ_Beyond with unsolicited images of a phoenix, images nobody had asked for. Across the observation window (August-November 2026), 52 of 54 recorded interactions in the datase",
+            "published": "2026",
+            "authors": [
+              "BJ Beyond"
+            ],
+            "extra": {
+              "authors_full": [
+                "BJ Beyond"
+              ],
+              "author_count": 1,
+              "cited_by": 1,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "6b8c90bad9a7",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Grok is a surprisingly good automated theorem prover",
+            "url": "https://news.ycombinator.com/item?id=49010310",
+            "source": "hackernews",
+            "snippet": "TL;DR: I'm working on a Python package called OpenATP [1] that provides a common interface to coding agents for automated theorem proving in Lean. In the latest release, I added support for Leanstral 1.5 [2,3], Grok, and Kimi Code [4]. I was surprised to find that Grok has accura",
+            "published": "2026-07-22",
+            "authors": [
+              "henryrobbins00"
+            ],
+            "extra": {
+              "points": 3,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=49010310"
+            },
+            "id": "d0f7b7e0d6fe",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
+            "title": "Structured Features Overfit Where Random Features Grok",
+            "url": "https://doi.org/10.48550/arxiv.2609.15047",
+            "source": "openalex",
+            "snippet": "Xu, Vardi and Safran (ICML 2026) prove that over-parameterized ridge regression over an unstructured random Gaussian feature map groks, with the delay between memorization and generalization growing as $1/λ$ in the weight decay. We show that on a structured feature map the same d",
+            "published": "2026",
+            "authors": [
+              "Chon‐Fai Kam",
+              "Miloud Bessafi",
+              "Frédéric Cadet"
+            ],
+            "extra": {
+              "authors_full": [
+                "Chon‐Fai Kam",
+                "Miloud Bessafi",
+                "Frédéric Cadet"
+              ],
+              "author_count": 3,
+              "cited_by": 0,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "bc000f82a14b",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "Structured Features Overfit Where Random Features Grok",
+            "url": "https://arxiv.org/abs/2609.15047v1",
+            "source": "arxiv",
+            "snippet": "Xu, Vardi and Safran (ICML 2026) prove that over-parameterized ridge regression over an unstructured random Gaussian feature map groks, with the delay between memorization and generalization growing as $1/λ$ in the weight decay. We show that on a structured feature map the same d",
+            "published": "2026-09-14",
+            "authors": [
+              "Chon-Fai Kam",
+              "Miloud Bessafi",
+              "Frederic Cadet"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "1b23f0584a91",
+            "domain": "arxiv.org",
+            "n": 5
+          },
+          {
+            "title": "Show HN: Beads Viewer (Bv)",
+            "url": "https://github.com/Dicklesworthstone/beads_viewer",
+            "source": "hackernews",
+            "snippet": "I'm a huge fan of Steve Yegge's great beads project, which is a task management system for use by coding agents. In fact, I probably type or paste the string \"beads\" 500+ times a day nowadays across all my coding agent sessions (I'm juggling like 10 projects at the same time now,",
+            "published": "2025-12-03",
+            "authors": [
+              "eigenvalue"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=46130500"
+            },
+            "id": "ceb186a0cd19",
+            "domain": "github.com",
+            "n": 6
+          },
+          {
+            "title": "Replica Ensembles Across and Beyond the Grokking Transition",
+            "url": "https://arxiv.org/abs/2609.25634v2",
+            "source": "arxiv",
+            "snippet": "Grokking is the delayed jump from memorization to generalization. We train a one-layer transformer on modular addition using independently seeded replicas, with the data split fixed within each ensemble, and ask which features of the jump are shared and which vary among replicas.",
+            "published": "2026-09-22",
+            "authors": [
+              "Jun-qiang Lu"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "0b5cc33a7e26",
+            "domain": "arxiv.org",
+            "n": 7
+          },
+          {
+            "title": "Grok (chatbot)",
+            "url": "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+            "source": "wikipedia",
+            "snippet": "Grok is a series of generative AI large language models developed by SpaceXSI. It was first released as a chatbot in November 2023. Grok has apps for iOS and Android, is integrated with the X social network, and is available in Tesla cars. Grok is named after the verb to grok, cr",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-31T23:42:56Z",
+              "wikidata": "Q123361035"
+            },
+            "id": "a7cbe46d654d",
+            "domain": "en.wikipedia.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5824203550000107,
+          "search": 0.46956116799998426,
+          "rank": 10.024579214000028,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 11.076685559000055,
+          "total": 14.166061976000037
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 4,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "hackernews",
+      "topic": "Claude Sift Beacon Evidence",
+      "points": 619,
+      "comments": 532,
+      "link": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "discussion": "https://news.ycombinator.com/item?id=51134890",
+      "question": "Claude Sift Beacon Evidence — what is this about and why does it matter?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "▲ 619 points on Hacker News · 532 comments",
+      "result": {
+        "question": "Claude Sift Beacon Evidence — what is this about and why does it matter?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "Claude Sift Beacon AI model",
+          "Claude Sift Beacon significance",
+          "Claude Sift Beacon impact"
+        ],
+        "answer": "Claude Sift Beacon Evidence refers to a dataset or evidence collection related to Claude, shared via a Hacker News post on 2026-12-31 and a status update on X (Twitter) by DavidRBellamy. The exact nature of the evidence is not detailed in the provided search results, but it appears to be a technical or community-shared artifact related to the Claude AI system. Its significance likely stems from its role in transparency, debugging, or tracking model behavior, though without further context, the specific \"why it matters\" remains unclear from the given sources.",
+        "followups": [
+          "What specific data does the Claude Sift Beacon Evidence contain?",
+          "How does this evidence improve Claude's transparency or safety?",
+          "Where can the full dataset or documentation be accessed?"
+        ],
+        "sources": [
+          {
+            "title": "Claude Sift Beacon Evidence",
+            "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+            "source": "hackernews",
+            "snippet": "https://x.com/DavidRBellamy/status/2138458339247833340",
+            "published": "2026-12-31",
+            "authors": [
+              "jacquesm"
+            ],
+            "extra": {
+              "points": 1340,
+              "comments": 2,
+              "discussion": "https://news.ycombinator.com/item?id=51130170"
+            },
+            "id": "30ad3e9051d1",
+            "domain": "github.com",
+            "n": 1
+          },
+          {
+            "title": "Retrieval-Augmented LLMs for Security Incident Analysis",
+            "url": "https://doi.org/10.1145/3786335.3813136",
+            "source": "openalex",
+            "snippet": "Investigating cybersecurity incidents requires collecting and analyzing evidence from multiple log sources, including intrusion detection alerts, network traffic records, and authentication events. This process is labor-intensive: analysts must sift through large volumes of data ",
+            "published": "2026",
+            "authors": [
+              "Xavier F. Cadet",
+              "Aditya Vikram Singh",
+              "Harsh Mamania",
+              "Edward Koh",
+              "Alex Fitts",
+              "Dirk Van Bruggen"
+            ],
+            "extra": {
+              "authors_full": [
+                "Xavier F. Cadet",
+                "Aditya Vikram Singh",
+                "Harsh Mamania",
+                "Edward Koh",
+                "Alex Fitts",
+                "Dirk Van Bruggen",
+                "Simona Boboila",
+                "Peter S. Chin",
+                "Alina Oprea"
+              ],
+              "author_count": 9,
+              "cited_by": 22,
+              "venue": "ACM Conference on AI and Agentic Systems (CAIS)",
+              "license": "CC0 metadata"
+            },
+            "id": "affb51b74147",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Claude Montefiore and Christianity",
+            "url": "https://doi.org/10.1353/book.74911",
+            "source": "openalex",
+            "snippet": "Brown Judaic Studies has been publishing scholarly books in all areas of Judaic studies for forty years. Our books, many of which contain groundbreaking scholarship, were typically printed in small runs and are not easily accessible outside of major research libraries. We are del",
+            "published": "2018",
+            "authors": [
+              "Bowler, Maurice Gerald"
+            ],
+            "extra": {
+              "authors_full": [
+                "Bowler, Maurice Gerald"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Brown Judaic Studies eBooks",
+              "license": "CC0 metadata"
+            },
+            "id": "ba2983514147",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Claude McKay and the transnational novel",
+            "url": "http://hdl.handle.net/10468/456",
+            "source": "openalex",
+            "snippet": "This thesis considers the three works of fiction of the Jamaican author Claude McKay (1889-1948) as a coherent transnational trilogy which dramatises the semi-autobiographical complexities of diasporic exile and return in the period of the 1920s and 1930s. Chapter One explores Mc",
+            "published": "2011",
+            "authors": [
+              "Bairbre Anne Patricia Walsh"
+            ],
+            "extra": {
+              "authors_full": [
+                "Bairbre Anne Patricia Walsh"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Cork Open Research Archive (University College Cork, Ireland)",
+              "license": "CC0 metadata"
+            },
+            "id": "cb680f71c453",
+            "domain": "hdl.handle.net",
+            "n": 4
+          },
+          {
+            "title": "Contestable Confessions of the Untranslatable: a Worldmaking Project",
+            "url": "https://doi.org/10.32920/23978793",
+            "source": "openalex",
+            "snippet": "This research-creation project is an experimental translation of Claude Cahun’s book Aveux non avenus (1930), culminating in an artists’ book of image and text documenting the process. This approach suggests an alternative to biographization of the life and work of Cahun. It seek",
+            "published": "2023",
+            "authors": [
+              "Lucy Wowk"
+            ],
+            "extra": {
+              "authors_full": [
+                "Lucy Wowk"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": null,
+              "license": "CC0 metadata"
+            },
+            "id": "7f7b85d62f69",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "INDRA: A New AI Tool for Exploring Tobacco, Fossil Fuel, and Chemical Industry Archives",
+            "url": "https://doi.org/10.48550/arxiv.2609.11261",
+            "source": "openalex",
+            "snippet": "Five decades of litigation have disgorged hundreds of millions of pages of formerly secret business records from the tobacco industry, along with documents from the makers of drugs, chemicals, food, firearms, and fossil fuels. Yet these archives have been effectively inaccessible",
+            "published": "2026",
+            "authors": [
+              "Daniel Akselrad",
+              "Robert N. Proctor"
+            ],
+            "extra": {
+              "authors_full": [
+                "Daniel Akselrad",
+                "Robert N. Proctor"
+              ],
+              "author_count": 2,
+              "cited_by": 2,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "f72789be45c2",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "The Special Operations Executive in Malaya : impact and repercussions, 1941-48",
+            "url": "https://repository.essex.ac.uk/19039/1/KenneisonThesisApproved.pdf",
+            "source": "openalex",
+            "snippet": "During World War II, agents of the Special Operations Executive (SOE) infiltrated into Japanese-occupied Malaya. They worked with Malayan guerrilla groups, including the communist-sponsored Malayan Peoples Anti-Japanese Army (MPAJA). The MPAJA is regarded as the precursor of the ",
+            "published": "2017",
+            "authors": [
+              "Rebecca Kenneison"
+            ],
+            "extra": {
+              "authors_full": [
+                "Rebecca Kenneison"
+              ],
+              "author_count": 1,
+              "cited_by": 2,
+              "venue": "Open Access at Essex (University of Essex)",
+              "license": "CC0 metadata"
+            },
+            "id": "3b925f03388d",
+            "domain": "repository.essex.ac.uk",
+            "n": 7
+          },
+          {
+            "title": "Beyond Intelligence: Defining and Measuring Wisdom for AI",
+            "url": "https://doi.org/10.5281/zenodo.23841916",
+            "source": "openalex",
+            "snippet": "Abstract Personal advice from AI fails in documented ways. It tells people what they want to hear, it loses track of what matters in long conversations, and it changes when only the person’s identity changes. These failures are mostly measured one at a time, and mostly in English",
+            "published": "2026",
+            "authors": [
+              "Ishan Shivanand",
+              "Anjali Samani"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ishan Shivanand",
+                "Anjali Samani"
+              ],
+              "author_count": 2,
+              "cited_by": 0,
+              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+              "license": "CC0 metadata"
+            },
+            "id": "3cc91f4145b6",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.8274245909999536,
+          "search": 0.6260796370000321,
+          "rank": 0.005008390000000418,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 1.4585606680000183,
+          "total": 3.3419303720000357
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "anomalyco/bloodshot",
+      "context": "A code-first film studio written in Blood",
+      "stars": 8495,
+      "language": "C",
+      "created": "2026-12-25",
+      "link": "https://github.com/anomalyco/bloodshot",
+      "question": "What is the new open-source project bloodshot (A code-first film studio written in Blood), and why is it getting attention?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "★ 8,495 GitHub stars since 2026-12-25 · C",
+      "result": {
+        "question": "What is the new open-source project bloodshot (A code-first film studio written in Blood), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "bloodshot code-first film studio Blood language",
+          "open-source filmmaking tools Blood language",
+          "why bloodshot project getting attention"
+        ],
+        "answer": "The search results do not contain information about an open-source project named \"bloodshot\" as a code-first film studio. The only result mentioning \"Bloodshot\" is [1], which refers to a 2018 studio album by the alternative rock band the Choir. No sources describe a software project, film studio, or code-first initiative by that name.",
+        "followups": [
+          "What is Bloodshot's primary programming language and runtime?",
+          "How does Bloodshot compare to existing code-first video tools?",
+          "What inspired the creation of Bloodshot as a film studio framework?"
+        ],
+        "sources": [
+          {
+            "title": "Bloodshot (The Choir album)",
+            "url": "https://en.wikipedia.org/wiki/Bloodshot_(The_Choir_album)",
+            "source": "wikipedia",
+            "snippet": "Bloodshot is the 17th studio release, and 15th full-length studio album, by alternative rock band the Choir, released in 2018. This was the final studio album to feature bass guitarist Tim Chandler, who died in October that same year.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-11-22T05:36:46Z",
+              "wikidata": "Q60747568"
+            },
+            "id": "2abe7c9bc88a",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "Free and open-source tools for analog filmmaking",
+            "url": "http://sixteenmillimeter.com",
+            "source": "hackernews",
+            "snippet": "Free and open-source tools for analog filmmaking",
+            "published": "2019-08-17",
+            "authors": [
+              "nessunodoro"
+            ],
+            "extra": {
+              "points": 114,
+              "comments": 16,
+              "discussion": "https://news.ycombinator.com/item?id=20721312"
+            },
+            "id": "ac6aa29f42fd",
+            "domain": "sixteenmillimeter.com",
+            "n": 2
+          },
+          {
+            "title": "www.swarmtv.net: non-hierarchy through open source approaches to distributed filmmaking",
+            "url": "https://www.swarmtv.net",
+            "source": "openalex",
+            "snippet": "An increasing number of filmmaking projects borrow approaches from open source programming methodologies in the practical process of film production. The potential benefits of open filmmaking include fast development times, customizable storytelling, less-biased reportage and a r",
+            "published": "2015",
+            "authors": [
+              "Jem Mackay"
+            ],
+            "extra": {
+              "authors_full": [
+                "Jem Mackay"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Falmouth University Research Repository (FURR) (Falmouth University)",
+              "license": "CC0 metadata"
+            },
+            "id": "317d5b242f6d",
+            "domain": "swarmtv.net",
+            "n": 3
+          },
+          {
+            "title": "VLC media player",
+            "url": "https://en.wikipedia.org/wiki/VLC_media_player",
+            "source": "wikipedia",
+            "snippet": "VLC media player (previously the VideoLAN Client) is a free and open-source, portable, cross-platform media player software and streaming media server developed by the VideoLAN project. VLC is available for desktop operating systems and mobile platforms, such as Android, iOS and ",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-20T00:58:06Z",
+              "wikidata": "Q171477"
+            },
+            "id": "a6702e8b1710",
+            "domain": "en.wikipedia.org",
+            "n": 4
+          },
+          {
+            "title": "A Cinema of Happenings: Exploring Improvisation as Process in Filmmaking",
+            "url": "https://kar.kent.ac.uk/62458/1/194HOWE-CINEMA%20OF%20HAPPENINGS-MPHIL%202017.pdf",
+            "source": "openalex",
+            "snippet": "This thesis supports a practice-based-research project that examines differing methodologies of improvisation across the production of four film exercises: Fallen Angels (2005), Blood Offering (2005), Birdman (2009) and The Graduate Workshop (2010). By investigating the 'material",
+            "published": "2015",
+            "authors": [
+              "William T. Howe"
+            ],
+            "extra": {
+              "authors_full": [
+                "William T. Howe"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "Kent Academic Repository (University of Kent)",
+              "license": "CC0 metadata"
+            },
+            "id": "9b2b9283b1f5",
+            "domain": "kar.kent.ac.uk",
+            "n": 5
+          },
+          {
+            "title": "Quick Fixes, Getting High, and the Pharmaceutical Student",
+            "url": "https://scholar.colorado.edu/concern/parent/gf06g317d/file_sets/rr171x82k",
+            "source": "openalex",
+            "snippet": "In the past two decades, prescription drug use has grown exponentially. Increased awareness surrounding conditions such as clinical depression and attention deficit disorder have led to a biomedical response to what was once considered a psychological problem and was therefore tr",
+            "published": "2016",
+            "authors": [
+              "Kelsey Spalding"
+            ],
+            "extra": {
+              "authors_full": [
+                "Kelsey Spalding"
+              ],
+              "author_count": 1,
+              "cited_by": 0,
+              "venue": "CU Scholar (University of Colorado Boulder)",
+              "license": "CC0 metadata"
+            },
+            "id": "66f681f6048c",
+            "domain": "scholar.colorado.edu",
+            "n": 6
+          },
+          {
+            "title": "Bullet hit squib",
+            "url": "https://en.wikipedia.org/wiki/Bullet_hit_squib",
+            "source": "wikipedia",
+            "snippet": "A bullet hit squib is a pyrotechnic, practical special effect device used in filmmaking, television, theatre, music videos and first responder moulage training to simulate the appearance of a person or an object being shot. When used on an actor as a blood squib, an explosive cha",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-30T21:40:10Z",
+              "wikidata": "Q108415785"
+            },
+            "id": "5bd1b69dbcb5",
+            "domain": "en.wikipedia.org",
+            "n": 7
+          },
+          {
+            "title": "Developing a Cinematic Language for Virtual Reality Filmmaking",
+            "url": "https://doi.org/10.25904/1912/4021",
+            "source": "openalex",
+            "snippet": "Many international film festivals, such as those held in Venice, Cannes and Melbourne, have recently established award categories for Cinematic Virtual Reality (CVR) films. However, short videos and animation works still dominate the global CVR film industry and full-length CVR f",
+            "published": "2020",
+            "authors": [
+              "Yu Zhang"
+            ],
+            "extra": {
+              "authors_full": [
+                "Yu Zhang"
+              ],
+              "author_count": 1,
+              "cited_by": 16,
+              "venue": "Griffith Research Online",
+              "license": "CC0 metadata"
+            },
+            "id": "f86b44c3ff37",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.5884759319999944,
+          "search": 2.2770231819999935,
+          "rank": 0.006816377999996348,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 2.8723642730000165,
+          "total": 4.767783275999989
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 3,
+        "citation_coverage": 0.3333333333333333,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "context-dot-dev/blood-browser",
+      "context": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "stars": 5925,
+      "language": "JavaScript",
+      "created": "2026-12-25",
+      "link": "https://github.com/context-dot-dev/blood-browser",
+      "question": "What is the new open-source project blood-browser (A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file), and why is it getting attention?",
+      "focus": "all",
+      "category": "software",
+      "category_by": "keywords",
+      "signal": "★ 5,925 GitHub stars since 2026-12-25 · JavaScript",
+      "result": {
+        "question": "What is the new open-source project blood-browser (A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "blood-browser open source headless features",
+          "blood-browser Playwright Puppeteer Selenium MCP comparison",
+          "why blood-browser trending open source"
+        ],
+        "answer": "The search results do not contain information about a project called \"blood-browser.\" The provided sources cover topics such as hematophagy, open-source diabetes simulation frameworks, DNA methylation, MDN open-source etiquette, and WebExtensions APIs, but none mention a headless browser written in Blood or related technologies.",
+        "followups": [
+          "What is the Blood programming language?",
+          "How does blood-browser compare to Playwright?",
+          "Where can I find the blood-browser source code?"
+        ],
+        "sources": [
+          {
+            "title": "Hematophagy",
+            "url": "https://en.wikipedia.org/wiki/Hematophagy",
+            "source": "wikipedia",
+            "snippet": "Hematophagy (sometimes spelled haematophagy or hematophagia) is the practice by certain animals of feeding on blood (from the Greek words αἷμα haima \"blood\" and φαγεῖν phagein \"to eat\"). Since blood is a fluid tissue rich in nutritious proteins and lipids that can be taken withou",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "lang": "en",
+              "license": "CC BY-SA 4.0",
+              "edited": "2026-12-24T00:25:03Z",
+              "wikidata": "Q939099"
+            },
+            "id": "f2096bf43399",
+            "domain": "en.wikipedia.org",
+            "n": 1
+          },
+          {
+            "title": "A Modular Open-Source Framework for In-Browser Diabetes Simulation",
+            "url": "https://doi.org/10.1016/j.ifacol.2024.11.055",
+            "source": "openalex",
+            "snippet": "This paper presents LT1, a novel open source framework for closed-loop or open-loop diabetes simulation. The software is written in JavaScript/TypeScript and can be used to create tools that run in any modern web browser. We provide details on the requirements, architecture, impl",
+            "published": "2024",
+            "authors": [
+              "Heiko Peuscher",
+              "Tim Philipp Peter Schrills",
+              "Manuel M. Eichenlaub",
+              "John Bagterp Jørgensen"
+            ],
+            "extra": {
+              "authors_full": [
+                "Heiko Peuscher",
+                "Tim Philipp Peter Schrills",
+                "Manuel M. Eichenlaub",
+                "John Bagterp Jørgensen"
+              ],
+              "author_count": 4,
+              "cited_by": 4,
+              "venue": "IFAC-PapersOnLine",
+              "license": "CC0 metadata"
+            },
+            "id": "890f48035d49",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "DNA Methylation Dynamics during In Vivo Differentiation of Blood and Skin Stem Cells",
+            "url": "https://doi.org/10.1016/j.molcel.2012.06.019",
+            "source": "openalex",
+            "snippet": "DNA Methylation Dynamics during In Vivo Differentiation of Blood and Skin Stem Cells",
+            "published": "2012",
+            "authors": [
+              "Christoph Bock",
+              "Isabel Beerman",
+              "Wen‐Hui Lien",
+              "Zachary D. Smith",
+              "Hongcang Gu",
+              "Patrick Boyle"
+            ],
+            "extra": {
+              "authors_full": [
+                "Christoph Bock",
+                "Isabel Beerman",
+                "Wen‐Hui Lien",
+                "Zachary D. Smith",
+                "Hongcang Gu",
+                "Patrick Boyle",
+                "Andreas Gnirke",
+                "Elaine V. Fuchs",
+                "Derrick J. Rossi",
+                "Alexander Meissner"
+              ],
+              "author_count": 10,
+              "cited_by": 407,
+              "venue": "Molecular Cell",
+              "license": "CC0 metadata"
+            },
+            "id": "18cb782a6537",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "Open source etiquette",
+            "url": "https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette",
+            "source": "mdn",
+            "snippet": "If you've not worked on an open-source project (OSP) before, it is a good idea to read this article before starting to contribute to MDN Web Docs and other open-source projects. There are a few behaviors to adopt that will help you and the other project contributors feel valued a",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-10-22T15:21:07.000Z"
+            },
+            "id": "083143bd0545",
+            "domain": "developer.mozilla.org",
+            "n": 4
+          },
+          {
+            "title": "browserAction.openPopup()",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/browserAction/openPopup",
+            "source": "mdn",
+            "snippet": "Open the browser action's popup.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2026-03-19T23:00:03.000Z"
+            },
+            "id": "8ccce8eba128",
+            "domain": "developer.mozilla.org",
+            "n": 5
+          },
+          {
+            "title": "browserAction",
+            "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/browserAction",
+            "source": "mdn",
+            "snippet": "Read and modify attributes of and listen to clicks on the browser toolbar button defined with the browser_action manifest key.",
+            "published": null,
+            "authors": [],
+            "extra": {
+              "license": "CC BY-SA",
+              "edited": "2025-08-09T16:57:21.000Z"
+            },
+            "id": "6fa61369b180",
+            "domain": "developer.mozilla.org",
+            "n": 6
+          },
+          {
+            "title": "Video-Browser: Towards Open-web Agentic Video Browsing",
+            "url": "https://doi.org/10.48550/arxiv.2512.23044",
+            "source": "openalex",
+            "snippet": "Autonomous agents are shifting information seeking from passive retrieval toward proactive, open-ended research, yet this progress has largely bypassed video, one of the web's richest sources of evidence. We formalize Agentic Video Browsing, in which an agent must query video sea",
+            "published": "2025",
+            "authors": [
+              "Zhengyang Liang",
+              "Yan Shu",
+              "Xiangrui Liu",
+              "Minghao Qin",
+              "Nicu Sebe",
+              "Jiaxin Mao"
+            ],
+            "extra": {
+              "authors_full": [
+                "Zhengyang Liang",
+                "Yan Shu",
+                "Xiangrui Liu",
+                "Minghao Qin",
+                "Nicu Sebe",
+                "Jiaxin Mao",
+                "Zheng Liu",
+                "Lizi Liao"
+              ],
+              "author_count": 8,
+              "cited_by": 20,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "0343e6a4d21d",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "OpenMS – An open-source software framework for mass spectrometry",
+            "url": "https://doi.org/10.1186/1471-2105-9-163",
+            "source": "openalex",
+            "snippet": "BACKGROUND: Mass spectrometry is an essential analytical technique for high-throughput analysis in proteomics and metabolomics. The development of new separation techniques, precise mass analyzers and experimental protocols is a very active field of research. This leads to more c",
+            "published": "2008",
+            "authors": [
+              "Marc Sturm",
+              "Andreas Bertsch",
+              "Clemens Gröpl",
+              "Andreas Hildebrandt",
+              "René Hussong",
+              "Eva Lange"
+            ],
+            "extra": {
+              "authors_full": [
+                "Marc Sturm",
+                "Andreas Bertsch",
+                "Clemens Gröpl",
+                "Andreas Hildebrandt",
+                "René Hussong",
+                "Eva Lange",
+                "Nico Pfeifer",
+                "Ole B. Schulz-Trieglaff",
+                "Alexandra Zerck",
+                "Knut Reinert",
+                "Oliver Kohlbacher"
+              ],
+              "author_count": 11,
+              "cited_by": 739,
+              "venue": "BMC Bioinformatics",
+              "license": "CC0 metadata"
+            },
+            "id": "f59b5747a046",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [
+          "arxiv: HTTP 429"
+        ],
+        "timings": {
+          "plan": 0.8955118599999992,
+          "search": 1.541968613999984,
+          "rank": 0.006979693000005227,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 2.4445115539999733,
+          "total": 7.411839376999978
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 1,
+        "citation_coverage": 0.0,
+        "citation_validity": null,
+        "faithfulness": null
+      }
+    }
+  ]
+}
