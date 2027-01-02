@@ -1,0 +1,40 @@
+name: Debug datasets (temporary)
+on:
+  push:
+    paths: [".github/workflows/debug-datasets.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open dataset catalogues
+        run: |
+          pip install -q httpx
+          python3 - <<'PY'
+          import json, time, httpx
+          H = {"User-Agent": "Prajna/1.0 (https://github.com/pateldixit28603/prajna-ai-search)"}
+          def show(label, url, params, pick):
+              t0 = time.time()
+              try:
+                  r = httpx.get(url, params=params, headers=H, timeout=20, follow_redirects=True)
+                  print(f"== {label}: HTTP {r.status_code} {time.time()-t0:.1f}s {len(r.content)} bytes")
+                  d = r.json()
+                  print(json.dumps(pick(d), indent=1, default=str)[:3500])
+              except Exception as e:
+                  print(f"== {label}: {type(e).__name__} {e}")
+          hf = "https://huggingface.co/api/datasets"
+          for q in ["sentiment", "covid", "photosynthesis", "taj mahal"]:
+              show(f"HF {q}", hf, {"search": q, "limit": "3", "sort": "downloads", "direction": "-1"}, lambda d: [{k: (v if k != "tags" else v[:40]) for k, v in x.items() if k not in ("cardData",)} for x in d[:2]] + [len(d)])
+          show("HF full", hf, {"search": "sentiment", "limit": "1", "full": "true"}, lambda d: {k: (str(v)[:600]) for k, v in d[0].items()})
+          show("HF expand", hf, {"search": "covid", "limit": "2", "expand[]": ["downloads", "likes", "lastModified", "description", "tags", "gated", "cardData", "author"]}, lambda d: d)
+          zen = "https://zenodo.org/api/records"
+          for q in ["photosynthesis", "covid-19 cases"]:
+              show(f"Zenodo {q}", zen, {"q": q, "type": "dataset", "size": "2", "sort": "bestmatch"},
+                   lambda d: {"total": d.get("hits", {}).get("total"), "hits": [{"keys": sorted(h), "id": h.get("id"), "doi": h.get("doi"), "links": h.get("links"), "stats": h.get("stats"),
+                              "files": [{k: f.get(k) for k in ("key", "size", "links")} for f in (h.get("files") or [])[:3]],
+                              "meta": {k: (str(v)[:300]) for k, v in h.get("metadata", {}).items()}} for h in d.get("hits", {}).get("hits", [])]})
+          ck = "https://catalog.data.gov/api/3/action/package_search"
+          for q in ["covid-19 cases", "photosynthesis", "air quality"]:
+              show(f"datagov {q}", ck, {"q": q, "rows": "2"},
+                   lambda d: {"count": d["result"]["count"], "res": [{k: (str(v)[:300] if k != "resources" else [{kk: r.get(kk) for kk in ("format", "url", "name", "size")} for r in v[:4]]) for k, v in x.items() if k in ("name", "title", "notes", "license_title", "license_id", "metadata_modified", "organization", "resources", "num_resources", "extras")} for x in d["result"]["results"]]})
+          show("worldbank", "https://api.worldbank.org/v2/sources", {"format": "json", "per_page": "2"}, lambda d: d)
+          PY
