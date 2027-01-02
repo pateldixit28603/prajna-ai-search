@@ -927,6 +927,33 @@ export async function getBooks(body: { turn_id: number; thread_id: string; refre
   return r.json();
 }
 
+export type DatasetSource = "huggingface" | "zenodo";
+export type LicenceKind = "open" | "noncommercial" | "restricted" | "unknown";
+export type Dataset = {
+  n: number; source: DatasetSource; id: string; title: string; by: string; authors?: string[]; description: string;
+  licence: string; licence_kind: LicenceKind; gated: boolean; access?: string; updated: string; created: string;
+  size: string; bytes: number | null; formats: string[]; tasks: string[]; languages: string[]; modality: string[];
+  keywords: string[]; downloads: number | null; likes: number | null; files: number | null; doi: string; url: string;
+  download: string; code: string; query: string; score: number; rerank?: number; fit: number | null; unrated?: boolean;
+  apa: string;
+};
+export type DatasetsResult = {
+  mode: "nvidia" | "words"; planner: string | null; model: string | null; rerank: string | null; question: string;
+  datasets: Dataset[]; keywords: string[]; search: string;
+  summary: { datasets: number; found: number; unrelated: number; open: number; download: number; doi: number;
+    by_source: Record<DatasetSource, number> };
+  checked_at: string; warnings: string[]; seconds: number; cached?: boolean;
+};
+
+/** Datasets: real open datasets on this answer's topic (Hugging Face + Zenodo), with licence, size and a download. */
+export async function getDatasets(body: { turn_id: number; thread_id: string; refresh?: boolean }): Promise<DatasetsResult> {
+  const r = await fetch(`${BASE}/api/datasets`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await errorOf(r));
+  return r.json();
+}
+
 export type HeldStance = "confirms" | "builds" | "questions" | "mentions" | "unjudged";
 export type HeldVerdict = "retracted" | "questioned" | "holding" | "cited" | "early";
 export type HeldLater = {

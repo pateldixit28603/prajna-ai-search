@@ -1,4 +1,4 @@
-import { AlertTriangle, BadgeCheck, BookA, Library, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes, FileSearch, CalendarClock, ScrollText, FilePenLine, FlaskConical, Activity, Images } from "lucide-react";
+import { AlertTriangle, BadgeCheck, BookA, Library, BookOpenCheck, Check, Copy, CornerDownRight, GraduationCap, Languages, Layers, Loader2, ScanEye, Sparkles, Zap, Columns2, History, Scale, MapPinned, Network, Waypoints, TrendingUp, ListChecks, Users, Shapes, FileSearch, CalendarClock, ScrollText, FilePenLine, FlaskConical, Activity, Images, Database } from "lucide-react";
 import { useRef, useState } from "react";
 import { isPaper, splitPair, timelineTopic, translateAnswer, type GlossaryTerm, type Turn } from "../lib/api";
 import { LANGS, langDir, langName } from "../lib/langs";
@@ -10,6 +10,7 @@ import EditWatch from "./EditWatch";
 import Interest from "./Interest";
 import Pictures from "./Pictures";
 import Books from "./Books";
+import Datasets from "./Datasets";
 import HeldUp from "./HeldUp";
 import Coverage from "./Coverage";
 import EasyRead from "./EasyRead";
@@ -116,7 +117,7 @@ function LangBar({ turn, threadId, onLang }: {
   );
 }
 
-type Tab = "answer" | "easyread" | "sources" | "citations" | "origins" | "edits" | "interest" | "pictures" | "books" | "heldup" | "coverage" | "second" | "updates" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "trends" | "research" | "glassbox";
+type Tab = "answer" | "easyread" | "sources" | "citations" | "origins" | "edits" | "interest" | "pictures" | "books" | "datasets" | "heldup" | "coverage" | "second" | "updates" | "agreement" | "quiz" | "mindmap" | "map" | "connections" | "trends" | "research" | "glassbox";
 const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "answer", label: "Answer", icon: Sparkles },
   { id: "easyread", label: "Easy read", icon: BookA },
@@ -127,6 +128,7 @@ const TABS: { id: Tab; label: string; icon: typeof Sparkles }[] = [
   { id: "interest", label: "Interest", icon: Activity },
   { id: "pictures", label: "Pictures", icon: Images },
   { id: "books", label: "Books", icon: Library },
+  { id: "datasets", label: "Datasets", icon: Database },
   { id: "heldup", label: "Held up?", icon: FlaskConical },
   { id: "coverage", label: "Coverage", icon: ListChecks },
   { id: "second", label: "Second opinion", icon: Users },
@@ -199,6 +201,7 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
               : t === "interest" ? "How many people are reading about this right now, the days it spiked and what was in the news then (Wikimedia Pageviews + Wikipedia Current events + NVIDIA Rerank 8B + Nemotron)"
               : t === "pictures" ? "Free pictures you can reuse: photos, maps and diagrams from Wikimedia Commons with their author, licence and a ready credit line (NVIDIA Rerank 8B + Nemotron)"
               : t === "books" ? "Real books to read next: the books Wikipedia's editors cite for this topic and more from Open Library, with where to read or borrow them free (NVIDIA Rerank 8B + Nemotron)"
+              : t === "datasets" ? "Real open datasets to work with: from Hugging Face and Zenodo, each with its licence, size, formats, a download link or Python code and a citation (NVIDIA Nemotron + Rerank 8B)"
               : t === "heldup" ? "Has the research behind this answer held up? Retractions, preprints, and what later papers citing it say (OpenAlex + NVIDIA Rerank 8B + Nemotron)"
               : t === "coverage" ? "What a complete answer to this question needs, and which parts the answer and its sources really cover (NVIDIA Nemotron + Rerank 8B)"
               : t === "second" ? "A second, independent NVIDIA model answers from the same sources without seeing this answer: see where the two agree and differ"
@@ -239,6 +242,8 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
         <Pictures turn={turn} threadId={threadId} />
       ) : tab === "books" ? (
         <Books turn={turn} threadId={threadId} />
+      ) : tab === "datasets" ? (
+        <Datasets turn={turn} threadId={threadId} />
       ) : tab === "heldup" ? (
         <HeldUp turn={turn} threadId={threadId} />
       ) : tab === "coverage" ? (
@@ -360,6 +365,13 @@ export default function TurnView({ turn, onFollowup, live, threadId, onLang, onC
                   className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
                   title="Real books on this topic, the ones Wikipedia cites first, with where to read or borrow them free">
                   <Library size={13} /> Books to read
+                </button>
+              )}
+              {turn.answer && !chat && turn.turnId != null && (
+                <button onClick={() => { setTab("datasets"); top.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                  className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-panel hover:text-text"
+                  title="Open datasets on this topic you can download and analyse, with their licence, size and a citation">
+                  <Database size={13} /> Get the data
                 </button>
               )}
               {turn.answer && !chat && turn.turnId != null && turn.sources.some(isPaper) && (

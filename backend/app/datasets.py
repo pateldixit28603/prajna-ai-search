@@ -7,8 +7,8 @@ whether you can use it is shown:
    stored answer ──► NVIDIA Nemotron 3.5 Lightning (Bolt as backup) plans 1-3 short catalogue keywords and one search
                      phrase from the question (the cited Wikipedia titles and the question's words without NVIDIA)
                  ──► Hugging Face Hub (machine-learning datasets: rows, formats, tasks, licence, downloads, code),
-                     Zenodo (research data with a DOI: files, sizes, licence, access) and Harvard Dataverse
-                     (research data with a DOI), all searched at once; records that share no topic word are dropped
+                     and Zenodo (research data with a DOI: files, sizes, licence, access), searched at once;
+                     records that share no topic word are dropped, and one uploader's series counts twice at most
                  ──► NVIDIA Nemotron Rerank 8B orders the datasets by how well their record fits the question (when
                      NVIDIA has it up); NVIDIA Nemotron 3.5 Lightning reads every record and rates how well it fits
                      (0-3), so datasets that only share a word go under "less related"
@@ -37,20 +37,18 @@ log = logging.getLogger("prajna.datasets")
 
 HF = "https://huggingface.co"
 ZENODO = "https://zenodo.org"
-DATAVERSE = "https://dataverse.harvard.edu"
-SOURCES = ("huggingface", "zenodo", "dataverse")
-SOURCE_NAME = {"huggingface": "Hugging Face", "zenodo": "Zenodo", "dataverse": "Harvard Dataverse"}
+SOURCES = ("huggingface", "zenodo")
+SOURCE_NAME = {"huggingface": "Hugging Face", "zenodo": "Zenodo"}
 MAX_KEYWORDS = 3
 HF_LIMIT = 12
 ZENODO_LIMIT = 10
-DV_LIMIT = 8
 MAX_DATASETS = 18
 BATCH = 9
 CACHE_TTL = 3600
 CACHE_MAX = 64
 PLAN_TIMEOUT = 8
 
-OPEN_LICENCE = re.compile(r"^(?:cc0|cc-by(?:-sa)?(?:-\d(?:\.\d)?)?|cc-by-\d|pddl|odc-by|odbl|odc-odbl|mit|apache|bsd|"
+OPEN_LICENCE = re.compile(r"^(?:cc0|cc-zero|cc-by(?:-sa)?(?:-\d(?:\.\d)?)?|cc-by-\d|pddl|odc-by|odbl|odc-odbl|mit|apache|bsd|"
                           r"gpl|lgpl|agpl|mpl|unlicense|etalab|ogl|openrail|llama|c-uda|cdla|other-open|public-domain|"
                           r"afl|artistic|isc|ecl|eupl|wtfpl|zlib|bsl)", re.I)
 NC_LICENCE = re.compile(r"(?:^|-)nc(?:-|$)|non-?commercial", re.I)
@@ -128,7 +126,7 @@ def parse_hf(d: dict) -> dict | None:
     owner, _, name = rid.partition("/")
     return {
         "source": "huggingface", "id": rid, "title": name or rid, "by": owner if name else "",
-        "description": clean_text(d.get("description")), "licence": lic, "licence_kind": licence_kind(lic, gated),
+        "description": clean_text(d.get("description")), "licence": lic, "licence_kind": licence_kind(lic),
         "gated": gated, "updated": day(d.get("lastModified")), "created": day(d.get("createdAt")),
         "size": ROWS.get(size, ""), "bytes": None,
         "formats": list(dict.fromkeys(HF_FORMAT[f] for f in _tags(tags, "format") if f in HF_FORMAT)),
@@ -184,28 +182,6 @@ def parse_zenodo(h: dict) -> dict | None:
     }
 
 
-def parse_dataverse(it: dict) -> dict | None:
-    """A Harvard Dataverse search item -> a dataset."""
-    if it.get("type") not in (None, "dataset") or not (it.get("name") or "").strip():
-        return None
-    gid = it.get("global_id") or ""
-    doi = gid[4:] if gid.startswith("doi:") else ""
-    authors = [a for a in it.get("authors") or [] if isinstance(a, str)]
-    return {
-        "source": "dataverse", "id": gid, "title": it["name"].strip()[:220],
-        "by": "; ".join(authors[:3]) + (" et al." if len(authors) > 3 else ""), "authors": authors[:20],
-        "description": clean_text(it.get("description")), "licence": "", "licence_kind": "unknown", "gated": False,
-        "publisher": it.get("publisher") or it.get("name_of_dataverse") or "",
-        "updated": day(it.get("updatedAt") or it.get("published_at")), "created": day(it.get("published_at")),
-        "size": "", "bytes": None, "formats": [], "tasks": [], "languages": [], "modality": [],
-        "keywords": [k for k in (it.get("keywords") or []) + (it.get("subjects") or []) if isinstance(k, str)][:6],
-        "downloads": None, "likes": None, "files": it.get("fileCount") if isinstance(it.get("fileCount"), int) else None,
-        "doi": doi, "url": it.get("url") or (f"https://doi.org/{doi}" if doi else ""),
-        "download": f"{DATAVERSE}/api/access/dataset/:persistentId/?persistentId={gid}" if gid and it.get("fileCount") else "",
-        "code": "",
-    }
-
-
 def apa_dataset(d: dict) -> str:
     """APA 7 reference for a data set: Author. (Year). *Title* (Version) [Data set]. Publisher. https://doi.org/..."""
     year = (d.get("created") or d.get("updated") or "")[:4] or "n.d."
@@ -214,7 +190,7 @@ def apa_dataset(d: dict) -> str:
         return f"{who}. ({year}). *{d['id']}* [Data set]. Hugging Face. {d['url']}"
     names = d.get("authors") or []
     who = ", ".join(names[:-1]) + (", & " if len(names) > 1 else "") + names[-1] if names else ""
-    pub = "Zenodo" if d["source"] == "zenodo" else "Harvard Dataverse"
+    pub = "Zenodo"
     link = f"https://doi.org/{d['doi']}" if d.get("doi") else d.get("url") or ""
     title = d["title"].rstrip(".")
     head = f"{who.rstrip('.')}. ({year}). *{title}* [Data set]." if who else f"*{title}* [Data set]. ({year})."
@@ -286,9 +262,9 @@ def summarize(items: list[dict]) -> dict:
             "by_source": {s: sum(d["source"] == s for d in shown) for s in SOURCES}}
 
 
-PLAN = """You help someone find open datasets about a question in data catalogues (Hugging Face Hub, Zenodo, Harvard
-Dataverse). Catalogue search matches words in dataset names, so give:
-"keywords": 1-3 short terms (1-2 words each, the core subject, as datasets are usually named, in English),
+PLAN = """You help someone find open datasets about a question in data catalogues (Hugging Face Hub, Zenodo). Catalogue
+search matches words in dataset names, so give:
+"keywords": 1-3 short terms (1 word if you can, 2 at most: the core subject, as datasets are usually named, in English),
 "search": one short English search phrase (2-5 words) for research data on the subject.
 Return ONLY compact JSON: {"keywords": ["..."], "search": "..."}"""
 
@@ -337,11 +313,6 @@ class DatasetsService:
                                                          "sort": "bestmatch"})
         hits = ((data or {}).get("hits") or {}).get("hits") or []
         return [x for x in (parse_zenodo(h) for h in hits if isinstance(h, dict)) if x]
-
-    async def dataverse(self, q: str) -> list[dict]:
-        data = await self._get(f"{DATAVERSE}/api/search", {"q": q, "type": "dataset", "per_page": str(DV_LIMIT)})
-        items = ((data or {}).get("data") or {}).get("items") or []
-        return [x for x in (parse_dataverse(i) for i in items if isinstance(i, dict)) if x]
 
     async def _plan(self, engine, question: str, answer: str) -> tuple[list[str], str, str | None]:
         nv, s = getattr(engine, "nv", None), engine.s
@@ -402,6 +373,10 @@ class DatasetsService:
         for i, (got, m) in zip(starts, res):
             out |= {i + k: v for k, v in got.items()}
             model = model or m
+        missing = [i for i in range(len(items)) if i not in out]
+        if model and missing:                   # a batch can time out or skip a few: ask once more for just those
+            got, _ = await self._judge_batch(nv, s, question, [items[i] for i in missing[:BATCH]])
+            out |= {missing[k]: v for k, v in got.items()}
         if not model:
             warnings.append("NVIDIA could not rate the datasets: they are ordered by shared words and downloads")
         elif len(out) < len(items):
@@ -431,12 +406,13 @@ class DatasetsService:
             return self._result(question, [], [], "", None, None, None, ["This question has no words to search catalogues for"], t0)
 
         jobs = [("huggingface", k, self.huggingface(k)) for k in kws]
-        jobs += [("zenodo", phrase, self.zenodo(phrase)), ("dataverse", phrase, self.dataverse(phrase))]
+        jobs.append(("zenodo", phrase, self.zenodo(phrase)))
         res = await asyncio.gather(*(j[2] for j in jobs), return_exceptions=True)
         words = set(tokenize(question)) | {w for k in kws for w in tokenize(k)} | set(tokenize(phrase))
         items: list[dict] = []
         seen: set[str] = set()
         failed: dict[str, str] = {}
+        per_owner: dict[str, int] = {}
         for (src, q, _), r in zip(jobs, res):
             if isinstance(r, Exception):
                 log.warning("datasets: %s %r failed: %r", src, q, r)
@@ -447,6 +423,10 @@ class DatasetsService:
                 tkey = " ".join(tokenize(d["title"]))[:80]
                 if key in seen or (d["source"] != "huggingface" and tkey in seen) or not topical(d, words):
                     continue
+                if d["source"] == "huggingface" and d.get("by"):   # one uploader's near-identical series: 2 at most
+                    per_owner[d["by"]] = per_owner.get(d["by"], 0) + 1
+                    if per_owner[d["by"]] > 2:
+                        continue
                 seen |= {key, tkey}
                 items.append(d | {"query": q})
         for src, label in failed.items():
