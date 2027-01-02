@@ -47,6 +47,12 @@ BATCH = 9
 CACHE_TTL = 3600
 CACHE_MAX = 64
 PLAN_TIMEOUT = 8
+# question words that name no subject a catalogue could search for
+GENERIC = {"history", "work", "works", "working", "world", "today", "difference", "between", "explain", "meaning", "mean",
+           "means", "example", "examples", "use", "uses", "used", "best", "good", "new", "latest", "tell", "know", "happen",
+           "happened", "why", "how", "vs", "versus", "compare", "list", "types", "kind", "kinds", "main", "important", "facts",
+           "around", "does", "did", "first", "ever", "many", "much", "long", "old", "year", "years", "analysis", "data",
+           "dataset", "datasets", "information", "system", "systems", "process", "overview", "introduction"}
 
 OPEN_LICENCE = re.compile(r"^(?:cc0|cc-zero|cc-by(?:-sa)?(?:-\d(?:\.\d)?)?|cc-by-\d|pddl|odc-by|odbl|odc-odbl|mit|apache|bsd|"
                           r"gpl|lgpl|agpl|mpl|unlicense|etalab|ogl|openrail|llama|c-uda|cdla|other-open|public-domain|"
@@ -392,17 +398,24 @@ class DatasetsService:
         warnings: list[str] = []
 
         kws, phrase, planner = await self._plan(engine, question, answer_start)
-        if not kws:                                  # without NVIDIA: the cited English Wikipedia titles, then words
+        if not kws:                                  # without NVIDIA: the question's subject, then cited Wikipedia titles
+            words = list(dict.fromkeys(tokenize(question)))
+            qset = set(words)
             titles = []
             for s in turn.get("sources") or []:
                 wp = wiki_page(s.get("url") or "") if is_wikipedia(s) else None
                 if wp and wp[0] == "en":
                     t = re.sub(r"\s*\([^)]*\)$", "", wp[1])
-                    if t.lower() not in (x.lower() for x in titles) and len(t.split()) <= 3:
+                    if (t.lower() not in (x.lower() for x in titles) and len(t.split()) <= 3
+                            and qset & set(tokenize(t))):   # only titles that share a word with the question
                         titles.append(t)
-            words = list(dict.fromkeys(tokenize(question)))
-            kws = (titles[:2] or words[:2])[:MAX_KEYWORDS]
-            phrase = " ".join(words[:4]) or (kws[0] if kws else "")
+            subject = [w for w in words if w not in GENERIC]
+            kws = []
+            for k in subject[:2] + titles[:2]:
+                if k.lower() not in (x.lower() for x in kws):
+                    kws.append(k)
+            kws = kws[:MAX_KEYWORDS] or words[:1]
+            phrase = " ".join(subject[:4] or words[:4])
         if not kws:
             return self._result(question, [], [], "", None, None, None, ["This question has no words to search catalogues for"], t0)
 

@@ -164,7 +164,7 @@ def test_service_without_nvidia_uses_wikipedia_titles():
     http, seen = catalogues()
     out = asyncio.run(DatasetsService(http, "test").datasets(_engine(None), _turn()))
     assert out["mode"] == "words" and out["planner"] is None and out["model"] is None
-    assert out["keywords"] == ["Sentiment analysis"] and seen["zenodo"] == ["sentiment analysis"]
+    assert out["keywords"] == ["sentiment", "Sentiment analysis"] and seen["zenodo"] == ["sentiment"]
     assert all(d["fit"] is None for d in out["datasets"]) and out["summary"]["unrelated"] == 0
 
 
@@ -196,6 +196,16 @@ def test_hub_datasets_must_name_the_subject():
             return await super().chat(msgs, **kw)
     out = asyncio.run(DatasetsService(http2, "test").datasets(_engine(Other()), turn))
     assert not any(d["source"] == "huggingface" for d in out["datasets"])  # names neither the question nor keyword 1
+
+
+def test_fallback_keywords_skip_unrelated_titles_and_generic_words():
+    http, seen = catalogues()
+    turn = {"question": "History of Nvidia", "answer": "Nvidia was founded in 1993 [1].",
+            "sources": [{"n": i, "url": f"https://en.wikipedia.org/wiki/{t}", "source": "wikipedia", "domain": "en.wikipedia.org"}
+                        for i, t in enumerate(["Anna's_Archive", "Jensen_Huang", "Nvidia"], 1)]}
+    out = asyncio.run(DatasetsService(http, "test").datasets(_engine(None), turn))
+    assert out["keywords"] == ["nvidia"] and out["search"] == "nvidia"
+    assert seen["hf"] == ["nvidia"] and seen["zenodo"] == ["nvidia"]
 
 
 def test_summary_counts():
