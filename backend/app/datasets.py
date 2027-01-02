@@ -264,7 +264,8 @@ def summarize(items: list[dict]) -> dict:
 
 PLAN = """You help someone find open datasets about a question in data catalogues (Hugging Face Hub, Zenodo). Catalogue
 search matches words in dataset names, so give:
-"keywords": 1-3 short terms (1 word if you can, 2 at most: the core subject, as datasets are usually named, in English),
+"keywords": 1-3 short terms (1 word if you can, 2 at most: the core subject, as datasets are usually named, in English;
+never a generic word such as global, data, world, history, spread, process or plants on its own),
 "search": one short English search phrase (2-5 words) for research data on the subject.
 Return ONLY compact JSON: {"keywords": ["..."], "search": "..."}"""
 
@@ -409,6 +410,8 @@ class DatasetsService:
         jobs.append(("zenodo", phrase, self.zenodo(phrase)))
         res = await asyncio.gather(*(j[2] for j in jobs), return_exceptions=True)
         words = set(tokenize(question)) | {w for k in kws for w in tokenize(k)} | set(tokenize(phrase))
+        # a Hub search matches names only, so a Hugging Face dataset must name the question's own subject
+        core = set(tokenize(question)) | set(tokenize(kws[0]))
         items: list[dict] = []
         seen: set[str] = set()
         failed: dict[str, str] = {}
@@ -421,7 +424,9 @@ class DatasetsService:
             for d in r:
                 key = f"{d['source']}:{d['id']}"
                 tkey = " ".join(tokenize(d["title"]))[:80]
-                if key in seen or (d["source"] != "huggingface" and tkey in seen) or not topical(d, words):
+                if key in seen or tkey in seen or not topical(d, words):
+                    continue
+                if d["source"] == "huggingface" and not core & set(tokenize(f"{d['id']} {d['title']}".replace("-", " ").replace("_", " "))):
                     continue
                 if d["source"] == "huggingface" and d.get("by"):   # one uploader's near-identical series: 2 at most
                     per_owner[d["by"]] = per_owner.get(d["by"], 0) + 1

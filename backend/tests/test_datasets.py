@@ -18,7 +18,7 @@ HF_ITEMS = [
      "tags": ["license:cc-by-nc-4.0", "format:parquet"]},
     {"id": "me/private", "private": True, "tags": []},
     {"id": "x/unrelated-cooking", "downloads": 9, "description": "Recipes.", "tags": []},
-] + [{"id": f"series/sentiment-part-{i}", "downloads": 5, "description": "Sentiment part.", "tags": []} for i in range(3)]
+] + [{"id": f"series/sentiment-{w}", "downloads": 5, "description": "Sentiment part.", "tags": []} for w in ("tweets", "reviews", "news")]
 ZENODO_HITS = {"hits": {"total": 2, "hits": [
     {"id": 5153542, "doi": "10.5061/dryad.qbzkh18gs", "updated": "2022-04-01T10:00:00+00:00",
      "links": {"self_html": "https://zenodo.org/records/5153542"}, "stats": {"downloads": 66, "unique_downloads": 60},
@@ -150,7 +150,7 @@ def test_service_with_nvidia():
     titles = [d["title"] for d in out["datasets"]]
     assert titles[0] == "twitter-financial-news-sentiment"                   # fit 3 first
     assert "unrelated-cooking" not in titles and "private" not in titles      # no topic word / private
-    assert "sentiment-part-2" not in titles and "sentiment-part-1" in titles  # one uploader's series: 2 at most
+    assert "sentiment-news" not in titles and "sentiment-reviews" in titles   # one uploader's series: 2 at most
     assert titles[-1] == "Closed survey on sentiment" and out["datasets"][-1]["fit"] == 0
     s = out["summary"]
     assert s["found"] == 6 and s["unrelated"] == 1 and s["datasets"] == 5
@@ -174,6 +174,28 @@ def test_a_catalogue_down_and_nvidia_down():
     w = " | ".join(out["warnings"])
     assert "Zenodo could not be searched (HTTP 503)" in w and "could not rate" in w
     assert out["mode"] == "words" and {d["source"] for d in out["datasets"]} == {"huggingface"}
+
+
+def test_hub_datasets_must_name_the_subject():
+    http, _ = catalogues()
+
+    class Generic(FakeNV):                       # a generic first keyword pulls in datasets that don't name the subject
+        async def chat(self, msgs, **kw):
+            if "DATASETS:" not in msgs[1]["content"]:
+                return '{"keywords": ["sentiment"], "search": "sentiment analysis"}'
+            return await super().chat(msgs, **kw)
+    turn = _turn() | {"question": "Which opinion mining corpora exist?"}
+    out = asyncio.run(DatasetsService(http, "test").datasets(_engine(Generic()), turn))
+    assert any(d["source"] == "huggingface" for d in out["datasets"])      # "sentiment" is the first keyword: kept
+    http2, _ = catalogues()
+
+    class Other(FakeNV):
+        async def chat(self, msgs, **kw):
+            if "DATASETS:" not in msgs[1]["content"]:
+                return '{"keywords": ["opinion", "sentiment"], "search": "opinion mining"}'
+            return await super().chat(msgs, **kw)
+    out = asyncio.run(DatasetsService(http2, "test").datasets(_engine(Other()), turn))
+    assert not any(d["source"] == "huggingface" for d in out["datasets"])  # names neither the question nor keyword 1
 
 
 def test_summary_counts():
