@@ -208,6 +208,19 @@ def test_fallback_keywords_skip_unrelated_titles_and_generic_words():
     assert seen["hf"] == ["nvidia"] and seen["zenodo"] == ["nvidia"]
 
 
+def test_generic_plan_keywords_are_dropped():
+    http, seen = catalogues()
+
+    class Vague(FakeNV):
+        async def chat(self, msgs, **kw):
+            if "DATASETS:" not in msgs[1]["content"]:
+                return '{"keywords": ["history", "sentiment", "data"], "search": "sentiment datasets"}'
+            return await super().chat(msgs, **kw)
+    out = asyncio.run(DatasetsService(http, "test").datasets(_engine(Vague()), _turn()))
+    assert out["keywords"] == ["sentiment"] and out["search"] == "sentiment datasets"
+    assert seen == {"hf": ["sentiment"], "zenodo": ["sentiment datasets"]}
+
+
 def test_summary_counts():
     s = summarize([{"fit": 2, "licence_kind": "open", "source": "zenodo", "doi": "x", "download": "u"},
                    {"fit": 0, "licence_kind": "open", "source": "huggingface", "code": "c"},

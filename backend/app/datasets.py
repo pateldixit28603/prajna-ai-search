@@ -278,7 +278,8 @@ Return ONLY compact JSON: {"keywords": ["..."], "search": "..."}"""
 JUDGE = """You help someone pick an open dataset to work with. You get the QUESTION and numbered DATASETS (name, what
 the record says, keywords). For every dataset give "fit": 3 = data about exactly what the question asks, 2 = data on
 the wider subject that covers it, 1 = only touches it, 0 = not about it (shares a word only, a test upload, an empty
-card, or about something else). Judge only from the record.
+card, or about something else). The data itself must be about the question's subject: for a question about a company,
+a person or a place, data that only mentions a related field is 1 at most. Judge only from the record.
 Return ONLY compact JSON: {"datasets": [{"id": 1, "fit": 0-3}]}"""
 
 
@@ -334,6 +335,7 @@ class DatasetsService:
                 log.warning("datasets plan failed on %s: %r", m, e)
                 continue
             kws, phrase = clean_plan(_json_from(raw))
+            kws = [k for k in kws if set(tokenize(k)) - GENERIC]          # "history" or "data" alone names no subject
             if kws:
                 return kws, phrase or " ".join(kws[:2]), served_by(nv, m)
         return [], "", None
@@ -424,7 +426,7 @@ class DatasetsService:
         res = await asyncio.gather(*(j[2] for j in jobs), return_exceptions=True)
         words = set(tokenize(question)) | {w for k in kws for w in tokenize(k)} | set(tokenize(phrase))
         # a Hub search matches names only, so a Hugging Face dataset must name the question's own subject
-        core = set(tokenize(question)) | set(tokenize(kws[0]))
+        core = (set(tokenize(question)) - GENERIC) | set(tokenize(kws[0]))
         items: list[dict] = []
         seen: set[str] = set()
         failed: dict[str, str] = {}
