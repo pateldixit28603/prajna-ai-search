@@ -7,7 +7,7 @@
       "kind": "github",
       "topic": "DeadInternetStudios/wet-pixels",
       "context": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
-      "stars": 5300,
+      "stars": 5305,
       "language": "Python",
       "created": "2026-12-30",
       "link": "https://github.com/DeadInternetStudios/wet-pixels",
@@ -15,130 +15,98 @@
       "focus": "all",
       "category": "ai",
       "category_by": "keywords",
-      "signal": "★ 5,300 GitHub stars since 2026-12-30 · Python",
+      "signal": "★ 5,305 GitHub stars since 2026-12-30 · Python",
       "result": {
         "question": "What is the new open-source project wet-pixels (Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.), and why is it getting attention?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "wet-pixels open source project",
-          "wet-pixels dynamic lighting AI agent",
-          "wet-pixels Python toolkit Godot"
+          "AI agent dynamic lighting Godot Python toolkit",
+          "wet-pixels pixel art real-time lighting"
         ],
-        "answer": "The search results do not contain information about an open-source project called \"wet-pixels.\" The provided results cover WebXR lighting fundamentals, WebGL readPixels, unrelated biomedical data, XR visualization platforms, wet-clutch flow measurement, open-source etiquette, and SVG lighting attributes. No source mentions \"wet-pixels,\" its features, or why it is gaining attention.",
+        "answer": "The search results do not contain information about an open-source project called \"wet-pixels.\" The provided results cover topics such as reinforcement learning and reality gaps [1], AI agent governance stacks [2], SLAM in dynamic lighting [3], pixel art rendering techniques [4], open-source contribution etiquette [5], dynamic 3D scene creation [6], stateful MCP server guidance [7], and WebXR lighting [8]. None of these sources mention \"wet-pixels,\" its features, or why it is receiving attention.",
         "followups": [
-          "How does wet-pixels integrate with game engines?",
-          "What AI capabilities does wet-pixels offer?",
-          "Can wet-pixels handle real-time weather effects?"
+          "What problem does it solve?",
+          "How does the AI agent work?",
+          "What engines does it support?"
         ],
         "sources": [
           {
-            "title": "Lighting a WebXR setting",
-            "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Lighting",
-            "source": "mdn",
-            "snippet": "Because the WebXR Device API relies on other technologies—namely, WebGL and frameworks based upon it—to perform all rendering, texturing, and lighting of a scene, the same general lighting concepts apply to WebXR settings or scenes as to any other WebGL-generated display.",
-            "published": null,
-            "authors": [],
+            "title": "Bridging the Reality Gap Between Virtual and Physical Environments Through Reinforcement Learning",
+            "url": "https://doi.org/10.1109/access.2023.3249572",
+            "source": "openalex",
+            "snippet": "Creating Reinforcement learning(RL) agents that can perform tasks in the real-world robotic systems remains a challenging task due to inconsistencies between the virtual-and the real-world. This is known as the “reality-gap” which hinders the performance of a RL agent trained in ",
+            "published": "2023",
+            "authors": [
+              "Mahesh Ranaweera",
+              "Qusay H. Mahmoud"
+            ],
             "extra": {
-              "license": "CC BY-SA",
-              "edited": "2023-02-28T05:34:15.000Z"
+              "authors_full": [
+                "Mahesh Ranaweera",
+                "Qusay H. Mahmoud"
+              ],
+              "author_count": 2,
+              "cited_by": 16,
+              "venue": "IEEE Access",
+              "license": "CC0 metadata"
             },
-            "id": "8bb787159dbd",
-            "domain": "developer.mozilla.org",
+            "id": "83e7318ed1c1",
+            "domain": "doi.org",
             "n": 1
           },
           {
-            "title": "WebGLRenderingContext: readPixels() method",
-            "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/readPixels",
+            "title": "Show HN: We open-sourced a 6-library governance stack for AI agents (Python)",
+            "url": "https://news.ycombinator.com/item?id=47860859",
+            "source": "hackernews",
+            "snippet": "Our team has been deploying AI agents in enterprise environments for the past 2 years, across 60+ deployments. The same governance problem kept recurring: how do you certify reliability, enforce policy, route and orchestrate context, monitor behavior, and manage agent identity—wi",
+            "published": "2026-04-22",
+            "authors": [
+              "tegs"
+            ],
+            "extra": {
+              "points": 2,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47860859"
+            },
+            "id": "e72b05499327",
+            "domain": "news.ycombinator.com",
+            "n": 2
+          },
+          {
+            "title": "NFL-BA: Near-Field Light Bundle Adjustment for SLAM in Dynamic Lighting",
+            "url": "https://arxiv.org/abs/2412.13176v4",
+            "source": "arxiv",
+            "snippet": "Simultaneous Localization and Mapping (SLAM) systems typically assume static, distant illumination; however, many real-world scenarios, such as endoscopy, subterranean robotics, and search & rescue in collapsed environments, require agents to operate with a co-located light and c",
+            "published": "2024-12-17",
+            "authors": [
+              "Andrea Dunn Beltran",
+              "Daniel Rho",
+              "Marc Niethammer",
+              "Roni Sengupta"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "fda2ba90e1a6",
+            "domain": "arxiv.org",
+            "n": 3
+          },
+          {
+            "title": "Crisp pixel art look with image-rendering",
+            "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look",
             "source": "mdn",
-            "snippet": "The WebGLRenderingContext.readPixels() method of the WebGL API reads a block of pixels from a specified rectangle of the current color framebuffer into a TypedArray or a DataView object.",
+            "snippet": "This article discusses a useful technique for giving your canvas/WebGL games a crisp pixel art look, even on high definition monitors.",
             "published": null,
             "authors": [],
             "extra": {
               "license": "CC BY-SA",
-              "edited": "2025-06-23T16:41:39.000Z"
+              "edited": "2025-10-31T00:41:06.000Z"
             },
-            "id": "3e3640872dcc",
+            "id": "73d5236d1f1c",
             "domain": "developer.mozilla.org",
-            "n": 2
-          },
-          {
-            "title": "Wet-lab and multiplex-immunofluorescence source data for: a state-gated, inducible epigenetic-inflammatory circuit in ARDS (METTL14-KAT2A-STAT3-NLRP3 axis)",
-            "url": "https://doi.org/10.5281/zenodo.22125302",
-            "source": "openalex",
-            "snippet": "Source data for the manuscript \"A State-Gated, Inducible Epigenetic-Inflammatory Circuit in ARDS: the METTL14-KAT2A-STAT3-NLRP3 Axis with Candidate Druggable Nodes and a Layer-Dependent Co-Expression Measurement Specification\" (manuscript in preparation). This deposit contains al",
-            "published": "2026",
-            "authors": [
-              "Yuanshui Liu"
-            ],
-            "extra": {
-              "authors_full": [
-                "Yuanshui Liu"
-              ],
-              "author_count": 1,
-              "cited_by": 0,
-              "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-              "license": "CC0 metadata"
-            },
-            "id": "dbd23b8b6bf2",
-            "domain": "doi.org",
-            "n": 3
-          },
-          {
-            "title": "Turning Immersive Viewers into Analytical Workspaces: ASCRIBE-XR and Agent-Driven Scientific Visualization",
-            "url": "https://doi.org/10.3390/jimaging12080393",
-            "source": "openalex",
-            "snippet": "Scientific visualization is changing from passive observation to active, AI-assisted collaboration. While Extended Reality (XR) has proven valuable for comprehending dense 3D arrays, traditional VR applications are typically deployed in rigid, single-purpose, and monolithic archi",
-            "published": "2026",
-            "authors": [
-              "Ronald J. Pandolfi",
-              "Luke Weidner",
-              "James A. Sethian",
-              "Jeffrey J. Donatelli",
-              "Daniela Mayumi Ushizima"
-            ],
-            "extra": {
-              "authors_full": [
-                "Ronald J. Pandolfi",
-                "Luke Weidner",
-                "James A. Sethian",
-                "Jeffrey J. Donatelli",
-                "Daniela Mayumi Ushizima"
-              ],
-              "author_count": 5,
-              "cited_by": 0,
-              "venue": "Journal of Imaging",
-              "license": "CC0 metadata"
-            },
-            "id": "84d7f6133f4b",
-            "domain": "doi.org",
             "n": 4
-          },
-          {
-            "title": "Defocusing PTV applied to an open wet clutch: from macro to micro",
-            "url": "https://doi.org/10.1007/s00348-023-03623-w",
-            "source": "openalex",
-            "snippet": "Defocusing particle tracking velocimetry (defocusing PTV) is applied in various levels of magnification to investigate the flow in an open wet clutch with radial grooving. The magnifications range from $$M=0.8$$ M = 0.8 up to $$M=15$$ M = 15, whereas the corresponding defocusing ",
-            "published": "2023",
-            "authors": [
-              "Robin Leister",
-              "Thomas Fuchs",
-              "Jochen Kriegseis"
-            ],
-            "extra": {
-              "authors_full": [
-                "Robin Leister",
-                "Thomas Fuchs",
-                "Jochen Kriegseis"
-              ],
-              "author_count": 3,
-              "cited_by": 19,
-              "venue": "Experiments in Fluids",
-              "license": "CC0 metadata"
-            },
-            "id": "d13cc3c0bc8b",
-            "domain": "doi.org",
-            "n": 5
           },
           {
             "title": "Open source etiquette",
@@ -153,66 +121,81 @@
             },
             "id": "083143bd0545",
             "domain": "developer.mozilla.org",
+            "n": 5
+          },
+          {
+            "title": "SimWorlds: A Multi-Agent System for Dynamic 3D Scene Creation",
+            "url": "https://arxiv.org/abs/2607.01766v1",
+            "source": "arxiv",
+            "snippet": "LLM agents are increasingly used to translate natural language into 3D scenes in a procedural way, but existing systems focus on static output. Dynamic 4D scenes from text alone, in which liquids flow, particles emit, rigid bodies cascade, and articulated mechanisms move, remain ",
+            "published": "2026-07-02",
+            "authors": [
+              "Chunjiang Liu",
+              "Xiaoyuan Wang",
+              "Haoyu Chen",
+              "Yizhou Zhao",
+              "Ming-Hsuan Yang",
+              "László A. Jeni"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "0d483a85739d",
+            "domain": "arxiv.org",
             "n": 6
           },
           {
-            "title": "Assessment of the Durability of Wet Night Visible Pavement Markings: Wet Visibility Project Phase IV",
-            "url": "http://hdl.handle.net/10919/46636",
-            "source": "openalex",
-            "snippet": "This project encompassed a research effort to establish the durability of pavement markings in an on-road installation. Six marking technologies were installed on a portion of Route 460 in Blacksburg, Virginia. A human factors experiment in natural rain conditions was performed t",
-            "published": "2012",
+            "title": "Dynamic AI agent guidance with a stateful MCP server",
+            "url": "https://portal.one/blog/dynamic-mcp-servers-tame-complexity/",
+            "source": "hackernews",
+            "snippet": "Hi HN, Jesse from Portal One here. We all know AI agents get lost or struggle with complex, multi-step tasks. Our article explores a way to make agents more reliable using dynamic Model Context Protocol (MCP) servers. Instead of just being a static API wrapper, the MCP server act",
+            "published": "2025-06-02",
             "authors": [
-              "Ronald B. Gibbons",
-              "Brian Williams"
+              "jesse_portal"
             ],
             "extra": {
-              "authors_full": [
-                "Ronald B. Gibbons",
-                "Brian Williams"
-              ],
-              "author_count": 2,
-              "cited_by": 12,
-              "venue": "VTechWorks (Virginia Tech)",
-              "license": "CC0 metadata"
+              "points": 3,
+              "comments": 1,
+              "discussion": "https://news.ycombinator.com/item?id=44160423"
             },
-            "id": "42e646488c17",
-            "domain": "hdl.handle.net",
+            "id": "a1cdea0f4a42",
+            "domain": "portal.one",
             "n": 7
           },
           {
-            "title": "lighting-color",
-            "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/lighting-color",
+            "title": "Lighting a WebXR setting",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Lighting",
             "source": "mdn",
-            "snippet": "The lighting-color attribute defines the color of the light source for lighting filter primitives.",
+            "snippet": "Because the WebXR Device API relies on other technologies—namely, WebGL and frameworks based upon it—to perform all rendering, texturing, and lighting of a scene, the same general lighting concepts apply to WebXR settings or scenes as to any other WebGL-generated display.",
             "published": null,
             "authors": [],
             "extra": {
               "license": "CC BY-SA",
-              "edited": "2025-07-01T08:12:36.000Z"
+              "edited": "2023-02-28T05:34:15.000Z"
             },
-            "id": "68917facb909",
+            "id": "8bb787159dbd",
             "domain": "developer.mozilla.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.45575573700000405,
-          "search": 1.0022661400000175,
-          "rank": 0.008918187000006128,
+          "plan": 0.38067729800002326,
+          "search": 5.16244499000004,
+          "rank": 0.008578068000019812,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.4670237759999623,
-          "total": 3.509421116999988
+          "retrieve": 5.551742238999964,
+          "total": 7.8371491779998905
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
         "sentences": 2,
-        "citation_coverage": 0.0,
-        "citation_validity": null,
-        "faithfulness": null
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
       }
     },
     {
@@ -234,11 +217,11 @@
           "MetaEnv AI research paper proposal",
           "MetaEnv agent-native world significance"
         ],
-        "answer": "MetaEnv: Learning to Build an Agent-Native World proposes Agentic World Optimization, a paradigm that adapts human-oriented environments to better support AI agents rather than expecting agents to adapt to the real world [1]. It introduces MetaEnv as an experience-guided framework that uses shared human-centered conventions to enable experience transfer across environments [1]. The framework distills general principles reflecting differences between agents and humans in capabilities and constraints, while retrieving environment-specific experiences based on similarity to the target environment [1]. The research demonstrates that this approach consistently achieves state-of-the-art performance compared to various baselines across diverse real-world scenarios [1]. This matters because it represents a shift in AI agent research from adaptation to optimization of the environment itself, potentially making real-world tasks more accessible to AI systems.",
+        "answer": "MetaEnv: Learning to Build an Agent-Native World proposes Agentic World Optimization, a paradigm that adapts human-oriented environments to better support AI agents rather than expecting agents to adapt to the real world [1]. It introduces MetaEnv, an experience-guided framework that uses shared human-centered conventions to enable experience transfer across environments [1]. The framework distills general principles reflecting differences between agents and humans, and retrieves environment-specific experiences based on similarity to the target environment, combining this with local exploration to construct environment-specific adapters [1]. Theoretically, the paper analyzes the gain from experience transfer and the expressiveness of MetaEnv adapters [1]. Empirically, MetaEnv consistently achieves state-of-the-art performance across diverse benchmarks spanning real-world scenarios compared to a range of baselines [1]. This matters because it represents a shift in AI agent research toward adapting the world itself to support AI capabilities, potentially making real-world environments more agent-native and improving agent performance across varied domains [1].",
         "followups": [
-          "How does MetaEnv differ from traditional RL environments?",
-          "What specific human conventions does MetaEnv use for transfer?",
-          "Can MetaEnv be applied to existing robotics platforms?"
+          "How does MetaEnv differ from existing AI benchmark environments like OpenAI Gym?",
+          "What specific human-centered conventions does MetaEnv use for experience transfer?",
+          "Can MetaEnv adapters improve performance across completely different agent architectures?"
         ],
         "sources": [
           {
@@ -353,20 +336,20 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.41261120699999765,
-          "search": 0.3139007960000413,
-          "rank": 0.0012171279999506623,
+          "plan": 0.2600802179999846,
+          "search": 0.08908481900004972,
+          "rank": 0.0007563140000002022,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 0.727758649000009,
-          "total": 3.6710193880000475
+          "retrieve": 0.34993814400002066,
+          "total": 3.913015329000018
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.8,
+        "sentences": 6,
+        "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
       }
@@ -387,14 +370,14 @@
         "focus": "academic",
         "lang": "en",
         "queries": [
-          "DreamOne unified world-action model video dreaming",
-          "DreamOne self-improving AI video generation"
+          "DreamOne video-only dreaming unified world-action model",
+          "DreamOne AI research paper self-improving video generation"
         ],
-        "answer": "DreamOne proposes a test-time self-improvement framework that enables unified world-action models to generate imagined future trajectories for unseen tasks and use video understanding to evaluate and select successful rollouts [1]. These selected videos are then incorporated into test-time finetuning without requiring additional action demonstrations or physical interactions [1]. This matters because it substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement [1]. The approach is significant as it leverages video generation and understanding capabilities to create a self-rewarded dreaming process, suggesting a promising direction for training general multimodal models beyond traditional world-action models [1].",
+        "answer": "DreamOne proposes a test-time self-improvement framework where unified world-action models generate imagined future video trajectories for unseen tasks, evaluate success via video understanding, and incorporate selected rollouts into finetuning without needing additional action demonstrations or physical interactions [1]. This matters because it enables substantial improvements in generalization to new robotic manipulation tasks while preserving existing capabilities, with further gains from iterative self-improvement, and demonstrates that video-only training allows efficient adaptation without action labels [1].",
         "followups": [
-          "How does DreamOne's test-time finetuning differ from traditional reinforcement learning?",
-          "What specific video understanding mechanisms are used to evaluate rollout success?",
-          "Can DreamOne be adapted for real-world robotic control beyond simulated environments?"
+          "How does DreamOne generate imagined future video trajectories?",
+          "What metrics evaluate success in the video understanding process?",
+          "Can iterative self-improvement preserve existing robotic manipulation capabilities?"
         ],
         "sources": [
           {
@@ -447,19 +430,300 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.39132418399998414,
-          "search": 0.43892899600001556,
-          "rank": 0.0009917689999952017,
+          "plan": 0.40703307500007213,
+          "search": 0.347647864999999,
+          "rank": 0.0005997129999286699,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 0.8312692040000229,
-          "total": 3.654601259000003
+          "retrieve": 0.7552944249999882,
+          "total": 3.980544317000067
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 4,
+        "sentences": 2,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "faithfulness": 1.0
+      }
+    },
+    {
+      "kind": "github",
+      "topic": "zhinea/tinydroid",
+      "context": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
+      "stars": 5393,
+      "language": "Rust",
+      "created": "2026-12-28",
+      "link": "https://github.com/zhinea/tinydroid",
+      "question": "What is the new open-source project tinydroid (An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.), and why is it getting attention?",
+      "focus": "all",
+      "category": "gadgets",
+      "category_by": "keywords",
+      "signal": "★ 5,393 GitHub stars since 2026-12-28 · Rust",
+      "result": {
+        "question": "What is the new open-source project tinydroid (An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.), and why is it getting attention?",
+        "focus": "all",
+        "lang": "en",
+        "queries": [
+          "tinydroid Android emulator open source",
+          "tinydroid Android 11 features performance",
+          "tinydroid system requirements Windows Linux"
+        ],
+        "answer": "TinyDroid is a lightweight Android malware detection model proposed in a 2018 open-access paper, not an Android emulator [1]. It uses instruction simplification and machine learning to detect malware from Dalvik Executable files, achieving higher accuracy and lower false alarm rates than state-of-the-art tools on the Drebin dataset [1].",
+        "followups": [
+          "Tell me more about TinyDroid: A Lightweight and Efficient Model for Android Malware Detection and Classification",
+          "Tell me more about Deep Learning Based Static Analysis of Malwares in Android Applications",
+          "What are the latest developments on What is the new open-source project tinydroid (An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.), and why is it getting attention?"
+        ],
+        "sources": [
+          {
+            "title": "TinyDroid: A Lightweight and Efficient Model for Android Malware Detection and Classification",
+            "url": "https://doi.org/10.1155/2018/4157156",
+            "source": "openalex",
+            "snippet": "With the popularity of Android applications, Android malware has an exponential growth trend. In order to detect Android malware effectively, this paper proposes a novel lightweight static detection model, TinyDroid, using instruction simplification and machine learning technique",
+            "published": "2018",
+            "authors": [
+              "Tieming Chen",
+              "Qingyu Mao",
+              "Yimin Yang",
+              "Mingqi Lv",
+              "Jianming Zhu"
+            ],
+            "extra": {
+              "authors_full": [
+                "Tieming Chen",
+                "Qingyu Mao",
+                "Yimin Yang",
+                "Mingqi Lv",
+                "Jianming Zhu"
+              ],
+              "author_count": 5,
+              "cited_by": 91,
+              "venue": "Mobile Information Systems",
+              "license": "CC0 metadata"
+            },
+            "id": "38077700cea4",
+            "domain": "doi.org",
+            "n": 1
+          },
+          {
+            "title": "Deep Learning Based Static Analysis of Malwares in Android Applications",
+            "url": "https://doi.org/10.3233/apc210133",
+            "source": "openalex",
+            "snippet": "Android is a widely distributed mobile operating system developed especially for mobile devices with touch screens. It is an open source, Google-distributed Linux-based mobile operating system. Since Android is open source, it enables Android devices to be targeted effectively by",
+            "published": "2021",
+            "authors": [
+              "K Nivedha",
+              "Indra Gandhi K",
+              "Stephen K Shibi",
+              "V. Nithesh",
+              "Ashwin M"
+            ],
+            "extra": {
+              "authors_full": [
+                "K Nivedha",
+                "Indra Gandhi K",
+                "Stephen K Shibi",
+                "V. Nithesh",
+                "Ashwin M"
+              ],
+              "author_count": 5,
+              "cited_by": 3,
+              "venue": "Advances in Parallel Computing",
+              "license": "CC0 metadata"
+            },
+            "id": "5e7ab111b032",
+            "domain": "doi.org",
+            "n": 2
+          },
+          {
+            "title": "Malware Analysis in IoT & Android Systems with Defensive Mechanism",
+            "url": "https://doi.org/10.3390/electronics11152354",
+            "source": "openalex",
+            "snippet": "The Internet of Things (IoT) and the Android operating system have made cutting-edge technology accessible to the general public. These are affordable, easy-to-use, and open-source technology. Android devices connect to different IoT devices such as IoT-enabled cameras, Alexa pow",
+            "published": "2022",
+            "authors": [
+              "Chandra Shekhar Yadav",
+              "Jagendra Singh",
+              "Aruna Y. Yadav",
+              "Himansu Sekhar Pattanayak",
+              "Ravindra Kumar",
+              "Arfat Ahmad Khan"
+            ],
+            "extra": {
+              "authors_full": [
+                "Chandra Shekhar Yadav",
+                "Jagendra Singh",
+                "Aruna Y. Yadav",
+                "Himansu Sekhar Pattanayak",
+                "Ravindra Kumar",
+                "Arfat Ahmad Khan",
+                "Mohd Anul Haq",
+                "Ahmed Alhussen",
+                "Sultan Alharby"
+              ],
+              "author_count": 9,
+              "cited_by": 137,
+              "venue": "Electronics",
+              "license": "CC0 metadata"
+            },
+            "id": "52f87a7a1f3d",
+            "domain": "doi.org",
+            "n": 3
+          },
+          {
+            "title": "A Modified ResNeXt for Android Malware Identification and Classification",
+            "url": "https://doi.org/10.1155/2022/8634784",
+            "source": "openalex",
+            "snippet": "It is critical to successfully identify, mitigate, and fight against Android malware assaults, since Android malware has long been a significant threat to the security of Android applications. Identifying and categorizing dangerous applications into categories that are similar to",
+            "published": "2022",
+            "authors": [
+              "Marwan Ali Albahar",
+              "Mahmoud Said Elsayed",
+              "Anca Delia Jurcut"
+            ],
+            "extra": {
+              "authors_full": [
+                "Marwan Ali Albahar",
+                "Mahmoud Said Elsayed",
+                "Anca Delia Jurcut"
+              ],
+              "author_count": 3,
+              "cited_by": 27,
+              "venue": "Computational Intelligence and Neuroscience",
+              "license": "CC0 metadata"
+            },
+            "id": "76d4f0e2f309",
+            "domain": "doi.org",
+            "n": 4
+          },
+          {
+            "title": "A two-steps approach to improve the performance of Android malware detectors",
+            "url": "https://doi.org/10.48550/arxiv.2205.08265",
+            "source": "openalex",
+            "snippet": "The popularity of Android OS has made it an appealing target to malware developers. To evade detection, including by ML-based techniques, attackers invest in creating malware that closely resemble legitimate apps. In this paper, we propose GUIDED RETRAINING, a supervised represen",
+            "published": "2022",
+            "authors": [
+              "Nadia Daoudi",
+              "Kevin Allix",
+              "Tegawendé François Bissyandé",
+              "Jacques Klein"
+            ],
+            "extra": {
+              "authors_full": [
+                "Nadia Daoudi",
+                "Kevin Allix",
+                "Tegawendé François Bissyandé",
+                "Jacques Klein"
+              ],
+              "author_count": 4,
+              "cited_by": 6,
+              "venue": "arXiv",
+              "license": "CC0 metadata"
+            },
+            "id": "f9ee46a54211",
+            "domain": "doi.org",
+            "n": 5
+          },
+          {
+            "title": "An effective deep learning scheme for android malware detection leveraging performance metrics and computational resources",
+            "url": "https://doi.org/10.3233/idt-230284",
+            "source": "openalex",
+            "snippet": "With the rise in the use of Android smartphones, there has been a proportional surge in the proliferation of malicious applications (apps). As mobile phone users are at a heightened risk of data theft, detecting malware on Android devices has emerged as a pressing concern within ",
+            "published": "2024",
+            "authors": [
+              "Ahsan Wajahat",
+              "Jingsha He",
+              "Nafei Zhu",
+              "Tariq Mahmood",
+              "Ahsan Nazir",
+              "Faheem Ullah"
+            ],
+            "extra": {
+              "authors_full": [
+                "Ahsan Wajahat",
+                "Jingsha He",
+                "Nafei Zhu",
+                "Tariq Mahmood",
+                "Ahsan Nazir",
+                "Faheem Ullah",
+                "Sirajuddin Qureshi",
+                "M. O. M. Osman"
+              ],
+              "author_count": 8,
+              "cited_by": 36,
+              "venue": "Intelligent Decision Technologies",
+              "license": "CC0 metadata"
+            },
+            "id": "aa9cfea32ef5",
+            "domain": "doi.org",
+            "n": 6
+          },
+          {
+            "title": "Android Mobile Malware Detection Using Machine Learning: A Systematic Review",
+            "url": "https://doi.org/10.3390/electronics10131606",
+            "source": "openalex",
+            "snippet": "With the increasing use of mobile devices, malware attacks are rising, especially on Android phones, which account for 72.2% of the total market share. Hackers try to attack smartphones with various methods such as credential theft, surveillance, and malicious advertising. Among ",
+            "published": "2021",
+            "authors": [
+              "Janaka Senanayake",
+              "Harsha Kumara Kalutarage",
+              "Mhd Omar Al-Kadri"
+            ],
+            "extra": {
+              "authors_full": [
+                "Janaka Senanayake",
+                "Harsha Kumara Kalutarage",
+                "Mhd Omar Al-Kadri"
+              ],
+              "author_count": 3,
+              "cited_by": 182,
+              "venue": "Electronics",
+              "license": "CC0 metadata"
+            },
+            "id": "e7d6d3bb48a9",
+            "domain": "doi.org",
+            "n": 7
+          },
+          {
+            "title": "Android Malware Detection using Machine Learning",
+            "url": "https://doi.org/10.35940/ijrte.b1011.0982s1219",
+            "source": "openalex",
+            "snippet": "Machine Learning is empowering many aspects of day-to-day lives from filtering the content on social networks to suggestions of products that we may be looking for. This technology focuses on taking objects as image input to find new observations or show items based on user inter",
+            "published": "2020",
+            "authors": [
+              "Rahul Sai Kesani"
+            ],
+            "extra": {
+              "authors_full": [
+                "Rahul Sai Kesani"
+              ],
+              "author_count": 1,
+              "cited_by": 8,
+              "venue": "International Journal of Recent Technology and Engineering (IJRTE)",
+              "license": "CC0 metadata"
+            },
+            "id": "f022326ecd7c",
+            "domain": "doi.org",
+            "n": 8
+          }
+        ],
+        "warnings": [],
+        "timings": {
+          "plan": 0.49553339999999935,
+          "search": 4.372491142000058,
+          "rank": 0.0020695470000191563,
+          "dense": 0.0,
+          "rerank": 0.0,
+          "retrieve": 4.870124260000011,
+          "total": 8.326351500999976
+        },
+        "nvidia": true,
+        "llm_error": ""
+      },
+      "metrics": {
+        "sentences": 2,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
@@ -747,7 +1011,7 @@
     {
       "kind": "hackernews",
       "topic": "River-1-Base: 2.66T-parameter open-weight model",
-      "points": 1079,
+      "points": 1082,
       "comments": 263,
       "link": "https://river.ai/river-1-base",
       "discussion": "https://news.ycombinator.com/item?id=51136885",
@@ -755,21 +1019,21 @@
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "▲ 1,079 points on Hacker News · 263 comments",
+      "signal": "▲ 1,082 points on Hacker News · 263 comments",
       "result": {
         "question": "River-1-Base: 2.66T-parameter open-weight model — what is this about and why does it matter?",
         "focus": "all",
         "lang": "en",
         "queries": [
           "River-1 Base model architecture",
-          "2.66T parameter open weight AI model",
-          "River-1 model significance and impact"
+          "2.66T parameter open weight model significance",
+          "River-1 AI model impact"
         ],
-        "answer": "River-1-Base is a 2.66-trillion-parameter open-weight language model released in December 2026 [1][2]. Its significance lies in being one of the largest open-weight models publicly available, offering transparency for research and development while competing with closed-source giants. The \"open-weight\" designation means the model's parameters are freely accessible, enabling customization, study of model behavior, and innovation without API restrictions. This matters for the AI community as it democratizes access to cutting-edge architecture, fosters reproducibility, and provides a foundation for specialized applications in fields ranging from scientific reasoning to creative tasks. The scale of 2.66T parameters also pushes the boundaries of what's feasible with consumer-grade hardware through techniques like quantization and sparsity.",
+        "answer": "River-1-Base is a 2.66-trillion-parameter open-weight language model released in December 2026 by the AI startup River AI [3]. It matters because it represents one of the largest open-weight models publicly available, pushing the frontier of accessible AI capabilities beyond the proprietary systems typically restricted to big tech [1][2]. Its open-weight nature allows researchers and developers to inspect, modify, and deploy the model without API restrictions, fostering transparency and innovation in the AI community.\n\nKey points about River-1-Base:\n- **Scale**: 2.66T parameters, placing it among the biggest open models\n- **Release**: Announced via a tweet from @river_ai_inc on 2026-12-31\n- **Significance**: Demonstrates that extremely large models can be released as open weights, challenging the trend of keeping frontier models behind closed APIs\n- **Context**: The release followed a trend of increasingly large open models, though training such models typically requires massive compute resources\n\nThe model's size enables more capable reasoning and knowledge retrieval compared to smaller open models, though it demands significant hardware to run effectively.",
         "followups": [
-          "What are the system requirements to run River-1-Base locally?",
-          "How does its performance compare to GPT-4 or Claude 3.5?",
-          "Can the model be fine-tuned for specific domain expertise?"
+          "What are the main technical innovations behind River-1-Base's architecture?",
+          "How does River-1-Base compare in performance to other open-weight models like Llama 3?",
+          "What are the potential risks and safety concerns associated with releasing such a large open model?"
         ],
         "sources": [
           {
@@ -782,7 +1046,7 @@
               "jasondavies"
             ],
             "extra": {
-              "points": 1079,
+              "points": 1082,
               "comments": 263,
               "discussion": "https://news.ycombinator.com/item?id=51136885"
             },
@@ -809,6 +1073,24 @@
             "n": 2
           },
           {
+            "title": "I'm 11 and trained a custom MoE LLM for $1",
+            "url": "https://news.ycombinator.com/item?id=47480445",
+            "source": "hackernews",
+            "snippet": "# I'm 11 years old and I trained my own LLM from scratch. 50 people downloaded it in 24 hours. Hey r/LocalLLaMA, I'm Arthur, I'm 11 years old, and I just released *Wind Arc 1.6* — a custom architecture LLM I built and trained myself. ## What it is Wind Arc 1.6 is a 3.6B parameter",
+            "published": "2026-03-22",
+            "authors": [
+              "Hey1-Arthur"
+            ],
+            "extra": {
+              "points": 4,
+              "comments": 0,
+              "discussion": "https://news.ycombinator.com/item?id=47480445"
+            },
+            "id": "99a359113c99",
+            "domain": "news.ycombinator.com",
+            "n": 3
+          },
+          {
             "title": "A framework for river connectivity classification using temporal image processing and attention based neural networks",
             "url": "https://arxiv.org/abs/2502.00474v1",
             "source": "arxiv",
@@ -825,7 +1107,7 @@
             },
             "id": "34d66abdd14a",
             "domain": "arxiv.org",
-            "n": 3
+            "n": 4
           },
           {
             "title": "Architecture, sedimentary facies and chronology of a composite island: A model from the Upper Paraná River, Brazil",
@@ -851,7 +1133,28 @@
             },
             "id": "37e57e377cca",
             "domain": "doi.org",
-            "n": 4
+            "n": 5
+          },
+          {
+            "title": "Deep Learning Models for River Classification at Sub-Meter Resolutions from Multispectral and Panchromatic Commercial Satellite Imagery",
+            "url": "https://arxiv.org/abs/2212.13613v1",
+            "source": "arxiv",
+            "snippet": "Remote sensing of the Earth's surface water is critical in a wide range of environmental studies, from evaluating the societal impacts of seasonal droughts and floods to the large-scale implications of climate change. Consequently, a large literature exists on the classification ",
+            "published": "2022-12-27",
+            "authors": [
+              "Joachim Moortgat",
+              "Ziwei Li",
+              "Michael Durand",
+              "Ian Howat",
+              "Bidhyananda Yadav",
+              "Chunli Dai"
+            ],
+            "extra": {
+              "license": "arXiv"
+            },
+            "id": "8fee7523fe76",
+            "domain": "arxiv.org",
+            "n": 6
           },
           {
             "title": "The Influence of Aggradation Rate on Braided Alluvial Architecture: Field Study and Physical Scale‐Modelling of the Ashburton River Gravels, Canterbury Plains, New Zealand",
@@ -879,24 +1182,7 @@
             },
             "id": "7b9619ecd420",
             "domain": "doi.org",
-            "n": 5
-          },
-          {
-            "title": "OSI model",
-            "url": "https://en.wikipedia.org/wiki/OSI_model",
-            "source": "wikipedia",
-            "snippet": "The Open Systems Interconnection (OSI) model is a reference model published in 1984 by the International Organization for Standardization (ISO) that \"provides a common basis for the coordination of standards development for the purpose of systems interconnection.\" In the OSI refe",
-            "published": null,
-            "authors": [],
-            "extra": {
-              "lang": "en",
-              "license": "CC BY-SA 4.0",
-              "edited": "2026-11-08T04:26:22Z",
-              "wikidata": "Q93312"
-            },
-            "id": "3245e6f71b0d",
-            "domain": "en.wikipedia.org",
-            "n": 6
+            "n": 7
           },
           {
             "title": "Physics‐Informed Neural Networks of the Saint‐Venant Equations for Downscaling a Large‐Scale River Model",
@@ -922,51 +1208,33 @@
             },
             "id": "b0fe968c4337",
             "domain": "doi.org",
-            "n": 7
-          },
-          {
-            "title": "Physics-informed neural networks of the Saint-Venant equations for downscaling a large-scale river model",
-            "url": "https://arxiv.org/abs/2210.03240v1",
-            "source": "arxiv",
-            "snippet": "Large-scale river models are being refined over coastal regions to improve the scientific understanding of coastal processes, hazards and responses to climate change. However, coarse mesh resolutions and approximations in physical representations of tidal rivers limit the perform",
-            "published": "2022-10-06",
-            "authors": [
-              "Dongyu Feng",
-              "Zeli Tan",
-              "QiZhi He"
-            ],
-            "extra": {
-              "license": "arXiv"
-            },
-            "id": "6fedf62f0bd5",
-            "domain": "arxiv.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 5.15140132199997,
-          "search": 0.8058132680000085,
-          "rank": 0.23262731599999142,
+          "plan": 4.45889766199997,
+          "search": 5.992792022000003,
+          "rank": 0.1740376870000091,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 6.189969701999985,
-          "total": 10.487986099000011
+          "retrieve": 10.625784398000008,
+          "total": 17.825291601000004
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 5,
-        "citation_coverage": 0.2,
+        "sentences": 8,
+        "citation_coverage": 0.25,
         "citation_validity": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.5
       }
     },
     {
       "kind": "hackernews",
       "topic": "localhost has automatic subdomains",
-      "points": 872,
+      "points": 877,
       "comments": 199,
       "link": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
       "discussion": "https://news.ycombinator.com/item?id=51146184",
@@ -974,7 +1242,7 @@
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "▲ 872 points on Hacker News · 199 comments",
+      "signal": "▲ 877 points on Hacker News · 199 comments",
       "result": {
         "question": "localhost has automatic subdomains — what is this about and why does it matter?",
         "focus": "all",
@@ -982,13 +1250,13 @@
         "queries": [
           "localhost automatic subdomains",
           "localhost subdomains web development",
-          "localhost dynamic subdomains"
+          "localhost dynamic subdomains purpose"
         ],
-        "answer": "Localhost has automatic subdomains, meaning the loopback address 127.0.0.1 can resolve arbitrary hostnames without explicit DNS configuration [1]. This matters because it enables development workflows where services expose subdomains dynamically (e.g., *.localhost) and underpins security research on browser-based attacks that exploit these automatic resolutions to access private networks and IoT devices [3].",
+        "answer": "Localhost has automatic subdomains, meaning the loopback address 127.0.0.1 can resolve custom hostnames like `hackernews.localhost` without manual DNS configuration [1]. This matters because it enables developers to test applications locally using human-readable domains instead of relying solely on IP addresses, streamlining local development workflows.\n\nHowever, automatic localhost subdomains introduce significant security risks. Research shows this feature can be exploited for \"silent web-to-app tracking on mobile via localhost,\" allowing websites to access private local network services and IoT devices without user consent [2]. A related vulnerability allows \"localhost detour from public to private networks,\" potentially exposing hundreds of millions of users and their IoT devices to attack [3]. These attacks bypass existing browser security mechanisms designed to protect private networks [3].\n\nThe implications extend to email testing and infrastructure, where tools like VaultSandbox leverage localhost capabilities for real SMTP testing, though they require careful configuration to avoid security pitfalls [4]. While the loopback address space (127.x.x.x) has historically been reserved for internal machine use, its automatic subdomain resolution feature demands awareness of both its developmental convenience and its potential for network exploitation [5][6].\n\nKey security concerns include:\n- Unauthorized access to local network services [5]\n- Potential IoT device compromise\n- Bypassing of traditional network perimeter defenses\n- Silent tracking capabilities across web and mobile platforms [2]",
         "followups": [
-          "How does this affect local development workflows?",
-          "Can arbitrary hostnames access private network services?",
-          "What are the security implications for browser-based attacks?"
+          "How can developers disable automatic localhost subdomains?",
+          "What are the best practices for securing local development environments?",
+          "Are there browser extensions to block localhost subdomain access?"
         ],
         "sources": [
           {
@@ -1001,7 +1269,7 @@
               "michalc"
             ],
             "extra": {
-              "points": 872,
+              "points": 879,
               "comments": 199,
               "discussion": "https://news.ycombinator.com/item?id=51146184"
             },
@@ -1123,28 +1391,6 @@
             "n": 6
           },
           {
-            "title": "Integrating Threat Intelligence into Real-Time Subdomain Risk Scoring Frameworks",
-            "url": "https://doi.org/10.32628/cseit25111246",
-            "source": "openalex",
-            "snippet": "As cyber threats continue to evolve, ensuring the protection of subdomains against exploitation is a paramount challenge for enterprises. Current frameworks for evaluating subdomain risk primarily depend on static internal metrics, which restrict their responsiveness to emerging ",
-            "published": "2025",
-            "authors": [
-              "Sanat Talwar"
-            ],
-            "extra": {
-              "authors_full": [
-                "Sanat Talwar"
-              ],
-              "author_count": 1,
-              "cited_by": 5,
-              "venue": "International Journal of Scientific Research in Computer Science, Engineering and Information Technology",
-              "license": "CC0 metadata"
-            },
-            "id": "1a60604d6cba",
-            "domain": "doi.org",
-            "n": 7
-          },
-          {
             "title": "Automatic scaling and maintenance of a NoSQL database",
             "url": "https://hdl.handle.net/11250/253733",
             "source": "openalex",
@@ -1166,41 +1412,63 @@
             },
             "id": "6fdfc1825fd8",
             "domain": "hdl.handle.net",
+            "n": 7
+          },
+          {
+            "title": "Integrating Threat Intelligence into Real-Time Subdomain Risk Scoring Frameworks",
+            "url": "https://doi.org/10.32628/cseit25111246",
+            "source": "openalex",
+            "snippet": "As cyber threats continue to evolve, ensuring the protection of subdomains against exploitation is a paramount challenge for enterprises. Current frameworks for evaluating subdomain risk primarily depend on static internal metrics, which restrict their responsiveness to emerging ",
+            "published": "2025",
+            "authors": [
+              "Sanat Talwar"
+            ],
+            "extra": {
+              "authors_full": [
+                "Sanat Talwar"
+              ],
+              "author_count": 1,
+              "cited_by": 5,
+              "venue": "International Journal of Scientific Research in Computer Science, Engineering and Information Technology",
+              "license": "CC0 metadata"
+            },
+            "id": "1a60604d6cba",
+            "domain": "doi.org",
             "n": 8
           }
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.736739048000004,
-          "search": 0.47768351600001324,
-          "rank": 0.004961827999977686,
+          "plan": 0.38736364200002527,
+          "search": 9.143342294999968,
+          "rank": 0.0034790150000389986,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.219429687999991,
-          "total": 3.678688192999971
+          "retrieve": 9.53423462699999,
+          "total": 13.778290685999991
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
-        "citation_coverage": 1.0,
+        "sentences": 12,
+        "citation_coverage": 0.6666666666666666,
         "citation_validity": 1.0,
-        "faithfulness": 0.0
+        "faithfulness": 0.5
       }
     },
     {
       "kind": "hackernews",
       "topic": "TRELLIS.3",
-      "points": 668,
-      "comments": 227,
+      "points": 670,
+      "comments": 228,
       "link": "https://microsoft.github.io/TRELLIS.3/",
       "discussion": "https://news.ycombinator.com/item?id=51148915",
       "question": "TRELLIS.3 — what is this about and why does it matter?",
       "focus": "all",
       "category": "software",
       "category_by": "keywords",
-      "signal": "▲ 668 points on Hacker News · 227 comments",
+      "signal": "▲ 670 points on Hacker News · 228 comments",
       "result": {
         "question": "TRELLIS.3 — what is this about and why does it matter?",
         "focus": "all",
@@ -1210,10 +1478,10 @@
           "TRELLIS.3 significance in AI research",
           "TRELLIS.3 applications and impact"
         ],
-        "answer": "TRELLIS.3 is a unified 3D generative foundation model that performs flow matching on an explicit surface-displacement field, enabling state-of-the-art image-to-3D generation and flexible agent-driven workflows like high-resolution asset creation, scene generation, and multi-turn editing [7]. It matters because it decouples model training from workflow design, allowing the same model to handle diverse geometric operations—such as reference-guided part decomposition and large-scale scene generation—without re-encoding drift, making it a foundational tool for the agent era [7].",
+        "answer": "TRELLIS.3 is a unified 3D generative foundation model that performs flow matching on an explicit surface-displacement field, enabling state-of-the-art image-to-3D generation and flexible agent-driven workflows like high-resolution asset creation, scene generation, and multi-turn editing [7]. It matters because it decouples model training from workflow design, allowing the same model to handle diverse geometric operations—such as coarse shape generation, surface refinement, part decomposition, and reference-guided editing—within a single system [7]. This unification opens new possibilities for flexible, agent-driven 3D content creation in the agent era, moving beyond specialized models for individual workflow stages [7].",
         "followups": [
-          "How does TRELLIS.3 compare to existing text-to-3D models?",
-          "Can it generate editable 3D assets from a single image?",
+          "How does TRELLIS.3 compare to existing 3D generation models?",
+          "Can it handle complex scene generation with multiple objects?",
           "What are the hardware requirements for running this model?"
         ],
         "sources": [
@@ -1425,19 +1693,19 @@
         ],
         "warnings": [],
         "timings": {
-          "plan": 0.6512610530000416,
-          "search": 1.1928342649999877,
-          "rank": 0.006927129000018795,
+          "plan": 0.7070866760000172,
+          "search": 4.444379547999972,
+          "rank": 0.004200023000009878,
           "dense": 0.0,
           "rerank": 0.0,
-          "retrieve": 1.8510713070000406,
-          "total": 5.291028580000045
+          "retrieve": 5.155707151000001,
+          "total": 10.84480421099994
         },
         "nvidia": true,
         "llm_error": ""
       },
       "metrics": {
-        "sentences": 2,
+        "sentences": 3,
         "citation_coverage": 1.0,
         "citation_validity": 1.0,
         "faithfulness": 1.0
